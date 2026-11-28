@@ -6,7 +6,7 @@ aliases:
   - Efficiency
 lang: en
 translationOf: "Библиотека/Направления/Теория Систем.md"
-sourceBlob: cb401cec5916c48f07aa53ac4718e1cfd453e1d2
+sourceBlob: 07153a8345b9c63efd931418e7b42e41c86007ec
 translated: 2026-10-14
 status: draft
 ---
@@ -92,7 +92,7 @@ The canon of interaction is proved: a linked whole is not reducible to systems s
 
 ## A System in Time: Dynamics
 
-A system lives by **moves**: a move is a rule of transition between states. The rules give the **pool** of available moves; the will of the [[Metaphysics|operator]] chooses—not from the pool, however, but from its own **list**: a slice of the pool that has passed through perception. Some moves the operator does not even consider—attention was not turned to them: a potentially better move was in the pool but did not get onto the list; an oversight is a legal move outside the list. A trajectory of moves is an instance of the life of the system: a game.
+A system lives by **moves**: a move is a rule of transition between states. The rules give the **pool** of available moves; the will of the [[Metaphysics|operator]] chooses—not from the pool, however, but from its own **list**: a slice of the pool that has passed through perception. Some moves the operator does not even consider—attention was not turned to them. Hence the oversight: the operator first draws up the list and then makes the choice from it—while a potentially better move was in the pool but did not get onto the list. A trajectory of moves is an instance of the life of the system: a game.
 
 **Inner time.** The clock of a system is the count of its steps: the move number. The pieces are set up—step 0: there is no step yet; it is there as a potential—“can be, but is not.” Every step taken actualizes the potential—and is irreversible.
 
@@ -154,7 +154,7 @@ Every theory has a boundary—what it cannot do—and a theory is obliged to sho
 - **[[Metaphysics]]**—the witness, the will, perception. The eternal “now” is a conclusion of the dynamics of the trunk (a state is attached to its step); in the act of distinction both the laws and the structure of a system are recognized.
 - **[[Epistemology]]**—slice ≠ fullness: what returns is the slice, not the state—derived in dynamics; field and slice, pool and list are one mechanics of seeing.
 - **[[Ethics]]**—lives in soft systems: where a wrong choice is possible; an ethically rightly built system is right assignment to roles (the section on the goal of a system, above).
-- **[[Architecture of Reasoning]]**—reasoning is a system; an oversight is a legal move outside the list: the domain of recognition; well-formedness is checkable: a paradoxical construction is an error of construction.
+- **[[Architecture of Reasoning]]**—reasoning is a system; an oversight is born in the domain of recognition: there the list is drawn up from which the operator then chooses; well-formedness is checkable: a paradoxical construction is an error of construction.
 - **[[Mathematics]]**—a system of records of acts of observation (above—the place of mathematics); its processes carry the analysis of the trunk, its categorical model the check of the core.
 
 Properties and observables are, moreover, of full standing in the theory itself: existence → essence → knowability—the branches take them from the trunk.
