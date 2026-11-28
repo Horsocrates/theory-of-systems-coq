@@ -2,7 +2,7 @@
 title: Objectivity and Subjectivity
 lang: en
 translationOf: "Библиотека/Направления/Эпистемология/Объективность и субъективность.md"
-sourceBlob: 96a6deed9cef028f52a066081e5b6af53571ed08
+sourceBlob: 63e007db946301f6f50497748dae8abe7cd8ea05
 translated: 2026-10-13
 status: draft
 ---
@@ -43,8 +43,8 @@ An analysis by the [[Theory of Systems]]—from the goal to the rules, the roles
 
 - **The goal** is to learn how exactly things are: what does not depend on the position of the one who looks.
 - **The rules** are these: the criterion of the objective—independence from position; the order of the ladder—data, reading, information, record ([[Order]]); [[Sufficient Reason]]—a record is led to objective correspondence by a chain of grounds from what is; the orientation of the witness—honesty and taking its own position into account.
-- **The roles** are these: the object—what the representation is about and what it is checked against; the witness—the one who reads and records from its position; the other—a witness from another position, whose given is compared with one’s own. The place of the roles is the common field: the objective field, on whose differences the records of different witnesses converge ([[Metaphysics#Transmission between Fields|transmission between fields]]).
-- **The elements** are what is: structure and data; the witness’s reading, information, and record; the positions of witnesses and the relations between positions.
+- **The roles** are the functions the system needs: to be that which the representation is about and against which it is checked—the object; to read and record from its own position—the witness; to give what is given from another position, with which one’s own is compared—the other. The place of the roles is the common field: the objective field, on whose differences the records of different witnesses converge ([[Metaphysics#Transmission between Fields|transmission between fields]]).
+- **The elements** are selected for the roles: what is—structure and data—carries the role of the object; the one who reads and records, the role of the witness; a witness from another position, the role of the other. Between them is the course of the system: reading, information, and record; its circumstances are the positions of witnesses and the relations between positions.
 
 The objective and the subjective occupy no roles: these words name the field in which an element lies and the status of correspondence that the rules assign to a representation.
 
