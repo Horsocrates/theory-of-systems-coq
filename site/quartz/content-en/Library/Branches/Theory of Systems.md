@@ -6,7 +6,7 @@ aliases:
   - Efficiency
 lang: en
 translationOf: "Библиотека/Направления/Теория Систем.md"
-sourceBlob: 07153a8345b9c63efd931418e7b42e41c86007ec
+sourceBlob: 99019d2bc998518cf17169f6d0f264620ad09340
 translated: 2026-10-14
 status: draft
 ---
