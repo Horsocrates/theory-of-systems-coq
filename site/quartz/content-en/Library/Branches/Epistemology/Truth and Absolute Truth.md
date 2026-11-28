@@ -2,7 +2,7 @@
 title: Truth and Absolute Truth
 lang: en
 translationOf: "Библиотека/Направления/Эпистемология/Правда и истина.md"
-sourceBlob: 2ff0ac7ffa6ddc3902e0e7f6618d5e0f963afdee
+sourceBlob: 450ff0008644914c88b680c561fa00f132c075f4
 translated: 2026-10-12
 status: draft
 ---
@@ -35,7 +35,7 @@ There is a truth of everything that can be: of the necessary, of the actual, and
 
 **Absolute truth is objective truth: how exactly things are.** The ground is taken from [[Logic]]: to exist is to stand in a logical structure, to exist according to rules. This structure precedes knowing: knowing traces it and does not create it—and so there is something to check against. With the witness, absolute truth is the status of objective correspondence with what is: agreement with the structure of what exists, regardless of who looks and from where. True is what agrees with the structure; false is what diverges from it: both words are statuses of content.
 
-**One “how it is,” from two sides.** In what is, truth is absolute truth: a thread of the dress reflects its own wavelength, and exactly that one ([[1 Recognition|the case of the dress]]). The difference appears together with the witness—in how its representation corresponds to what is: subjectively or objectively.
+**One “how it is,” from two sides.** In what is, truth is absolute truth: a thread of the dress reflects its own spectrum, and exactly that one ([[1 Recognition|the case of the dress]]). The difference appears together with the witness—in how its representation corresponds to what is: subjectively or objectively.
 
 **With the witness, truth is the status of subjective correspondence.** The “how it is” is given to the witness in a meeting—from its position, through its context—and the meeting is real: the witness really sees so. Its representation corresponds to what is as it is given from here—this is truth, and an honest report conveys it. The correspondence here is taken within what is given to the witness; hence truth is slightly narrower than absolute truth. “How *exactly* things are” is not given by one meeting: it is closed by a path. Absolute truth is truth brought to the “exactly”: to the structure that does not depend on the position of the witness; this correspondence is objective—one for all positions. What distinguishes them is **precision**: truth stands at every step of an honest path, absolute truth at its closure. Between them are the witness, its orientation, and its path; this is the subject of the theme.
 
@@ -46,9 +46,9 @@ There is a truth of everything that can be: of the necessary, of the actual, and
 An analysis by the [[Theory of Systems]]—from the goal to the rules, the roles, and the elements.
 
 - **The goal** is to learn how it is.
-- **The rules** say how a status is assigned to a representation. The status goes by correspondence to what is: correspondence within what is given to the witness is subjective—truth; correspondence that is one for all positions is objective—absolute truth; divergence from what is—false. The [[Sufficient Reason|Law of Sufficient Reason]] works twice: as the ground of the *act*—the desire for absolute truth holds the orientation—and as the ground of the *content*—a chain of grounds from what is; a coincidence without a path is not an attainment. The orientation is binary—[[Excluded Middle]]: the center of attention is occupied by truth or by something else. The path is gradual—by precision. The closure is binary—[[Non-Contradiction]]: in agreement with the structure or not.
-- **The roles** are these: the object—what is: the representation is about it and is checked against it; the witness—the one who meets, holds, and conveys: its orientation is honesty, its course is the path; the other—the one to whom it is conveyed and who checks directly. The place of the roles is the common field: a statement returns there.
-- **The elements** are states of affairs (what is); meetings (perception, reasoning, measurement) with their circumstances—the context; representations: opinion, knowledge-that (in [[Epistemology#Types of Knowledge: Knowledge-About, Knowledge-How|“Epistemology”]], knowledge-about), understanding; statements (signs returned to the common field).
+- **The rules** say how a status is assigned to a representation. The status goes by correspondence to what is: correspondence within what is given to the witness is subjective—truth; correspondence that is one for all positions is objective—absolute truth; divergence from what is—false. The [[Sufficient Reason|Law of Sufficient Reason]] works twice: as the ground of the *act*—the desire for absolute truth holds the orientation—and as the ground of the *content*—a chain of grounds from what is; a coincidence without a path is not an attainment. The orientation is binary—[[Excluded Middle]]: the center of attention is occupied by truth or by something else. The path is gradual—by precision. The closure is binary—the Excluded Middle: in agreement with the structure or not; both outcomes at once are excluded by [[Non-Contradiction]].
+- **The roles** are the functions the system needs: to be that which the representation is about and against which it is checked—the object; to meet, hold, and convey—the witness: its orientation is honesty, its course is the path; to receive what is conveyed and to check directly—the other. The place of the roles is the common field: a statement returns there.
+- **The elements** are selected for the roles: a state of affairs (what is) carries the role of the object; the one who meets, the role of the witness; the one to whom it is conveyed, the role of the other. Between them is the course of the system: the meeting (perception, reasoning, measurement) with its circumstances—the context; the representation: opinion, knowledge-that (in [[Epistemology#Types of Knowledge: Knowledge-About, Knowledge-How|“Epistemology”]], knowledge-about), understanding; the statement—a sign returned to the common field.
 
 Truth and absolute truth occupy no roles: with the witness they are statuses that the rules assign to its representation.
 
@@ -93,7 +93,7 @@ If one stretches out an arm and looks at the thumb against a wall—with one eye
 
 ## The Path to Absolute Truth
 
-**The path is the course from the given to the structure.** Observation, reasoning, checking: a path is gone farther or less far—it is gradual, and its measure is precision: how far “how it is from here” has been brought to “how exactly things are.” The closure is binary by Non-Contradiction: a representation either agrees with the structure or does not.
+**The path is the course from the given to the structure.** Observation, reasoning, checking: a path is gone farther or less far—it is gradual, and its measure is precision: how far “how it is from here” has been brought to “how exactly things are.” The closure is binary by the Excluded Middle: a representation either agrees with the structure or does not; both outcomes at once are excluded by Non-Contradiction.
 
 **Absolute truth is closed by determining the logic of what is studied.** The chain: what is truth?—what is; what does “is” mean?—exists; to exist is to stand in a logical structure, according to rules; logic is knowable; therefore, by rightly determining the logic of what is studied, one discovers absolute truth—how exactly things are. A meeting is a way of access to the rules and elements of what is studied: reasoning—to the structure, experience and measurement—to the filling. What closes is the determination of the logic of the object, in which the circumstances of the meeting are taken into account; the meeting itself and the witness’s statement—“I see it so”—give truth.
 
@@ -105,7 +105,7 @@ Knowledge has levels: knowledge-that and understanding. True knowledge is unders
 
 **The Greek marking.** Aristotle, *Posterior Analytics*: knowledge of the “that” (ὅτι, hoti) and knowledge of the “why” (διότι, dioti); to them answer knowledge-that and understanding.[^2] Plato, *Meno* 97e–98a: true opinions (ἀληθεῖς δόξαι, alētheis doxai) become knowledge (ἐπιστήμη, epistēmē) when they are tied down by reasoning about the cause.[^3] On this page opinion and knowledge are different rungs: opinion is held by the belief that it is so; knowledge-that, by the link of a phenomenon with information about it; understanding holds the structure as well. A true opinion has coincided with what is, and remains an opinion as long as it is held by belief.
 
-**Layering.** Even seeing is layered: the whole is grasped by insight before the details are made conscious ([[Intuition]]); honest speech carries a right whole together with details not yet right. This is the mechanism of partial understanding: right as far as one has got, with error in the remainder.
+**Layering.** Even seeing is layered: the whole is grasped by insight before the details are made conscious ([[Intuition]]); honest speech carries the whole together with details not yet unfolded; what in it was received rightly is separated by checking. This is the mechanism of partial understanding: right as far as one has got, with error in the remainder.
 
 **One can coincide with absolute truth by chance; one can come to it only by a path.** A coincidence has no ground that would connect the representation with how it is ([[Sufficient Reason]]).
 
