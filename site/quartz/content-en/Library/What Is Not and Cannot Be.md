@@ -4,7 +4,7 @@ aliases:
   - What Is Not and Cannot Be
 lang: en
 translationOf: "Библиотека/Чего нет, и быть не может.md"
-sourceBlob: ebfa7f0fcd1573f40070a17c23efd07dda320f2c
+sourceBlob: ed17c3de7e335429caf2b86e205524ba81130960
 translated: 2026-10-19
 status: draft
 ---
@@ -41,7 +41,7 @@ The form of an entry: **the construction**—which substitution builds it—**th
 - **Position as arrangement**—naive objectivism: how a system is given from a position is passed off as its arrangement. In reality: the objective is attained by a path, from one’s own position ([[Objectivity and Subjectivity#Two Edges: Naive Objectivism and Relativism|the two edges]]).
 - **The irrational as a property of reality**—the status of a wrong construction passed off as a property of the world. In reality: everything that exists is organized by logic and is therefore rational; only what is wrongly built is irrational (analysis below—[[#The Rational and the Irrational|“The Rational and the Irrational”]]).
 - **A paradox in reality**—a defect of representation passed off as a property of the object: a paradox points to the place of the defect—in construction, in premises, or in expectation; a “paradoxical object” was never an object. In reality: in a well-formed statement a paradox is impossible ([[Paradox Catalog|“Why There Is No Paradox”]]).
-- **A change of essence as a change of *A***—another *A* passed off as the same *A* changed: a change in the status of a necessary role is not a change of the object but another criterion, another system. In reality: manifestation and composition change freely under the same constitution—*A* = *A* stands ([[Identity]]).
+- **A change of essence as a change of *A***—not-*A* taken for the same *A* changed: a change in the status of a necessary role is not a change of the object but another criterion, another system. In reality: manifestation and composition change freely under the same constitution—*A* = *A* stands ([[Identity]]).
 - **The return of a past state**—a slice passed off as a state: the full state is attached to the step, and the step is time; only a slice can return—a projection, for example the arrangement of the pieces, not a state. In reality: the repetition of a slice at a new step—three occurrences of the same board are three different states, and the rules themselves assign them different consequences ([[Theory of Systems#A System in Time: Dynamics|dynamics]]).
 
 ## The Rational and the Irrational

@@ -4,7 +4,7 @@ aliases:
   - Law of Identity
 lang: en
 translationOf: "Библиотека/Направления/Логика/Тождество.md"
-sourceBlob: 8d8180c4a0c85c78c1940302153091c1ca30d048
+sourceBlob: efff31994bda47b84db1f19461719676fc122e98
 translated: 2026-10-09
 status: draft
 ---
@@ -58,7 +58,7 @@ The essence of *A* is its constitution: the rules and the necessary roles; it is
 
 Heraclitus already said this: “Upon those who step into the same rivers, other and yet other waters flow.”[^12] The river is the same; the waters are different: the role stands, the elements change.
 
-Two theorems of stability follow from the structure of *A* (both proved—[[Formalization]]). First: **the essence is always manifested as long as *A* is**—a necessary role without an element would mean that there is no *A*; the potential status (“can be, but is not”) is available only to optional characteristics. Second: **“a change of essence as a change of *A*” is an impossible construction**: a change in the status of a necessary role is not a change of *A* but another *A* (registry entry: [[What Is Not and Cannot Be]]). Changeability of manifestation, meanwhile, is the norm for critical characteristics too: the element changes, the role stands.
+Two theorems of stability follow from the structure of *A* (both proved—[[Formalization]]). First: **the essence is always manifested as long as *A* is**—a necessary role without an element would mean that there is no *A*; the potential status (“can be, but is not”) is available only to optional characteristics. Second: **“a change of essence as a change of *A*” is an impossible construction**: a change in the status of a necessary role is not a change of *A*: what stands before the perceiver is not-*A* taken for *A* (registry entry: [[What Is Not and Cannot Be]]). Changeability of manifestation, meanwhile, is the norm for critical characteristics too: the element changes, the role stands.
 
 On the constitution of a single system, the statuses of roles complete the modal square ([[Metaphysics|ontological principles]]):
 

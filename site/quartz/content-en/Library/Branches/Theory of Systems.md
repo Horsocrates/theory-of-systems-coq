@@ -6,7 +6,7 @@ aliases:
   - Efficiency
 lang: en
 translationOf: "Библиотека/Направления/Теория Систем.md"
-sourceBlob: 99019d2bc998518cf17169f6d0f264620ad09340
+sourceBlob: ffd87d18642d921b1f0e0757e2454ba7bc93fe19
 translated: 2026-10-14
 status: draft
 ---
@@ -72,7 +72,7 @@ What exactly in a system holds its identity while it lives and changes? A charac
 
 **A constitution by roles may be fixed or variable.** Fixed means always the same: in chess the set of piece roles is given by the game itself, and every game begins with the full set. Variable means depending on the goal-ground: in the orchestra the necessity of the instrumental roles is set by the score of the composition—for this one the oboe is necessary, for that one it is not provided for. Both arrangements are constitutions in the full sense: the difference comes from the goal the rules serve. A variable constitution remains one: the rule itself is constant—the necessary roles are assigned by the score.
 
-**Identity through time is also held by the constitution.** A game on another board or in mirrored notation is the same life in another manifestation (dynamics, below); a change in the status of a necessary role is not a change of *A* but another *A*: a pawn that has reached the last rank remains a pawn—another piece stands on its square. The full analysis, with the table of the two ships, is in [[Identity]]; the impossible “change of essence” is an entry in the registry [[What Is Not and Cannot Be]].
+**Identity through time is also held by the constitution.** A game on another board or in mirrored notation is the same life in another manifestation (dynamics, below); a change in the status of a necessary role is not a change of *A* but not-*A* taken for *A*: a pawn that has reached the last rank remains a pawn—another piece stands on its square. The full analysis, with the table of the two ships, is in [[Identity]]; the impossible “change of essence” is an entry in the registry [[What Is Not and Cannot Be]].
 
 Characteristics as roles, the modal square of the constitution, and the constitution as a condition on the process of binding are proved ([[Formalization]]).
 
@@ -169,7 +169,7 @@ The bridge to the Architecture of Reasoning is proved: the well-formedness of re
 4. **The hierarchy is derived, not imposed**: the irreflexivity of the order of levels is a theorem; Russell’s paradox does not form; the tower of levels has no limiting storey, and Logic is its foundation.
 5. **Four principles**—Hierarchy, Criterion Precedence, Intensional Identity, Finite Actuality—are derived from the laws ([[Logic#From Laws to Principles|from laws to principles]]).
 6. **Soft and hard system**: ethics lives only where a wrong choice is possible; in a hard system there is execution.
-7. **The constitution**—the rules and the necessary roles—holds the identity of a system: manifestation and membership change freely; a change of essence is another *A*. The defining criterion of a system is unfolded into its constitution: sameness of elements does not give identity.
+7. **The constitution**—the rules and the necessary roles—holds the identity of a system: manifestation and membership change freely; the essence cannot change: a “change of essence” is not-*A* taken for *A*. The defining criterion of a system is unfolded into its constitution: sameness of elements does not give identity.
 8. **The canon of interaction**: systems do not sum—a link-rule gives birth to a new system; the boundaries are drawn by the operator; systems intersect in elements; record-systems stand on top of statuses.
 9. **Dynamics**: a move is a rule of transition; a state is attached to its step and does not return—only the slice returns; the clock of a system is the count of its steps; “it will not grow” is an observer’s theorem over the completeness of the rules.
 10. **Emergence**: a property of the whole outside the part→whole map; the kinds are derived from the relationships (nothing → the separable; link → response; belonging → the pervasive); the measure is a count of discrepancies.

@@ -4,7 +4,7 @@ aliases:
   - Formalization
 lang: en
 translationOf: "Библиотека/Формализация.md"
-sourceBlob: 2400b7361354e51d04201ad4b40aa33409e6f028
+sourceBlob: 49e13309e58133a21fdaf1501f1ad4f5ab5aa7ac
 translated: 2026-10-20
 status: draft
 ---
@@ -170,7 +170,7 @@ The branches of the corpus named below are represented in the code by models. Al
 ### Logic
 
 - **Binarity of the excluded middle—also for an uncompleted act**—section “The Ground” above (`pending_binarity`, BinarityVsTotality.v).
-- **Two theorems of the stability of identity**—in the model the constitution of a system marks roles as necessary, permitted, or excluded: in a well-manifested system a necessary role is occupied by a manifestation (`essence_always_manifest`), and a change in the status of a necessary role gives another *A*, not the former one changed (`critical_mutable_impossible`, `essence_change_is_other_A`). The statuses of the roles give the modal square: a necessary role is the necessary layer, a permitted one the actual or the potential layer depending on its filling, an excluded one the impossible layer (`square_covered`); in a well-manifested system an excluded role is empty (`forbidden_never_manifest`): `KnowledgeIdentityRoles.v` (17 Qed). Analysis—[[Identity]].
+- **Two theorems of the stability of identity**—in the model the constitution of a system marks roles as necessary, permitted, or excluded: in a well-manifested system a necessary role is occupied by a manifestation (`essence_always_manifest`), and a change in the status of a necessary role gives not-*A*, not the former *A* changed (`critical_mutable_impossible`, `essence_change_is_other_A`). The statuses of the roles give the modal square: a necessary role is the necessary layer, a permitted one the actual or the potential layer depending on its filling, an excluded one the impossible layer (`square_covered`); in a well-manifested system an excluded role is empty (`forbidden_never_manifest`): `KnowledgeIdentityRoles.v` (17 Qed). Analysis—[[Identity]].
 - **The point of maximum is the first of the greatest**—`argmax_idx_maximizes` (EVT_idx.v); analysis—[[Order#Order and the Assignment of Statuses|“Order”]].
 - **Philosophy**—the only formal claim: completed wisdom (the wholeness of what is understood) does not exist as an object—this is “no completed corpus” (`as_object_fails`, `KnowledgeProcess.v`), applied to wisdom ([[Philosophy]]).
 

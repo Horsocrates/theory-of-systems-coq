@@ -2,7 +2,7 @@
 title: Intuition
 lang: en
 translationOf: "Библиотека/Направления/Эпистемология/Интуиция.md"
-sourceBlob: bca46fb62e3cfb587414d11e5b30581b5e4f5b7d
+sourceBlob: 7bf63a423544dcdd73242d497d85faf71bb548fe
 translated: 2026-10-13
 status: draft
 ---
@@ -52,8 +52,8 @@ An analysis by the [[Theory of Systems]]—from the goal to the rules, the roles
 
 - **The goal** is an answer to a request: the whole, taken at once.
 - **The rules** are these: the ground of the transmission is a request ([[Sufficient Reason]]); there are three conditions—a request, the capacity of the witness, an open channel; the whole is grasped at once but understood in order ([[Order]]); what has come is unfolded and checked.
-- **The roles** are these: the witness—requests and receives; the source—the objective field: from it the whole comes; the conductor—the body for direction, consciousness for knowledge.
-- **The elements** are the request; the whole that has come; the response of the body; the witness’s records.
+- **The roles** are the functions the system needs: to request and receive—the witness; to give the whole—the source; to conduct the answer—the conductor.
+- **The elements** are selected for the roles: the one who is conscious—the one who requests and receives—carries the role of the witness; the objective field, from which the whole comes, the role of the source; the body, for direction, and consciousness, for knowledge, the role of the conductor. Between them is the course of the system: the request, the whole that has come, the response of the body, and the witness’s records.
 
 ## The Nature of Intuition
 
