@@ -7,7 +7,7 @@ aliases:
   - Depth
 lang: en
 translationOf: "Библиотека/Направления/Эпистемология/index.md"
-sourceBlob: 2adc5873a3b748a1459a9df74847b7212b310a74
+sourceBlob: f6ee2b5edc960120ed13f085a4205c813fc80560
 translated: 2026-10-11
 status: draft
 ---
@@ -157,7 +157,7 @@ The summit of the pair is **wisdom: the wholeness of what is understood**. It li
 
 There remains the object itself. **Object** ← Latin *objectum*, “thrown before” (*ob-*, “before,” + *iacere*, “to throw”; the Russian *predmet* is its calque)—that which stands before the knower. In it **essence** and **manifestation** are distinguished, and the roots themselves hold the axis: *essence* ← Latin *esse*, “to be” (what there is to the thing), *manifestation* ← Latin *manifestus*, “plainly shown” (how it shows itself). The Russian pair says the same: *sut’*, from “to be”—possibly akin to *istina*, “absolute truth”—and *proyavlenie*, from “to show.”
 
-**Essence is the invariant: that which makes *A* = *A*.** It is always whole: only the manifestation changes—*A* can show itself in different ways and remain itself as long as the essence is the same. There is no “change of essence” as a change of *A*: if the essence is different, this is not the same *A* become other, but simply another *A*. The identity *A* = *A* ([[Identity]]) is guaranteed by the wholeness of the essence.
+**Essence is the invariant: that which makes *A* = *A*.** It is always whole: only the manifestation changes—*A* can show itself in different ways and remain itself as long as the essence is the same. There is no “change of essence” as a change of *A*: the essence of *A* = *A* cannot change, and if the essence is different, then what stands before the perceiver is not-*A* taken for *A*. The identity *A* = *A* ([[Identity]]) is guaranteed by the wholeness of the essence.
 
 The triple of questions stands on both sides of knowing:
 
