@@ -123,4 +123,4 @@ The full edifice of the volume: 20 parts, 120 chapters—from the first distinct
 
 ---
 
-Navigation: ← [[Architecture of Reasoning]] · [[Formalization]] →
+Navigation: ← [[Social Systems]] · [[Formalization]] →

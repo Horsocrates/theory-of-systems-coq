@@ -20,7 +20,7 @@ aliases:
   - Consequence
 lang: en
 translationOf: "Библиотека/Направления/Этика.md"
-sourceBlob: 71928ddf079b7694b1092cde1fedde23c2428cd8
+sourceBlob: 2abfda64d42b498851ed7218a8bacc04e0cf8b79
 translated: 2026-10-15
 status: draft
 ---
@@ -470,7 +470,7 @@ The derivation is 89 steps on six supports. Its application is the [[Code of Eth
 
 ---
 
-Navigation: ← [[Intuition]] · [[Social Systems]] →
+Navigation: ← [[6 Reflection|Reflection]] · [[Social Systems]] →
 
 [^1]: Aristotle, *Nicomachean Ethics* II.1, 1103a14–18: intellectual virtue arises mainly from teaching, ethical virtue from habit (ἐξ ἔθους, ex ethous), from which, with a slight change of the word, it takes its name.
 

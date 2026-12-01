@@ -2,7 +2,7 @@
 title: Intuition
 lang: en
 translationOf: "Библиотека/Направления/Эпистемология/Интуиция.md"
-sourceBlob: 7bf63a423544dcdd73242d497d85faf71bb548fe
+sourceBlob: f7b81b351c6b7235425845f0659c48a075d386ca
 translated: 2026-10-13
 status: draft
 ---
@@ -142,7 +142,7 @@ In ethics the same line is continued: conscience is a type of intuitive response
 
 ---
 
-Navigation: ← [[Objectivity and Subjectivity]] · [[Epistemology|Branch overview]] · [[Ethics]] →
+Navigation: ← [[Objectivity and Subjectivity]] · [[Epistemology|Branch overview]] · [[Architecture of Reasoning]] →
 
 [^1]: Suhrawardī. *The Philosophy of Illumination*, ed. and trans. J. Walbridge and H. Ziai (Provo: Brigham Young University Press, 1999); Corbin, H. *En Islam iranien*, vol. 2 (Paris: Gallimard, 1971).
 

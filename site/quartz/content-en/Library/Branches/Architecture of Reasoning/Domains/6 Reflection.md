@@ -4,7 +4,7 @@ aliases:
   - Reflection
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Домены/6. Рефлексия.md"
-sourceBlob: c3597d5b4353a4178aeddb75104ca6bcee97003d
+sourceBlob: fc5d878f1b305513c37a2ac478da86f2a2f72a3e
 translated: 2026-10-17
 status: draft
 ---
@@ -142,7 +142,7 @@ The transition—by the [[#Grounds for Transition|grounds for transition]]: the 
 
 ---
 
-Navigation: ← [[5 Inference|Inference]] · [[Architecture of Reasoning|Branch overview]] · [[Mathematics]] →
+Navigation: ← [[5 Inference|Inference]] · [[Architecture of Reasoning|Branch overview]] · [[Ethics]] →
 
 [^1]: Verbatim, this formula first appears in Cicero, in the *Academica*; in Plato, Socrates says: “I neither know nor think that I know” (*Apology* 21d; trans. B. Jowett, in *The Dialogues of Plato*, 3rd ed., vol. 2 [New York and London: Macmillan, 1892], 113–114).
 

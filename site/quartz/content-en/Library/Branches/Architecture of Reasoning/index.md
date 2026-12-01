@@ -5,7 +5,7 @@ aliases:
   - Navigation
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/index.md"
-sourceBlob: 62b014efd37b9f151f3e67c7a41479e79d3c22c6
+sourceBlob: d2be903e90eb9ff40db74624b7f956a75726e7ca
 translated: 2026-10-20
 status: draft
 ---
@@ -155,7 +155,7 @@ The cards of the [[Paradox Catalog|catalog]] analyze the mechanism; structural a
 
 ---
 
-Navigation: ← [[Social Systems]] · [[Prologue]] →
+Navigation: ← [[Intuition]] · [[Prologue]] →
 
 [^1]: Vasmer, M. *Etymological Dictionary of the Russian Language*, s.v. *sud*.
 
