@@ -2,8 +2,8 @@
 title: Question
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Вопрос.md"
-sourceBlob: d72d4a2e132000806510d85cf2b0131d5790b44f
-translated: 2026-10-17
+sourceBlob: 60d71c59a7747b798483b03d8cedabd655328f3b
+translated: 2026-12-01
 status: draft
 ---
 Philosophy begins with a question, not with wonder—and so does reasoning: each domain is an application of a question, each has its own guiding question, and the path from “what is here?” to “how did I reason about this?” is a consecutive questioning. Before going through the domains, it is worth analyzing the instrument itself.
@@ -42,7 +42,7 @@ The posing of a question has three parts, and the three-part structure follows f
 
 The path does not enter into the posing of a question: it opens when the three parts are complete—it is the cycle from posing to answer.
 
-This is the triad of the [[Theory of Systems]] on the question itself, starting from the goal: the goal is the ground of the whole act; the rule of the question is the assignment of the status “answer” by the goal; the direction is the role: which region is taken into work; the ground is the elements: the already-known from which the question follows. The order of construction holds here too: first the goal—the root question points to *what* is sought; the pointing is definite only given the goal; the known becomes a ground only under an operative pointing. This order is constitutive; the temporal one is free: an anomaly in the known may come first, but it becomes a question only when all three parts are closed.
+This is the triad of the [[Theory of Systems]] on the question itself, starting from the goal: the goal is the ground of the whole act; the rule of the question is the assignment of the status “answer” by the goal; the roles are the functions the act needs: to point where it is directed and to give it support; the elements are selected for the roles: the region taken into work carries the role of direction, and the already-known from which the question follows, the role of ground. The order of construction holds here too: first the goal—the root question points to *what* is sought; the pointing is definite only given the goal; the known becomes a ground only under an operative pointing. This order is constitutive; the temporal one is free: an anomaly in the known may come first, but it becomes a question only when all three parts are closed.
 
 **The ground is two-faced**—by the law of Sufficient Reason a correct question has two faces of its ground. The **content ground** is part of the composition: there is a base—a framework and something to turn to—and there is an open distinction: something genuinely unresolved. The **active ground** is why the act was performed: there is something with which to turn one’s gaze, and something has drawn attention; if strongly enough—it has aroused interest and fixed the boundaries of the region: it is marked as “I do not know” and set apart from the unknown unknown. The faces are independent: the composition may be sound without the act being performed, and a motive may push a corrupted composition.
 
@@ -81,7 +81,7 @@ And every question—of any tier—**itself bounds its working field** (the goal
 The asymmetry of the road: **outward the path is finite**—the chain of grounds runs into the first ground, and this is not the last object but the first law: the law of [[Sufficient Reason]] itself; **inward and sideways the field is open**—the generation of nested systems is not completed, and it is precisely there that the [[Impossible Goal|impossible goal]] lives: there is no “complete corpus.” Connectedness, the ladder, duality, and asymmetry are proved ([[Formalization]]).
 
 > [!example]- Case: Agrippa’s trilemma—the regress ends in a law
-> The ancient skeptic Agrippa, known through Diogenes Laertius, reduced the skeptics’ arguments to five modes; three of them—the infinite regress of grounds, the circle, and the arbitrary assumption—were later called a trilemma.[^3] The structure of the field of the knowable closes the trilemma with an exit that it counted as arbitrary: the chain of “why?” is finite because the hierarchy of systems has a summit—the system of rules—and within it stands the first ground: the law of Sufficient Reason itself, the meta-law that gives grounds to all the others. The answer to the ultimate “why?” is “by Sufficient Reason,” and this law is self-grounded: the regress ends in the law of ground. This is not a circle: a circle derives a claim from itself, whereas Sufficient Reason is derived from nothing—every derivation presupposes it; one can deny it only by presenting a ground for the denial, that is, by applying it ([[Sufficient Reason#The Regress of Grounds and the Trilemma|“The Regress of Grounds and the Trilemma”]]). Schopenhauer gave the same argument: a proof is the presentation of a ground, so the demand to prove Sufficient Reason itself already rests on it, and it is the one who demands who falls into the circle—“the circle of exacting a proof of our right to exact a proof.”[^5] Aristotle defended the law of non-contradiction by the same move: a direct proof of the first principle would beg the question, while a refutation would not: the one who denies it, in doing away with speech, holds to speech.[^6] Proved: the self-grounded summit is unique, and the ascending path of every system is finite ([[Formalization]]).
+> The ancient skeptic Agrippa, known through Diogenes Laertius, reduced the skeptics’ arguments to five modes; three of them—the infinite regress of grounds, the circle, and the arbitrary assumption—were later called a trilemma.[^3] The structure of the field of the knowable closes the trilemma with an exit that it counted as arbitrary: the chain of “why?” is finite because the hierarchy of systems has a summit—the system of rules—and within it stands the first ground: the law of Sufficient Reason itself, the meta-law that gives grounds to all the others. The answer to the ultimate “why?” is “by Sufficient Reason,” and this law is self-grounded: the primary distinction is grounded in the difference itself; the regress ends in the law of ground. This is not a circle: a circle derives a claim from itself, whereas Sufficient Reason is derived from nothing—every derivation presupposes it. And the law confirms itself: one can deny it only by presenting a ground for the denial, that is, by applying it ([[Sufficient Reason#The Regress of Grounds and the Trilemma|“The Regress of Grounds and the Trilemma”]]). Schopenhauer gave the same argument: a proof is the presentation of a ground, so the demand to prove Sufficient Reason itself already rests on it, and it is the one who demands who falls into the circle—“the circle of exacting a proof of our right to exact a proof.”[^5] Aristotle defended the law of non-contradiction by the same move: a direct proof of the first principle would beg the question, while a refutation would not: the one who denies it, in doing away with speech, holds to speech.[^6] Proved: the self-grounded summit is unique, and the ascending path of every system is finite ([[Formalization]]).
 
 > [!example]- Case: Collingwood—the duality of question and answer
 > Robin George Collingwood insisted that meaning, truth, and falsity belong to a complex of questions and answers, not to separate propositions; a proposition torn from its question cannot even be evaluated.[^4] In the structure of questioning this position becomes a duality with two proved sides: a correctly posed question has an answer—and every answer has a root question and a path that lead to it. An answer whose root question and path cannot be restored is an assertion without an address. This is what the sophist makes use of: the sophist’s formulations hide the logic—the existing root—and are therefore uncheckable; an honest answer shows its root. Proved: everything that is an answer carries a root ([[Formalization]]).
@@ -96,7 +96,7 @@ The categories of direction—what is asked about—language has typed itself, b
 | Quality · Measure              | What kind? How much?        | Hierarchy of recognition        |
 | Choice from a pool · Belonging | Which? Whose?               | Pool of candidates              |
 | Place · Time                   | Where? Whither? When?       | Order                           |
-| Goal                           | What for?                   | Roles (Sufficient Reason)       |
+| Goal                           | What for?                   | The goal of the system (Sufficient Reason) |
 | Ground                         | Why? From what?             | Goal—the ground of the system (Sufficient Reason) |
 | Manner                         | How?                        | Rules in action (Order)         |
 | Limit                          | How far? Under what conditions? | Meta-level                  |
@@ -135,11 +135,11 @@ A broken question breaks reasoning before it begins—that is why in the [[Falla
 
 **[[Loaded Question]]**—an assumption is built into the question itself, and any direct answer accepts it: “have you stopped deceiving your clients?”—both “yes” and “no” agree that there was deception. Check: what does the question take as given—and do I agree with it?
 
-**[[Complex Question|Merged questions]]** (double-barreled question; in Aristotle’s words, in our translation, “making two questions one”)—several different questions are merged into one and demand a single answer: “did you like our service and our prices—yes or no?”—while the answers to the parts may diverge. Check: are different questions glued together here—and what would the answer to each be separately?
+**[[Complex Question|Merged questions]]** (double-barreled question; in Aristotle’s words, in our translation, “making two questions one”[^7])—several different questions are merged into one and demand a single answer: “did you like our service and our prices—yes or no?”—while the answers to the parts may diverge. Check: are different questions glued together here—and what would the answer to each be separately?
 
 **[[Taboo|Exclusion of topics]]** (taboo)—topics or arguments are declared “sacred,” not subject to discussion: the field of questioning is narrowed to what was permitted in advance. Check: who closed the region to questions, and on what ground?
 
-**[[Venue Fallacy|Exclusion by context]]**—a valid argument is rejected because of the “wrong” place or forum: the question is not examined but expelled. Check: am I answering what was said—or where it was said?
+**[[Venue Fallacy|Exclusion by context]]**—a valid argument is rejected because of the “wrong” place, time, or forum: the question is not examined but expelled. Check: am I answering what was said—or where it was said?
 
 **[[Impossible Goal]]**—the goal of the question outlines the impossible: the completed corpus of an unbounded process or a contradictory category (“name all the prime numbers”); the ground and the direction are intact, the question looks correct, but in the form its goal demands it cannot be closed: the honest answer is “there is no such thing” or a process of generation. The only record of the group predicted by the anatomy of the three parts. Check: can what the goal demands exist—at least potentially? Remedy: a processual reformulation—“give the process of generation,” not “give everything.”
 
@@ -151,7 +151,7 @@ The five defects of the group are one mechanism, and it is volitional: **the cho
 ## Summary
 
 1. **A question is a directed act: a request given form, which turns attention to a region of the field of possible knowledge;** from the side of the goal, a method of focusing attention in order to widen understanding. A request is wider than a question: a question sets a framework.
-2. **Three parts—goal, direction, ground;** starting from the goal: the goal is the ground of the act, the assignment of the status “answer” by the goal is the rule, the direction is the role, the ground is the elements. The path opens when the three parts are complete.
+2. **Three parts—goal, direction, ground;** starting from the goal: the goal is the ground of the act, the assignment of the status “answer” by the goal is the rule, the roles are to point to the region and to give support, the elements are the region taken and the already-known. The path opens when the three parts are complete.
 3. **The ground is two-faced:** the content ground—a base and an open distinction; the active ground—attention, interest, the fixed boundaries of the region. Reachability does not enter into the ground: pointing is not access.
 4. **Three kinds of goal**—polar, alternative, completing: a question of fact, of decision, of content. Every answer that has taken place is closed by a polar check against the goal.
 5. **The ladder of questions:** the target question, process questions—root and context—and domain questions. Movement along the root is movement along logic; outward the path ends in the first law—Sufficient Reason.
@@ -160,16 +160,18 @@ The five defects of the group are one mechanism, and it is volitional: **the cho
 
 ---
 
-Navigation: ← [[Architecture of Reasoning|Branch overview]] · [[Domains]] →
+Navigation: ← [[Prologue]] · [[Domains]] →
 
 [^1]: Vasmer, M. *Etymological Dictionary of the Russian Language*, s.v. *prosit’*.
 
 [^2]: Plato, *Meno*, 80d–e.
 
-[^3]: Diogenes Laertius, IX 88–89; the name “Münchhausen trilemma” was given by Hans Albert (1968).
+[^3]: Diogenes Laertius, IX 88–89; the name “Münchhausen trilemma” was given by Hans Albert (*Traktat über kritische Vernunft*. Tübingen: Mohr Siebeck, 1968).
 
 [^4]: Collingwood, R. G. *An Autobiography*. Oxford: Oxford University Press, 1939, ch. V, “Question and Answer.”
 
 [^5]: Schopenhauer, A. *Über die vierfache Wurzel des Satzes vom zureichenden Grunde*, 2nd ed. (1847), § 14; Eng. trans. K. Hillebrand, *On the Fourfold Root of the Principle of Sufficient Reason* (London: G. Bell, rev. ed. 1903), pp. 26–27. The paragraph is absent from the 1st edition (1813, § 13). In the same section Schopenhauer cites Aristotle: “the starting point of demonstration is not demonstration” (*Metaphysics* IV.6, 1011a12–13). Schopenhauer saw the root of the principle in the knowing subject (§ 16); only the argument about proof is taken here.
 
 [^6]: Aristotle, *Metaphysics* IV.4, 1006a11–28; ἀναιρῶν γὰρ λόγον ὑπομένει λόγον (anairōn gar logon hypomenei logon)—1006a26; our translation.
+
+[^7]: Aristotle, *Sophistical Refutations*, chs. 5 and 30.
