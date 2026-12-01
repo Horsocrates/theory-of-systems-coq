@@ -1,0 +1,11 @@
+@@FILE Library/Branches/Mathematics/Volume/08 Ordinary Differential Equations/05 Exponential Linear Equations Applications.md
+@@OLD
+(price dynamics, directory `stdlib/trading/`)
+@@NEW
+(price dynamics, directory `process/`)
+@@END
+@@OLD
+in `PriceDynamicsODE.v` (`stdlib/trading/`)
+@@NEW
+in `PriceDynamicsODE.v` (`process/`)
+@@END

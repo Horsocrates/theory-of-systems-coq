@@ -92,7 +92,7 @@ Part VIII solved ordinary equations: evolution in time. The next step is partial
 
 ---
 
-[^1]: The supporting files are `ProcessODEExamples.v` (the exponential `exp_rhs`, decay `decay_rhs`, the linear case), `ProcessExpProcess.v` (the $e$-process, batch C), `ProcessODESystem.v` (systems and the oscillator, batch A), and `PriceDynamicsODE.v` (price dynamics, directory `stdlib/trading/`). The new files have 0 axioms (`Print Assumptions`).
+[^1]: The supporting files are `ProcessODEExamples.v` (the exponential `exp_rhs`, decay `decay_rhs`, the linear case), `ProcessExpProcess.v` (the $e$-process, batch C), `ProcessODESystem.v` (systems and the oscillator, batch A), and `PriceDynamicsODE.v` (price dynamics, directory `process/`). The new files have 0 axioms (`Print Assumptions`).
 [^2]: `exp_rhs`${}= \lambda y. y$ and `exp_euler` in `ProcessODEExamples.v`: `exp_euler_succ` gives $y_{n+1}=(1+h)y_n$. `exp_rhs_lipschitz`: the Lipschitz constant $1$.
 [^3]: `exp_euler_is_gronwall` in `ProcessODEExamples.v`: `exp_euler y0 h n == gronwall_iterate 1 0 h y0 n`. The exponential is Grönwall with $\alpha=1$, $\beta=0$.
 [^4]: `exp1_process`, `exp1_is_euler` (the identity “$e$-process ${}={}$ Euler trajectory for $y'=y$ at $t=1$”), `exp1_lower` ($\ge 2$ for all $N$, Bernoulli) in `ProcessExpProcess.v`, 0 axioms.
@@ -101,7 +101,7 @@ Part VIII solved ordinary equations: evolution in time. The next step is partial
 [^7]: `sys_euler` in `ProcessODESystem.v` (batch A): the vector Euler method for the system $y'=f_1$, $v'=f_2$; the laws of the step are `sys_euler_fst_S`, `sys_euler_snd_S`. 0 axioms.
 [^8]: `order2_euler` in `ProcessODESystem.v`; `order2_position_step`: in the reduced system the position grows by $h\cdot v$, that is, the equation $y'=v$ holds. 0 axioms.
 [^9]: `sho_euler` (the oscillator $y''=-y$) in `ProcessODESystem.v`: `sho_energy2` ($E_2 = 10201/10000$) and `sho_energy_drifts` ($1 < E_2$). The exact conservation of energy is a role-limit; the drift on the grid is an exact rational fact.
-[^10]: `price_step`${}= \lambda p f. p+f$ and `price_trajectory` in `PriceDynamicsODE.v` (`stdlib/trading/`). This is an Euler step with an external inflow, a special case of the right-hand side $f(t, p)$.
+[^10]: `price_step`${}= \lambda p f. p+f$ and `price_trajectory` in `PriceDynamicsODE.v` (`process/`). This is an Euler step with an external inflow, a special case of the right-hand side $f(t, p)$.
 [^11]: `traj_final` in `PriceDynamicsODE.v`: `price_trajectory p0_ex forces_ex == 203#2`; the intermediate steps are `traj_step1`–`traj_step4`. Exact arithmetic over ℚ.
 
 ---
