@@ -5,8 +5,8 @@ aliases:
   - Perception
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Домены/1. Распознавание.md"
-sourceBlob: 5c336dbb375f9fcd7898150753f8735bbc8f5a02
-translated: 2026-10-17
+sourceBlob: 7423caa6422a8b78d32ede705274dbfb34f282cd
+translated: 2026-12-01
 status: draft
 ---
 Recognition is the first of the six [[Domains|domains]] of reasoning, the point of entry of information: in it, what is gets fixed. Here: how perception, attention, and the filter are arranged, why errors of recognition are invisible from within, and what discipline makes them at least partly visible.

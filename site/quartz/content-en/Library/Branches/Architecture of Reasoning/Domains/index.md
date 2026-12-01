@@ -4,21 +4,21 @@ aliases:
   - Domains of Reasoning
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Домены/index.md"
-sourceBlob: 2469cf62ad16ed5635fd5eaac1f642caa5962f66
-translated: 2026-10-17
+sourceBlob: 98df9316c652f61fbed5049e33e50edc228b45e1
+translated: 2026-12-01
 status: draft
 ---
-The domains are the six regions of the work of thought of which reasoning is composed. Here: what a domain is, how the domains depend on one another, which laws stand behind their principles, and when a domain has been passed. Movement through the domains as a whole—free transitions under an order of dependence, eight forms of order failure, returns, diagnosis from end to beginning—is treated on the branch index: [[Architecture of Reasoning#Movement through the Domains|“Movement through the Domains.”]]
+The domains are the six regions of the work of thought of which reasoning is composed. Here: what a domain is, how the domains depend on one another, which laws stand behind their principles, and when a domain has been passed. Movement through the domains as a whole—free transitions under an order of dependence, eight forms of order failure, returns, diagnosis from end to beginning—is treated in the branch overview: [[Architecture of Reasoning#Movement through the Domains|“Movement through the Domains.”]]
 
 ## Etymology
 
-**Domain** ← Fr. *domaine* “estate” ← Lat. *dominium* “ownership, property” ← *dominus* “master” ← *domus* “house.” The axis of meaning is **holding**: a domain is a region held by a distinct kind of work. The word was chosen instead of “stage”: a stage is a temporal notion, a domain a logical one; the domains describe *what* must be done, not *when*.
+**Domain** ← Fr. *domaine* “estate” ← Lat. *dominium* “ownership, property” ← *dominus* “master” ← *domus* “house.”[^1] The axis of meaning is **holding**: a domain is a region held by a distinct kind of work. The word was chosen instead of “stage”: a stage is a temporal notion, a domain a logical one; the domains describe *what* must be done, not *when*.
 
 ## Definition
 
-**A domain of reasoning is a region of homogeneous work of thought with its own function and its own principle.** To [[1 Recognition|recognize]], to [[2 Clarification|clarify]], to [[3 Framework Selection|select a framework]], to [[4 Comparison|compare]], to [[5 Inference|infer]], to [[6 Reflection|look back]]—six different functions, six distinct kinds of work; in the system of reasoning the domains are its roles ([[Architecture of Reasoning#Reasoning as a System|“Reasoning as a System”]]). The domains are always at thought’s disposal: as a craftsman possesses the whole set of tools even when working with one, so thought always has all six at hand—a domain is neither opened nor closed; in it one either works or does not.
+**A domain of reasoning is a region of homogeneous work of thought with its own function and its own principle.** To [[1 Recognition|recognize]], to [[2 Clarification|clarify]], to [[3 Framework Selection|select a framework]], to [[4 Comparison|compare]], to [[5 Inference|infer]], to [[6 Reflection|look back]]—six different functions, six distinct kinds of work; in the system of reasoning these functions are its roles, and the domains themselves are its elements: each domain, itself a system, performs its function ([[Architecture of Reasoning#Reasoning as a System|“Reasoning as a System”]]). The domains are always at thought’s disposal: as a craftsman possesses the whole set of tools even when working with one, so thought always has all six at hand—a domain is neither opened nor closed; in it one either works or does not.
 
-**What is ordered is dependence:** the work of each domain rests on the material obtained by the preceding ones—and the horizontal of the [[Order|Law of Order]] consists in this dependence. From the dependence follows the natural path—recognition, clarification, framework, comparison, inference, reflection; this is the order of grounds.
+**What is ordered is dependence:** the work of each domain rests on the material obtained by the preceding ones—and the horizontal of the [[Order|Law of Order]] consists in this dependence. From the dependence follows the natural path—recognition, clarification, framework, comparison, inference, reflection; this is the order of grounds. On the puzzle of the five objects this path is walked step by step ([[Prologue|“Prologue”]]).
 
 **The necessity of the sequence is logical, not psychological.** One cannot compare what has not been recognized, infer from what has not been compared, examine a conclusion that does not yet exist—this is impossible by its very sense, like “a roof without walls.” Reflection as a process requires a path already passed; as a position of observation it is present at all domains.
 
@@ -36,7 +36,7 @@ A domain can be passed badly—recognized through a projection, clarified insuff
 
 4. **[[4 Comparison|Comparison]]—*how does this relate to that?*** The revealing of relations through a single criterion: comparison discovers relations rather than creating them; an apple and a pear are comparable by sweetness, an apple and justice are incomparable: there is no measure applicable to both. **The nodal domain—all three principles at once**: Presence (only attributes that are there), Objectivity (a single criterion without exceptions), the Root (the ground of the measure itself); violate any of them, and comparison is either impossible or unreliable.
 
-5. **[[5 Inference|Inference]]—*what follows from this?*** The extraction of a consequence from established grounds: the material of inference is the processed result of the four preceding domains. Where grounds are lacking, the honest move is to withhold. **The Principle of Rationalism**: a conclusion must be *earned* by the preceding work—a conclusion beyond the grounds is speculation; confidence is formulated according to the strength of the grounds.
+5. **[[5 Inference|Inference]]—*what follows from this?*** The extraction of a consequence from established grounds: the material of inference is the processed result of the four preceding domains. Where the grounds are lacking, or the strength to designate the conclusion, the honest move is to withhold, naming the lack. **The Principle of Rationalism**: a conclusion must be *earned* by the preceding work—a conclusion beyond the grounds is speculation; confidence is formulated according to the strength of the grounds.
 
 6. **[[6 Reflection|Reflection]]—*how did I reason about this?*** The comprehension of the reasoning that has been passed and of its limits—a rise to the level of observation above the slice: the first five domains look at the object, reflection at the reasoning itself. Three nested layers: on the object (is the result right), on the process (how I came to it), on oneself (what in me led the reasoning); returns to the domains already passed are the norm. Its role is special: the position of observation above the slice, present at all domains; as a process it is a new pass of the same domains over the records of the path: a domain by its place in the path, a recursion by its mechanism. **The Principle of Limitation**: every answer has a range of application, assumptions, and new questions.
 
@@ -65,22 +65,24 @@ The domains work because they track the structure of reality itself: it is *give
 
 ## In Ethics
 
-Passing through the domains is a matter of honesty. Rationalization—picking grounds to fit a ready conclusion—is reverse movement: it passes off untruth as truth; refusing reflection is refusing to acknowledge the limits of one’s own confidence. The *Challenger* disaster: the knowledge was there, the comparison was made incompletely, and still the engineers drew a limit for the launch; management rejected this conclusion, and the engineers were required to prove that the launch was dangerous—it was reflection that was rejected (the case is on the page [[4 Comparison#Fallacies of the Domain of Comparison|“Comparison”]]).[^1] “Nature cannot be fooled” (Feynman).[^2] The order of reasoning is an ethical demand ([[Order#In Ethics|“Order,” “In Ethics”]]).
+Passing through the domains is a matter of honesty. Rationalization—picking grounds to fit a ready conclusion—is reverse movement: it passes off untruth as truth; refusing reflection is refusing to acknowledge the limits of one’s own confidence. The *Challenger* disaster: the knowledge was there, the comparison was made incompletely, and still the engineers drew a limit for the launch; management rejected this conclusion, and the engineers were required to prove that the launch was dangerous—it was reflection that was rejected (the case is on the page [[4 Comparison#Fallacies of the Domain of Comparison|“Comparison”]]).[^2] “Nature cannot be fooled” (Feynman).[^3] The order of reasoning is a demand of both logic and ethics ([[Order#In Ethics|“Order,” “In Ethics”]]).
 
 ## Summary
 
-1. **A domain of reasoning is a region of homogeneous work of thought with its own function and its own principle;** in the system of reasoning the domains are roles.
+1. **A domain of reasoning is a region of homogeneous work of thought with its own function and its own principle;** in the system of reasoning the roles are the six functions, and the elements are the domains themselves.
 2. **What is ordered is dependence:** each domain works on the material of the preceding ones; the logical sequence is rigid, the temporal one flexible.
 3. **Six domains**—recognition, clarification, framework selection, comparison, inference, reflection; each has a guiding question, a principle, a grounding law, and a ground for transition.
 4. **The principles are derived from the laws of logic;** a domain has been passed when there is a sufficient reason for moving on to the next one.
 5. **The cycle of the domains is the path of a question in miniature:** construction, choice, ascertainment; a decision of the will enters once—as the framework.
 6. **The domains track the structure of reality:** it is given, determinate, many-sided, connected, necessary, inexhaustible.
-7. **Passing through the domains is a matter of honesty:** the order of reasoning is an ethical demand.
+7. **Passing through the domains is a matter of honesty:** the order of reasoning is a demand of both logic and ethics.
 
 ---
 
 Navigation: ← [[Question]] · [[1 Recognition|Recognition]] →
 
-[^1]: Report of the Presidential Commission on the Space Shuttle Challenger Accident. Washington, D.C., 1986. Vol. 1, ch. V–VI.
+[^1]: Trésor de la langue française informatisé, entry “domaine”: a borrowing from Late Latin *dominium* (from *dominus*); on another, less probable account, from the Old French adjective *demaine*, from Latin *dominicus*.
 
-[^2]: Feynman, R. P. “Personal Observations on Reliability of Shuttle.” In *Report of the Presidential Commission…*, vol. 2, app. F: “For a successful technology, reality must take precedence over public relations, for nature cannot be fooled.”
+[^2]: Report of the Presidential Commission on the Space Shuttle Challenger Accident. Washington, D.C., 1986. Vol. 1, ch. V–VI.
+
+[^3]: Feynman, R. P. “Personal Observations on Reliability of Shuttle.” In *Report of the Presidential Commission…*, vol. 2, app. F: “For a successful technology, reality must take precedence over public relations, for nature cannot be fooled.”
