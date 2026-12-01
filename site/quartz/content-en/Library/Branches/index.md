@@ -2,19 +2,19 @@
 title: Branches
 lang: en
 translationOf: "Библиотека/Направления/index.md"
-sourceBlob: 816cc7d887bdc125e4ccbac6ab2baec89d3ef733
-translated: 2026-10-20
+sourceBlob: d7865f06df61491bc9be9fbf4aa743098dbff7d2
+translated: 2026-12-01
 status: draft
 ---
-Eight entrances to one building—the [[Library]]; the theses of the entrances are set out there. The order of the entrances is the order of derivation:
+Eight branches of the [[Library]], unfolding from one common ground—[[Logic]]; the theses of the branches are set out on the [[Library]] page:
 
 - [[Logic]]
 - [[Metaphysics]]
 - [[Theory of Systems]]
 - [[Epistemology]]
+- [[Architecture of Reasoning]]
 - [[Ethics]]
 - [[Social Systems]] (in development)
-- [[Architecture of Reasoning]]
 - [[Mathematics]]
 
 ---
