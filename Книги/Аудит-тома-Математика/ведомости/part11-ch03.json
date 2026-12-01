@@ -1,0 +1,556 @@
+{
+ "batch": "audit-part-11",
+ "chapter": "11 Алгебра, поля, Галуа/03 Конструктивность как достижимость степенью 2; греческие невозможности.md",
+ "checked": "2026-11-23",
+ "auto": true,
+ "records": [
+  {
+   "line": 37,
+   "theorem": null,
+   "file": null,
+   "claim": "Это классический критерий Гаусса–Ванцеля; ToS читает его как определение *роли*: «конструктивно» значит «достижимо ярусом $2^k$».[^1]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Критерий подан как классический и как чтение; сноска 1 и раздел «Честные границы» прямо говорят, что общей теоремой он не формализован. С шага 3 Части XI в src есть башня квадратичных расширений над ℚ (QuadTower, QuadraticTower.v:212) и теорема о кубических уравнениях в ней; определения построимого числа и степени расширения как размерности в общем виде нет."
+  },
+  {
+   "line": 165,
+   "theorem": null,
+   "file": null,
+   "claim": "Полный критерий Гаусса–Ванцеля (конструктивно $\\Leftrightarrow$ степень есть $2^k$, через башню квадратичных расширений) в репозитории как общая теорема не формализован: не формализована его геометрическая половина — что построение циркулем и линейкой остаётся в такой башне.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): сноска уточнена. Верно: слова constructib в src встречаются только в комментариях; определения построимого числа и утверждения о том, что построение остаётся в квадратичной башне, нет."
+  },
+  {
+   "line": 41,
+   "theorem": "pentagon_in_Qsqrt5",
+   "file": "src/stdlib/ConstructiblePolygons.v",
+   "claim": "Положительная сторона: правильный *пятиугольник* строится. Нужная величина — $2\\cos72^\\circ=\\tfrac{\\sqrt5-1}{2}$ — лежит в $ℚ[\\sqrt5]$, то есть на ярусе 2, достижимом одним квадратичным шагом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "pentagon_in_Qsqrt5 (:82): пара g5 = (−1/2, 1/2) в арифметике пар a + b√5 удовлетворяет x² + x − 1 = 0 (вычисление vm_compute); pentagon_eq_half (:87): 2·g5 + 1 = √5. Построение циркулем и равенство 2cos72° = (√5−1)/2 предметом файла не являются (косинуса и построений в формализации нет); страница называет формализованным именно «пентагон в ℚ[√5]» (стр. 126)."
+  },
+  {
+   "line": 43,
+   "theorem": "pentagon_no_rational",
+   "file": "src/stdlib/ConstructiblePolygons.v",
+   "claim": "Она не рациональна (требует $\\sqrt5$), но и не выше яруса 2.[^2]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "pentagon_no_rational (:93): ~ (exists q : Q, q * q + q - 1 == 0), через sqrt5_not_in_Q (analysis/Sqrt5Irrational.v:161). «Не выше яруса 2» — pentagon_in_Qsqrt5. Closed under the global context."
+  },
+  {
+   "line": 166,
+   "theorem": "pentagon_in_Qsqrt5",
+   "file": "src/stdlib/ConstructiblePolygons.v",
+   "claim": "`stdlib/ConstructiblePolygons.v`: $ℚ[\\sqrt5]$ моделируется парами, `pentagon_in_Qsqrt5` помещает пентагонную величину в $ℚ[\\sqrt5]$, а `pentagon_no_rational` ($\\lnot\\exists q\\inℚ,\\ q^2+q-1=0$) показывает, что рационально она недостижима — нужен ровно ярус 2.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "RQ := (Q * Q) (:59) с действиями radd, rmul (умножение по правилу (√5)² = 5), rneg и покомпонентным равенством req; законов поля для пар в файле нет. Lemma pentagon_in_Qsqrt5 : req (radd (radd (rsq g5) g5) (rneg r1)) r0 — проверка одной пары g5 = (−1/2, 1/2). Что g5 имеет «порядок 5» в смысле последовательности следов, проверено в Check.v, §1."
+  },
+  {
+   "line": 166,
+   "theorem": "pentagon_no_rational",
+   "file": "src/stdlib/ConstructiblePolygons.v",
+   "claim": "`stdlib/ConstructiblePolygons.v`: $ℚ[\\sqrt5]$ моделируется парами, `pentagon_in_Qsqrt5` помещает пентагонную величину в $ℚ[\\sqrt5]$, а `pentagon_no_rational` ($\\lnot\\exists q\\inℚ,\\ q^2+q-1=0$) показывает, что рационально она недостижима — нужен ровно ярус 2.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формула страницы совпадает с утверждением: Theorem pentagon_no_rational : ~ (exists q : Q, q * q + q - 1 == 0) (:93). Closed under the global context."
+  },
+  {
+   "line": 56,
+   "theorem": "no_cbrt2_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Его не достаёт ни один квадратичный шаг: доказано, что числа с кубом $2$ нет ни на одном этаже никакой квадратичной башни над $ℚ$.[^3]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): страница отставала в скромную сторону — доказан был один этаж, теперь всякая башня. no_cbrt2_in_quadratic_tower (QuadraticTower.v:265): forall F iota, QuadTower F iota -> forall x : fld_car F, ~ fld_eq F (fld_mul F x (fld_mul F x x)) (iota 2). Из cubic_no_root_in_tower (:241) и cbrt2_from_test (IrreducibilityQ.v:334). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 57,
+   "theorem": "no_cbrt2_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Любая построимая величина имеет над $ℚ$ степень, делящую некоторую степень двойки $2^n$; степень $3$ такой быть не может — значит $\\sqrt[3]2$ вне любой квадратичной башни. Куб не удваивается.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): вывод «∛2 вне любой квадратичной башни» — теорема: no_cbrt2_in_quadratic_tower (QuadraticTower.v:265): forall F iota, QuadTower F iota -> forall x : fld_car F, ~ fld_eq F (fld_mul F x (fld_mul F x x)) (iota 2). Из cubic_no_root_in_tower (:241) и cbrt2_from_test (IrreducibilityQ.v:334). Closed under the global context. Получена спуском корня на этаж ниже; классический довод фразы — через степени («степень построимой величины делит 2ⁿ») — не формализован, и сноска 3 это говорит («без закона умножения степеней»). «Куб не удваивается» — геометрическое чтение: Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог».",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 167,
+   "theorem": "cbrt2_not_in_Qsqrt2",
+   "file": "src/stdlib/CubicRoleLimit.v",
+   "claim": "`no_cbrt2_in_quadratic_tower` (`algebra/QuadraticTower.v`): ни на одном этаже никакой башни квадратичных расширений над $ℚ$ нет числа с кубом $2$; первый этаж — `cbrt2_not_in_Qsqrt2` (`stdlib/CubicRoleLimit.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Первый этаж»: Theorem cbrt2_not_in_Qsqrt2 : ~ (exists x : RQ, req (rcube x) (2, 0)) (CubicRoleLimit.v:211) — первый этаж; из теоремы о башне он получается как cbrt2_first_floor (QuadraticTower.v:418). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 167,
+   "theorem": "cbrt2_rung_three",
+   "file": "src/algebra/FieldCbrt2.v",
+   "claim": "Ярус 3 числа $\\sqrt[3]2$ — `cbrt2_rung_three` (`algebra/FieldCbrt2.v`), неприводимость $x^3-2$ — `cbrt2_poly_irreducible` (`algebra/IrreducibilityQ.v`), см. 11.2.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): вместо леммы о длине списка (ext_degree_cbrt2_is_3, FieldExtension.v:161) — поле. cbrt2_rung_three (FieldCbrt2.v:390) — конъюнкция: всякий ненулевой элемент Cbrt обратим; t·t·t = 2, и нет рационального r с r·r·r = 2; 1, t, t² порождают Cbrt над ℚ и линейно независимы; cbrt2_poly неприводим, степени 3; многочлен степени не выше второй с рациональными коэффициентами обращается в нуль в t, только если он нулевой. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 63,
+   "theorem": "trisection_no_rational",
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "Этот кубик *не имеет рационального корня*; а кубик без рационального корня неприводим над $ℚ$, так что $2\\cos20^\\circ$ — ярус 3, вне квадратичной башни.[^4]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Первая часть — trisection_no_rational (:91). «Кубик без рационального корня неприводим» — cubic_irreducible_iff_no_root (IrreducibilityQ.v:224); «вне квадратичной башни» — no_trisection_root_in_quadratic_tower (QuadraticTower.v:283); отдельные записи к той же фразе. Что 2cos 20° есть корень этого уравнения — вне формализации (сноска 4)."
+  },
+  {
+   "line": 168,
+   "theorem": "trisection_no_rational",
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "`trisection_no_rational` (`stdlib/AngleTrisection.v`): $\\lnot\\exists q\\inℚ,\\ q^3=3q+1$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формула страницы совпадает с утверждением: Theorem trisection_no_rational : ~ (exists q : Q, q * q * q == 3 * q + 1) (:91). Closed under the global context."
+  },
+  {
+   "line": 168,
+   "theorem": "cubic_irreducible_iff_no_root",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "claim": "Кубик без рационального корня неприводим (`cubic_irreducible_iff_no_root`, см. 11.2) и не имеет корня ни на одном этаже квадратичной башни над $ℚ$ (`no_trisection_root_in_quadratic_tower`, `algebra/QuadraticTower.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): связка была доводом теории; теперь обе её части — теоремы. cubic_irreducible_iff_no_root (IrreducibilityQ.v:224): forall c0 c1 c2 c3, ~ c3 == 0 -> (irreducible_Q [c0; c1; c2; c3] <-> forall x, ~ is_root [c0; c1; c2; c3] x). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 68,
+   "theorem": "heptagon_no_rational",
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "Он требует $2\\cos\\tfrac{2\\pi}{7}$ — корня кубического уравнения $q^3=-q^2+2q+1$, снова *без рационального корня*, снова ярус 3.[^5]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Без рационального корня» — heptagon_no_rational (:139). «Ярус 3»: кубик без рационального корня неприводим (cubic_irreducible_iff_no_root, IrreducibilityQ.v:224) и не имеет корня ни на одном этаже квадратичной башни (no_heptagon_root_in_quadratic_tower, QuadraticTower.v:308; отдельная запись). Что 2cos(2π/7) есть корень этого кубика, предметом формализации не является (косинуса в ней нет); «Честные границы» главы это говорят."
+  },
+  {
+   "line": 169,
+   "theorem": "heptagon_no_rational",
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "`heptagon_no_rational` (`stdlib/AngleTrisection.v`): $\\lnot\\exists q\\inℚ,\\ q^3=-q^2+2q+1$; корня нет и ни на одном этаже квадратичной башни над $ℚ$ (`no_heptagon_root_in_quadratic_tower`, `algebra/QuadraticTower.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формула страницы совпадает с утверждением: Theorem heptagon_no_rational : ~ (exists q : Q, q * q * q == - (q * q) + 2 * q + 1) (:139). Closed under the global context."
+  },
+  {
+   "line": 71,
+   "theorem": "greek_impossibilities",
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "Единый диагноз[^6]: все три — попытки закрыть *кубический* процесс *квадратичными* средствами. Невозможность здесь — не «греки чего-то не нашли», а *теорема о ярусе*: ярус 3 структурно недостижим квадратичной башней.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "За сноской 6 — две теоремы: greek_impossibilities (:161) — у трёх кубиков нет рационального корня; greek_cubics_no_root_in_tower (QuadraticTower.v:334) — нет корня ни на одном этаже никакой квадратичной башни над ℚ (отдельная запись). Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог»."
+  },
+  {
+   "line": 170,
+   "theorem": "greek_impossibilities",
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "`greek_impossibilities` (`stdlib/AngleTrisection.v`) — синтез: у трёх кубиков нет рационального корня; `greek_cubics_no_root_in_tower` (`algebra/QuadraticTower.v`) — у них нет корня ни на одном этаже никакой квадратичной башни над $ℚ$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem greek_impossibilities (:161): ~ (exists r : Q, r * r * r == 2) /\\ ~ (exists q : Q, q * q * q == 3 * q + 1) /\\ ~ (exists q : Q, q * q * q == - (q * q) + 2 * q + 1); доказательство — три готовые теоремы (cbrt2_irrational из CubicRoleLimit.v, trisection_no_rational, heptagon_no_rational). Описание страницы точное. Closed under the global context."
+  },
+  {
+   "line": 73,
+   "theorem": "coprime_div_cube_unit",
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "Тот самый рациональный корневой тест из 11.2 здесь работает геометрическим запретом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Расхождением не записано (на формализацию фраза не ссылается), но по исходнику иначе: тест 11.2 (algebra/RationalRootTest.v, nth_root_integer_or_irrational) — о корне n-й степени из целого; кубики трисекции и семиугольника не этого вида и доказаны отдельно — леммой coprime_div_cube_unit (:50) с tri_Z и hept_Z, а ∛2 — спуском (CubicRoleLimit.v); RationalRootTest.v этими файлами не подключается. Заметки, сомнительное место 1; общий тест для кубика — Check.v, §5."
+  },
+  {
+   "line": 85,
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "Значит $2\\cos\\tfrac{2\\pi}{n}\\inℤ$, что выполнено лишь при $n\\in\\{1,2,3,4,6\\}$.[^7]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 4, слово автора) (формализацией; текст фразы не менялся): вывод «лишь при n ∈ {1, 2, 3, 4, 6}» — теорема в матричном чтении: integer_matrix_orders_exactly (CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6). Посылки об определителе нет: конечный порядок вынуждает определитель ±1 (finite_order_det, :610); при определителе −1 квадрат матрицы единичен и порядок равен 2 (det_minus_one_order, :659). Closed under the global context. Матрица — запись M2Z из четырёх целых чисел (CrystallographicOrders.v:301), произведение M_mul (:304), степень M_pow (:307), след M_tr (:309), определитель M_det (:310). Порядок: M_order A n := 1 <= n /\\ M_pow A n = M_id /\\ forall k, 1 <= k -> k < n -> M_pow A k <> M_id (:511) — первый номер, на котором степень равна единичной матрице. Матричное чтение: «симметрия решётки» читается как целочисленная матрица 2×2 (запись симметрии в базисе решётки). Что симметрия плоской решётки в её базисе есть целочисленная матрица и что след поворота порядка n равен 2cos(2π/n), в формализации отсутствует (решётки как объекта и косинуса в src нет) — страница говорит это в сноске 7 и в «Честных границах» главы XI.3.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 171,
+   "theorem": "crystallographic_restriction",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`stdlib/CrystallographicRestriction.v`: `crystallographic_restriction` (рациональный след, возвращающийся к $2$, есть целое из $\\{-2,-1,0,1,2\\}$) и `realizable_orders` (значения $2,-2,-1,0,1$ возвращаются на шагах $1,2,3,4,6$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 4, слово автора): слова о теореме заменены точными. Theorem crystallographic_restriction (CrystallographicRestriction.v:196): forall (x : Q) (s t : Z), inject_Z s == x * inject_Z t -> Z.gcd s t = 1 -> 0 < t -> -2 <= x -> x <= 2 -> (exists n, 1 <= n /\\ tau x n == 2) -> x == -2 \\/ x == -1 \\/ x == 0 \\/ x == 1 \\/ x == 2. Та же теорема без посылок о несократимой записи и о границах — closing_trace_values (CrystallographicOrders.v:158; границы следуют из возврата: tau_closing_bound, :143). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 171,
+   "theorem": "realizable_orders",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`stdlib/CrystallographicRestriction.v`: `crystallographic_restriction` (рациональный след, возвращающийся к $2$, есть целое из $\\{-2,-1,0,1,2\\}$) и `realizable_orders` (значения $2,-2,-1,0,1$ возвращаются на шагах $1,2,3,4,6$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 4, слово автора): «ровно {1,2,3,4,6}» заменено точными словами. Theorem realizable_orders (CrystallographicRestriction.v:129): tau 2 1 == 2 /\\ tau (-2) 2 == 2 /\\ tau (-1) 3 == 2 /\\ tau 0 4 == 2 /\\ tau 1 6 == 2 — пять вычислений о возврате. Что названные шаги суть первые и что других порядков нет — trace_orders_exactly (CrystallographicOrders.v:239): рациональный след порядка n существует тогда и только тогда, когда n — одно из 1, 2, 3, 4, 6. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 89,
+   "theorem": "no_rational_order5",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "Для порядка $5$ величина $2\\cos72^\\circ=\\tfrac{\\sqrt5-1}{2}$ *иррациональна* (золотая), а потому следом целочисленной матрицы быть не может.[^8]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_order5 : ~ (exists x : Q, tau x 5 == 2 /\\ ~ (x == 2)) (:117): рационального x, отличного от 2, с возвратом последовательности tau на пятом шаге нет. С шага 4 Части XI: целочисленной матрицы порядка 5 нет (no_integer_matrix_of_order_5, CrystallographicOrders.v:689), а в ℚ[√5] величина (√5 − 1)/2 имеет порядок следа ровно 5 (golden_trace_order_5, :283; отдельная запись). Что эта величина есть 2cos 72°, предметом формализации не является (косинуса в ней нет). Closed under the global context."
+  },
+  {
+   "line": 172,
+   "theorem": "order5_forces_golden",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`order5_forces_golden` и `no_rational_order5` (`stdlib/CrystallographicRestriction.v`): порядок $5$ вынуждает золотую (иррациональную) величину следа.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma order5_forces_golden : forall x : Q, tau x 5 == 2 -> ~ (x == 2) -> x*x + x - 1 == 0 (:89), через tau5_closed и разложение τ5 − 2 = (x − 2)(x² + x − 1)². Лемма стоит над ℚ, где её посылка не выполняется ни для одного x (это и утверждает no_rational_order5); она служит шагом опровержения, и страница подаёт обе вместе. В ℚ[√5] возврат на пятом шаге есть — golden_trace_order_5 (CrystallographicOrders.v:283; отдельная запись к продолжению сноски). Closed under the global context."
+  },
+  {
+   "line": 172,
+   "theorem": "no_rational_order5",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`order5_forces_golden` и `no_rational_order5` (`stdlib/CrystallographicRestriction.v`): порядок $5$ вынуждает золотую (иррациональную) величину следа.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_order5 : ~ (exists x : Q, tau x 5 == 2 /\\ ~ (x == 2)) (:117), из order5_forces_golden и no_rational_golden (:105, ~ (exists x : Q, x*x + x - 1 == 0)). Closed under the global context."
+  },
+  {
+   "line": 93,
+   "theorem": "pentagon_no_rational",
+   "file": "src/stdlib/ConstructiblePolygons.v",
+   "claim": "Один и тот же алгебраический факт — одна геометрия его пускает, другая запрещает, смотря какое правило-критерий приложено (степень-двойки против целого следа).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В формализации это буквально одно утверждение, доказанное дважды: pentagon_no_rational (ConstructiblePolygons.v:93) и no_rational_golden (CrystallographicRestriction.v:105) — оба ~ (exists q : Q, q * q + q - 1 == 0), оба из иррациональности √5 (analysis/Sqrt5Irrational.v). Одноимённая no_rational_golden в GoldenFibonacci.v:137 — о другом многочлене (q² = q + 1). С шага 4 Части XI обе стороны стоят и в общих теоремах: «пускает» — pentagon_root_on_first_floor (algebra/QuadraticTower.v:401), «запрещает» — no_integer_matrix_of_order_5 (stdlib/CrystallographicOrders.v:689); «целый след» — след записи M2Z есть целое число по определению (M_tr, :309)."
+  },
+  {
+   "line": 124,
+   "theorem": null,
+   "file": null,
+   "claim": "Полный критерий Гаусса–Ванцеля (конструктивно $\\Leftrightarrow$ $2^k$) и теория построений в общем виде здесь не формализованы",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Верно: определения построимого числа и общей теоремы о построениях в src нет. Оговорка стоит честно; с шага 3 Части XI следующие фразы раздела называют, какая половина формализована (алгебраическая, QuadraticTower.v) и какая нет (геометрическая)."
+  },
+  {
+   "line": 125,
+   "theorem": "greek_cubics_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Формализована алгебраическая половина: три кубических уравнения не имеют корня ни на одном этаже никакой квадратичной башни над $ℚ$, а пятиугольное уравнение имеет корень на первом этаже $ℚ[\\sqrt5]$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): перечень заменён точным. greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 130,
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "Формализовано также кристаллографическое ограничение — как теорема о целочисленных матрицах $2\\times2$: порядок такой матрицы есть ровно один из $1,2,3,4,6$;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 4, слово автора): названо, что именно формализовано. integer_matrix_orders_exactly (CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6). Посылки об определителе нет: конечный порядок вынуждает определитель ±1 (finite_order_det, :610); при определителе −1 квадрат матрицы единичен и порядок равен 2 (det_minus_one_order, :659). Closed under the global context. Матрица — запись M2Z из четырёх целых чисел (CrystallographicOrders.v:301), произведение M_mul (:304), степень M_pow (:307), след M_tr (:309), определитель M_det (:310). Порядок: M_order A n := 1 <= n /\\ M_pow A n = M_id /\\ forall k, 1 <= k -> k < n -> M_pow A k <> M_id (:511) — первый номер, на котором степень равна единичной матрице.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 144,
+   "theorem": "greek_cubics_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Греческие невозможности оказались не нерешёнными задачами, а *теоремами о ярусе* — прямым следствием рационального корневого теста из 11.2.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): алгебраическая половина «теорем о ярусе» — greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог». О словах «прямым следствием рационального корневого теста из 11.2»: тест даёт отсутствие рационального корня, теорема о башне — остальное; о самих словах «тест из 11.2» — запись к стр. 73 и заметки, сомнительное место 1.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 63,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Кубик без рационального корня неприводим над ℚ»: cubic_irreducible_iff_no_root (IrreducibilityQ.v:224): forall c0 c1 c2 c3, ~ c3 == 0 -> (irreducible_Q [c0; c1; c2; c3] <-> forall x, ~ is_root [c0; c1; c2; c3] x). Closed under the global context.",
+   "theorem": "cubic_irreducible_iff_no_root",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Этот кубик *не имеет рационального корня*; а кубик без рационального корня неприводим над $ℚ$, так что $2\\cos20^\\circ$ — ярус 3, вне квадратичной башни.[^4]"
+  },
+  {
+   "line": 63,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Вне квадратичной башни» — для корней уравнения q³ = 3q + 1: no_trisection_root_in_quadratic_tower (QuadraticTower.v:283): forall F iota, QuadTower F iota -> forall x, ~ x·x·x = 3·x + 1 на этаже F (в записи fld_eq, fld_mul, fld_add; коэффициенты — образы iota 3, iota 1). Из cubic_no_root_in_tower (:241) и trisection_no_rational (stdlib/AngleTrisection.v:91). Closed under the global context. Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог».",
+   "theorem": "no_trisection_root_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Этот кубик *не имеет рационального корня*; а кубик без рационального корня неприводим над $ℚ$, так что $2\\cos20^\\circ$ — ярус 3, вне квадратичной башни.[^4]"
+  },
+  {
+   "line": 68,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_heptagon_root_in_quadratic_tower (QuadraticTower.v:308): forall F iota, QuadTower F iota -> forall x, ~ x·x·x + x·x = 2·x + 1 на этаже F. Из cubic_no_root_in_tower (:241) и heptagon_no_rational (stdlib/AngleTrisection.v:139). Closed under the global context. Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог».",
+   "theorem": "no_heptagon_root_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Он требует $2\\cos\\tfrac{2\\pi}{7}$ — корня кубического уравнения $q^3=-q^2+2q+1$, снова *без рационального корня*, снова ярус 3.[^5]"
+  },
+  {
+   "line": 71,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Ярус 3 структурно недостижим квадратичной башней» — для трёх названных уравнений: greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог».",
+   "theorem": "greek_cubics_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Единый диагноз[^6]: все три — попытки закрыть *кубический* процесс *квадратичными* средствами. Невозможность здесь — не «греки чего-то не нашли», а *теорема о ярусе*: ярус 3 структурно недостижим квадратичной башней."
+  },
+  {
+   "line": 125,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Пятиугольное уравнение имеет корень на первом этаже ℚ[√5]»: pentagon_root_on_first_floor (QuadraticTower.v:401): exists F iota, QuadTower F iota /\\ exists x : fld_car F, fld_eq F (fld_add F (fld_mul F x x) x) (iota 1) — этаж Qsqrt5_field (:396), x = −1/2 + (1/2)√5; pentagon_no_rational_root (:410): forall q : Q, ~ q * q + q == 1. Closed under the global context.",
+   "theorem": "pentagon_root_on_first_floor",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Формализована алгебраическая половина: три кубических уравнения не имеют корня ни на одном этаже никакой квадратичной башни над $ℚ$, а пятиугольное уравнение имеет корень на первом этаже $ℚ[\\sqrt5]$."
+  },
+  {
+   "line": 128,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): граница названа. Верно: в src нет ни определения построимого числа, ни утверждения о том, что построение остаётся в квадратичной башне. Косинус в src встречается только в комментариях (stdlib/AngleTrisection.v: шапка, :90, :137, :159–160); объявлений о тригонометрических величинах нет.",
+   "theorem": null,
+   "file": null,
+   "claim": "Геометрическая половина — что построение циркулем и линейкой остаётся в такой башне и что $2\\cos20^\\circ$, $2\\cos\\tfrac{2\\pi}7$ суть корни названных уравнений — классическое сведение вне формализации."
+  },
+  {
+   "line": 165,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Этажи существуют: Qsqrt2_in_tower (:355), Qsqrt2_sqrt3_in_tower (:359), Q4rt2_in_tower (:380), Qsqrt5_in_tower (:398). Closed under the global context.",
+   "theorem": "QuadTower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Алгебраическая половина формализована — `algebra/QuadraticTower.v`: башня квадратичных расширений над $ℚ$, каждый этаж которой есть поле (`QuadTower`), и теорема о том, что кубическое уравнение с рациональными коэффициентами без рационального корня не имеет корня ни на одном её этаже (`cubic_no_root_in_tower`)."
+  },
+  {
+   "line": 165,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cubic_no_root_in_tower (QuadraticTower.v:241): forall F iota, QuadTower F iota -> forall c0 c1 c2 c3 : Q, ~ c3 == 0 -> (forall r : Q, ~ c0 + r * (c1 + r * (c2 + r * c3)) == 0) -> forall x : fld_car F, ~ fld_eq F (fld_cubic F (iota c0) (iota c1) (iota c2) (iota c3) x) (fld_0 F). Индукция по высоте башни; шаг — cubic_root_descends (:116). Closed under the global context.",
+   "theorem": "cubic_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Алгебраическая половина формализована — `algebra/QuadraticTower.v`: башня квадратичных расширений над $ℚ$, каждый этаж которой есть поле (`QuadTower`), и теорема о том, что кубическое уравнение с рациональными коэффициентами без рационального корня не имеет корня ни на одном её этаже (`cubic_no_root_in_tower`)."
+  },
+  {
+   "line": 166,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): сноска дополнена. pentagon_root_on_first_floor (QuadraticTower.v:401): exists F iota, QuadTower F iota /\\ exists x : fld_car F, fld_eq F (fld_add F (fld_mul F x x) x) (iota 1) — этаж Qsqrt5_field (:396), x = −1/2 + (1/2)√5; pentagon_no_rational_root (:410): forall q : Q, ~ q * q + q == 1. Closed under the global context.",
+   "theorem": "pentagon_root_on_first_floor",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В терминах башни: уравнение $x^2+x=1$ не имеет рационального корня и имеет корень на первом этаже $ℚ[\\sqrt5]$ (`pentagon_root_on_first_floor`, `algebra/QuadraticTower.v`)."
+  },
+  {
+   "line": 167,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): сноска переписана. no_cbrt2_in_quadratic_tower (QuadraticTower.v:265): forall F iota, QuadTower F iota -> forall x : fld_car F, ~ fld_eq F (fld_mul F x (fld_mul F x x)) (iota 2). Из cubic_no_root_in_tower (:241) и cbrt2_from_test (IrreducibilityQ.v:334). Closed under the global context.",
+   "theorem": "no_cbrt2_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`no_cbrt2_in_quadratic_tower` (`algebra/QuadraticTower.v`): ни на одном этаже никакой башни квадратичных расширений над $ℚ$ нет числа с кубом $2$; первый этаж — `cbrt2_not_in_Qsqrt2` (`stdlib/CubicRoleLimit.v`)."
+  },
+  {
+   "line": 167,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cubic_root_descends (QuadraticTower.v:116): над любым полем F и любым его элементом d кубическое уравнение с коэффициентами в F и ненулевым старшим коэффициентом, не имеющее корня в F, не имеет корня среди пар a + b√d над F. Довод: если b = 0, корень a лежит в F; иначе в F лежит третий корень −(c₂ + 2a·c₃)/c₃. Неквадратность d и разрешимость равенства не нужны. Closed under the global context. Закон умножения степеней ([M:K] = [M:L]·[L:K]) в общем виде в src не доказан; для ℚ ⊂ ℚ[√2] ⊂ ℚ[√2,√3] — tower_law_Q23 (FieldQ23.v:398).",
+   "theorem": "cubic_root_descends",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Доказано спуском корня на этаж ниже, без закона умножения степеней."
+  },
+  {
+   "line": 167,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cbrt2_poly_irreducible (IrreducibilityQ.v:385): irreducible_Q cbrt2_poly /\\ poly_degree cbrt2_poly = 3. Closed under the global context.",
+   "theorem": "cbrt2_poly_irreducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Ярус 3 числа $\\sqrt[3]2$ — `cbrt2_rung_three` (`algebra/FieldCbrt2.v`), неприводимость $x^3-2$ — `cbrt2_poly_irreducible` (`algebra/IrreducibilityQ.v`), см. 11.2."
+  },
+  {
+   "line": 168,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_trisection_root_in_quadratic_tower (QuadraticTower.v:283): forall F iota, QuadTower F iota -> forall x, ~ x·x·x = 3·x + 1 на этаже F (в записи fld_eq, fld_mul, fld_add; коэффициенты — образы iota 3, iota 1). Из cubic_no_root_in_tower (:241) и trisection_no_rational (stdlib/AngleTrisection.v:91). Closed under the global context.",
+   "theorem": "no_trisection_root_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Кубик без рационального корня неприводим (`cubic_irreducible_iff_no_root`, см. 11.2) и не имеет корня ни на одном этаже квадратичной башни над $ℚ$ (`no_trisection_root_in_quadratic_tower`, `algebra/QuadraticTower.v`)."
+  },
+  {
+   "line": 168,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): граница названа. Верно: Косинус в src встречается только в комментариях (stdlib/AngleTrisection.v: шапка, :90, :137, :159–160); объявлений о тригонометрических величинах нет.",
+   "theorem": null,
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "Что $2\\cos20^\\circ$ есть корень этого уравнения — классическое сведение, в формализации его нет."
+  },
+  {
+   "line": 169,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): сноска дополнена. no_heptagon_root_in_quadratic_tower (QuadraticTower.v:308): forall F iota, QuadTower F iota -> forall x, ~ x·x·x + x·x = 2·x + 1 на этаже F. Из cubic_no_root_in_tower (:241) и heptagon_no_rational (stdlib/AngleTrisection.v:139). Closed under the global context.",
+   "theorem": "no_heptagon_root_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`heptagon_no_rational` (`stdlib/AngleTrisection.v`): $\\lnot\\exists q\\inℚ,\\ q^3=-q^2+2q+1$; корня нет и ни на одном этаже квадратичной башни над $ℚ$ (`no_heptagon_root_in_quadratic_tower`, `algebra/QuadraticTower.v`)."
+  },
+  {
+   "line": 170,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): сноска дополнена. greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context.",
+   "theorem": "greek_cubics_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`greek_impossibilities` (`stdlib/AngleTrisection.v`) — синтез: у трёх кубиков нет рационального корня; `greek_cubics_no_root_in_tower` (`algebra/QuadraticTower.v`) — у них нет корня ни на одном этаже никакой квадратичной башни над $ℚ$."
+  },
+  {
+   "line": 85,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "На месте «2cos(2π/n) ∈ ℤ»: sl2z_order_trace (CrystallographicOrders.v:521): forall (A : M2Z) (n : nat), M_det A = 1 -> M_order A n -> (M_tr A = 2 /\\ n = 1) \\/ (M_tr A = -2 /\\ n = 2) \\/ (M_tr A = -1 /\\ n = 3) \\/ (M_tr A = 0 /\\ n = 4) \\/ (M_tr A = 1 /\\ n = 6). Таблица стоит на месте равенства «след равен 2cos(2π/n)»: пять её значений суть 2cos(2π/n) при n = 1, 2, 3, 4, 6; косинуса в формализации нет. Closed under the global context.",
+   "theorem": "sl2z_order_trace",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Значит $2\\cos\\tfrac{2\\pi}{n}\\inℤ$, что выполнено лишь при $n\\in\\{1,2,3,4,6\\}$.[^7]"
+  },
+  {
+   "line": 86,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_integer_matrix_of_order_5 (CrystallographicOrders.v:689): ~ (exists A : M2Z, M_order A 5). Следствие integer_matrix_orders_exactly (:679); посылки об определителе нет. Closed under the global context. Матричное чтение: «симметрия решётки» читается как целочисленная матрица 2×2 (запись симметрии в базисе решётки). Что симметрия плоской решётки в её базисе есть целочисленная матрица и что след поворота порядка n равен 2cos(2π/n), в формализации отсутствует (решётки как объекта и косинуса в src нет) — страница говорит это в сноске 7 и в «Честных границах» главы XI.3.",
+   "theorem": "no_integer_matrix_of_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Порядков $5$ и $\\geq7$ у решёточной симметрии не бывает — знаменитый запрет пятой оси."
+  },
+  {
+   "line": 86,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_integer_matrix_of_order_ge_7 (CrystallographicOrders.v:692): forall n : nat, 7 <= n -> ~ (exists A : M2Z, M_order A n). Следствие integer_matrix_orders_exactly (:679). Closed under the global context.",
+   "theorem": "no_integer_matrix_of_order_ge_7",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Порядков $5$ и $\\geq7$ у решёточной симметрии не бывает — знаменитый запрет пятой оси."
+  },
+  {
+   "line": 89,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Золотая» величина как след порядка 5: golden_trace_order_5 (CrystallographicOrders.v:283): в ℚ[√5] (пары из stdlib/ConstructiblePolygons.v) последовательность следов от величины (√5 − 1)/2 возвращается к 2 на пятом шаге и не возвращается на шагах 1–4. Над ℚ порядка следа 5 нет: no_trace_order_5 (:248). Closed under the global context.",
+   "theorem": "golden_trace_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Для порядка $5$ величина $2\\cos72^\\circ=\\tfrac{\\sqrt5-1}{2}$ *иррациональна* (золотая), а потому следом целочисленной матрицы быть не может.[^8]"
+  },
+  {
+   "line": 131,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 4, слово автора): граница названа. Верно: решётки как объекта в src нет; утверждения «симметрия решётки в её базисе есть целочисленная матрица» нет; косинус встречается только в комментариях (stdlib/CrystallographicRestriction.v, stdlib/CrystallographicTrace.v, stdlib/AngleTrisection.v). На месте равенства со следом — таблица sl2z_order_trace (CrystallographicOrders.v:521).",
+   "theorem": null,
+   "file": null,
+   "claim": "что симметрия плоской решётки в её базисе есть целочисленная матрица, а след поворота порядка $n$ равен $2\\cos\\tfrac{2\\pi}n$, — классическое чтение вне формализации."
+  },
+  {
+   "line": 171,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 4, слово автора): сноска переписана. integer_matrix_orders_exactly (CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6). Посылки об определителе нет: конечный порядок вынуждает определитель ±1 (finite_order_det, :610); при определителе −1 квадрат матрицы единичен и порядок равен 2 (det_minus_one_order, :659). Closed under the global context. Матрица — запись M2Z из четырёх целых чисел (CrystallographicOrders.v:301), произведение M_mul (:304), степень M_pow (:307), след M_tr (:309), определитель M_det (:310). Порядок: M_order A n := 1 <= n /\\ M_pow A n = M_id /\\ forall k, 1 <= k -> k < n -> M_pow A k <> M_id (:511) — первый номер, на котором степень равна единичной матрице.",
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`stdlib/CrystallographicOrders.v`: порядок целочисленной матрицы $2\\times2$ — ровно один из $1,2,3,4,6$ (`integer_matrix_orders_exactly`);"
+  },
+  {
+   "line": 171,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sl2z_order_trace (CrystallographicOrders.v:521): forall (A : M2Z) (n : nat), M_det A = 1 -> M_order A n -> (M_tr A = 2 /\\ n = 1) \\/ (M_tr A = -2 /\\ n = 2) \\/ (M_tr A = -1 /\\ n = 3) \\/ (M_tr A = 0 /\\ n = 4) \\/ (M_tr A = 1 /\\ n = 6). Таблица стоит на месте равенства «след равен 2cos(2π/n)»: пять её значений суть 2cos(2π/n) при n = 1, 2, 3, 4, 6; косинуса в формализации нет. Closed under the global context.",
+   "theorem": "sl2z_order_trace",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "при определителе $1$ след задаёт порядок — $2\\mapsto1$, $-2\\mapsto2$, $-1\\mapsto3$, $0\\mapsto4$, $1\\mapsto6$ (`sl2z_order_trace`; таблица стоит на месте $2\\cos\\tfrac{2\\pi}{n}$, косинуса в формализации нет);"
+  },
+  {
+   "line": 171,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "tau_is_trace_of_power (CrystallographicOrders.v:717): forall A : M2Z, M_det A = 1 -> forall k : nat, tau (inject_Z (M_tr A)) k == inject_Z (M_tr (M_pow A k)) — след k-й степени матрицы с определителем 1 есть k-й член последовательности tau от её следа (tau — из CrystallographicRestriction.v). Опирается на cayley_hamilton (:350) и tr_pow_cheb (:368). До шага 4 эта связь стояла в комментариях двух файлов. Closed under the global context.",
+   "theorem": "tau_is_trace_of_power",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "след степени матрицы подчиняется рекурренте следов (`tau_is_trace_of_power`)."
+  },
+  {
+   "line": 171,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 4, слово автора): граница названа. Верно: решётки как объекта и утверждения о записи её симметрии целочисленной матрицей в src нет.",
+   "theorem": null,
+   "file": null,
+   "claim": "Что симметрия плоской решётки в её базисе есть целочисленная матрица — классическое чтение: решётки как объекта в формализации нет."
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 4, слово автора): сноска дополнена. golden_trace_order_5 (CrystallographicOrders.v:283): в ℚ[√5] (пары из stdlib/ConstructiblePolygons.v) последовательность следов от величины (√5 − 1)/2 возвращается к 2 на пятом шаге и не возвращается на шагах 1–4. Над ℚ порядка следа 5 нет: no_trace_order_5 (:248). Closed under the global context.",
+   "theorem": "golden_trace_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В $ℚ[\\sqrt5]$ эта величина имеет порядок следа ровно $5$ (`golden_trace_order_5`, `stdlib/CrystallographicOrders.v`);"
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_integer_matrix_of_order_5 (CrystallographicOrders.v:689): ~ (exists A : M2Z, M_order A 5). Следствие integer_matrix_orders_exactly (:679); посылки об определителе нет. Closed under the global context.",
+   "theorem": "no_integer_matrix_of_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "целочисленной матрицы порядка $5$ нет, как нет и порядков начиная с седьмого (`no_integer_matrix_of_order_5`, `no_integer_matrix_of_order_ge_7`)."
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_integer_matrix_of_order_ge_7 (CrystallographicOrders.v:692): forall n : nat, 7 <= n -> ~ (exists A : M2Z, M_order A n). Следствие integer_matrix_orders_exactly (:679). Closed under the global context.",
+   "theorem": "no_integer_matrix_of_order_ge_7",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "целочисленной матрицы порядка $5$ нет, как нет и порядков начиная с седьмого (`no_integer_matrix_of_order_5`, `no_integer_matrix_of_order_ge_7`)."
+  }
+ ]
+}

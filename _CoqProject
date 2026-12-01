@@ -2178,3 +2178,15 @@ src/navier_stokes/GalerkinAdvection.v
 src/navier_stokes/GalerkinEnergyEstimate.v
 src/navier_stokes/GalerkinEnstrophyRegion.v
 src/process/ProcessGrowthExponentGap.v
+src/algebra/QuadraticExtension.v
+src/algebra/QuadraticFieldsQ.v
+src/algebra/FieldQ23.v
+src/algebra/IrreducibilityQ.v
+src/algebra/FieldCbrt2.v
+src/algebra/QuadraticTower.v
+src/stdlib/CrystallographicOrders.v
+src/algebra/PrimeField.v
+src/algebra/NormTowerUnits.v
+src/algebra/GaloisCorrespondenceQ23.v
+src/algebra/PermutationGroups.v
+src/algebra/RadicalTower.v

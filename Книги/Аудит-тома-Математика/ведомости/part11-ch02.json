@@ -1,0 +1,636 @@
+{
+ "batch": "audit-part-11",
+ "chapter": "11 Алгебра, поля, Галуа/02 Алгебраическое число как роль-предел; минимальный многочлен.md",
+ "checked": "2026-11-23",
+ "auto": true,
+ "records": [
+  {
+   "line": 10,
+   "theorem": "RealProcess",
+   "file": "src/process/ProcessCore.v",
+   "claim": "Часть II–IV уже работала с этой стороной: $ℝ$ там — не завершённый объект, а тип процессов `RealProcess`${}={}(ℕ\\toℚ)$, и иррациональное число есть *роль-предел* процесса, а не точка готового континуума.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition RealProcess := nat -> Q (src/process/ProcessCore.v:34); одноимённых объявлений в src десять, тело у всех одно. О диапазоне «II–IV» (тип введён в Части IV, процесс для √2 — в главе III.4) — заметки, сомнительное место 1."
+  },
+  {
+   "line": 29,
+   "theorem": "descent_to_zero",
+   "file": "src/analysis/Sqrt2Irrational.v",
+   "claim": "Формальное ядро — *бесконечный спуск*: если предположить, что несократимая дробь $p/q$ даёт $\\sqrt2$ (то есть $p^2=2q^2$), то строится строго меньшая пара с тем же свойством, и так без дна — чего в натуральных числах быть не может.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "descent_step (:118): из p * p = 2 * (q * q) строится пара p', q' с p = 2 * p', q = 2 * q' и тем же свойством; descent_to_zero (:146) — сильная индукция по |p| + |q|, вывод p = 0 и q = 0. Несократимость дроби в доказательстве не используется (спуск идёт для любой пары). Closed under the global context."
+  },
+  {
+   "line": 35,
+   "theorem": "bisect_gives_sqrt2",
+   "file": "src/Sqrt2Processes.v",
+   "claim": "Как процессный объект $\\sqrt2$ строится приближениями в уже развитой теории вещественных Части II–IV (`RealProcess`${}={}(ℕ\\toℚ)$);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "src/Sqrt2Processes.v (файл главы III.4): три процесса — Ньютона, цепной дроби, деления отрезка — суть процессы Коши с квадратом, стремящимся к 2: newton_gives_sqrt2 (:522), cf_gives_sqrt2 (:525), bisect_gives_sqrt2 (:528); попарно эквивалентны (:538–544). Closed under the global context. О диапазоне «II–IV» — заметки, сомнительное место 1. [Print Assumptions: newton_gives_sqrt2, cf_gives_sqrt2, bisect_gives_sqrt2: Closed under the global context]",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 36,
+   "theorem": "no_rational_sqrt2",
+   "file": "src/analysis/Sqrt2Irrational.v",
+   "claim": "формальная же опора *этой* главы — отрицательный факт: ни одна рациональная стадия не закрывает правило $x^2=2$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2) (:200). Стадия всякого процесса nat -> Q есть рациональное число, так что утверждение о стадиях — прямое следствие (пробный файл, no_stage_closes_sqrt2). Closed under the global context."
+  },
+  {
+   "line": 41,
+   "theorem": null,
+   "file": "src/stdlib/ContinuedFractions.v",
+   "claim": "Оно есть предел отношений соседних чисел Фибоначчи $F_{n+1}/F_n$ и значение простейшей непрерывной дроби $[1;1,1,1,…]$ — самой медленно сходящейся из всех.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формализовано: подходящие дроби [1;1,1,…] суть отношения чисел Фибоначчи (cf_ones_fib, :190). Сходимости отношений и слов «самой медленно сходящейся» в названных файлах нет; страница формализованными их не называет и ниже (стр. 46–48) оговаривает, что предел существует как роль. Что отношения подчиняются правилу x² = x + 1 со всякой точностью, доказано в пробном файле (fib_ratio_tends_to_golden_rule).",
+   "assumptions": "cf_ones_fib: Closed under the global context"
+  },
+  {
+   "line": 43,
+   "theorem": "golden_never_exact",
+   "file": "src/stdlib/GoldenFibonacci.v",
+   "claim": "Ни одна сходящаяся (ни одно $F_{n+1}/F_n$) не равна $\\varphi$ точно, и ни одно рациональное число не удовлетворяет определяющему соотношению $x^2=x+1$.[^2]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "golden_never_exact (:124): fib (S n) * fib (S n) - fib n * fib (S (S n)) <> 0 — это числитель разности x² − x − 1 при x = F(n+1)/F(n), так что отношение правилу не удовлетворяет (пробный файл, fib_ratio_not_phi); прямо о рациональных значениях подходящих дробей — cf_phi_never_reached. Вторая половина фразы — no_rational_golden (:137). Closed under the global context."
+  },
+  {
+   "line": 57,
+   "theorem": null,
+   "file": "src/algebra/FieldExtension.v",
+   "claim": "$\\sqrt2$ подчиняется правилу $x^2-2=0$, $\\sqrt[3]{2}$ — правилу $x^3-2=0$, $\\varphi$ — правилу $x^2-x-1=0$. Каждое такое правило — *конечные данные* (короткий список рациональных коэффициентов), и именно оно превращает бесконечный процесс приближения в *конечную алгебраическую роль* фиксированной степени.[^3]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sqrt2_poly := [-(2); 0; 1] (:91) и cbrt2_poly := [-(2); 0; 0; 1] (:133) — списки коэффициентов; значения — sqrt2_poly_at_x (:93), cbrt2_poly_at_x (:135). Для правила φ списка в FieldExtension.v нет: оно стоит уравнением q * q == q + 1 в GoldenFibonacci.v. Теоремы, связывающей список-правило с процессом приближений, в src нет; для √2 она записана в пробном файле (sq_to_2_iff_root_of_sqrt2_poly, sqrt2_algebraic_role).",
+   "assumptions": "sqrt2_poly_at_x, cbrt2_poly_at_x: Closed under the global context"
+  },
+  {
+   "line": 67,
+   "theorem": "cbrt2_rung_three",
+   "file": "src/algebra/FieldCbrt2.v",
+   "claim": "Степень правила — это ровно ярус из 11.1: $x^2-2$ — ярус 2, $x^3-2$ — ярус 3.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора) (формализацией; текст фразы не менялся): «x³ − 2 — ярус 3» в смысле главы 11.1 (число координат поля): cbrt2_rung_three (FieldCbrt2.v:390) — конъюнкция: всякий ненулевой элемент Cbrt обратим (Cb_is_field, :289); t·t·t = 2, и нет рационального r с r·r·r = 2; 1, t, t² порождают Cbrt над ℚ и линейно независимы (Cb_basis, :340); cbrt2_poly неприводим, степени 3; многочлен степени не выше второй с рациональными коэффициентами обращается в нуль в t, только если он нулевой (cbrt2_poly_is_minimal, :363). Cbrt (:145) — тройки рациональных чисел с правилом t³ = 2; обратимость — через норму: Cbnorm_zero (:266), спуск norm3_descent (:74). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 74,
+   "theorem": "cbrt2_poly_irreducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "claim": "Минимальность же доказывается отдельно от степени списка: в `FieldExtension.v` многочлен задан как *опорный* и его степень *вычислена*, а *неприводимость* — отдельные теоремы.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора): страница отставала в скромную сторону — неприводимость опорных многочленов теперь доказана. cbrt2_poly_irreducible (IrreducibilityQ.v:385): irreducible_Q cbrt2_poly /\\ poly_degree cbrt2_poly = 3. Цепочка: cbrt2_from_test (:334) ⟹ cbrt2_poly_no_root (:365) ⟹ no_root_irreducible_deg23 (:182). irreducible_Q (IrreducibilityQ.v:153): старший коэффициент не нуль (lead_nz, :145), степень не ниже первой, и нет разложения на два множителя степени не ниже первой (reducible_Q, :148; произведение списков — poly_mul, :97). Closed under the global context. В FieldExtension.v по-прежнему только списки и их длина.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 77,
+   "theorem": "sqrt2_poly_irreducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "claim": "Для $\\sqrt2$: неприводимость $x^2-2$ над $ℚ$ есть его иррациональность — квадратный многочлен без рационального корня неприводим.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора) (формализацией; текст фразы не менялся): sqrt2_poly_irreducible (IrreducibilityQ.v:373): irreducible_Q sqrt2_poly /\\ poly_degree sqrt2_poly = 2. irreducible_Q (IrreducibilityQ.v:153): старший коэффициент не нуль (lead_nz, :145), степень не ниже первой, и нет разложения на два множителя степени не ниже первой (reducible_Q, :148; произведение списков — poly_mul, :97). Closed under the global context. «Квадратный многочлен без рационального корня неприводим» — quadratic_irreducible_iff_no_root (IrreducibilityQ.v:202): forall c0 c1 c2, ~ c2 == 0 -> (irreducible_Q [c0; c1; c2] <-> forall x, ~ is_root [c0; c1; c2] x). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 88,
+   "theorem": null,
+   "file": null,
+   "claim": "Каждый случай можно бить отдельным спуском (так устроены файлы иррациональности).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В каждом из четырёх файлов своя лемма спуска: descent_to_zero (src/analysis/Sqrt2Irrational.v:146), descent_to_zero_3 (src/analysis/Sqrt3Irrational.v:98), descent_to_zero_5 (src/analysis/Sqrt5Irrational.v:93), descent_to_zero_2 (src/stdlib/CubicRoleLimit.v:118).",
+   "assumptions": "descent_to_zero, descent_to_zero_3, descent_to_zero_5, descent_to_zero_2: Closed under the global context"
+  },
+  {
+   "line": 89,
+   "theorem": "coprime_div_pow_unit",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "Но есть *одно правило*, покрывающее все эти случаи сразу, — *лемма Гаусса* в общем виде: если целые $x,y$ взаимно просты и $x$ делит степень $y^{ n}$, то $x=\\pm1$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem coprime_div_pow_unit : forall (x y : Z) (n : nat), rel_prime x y -> (x | zpow y n) -> x = 1 \\/ x = -1 (:49) — совпадает со словами страницы; zpow — степень с натуральным показателем (:25). Closed under the global context. О названии «лемма Гаусса» и о том, что четыре случая в src из этого правила не выведены, — заметки, сомнительные места 6 и 8."
+  },
+  {
+   "line": 91,
+   "theorem": "nth_root_integer_or_irrational",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "Отсюда *рациональный корневой тест*: корень $n$-й степени из целого числа есть либо целое, либо иррациональное — среднего (нецелого рационального) не дано.[^5]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem nth_root_integer_or_irrational : forall (p q : Z) (k : nat) (m : Z), q > 0 -> rel_prime p q -> zpow p (S k) = m * zpow q (S k) -> q = 1 (:62): у несократимой дроби p/q с целой (k+1)-й степенью знаменатель равен 1. Вид для рациональных чисел в файле не записан — пробный файл, Q_nth_root_integer. Это случай чистой степени; тест для произвольного целочисленного многочлена — src/foundation/H1AlgebraicElement.v (rational_root_criterion), страница его не называет. Closed under the global context."
+  },
+  {
+   "line": 95,
+   "theorem": "nth_root_integer_or_irrational",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "вместо набора однотипных спусков (для $\\sqrt2$, $\\sqrt3$, $\\sqrt5$, $\\sqrt[3]2$, …) оно даёт *единый критерий*, решающий по делимости, закроется ли процесс извлечения корня в $ℚ$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Критерий — nth_root_integer_or_irrational (:62). Четыре названных случая в src доказаны отдельными спусками и из общей теоремы не выведены; вывод всех четырёх из одного правила проверен в пробном файле (sqrt2_from_test, sqrt3_from_test, sqrt5_from_test, cbrt2_from_test)."
+  },
+  {
+   "line": 97,
+   "theorem": "nth_root_integer_or_irrational",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "Все квадратичные сурды — частный случай $n=2$, кубические — $n=3$; ни один из них (кроме корней из точных степеней) не рационален.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Следует из теоремы: при q = 1 равенство даёт m = zpow p (S k), то есть m — точная степень. На уровне рациональных чисел — пробный файл, Q_nth_root_integer (r == inject_Z z и zpow z (S k) = m); частные случаи n = 2, 3 — gauss_square (:77), gauss_cube (:81)."
+  },
+  {
+   "line": 99,
+   "theorem": "cubic_irreducible_iff_no_root",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "claim": "Правило-ярус и правило-иррациональность здесь сливаются: тест говорит, что $\\sqrt[3]2$ *иррационально* (у $x^3-2$ нет рационального корня); а поскольку для *кубика* отсутствие рационального корня равносильно неприводимости над $ℚ$, минимальный многочлен имеет *степень 3* (ярус 3).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора) (формализацией; текст фразы не менялся): «для кубика отсутствие рационального корня равносильно неприводимости» — cubic_irreducible_iff_no_root (IrreducibilityQ.v:224): forall c0 c1 c2 c3, ~ c3 == 0 -> (irreducible_Q [c0; c1; c2; c3] <-> forall x, ~ is_root [c0; c1; c2; c3] x). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 104,
+   "theorem": "no_cbrt2_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Если $\\sqrt[3]2$ — ярус 3, то оно недостижимо квадратичной башней (ярусами вида $2^k$): доказано, что числа с кубом $2$ нет ни на одном этаже никакой квадратичной башни над $ℚ$, в частности $\\sqrt[3]2\\notinℚ[\\sqrt2]$.[^6]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): доказан был один этаж; теперь — всякая башня. no_cbrt2_in_quadratic_tower (QuadraticTower.v:265): forall F iota, QuadTower F iota -> forall x : fld_car F, ~ fld_eq F (fld_mul F x (fld_mul F x x)) (iota 2). Из cubic_no_root_in_tower (:241) и cbrt2_from_test (IrreducibilityQ.v:334). Closed under the global context. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 105,
+   "theorem": "greek_cubics_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Удвоение куба, трисекция угла, гептагон — всё это попытки закрыть *кубический* процесс *квадратичными* средствами; невозможность тут — теорема о ярусе (правило теста), а не нехватка инструментов.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог». Отсутствие рационального корня — greek_impossibilities (stdlib/AngleTrisection.v:161).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 109,
+   "theorem": "no_cbrt2_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Общая лемма Гаусса — одно правило вместо многих спусков: корень $n$-й степени из целого есть целое или иррациональное. Оно разом решает иррациональность и — при степенях 2 и 3 — фиксирует ярус ($\\sqrt[3]2$ — ярус 3, недостижимый квадратичной башней).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): «недостижимый квадратичной башней» — no_cbrt2_in_quadratic_tower (QuadraticTower.v:265): forall F iota, QuadTower F iota -> forall x : fld_car F, ~ fld_eq F (fld_mul F x (fld_mul F x x)) (iota 2). Из cubic_no_root_in_tower (:241) и cbrt2_from_test (IrreducibilityQ.v:334). Closed under the global context. Первая половина фразы исправлена на шаге 2 (вставка «при степенях 2 и 3»; cbrt2_rung_three, FieldCbrt2.v:390).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 129,
+   "theorem": null,
+   "file": null,
+   "claim": "Иррациональность $\\sqrt2,\\sqrt3,\\sqrt5,\\sqrt[3]2,\\varphi$ — теоремы о процессах (спуск; «никогда не достигается»).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Пять теорем — утверждения обо всех рациональных числах: no_rational_sqrt2, no_rational_sqrt3, no_rational_sqrt5, cbrt2_irrational, no_rational_golden; стадии всякого процесса под них подпадают (пробный файл, no_stage_closes_sqrt2, no_stage_closes_cbrt2). Прямо о стадиях процесса сказаны golden_never_exact и cf_phi_never_reached.",
+   "assumptions": "no_rational_sqrt2, no_rational_sqrt3, no_rational_sqrt5, cbrt2_irrational, no_rational_golden, golden_never_exact, cf_phi_never_reached: Closed under the global context"
+  },
+  {
+   "line": 131,
+   "theorem": "cubic_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Степень — ярус, сразу дающий препятствие (ярус 3 vs квадратичная башня).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): препятствие доказано для всякой квадратичной башни. cubic_no_root_in_tower (QuadraticTower.v:241): forall F iota, QuadTower F iota -> forall c0 c1 c2 c3 : Q, ~ c3 == 0 -> (forall r : Q, ~ c0 + r * (c1 + r * (c2 + r * c3)) == 0) -> forall x : fld_car F, ~ fld_eq F (fld_cubic F (iota c0) (iota c1) (iota c2) (iota c3) x) (fld_0 F). Индукция по высоте башни; шаг — cubic_root_descends (:116). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 138,
+   "theorem": "no_root_criterion_fails_at_degree_4",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "claim": "Минимальность многочлена в строгом смысле — через отсутствие рационального корня: при степенях 2 и 3 это равносильно неприводимости (для $\\sqrt2$ это иррациональность); при степени 4 и выше отсутствие рационального корня неприводимости не даёт, и общего критерия здесь нет.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора): «общий разбор неприводимости — рациональным корневым тестом» заменено точным. quadratic_irreducible_iff_no_root (IrreducibilityQ.v:202): forall c0 c1 c2, ~ c2 == 0 -> (irreducible_Q [c0; c1; c2] <-> forall x, ~ is_root [c0; c1; c2] x). Closed under the global context. cubic_irreducible_iff_no_root (IrreducibilityQ.v:224): forall c0 c1 c2 c3, ~ c3 == 0 -> (irreducible_Q [c0; c1; c2; c3] <-> forall x, ~ is_root [c0; c1; c2; c3] x). Closed under the global context. quartic_no_root_but_reducible (IrreducibilityQ.v:419): (forall x, ~ is_root [-4; 0; 0; 0; 1] x) /\\ reducible_Q [-4; 0; 0; 0; 1] — множители [-2; 0; 1] и [2; 0; 1]; свод — no_root_criterion_fails_at_degree_4 (:440). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 140,
+   "theorem": null,
+   "file": null,
+   "claim": "Формальной теории *трансцендентности* ($\\pi$, $e$) ToS здесь не строит — контраст «процесс без конечного правила» приводится концептуально, не как доказанная теорема.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Верно: определения трансцендентности и теорем о ней в src нет (поиск по объявлениям). src/foundation/LiouvilleBeyondAlgebraic.v доказывает оценку приближений и вывод о трансцендентности сам называет классической теоремой, в файле не доказанной."
+  },
+  {
+   "line": 154,
+   "theorem": "nth_root_integer_or_irrational",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "Общая лемма Гаусса дала единый критерий иррациональности вместо россыпи отдельных спусков, обобщив прежний кубический тест на любую степень; при степенях 2 и 3 тот же критерий задаёт и ярус.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора): «и яруса … на любую степень» разделено — критерий иррациональности для любой степени (nth_root_integer_or_irrational, RationalRootTest.v:62; на уровне ℚ — Q_nth_root_integer, IrreducibilityQ.v:280), ярус — при степенях 2 и 3."
+  },
+  {
+   "line": 170,
+   "theorem": "no_rational_sqrt2",
+   "file": "src/analysis/Sqrt2Irrational.v",
+   "claim": "`no_rational_sqrt2` (`analysis/Sqrt2Irrational.v`): $\\forall r\\inℚ,\\ r\\cdot r\\neq2$, через спуск по $ℤ$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2) (:200); доказательство — через sqrt2_irrational_Z (:182) и лемму спуска descent_to_zero (:146) по целым. Closed under the global context."
+  },
+  {
+   "line": 170,
+   "theorem": "no_rational_sqrt3",
+   "file": "src/analysis/Sqrt3Irrational.v",
+   "claim": "Аналогично `no_rational_sqrt3` (`Sqrt3Irrational.v`) и `no_rational_sqrt5` (`Sqrt5Irrational.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_sqrt3 : forall r : Q, ~ (r * r == 3) (:152); спуск descent_to_zero_3 (:98), делимость на 3 — через простоту (three_div_sq, :45). Файл лежит в src/analysis. Closed under the global context."
+  },
+  {
+   "line": 170,
+   "theorem": "no_rational_sqrt5",
+   "file": "src/analysis/Sqrt5Irrational.v",
+   "claim": "Аналогично `no_rational_sqrt3` (`Sqrt3Irrational.v`) и `no_rational_sqrt5` (`Sqrt5Irrational.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_sqrt5 : forall r : Q, ~ (r * r == 5) (:146); спуск descent_to_zero_5 (:93), делимость на 5 — через простоту (five_div_sq, :41). Файл лежит в src/analysis. Closed under the global context."
+  },
+  {
+   "line": 170,
+   "theorem": "cbrt2_irrational",
+   "file": "src/stdlib/CubicRoleLimit.v",
+   "claim": "Для куба — `cbrt2_irrational` с явной леммой спуска `descent_to_zero_2` (`stdlib/CubicRoleLimit.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem cbrt2_irrational : ~ (exists r : Q, r * r * r == 2) (:172), через cbrt2_irrational_Z (:158) и descent_to_zero_2. Closed under the global context."
+  },
+  {
+   "line": 170,
+   "theorem": "descent_to_zero_2",
+   "file": "src/stdlib/CubicRoleLimit.v",
+   "claim": "Для куба — `cbrt2_irrational` с явной леммой спуска `descent_to_zero_2` (`stdlib/CubicRoleLimit.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma descent_to_zero_2 : forall n : nat, forall p q : Z, Z.to_nat (Z.abs p + Z.abs q) = n -> p * p * p = 2 * (q * q * q) -> p = 0 /\\ q = 0 (:118); сильная индукция по |p| + |q|, шаг — descent_step_2 (:97). Closed under the global context."
+  },
+  {
+   "line": 171,
+   "theorem": "golden_never_exact",
+   "file": "src/stdlib/GoldenFibonacci.v",
+   "claim": "`golden_never_exact` и `no_rational_golden` ($\\lnot\\exists q\\inℚ,\\ q^2=q+1$) в `stdlib/GoldenFibonacci.v`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem golden_never_exact : forall n, fib (S n) * fib (S n) - fib n * fib (S (S n)) <> 0 (:124); из тождества Кассини cassini (:114). Closed under the global context."
+  },
+  {
+   "line": 171,
+   "theorem": "no_rational_golden",
+   "file": "src/stdlib/GoldenFibonacci.v",
+   "claim": "`golden_never_exact` и `no_rational_golden` ($\\lnot\\exists q\\inℚ,\\ q^2=q+1$) в `stdlib/GoldenFibonacci.v`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_golden : ~ (exists q : Q, (q * q == q + 1)%Q) (:137) — совпадает с формулой сноски; сводится к sqrt5_not_in_Q подстановкой 2q − 1. Одноимённое объявление есть в src/stdlib/CrystallographicRestriction.v:105. Closed under the global context."
+  },
+  {
+   "line": 171,
+   "theorem": "cf_phi_never_reached",
+   "file": "src/stdlib/ContinuedFractions.v",
+   "claim": "`cf_phi_never_reached` и связь сходящихся с числами Фибоначчи (`cf_ones_fib`) — в `stdlib/ContinuedFractions.v`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem cf_phi_never_reached : ~ (exists n : nat, cf_value ones n * cf_value ones n == cf_value ones n + 1) (:236); доказательство — применение no_rational_golden к рациональному значению подходящей дроби. Closed under the global context."
+  },
+  {
+   "line": 171,
+   "theorem": "cf_ones_fib",
+   "file": "src/stdlib/ContinuedFractions.v",
+   "claim": "`cf_phi_never_reached` и связь сходящихся с числами Фибоначчи (`cf_ones_fib`) — в `stdlib/ContinuedFractions.v`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma cf_ones_fib : forall n, cfh ones n = fib (S (S n)) /\\ cfh1 ones n = fib (S n) /\\ cfk ones n = fib (S n) /\\ cfk1 ones n = fib n (:190): числитель и знаменатель n-й подходящей дроби [1;1,1,…] суть F(n+2) и F(n+1). Closed under the global context."
+  },
+  {
+   "line": 171,
+   "theorem": "golden_ratio_irrational",
+   "file": "src/stdlib/MetallicRatios.v",
+   "claim": "`golden_ratio_irrational` — в `stdlib/MetallicRatios.v`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem golden_ratio_irrational : ~ (exists r : Q, r * r == r + 1) (:96) — то же утверждение, что no_rational_golden; доказательство — exact no_rational_golden. Closed under the global context."
+  },
+  {
+   "line": 172,
+   "theorem": "sqrt2_poly",
+   "file": "src/algebra/FieldExtension.v",
+   "claim": "`FieldExtension.v`: `sqrt2_poly`${}=x^2-2$, `cbrt2_poly`${}=x^3-2$ (как списки коэффициентов), `eval_poly`, `is_root`, `poly_degree`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition sqrt2_poly : list Q := [-(2); 0; 1] (:91); sqrt2_poly_at_x (:93): eval_poly sqrt2_poly x == x * x - 2."
+  },
+  {
+   "line": 172,
+   "theorem": "cbrt2_poly",
+   "file": "src/algebra/FieldExtension.v",
+   "claim": "`FieldExtension.v`: `sqrt2_poly`${}=x^2-2$, `cbrt2_poly`${}=x^3-2$ (как списки коэффициентов), `eval_poly`, `is_root`, `poly_degree`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition cbrt2_poly : list Q := [-(2); 0; 0; 1] (:133); cbrt2_poly_at_x (:135): eval_poly cbrt2_poly x == x * x * x - 2."
+  },
+  {
+   "line": 172,
+   "theorem": "eval_poly",
+   "file": "src/algebra/FieldExtension.v",
+   "claim": "`FieldExtension.v`: `sqrt2_poly`${}=x^2-2$, `cbrt2_poly`${}=x^3-2$ (как списки коэффициентов), `eval_poly`, `is_root`, `poly_degree`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Fixpoint eval_poly (p : list Q) (x : Q) : Q (:26) — схема Горнера по списку коэффициентов от младшего к старшему."
+  },
+  {
+   "line": 172,
+   "theorem": "is_root",
+   "file": "src/algebra/FieldExtension.v",
+   "claim": "`FieldExtension.v`: `sqrt2_poly`${}=x^2-2$, `cbrt2_poly`${}=x^3-2$ (как списки коэффициентов), `eval_poly`, `is_root`, `poly_degree`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition is_root (p : list Q) (x : Q) : Prop := eval_poly p x == 0 (:34) — корень рациональный; в файле им проверены отдельные точки (1, 3/2, 7/5 для x² − 2; 5/4 для x³ − 2)."
+  },
+  {
+   "line": 172,
+   "theorem": "poly_degree",
+   "file": "src/algebra/FieldExtension.v",
+   "claim": "`FieldExtension.v`: `sqrt2_poly`${}=x^2-2$, `cbrt2_poly`${}=x^3-2$ (как списки коэффициентов), `eval_poly`, `is_root`, `poly_degree`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition poly_degree (p : list Q) : nat := pred (length p) (:32) — длина списка без единицы; со степенью многочлена совпадает, когда последний коэффициент не нуль (пробный файл, poly_degree_trailing_zero: список [-(2); 0; 1; 0] задаёт тот же x² − 2 и имеет poly_degree 3). Одноимённое объявление есть в src/process/ProcessRing.v:62."
+  },
+  {
+   "line": 172,
+   "theorem": "cbrt2_rung_three",
+   "file": "src/algebra/FieldCbrt2.v",
+   "claim": "$\\sqrt[3]2$ — ярус 3: тройки $a+bt+ct^2$ с правилом $t^3=2$ образуют поле с базисом $\\{1,t,t^2\\}$, и у $t$ нет правила степени ниже третьей (`cbrt2_rung_three`, `FieldCbrt2.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора): вместо леммы о длине списка (ext_degree_cbrt2_is_3, FieldExtension.v:161) — поле. cbrt2_rung_three (FieldCbrt2.v:390) — конъюнкция: всякий ненулевой элемент Cbrt обратим (Cb_is_field, :289); t·t·t = 2, и нет рационального r с r·r·r = 2; 1, t, t² порождают Cbrt над ℚ и линейно независимы (Cb_basis, :340); cbrt2_poly неприводим, степени 3; многочлен степени не выше второй с рациональными коэффициентами обращается в нуль в t, только если он нулевой (cbrt2_poly_is_minimal, :363). Cbrt (:145) — тройки рациональных чисел с правилом t³ = 2; обратимость — через норму: Cbnorm_zero (:266), спуск norm3_descent (:74). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 173,
+   "theorem": null,
+   "file": null,
+   "claim": "Это *эвристическое E/R/R-чтение*, а не формальное определение трансцендентности (его ToS здесь не строит).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Верно: определения трансцендентности в src нет (поиск по объявлениям); статус назван честно."
+  },
+  {
+   "line": 174,
+   "theorem": "coprime_div_pow_unit",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "`coprime_div_pow_unit` и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 0 аксиом).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem coprime_div_pow_unit (:49). Print Assumptions: Closed under the global context. В файле нет строк Axiom, Parameter, Admitted."
+  },
+  {
+   "line": 174,
+   "theorem": "nth_root_integer_or_irrational",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "`coprime_div_pow_unit` и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 0 аксиом).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem nth_root_integer_or_irrational (:62). Print Assumptions: Closed under the global context. В файле 6 Qed (шапка файла называет 7; страница числа не называет)."
+  },
+  {
+   "line": 174,
+   "theorem": "coprime_div_cube_unit",
+   "file": "src/stdlib/AngleTrisection.v",
+   "claim": "Это *обобщение* прежнего теста, который в репозитории был только для куба (`coprime_div_cube_unit`, `AngleTrisection.v`); теперь — любая степень $n$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma coprime_div_cube_unit : forall x y : Z, Z.gcd x y = 1 -> (x | y * y * y) -> x = 1 \\/ x = -1 (:50); общая лемма его покрывает (пробный файл, cube_test_from_general). О словах «был только для куба»: тест чистой степени для любого показателя есть также в src/stdlib/GeneralRoot.v (reduced_kth_power_integer, :93) — заметки, сомнительное место 7. Closed under the global context."
+  },
+  {
+   "line": 174,
+   "theorem": "gauss_square",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "Следствия `gauss_square`/`gauss_cube` возвращают частные случаи $n=2,3$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Corollary gauss_square : forall x y : Z, rel_prime x y -> (x | zpow y 2) -> x = 1 \\/ x = -1 (:77); доказательство — применение coprime_div_pow_unit. Closed under the global context."
+  },
+  {
+   "line": 174,
+   "theorem": "gauss_cube",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "Следствия `gauss_square`/`gauss_cube` возвращают частные случаи $n=2,3$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Corollary gauss_cube : forall x y : Z, rel_prime x y -> (x | zpow y 3) -> x = 1 \\/ x = -1 (:81); доказательство — применение coprime_div_pow_unit. Closed under the global context."
+  },
+  {
+   "line": 175,
+   "theorem": "cbrt2_not_in_Qsqrt2",
+   "file": "src/stdlib/CubicRoleLimit.v",
+   "claim": "`cbrt2_not_in_Qsqrt2` (`stdlib/CubicRoleLimit.v`): ни один элемент $a+b\\sqrt2$ не даёт в кубе $2$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem cbrt2_not_in_Qsqrt2 : ~ (exists x : RQ, req (rcube x) (2, 0)) (:211); RQ — пары рациональных (a, b) с умножением rmul (:190), req — покоординатное равенство ==. Совпадает со словами сноски. Closed under the global context."
+  },
+  {
+   "line": 67,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«x² − 2 — ярус 2»: sqrt2_poly_irreducible (IrreducibilityQ.v:373): irreducible_Q sqrt2_poly /\\ poly_degree sqrt2_poly = 2. irreducible_Q (IrreducibilityQ.v:153): старший коэффициент не нуль (lead_nz, :145), степень не ниже первой, и нет разложения на два множителя степени не ниже первой (reducible_Q, :148; произведение списков — poly_mul, :97). Closed under the global context. Поле ℚ[√2] степени 2 — Qsqrt2_field, QD_basis (QuadraticFieldsQ.v:147, :124).",
+   "theorem": "sqrt2_poly_irreducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Степень правила — это ровно ярус из 11.1: $x^2-2$ — ярус 2, $x^3-2$ — ярус 3."
+  },
+  {
+   "line": 99,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Тест говорит, что ∛2 иррационально»: cbrt2_from_test (IrreducibilityQ.v:334): forall r : Q, ~ (r * r * r == 2) — из Q_nth_root_integer (:280), без отдельного спуска. Closed under the global context. Спуском то же — cbrt2_irrational (stdlib/CubicRoleLimit.v:172).",
+   "theorem": "cbrt2_from_test",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Правило-ярус и правило-иррациональность здесь сливаются: тест говорит, что $\\sqrt[3]2$ *иррационально* (у $x^3-2$ нет рационального корня); а поскольку для *кубика* отсутствие рационального корня равносильно неприводимости над $ℚ$, минимальный многочлен имеет *степень 3* (ярус 3)."
+  },
+  {
+   "line": 99,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Минимальный многочлен имеет степень 3 (ярус 3)»: cbrt2_poly_irreducible (IrreducibilityQ.v:385): irreducible_Q cbrt2_poly /\\ poly_degree cbrt2_poly = 3. Цепочка: cbrt2_from_test (:334) ⟹ cbrt2_poly_no_root (:365) ⟹ no_root_irreducible_deg23 (:182). irreducible_Q (IrreducibilityQ.v:153): старший коэффициент не нуль (lead_nz, :145), степень не ниже первой, и нет разложения на два множителя степени не ниже первой (reducible_Q, :148; произведение списков — poly_mul, :97). Closed under the global context. У t нет правила меньшей степени — cbrt2_poly_is_minimal (FieldCbrt2.v:363).",
+   "theorem": "cbrt2_poly_irreducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Правило-ярус и правило-иррациональность здесь сливаются: тест говорит, что $\\sqrt[3]2$ *иррационально* (у $x^3-2$ нет рационального корня); а поскольку для *кубика* отсутствие рационального корня равносильно неприводимости над $ℚ$, минимальный многочлен имеет *степень 3* (ярус 3)."
+  },
+  {
+   "line": 109,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора): «фиксирует ярус (∛2 — ярус 3)» при степенях 2 и 3. cbrt2_rung_three (FieldCbrt2.v:390) — конъюнкция: всякий ненулевой элемент Cbrt обратим (Cb_is_field, :289); t·t·t = 2, и нет рационального r с r·r·r = 2; 1, t, t² порождают Cbrt над ℚ и линейно независимы (Cb_basis, :340); cbrt2_poly неприводим, степени 3; многочлен степени не выше второй с рациональными коэффициентами обращается в нуль в t, только если он нулевой (cbrt2_poly_is_minimal, :363). Cbrt (:145) — тройки рациональных чисел с правилом t³ = 2; обратимость — через норму: Cbnorm_zero (:266), спуск norm3_descent (:74). Closed under the global context.",
+   "theorem": "cbrt2_rung_three",
+   "file": "src/algebra/FieldCbrt2.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Общая лемма Гаусса — одно правило вместо многих спусков: корень $n$-й степени из целого есть целое или иррациональное. Оно разом решает иррациональность и — при степенях 2 и 3 — фиксирует ярус ($\\sqrt[3]2$ — ярус 3, недостижимый квадратичной башней)."
+  },
+  {
+   "line": 154,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«При степенях 2 и 3 тот же критерий задаёт и ярус»: cubic_irreducible_iff_no_root (IrreducibilityQ.v:224): forall c0 c1 c2 c3, ~ c3 == 0 -> (irreducible_Q [c0; c1; c2; c3] <-> forall x, ~ is_root [c0; c1; c2; c3] x). Closed under the global context. quadratic_irreducible_iff_no_root (IrreducibilityQ.v:202): forall c0 c1 c2, ~ c2 == 0 -> (irreducible_Q [c0; c1; c2] <-> forall x, ~ is_root [c0; c1; c2] x). Closed under the global context. При степени 4 — нет: quartic_no_root_but_reducible (IrreducibilityQ.v:419): (forall x, ~ is_root [-4; 0; 0; 0; 1] x) /\\ reducible_Q [-4; 0; 0; 0; 1] — множители [-2; 0; 1] и [2; 0; 1]; свод — no_root_criterion_fails_at_degree_4 (:440). Closed under the global context.",
+   "theorem": "cubic_irreducible_iff_no_root",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Общая лемма Гаусса дала единый критерий иррациональности вместо россыпи отдельных спусков, обобщив прежний кубический тест на любую степень; при степенях 2 и 3 тот же критерий задаёт и ярус."
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sqrt2_poly_irreducible (IrreducibilityQ.v:373): irreducible_Q sqrt2_poly /\\ poly_degree sqrt2_poly = 2. irreducible_Q (IrreducibilityQ.v:153): старший коэффициент не нуль (lead_nz, :145), степень не ниже первой, и нет разложения на два множителя степени не ниже первой (reducible_Q, :148; произведение списков — poly_mul, :97). Closed under the global context.",
+   "theorem": "sqrt2_poly_irreducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Степень списка сама яруса не задаёт; его задаёт неприводимость — `IrreducibilityQ.v`: $x^2-2$, $x^3-2$ и $x^2-x-1$ неприводимы над $ℚ$ (`sqrt2_poly_irreducible`, `cbrt2_poly_irreducible`, `golden_poly_irreducible`)."
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cbrt2_poly_irreducible (IrreducibilityQ.v:385): irreducible_Q cbrt2_poly /\\ poly_degree cbrt2_poly = 3. Цепочка: cbrt2_from_test (:334) ⟹ cbrt2_poly_no_root (:365) ⟹ no_root_irreducible_deg23 (:182). irreducible_Q (IrreducibilityQ.v:153): старший коэффициент не нуль (lead_nz, :145), степень не ниже первой, и нет разложения на два множителя степени не ниже первой (reducible_Q, :148; произведение списков — poly_mul, :97). Closed under the global context.",
+   "theorem": "cbrt2_poly_irreducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Степень списка сама яруса не задаёт; его задаёт неприводимость — `IrreducibilityQ.v`: $x^2-2$, $x^3-2$ и $x^2-x-1$ неприводимы над $ℚ$ (`sqrt2_poly_irreducible`, `cbrt2_poly_irreducible`, `golden_poly_irreducible`)."
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "golden_poly_irreducible (IrreducibilityQ.v:401): irreducible_Q golden_poly /\\ poly_degree golden_poly = 2, где golden_poly := [-1; -1; 1] (:396); отсутствие корня — из no_rational_golden (stdlib/GoldenFibonacci.v:137). Closed under the global context.",
+   "theorem": "golden_poly_irreducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Степень списка сама яруса не задаёт; его задаёт неприводимость — `IrreducibilityQ.v`: $x^2-2$, $x^3-2$ и $x^2-x-1$ неприводимы над $ℚ$ (`sqrt2_poly_irreducible`, `cbrt2_poly_irreducible`, `golden_poly_irreducible`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора): сноска добавлена. quadratic_irreducible_iff_no_root (IrreducibilityQ.v:202): forall c0 c1 c2, ~ c2 == 0 -> (irreducible_Q [c0; c1; c2] <-> forall x, ~ is_root [c0; c1; c2] x). Closed under the global context.",
+   "theorem": "quadratic_irreducible_iff_no_root",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`IrreducibilityQ.v`: при степенях 2 и 3 неприводимость над $ℚ$ равносильна отсутствию рационального корня (`quadratic_irreducible_iff_no_root`, `cubic_irreducible_iff_no_root`); при степени 4 это уже неверно — $x^4-4=(x^2-2)(x^2+2)$ не имеет рационального корня и разлагается (`quartic_no_root_but_reducible`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cubic_irreducible_iff_no_root (IrreducibilityQ.v:224): forall c0 c1 c2 c3, ~ c3 == 0 -> (irreducible_Q [c0; c1; c2; c3] <-> forall x, ~ is_root [c0; c1; c2; c3] x). Closed under the global context.",
+   "theorem": "cubic_irreducible_iff_no_root",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`IrreducibilityQ.v`: при степенях 2 и 3 неприводимость над $ℚ$ равносильна отсутствию рационального корня (`quadratic_irreducible_iff_no_root`, `cubic_irreducible_iff_no_root`); при степени 4 это уже неверно — $x^4-4=(x^2-2)(x^2+2)$ не имеет рационального корня и разлагается (`quartic_no_root_but_reducible`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "quartic_no_root_but_reducible (IrreducibilityQ.v:419): (forall x, ~ is_root [-4; 0; 0; 0; 1] x) /\\ reducible_Q [-4; 0; 0; 0; 1] — множители [-2; 0; 1] и [2; 0; 1]; свод — no_root_criterion_fails_at_degree_4 (:440). Closed under the global context.",
+   "theorem": "quartic_no_root_but_reducible",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`IrreducibilityQ.v`: при степенях 2 и 3 неприводимость над $ℚ$ равносильна отсутствию рационального корня (`quadratic_irreducible_iff_no_root`, `cubic_irreducible_iff_no_root`); при степени 4 это уже неверно — $x^4-4=(x^2-2)(x^2+2)$ не имеет рационального корня и разлагается (`quartic_no_root_but_reducible`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Q_nth_root_integer (IrreducibilityQ.v:280): forall (r : Q) (m : Z) (k : nat), qpow r (S k) == inject_Z m -> exists z : Z, r == inject_Z z /\\ zpow z (S k) = m; выведено из nth_root_integer_or_irrational (RationalRootTest.v:62). Closed under the global context.",
+   "theorem": "Q_nth_root_integer",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Иррациональность $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ и $\\sqrt[3]2$ выведена из одного теста на уровне рациональных чисел (`Q_nth_root_integer`; `sqrt2_from_test`, `sqrt3_from_test`, `sqrt5_from_test`, `cbrt2_from_test`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sqrt2_from_test (IrreducibilityQ.v:313): forall r : Q, ~ (r * r == 2) — из Q_nth_root_integer (:280), без отдельного спуска. Closed under the global context.",
+   "theorem": "sqrt2_from_test",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Иррациональность $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ и $\\sqrt[3]2$ выведена из одного теста на уровне рациональных чисел (`Q_nth_root_integer`; `sqrt2_from_test`, `sqrt3_from_test`, `sqrt5_from_test`, `cbrt2_from_test`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sqrt3_from_test (IrreducibilityQ.v:320): forall r : Q, ~ (r * r == 3) — из Q_nth_root_integer (:280), без отдельного спуска. Closed under the global context.",
+   "theorem": "sqrt3_from_test",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Иррациональность $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ и $\\sqrt[3]2$ выведена из одного теста на уровне рациональных чисел (`Q_nth_root_integer`; `sqrt2_from_test`, `sqrt3_from_test`, `sqrt5_from_test`, `cbrt2_from_test`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sqrt5_from_test (IrreducibilityQ.v:327): forall r : Q, ~ (r * r == 5) — из Q_nth_root_integer (:280), без отдельного спуска. Closed under the global context.",
+   "theorem": "sqrt5_from_test",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Иррациональность $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ и $\\sqrt[3]2$ выведена из одного теста на уровне рациональных чисел (`Q_nth_root_integer`; `sqrt2_from_test`, `sqrt3_from_test`, `sqrt5_from_test`, `cbrt2_from_test`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cbrt2_from_test (IrreducibilityQ.v:334): forall r : Q, ~ (r * r * r == 2) — из Q_nth_root_integer (:280), без отдельного спуска. Closed under the global context.",
+   "theorem": "cbrt2_from_test",
+   "file": "src/algebra/IrreducibilityQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Иррациональность $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ и $\\sqrt[3]2$ выведена из одного теста на уровне рациональных чисел (`Q_nth_root_integer`; `sqrt2_from_test`, `sqrt3_from_test`, `sqrt5_from_test`, `cbrt2_from_test`)."
+  },
+  {
+   "line": 104,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«В частности ∛2 ∉ ℚ[√2]»: Theorem cbrt2_not_in_Qsqrt2 : ~ (exists x : RQ, req (rcube x) (2, 0)) (CubicRoleLimit.v:211) — первый этаж; из теоремы о башне он получается как cbrt2_first_floor (QuadraticTower.v:418). Closed under the global context.",
+   "theorem": "cbrt2_not_in_Qsqrt2",
+   "file": "src/stdlib/CubicRoleLimit.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Если $\\sqrt[3]2$ — ярус 3, то оно недостижимо квадратичной башней (ярусами вида $2^k$): доказано, что числа с кубом $2$ нет ни на одном этаже никакой квадратичной башни над $ℚ$, в частности $\\sqrt[3]2\\notinℚ[\\sqrt2]$.[^6]"
+  },
+  {
+   "line": 175,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора): сноска дополнена. no_cbrt2_in_quadratic_tower (QuadraticTower.v:265): forall F iota, QuadTower F iota -> forall x : fld_car F, ~ fld_eq F (fld_mul F x (fld_mul F x x)) (iota 2). Из cubic_no_root_in_tower (:241) и cbrt2_from_test (IrreducibilityQ.v:334). Closed under the global context.",
+   "theorem": "no_cbrt2_in_quadratic_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`no_cbrt2_in_quadratic_tower` (`algebra/QuadraticTower.v`): ни на одном этаже никакой башни квадратичных расширений над $ℚ$ нет числа с кубом $2$."
+  },
+  {
+   "line": 175,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cubic_no_root_in_tower (QuadraticTower.v:241): forall F iota, QuadTower F iota -> forall c0 c1 c2 c3 : Q, ~ c3 == 0 -> (forall r : Q, ~ c0 + r * (c1 + r * (c2 + r * c3)) == 0) -> forall x : fld_car F, ~ fld_eq F (fld_cubic F (iota c0) (iota c1) (iota c2) (iota c3) x) (fld_0 F). Индукция по высоте башни; шаг — cubic_root_descends (:116). Closed under the global context.",
+   "theorem": "cubic_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Общая теорема — `cubic_no_root_in_tower`: кубическое уравнение с рациональными коэффициентами без рационального корня не имеет корня ни на одном этаже."
+  }
+ ]
+}

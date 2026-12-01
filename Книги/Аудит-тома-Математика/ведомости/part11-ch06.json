@@ -1,0 +1,685 @@
+{
+ "batch": "audit-part-11",
+ "chapter": "11 Алгебра, поля, Галуа/06 Синтез и карта границ.md",
+ "checked": "2026-11-23",
+ "auto": true,
+ "records": [
+  {
+   "line": 8,
+   "theorem": "greek_cubics_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "конструктивность как достижимость ярусом $2$ и греческие невозможности как теоремы о ярусе (11.3)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Достижимость ярусом 2 — pentagon_root_on_first_floor (:401). Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог».",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 29,
+   "theorem": "cubic_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "*конструктивность* — достижимость ярусом $2$; греческие невозможности — требование яруса $3$, структурно вне квадратичной башни (11.3);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): «структурно вне квадратичной башни» — для всякой башни и всех трёх уравнений: cubic_no_root_in_tower (QuadraticTower.v:241): forall F iota, QuadTower F iota -> forall c0 c1 c2 c3 : Q, ~ c3 == 0 -> (forall r : Q, ~ c0 + r * (c1 + r * (c2 + r * c3)) == 0) -> forall x : fld_car F, ~ fld_eq F (fld_cubic F (iota c0) (iota c1) (iota c2) (iota c3) x) (fld_0 F). Индукция по высоте башни; шаг — cubic_root_descends (:116). Closed under the global context. Свод по трём уравнениям — greek_cubics_no_root_in_tower (:334). Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог».",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 30,
+   "theorem": "eight_square",
+   "file": "src/stdlib/HurwitzTower.v",
+   "claim": "корни из единицы, норменные формы $1,2,4,8$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Тождества мультипликативности суммы n квадратов над ℚ: one_square (:58), two_square (:62), four_square (:68), eight_square (:77); замкнутость единичных — unit_octonion_closed (:98). Что других размерностей нет (теорема Гурвица), в файле не доказывается. Корни из единицы отдельными объявлениями не представлены (в CliffordField.v — gi_sq: i² = −1). Closed under the global context."
+  },
+  {
+   "line": 30,
+   "theorem": "Fp_field",
+   "file": "src/algebra/PrimeField.v",
+   "claim": "поля $\\FF_p$ (11.4);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 5, слово автора) (формализацией; текст фразы не менялся): в формализации были два простых (F5_field, F7_field — обратимость ненулевых); теперь — поле при всяком простом p. Fp_field (PrimeField.v:185): forall p, is_prime p -> Field — экземпляр записи Field (stdlib/RingField.v:54): носитель nat, равенство cong p a b := a mod p = b mod p (:71), действия — сложение и умножение натуральных чисел, противоположный fp_opp p a := p - a mod p (:103), обратный a ^ (p - 2); что стоит в записи — Fp_field_data (:192). Обратимость — fp_inv_r (:161): is_prime p -> ~ cong p a 0 -> cong p (a * a ^ (p - 2)) 1, из fermat_little (numbertheory/EulerFermat.v:174). 0 и 1 различны — Fp_nontrivial (:212). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "galois_inclusion_reversing",
+   "file": "src/algebra/GaloisCorrespondenceQ23.v",
+   "claim": "*группа Галуа* — роль-симметрия корней (конкретная $V_4$-таблица для $ℚ[\\sqrt2,\\sqrt3]$: автоморфизмы, неподвижные подполя, обращение включения)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора) (формализацией; текст фразы не менялся): «обращение включения» — galois_inclusion_reversing (GaloisCorrespondenceQ23.v:339): forall S S' : V4 -> bool, is_subgroup S -> is_subgroup S' -> ((forall g, S g = true -> S' g = true) <-> (forall u, Fix S' u -> Fix S u)). Closed under the global context. Автоморфизмы — galois_group_is_V4 (:134); неподвижные подполя — Fix_is_subfield (:425).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "perfect_nontrivial_not_solvable",
+   "file": "src/algebra/SolvableGroup.v",
+   "claim": "неразрешимость — совершенное ядро (11.5).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem perfect_nontrivial_not_solvable (:216): forall H, IsDerived H H -> (exists x, mem H x /\\ x <> gid G) -> ~ SolvableFrom H — для всякой абстрактной группы GroupStr и всякой её подгруппы. Closed under the global context."
+  },
+  {
+   "line": 34,
+   "theorem": "no_rational_order5",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "*запрещено* (кубический ярус для циркуля, пятая ось для решётки)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_rational_order5 (:117): ~ (exists x : Q, tau x 5 == 2 /\\ ~ (x == 2)), где tau — последовательность следов τ_{k+1} = x·τ_k − τ_{k−1}. С шага 4 Части XI запрет стоит и для матриц: no_integer_matrix_of_order_5 (stdlib/CrystallographicOrders.v:689; отдельная запись). Решётки как объекта в формализации нет (связь матрицы с симметрией решётки — чтение; глава XI.3, сноска 7). О «кубическом ярусе для циркуля» — запись к стр. 29. Closed under the global context."
+  },
+  {
+   "line": 38,
+   "theorem": "galois_correspondence_Q23",
+   "file": "src/algebra/GaloisCorrespondenceQ23.v",
+   "claim": "с настоящим соответствием (для $ℚ[\\sqrt2,\\sqrt3]$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора) (формализацией; текст фразы не менялся): galois_correspondence_Q23 (GaloisCorrespondenceQ23.v:746) — конъюнкция шести утверждений: группа симметрий есть V4; подгрупп ровно пять; неподвижное множество подгруппы — подполе; Stab (Fix S) = S; включение обращается в обе стороны; промежуточная подалгебра при посылке о трёх корнях есть неподвижное множество одной из пяти подгрупп. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 39,
+   "theorem": "perfect_nontrivial_not_solvable",
+   "file": "src/algebra/SolvableGroup.v",
+   "claim": "настоящим движком неразрешимости",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Общая теорема об абстрактной группе: совершенная подгруппа с неединичным элементом не разрешима (:216); производная подгруппа задана свойством минимальности (IsDerived), разрешимость — индуктивным предикатом SolvableFrom. Пример разрешимой группы — boolGroup_solvable. Примера совершенной неединичной группы в src нет (A₅ не построена). Closed under the global context."
+  },
+  {
+   "line": 39,
+   "theorem": null,
+   "file": null,
+   "claim": "И всё это — на конечных координатах; по `Print Assumptions` ключевые файлы не вводят новых логических аксиом (часть утверждений предыдущих глав — математическое чтение поверх этого формального ядра).",
+   "page_price": "не вводят новых логических аксиом",
+   "verdict": "ok",
+   "note": "Print Assumptions снят для всех 362 объявлений Lemma/Theorem/Corollary/Example 32 файлов (12 файлов src/algebra и 20 файлов, названных в Главах 11.1–11.5 или подключённых ими): все — Closed under the global context (пробный файл PA.v). Строк Axiom, Parameter, Admitted в этих файлах нет; Reals и классические модули не подключаются.",
+   "assumptions": "362 объявления 32 файлов: Closed under the global context"
+  },
+  {
+   "line": 44,
+   "theorem": null,
+   "file": null,
+   "claim": "Галуа-в-ToS — конкретная ярусно-норменно-соответственная тень над $ℚ$, конечно-актуальная и не требующая аксиом.",
+   "page_price": "не требующая аксиом",
+   "verdict": "ok",
+   "note": "Цена верна: все 362 объявления кластера — Closed under the global context (PA.v).",
+   "assumptions": "362 объявления 32 файлов: Closed under the global context"
+  },
+  {
+   "line": 66,
+   "theorem": "radical_tower_no_maximal_rung",
+   "file": "src/algebra/RadicalTower.v",
+   "claim": "у которой *нет максимальной ступени* и в которой *каждый* элемент локализован на какой-то конечной ступени.[^1]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (формализацией; текст фразы не менялся): в прежнем файле «нет максимальной ступени» было ростом числовой пометки записи AlgTower; теперь это теорема о полях: radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Башня формализации — корни степени 2ⁿ из двух; три первых этажа башни, выписанной на странице, — page_tower_three_floors (:445); следующий абзац страницы и сноска 1 называют это прямо. Вне формализации: само алгебраическое замыкание ℚ — что корни всякого рационального многочлена лежат на какой-то ступени (на ступенях башни rung лежат корни степени 2ⁿ из двух и их рациональные сочетания, не более); мультиквадратичная башня √2, √3, √5, … дальше третьего этажа (независимость корней из всех простых); прямой предел башни как одно поле; многочлены над полем и присоединение корня произвольного многочлена (шапка RadicalTower.v, «NOT claimed»).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 67,
+   "theorem": "RealProcess",
+   "file": "src/process/ProcessCore.v",
+   "claim": "Это в точности тип объекта, которым был весь том: процесс над конечными стадиями, как `RealProcess`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition RealProcess := nat -> Q (process/ProcessCore.v:34; то же определение повторено ещё в девяти файлах). AlgTower — запись с семейством carrier : nat -> Type; общее у них — индексация натуральными числами. Формальной связи между двумя объявлениями нет, страница её и не утверждает. Closed under the global context."
+  },
+  {
+   "line": 75,
+   "theorem": "radical_tower_no_maximal_rung",
+   "file": "src/algebra/RadicalTower.v",
+   "claim": "Формализация доказывает именно *башенную онтологию* процесса — на бесконечной башне настоящих полей $ℚ\\subsetℚ[2^{1/2}]\\subsetℚ[2^{1/4}]\\subset\\cdots$: каждая ступень — поле, вложение в следующую — инъективный гомоморфизм, и максимальной ступени нет: на каждой ступени есть элемент без квадратного корня, а на следующей корень есть.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): абзац переписан — названа башня, на которой доказана «башенная онтология». radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. «Каждая ступень — поле»: rF (rung n) : Field по типу записи Rung (:153).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 81,
+   "theorem": null,
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "claim": "то, что для *самого* $ℚ$ замыкание конструктивно (без выбора, факторизация над $ℚ$ алгоритмична), — классическое / математическое чтение поверх этой модели.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Статус назван верно: факторизации многочленов, присоединения корня к произвольному полю и утверждения «корни всякого рационального многочлена лежат в конечном расширении» в src нет (поиск по объявлениям)."
+  },
+  {
+   "line": 96,
+   "theorem": null,
+   "file": "src/algebra/FieldExtension.v",
+   "claim": "*Построено (0 аксиом)* | весь кластер: расширения $ℚ$ и степень-ярус",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Цена верна (PA.v: все объявления кластера — Closed under the global context). Расширения заданы записями из рациональных координат с выписанными операциями: пары для ℚ[√2], ℚ[√5], ℚ[i] (CubicRoleLimit.v, ConstructiblePolygons.v, CliffordField.v), четвёрка E для ℚ[√2,√3] (GaloisQ23.v). Степень — poly_degree списка коэффициентов (ext_degree_sqrt2_is_2, ext_degree_cbrt2_is_3: reflexivity) и числовые постоянные ext_degree := 4, tower_law: 2·2 = 4; общего понятия степени расширения нет — страница относит общий закон башни к несделанному.",
+   "assumptions": "все 20 объявлений FieldExtension.v: Closed under the global context"
+  },
+  {
+   "line": 96,
+   "theorem": "greek_cubics_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "степень-ярус, греческие невозможности",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): построено: greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог».",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 96,
+   "theorem": "crystallographic_restriction",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "кристаллографическое ограничение, норменные формы",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "crystallographic_restriction (:196): рациональное x из [−2, 2] в несократимой записи s/t, у которого последовательность следов возвращается к 2 (tau x n == 2 при некотором n >= 1), есть одно из −2, −1, 0, 1, 2; realizable_orders (:129) — пять значений дают возврат на шагах 1, 2, 3, 4, 6. С шага 4 Части XI ограничение стоит и теоремой о матрицах: integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679; отдельная запись). Решётки как объекта в формализации нет. Норменные формы — one_square, two_square, four_square, eight_square (HurwitzTower.v). Closed under the global context."
+  },
+  {
+   "line": 96,
+   "theorem": "Fp_field",
+   "file": "src/algebra/PrimeField.v",
+   "claim": "норменные формы, $\\FF_p$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 5, слово автора) (формализацией; текст фразы не менялся): Fp_field (PrimeField.v:185): forall p, is_prime p -> Field — экземпляр записи Field (stdlib/RingField.v:54): носитель nat, равенство cong p a b := a mod p = b mod p (:71), действия — сложение и умножение натуральных чисел, противоположный fp_opp p a := p - a mod p (:103), обратный a ^ (p - 2); что стоит в записи — Fp_field_data (:192). Обратимость — fp_inv_r (:161): is_prime p -> ~ cong p a 0 -> cong p (a * a ^ (p - 2)) 1, из fermat_little (numbertheory/EulerFermat.v:174). 0 и 1 различны — Fp_nontrivial (:212). Closed under the global context. В записи вычетов — Fp_residues_field (:341). Норменные формы: строение единичных на этажах — norm_tower_units_ladder (algebra/NormTowerUnits.v:874).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 96,
+   "theorem": "s3_non_commutative",
+   "file": "src/algebra/GaloisGroup.v",
+   "claim": "$S_3$, группы $S_5$ и $A_5$ (совершенность $A_5$, неразрешимость $S_5$)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): «числовой слой S₅» → группы целиком. S₃: s3_non_commutative (GaloisGroup.v:105) и s3_six_distinct (PermutationGroups.v:86): NoDup (map s3_image s3_all); s3_arrangements_complete (:94): всякая тройка попарно различных точек из {1, 2, 3} есть образ одной из шести; s3_closed (:117): forall p q, In p s3_all -> In q s3_all -> exists r, In r s3_all /\\ forall n, perm_compose p q n = r n; s3_order_is_length (:126): GaloisGroup.s3_order = length s3_all. Closed under the global context. S₅ и A₅ — отдельные записи к той же фразе."
+  },
+  {
+   "line": 96,
+   "theorem": "fix_sig_iff",
+   "file": "src/algebra/GaloisQ23.v",
+   "claim": "конкретная $V_4$-таблица Галуа для $ℚ[\\sqrt2,\\sqrt3]$ (автоморфизмы, неподвижные подполя)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Четыре отображения a_id, a_sig, a_tau, a_st сохраняют сложение и умножение, неподвижны на ℚ, инволютивны, перемножаются по таблице V₄ и попарно различны (GaloisDegreeQ23.v: galois_group_four_distinct). Неподвижные множества описаны координатами: fix_sig_iff (:132), fix_tau_iff, fix_st_iff, fix_V4_iff. Слово «таблица» точно. Что строки замкнуты по умножению и что E — поле, в файлах не доказано (Check.v: rows_are_subrings, E_is_a_field). Closed under the global context."
+  },
+  {
+   "line": 96,
+   "theorem": "coprime_div_pow_unit",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "общая лемма Гаусса",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "coprime_div_pow_unit (:49): rel_prime x y -> (x | zpow y n) -> x = 1 \\/ x = -1 при всяком n — «общая» значит «для любой степени» (прежде было только для куба). Это следствие леммы Гаусса; сама лемма (a | bc, (a,b)=1 ⇒ a | c) — Znumtheory.Gauss стандартной библиотеки. Общая теорема о рациональных корнях целочисленного многочлена есть в foundation/H1AlgebraicElement.v (rational_root_criterion), которого страницы Части не называют. Closed under the global context."
+  },
+  {
+   "line": 96,
+   "theorem": "perfect_nonabelian_not_solvable_nodec",
+   "file": "src/algebra/PermutationGroups.v",
+   "claim": "движок разрешимости (совершенная неабелева$ \\Rightarrow$ не разрешима)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора) (формализацией; текст фразы не менялся): в прежней теореме стояла третья, не названная посылка; теперь — perfect_nonabelian_not_solvable_nodec (PermutationGroups.v:165): forall G : GroupStr, Perfect G -> NonAbelianFull G -> ~ Solvable G. В прежних perfect_nonabelian_not_solvable (SolvableGroup.v:242) и quintic_galois_group_not_solvable (:258) стоит ещё посылка forall a b, a = b \\/ a <> b. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 96,
+   "theorem": "E_is_splitting_field",
+   "file": "src/algebra/FieldQ23.v",
+   "claim": "конкретное поле разложения",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора) (формализацией; текст фразы не менялся): E_is_splitting_field (FieldQ23.v:456) — конъюнкция: всякий ненулевой элемент E обратим; x·x = 2 в E тогда и только тогда, когда x = r2 или x = −r2; то же для 3 и r3; всякий элемент E есть комбинация 1, r2, r3, r2·r3 с рациональными коэффициентами. Опирается на sqrt_in_E_pm (:429). Closed under the global context. Что E — поле: E_is_field (FieldQ23.v:259): forall u, ~ Eeq u Ezero -> exists v, Eeq (Emul u v) Eone. E_field (:277) — запись E как экземпляр Field; обратный Einv (:239) приходит из поля ℚ[√2][√3] по изоморфизму E_is_iterated_quadratic (:220); E_integral (:280) — нет делителей нуля. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 96,
+   "theorem": "radical_tower_no_maximal_rung",
+   "file": "src/algebra/RadicalTower.v",
+   "claim": "**бесконечная башня полей без максимальной ступени** (модель замыкания $ℚ$ как процесса) | нет |",
+   "page_price": "нет (0 аксиом)",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): «замыкание ℚ как процесс» → «бесконечная башня полей без максимальной ступени (модель замыкания ℚ как процесса)». radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 97,
+   "theorem": null,
+   "file": null,
+   "claim": "абстрактное соответствие $L/K\\mapsto\\Aut(L/K)$ для *произвольного* $L/K$; простота $A_5$ (перебор нормальных подгрупп; движку достаточно доказанной совершенности); полная теорема Абеля–Руффини; Основная теорема теории Галуа в общем; общий закон башни",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): слова о простоте A₅ уточнены. Статус «не сделано» честен: простоты A₅ в src нет (a5_is_simple, GaloisCorrespondence.v:142, — равенство постоянной числу); совершенность доказана — A5_perfect (PermutationGroups.v:460). Основной теоремы теории Галуа в общем виде и общего закона башни в src нет; для ℚ ⊂ ℚ[√2] ⊂ ℚ[√2,√3] — tower_law_Q23 (FieldQ23.v:398), galois_correspondence_Q23 (GaloisCorrespondenceQ23.v:746). Вне формализации: что группа Галуа общей квинтики (или конкретного многочлена) есть S₅; равносильность «решается в радикалах ⇔ группа разрешима» (определений «группа Галуа многочлена» и «разрешимо в радикалах» в src/algebra нет); простота A₅."
+  },
+  {
+   "line": 112,
+   "theorem": "radical_tower_no_maximal_rung",
+   "file": "src/algebra/RadicalTower.v",
+   "claim": "построено (0 аксиом, включая башню полей без максимальной ступени)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): «включая замыкание-процесс» → «включая башню полей без максимальной ступени». Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 122,
+   "theorem": "nth_root_integer_or_irrational",
+   "file": "src/algebra/RationalRootTest.v",
+   "claim": "общая лемма Гаусса / рациональный корневой тест (закроется ли процесс в $ℚ$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В названном Главой 11.2 файле тест стоит в форме чистой степени: nth_root_integer_or_irrational (:62) — если (p/q)^(k+1) целое при взаимно простых p, q и q > 0, то q = 1. Общий тест для всякого целочисленного многочлена есть в foundation/H1AlgebraicElement.v: rational_root_criterion (:137) — p | a₀ и q | aₙ; приведённый случай — foundation/MonicRationalRoot.v. Оба — Closed under the global context; страницы Части их не называют."
+  },
+  {
+   "line": 122,
+   "theorem": "crystallographic_restriction",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "критерий конструктивности (ярус $2^k$) и целочисленность следа",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Целочисленность следа — crystallographic_restriction (:196); с шага 4 Части XI правило стоит в матричной форме: след задаёт порядок (sl2z_order_trace, stdlib/CrystallographicOrders.v:521), порядок — ровно из {1, 2, 3, 4, 6} (integer_matrix_orders_exactly, :679). Критерий «построимо ⇔ ярус 2^k» в src не формализован (нет определения построимости); Глава 11.3, сноска 1, это оговаривает, а здесь он назван правилом теории, а не доказанным. Closed under the global context."
+  },
+  {
+   "line": 122,
+   "theorem": "four_square",
+   "file": "src/stdlib/HurwitzTower.v",
+   "claim": "мультипликативность нормы ($1,2,4,8$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "one_square (:58), two_square (:62), four_square (:68), eight_square (:77) — тождества над ℚ, доказаны тактикой ring. Closed under the global context."
+  },
+  {
+   "line": 122,
+   "theorem": "fix_tau_iff",
+   "file": "src/algebra/GaloisQ23.v",
+   "claim": "соответствие Галуа (подгруппа${}\\leftrightarrow{}$подполе)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Названо как правило теории. В src ему отвечают леммы о неподвижных множествах (fix_sig_iff, fix_tau_iff, fix_st_iff, fix_V4_iff) и, с шага 6 Части XI, соответствие в обе стороны для этого расширения: galois_correspondence_Q23 (algebra/GaloisCorrespondenceQ23.v:746). Closed under the global context."
+  },
+  {
+   "line": 122,
+   "theorem": "SolvableFrom",
+   "file": "src/algebra/SolvableGroup.v",
+   "claim": "разрешимость (производный ряд достигает $\\{e\\}$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Inductive SolvableFrom (:138): solv_triv — подгруппа единична; solv_step — IsDerived H D и SolvableFrom D дают SolvableFrom H. Solvable := SolvableFrom fullS. Это конечный производный ряд, доходящий до единичной подгруппы."
+  },
+  {
+   "line": 124,
+   "theorem": null,
+   "file": "src/algebra/GaloisQ23.v",
+   "claim": "всюду конечные данные над $ℚ$: координаты расширений, списки коэффициентов, приближения, перестановки, элементы $\\FF_p$, автоморфизмы как формулы, ступени башни",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Соответствует типам: Record E (четыре рациональные координаты), list Q (FieldExtension.v), вычеты nat с операциями mod p, a_sig, a_tau, a_st — формулы на координатах, carrier multiquadratic n = list Q. Перестановки в GaloisGroup.v — функции nat -> nat (Perm), в QuinticUnsolvable.v — списки длины 5."
+  },
+  {
+   "line": 131,
+   "theorem": null,
+   "file": null,
+   "claim": "Целостную алгебру над $ℚ$ на конечных координатах (ключевые файлы — 0 новых аксиом по `Print Assumptions`)",
+   "page_price": "0 новых аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "Цена верна: 362 объявления 32 файлов — Closed under the global context (PA.v).",
+   "assumptions": "362 объявления 32 файлов: Closed under the global context"
+  },
+  {
+   "line": 132,
+   "theorem": "Fp_field",
+   "file": "src/algebra/PrimeField.v",
+   "claim": "ярусы, невозможности, нормы, конечные поля,",
+   "page_price": "0 новых аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "«Невозможности» закрыты на шаге 3 Части XI (25.11): greek_cubics_no_root_in_tower (algebra/QuadraticTower.v:334). «Конечные поля» закрыты на шаге 5 (01.12): Fp_field (PrimeField.v:185): forall p, is_prime p -> Field — экземпляр записи Field (stdlib/RingField.v:54): носитель nat, равенство cong p a b := a mod p = b mod p (:71), действия — сложение и умножение натуральных чисел, противоположный fp_opp p a := p - a mod p (:103), обратный a ^ (p - 2); что стоит в записи — Fp_field_data (:192). Обратимость — fp_inv_r (:161): is_prime p -> ~ cong p a 0 -> cong p (a * a ^ (p - 2)) 1, из fermat_little (numbertheory/EulerFermat.v:174). 0 и 1 различны — Fp_nontrivial (:212). Closed under the global context. Нормы и степени многочленов — как сказано. Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 133,
+   "theorem": "perfect_nonabelian_not_solvable_nodec",
+   "file": "src/algebra/PermutationGroups.v",
+   "claim": "движок неразрешимости (совершенная неабелева$ \\Rightarrow$ не разрешима), и бесконечную башню полей — модель замыкания как процесса.",
+   "page_price": "0 новых аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): «и замыкание как процесс» → «и бесконечную башню полей — модель замыкания как процесса». Движок: perfect_nonabelian_not_solvable_nodec (PermutationGroups.v:165): forall G : GroupStr, Perfect G -> NonAbelianFull G -> ~ Solvable G. Closed under the global context. Башня — отдельная запись к той же фразе. Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 146,
+   "theorem": null,
+   "file": null,
+   "claim": "Завершённые тотальности заменены процессами и кодировками; 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Цена верна: 362 объявления 32 файлов — Closed under the global context (PA.v).",
+   "assumptions": "362 объявления 32 файлов: Closed under the global context"
+  },
+  {
+   "line": 154,
+   "theorem": "greek_cubics_no_root_in_tower",
+   "file": "src/algebra/QuadraticTower.v",
+   "claim": "Конструктивность оказалась достижимостью ярусом $2$, а греческие невозможности — теоремами о ярусе.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Достижимость ярусом 2 — pentagon_root_on_first_floor (:401), pentagon_in_Qsqrt5 (stdlib/ConstructiblePolygons.v). Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог».",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 155,
+   "theorem": "residue_order_divides",
+   "file": "src/algebra/PrimeField.v",
+   "claim": "Конечные мультипликативные структуры (корни единицы, нормы $1,2,4,8$, $\\FF_p$) дали позитивную алгебру конечного порядка.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 5, слово автора) (формализацией; текст фразы не менялся): «конечного порядка»: is_order p a k := 1 <= k /\\ (a ^ k) mod p = 1 /\\ forall j, 1 <= j < k -> (a ^ j) mod p <> 1 (PrimeField.v:379). residue_order_divides (:474): forall p a, is_prime p -> 1 <= a <= p - 1 -> exists k, is_order p a k /\\ Nat.divide k (p - 1); из order_divides_p_minus_1 (:420) и fermat_little (numbertheory/EulerFermat.v:174). Closed under the global context. Поле — Fp_field (:185); нормы — norm_tower_units_ladder (algebra/NormTowerUnits.v:874).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 156,
+   "theorem": "galois_inclusion_reversing",
+   "file": "src/algebra/GaloisCorrespondenceQ23.v",
+   "claim": "В центре — конкретная $V_4$-таблица Галуа для $ℚ[\\sqrt2,\\sqrt3]$ (автоморфизмы, неподвижные подполя, обращение включения)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора) (формализацией; текст фразы не менялся): galois_inclusion_reversing (GaloisCorrespondenceQ23.v:339): forall S S' : V4 -> bool, is_subgroup S -> is_subgroup S' -> ((forall g, S g = true -> S' g = true) <-> (forall u, Fix S' u -> Fix S u)). Closed under the global context. Свод — galois_correspondence_Q23 (:746).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "theorem": "quintic_group_engine",
+   "file": "src/algebra/PermutationGroups.v",
+   "claim": "движок групповой неразрешимости (совершенная неабелева$ \\Rightarrow$ не разрешима; $A_5$ совершенна, $S_5$ не разрешима; к общей квинтике это прилагается классическим чтением)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): «с явными классическими посылками о A₅/S₅» → что доказано и что остаётся чтением. quintic_group_engine (PermutationGroups.v:576) — конъюнкция: движок без посылки о равенстве; Perfect A5, NonAbelianFull A5, ~ Solvable A5; IsDerived S5 (fullS S5) A5sub, IsDerived S5 A5sub A5sub; ~ Solvable S5, ~ Perfect S5; длины списков 120 и 60. Closed under the global context. Вне формализации: что группа Галуа общей квинтики (или конкретного многочлена) есть S₅; равносильность «решается в радикалах ⇔ группа разрешима» (определений «группа Галуа многочлена» и «разрешимо в радикалах» в src/algebra нет); простота A₅.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 159,
+   "theorem": "s5_not_solvable",
+   "file": "src/algebra/GaloisCorrespondence.v",
+   "claim": "поднявшие прежние числовые счётчики и флаг до реальных результатов.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Счётчики и флаг названы верно: v4_subgroup_count := 5, biquadratic_field_count := 5, s5_is_solvable := false, и s5_not_solvable (:152) — равенство false = false. Содержательные теоремы — в GaloisQ23.v и SolvableGroup.v."
+  },
+  {
+   "line": 171,
+   "theorem": null,
+   "file": null,
+   "claim": "*Галуа-в-ToS — ярусы степени${}+{}$норменные формы${}+{}$конкретное соответствие${}+{}$движок неразрешимости, конечно-актуально и с 0 новых аксиом в ключевых файлах.",
+   "page_price": "0 новых аксиом в ключевых файлах",
+   "verdict": "ok",
+   "note": "Цена верна: 362 объявления 32 файлов — Closed under the global context (PA.v). О «конкретном соответствии» — запись к стр. 38.",
+   "assumptions": "362 объявления 32 файлов: Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": null,
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "claim": "`algebra/AlgebraicClosureProcess.v` (0 аксиом)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле 161 строка, 14 Qed, строк Axiom, Parameter, Admitted нет; подключена только стандартная библиотека (QArith, List, PeanoNat, Lia, Eqdep_dec). Print Assumptions всех 14 объявлений — Closed under the global context (PA.v).",
+   "assumptions": "все 14 объявлений файла: Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": "AlgTower",
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "claim": "запись `AlgTower` (ступени, вложения, растущая числовая пометка)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): «абстрактная башня (ступени, размерности, вложения со строгим ростом)» → «запись (ступени, вложения, растущая числовая пометка)». Record AlgTower (AlgebraicClosureProcess.v:52): carrier : nat -> Type, cdim : nat -> nat, cemb, cemb_inj, cdim_grows — семейство типов, инъективные отображения и строго растущая числовая пометка, не связанная с носителем; полей, многочленов и корней в записи нет.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": "no_maximal_rung",
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "claim": "`no_maximal_rung` (рост пометки)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): «(нет максимальной ступени)» → «(рост пометки)». no_maximal_rung (AlgebraicClosureProcess.v:69): forall (T : AlgTower) n, exists m, cdim T n < cdim T m — повторяет поле записи cdim_grows (свидетель S n). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": "tower_unbounded",
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "claim": "схема башни: запись `AlgTower` (ступени, вложения, растущая числовая пометка), `no_maximal_rung` (рост пометки), `tower_unbounded`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): пояснение в скобках снято, теорема названа в перечне схемы. tower_unbounded (AlgebraicClosureProcess.v:73): forall (T : AlgTower) b, exists n, b < cdim T n — о числовой пометке cdim. Одноимённое объявление есть в foundation/ERRLevelTower.v:103; глава называет этот файл. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": "germ_finitely_sited",
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "claim": "`germ_finitely_sited` (всякий элемент объединения ступеней есть пара «номер ступени, элемент»)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): «каждый элемент копредела локализован на конечной ступени» → «всякий элемент объединения ступеней есть пара „номер ступени, элемент“». germ_finitely_sited (AlgebraicClosureProcess.v:91): forall (T : AlgTower) (g : Germ T), exists n (x : carrier T n), g = germ_of T n x; Germ T := { n : nat & carrier T n } (:85) — несвязное объединение ступеней, утверждение есть разбор пары. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": "closure_is_a_process",
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "claim": "капстоун `closure_is_a_process`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (текст слов не менялся; изменено окружение): теорема названа капстоуном прежнего файла-схемы. closure_is_a_process (AlgebraicClosureProcess.v:106) — конъюнкция no_maximal_rung, tower_unbounded, germ_finitely_sited для произвольной записи AlgTower; на башне полей — radical_tower_is_process (RadicalTower.v:332). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": "multiquadratic",
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "claim": "пример `multiquadratic` — списки рациональных с пометками $2^n$, без умножения.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): «мультиквадратичная башня размерностей 2ⁿ» → «списки рациональных с пометками 2ⁿ, без умножения». Definition multiquadratic (AlgebraicClosureProcess.v:149): carrier := fun _ => list Q, cdim := fun n => 2 ^ n, cemb — дополнение списка нулями; умножения и корней √2, √3, √5 нет. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 97,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (вопрос 1 — вариант 1): строка «Труд-бэклог» дополнена. Статус «не сделано» честен: в src нет ни определения построимого числа, ни утверждения о том, что построение циркулем и линейкой остаётся в квадратичной башне; алгебраическая половина — QuadraticTower.v.",
+   "theorem": null,
+   "file": null,
+   "claim": "связь алгебры с геометрией построений (что построимое циркулем и линейкой лежит в квадратичной башне)"
+  },
+  {
+   "line": 34,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Пятая ось для решётки» в матричном чтении: no_integer_matrix_of_order_5 (CrystallographicOrders.v:689): ~ (exists A : M2Z, M_order A 5). Следствие integer_matrix_orders_exactly (:679); посылки об определителе нет. Closed under the global context. Матричное чтение: «симметрия решётки» читается как целочисленная матрица 2×2 (запись симметрии в базисе решётки). Что симметрия плоской решётки в её базисе есть целочисленная матрица и что след поворота порядка n равен 2cos(2π/n), в формализации отсутствует (решётки как объекта и косинуса в src нет) — страница говорит это в сноске 7 и в «Честных границах» главы XI.3.",
+   "theorem": "no_integer_matrix_of_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "*запрещено* (кубический ярус для циркуля, пятая ось для решётки)"
+  },
+  {
+   "line": 96,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Кристаллографическое ограничение» построено как теорема о порядке целочисленной матрицы: integer_matrix_orders_exactly (CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6). Посылки об определителе нет: конечный порядок вынуждает определитель ±1 (finite_order_det, :610); при определителе −1 квадрат матрицы единичен и порядок равен 2 (det_minus_one_order, :659). Closed under the global context. Матричное чтение: «симметрия решётки» читается как целочисленная матрица 2×2 (запись симметрии в базисе решётки). Что симметрия плоской решётки в её базисе есть целочисленная матрица и что след поворота порядка n равен 2cos(2π/n), в формализации отсутствует (решётки как объекта и косинуса в src нет) — страница говорит это в сноске 7 и в «Честных границах» главы XI.3.",
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "кристаллографическое ограничение, норменные формы"
+  },
+  {
+   "line": 96,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Совершенность A₅»: A5_perfect (PermutationGroups.v:460): Perfect A5, где A5 : GroupStr (:421) — чётные перестановки пяти точек (пятёрки образов Perm5, :231; признак evenperm, :302). Доказано перебором: всякая чётная перестановка есть коммутатор двух чётных (A5_all_commutators, :443). Closed under the global context. S5_has_120_elements (PermutationGroups.v:425): всякий элемент S5 лежит в списке okl isperm, список без повторений, его длина 120; A5_has_60_elements (:434): то же для A5 и 60. S5 и A5 — записи GroupStr (:411, :421), построенные общей постройкой PG (:387). Closed under the global context.",
+   "theorem": "A5_perfect",
+   "file": "src/algebra/PermutationGroups.v",
+   "assumptions": "Closed under the global context",
+   "claim": "$S_3$, группы $S_5$ и $A_5$ (совершенность $A_5$, неразрешимость $S_5$)"
+  },
+  {
+   "line": 96,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Неразрешимость S₅»: S5_not_solvable (PermutationGroups.v:555): ~ Solvable S5 — из derived_perfect_not_solvable (:176), S5_derived_is_A5 (:535), A5sub_perfect (:526). S5 не совершенна: S5_not_perfect (:564). Closed under the global context.",
+   "theorem": "S5_not_solvable",
+   "file": "src/algebra/PermutationGroups.v",
+   "assumptions": "Closed under the global context",
+   "claim": "$S_3$, группы $S_5$ и $A_5$ (совершенность $A_5$, неразрешимость $S_5$)"
+  },
+  {
+   "line": 66,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Каждый элемент локализован на какой-то конечной ступени»: элемент башни по построению есть элемент ступени rung n (вложенные пары рациональных), и при подъёме он остаётся тем же: raise_embedding (RadicalTower.v:255): forall n d : nat — отображение raise n d ступени n в ступень d + n (:247) отражает и сохраняет равенство, сохраняет сложение, умножение и единицу: элемент при подъёме на любое число ступеней остаётся тем же. Closed under the global context.",
+   "theorem": "raise_embedding",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "у которой *нет максимальной ступени* и в которой *каждый* элемент локализован на какой-то конечной ступени.[^1]"
+  },
+  {
+   "line": 75,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Свод: closure_process_tower (RadicalTower.v:464): forall n : nat — QuadTower (rF (rung n)) (rung_iota n); у выделенного элемента ступени n нет в ней квадратного корня; на ступени n + 1 корень есть и в образ ступени n не попадает; вложение в следующую ступень инъективно. Closed under the global context.",
+   "theorem": "closure_process_tower",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Формализация доказывает именно *башенную онтологию* процесса — на бесконечной башне настоящих полей $ℚ\\subsetℚ[2^{1/2}]\\subsetℚ[2^{1/4}]\\subset\\cdots$: каждая ступень — поле, вложение в следующую — инъективный гомоморфизм, и максимальной ступени нет: на каждой ступени есть элемент без квадратного корня, а на следующей корень есть."
+  },
+  {
+   "line": 78,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): фраза добавлена. page_tower_three_floors (RadicalTower.v:445): QuadTower Qsqrt2_field _ /\\ QuadTower Qsqrt2_sqrt3_field _ /\\ QuadTower Qsqrt235_field _ /\\ (forall r : Q, ~ r * r == 2) /\\ fld_nonsquare Qsqrt2_field three_in_Qsqrt2 /\\ fld_nonsquare Qsqrt2_sqrt3_field five_in_Q23. Qsqrt235_field (:434) — квадратичное расширение поля ℚ[√2][√3] по числу 5. Closed under the global context. five_nonsquare_in_E (RadicalTower.v:384): forall u : E, ~ Eeq (Emul u u) (Eofq 5); то же для поля из вложенных пар — five_nonsquare_in_Q23 (:423). Довод: элемент с квадратом 5 каждая из симметрий либо оставляет на месте, либо переводит в противоположный; остаются случаи a, b√2, c√3, k√6, то есть рациональные корни из 5, 10, 15, 30 (no_sq_10, no_sq_15, no_sq_30, :359–:373). Closed under the global context.",
+   "theorem": "page_tower_three_floors",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Первые три этажа башни, выписанной выше, тоже построены как поля."
+  },
+  {
+   "line": 79,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): граница названа. Верно. Вне формализации: само алгебраическое замыкание ℚ — что корни всякого рационального многочлена лежат на какой-то ступени (на ступенях башни rung лежат корни степени 2ⁿ из двух и их рациональные сочетания, не более); мультиквадратичная башня √2, √3, √5, … дальше третьего этажа (независимость корней из всех простых); прямой предел башни как одно поле; многочлены над полем и присоединение корня произвольного многочлена (шапка RadicalTower.v, «NOT claimed»).",
+   "theorem": null,
+   "file": null,
+   "claim": "Чего формализация *не* доказывает: что корни всякого рационального многочлена лежат на какой-то ступени (само замыкание), и полный алгоритм факторизации и присоединения всех корней"
+  },
+  {
+   "line": 97,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): строка «Труд-бэклог» дополнена. Статус «не сделано» честен. Вне формализации: само алгебраическое замыкание ℚ — что корни всякого рационального многочлена лежат на какой-то ступени (на ступенях башни rung лежат корни степени 2ⁿ из двух и их рациональные сочетания, не более); мультиквадратичная башня √2, √3, √5, … дальше третьего этажа (независимость корней из всех простых); прямой предел башни как одно поле; многочлены над полем и присоединение корня произвольного многочлена (шапка RadicalTower.v, «NOT claimed»).",
+   "theorem": null,
+   "file": null,
+   "claim": "само замыкание $ℚ$ — что корни всякого рационального многочлена лежат на какой-то ступени башни"
+  },
+  {
+   "line": 133,
+   "page_price": "0 новых аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "«Бесконечную башню полей — модель замыкания как процесса»: radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v).",
+   "theorem": "radical_tower_no_maximal_rung",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "движок неразрешимости (совершенная неабелева$ \\Rightarrow$ не разрешима), и бесконечную башню полей — модель замыкания как процесса."
+  },
+  {
+   "line": 141,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): «A₅-простота в движке» → «A₅-простота». Верно: простота A₅ не доказывается и движку не нужна — доказана совершенность (A5_perfect, PermutationGroups.v:460); абстрактного соответствия для произвольного расширения и полной теоремы Абеля–Руффини в src нет.",
+   "theorem": null,
+   "file": null,
+   "claim": "**Честные границы.** Перечислены в карте (§11.6.4): абстрактный функтор для произвольного $L/K$, $A_5$-простота, полный Абель–Руффини — труд/роль-пределы"
+  },
+  {
+   "line": 179,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): сноска переписана. Fixpoint rung (n : nat) : Rung (RadicalTower.v:175): rung 0 = rung0 — поле ℚ с выделенным элементом 2 (:166); rung (S k) = rung_step (rung k) — квадратичное расширение по выделенному элементу, новый выделенный элемент — присоединённый корень (:170). Запись Rung (:153): поле (запись Field шага 1 Части XI) и элемент, у которого ни он сам, ни противоположный ему не квадраты в этом поле. Первая ступень есть ℚ[√2] шага 1: rung1_is_Qsqrt2 (:186). Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v).",
+   "theorem": "rung",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`algebra/RadicalTower.v` (0 аксиом): башня полей `rung` — $ℚ$, а на каждом шаге присоединяется квадратный корень из выделенного элемента ($2$, $\\sqrt2$, $\\sqrt[4]2$, …)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context.",
+   "theorem": "radical_tower_no_maximal_rung",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`radical_tower_no_maximal_rung`: вложение ступени в следующую есть инъективный гомоморфизм; у выделенного элемента на своей ступени квадратного корня нет, на следующей он есть и в образ прежней ступени не попадает."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "raise_embedding (RadicalTower.v:255): forall n d : nat — отображение raise n d ступени n в ступень d + n (:247) отражает и сохраняет равенство, сохраняет сложение, умножение и единицу: элемент при подъёме на любое число ступеней остаётся тем же. Closed under the global context.",
+   "theorem": "raise_embedding",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`raise_embedding` — то же для вложения в любую следующую ступень;"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_greek_roots_in_radical_tower (RadicalTower.v:301): forall n : nat — на ступени n нет x с x³ = 2, нет x с x³ = 3x + 1, нет x с x³ + x² = 2x + 1 (числа — образы rung_iota n). Из rung_in_tower (:292): QuadTower (rF (rung n)) (rung_iota n), и greek_cubics_no_root_in_tower (QuadraticTower.v:334). Closed under the global context.",
+   "theorem": "no_greek_roots_in_radical_tower",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`no_greek_roots_in_radical_tower` — ни на одной ступени нет корня трёх греческих кубических уравнений;"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "page_tower_three_floors (RadicalTower.v:445): QuadTower Qsqrt2_field _ /\\ QuadTower Qsqrt2_sqrt3_field _ /\\ QuadTower Qsqrt235_field _ /\\ (forall r : Q, ~ r * r == 2) /\\ fld_nonsquare Qsqrt2_field three_in_Qsqrt2 /\\ fld_nonsquare Qsqrt2_sqrt3_field five_in_Q23. Qsqrt235_field (:434) — квадратичное расширение поля ℚ[√2][√3] по числу 5. Closed under the global context.",
+   "theorem": "page_tower_three_floors",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`page_tower_three_floors` — три выписанных этажа $ℚ[\\sqrt2]$, $ℚ[\\sqrt2,\\sqrt3]$, $ℚ[\\sqrt2,\\sqrt3,\\sqrt5]$ суть поля с собственными шагами"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "five_nonsquare_in_E (RadicalTower.v:384): forall u : E, ~ Eeq (Emul u u) (Eofq 5); то же для поля из вложенных пар — five_nonsquare_in_Q23 (:423). Довод: элемент с квадратом 5 каждая из симметрий либо оставляет на месте, либо переводит в противоположный; остаются случаи a, b√2, c√3, k√6, то есть рациональные корни из 5, 10, 15, 30 (no_sq_10, no_sq_15, no_sq_30, :359–:373). Closed under the global context.",
+   "theorem": "five_nonsquare_in_E",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "(`five_nonsquare_in_E`: $5$ не квадрат в $ℚ[\\sqrt2,\\sqrt3]$)"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition radical_tower : AlgebraicClosureProcess.AlgTower (RadicalTower.v:325): носители ступеней — fld_car (rF (rung n)), пометка — 2 ^ n, вложения — qx_of; radical_tower_is_process (:332) — три прежних утверждения на этом экземпляре. Closed under the global context.",
+   "theorem": "radical_tower",
+   "file": "src/algebra/RadicalTower.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Башня полей есть экземпляр этой записи (`radical_tower`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Верно. Вне формализации: само алгебраическое замыкание ℚ — что корни всякого рационального многочлена лежат на какой-то ступени (на ступенях башни rung лежат корни степени 2ⁿ из двух и их рациональные сочетания, не более); мультиквадратичная башня √2, √3, √5, … дальше третьего этажа (независимость корней из всех простых); прямой предел башни как одно поле; многочлены над полем и присоединение корня произвольного многочлена (шапка RadicalTower.v, «NOT claimed»).",
+   "theorem": null,
+   "file": null,
+   "claim": "Четвёртый и следующие этажи мультиквадратичной башни (независимость корней из всех простых) и само замыкание $ℚ$ — что корни всякого рационального многочлена лежат на какой-то ступени — не формализованы."
+  }
+ ]
+}
