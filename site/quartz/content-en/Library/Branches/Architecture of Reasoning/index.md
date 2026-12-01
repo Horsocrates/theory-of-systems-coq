@@ -5,7 +5,7 @@ aliases:
   - Navigation
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/index.md"
-sourceBlob: b9f467e17e3e813aeddd933a89ea468eb88852a8
+sourceBlob: 62b014efd37b9f151f3e67c7a41479e79d3c22c6
 translated: 2026-10-20
 status: draft
 ---
@@ -27,7 +27,7 @@ The axes converge: reasoning is movement through grounds toward a grounded resul
 
 ## Definition
 
-**Reasoning is the process of searching for an answer to a [[Question|question]]: the directed movement of thought from a question to a grounded answer.** As a system it is held by its goal—a grounded answer; its rules are the laws of logic, its roles the six domains, its elements the contents of thought.
+**Reasoning is the process of searching for an answer to a [[Question|question]]: the directed movement of thought from a question to a grounded answer.** As a system it is held by its goal—a grounded answer; its rules are the laws of logic, its roles the six functions, its elements the six domains.
 
 From within thinking, the same function is named in “[[Metaphysics#Three Operations|Metaphysics]]”: reasoning is consecutive deliberation within the frame of a question; its core is clarification and reflection, and it makes use of all six domains.
 
@@ -54,8 +54,8 @@ An analysis by the triad of the [[Theory of Systems]], starting from the goal:
 
 - **Goal**—a grounded answer to the question. It is the ground of the whole system: by it one measures whether each domain has been passed sufficiently.
 - **Rules**—the laws of logic. Each domain has a guiding principle derived from the laws; the dependence of the domains on material is ordered by the horizontal of the [[Order|Law of Order]]. Transitions between domains are free.
-- **Roles**—the six domains. A domain is a region of homogeneous work of thought with its own function and its own principle. A special role is reflection: the position of observation above the slice, present at all domains; as a process it is a new pass of the same domains over the records of the path: a domain by its place in the path, a recursion by its mechanism ([[6 Reflection|“Reflection”]]).
-- **Elements**—the contents of thought on the path from question to answer: what has been recognized, concepts, the framework taken, established relations, the conclusion, the limits of what has been passed. Each domain works on the material of the preceding ones.
+- **Roles**—functions, tasks: to recognize, to clarify, to choose the framework, to compare, to conclude, to reflect. A special role is reflection: the position of observation above the slice, present at all domains; as a process it is a new pass of the same domains over the records of the path: a domain by its place in the path, a recursion by its mechanism ([[6 Reflection|“Reflection”]]).
+- **Elements**—the domains themselves: each domain, itself a system, performs its function. A domain is a region of homogeneous work of thought with its own function and its own principle. Between them is the course of the system: the contents of thought on the path from question to answer—what has been recognized, concepts, the framework taken, established relations, the conclusion, the limits of what has been passed; each domain works on the material of the preceding ones.
 
 ## Foundations
 
@@ -117,11 +117,11 @@ To recognize a signal and to check what has come are different matters. A signal
 
 The same architecture also explains how thought goes astray. A logical [[Fallacies|fallacy]] is a failure in the architecture of reasoning, and every failure has an address: the conditions of reasoning, a domain, order, or the process as a whole. The primary address is one—the place where the violation begins; in other domains the same error is called a mechanism of that domain. Hence every error has an address, a mechanism, and a diagnostic question. The [[Fallacy Catalog|catalog]] has one hundred fifty-two records in five types—according to what exactly they violate:
 
-1. **[[01 Violations of Conditions|Violations of Conditions]]—38: reasoning does not begin.** Its place is taken by manipulation, coercion, or a defective question. Two groups: [[1.A Question Framing Errors|errors of question-setting]] (the loaded question, merged questions, the taboo, the [[Impossible Goal|impossible goal]]) and substitutes for reasoning—force, pity, emotion, gain, false authority, disinformation, or pressure in place of an argument.
+1. **[[01 Violations of Conditions|Violations of Conditions]]—38: reasoning does not begin.** Its place is taken by manipulation, coercion, or a defective question. Two groups: [[1.A Question Framing Errors|errors of question-setting]] (the loaded question, merged questions, the taboo, the [[Impossible Goal|impossible goal]], the [[Venue Fallacy|venue fallacy]]) and substitutes for reasoning—force, pity, emotion, gain, false authority, disinformation, or pressure in place of an argument.
 
 2. **[[02 Domain Violations|Domain Violations]]—105: failure within a domain.** Reasoning proceeds, but one of the six functions is performed defectively; this is the largest type of the catalog—one group per domain: [[2.1 Domain 1 Recognition|Recognition (26)]], [[2.2 Domain 2 Clarification|Clarification (13)]], [[2.3 Domain 3 Framework Selection|Framework Selection (16)]], [[2.4 Domain 4 Comparison|Comparison (8)]], [[2.5 Domain 5 Inference|Inference (20)]], [[2.6 Domain 6 Reflection|Reflection (22)]]. Here live the classical fallacies—from projection and selective blindness at the entrance to equivocation and inference beyond the grounds.
 
-3. **[[03 Sequence Violations|Violations of Sequence]]—3: the order of transitions is broken.** Two forms of order failure have records: reverse movement—rationalization and the vicious circle—and burden inversion—shifting the burden of proof. All eight forms are treated above, in “Movement through the Domains.”
+3. **[[03 Sequence Violations|Violations of Sequence]]—3: the order of reasoning is broken.** Two forms of order failure have records: reverse movement—rationalization and the vicious circle—and burden inversion—shifting the burden of proof. All eight forms are treated above, in “Movement through the Domains.”
 
 4. **[[04 Syndromes|Syndromes]]—6: a systemic distortion of the whole process.** Pervasive, self-reinforcing, and invisible to the one affected: confirmation bias (the will serves comfort, not truth), motivated reasoning (the whole course is led by the desired conclusion), groupthink. Their address is the process as a whole.
 
@@ -145,7 +145,7 @@ The cards of the [[Paradox Catalog|catalog]] analyze the mechanism; structural a
 
 ## Summary
 
-1. **Reasoning is the process of searching for an answer to a question:** the directed movement of thought from a question to a grounded answer. As a system: the goal is a grounded answer; the rules are the laws of logic; the roles are the six domains; the elements are the contents of thought.
+1. **Reasoning is the process of searching for an answer to a question:** the directed movement of thought from a question to a grounded answer. As a system: the goal is a grounded answer; the rules are the laws of logic; the roles are the six functions; the elements are the six domains.
 2. **The laws of thinking and the laws of reality are the same laws:** that is why a rightly built chain of thoughts leads to absolute truth about the world.
 3. **Six domains**—recognition, clarification, framework selection, comparison, inference, reflection; each has a guiding question and a principle. Reflection is a special role: the position of observation above the slice, present at all domains.
 4. **Dependence is ordered, transitions are free.** There are eight forms of order failure; returns are a regular move; the error is sought in the earliest violated domain.
@@ -155,7 +155,7 @@ The cards of the [[Paradox Catalog|catalog]] analyze the mechanism; structural a
 
 ---
 
-Navigation: ← [[Social Systems]] · [[Question]] →
+Navigation: ← [[Social Systems]] · [[Prologue]] →
 
 [^1]: Vasmer, M. *Etymological Dictionary of the Russian Language*, s.v. *sud*.
 
