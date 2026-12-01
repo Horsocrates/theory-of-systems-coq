@@ -165,7 +165,6 @@ HeisenbergFiniteSize → HeisenbergUncertainty
 - `stdlib/quantum/` — quantum algorithms (Grover, Deutsch, QFT)
 - `stdlib/qed/` — Schwinger g-2 calculation
 - `stdlib/qphysics/` — Q-physics theorem
-- `stdlib/trading/` — DeFi quantitative trading bot
 
 ## Key Theorem Chains
 

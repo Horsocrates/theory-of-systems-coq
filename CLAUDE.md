@@ -187,7 +187,6 @@ src/stdlib/            — standard library (465 .v files, 7436 Qed)
   src/stdlib/complexity/ — P vs NP (15 files, 185 Qed)
   src/stdlib/foundations/ — thermodynamics (10 files, 113 Qed): Second law, majorization
   src/stdlib/molecule/ — molecular structure (8 files, 87 Qed)
-  src/stdlib/trading/  — information-theoretic trading (31 files, 551 Qed)
   src/stdlib/qed/      — QED corrections (1 file, 11 Qed)
 src/lattice/           — lattice QFT from distinction (25 .v files, 247 Qed): Weinberg angle, β function, one-loop
 src/zeta/              — Riemann zeta (30 .v files, 683 Qed): arithmetic Heisenberg

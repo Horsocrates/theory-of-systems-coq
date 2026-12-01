@@ -176,7 +176,6 @@ src/
     complexity/ (15 files, 185 Qed) — P vs NP landscape, forward/backward asymmetry
     foundations/ (10 files, 113 Qed) — Second law from L5, majorization, Schur
     molecule/ (8 files, 87 Qed)     — molecular structure and bonding
-    trading/ (31 files, 551 Qed)    — information-theoretic trading models
     qed/ (1 file, 11 Qed)           — QED corrections
 
 Architecture_of_Reasoning/ (6 files)

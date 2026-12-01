@@ -1,0 +1,16 @@
+@@FILE Направления/Математика/Том Математика/08 Обыкновенные дифференциальные уравнения/05 Экспонента, линейные уравнения, применения.md
+@@OLD
+(динамика цены и её устойчивость, каталог `stdlib/trading/`)
+@@NEW
+(динамика цены и её устойчивость, каталог `process/`)
+@@END
+@@OLD
+в `PriceDynamicsODE.v` (`stdlib/trading/`)
+@@NEW
+в `PriceDynamicsODE.v` (`process/`)
+@@END
+@@OLD
+Все — `PriceDynamicsStability.v` (`stdlib/trading/`), 0 аксиом.
+@@NEW
+Все — `PriceDynamicsStability.v` (`process/`), 0 аксиом.
+@@END

@@ -140,20 +140,20 @@
   {
    "line": 123,
    "theorem": "traj_final",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "Конкретно: цена $100$ под воздействиями $1, -\\tfrac12, \\tfrac34, -\\tfrac14, \\tfrac12$ проходит стадии $100, 101, \\tfrac{201}{2}, \\tfrac{405}{4}, 101$ и приходит в $\\tfrac{203}{2} = 101{,}5$ — точная рациональная траектория.",
    "page_price": "",
    "verdict": "ok",
-   "note": "p0_ex = 100, forces_ex = [1; −1/2; 3/4; −1/4; 1/2] (:55–56); traj_final (:79): price_trajectory p0_ex forces_ex == 203#2. Все шесть стадий подтверждены одним вычислением price_history (пробный файл, price_history_ex)."
+   "note": "p0_ex = 100, forces_ex = [1; −1/2; 3/4; −1/4; 1/2] (:55–56); traj_final (:79): price_trajectory p0_ex forces_ex == 203#2. Все шесть стадий подтверждены одним вычислением price_history (пробный файл, price_history_ex). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
    "line": 126,
    "theorem": "lipschitz_check",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "Файл вводит и проверку устойчивости через липшицев коэффициент — условие того же рода, что $LT<1$ сжатия Пикара (Глава 8.3), прочитанное как признак устойчивой динамики.",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (вопрос 3 шага 5, вариант 1): слова «коэффициент сжатия меньше единицы» сняты — lipschitz_check L := Qle_bool L 1 (PriceDynamicsODE.v:38) есть «не больше единицы» (lipschitz_check_spec, PriceDynamicsStability.v:118). Связь проверки с траекторией теперь записана теоремами — следующие фразы абзаца и сноска 13.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (вопрос 3 шага 5, вариант 1): слова «коэффициент сжатия меньше единицы» сняты — lipschitz_check L := Qle_bool L 1 (PriceDynamicsODE.v:38) есть «не больше единицы» (lipschitz_check_spec, PriceDynamicsStability.v:118). Связь проверки с траекторией теперь записана теоремами — следующие фразы абзаца и сноска 13. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "assumptions": ""
   },
   {
@@ -200,10 +200,10 @@
    "line": 207,
    "theorem": "exp_rhs",
    "file": "src/process/ProcessODEExamples.v",
-   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `stdlib/trading/`).",
+   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `process/`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): названы три новых опорных файла, слова «батч C», «батч A» сняты. Семь файлов есть: src/process/ProcessODEExamples.v (20 Qed), ProcessExpProcess.v (12), ProcessExpLadder.v (44), ProcessODESystem.v (8), ProcessODELinearLaws.v (50), src/stdlib/trading/PriceDynamicsODE.v (23), PriceDynamicsStability.v (32). exp_rhs — Definition (ProcessODEExamples.v:49)."
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): названы три новых опорных файла, слова «батч C», «батч A» сняты. Семь файлов есть: src/process/ProcessODEExamples.v (20 Qed), ProcessExpProcess.v (12), ProcessExpLadder.v (44), ProcessODESystem.v (8), ProcessODELinearLaws.v (50), src/process/PriceDynamicsODE.v (23), PriceDynamicsStability.v (32). exp_rhs — Definition (ProcessODEExamples.v:49)."
   },
   {
    "line": 207,
@@ -328,38 +328,38 @@
   {
    "line": 216,
    "theorem": "price_step",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
-   "claim": "`price_step`${}= \\lambda p f. p+f$ и `price_trajectory` в `PriceDynamicsODE.v` (`stdlib/trading/`). Это Эйлеров шаг с внешним притоком — частный случай правой части $f(t, p)$.",
+   "file": "src/process/PriceDynamicsODE.v",
+   "claim": "`price_step`${}= \\lambda p f. p+f$ и `price_trajectory` в `PriceDynamicsODE.v` (`process/`). Это Эйлеров шаг с внешним притоком — частный случай правой части $f(t, p)$.",
    "page_price": "",
    "verdict": "ok",
-   "note": "price_step p f_val := p + f_val (:15): воздействие от цены не зависит, шаг сетки равен единице. Совпадение с euler_step (fun _ _ => f) t p 1 в файле не записано; доказано в пробном файле (price_step_is_euler_step)."
+   "note": "price_step p f_val := p + f_val (:15): воздействие от цены не зависит, шаг сетки равен единице. Совпадение с euler_step (fun _ _ => f) t p 1 в файле не записано; доказано в пробном файле (price_step_is_euler_step). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
    "line": 216,
    "theorem": "price_trajectory",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
-   "claim": "`price_step`${}= \\lambda p f. p+f$ и `price_trajectory` в `PriceDynamicsODE.v` (`stdlib/trading/`). Это Эйлеров шаг с внешним притоком — частный случай правой части $f(t, p)$.",
+   "file": "src/process/PriceDynamicsODE.v",
+   "claim": "`price_step`${}= \\lambda p f. p+f$ и `price_trajectory` в `PriceDynamicsODE.v` (`process/`). Это Эйлеров шаг с внешним притоком — частный случай правой части $f(t, p)$.",
    "page_price": "",
    "verdict": "ok",
-   "note": "price_trajectory (:19): рекурсия по списку воздействий, возвращает последнюю цену; промежуточные цены собирает price_history (:26). Каталог src/stdlib/trading/ есть."
+   "note": "price_trajectory (:19): рекурсия по списку воздействий, возвращает последнюю цену; промежуточные цены собирает price_history (:26). Каталог src/process/ есть. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
    "line": 217,
    "theorem": "traj_step1",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "`traj_final` в `PriceDynamicsODE.v`: `price_trajectory p0_ex forces_ex == 203#2`; промежуточные шаги — `traj_step1`–`traj_step4`. Точная арифметика над ℚ.",
    "page_price": "",
    "verdict": "ok",
-   "note": "traj_step1 (:67): price_step 100 1 = 101 (равенство Лейбница); traj_step2–traj_step4 (:70–77) — с Qeq. Это вычисления price_step на числах; фрагмент кода в сноске совпадает с утверждением traj_final (:79) дословно."
+   "note": "traj_step1 (:67): price_step 100 1 = 101 (равенство Лейбница); traj_step2–traj_step4 (:70–77) — с Qeq. Это вычисления price_step на числах; фрагмент кода в сноске совпадает с утверждением traj_final (:79) дословно. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
    "line": 217,
    "theorem": "traj_step4",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "`traj_final` в `PriceDynamicsODE.v`: `price_trajectory p0_ex forces_ex == 203#2`; промежуточные шаги — `traj_step1`–`traj_step4`. Точная арифметика над ℚ.",
    "page_price": "",
    "verdict": "ok",
-   "note": "traj_step4 (:76): price_step (405#4) (-(1#4)) == 101. Closed under the global context."
+   "note": "traj_step4 (:76): price_step (405#4) (-(1#4)) == 101. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
    "line": 36,
@@ -494,9 +494,9 @@
    "line": 126,
    "page_price": "",
    "verdict": "ok",
-   "note": "lipschitz_check_spec : forall L, lipschitz_check L = true <-> L <= 1 (PriceDynamicsStability.v:118) — нестрогое сравнение; lipschitz_check_at_one (:121): lipschitz_check 1 = true. Closed under the global context.",
+   "note": "lipschitz_check_spec : forall L, lipschitz_check L = true <-> L <= 1 (PriceDynamicsStability.v:118) — нестрогое сравнение; lipschitz_check_at_one (:121): lipschitz_check 1 = true. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "lipschitz_check_spec",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Файл вводит и проверку устойчивости через липшицев коэффициент — условие того же рода, что $LT<1$ сжатия Пикара (Глава 8.3), прочитанное как признак устойчивой динамики."
   },
@@ -504,9 +504,9 @@
    "line": 128,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_traj_shift : forall forces p q, price_trajectory p forces - price_trajectory q forces == p - q (PriceDynamicsStability.v:96) — коэффициент шага p |-> p + f по цене равен единице, сжатия нет. Closed under the global context.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_traj_shift : forall forces p q, price_trajectory p forces - price_trajectory q forces == p - q (PriceDynamicsStability.v:96) — коэффициент шага p |-> p + f по цене равен единице, сжатия нет. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "price_traj_shift",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "У самой динамики $p_{n+1} = p_n + f_n$ коэффициент равен единице: две траектории под одними воздействиями сохраняют расстояние."
   },
@@ -514,9 +514,9 @@
    "line": 130,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. «Коэффициент шага равен $\\lvert 1-\\alpha\\rvert$»: mr_step_lipschitz : forall p q target alpha, Qabs ((p + mean_reverting_force p target alpha) - (q + mean_reverting_force q target alpha)) == Qabs (1 - alpha) * Qabs (p - q) (PriceDynamicsStability.v:195) — равенство: коэффициент шага есть в точности |1 − alpha|. Closed under the global context.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. «Коэффициент шага равен $\\lvert 1-\\alpha\\rvert$»: mr_step_lipschitz : forall p q target alpha, Qabs ((p + mean_reverting_force p target alpha) - (q + mean_reverting_force q target alpha)) == Qabs (1 - alpha) * Qabs (p - q) (PriceDynamicsStability.v:195) — равенство: коэффициент шага есть в точности |1 − alpha|. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_step_lipschitz",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Содержательна проверка для динамики возврата к среднему $p_{n+1} = p_n + \\alpha(\\bar p - p_n)$: коэффициент шага равен $\\lvert 1-\\alpha\\rvert$; если он не больше единицы, отклонение от цели $\\bar p$ не растёт, если меньше — становится меньше любого $\\varepsilon$, если больше — растёт.[^13]"
   },
@@ -524,9 +524,9 @@
    "line": 130,
    "page_price": "",
    "verdict": "ok",
-   "note": "«Если он не больше единицы, отклонение от цели не растёт»: mr_stable : forall p0 target alpha n, Qabs (1 - alpha) <= 1 -> Qabs (mr_trajectory p0 target alpha n - target) <= Qabs (p0 - target) (PriceDynamicsStability.v:236); от шага к шагу — mr_stable_monotone (:244). Closed under the global context.",
+   "note": "«Если он не больше единицы, отклонение от цели не растёт»: mr_stable : forall p0 target alpha n, Qabs (1 - alpha) <= 1 -> Qabs (mr_trajectory p0 target alpha n - target) <= Qabs (p0 - target) (PriceDynamicsStability.v:236); от шага к шагу — mr_stable_monotone (:244). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_stable",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Содержательна проверка для динамики возврата к среднему $p_{n+1} = p_n + \\alpha(\\bar p - p_n)$: коэффициент шага равен $\\lvert 1-\\alpha\\rvert$; если он не больше единицы, отклонение от цели $\\bar p$ не растёт, если меньше — становится меньше любого $\\varepsilon$, если больше — растёт.[^13]"
   },
@@ -534,9 +534,9 @@
    "line": 130,
    "page_price": "",
    "verdict": "ok",
-   "note": "«Если меньше — становится меньше любого ε»: mr_converges : forall p0 target alpha, Qabs (1 - alpha) < 1 -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (mr_trajectory p0 target alpha n - target) < eps (PriceDynamicsStability.v:265). Closed under the global context.",
+   "note": "«Если меньше — становится меньше любого ε»: mr_converges : forall p0 target alpha, Qabs (1 - alpha) < 1 -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (mr_trajectory p0 target alpha n - target) < eps (PriceDynamicsStability.v:265). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_converges",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Содержательна проверка для динамики возврата к среднему $p_{n+1} = p_n + \\alpha(\\bar p - p_n)$: коэффициент шага равен $\\lvert 1-\\alpha\\rvert$; если он не больше единицы, отклонение от цели $\\bar p$ не растёт, если меньше — становится меньше любого $\\varepsilon$, если больше — растёт.[^13]"
   },
@@ -544,9 +544,9 @@
    "line": 130,
    "page_price": "",
    "verdict": "ok",
-   "note": "«Если больше — растёт»: mr_unstable_grows : forall p0 target alpha n, 1 < Qabs (1 - alpha) -> ~ p0 == target -> Qabs (mr_trajectory p0 target alpha n - target) < Qabs (mr_trajectory p0 target alpha (S n) - target) (PriceDynamicsStability.v:328). Closed under the global context.",
+   "note": "«Если больше — растёт»: mr_unstable_grows : forall p0 target alpha n, 1 < Qabs (1 - alpha) -> ~ p0 == target -> Qabs (mr_trajectory p0 target alpha n - target) < Qabs (mr_trajectory p0 target alpha (S n) - target) (PriceDynamicsStability.v:328). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_unstable_grows",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Содержательна проверка для динамики возврата к среднему $p_{n+1} = p_n + \\alpha(\\bar p - p_n)$: коэффициент шага равен $\\lvert 1-\\alpha\\rvert$; если он не больше единицы, отклонение от цели $\\bar p$ не растёт, если меньше — становится меньше любого $\\varepsilon$, если больше — растёт.[^13]"
   },
@@ -617,7 +617,7 @@
    "note": "Файл src/process/ProcessExpLadder.v (шаг 1 Части VIII): 44 Qed; рост — expt_monotone (:396), ограниченность — expt_bounded (:519), свойство Коши — expt_process_is_Cauchy (:565), exp1_is_Cauchy (:729).",
    "theorem": null,
    "file": "src/process/ProcessExpLadder.v",
-   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `stdlib/trading/`)."
+   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `process/`)."
   },
   {
    "line": 207,
@@ -626,17 +626,17 @@
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новый опорный файл. src/process/ProcessODELinearLaws.v: 50 Qed и одно определение (sho_E); строк Axiom, Parameter, Admitted нет.",
    "theorem": null,
    "file": "src/process/ProcessODELinearLaws.v",
-   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `stdlib/trading/`).",
+   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `process/`).",
    "assumptions": "все 51 объявление ProcessODELinearLaws.v: Closed under the global context"
   },
   {
    "line": 207,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новый опорный файл. src/stdlib/trading/PriceDynamicsStability.v: 32 Qed и одно определение (mr_map); строк Axiom, Parameter, Admitted нет.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новый опорный файл. src/process/PriceDynamicsStability.v: 32 Qed и одно определение (mr_map); строк Axiom, Parameter, Admitted нет. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": null,
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
-   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `stdlib/trading/`).",
+   "file": "src/process/PriceDynamicsStability.v",
+   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `process/`).",
    "assumptions": "все 33 объявления PriceDynamicsStability.v: Closed under the global context"
   },
   {
@@ -881,9 +881,9 @@
    "line": 216,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_step_is_euler_step : forall p f t, price_step p f == euler_step (fun _ _ => f) t p 1 (PriceDynamicsStability.v:110) — шаг Эйлера с шагом сетки 1 и правой частью, не зависящей от цены. Closed under the global context.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_step_is_euler_step : forall p f t, price_step p f == euler_step (fun _ _ => f) t p 1 (PriceDynamicsStability.v:110) — шаг Эйлера с шагом сетки 1 и правой частью, не зависящей от цены. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "price_step_is_euler_step",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Совпадение с шагом Эйлера — `price_step_is_euler_step`; траектория есть начальная цена плюс сумма воздействий — `price_trajectory_sum` (оба — `PriceDynamicsStability.v`), 0 аксиом."
   },
@@ -891,9 +891,9 @@
    "line": 216,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "price_trajectory_sum : forall forces p, price_trajectory p forces == p + fold_right Qplus 0 forces (PriceDynamicsStability.v:86). Closed under the global context.",
+   "note": "price_trajectory_sum : forall forces p, price_trajectory p forces == p + fold_right Qplus 0 forces (PriceDynamicsStability.v:86). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "price_trajectory_sum",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Совпадение с шагом Эйлера — `price_step_is_euler_step`; траектория есть начальная цена плюс сумма воздействий — `price_trajectory_sum` (оба — `PriceDynamicsStability.v`), 0 аксиом."
   },
@@ -901,9 +901,9 @@
    "line": 217,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_history_ex : map Qred (price_history p0_ex forces_ex) = [100; 101; 201 # 2; 405 # 4; 101; 203 # 2] (PriceDynamicsStability.v:103). Closed under the global context.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_history_ex : map Qred (price_history p0_ex forces_ex) = [100; 101; 201 # 2; 405 # 4; 101; 203 # 2] (PriceDynamicsStability.v:103). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "price_history_ex",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Все шесть стадий одним утверждением — `price_history_ex` (`PriceDynamicsStability.v`)."
   },
@@ -971,27 +971,27 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая сноска. Definition lipschitz_check (L : Q) : bool := Qle_bool L 1 (PriceDynamicsODE.v:38).",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая сноска. Definition lipschitz_check (L : Q) : bool := Qle_bool L 1 (PriceDynamicsODE.v:38). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "lipschitz_check",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "`lipschitz_check` и `stability_signal` в `PriceDynamicsODE.v` — сравнения числа с порогами: `lipschitz_check L = true` равносильно $L \\le 1$ (`lipschitz_check_spec`), а `stability_signal L` отличен от $-1$ в точности при $L<1$ (`stability_signal_spec`)."
   },
   {
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "Definition stability_signal (L : Q) : Z (PriceDynamicsODE.v:43): 1 при L < 1/2, 0 при 1/2 <= L < 1, −1 при 1 <= L.",
+   "note": "Definition stability_signal (L : Q) : Z (PriceDynamicsODE.v:43): 1 при L < 1/2, 0 при 1/2 <= L < 1, −1 при 1 <= L. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "stability_signal",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "`lipschitz_check` и `stability_signal` в `PriceDynamicsODE.v` — сравнения числа с порогами: `lipschitz_check L = true` равносильно $L \\le 1$ (`lipschitz_check_spec`), а `stability_signal L` отличен от $-1$ в точности при $L<1$ (`stability_signal_spec`)."
   },
   {
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "lipschitz_check_spec : forall L, lipschitz_check L = true <-> L <= 1 (PriceDynamicsStability.v:118) — нестрогое сравнение; lipschitz_check_at_one (:121): lipschitz_check 1 = true. Closed under the global context.",
+   "note": "lipschitz_check_spec : forall L, lipschitz_check L = true <-> L <= 1 (PriceDynamicsStability.v:118) — нестрогое сравнение; lipschitz_check_at_one (:121): lipschitz_check 1 = true. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "lipschitz_check_spec",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "`lipschitz_check` и `stability_signal` в `PriceDynamicsODE.v` — сравнения числа с порогами: `lipschitz_check L = true` равносильно $L \\le 1$ (`lipschitz_check_spec`), а `stability_signal L` отличен от $-1$ в точности при $L<1$ (`stability_signal_spec`)."
   },
@@ -999,9 +999,9 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "stability_signal_spec : forall L, stability_signal L <> (-1)%Z <-> L < 1 (PriceDynamicsStability.v:128); stability_signal_at_one (:124): stability_signal 1 = −1. Closed under the global context.",
+   "note": "stability_signal_spec : forall L, stability_signal L <> (-1)%Z <-> L < 1 (PriceDynamicsStability.v:128); stability_signal_at_one (:124): stability_signal 1 = −1. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "stability_signal_spec",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "`lipschitz_check` и `stability_signal` в `PriceDynamicsODE.v` — сравнения числа с порогами: `lipschitz_check L = true` равносильно $L \\le 1$ (`lipschitz_check_spec`), а `stability_signal L` отличен от $-1$ в точности при $L<1$ (`stability_signal_spec`)."
   },
@@ -1009,18 +1009,18 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "Fixpoint price_trajectory (PriceDynamicsODE.v:19): рекурсия по списку воздействий.",
+   "note": "Fixpoint price_trajectory (PriceDynamicsODE.v:19): рекурсия по списку воздействий. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "price_trajectory",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "Для `price_trajectory` расстояние между траекториями сохраняется — `price_traj_shift`."
   },
   {
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "price_traj_shift : forall forces p q, price_trajectory p forces - price_trajectory q forces == p - q (PriceDynamicsStability.v:96) — коэффициент шага p |-> p + f по цене равен единице, сжатия нет. Closed under the global context.",
+   "note": "price_traj_shift : forall forces p q, price_trajectory p forces - price_trajectory q forces == p - q (PriceDynamicsStability.v:96) — коэффициент шага p |-> p + f по цене равен единице, сжатия нет. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "price_traj_shift",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Для `price_trajectory` расстояние между траекториями сохраняется — `price_traj_shift`."
   },
@@ -1028,18 +1028,18 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "Fixpoint mr_trajectory p0 target alpha n (PriceDynamicsODE.v:170): следующая цена есть prev + mean_reverting_force prev target alpha, где mean_reverting_force p target alpha := alpha * (target - p) (:153).",
+   "note": "Fixpoint mr_trajectory p0 target alpha n (PriceDynamicsODE.v:170): следующая цена есть prev + mean_reverting_force prev target alpha, где mean_reverting_force p target alpha := alpha * (target - p) (:153). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_trajectory",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
   {
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "mr_deviation : forall p0 target alpha n, mr_trajectory p0 target alpha n - target == (p0 - target) * Qpow (1 - alpha) n (PriceDynamicsStability.v:178); шаг — mr_step (:171); по модулю — mr_abs_deviation (:187). Closed under the global context.",
+   "note": "mr_deviation : forall p0 target alpha n, mr_trajectory p0 target alpha n - target == (p0 - target) * Qpow (1 - alpha) n (PriceDynamicsStability.v:178); шаг — mr_step (:171); по модулю — mr_abs_deviation (:187). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_deviation",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
@@ -1047,9 +1047,9 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "mr_step_lipschitz : forall p q target alpha, Qabs ((p + mean_reverting_force p target alpha) - (q + mean_reverting_force q target alpha)) == Qabs (1 - alpha) * Qabs (p - q) (PriceDynamicsStability.v:195) — равенство: коэффициент шага есть в точности |1 − alpha|. Closed under the global context.",
+   "note": "mr_step_lipschitz : forall p q target alpha, Qabs ((p + mean_reverting_force p target alpha) - (q + mean_reverting_force q target alpha)) == Qabs (1 - alpha) * Qabs (p - q) (PriceDynamicsStability.v:195) — равенство: коэффициент шага есть в точности |1 − alpha|. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_step_lipschitz",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
@@ -1057,18 +1057,18 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "Definition lipschitz_ratio (x1 y1 x2 y2 : Q) : Q := Qabs (y2 - y1) / Qabs (x2 - x1) (PriceDynamicsODE.v:35); при совпадающих абсциссах равно нулю — lipschitz_ratio_degenerate (PriceDynamicsStability.v:142).",
+   "note": "Definition lipschitz_ratio (x1 y1 x2 y2 : Q) : Q := Qabs (y2 - y1) / Qabs (x2 - x1) (PriceDynamicsODE.v:35); при совпадающих абсциссах равно нулю — lipschitz_ratio_degenerate (PriceDynamicsStability.v:142). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "lipschitz_ratio",
-   "file": "src/stdlib/trading/PriceDynamicsODE.v",
+   "file": "src/process/PriceDynamicsODE.v",
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
   {
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "mr_lipschitz_ratio : forall p q target alpha, ~ p == q -> lipschitz_ratio p (p + mean_reverting_force p target alpha) q (q + mean_reverting_force q target alpha) == Qabs (1 - alpha) (PriceDynamicsStability.v:206). Closed under the global context.",
+   "note": "mr_lipschitz_ratio : forall p q target alpha, ~ p == q -> lipschitz_ratio p (p + mean_reverting_force p target alpha) q (q + mean_reverting_force q target alpha) == Qabs (1 - alpha) (PriceDynamicsStability.v:206). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_lipschitz_ratio",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
@@ -1076,9 +1076,9 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "mr_stable_by_check : forall p0 target alpha, lipschitz_check (Qabs (1 - alpha)) = true -> forall n, Qabs (mr_trajectory p0 target alpha n - target) <= Qabs (p0 - target) (PriceDynamicsStability.v:257). Closed under the global context.",
+   "note": "mr_stable_by_check : forall p0 target alpha, lipschitz_check (Qabs (1 - alpha)) = true -> forall n, Qabs (mr_trajectory p0 target alpha n - target) <= Qabs (p0 - target) (PriceDynamicsStability.v:257). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_stable_by_check",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "из проверки следует, что отклонение не растёт (`mr_stable_by_check`), из сигнала — что траектория приходит к цели (`mr_converges_by_signal`); на пороге, при $\\alpha = 2$, проверка проходит, а отклонение сохраняет величину (`mr_marginal_no_convergence`); за порогом оно растёт (`mr_unstable_grows`)."
   },
@@ -1086,9 +1086,9 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "mr_converges_by_signal : forall p0 target alpha, stability_signal (Qabs (1 - alpha)) <> (-1)%Z -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (mr_trajectory p0 target alpha n - target) < eps (PriceDynamicsStability.v:294). Closed under the global context.",
+   "note": "mr_converges_by_signal : forall p0 target alpha, stability_signal (Qabs (1 - alpha)) <> (-1)%Z -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (mr_trajectory p0 target alpha n - target) < eps (PriceDynamicsStability.v:294). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_converges_by_signal",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "из проверки следует, что отклонение не растёт (`mr_stable_by_check`), из сигнала — что траектория приходит к цели (`mr_converges_by_signal`); на пороге, при $\\alpha = 2$, проверка проходит, а отклонение сохраняет величину (`mr_marginal_no_convergence`); за порогом оно растёт (`mr_unstable_grows`)."
   },
@@ -1096,9 +1096,9 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "mr_marginal_no_convergence : forall p0 target n, Qabs (mr_trajectory p0 target 2 n - target) == Qabs (p0 - target) (PriceDynamicsStability.v:319); проверка при этом проходит — mr_check_passes_at_two (:316). Closed under the global context.",
+   "note": "mr_marginal_no_convergence : forall p0 target n, Qabs (mr_trajectory p0 target 2 n - target) == Qabs (p0 - target) (PriceDynamicsStability.v:319); проверка при этом проходит — mr_check_passes_at_two (:316). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_marginal_no_convergence",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "из проверки следует, что отклонение не растёт (`mr_stable_by_check`), из сигнала — что траектория приходит к цели (`mr_converges_by_signal`); на пороге, при $\\alpha = 2$, проверка проходит, а отклонение сохраняет величину (`mr_marginal_no_convergence`); за порогом оно растёт (`mr_unstable_grows`)."
   },
@@ -1106,9 +1106,9 @@
    "line": 219,
    "page_price": "",
    "verdict": "ok",
-   "note": "mr_unstable_grows : forall p0 target alpha n, 1 < Qabs (1 - alpha) -> ~ p0 == target -> Qabs (mr_trajectory p0 target alpha n - target) < Qabs (mr_trajectory p0 target alpha (S n) - target) (PriceDynamicsStability.v:328). Closed under the global context.",
+   "note": "mr_unstable_grows : forall p0 target alpha n, 1 < Qabs (1 - alpha) -> ~ p0 == target -> Qabs (mr_trajectory p0 target alpha n - target) < Qabs (mr_trajectory p0 target alpha (S n) - target) (PriceDynamicsStability.v:328). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_unstable_grows",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
    "claim": "из проверки следует, что отклонение не растёт (`mr_stable_by_check`), из сигнала — что траектория приходит к цели (`mr_converges_by_signal`); на пороге, при $\\alpha = 2$, проверка проходит, а отклонение сохраняет величину (`mr_marginal_no_convergence`); за порогом оно растёт (`mr_unstable_grows`)."
   },
@@ -1116,21 +1116,21 @@
    "line": 219,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "mr_map_is_contraction : forall target alpha R, Qabs (1 - alpha) < 1 -> 0 <= R -> is_contraction (mr_map target alpha) (target - R) (target + R) (Qabs (1 - alpha)) (PriceDynamicsStability.v:356); is_contraction — FixedPoint.v:47, тот же предикат, что у скалярной итерации Эйлера–Пикара; цель — неподвижная точка (mr_map_fixed, :168); траектория есть итерация шага (mr_trajectory_is_iterate, :161). Closed under the global context.",
+   "note": "mr_map_is_contraction : forall target alpha R, Qabs (1 - alpha) < 1 -> 0 <= R -> is_contraction (mr_map target alpha) (target - R) (target + R) (Qabs (1 - alpha)) (PriceDynamicsStability.v:356); is_contraction — FixedPoint.v:47, тот же предикат, что у скалярной итерации Эйлера–Пикара; цель — неподвижная точка (mr_map_fixed, :168); траектория есть итерация шага (mr_trajectory_is_iterate, :161). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_map_is_contraction",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
-   "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`stdlib/trading/`), 0 аксиом."
+   "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`process/`), 0 аксиом."
   },
   {
    "line": 219,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "mr_deviation_is_gronwall : forall p0 target alpha n, mr_trajectory p0 target alpha n - target == gronwall_iterate (- alpha) 0 1 (p0 - target) n (PriceDynamicsStability.v:377); сама траектория есть метод Эйлера с шагом 1 для p′ = alpha (target − p) — mr_trajectory_is_euler_method (:388). Closed under the global context.",
+   "note": "mr_deviation_is_gronwall : forall p0 target alpha n, mr_trajectory p0 target alpha n - target == gronwall_iterate (- alpha) 0 1 (p0 - target) n (PriceDynamicsStability.v:377); сама траектория есть метод Эйлера с шагом 1 для p′ = alpha (target − p) — mr_trajectory_is_euler_method (:388). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
    "theorem": "mr_deviation_is_gronwall",
-   "file": "src/stdlib/trading/PriceDynamicsStability.v",
+   "file": "src/process/PriceDynamicsStability.v",
    "assumptions": "Closed under the global context",
-   "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`stdlib/trading/`), 0 аксиом."
+   "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`process/`), 0 аксиом."
   },
   {
    "line": 219,
@@ -1139,7 +1139,7 @@
    "note": "Файл src/FixedPoint.v: Definition is_contraction (:47) — предикат сжатия на отрезке рациональных чисел; на него опирается mr_map_is_contraction.",
    "theorem": null,
    "file": "src/FixedPoint.v",
-   "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`stdlib/trading/`), 0 аксиом."
+   "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`process/`), 0 аксиом."
   }
  ]
 }

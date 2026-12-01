@@ -55,7 +55,7 @@ From ToS Require Import FixedPoint.
 From ToS Require Import process.ProcessPicard.
 From ToS Require Import process.ProcessGronwall.
 From ToS Require Import process.ProcessODE.
-From ToS Require Import stdlib.trading.PriceDynamicsODE.
+From ToS Require Import process.PriceDynamicsODE.
 Import ListNotations.
 
 Open Scope Q_scope.

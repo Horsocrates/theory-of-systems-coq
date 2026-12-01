@@ -1216,43 +1216,8 @@ src/stdlib/TopologySynthesis.v
 src/stdlib/PeriodicTridiag.v
 src/stdlib/BandGap.v
 src/stdlib/BandSynthesis.v
-# Trading Tier 1
-src/stdlib/trading/CorrMatrix.v
-src/stdlib/trading/EigenvalueProcess.v
-src/stdlib/trading/TimeSeriesQ.v
-src/stdlib/trading/EntropyMarket.v
-src/stdlib/trading/SpectralFlowMarket.v
-# Trading Tier 2
-src/stdlib/trading/ZeroGateTrading.v
-src/stdlib/trading/InterferenceSignals.v
-src/stdlib/trading/PhaseDetector.v
-# Trading Tier 3
-src/stdlib/trading/KellyOptimal.v
-src/stdlib/trading/ConvexRisk.v
-src/stdlib/trading/FiniteSizePortfolio.v
-src/stdlib/trading/VolatilitySpectral.v
-src/stdlib/trading/CauchyCriterion.v
-src/stdlib/trading/ControlStability.v
-# Trading Tier 4
-src/stdlib/trading/OrderBookModel.v
-src/stdlib/trading/FundingMeanReversion.v
-src/stdlib/trading/MarchenkoPasturFilter.v
-src/stdlib/trading/TransferMatrixPrice.v
-# Trading Tier 5
-src/stdlib/trading/GameTheoryTrading.v
-src/stdlib/trading/TokenGraph.v
-src/stdlib/trading/OrderBookAutomata.v
-src/stdlib/trading/PriceDynamicsODE.v
-# Trading Three Insights
-src/stdlib/trading/IsingMarketMap.v
-src/stdlib/trading/MarketPartitionFunction.v
-src/stdlib/trading/IsingMarketSynthesis.v
-src/stdlib/trading/AlphaFiniteSize.v
-src/stdlib/trading/AlphaClassification.v
-src/stdlib/trading/AlphaSynthesis.v
-src/stdlib/trading/MarketUncertainty.v
-src/stdlib/trading/MarketHeisenberg.v
-src/stdlib/trading/MarketUncertaintySynthesis.v
+# Price dynamics as an ODE process (Part VIII, chapter 5)
+src/process/PriceDynamicsODE.v
 src/stdlib/BernsteinVazirani.v
 src/stdlib/QFT8Process.v
 src/stdlib/ShorFactor15.v
@@ -2167,7 +2132,7 @@ src/process/ProcessPicardLipschitz.v
 src/process/ProcessPicardStepContraction.v
 src/process/ProcessGronwallInequality.v
 src/process/ProcessODELinearLaws.v
-src/stdlib/trading/PriceDynamicsStability.v
+src/process/PriceDynamicsStability.v
 src/process/ProcessPeriodicGrid.v
 src/process/ProcessHeatProcess.v
 src/process/ProcessTransportProcess.v
