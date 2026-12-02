@@ -78,3 +78,7 @@ Architecture_of_Reasoning/tos-eval/
 
 # Подстраховка: временные docx-скрипты, если окажутся в корне репозитория
 /tmp_docx2*.ps1
+
+# Рабочая папка сборщика классной комнаты в Blender (Carbon, К-53 класса): рендеры, .blend, GLB.
+# Живёт вне git, её показывает окно класса (classroom-app, вкладка «Площадка»).
+/classroom-app/TVroom/
