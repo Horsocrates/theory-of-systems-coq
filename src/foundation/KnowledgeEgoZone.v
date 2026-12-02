@@ -9,12 +9,13 @@
     (records are not organisms; dis-identification and potentialization
     preserve the zone); labels without a meeting as projections; and the
     registry of impossible constructions, brought to the accepted page
-    "What Is Not, and Cannot Be" (2026-10-20): sixteen entries, each
+    "What Is Not, and Cannot Be" (2026-10-20; entry 13, numbers between
+    zero and one, added 2026-11-09): seventeen entries, each
     built by a category substitution; the structure of the registry =
     the classes of a shared source category — absence (nothing-as-thing
     -> view-from-nowhere), element (ego-as-agent -> ego death), process
     (completed corpus, actual infinity -> occupied role-limit) — and
-    nine standalone entries.
+    ten standalone entries.
 
     Elements: self-records in the mental field (ego zone); witness
               states (zone, identification stance, attention); labels
@@ -232,7 +233,9 @@ Inductive Category : Type :=
   | COtherSystem           (* drugoe A *)
   | CSameChanged           (* to zhe A, izmenivsheesya *)
   | CSlice                 (* srez *)
-  | CState.                (* sostoyanie *)
+  | CState                 (* sostoyanie *)
+  | CRelation              (* otnoshenie *)
+  | CCount.                (* schyot *)
 
 Definition cat_eqb (a b : Category) : bool :=
   match a, b with
@@ -248,7 +251,8 @@ Definition cat_eqb (a b : Category) : bool :=
   | CRepresentationDefect, CRepresentationDefect
   | CObjectProperty, CObjectProperty
   | COtherSystem, COtherSystem | CSameChanged, CSameChanged
-  | CSlice, CSlice | CState, CState => true
+  | CSlice, CSlice | CState, CState
+  | CRelation, CRelation | CCount, CCount => true
   | _, _ => false
   end.
 
@@ -272,7 +276,8 @@ Theorem legal_iff_same : forall c,
   legal c = true <-> built_from c = passed_as c.
 Proof. intros c. unfold legal. apply cat_eqb_spec. Qed.
 
-(** The registry of the accepted page (2026-10-20), in its order:
+(** The registry of the accepted page (2026-10-20; entry 13 added
+    2026-11-09), in its order:
     three groups, then the standalone entries (names in comments). *)
 
 (** Nothing: absence passed off as a thing — and its derivative. *)
@@ -292,6 +297,7 @@ Definition knew_by_chance        := mkCn CCoincidence CKnowledge.             (*
 Definition zero_will             := mkCn CStatusChange CDestruction.          (* volya = 0 u sushchestvuyushchego *)
 Definition inner_self_model      := mkCn CInnerPosition COuterView.           (* polnaya samo-model' iznutri *)
 Definition position_as_build     := mkCn CPosition CBuild.                    (* polozhenie kak ustroystvo *)
+Definition numbers_between_zero_one := mkCn CRelation CCount.                (* chisla mezhdu nulyom i edinitsey *)
 Definition irrational_in_reality := mkCn CConstructionStatus CWorldProperty.  (* irratsional'noe kak svoystvo real'nosti *)
 Definition paradox_in_reality    := mkCn CRepresentationDefect CObjectProperty. (* paradoks v real'nosti *)
 Definition essence_change        := mkCn COtherSystem CSameChanged.           (* smena suti kak izmenenie A *)
@@ -302,10 +308,11 @@ Definition registry : list Construction :=
     ego_as_agent; ego_death;
     completed_corpus; actual_infinity; occupied_role_limit;
     unknowable_something; knew_by_chance; zero_will; inner_self_model;
-    position_as_build; irrational_in_reality; paradox_in_reality;
+    position_as_build; numbers_between_zero_one;
+    irrational_in_reality; paradox_in_reality;
     essence_change; past_state_return ].
 
-Theorem registry_size : length registry = 16.
+Theorem registry_size : length registry = 17.
 Proof. reflexivity. Qed.
 
 (** Every registry entry is a substitution — none is legal. *)
@@ -336,13 +343,13 @@ Proof. reflexivity. Qed.
 
 (** The shape of the registry. For each entry, in registry order, the
     number of entries sharing its source category: three groups —
-    absence (2), element (2), process (3) — and nine standalone
+    absence (2), element (2), process (3) — and ten standalone
     entries, each alone in its class. *)
 Definition class_size (c : Construction) : nat :=
   length (filter (fun d => derives_from d c) registry).
 
 Theorem registry_structure :
-  map class_size registry = [2; 2; 2; 2; 3; 3; 3; 1; 1; 1; 1; 1; 1; 1; 1; 1].
+  map class_size registry = [2; 2; 2; 2; 3; 3; 3; 1; 1; 1; 1; 1; 1; 1; 1; 1; 1].
 Proof. reflexivity. Qed.
 
 (** The impossible does not exist — it is only built: an illegal
