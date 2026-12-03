@@ -2,13 +2,13 @@
 title: "I Wish I Had a Magic Wand"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/«Если бы у меня была волшебная палочка».md"
-sourceBlob: 111bc1f2a219127f027e67bd9de9dedcdbfb5dfd
+sourceBlob: 823df9cdf72b423082f1bd8be25e738f493abdba
 translated: 2026-10-20
 status: draft
 description: "A false claim of one’s own powerlessness to change a situation over which one has control"
 ---
 
-**2.6.4.6** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Immunization from Testing
+**2.6.4.6** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 **Formulation.** A false claim of one’s own powerlessness to change a situation over which one has control
 
@@ -20,8 +20,8 @@ description: "A false claim of one’s own powerlessness to change a situation o
 
 **Psychological source.** Avoidance of responsibility, learned helplessness
 
-**Related fallacies:** TINA, [[Default Bias]]
+**Related fallacies:** [[There Is No Alternative|TINA / There Is No Alternative]], [[Default Bias]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Free Speech Fallacy]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Appeal to Privacy|MYOB / Appeal to Privacy]] →

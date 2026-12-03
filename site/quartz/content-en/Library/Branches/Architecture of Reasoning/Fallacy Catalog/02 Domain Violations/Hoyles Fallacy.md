@@ -2,13 +2,13 @@
 title: "Hoyle’s Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка Хойла.md"
-sourceBlob: 40e64988cb98f1c2429de2de7808d974bc8e445c
+sourceBlob: 9c11d3716c41d813d93c05afc0b41d6c1422422c
 translated: 2026-10-20
 status: draft
 description: "An event of low probability could not have happened / will never happen in reality"
 ---
 
-**2.5.4.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** An event of low probability could not have happened / will never happen in reality
 
@@ -24,4 +24,4 @@ description: "An event of low probability could not have happened / will never h
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Draw Your Own Conclusion Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Overgeneralization|Overgeneralization / Hasty Generalization]] →

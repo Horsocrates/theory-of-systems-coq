@@ -2,13 +2,13 @@
 title: "Confirmation Bias"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/04 Синдромы/Предвзятость подтверждения.md"
-sourceBlob: aebe62f553315c39cb7a841b5c6330ce3c295eb0
+sourceBlob: 4e7320e069d140b191962b76faaca21c3a880340
 translated: 2026-10-20
 status: draft
 description: "The tendency to notice, seek, select, and spread only information that confirms existing beliefs"
 ---
 
-**4.1.1** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.1 Cognitive Dissonance|4.1 Cognitive Dissonance]] · subtype: Multiple Localization (D1, D3, D4)
+**4.1.1** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.1 Cognitive Dissonance]] · mechanism: Multiple Localization (D1, D3, D4)
 
 **Formulation.** The tendency to notice, seek, select, and spread only information that confirms existing beliefs
 
@@ -20,8 +20,8 @@ description: "The tendency to notice, seek, select, and spread only information 
 
 **Psychological source.** Confirmation bias (a cognitive bias)
 
-**Related fallacies:** 2.1.3, 2.3.6, [[A Priori Argument]]
+**Related fallacies:** [[2.1 Domain 1 Recognition#Data Filtering|2.1.3 · Data Filtering]], [[2.3 Domain 3 Framework Selection#Framework for Result|2.3.6 · Framework for Result]], [[A Priori Argument]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[4.1 Cognitive Dissonance]] · [[Two Truths|Two Truths / Compartmentalization]] →

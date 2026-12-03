@@ -2,7 +2,7 @@
 title: "Trust Your Gut"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/05 Контекстные методы/Доверяй интуиции.md"
-sourceBlob: fc9c3949cdb346a0055fc2c59155276cc068969b
+sourceBlob: a0673dab16c8704500a01ff6185ed8f2ae5c2892
 translated: 2026-10-20
 status: draft
 description: "A context-dependent method: valid under its conditions, fallacious outside them."
@@ -26,4 +26,4 @@ description: "A context-dependent method: valid under its conditions, fallacious
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[5.1 Intuitive Cognition]] · [[Affective Fallacy]] →

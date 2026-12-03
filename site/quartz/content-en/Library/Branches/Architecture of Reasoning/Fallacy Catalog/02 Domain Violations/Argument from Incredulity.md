@@ -2,13 +2,13 @@
 title: "Argument from Incredulity"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Аргумент от недоверия.md"
-sourceBlob: e5809d572781f62b4f9c512b1437de8ff0a37535
+sourceBlob: b8114403801b5dcac47d917d03b0cbcf03b8c6ca
 translated: 2026-10-20
 status: draft
 description: "Rejecting a claim only because it seems “incredible” or contradicts personal experience"
 ---
 
-**2.6.4.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Immunization from Testing
+**2.6.4.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 **Formulation.** Rejecting a claim only because it seems “incredible” or contradicts personal experience
 
@@ -24,4 +24,4 @@ description: "Rejecting a claim only because it seems “incredible” or contra
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Sunk Cost Fallacy]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Calling Cards|Calling ‘Cards’]] →

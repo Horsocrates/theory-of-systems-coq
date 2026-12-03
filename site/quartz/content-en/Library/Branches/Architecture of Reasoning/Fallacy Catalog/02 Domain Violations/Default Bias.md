@@ -2,13 +2,13 @@
 title: "Default Bias"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка статуса-кво — Нормализация.md"
-sourceBlob: 771703ea22f9338c9bac94cd722bdafe2c30ef6c
+sourceBlob: 0ac76d15db2ed1488fa158a78e843e2ad518f567
 translated: 2026-10-20
 status: draft
 description: "Automatic acceptance of the existing state of affairs as right; any alternative is declared impossible"
 ---
 
-**2.6.1.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Illusion of Completion
+**2.6.1.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]]
 
 **Formulation.** Automatic acceptance of the existing state of affairs as right; any alternative is declared impossible
 
@@ -24,4 +24,4 @@ description: "Automatic acceptance of the existing state of affairs as right; an
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Appeal to Closure]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Essentializing]] →

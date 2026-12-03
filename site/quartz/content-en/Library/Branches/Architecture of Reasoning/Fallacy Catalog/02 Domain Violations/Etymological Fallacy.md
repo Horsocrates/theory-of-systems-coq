@@ -2,13 +2,13 @@
 title: "Etymological Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Этимологическая ошибка.md"
-sourceBlob: e7e54986aa143e06aed3070ead82ee46933bebd6
+sourceBlob: a807716715e3554c42c4affdb78a87364548939d
 translated: 2026-10-20
 status: draft
 description: "False conclusions drawn from the origin of a word or from its meaning in another language"
 ---
 
-**2.2.1.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Clarification]] · subtype: Meaning Drift
+**2.2.1.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Meaning Drift|2.2.1 · Meaning Drift]]
 
 **Formulation.** False conclusions drawn from the origin of a word or from its meaning in another language
 
@@ -20,8 +20,8 @@ description: "False conclusions drawn from the origin of a word or from its mean
 
 **Psychological source.** Magical thinking about words
 
-**Related fallacies:** 2.2.1, [[Appeal to Tradition]]
+**Related fallacies:** [[Appeal to Tradition]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Equivocation]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Heroes All]] →

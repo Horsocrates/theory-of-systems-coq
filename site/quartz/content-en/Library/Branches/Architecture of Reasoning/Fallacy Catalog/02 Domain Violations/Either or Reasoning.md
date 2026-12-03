@@ -2,13 +2,13 @@
 title: "Either/Or Reasoning"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ложная дилемма — Чёрно-белое мышление.md"
-sourceBlob: ef60dbaae9c4157b14a27cc74e33e57f421d0bbf
+sourceBlob: 7fb007744930162b42a1c32bc051210bbd913df2
 translated: 2026-10-20
 status: draft
 description: "Falsely offering only two options when a wide range of alternatives exists"
 ---
 
-**2.2.3.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Clarification]] · subtype: Incomplete Analysis
+**2.2.3.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Incomplete Analysis|2.2.3 · Incomplete Analysis]]
 
 **Formulation.** Falsely offering only two options when a wide range of alternatives exists
 
@@ -20,8 +20,8 @@ description: "Falsely offering only two options when a wide range of alternative
 
 **Psychological source.** Cognitive simplicity, polarization
 
-**Related fallacies:** [[Taboo|Taboo / Dogmatism]], 2.5.4
+**Related fallacies:** [[Taboo|Taboo / Dogmatism]], [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Passive Voice Fallacy]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Plain Truth Fallacy|Plain Truth Fallacy / KISS Principle]] →

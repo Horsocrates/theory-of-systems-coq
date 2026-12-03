@@ -2,13 +2,13 @@
 title: "Diminished Responsibility"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Уменьшенная ответственность.md"
-sourceBlob: 0602b246e07072b942bee7f5dfe33c1913157559
+sourceBlob: 931fb0752d23230464b2f8003228483d78e83942
 translated: 2026-10-20
 status: draft
 description: "Applying a legal concept (mitigation of punishment) to reality as a whole"
 ---
 
-**2.2.1.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Clarification]] · subtype: Meaning Drift
+**2.2.1.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Meaning Drift|2.2.1 · Meaning Drift]]
 
 **Formulation.** Applying a legal concept (mitigation of punishment) to reality as a whole
 
@@ -24,4 +24,4 @@ description: "Applying a legal concept (mitigation of punishment) to reality as 
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Actions Have Consequences]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Equivocation]] →

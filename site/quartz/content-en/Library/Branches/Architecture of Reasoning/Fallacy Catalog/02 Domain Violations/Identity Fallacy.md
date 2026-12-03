@@ -2,13 +2,13 @@
 title: "Identity Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка идентичности — Политика идентичности.md"
-sourceBlob: 19162e7645f4408ef2f2a54fb6325d5c9366d2d5
+sourceBlob: a5482f75b961787d5df657e06aa230b7d1b5aaa2
 translated: 2026-10-20
 status: draft
 description: "The validity of arguments depends not on their strength but on the identity (gender, race, group) of the one who makes them"
 ---
 
-**2.1.2.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** The validity of arguments depends not on their strength but on the identity (gender, race, group) of the one who makes them
 
@@ -24,4 +24,4 @@ description: "The validity of arguments depends not on their strength but on the
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Guilt by Association]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Just Plain Folks]] →

@@ -2,7 +2,7 @@
 title: "Affective Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/05 Контекстные методы/Аффективная ошибка.md"
-sourceBlob: 170ace19d010960079b3f5b9500afc319d1fa9d8
+sourceBlob: 71773f4a49de2897b8d8ea340bfd7607a3742d4b
 translated: 2026-10-20
 status: draft
 description: "A context-dependent method: valid under its conditions, fallacious outside them."
@@ -26,4 +26,4 @@ description: "A context-dependent method: valid under its conditions, fallacious
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Trust Your Gut]] · [[5.1 Intuitive Cognition]]

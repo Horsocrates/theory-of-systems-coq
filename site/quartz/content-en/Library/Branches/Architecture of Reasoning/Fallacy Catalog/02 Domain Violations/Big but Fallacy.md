@@ -2,13 +2,13 @@
 title: "Big ‘But’ Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка «Большого НО» — Особый случай.md"
-sourceBlob: f6fca18df7ce0e663e453ff1df3adc4885949d93
+sourceBlob: db5c2cdaf6254fd298f747f6146e1c4f9295a40f
 translated: 2026-10-20
 status: draft
 description: "Proclaiming a general principle and immediately negating it with a “but” for a “special case”"
 ---
 
-**2.3.6.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Framework for Result
+**2.3.6.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Framework for Result|2.3.6 · Framework for Result]]
 
 **Formulation.** Proclaiming a general principle and immediately negating it with a “but” for a “special case”
 
@@ -20,8 +20,8 @@ description: "Proclaiming a general principle and immediately negating it with a
 
 **Psychological source.** Self-justification, cognitive dissonance
 
-**Related fallacies:** 2.4.3
+**Related fallacies:** [[2.4 Domain 4 Comparison#Unstable Criteria|2.4.3 · Unstable Criteria]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Soldiers Honor Fallacy|Soldiers’ Honor Fallacy]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Moral Licensing]] →

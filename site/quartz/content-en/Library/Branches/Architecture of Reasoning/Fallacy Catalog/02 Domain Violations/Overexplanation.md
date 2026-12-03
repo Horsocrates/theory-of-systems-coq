@@ -2,13 +2,13 @@
 title: "Overexplanation / Mansplaining"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Переобъяснение — Менсплейнинг.md"
-sourceBlob: 01740256a8526532a41c38322134ac48244951e1
+sourceBlob: 90cb87bf19ec6714c69ce69f940f937f53699226
 translated: 2026-10-20
 status: draft
 description: "Beyond a certain point, more explanation leads to less understanding"
 ---
 
-**2.2.4.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Clarification]] · subtype: Excessive Clarification
+**2.2.4.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Excessive Clarification|2.2.4 · Excessive Clarification]]
 
 **Formulation.** Beyond a certain point, more explanation leads to less understanding
 
@@ -20,8 +20,8 @@ description: "Beyond a certain point, more explanation leads to less understandi
 
 **Psychological source.** Need to be right, status display
 
-**Related fallacies:** Snow Job, Plain Truth Fallacy
+**Related fallacies:** [[Snow Job|Snow Job / Information Bias]], [[Plain Truth Fallacy|Plain Truth Fallacy / KISS Principle]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Reductionism|Reductionism / Sloganeering]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Snow Job|Snow Job / Information Bias]] →

@@ -2,13 +2,13 @@
 title: "Calling ‘Cards’"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Разыгрывание «карт».md"
-sourceBlob: cfca354ee77410fe8ca25a1976bebb7f812586c0
+sourceBlob: bd422b96e727fee9137c1c83e7e81ac77b1181f3
 translated: 2026-10-20
 status: draft
 description: "Dismissing well-grounded objections as “cards” in a rhetorical game"
 ---
 
-**2.6.4.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Immunization from Testing
+**2.6.4.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 **Formulation.** Dismissing well-grounded objections as “cards” in a rhetorical game
 
@@ -24,4 +24,4 @@ description: "Dismissing well-grounded objections as “cards” in a rhetorical
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Argument from Incredulity]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Deliberate Ignorance]] →

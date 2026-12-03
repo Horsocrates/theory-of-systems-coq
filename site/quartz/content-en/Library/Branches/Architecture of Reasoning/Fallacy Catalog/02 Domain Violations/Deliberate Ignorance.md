@@ -2,13 +2,13 @@
 title: "Deliberate Ignorance"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Намеренное невежество — Закрытость.md"
-sourceBlob: 1f47334aacf440a5931d0abf65ca06e3f1b4a5df
+sourceBlob: ead2961ef272cc7298ffdc5c1666c4aa640f034b
 translated: 2026-10-20
 status: draft
 description: "A conscious choice not to listen, to “tune out” any information that challenges one’s beliefs"
 ---
 
-**2.6.4.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Immunization from Testing
+**2.6.4.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 **Formulation.** A conscious choice not to listen, to “tune out” any information that challenges one’s beliefs
 
@@ -20,8 +20,8 @@ description: "A conscious choice not to listen, to “tune out” any informatio
 
 **Psychological source.** Avoidance of cognitive dissonance
 
-**Related fallacies:** [[Argument from Incredulity]], 4.1
+**Related fallacies:** [[Argument from Incredulity]], [[4.1 Cognitive Dissonance|4.1 · Cognitive Dissonance]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Calling Cards|Calling ‘Cards’]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Finish the Job]] →

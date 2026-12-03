@@ -2,26 +2,26 @@
 title: "We Have to Do Something"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/01 Нарушения условий/«Мы должны что-то сделать».md"
-sourceBlob: 1e7fe6b7f8a48c89ab3c2cb52bcaa11c5072ef2d
+sourceBlob: 54bc8a6a3400a7fc27df4423a4bea27656ad2a52
 translated: 2026-10-20
 status: draft
-description: "The necessity of acting immediately, even if the action is ineffective"
+description: "A demand to act immediately, no matter how: an action is chosen for the sake of acting, without asking what exactly to do and whether it will help"
 ---
 
-**1.B.3.7** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Manipulations]] · subtype: Emotion Instead of Argument
+**1.B.3.7** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]]
 
-**Formulation.** The necessity of acting immediately, even if the action is ineffective
+**Formulation.** A demand to act immediately, no matter how: an action is chosen for the sake of acting, without asking what exactly to do and whether it will help
 
-**Mechanism of the violation.** Reasoning is replaced by urgency: “people are frightened,” without the questions “what?” and “why?”
+**Mechanism of the violation.** Reasoning is replaced by urgency: people are frightened, offended, or fed up—so one must act now; the questions “what exactly?” and “why will this help?” are put off.
 
-**Example.** Banning sandwiches on airplanes; inspecting toddlers’ shoes; Security Theater
+**Example.** After a single theft at the office, the bags of all employees are searched at the exit: the thief was not found, the lines grew—but “measures have been taken” (“security theater”)
 
 **Diagnostic question.** Is the action effective? Or is it a mere show?
 
-**Psychological source.** Action bias, anxiety
+**Psychological source.** Action bias; anxiety
 
 **Related fallacies:** [[Scare Tactics|Scare Tactics / Appeal to Fear]], [[Big but Fallacy|Big ‘But’ Fallacy]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Shopping Hungry Fallacy]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Alphabet Soup]] →

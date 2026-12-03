@@ -2,13 +2,13 @@
 title: "Two Truths / Compartmentalization"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/04 Синдромы/Две истины — Компартментализация.md"
-sourceBlob: 5b7fa1e467cf3e9609899cb9af58aee1bc106af4
+sourceBlob: 7d9d086cc70d8b00cdaa6900dc08b6dddd4bd23a
 translated: 2026-10-20
 status: draft
 description: "One “truth” in one context and a contradictory one in another—at the same time"
 ---
 
-**4.1.2** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.1 Cognitive Dissonance|4.1 Cognitive Dissonance]] · subtype: Stable Dissonance
+**4.1.2** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.1 Cognitive Dissonance]] · mechanism [[4.1 Cognitive Dissonance#Stable Dissonance|4.1.2 · Stable Dissonance]]
 
 **Formulation.** One “truth” in one context and a contradictory one in another—at the same time
 
@@ -24,4 +24,4 @@ description: "One “truth” in one context and a contradictory one in another�
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Confirmation Bias]] · [[4.1 Cognitive Dissonance]] · [[Motivated Reasoning]] →

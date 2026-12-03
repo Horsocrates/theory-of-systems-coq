@@ -2,13 +2,13 @@
 title: "Appeal to Nature"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/05 Контекстные методы/Апелляция к природе.md"
-sourceBlob: a6279629053cfe7d63a4477f5e25a69268570b8f
+sourceBlob: 5e9c921ad87225d9c66d67d1fe8d27b6578d2fcc
 translated: 2026-10-20
 status: draft
 description: "“Natural” = good, “unnatural” = bad. Naturalness as a criterion of quality or morality."
 ---
 
-**2.3.5.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Irrelevant Criterion
+**2.3.5.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]]
 
 **Formulation.** “Natural” = good, “unnatural” = bad. Naturalness as a criterion of quality or morality.
 
@@ -39,4 +39,4 @@ description: "“Natural” = good, “unnatural” = bad. Naturalness as a crit
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Appeal to Tradition]] →

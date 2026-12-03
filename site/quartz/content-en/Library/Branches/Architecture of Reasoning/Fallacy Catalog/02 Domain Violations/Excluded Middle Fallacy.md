@@ -2,13 +2,13 @@
 title: "Excluded Middle Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Исключённая середина — «Больше — лучше».md"
-sourceBlob: b355cea47248009821454b9feed73608c42a5d6d
+sourceBlob: 4c0f5aa2584b78ea552250755ada13bdef62b1c1
 translated: 2026-10-20
 status: draft
 description: "If a little X is good, then a lot of X is even better (or if less X is good, then zero X is ideal)"
 ---
 
-**2.5.3.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Chain Error
+**2.5.3.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Chain Error|2.5.3 · Chain Error]]
 
 **Formulation.** If a little X is good, then a lot of X is even better (or if less X is good, then zero X is ideal)
 
@@ -20,8 +20,8 @@ description: "If a little X is good, then a lot of X is even better (or if less 
 
 **Psychological source.** Linear thinking, simplification
 
-**Related fallacies:** 2.5.3, [[Big but Fallacy|Big ‘But’ Fallacy]]
+**Related fallacies:** [[Big but Fallacy|Big ‘But’ Fallacy]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Trust Your Gut Emotional Reasoning|Trust Your Gut / Emotional Reasoning]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Slippery Slope|Slippery Slope / Domino Theory]] →

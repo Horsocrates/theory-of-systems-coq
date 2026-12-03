@@ -2,13 +2,13 @@
 title: "Cognitive Closure"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/04 Синдромы/Когнитивное закрытие.md"
-sourceBlob: b63061cd852ab39efd5e1309ac3ba93722e09aa2
+sourceBlob: a674788b43bd3c96a393477e710ae22f223977e7
 translated: 2026-10-20
 status: draft
 description: "A need for certainty that leads to premature closing off from new information"
 ---
 
-**4.2.2** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.2 Systemic Distortion|4.2 Systemic Distortion]] · subtype: Systemic Closure
+**4.2.2** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.2 Systemic Distortion]] · mechanism: Systemic Closure
 
 **Formulation.** A need for certainty that leads to premature closing off from new information
 
@@ -20,8 +20,8 @@ description: "A need for certainty that leads to premature closing off from new 
 
 **Psychological source.** Need for closure, intolerance of ambiguity
 
-**Related fallacies:** 2.6.4, 2.6.2
+**Related fallacies:** [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]], [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Echo Chamber]] · [[4.2 Systemic Distortion]] · [[Groupthink]] →

@@ -2,13 +2,13 @@
 title: "Personalization"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Персонализация.md"
-sourceBlob: 7b782c95672525b68ecf31f244b852c0b1b3a87c
+sourceBlob: 3abe6e51ee56c478a0db69442d101c52dea6a8bf
 translated: 2026-10-20
 status: draft
 description: "Seeing oneself as the cause of an external event for which one bears no responsibility"
 ---
 
-**2.5.2.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Causal Error
+**2.5.2.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Causal Error|2.5.2 · Causal Error]]
 
 **Formulation.** Seeing oneself as the cause of an external event for which one bears no responsibility
 
@@ -24,4 +24,4 @@ description: "Seeing oneself as the cause of an external event for which one bea
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Magical Thinking]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Positive Thinking Fallacy]] →

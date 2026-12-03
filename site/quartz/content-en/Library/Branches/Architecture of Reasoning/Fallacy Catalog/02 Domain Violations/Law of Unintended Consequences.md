@@ -2,13 +2,13 @@
 title: "Law of Unintended Consequences"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/«Закон непредвиденных последствий».md"
-sourceBlob: 51ae1893ca688c1165903d9f897c9b2a024b3c47
+sourceBlob: b5fbf069bf7d058ef324c3412ded97da7c60a443
 translated: 2026-10-20
 status: draft
 description: "Since we cannot foresee everything, any attempt to improve the world is doomed to failure"
 ---
 
-**2.6.1.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Illusion of Completion
+**2.6.1.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]]
 
 **Formulation.** Since we cannot foresee everything, any attempt to improve the world is doomed to failure
 
@@ -20,8 +20,8 @@ description: "Since we cannot foresee everything, any attempt to improve the wor
 
 **Psychological source.** Pessimism, learned helplessness
 
-**Related fallacies:** TINA, [[Default Bias]]
+**Related fallacies:** [[There Is No Alternative|TINA / There Is No Alternative]], [[Default Bias]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Essentializing]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Nothing New Under the Sun]] →

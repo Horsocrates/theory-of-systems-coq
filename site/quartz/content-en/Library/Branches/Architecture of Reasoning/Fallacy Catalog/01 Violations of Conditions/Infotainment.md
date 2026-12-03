@@ -2,13 +2,13 @@
 title: "Infotainment / Fake News"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/01 Нарушения условий/Инфотейнмент — Фейковые новости.md"
-sourceBlob: d5f360a865e4f7e7ac47c9510cc8cfaeb497ba64
+sourceBlob: b6fa3edd9c7232258ebc83385ffed6e893a68c54
 translated: 2026-10-20
 status: draft
 description: "Deliberate mixing of facts, news, lies, and entertainment for ideological and commercial ends"
 ---
 
-**1.B.8.3** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Manipulations]] · subtype: Denial of the Conditions of Reasoning / Disinformation
+**1.B.8.3** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Disinformation Instead of Argument|1.B.8 · Disinformation Instead of Argument]]
 
 **Formulation.** Deliberate mixing of facts, news, lies, and entertainment for ideological and commercial ends
 
@@ -24,4 +24,4 @@ description: "Deliberate mixing of facts, news, lies, and entertainment for ideo
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Gaslighting]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Scripted Message|Scripted Message / Talking Points]] →

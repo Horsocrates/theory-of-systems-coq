@@ -2,13 +2,13 @@
 title: "Draw Your Own Conclusion Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка «Сделай вывод сам».md"
-sourceBlob: 769e6872741b0b92f0936625a0e3fbcbb25b887d
+sourceBlob: 84f4c08ec1f105c1cc5fb9c937d16d5ede40cd2e
 translated: 2026-10-20
 status: draft
 description: "Presenting selected “shocking facts” and inviting the audience to “draw its own conclusions”"
 ---
 
-**2.5.4.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** Presenting selected “shocking facts” and inviting the audience to “draw its own conclusions”
 
@@ -20,8 +20,8 @@ description: "Presenting selected “shocking facts” and inviting the audience
 
 **Psychological source.** The illusion of independent discovery
 
-**Related fallacies:** 2.1.3, 1.A.2
+**Related fallacies:** [[2.1 Domain 1 Recognition#Data Filtering|2.1.3 · Data Filtering]], 1.A.2
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Argumentum Ex Silentio|Argumentum ex Silentio]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Hoyles Fallacy|Hoyle’s Fallacy]] →

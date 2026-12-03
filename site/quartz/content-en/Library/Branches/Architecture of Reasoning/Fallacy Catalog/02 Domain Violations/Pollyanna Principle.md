@@ -2,13 +2,13 @@
 title: "Pollyanna Principle / Projection Bias"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Принцип Поллианны — Проекция сходства.md"
-sourceBlob: 77675683a7da90c87e3365fab967342e4432c387
+sourceBlob: a10229f2f6456dc0e6cd1b285dcf1d152ec0ede0
 translated: 2026-10-20
 status: draft
 description: "The automatic assumption that everyone shares our desires, interests, and morals"
 ---
 
-**2.1.4.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Projection
+**2.1.4.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Projection|2.1.4 · Projection]]
 
 **Formulation.** The automatic assumption that everyone shares our desires, interests, and morals
 
@@ -24,4 +24,4 @@ description: "The automatic assumption that everyone shares our desires, interes
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Mind Reading|Mind-Reading]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Brainwashing]] →

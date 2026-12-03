@@ -2,13 +2,13 @@
 title: "Paternalism"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Патернализм.md"
-sourceBlob: 9610637245fb6183e3c203f37e64bd4a2eeea99b
+sourceBlob: a143aec2334fd76827951ee08b5a94542619c688
 translated: 2026-10-20
 status: draft
 description: "Condescending dismissal of the opponent’s arguments as “childish” or “immature”"
 ---
 
-**2.1.2.10** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.10** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** Condescending dismissal of the opponent’s arguments as “childish” or “immature”
 
@@ -24,4 +24,4 @@ description: "Condescending dismissal of the opponent’s arguments as “childi
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Othering]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Reductio ad Hitlerum]] →

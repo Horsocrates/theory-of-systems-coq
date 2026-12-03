@@ -2,13 +2,12 @@
 title: "Domain Violations (Type 2)"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/index.md"
-sourceBlob: 09a69364f2d1cfae00aaece53aca46e7004c8a70
+sourceBlob: 8288d4febc2809c549b1eb351df59b3338342820
 translated: 2026-10-20
 status: draft
-description: "Reasoning proceeds but fails within a specific domain. The largest category of the catalog."
 ---
 
-Reasoning proceeds but fails within a specific [[Domains|domain]]. The largest category of the catalog. Total: **105**. Overview: [[Fallacy Catalog]] · Concept: [[Fallacies]].
+Reasoning proceeds but fails within a specific [[Domains|domain]]. The largest category of the catalog. Total: **105**.
 
 ## Groups
 
@@ -23,4 +22,4 @@ Reasoning proceeds but fails within a specific [[Domains|domain]]. The largest c
 
 ---
 
-Catalog: [[Fallacy Catalog|overview]] · Source: `docs/logical_fallacies_classification.xlsx`
+Navigation: ← [[Fallacy Catalog|Catalog overview]] · [[03 Sequence Violations|Violations of Sequence (Type 3)]] →

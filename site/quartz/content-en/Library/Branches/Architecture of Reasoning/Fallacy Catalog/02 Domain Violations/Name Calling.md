@@ -2,13 +2,13 @@
 title: "Name-Calling"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Навешивание ярлыков.md"
-sourceBlob: 4491a6fb0fa6d3c53c17e3bdbd740b124fbf6089
+sourceBlob: 3d98a44cca5428efb0c8e924f1b40e53775c188b
 translated: 2026-10-20
 status: draft
 description: "Any disagreement is declared racism/hatred; an argument is refuted by a mere label"
 ---
 
-**2.1.2.7** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.7** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** Any disagreement is declared racism/hatred; an argument is refuted by a mere label
 
@@ -20,8 +20,8 @@ description: "Any disagreement is declared racism/hatred; an argument is refuted
 
 **Psychological source.** Tribalism, cognitive shortcuts
 
-**Related fallacies:** [[Ad Hominem Argument]], Reductionism
+**Related fallacies:** [[Ad Hominem Argument]], [[Reductionism|Reductionism / Sloganeering]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Just Plain Folks]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Olfactory Rhetoric]] →

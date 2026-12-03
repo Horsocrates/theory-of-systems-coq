@@ -2,13 +2,13 @@
 title: "Guilt by Association"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Вина по ассоциации.md"
-sourceBlob: 39bb64b1638d388e7e5fdf710e56ff22959155bc
+sourceBlob: f4d0f4059228489a48dc13c1e90244550f5422f7
 translated: 2026-10-20
 status: draft
 description: "Refuting a position through the negative ethos of the group to which the speaker belongs"
 ---
 
-**2.1.2.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** Refuting a position through the negative ethos of the group to which the speaker belongs
 
@@ -24,4 +24,4 @@ description: "Refuting a position through the negative ethos of the group to whi
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Blood Is Thicker Than Water]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Identity Fallacy]] →

@@ -2,13 +2,13 @@
 title: "Dunning-Kruger Effect"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Эффект Даннинга-Крюгера.md"
-sourceBlob: 96691594c052f953e47dfdbdd2e01169768d0b8f
+sourceBlob: ce3c03b0bf278e1365be6132cdcc01eedc7a263f
 translated: 2026-10-20
 status: draft
 description: "A cognitive bias in which people with limited knowledge overestimate their abilities"
 ---
 
-**2.6.2.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Self-Assessment Distortion
+**2.6.2.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]]
 
 **Formulation.** A cognitive bias in which people with limited knowledge overestimate their abilities
 
@@ -20,8 +20,8 @@ description: "A cognitive bias in which people with limited knowledge overestima
 
 **Psychological source.** Dunning-Kruger effect
 
-**Related fallacies:** 2.6.1, 2.6.4
+**Related fallacies:** [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]], [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Paralysis of Analysis|Paralysis of Analysis / Nirvana Fallacy]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Argument from Inertia]] →

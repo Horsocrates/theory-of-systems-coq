@@ -2,13 +2,13 @@
 title: "Argument from Consequences"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/05 Контекстные методы/Аргумент от последствий.md"
-sourceBlob: 6cdb8aa6f28c4f565ff75967454fd87ca002b93d
+sourceBlob: a69493e0ed768dddcb78d463010dd4c956f66982
 translated: 2026-10-20
 status: draft
 description: "A claim cannot be true because, if it were, the consequences would be unacceptable"
 ---
 
-**2.5.4.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** A claim cannot be true because, if it were, the consequences would be unacceptable
 
@@ -20,7 +20,7 @@ description: "A claim cannot be true because, if it were, the consequences would
 
 **Psychological source.** Cognitive dissonance, anxiety avoidance
 
-**Related fallacies:** 4.2
+**Related fallacies:** [[4.2 Systemic Distortion|4.2 · Systemic Distortion]]
 
 
 ## As a Method (Type 5)
@@ -39,4 +39,4 @@ description: "A claim cannot be true because, if it were, the consequences would
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Slippery Slope|Slippery Slope / Domino Theory]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Argument from Ignorance]] →

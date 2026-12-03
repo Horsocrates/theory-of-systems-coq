@@ -2,13 +2,13 @@
 title: "Sunk Cost Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка невозвратных затрат.md"
-sourceBlob: 7b804568ece4855d83468173872608f5c7a1044f
+sourceBlob: 5364b5254a4317380880882bfdd2e6bf4dd490cd
 translated: 2026-10-20
 status: draft
 description: "Justifying further investment on the grounds that what has already been invested would otherwise be lost"
 ---
 
-**2.6.3.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Past Investment Influence
+**2.6.3.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Past Investment Influence|2.6.3 · Past Investment Influence]]
 
 **Formulation.** Justifying further investment on the grounds that what has already been invested would otherwise be lost
 
@@ -20,8 +20,8 @@ description: "Justifying further investment on the grounds that what has already
 
 **Psychological source.** Loss aversion, escalation of commitment
 
-**Related fallacies:** 2.6.2, 2.6.1
+**Related fallacies:** [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]], [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Defensiveness]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Argument from Incredulity]] →

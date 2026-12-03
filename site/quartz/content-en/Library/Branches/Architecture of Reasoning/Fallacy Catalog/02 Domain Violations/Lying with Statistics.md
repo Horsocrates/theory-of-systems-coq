@@ -2,13 +2,13 @@
 title: "Lying with Statistics"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ложь со статистикой.md"
-sourceBlob: 23718aa5e2bda46fb22354352c88de95d030dbf5
+sourceBlob: bdfbe11959fa1dd642689a4081273b6f61a7d245
 translated: 2026-10-20
 status: draft
 description: "Misusing true figures to “prove” unrelated claims"
 ---
 
-**2.1.3.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Data Filtering
+**2.1.3.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Data Filtering|2.1.3 · Data Filtering]]
 
 **Formulation.** Misusing true figures to “prove” unrelated claims
 
@@ -20,8 +20,8 @@ description: "Misusing true figures to “prove” unrelated claims"
 
 **Psychological source.** The audience’s mathematical illiteracy
 
-**Related fallacies:** [[Half Truth|Half Truth / Card Stacking]], 2.5.4
+**Related fallacies:** [[Half Truth|Half Truth / Card Stacking]], [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Half Truth|Half Truth / Card Stacking]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[NIMBY Fallacy]] →

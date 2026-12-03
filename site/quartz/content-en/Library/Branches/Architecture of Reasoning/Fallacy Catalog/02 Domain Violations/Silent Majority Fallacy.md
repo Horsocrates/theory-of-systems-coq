@@ -2,13 +2,13 @@
 title: "Silent Majority Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка «молчаливого большинства».md"
-sourceBlob: e90861036b8a47ba59cf1ec2909e3ed83bef4ec7
+sourceBlob: 691ba3417510ca416604fe16329df1cc469798cf
 translated: 2026-10-20
 status: draft
 description: "A claim to know about a hidden “silent majority” contrary to the polls"
 ---
 
-**2.5.4.7** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.7** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** A claim to know about a hidden “silent majority” contrary to the polls
 
@@ -20,8 +20,8 @@ description: "A claim to know about a hidden “silent majority” contrary to t
 
 **Psychological source.** Wishful thinking, false consensus
 
-**Related fallacies:** [[Argument from Ignorance]], 2.5.4
+**Related fallacies:** [[Argument from Ignorance]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Overgeneralization|Overgeneralization / Hasty Generalization]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Where Theres Smoke Theres Fire|Where There’s Smoke, There’s Fire]] →

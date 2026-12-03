@@ -2,13 +2,12 @@
 title: "Violations of Sequence (Type 3)"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/03 Нарушения последовательности/index.md"
-sourceBlob: 802705858d4e5d7c2ffa183e27ebb0917ca45df5
+sourceBlob: 92a67b0b869db576ab5140728bef414660384fab
 translated: 2026-10-20
 status: draft
-description: "Reasoning moves backward, in a circle, or with inverted roles."
 ---
 
-Reasoning moves backward, in a circle, or with inverted roles. Total: **3**. Overview: [[Fallacy Catalog]] · Concept: [[Fallacies]].
+Reasoning moves backward, in a circle, or with inverted roles. Total: **3**.
 
 <!-- PROSE:BEGIN -->
 ## The Nature of Order Violations
@@ -61,4 +60,4 @@ The fallacies of this type are different ways of breaking one order: the vicious
 
 ---
 
-Catalog: [[Fallacy Catalog|overview]] · Source: `docs/logical_fallacies_classification.xlsx`
+Navigation: ← [[Fallacy Catalog|Catalog overview]] · [[04 Syndromes|Syndromes (Type 4)]] →

@@ -2,13 +2,13 @@
 title: "Moving the Goalposts"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Сдвигание ворот.md"
-sourceBlob: dd767f72e0d89e7c39d77902028946ed82bdd1bf
+sourceBlob: 0fc017cb068aa4d09e7a7ca57a2bf3aa59147c88
 translated: 2026-10-20
 status: draft
 description: "Demanding a certain proof and, when it is provided, demanding a different or a greater one"
 ---
 
-**2.4.3.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Comparison]] · subtype: Unstable Criteria
+**2.4.3.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · mechanism [[2.4 Domain 4 Comparison#Unstable Criteria|2.4.3 · Unstable Criteria]]
 
 **Formulation.** Demanding a certain proof and, when it is provided, demanding a different or a greater one
 
@@ -24,4 +24,4 @@ description: "Demanding a certain proof and, when it is provided, demanding a di
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Fundamental Attribution Error]] · [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · [[Worst Negates the Bad]] →

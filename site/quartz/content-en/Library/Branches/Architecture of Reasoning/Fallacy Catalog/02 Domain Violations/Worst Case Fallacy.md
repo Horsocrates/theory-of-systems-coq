@@ -2,13 +2,13 @@
 title: "Worst-Case Fallacy / Just in Case"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка худшего случая.md"
-sourceBlob: 67c1d94f5e894f0d8e706430e5112e30877f4d4c
+sourceBlob: 69efe56055cff47d0b410b67ad7fe56c7c422258
 translated: 2026-10-20
 status: draft
 description: "Reasoning on the basis of an improbable worst-case scenario"
 ---
 
-**2.5.4.10** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.10** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** Reasoning on the basis of an improbable worst-case scenario
 
@@ -24,4 +24,4 @@ description: "Reasoning on the basis of an improbable worst-case scenario"
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Wisdom of the Crowd|Wisdom of the Crowd / Wikipedia Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]]

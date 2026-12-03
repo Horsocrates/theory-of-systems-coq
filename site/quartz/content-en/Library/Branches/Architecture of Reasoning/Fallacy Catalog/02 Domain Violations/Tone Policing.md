@@ -2,13 +2,13 @@
 title: "Tone Policing"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Контроль тона.md"
-sourceBlob: cfc944c69c35c3d133345d8f399421afd076c35b
+sourceBlob: 13c872e12d785663e6cc431ecc9739f192b2626d
 translated: 2026-10-20
 status: draft
 description: "Evaluating an argument by its emotional tone rather than by its content"
 ---
 
-**2.1.2.14** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.14** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** Evaluating an argument by its emotional tone rather than by its content
 
@@ -24,4 +24,4 @@ description: "Evaluating an argument by its emotional tone rather than by its co
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Star Power|Star Power / Testimonial]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Transfer|Transfer / Name Dropping]] →

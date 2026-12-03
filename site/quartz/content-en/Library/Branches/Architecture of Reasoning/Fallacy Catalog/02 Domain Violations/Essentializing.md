@@ -2,13 +2,13 @@
 title: "Essentializing"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Эссенциализация — «По природе».md"
-sourceBlob: b777350870d9f94d548592a6ed16e43057110dad
+sourceBlob: a0de5aac69b500f2850d11997f6d2552645fd611
 translated: 2026-10-20
 status: draft
 description: "The claim that something “is what it is” in its essence and cannot change"
 ---
 
-**2.6.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Illusion of Completion
+**2.6.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]]
 
 **Formulation.** The claim that something “is what it is” in its essence and cannot change
 
@@ -24,4 +24,4 @@ description: "The claim that something “is what it is” in its essence and ca
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Default Bias]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Law of Unintended Consequences]] →

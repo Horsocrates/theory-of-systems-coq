@@ -2,13 +2,13 @@
 title: "Half Truth / Card Stacking"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Полуправда — Подтасовка.md"
-sourceBlob: 414f708f0c5aab33b973d126a5075ea9acb11452
+sourceBlob: fd9382102a72c58e76779af88647099b736ced80
 translated: 2026-10-20
 status: draft
 description: "Deliberately selecting only the information that supports a position while keeping silent about key details"
 ---
 
-**2.1.3.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Data Filtering
+**2.1.3.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Data Filtering|2.1.3 · Data Filtering]]
 
 **Formulation.** Deliberately selecting only the information that supports a position while keeping silent about key details
 
@@ -20,8 +20,8 @@ description: "Deliberately selecting only the information that supports a positi
 
 **Psychological source.** The wish to persuade, selective presentation
 
-**Related fallacies:** [[Availability Bias]], 4.1
+**Related fallacies:** [[Availability Bias]], [[4.1 Cognitive Dissonance|4.1 · Cognitive Dissonance]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Disciplinary Blinders]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Lying with Statistics]] →

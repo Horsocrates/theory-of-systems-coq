@@ -2,13 +2,13 @@
 title: "Brainwashing"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Промывание мозгов — Пропаганда.md"
-sourceBlob: cf474a474acde175ab473170aa6eb1c9c437e809
+sourceBlob: 8fb288d28a283881c795efe0a6c6f49aaad823a6
 translated: 2026-10-20
 status: draft
 description: "The fantasy that the enemy can instantly “radicalize” an audience with its irresistibly persuasive “propaganda”"
 ---
 
-**2.1.5.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Source Distortion
+**2.1.5.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Source Distortion|2.1.5 · Source Distortion]]
 
 **Formulation.** The fantasy that the enemy can instantly “radicalize” an audience with its irresistibly persuasive “propaganda”
 
@@ -20,8 +20,8 @@ description: "The fantasy that the enemy can instantly “radicalize” an audie
 
 **Psychological source.** Fear, tribalism, projection
 
-**Related fallacies:** 2.1.1, 1.B.6
+**Related fallacies:** [[2.1 Domain 1 Recognition#Object Deformation|2.1.1 · Object Deformation]], 1.B.6
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Pollyanna Principle|Pollyanna Principle / Projection Bias]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]]

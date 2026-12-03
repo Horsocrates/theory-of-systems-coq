@@ -2,13 +2,13 @@
 title: "Equivocation"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Эквивокация — Двусмысленность.md"
-sourceBlob: 347b4813011b887c445cc59d132699cdedd25318
+sourceBlob: 148414be2977b3a5b479a84ea8e15f4651741762
 translated: 2026-10-20
 status: draft
 description: "Deliberately using words in a sense other than the one the audience will understand, or refusing to define terms"
 ---
 
-**2.2.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Clarification]] · subtype: Meaning Drift
+**2.2.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Meaning Drift|2.2.1 · Meaning Drift]]
 
 **Formulation.** Deliberately using words in a sense other than the one the audience will understand, or refusing to define terms
 
@@ -20,8 +20,8 @@ description: "Deliberately using words in a sense other than the one the audienc
 
 **Psychological source.** The wish to deceive without a formal lie
 
-**Related fallacies:** [[Actions Have Consequences]], 2.2.2
+**Related fallacies:** [[Actions Have Consequences]], [[2.2 Domain 2 Clarification#Hidden Agent|2.2.2 · Hidden Agent]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Diminished Responsibility]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Etymological Fallacy]] →

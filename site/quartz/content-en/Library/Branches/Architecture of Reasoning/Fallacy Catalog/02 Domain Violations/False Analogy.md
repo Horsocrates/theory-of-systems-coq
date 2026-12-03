@@ -2,13 +2,13 @@
 title: "False Analogy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ложная аналогия.md"
-sourceBlob: 826c79c919f17363fe5b5cc5d5f8442bb07c8a21
+sourceBlob: f26ea24aa12e31349afa25201e1a917e39044f26
 translated: 2026-10-20
 status: draft
 description: "An improper comparison of two things in order to reach a false conclusion"
 ---
 
-**2.4.1.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Comparison]] · subtype: False Equation
+**2.4.1.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · mechanism [[2.4 Domain 4 Comparison#False Equation|2.4.1 · False Equation]]
 
 **Formulation.** An improper comparison of two things in order to reach a false conclusion
 
@@ -24,4 +24,4 @@ description: "An improper comparison of two things in order to reach a false con
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · [[Scoring|Scoring / Sports World Fallacy]] →

@@ -2,15 +2,15 @@
 title: "Affective Fallacy / Follow Your Heart"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Аффективная ошибка — «Следуй за сердцем».md"
-sourceBlob: f06c1e52ea9659853a09d90d83675a7164beecf8
+sourceBlob: 68d4d587e56c551959492a468e953c1ef129f112
 translated: 2026-10-20
 status: draft
 description: "Emotions are declared self-validating and not subject to criticism: “I feel it—so it is the truth”"
 ---
 
-**2.3.5.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Irrelevant Criterion
+**2.3.5.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]]
 
-*Affective Fallacy*
+*Affective Fallacy / Follow Your Heart*
 
 **Formulation.** Emotions are declared self-validating and not subject to criticism: “I feel it—so it is the truth”
 
@@ -22,8 +22,8 @@ description: "Emotions are declared self-validating and not subject to criticism
 
 **Psychological source.** Emotional reasoning
 
-**Related fallacies:** 1.B.3, 2.6.4
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]], [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Ableism|Ableism / Con Artist’s Fallacy]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Appeal to Nature]] →

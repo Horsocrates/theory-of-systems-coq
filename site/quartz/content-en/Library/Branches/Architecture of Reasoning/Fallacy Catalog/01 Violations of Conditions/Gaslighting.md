@@ -2,26 +2,26 @@
 title: "Gaslighting"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/01 Нарушения условий/Газлайтинг.md"
-sourceBlob: af59c26b6af6124efda4d688a23461b664d964d2
+sourceBlob: 1016f2540ef21fc37c4bb3c2e3303f347cf0891a
 translated: 2026-10-20
 status: draft
-description: "Denying or distorting known facts to make the victim doubt their own sanity"
+description: "Denial of a person’s own knowledge and experience: known facts, memories, events, and evidence are deliberately distorted…"
 ---
 
-**1.B.8.2** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Manipulations]] · subtype: Denial of the Conditions of Reasoning / Disinformation
+**1.B.8.2** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Disinformation Instead of Argument|1.B.8 · Disinformation Instead of Argument]]
 
-**Formulation.** Denying or distorting known facts to make the victim doubt their own sanity
+**Formulation.** Denial of a person’s own knowledge and experience: known facts, memories, events, and evidence are deliberately distorted so as to throw a vulnerable opponent off balance and make them doubt their own sanity
 
 **Mechanism of the violation.** An attack on the very possibility of reasoning: trust in one’s own perception and memory is undermined. “Who are you going to believe—me or your own eyes?”
 
-**Example.** “You saw the bill with your own eyes? You imagined it—you’re always mixing things up and making things up”
+**Example.** “You saw the bill with your own eyes? You imagined it: you’re always mixing things up and making things up”
 
-**Diagnostic question.** Am I being made to doubt what I saw/remember? Who gains from my doubt?
+**Diagnostic question.** Am I shown a verifiable ground—a recording, a document, a witness—or am I only being persuaded that my eyes and memory cannot be trusted? Who gains from my doubt?
 
-**Psychological source.** Manipulation, control
+**Psychological source.** A striving for power over another; on the part of the one it targets—trust in the speaker
 
-**Related fallacies:** [[Big Lie Technique]], 1.B.12
+**Related fallacies:** [[Big Lie Technique]], [[Blind Loyalty]], [[Big Brain Little Brain Fallacy|Big Brain/Little Brain Fallacy]], [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]], [[Alternative Truth]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Big Lie Technique]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Infotainment|Infotainment / Fake News]] →

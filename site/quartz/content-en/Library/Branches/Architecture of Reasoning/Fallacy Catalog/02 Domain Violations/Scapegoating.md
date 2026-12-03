@@ -2,13 +2,13 @@
 title: "Scapegoating / Blamecasting"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Козёл отпущения — Перекладывание вины.md"
-sourceBlob: f0a6696b93e108cda4e6bb30e7858157f99a8f1f
+sourceBlob: 6f5052b3f67ac367d0e1c1c48a0622c25a54a8e0
 translated: 2026-10-20
 status: draft
 description: "When something goes wrong, there is always someone else to put the blame on"
 ---
 
-**2.5.2.6** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Causal Error
+**2.5.2.6** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Causal Error|2.5.2 · Causal Error]]
 
 **Formulation.** When something goes wrong, there is always someone else to put the blame on
 
@@ -20,8 +20,8 @@ description: "When something goes wrong, there is always someone else to put the
 
 **Psychological source.** Deflection, othering
 
-**Related fallacies:** 2.5.2, [[Affective Fallacy Follow Your Heart|Affective Fallacy]]
+**Related fallacies:** [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Post Hoc Ergo Propter Hoc]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Trust Your Gut Emotional Reasoning|Trust Your Gut / Emotional Reasoning]] →

@@ -2,13 +2,13 @@
 title: "Procrustean Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Прокрустова ошибка — Насильственная стандартизация.md"
-sourceBlob: ded7fcbabd1ac7e3d33741df19aeac75ada4d0cd
+sourceBlob: eb38166f34df07b8e1d3694ca93b8c79041779b6
 translated: 2026-10-20
 status: draft
 description: "Applying norms of standardization to free human beings who are inherently diverse"
 ---
 
-**2.3.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Category Mismatch
+**2.3.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Category Mismatch|2.3.1 · Category Mismatch]]
 
 **Formulation.** Applying norms of standardization to free human beings who are inherently diverse
 
@@ -24,4 +24,4 @@ description: "Applying norms of standardization to free human beings who are inh
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Measurability Fallacy]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Ableism|Ableism / Con Artist’s Fallacy]] →

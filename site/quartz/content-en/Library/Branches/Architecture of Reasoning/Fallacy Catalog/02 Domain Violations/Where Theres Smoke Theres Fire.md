@@ -2,13 +2,13 @@
 title: "Where There’s Smoke, There’s Fire"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/«Нет дыма без огня».md"
-sourceBlob: 6643a57b022f7dede33cdddc48b8911396662bde
+sourceBlob: ab2bb84501151c3dccf2853970e10d4a40aaef74
 translated: 2026-10-20
 status: draft
 description: "A hasty conclusion or action without sufficient evidence"
 ---
 
-**2.5.4.8** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.8** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** A hasty conclusion or action without sufficient evidence
 
@@ -20,8 +20,8 @@ description: "A hasty conclusion or action without sufficient evidence"
 
 **Psychological source.** Jumping to conclusions, prejudice
 
-**Related fallacies:** [[Paralysis of Analysis|Paralysis of Analysis / Nirvana Fallacy]], Just in Case
+**Related fallacies:** [[Paralysis of Analysis|Paralysis of Analysis / Nirvana Fallacy]], [[Worst Case Fallacy|Worst-Case Fallacy / Just in Case]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Silent Majority Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Wisdom of the Crowd|Wisdom of the Crowd / Wikipedia Fallacy]] →

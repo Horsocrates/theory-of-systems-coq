@@ -2,13 +2,13 @@
 title: "Post Hoc Ergo Propter Hoc"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/После этого — значит вследствие этого.md"
-sourceBlob: 4090c1129541c009fc17ef8a8ae29da1b6670c18
+sourceBlob: fd1f830b2b9868e0a64c40837a719939477c1f37
 translated: 2026-10-20
 status: draft
 description: "If B came after A, then A caused B—attributing causality to coincidences"
 ---
 
-**2.5.2.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Causal Error
+**2.5.2.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Causal Error|2.5.2 · Causal Error]]
 
 **Formulation.** If B came after A, then A caused B—attributing causality to coincidences
 
@@ -20,8 +20,8 @@ description: "If B came after A, then A caused B—attributing causality to coin
 
 **Psychological source.** Pattern recognition, apophenia
 
-**Related fallacies:** 2.5.2, Clustering Illusion
+**Related fallacies:** Clustering Illusion
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Positive Thinking Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Scapegoating|Scapegoating / Blamecasting]] →

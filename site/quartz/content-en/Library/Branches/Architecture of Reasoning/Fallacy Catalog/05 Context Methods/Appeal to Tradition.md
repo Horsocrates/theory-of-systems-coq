@@ -2,13 +2,13 @@
 title: "Appeal to Tradition"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/05 Контекстные методы/Апелляция к традиции.md"
-sourceBlob: b9e121915359fb891d4fa1012d89b48887e8cd45
+sourceBlob: 4c57b513768f5e848cf63a605bdc02e7c134f2f2
 translated: 2026-10-20
 status: draft
 description: "“It has always been this way” as an argument for the rightness of a position or practice"
 ---
 
-**2.3.5.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Irrelevant Criterion
+**2.3.5.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]]
 
 **Formulation.** “It has always been this way” as an argument for the rightness of a position or practice
 
@@ -39,4 +39,4 @@ description: "“It has always been this way” as an argument for the rightness
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Appeal to Nature]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Bandwagon Fallacy]] →

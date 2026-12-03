@@ -2,12 +2,12 @@
 title: "Violations of Conditions (Type 1)"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/01 Нарушения условий/index.md"
-sourceBlob: 114dbf3ec3c113edca32bace6bbb6b24d010f8d1
+sourceBlob: 3eecbd94033307d62b197bf2b943cfc219a55112
 translated: 2026-10-20
 status: draft
 ---
 
-Reasoning does not begin—its place is taken by manipulation, coercion, or a defective question. Total: **38**. Overview: [[Fallacy Catalog]] · Concept: [[Fallacies]].
+Reasoning does not begin—its place is taken by manipulation, coercion, or a defective question. Total: **38**.
 
 ## Groups
 
@@ -18,4 +18,4 @@ Reasoning does not begin—its place is taken by manipulation, coercion, or a de
 
 ---
 
-Catalog: [[Fallacy Catalog|overview]]
+Navigation: ← [[Fallacy Catalog|Catalog overview]] · [[02 Domain Violations|Domain Violations (Type 2)]] →

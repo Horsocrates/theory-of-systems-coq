@@ -2,13 +2,13 @@
 title: "Echo Chamber"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/04 Синдромы/Эхо-камера.md"
-sourceBlob: 9e50edd09511a76a83abed28bbe0bd1f21399896
+sourceBlob: 5f4481050d084fc8529bd36dd11ce5815d20b2cd
 translated: 2026-10-20
 status: draft
 description: "A closed information environment in which only the existing opinion is confirmed"
 ---
 
-**4.2.1** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.2 Systemic Distortion|4.2 Systemic Distortion]] · subtype: Self-Sustaining System
+**4.2.1** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.2 Systemic Distortion]] · mechanism: Self-Sustaining System
 
 **Formulation.** A closed information environment in which only the existing opinion is confirmed
 
@@ -20,8 +20,8 @@ description: "A closed information environment in which only the existing opinio
 
 **Psychological source.** Filter bubble, groupthink
 
-**Related fallacies:** [[Confirmation Bias]], 2.1.3, [[Deliberate Ignorance]]
+**Related fallacies:** [[Confirmation Bias]], [[2.1 Domain 1 Recognition#Data Filtering|2.1.3 · Data Filtering]], [[Deliberate Ignorance]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[4.2 Systemic Distortion]] · [[Cognitive Closure]] →

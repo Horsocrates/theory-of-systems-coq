@@ -2,13 +2,12 @@
 title: "Context-Dependent Methods (Type 5)"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/05 Контекстные методы/index.md"
-sourceBlob: 06f1a33955c4b6a34849ae3ac007afdb765999c6
+sourceBlob: 56bb2c56485fcc3f6288fa5efe764d29be7caf2f
 translated: 2026-10-20
 status: draft
-description: "Methods valid in some contexts and fallacious in others: the task is not to rule them out but to discern the conditions."
 ---
 
-Methods valid under their conditions and fallacious outside them; four of the six also have a “fallacious” record in the domains (two-facedness is the essence of Type 5). Total: **6**. Overview: [[Fallacy Catalog]] · Concept: [[Fallacies]].
+Methods valid under their conditions and fallacious outside them; each of the six methods has a double—a record among the domain violations (two-facedness is the essence of Type 5). Total: **6**.
 
 ## Groups
 
@@ -29,4 +28,4 @@ Methods valid under their conditions and fallacious outside them; four of the si
 
 ---
 
-Catalog: [[Fallacy Catalog|overview]] · Source: `docs/logical_fallacies_classification.xlsx`
+Navigation: ← [[Fallacy Catalog|Catalog overview]] · [[Paradox Catalog]] →

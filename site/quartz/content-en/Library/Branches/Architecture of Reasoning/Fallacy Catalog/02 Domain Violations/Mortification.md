@@ -2,13 +2,13 @@
 title: "Mortification"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Умерщвление плоти — «Без боли нет победы».md"
-sourceBlob: f5692982d79f091ad78da7805a9f308e7bdf1f89
+sourceBlob: 110734e6fe00a4896f305f5a53915dfb0d7531db
 translated: 2026-10-20
 status: draft
 description: "An attempt to “subdue the flesh” through extreme exercise, fasting, or pain"
 ---
 
-**2.3.5.8** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Irrelevant Criterion
+**2.3.5.8** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]]
 
 **Formulation.** An attempt to “subdue the flesh” through extreme exercise, fasting, or pain
 
@@ -24,4 +24,4 @@ description: "An attempt to “subdue the flesh” through extreme exercise, fas
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[E for Effort|‘E’ for Effort]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Soldiers Honor Fallacy|Soldiers’ Honor Fallacy]] →

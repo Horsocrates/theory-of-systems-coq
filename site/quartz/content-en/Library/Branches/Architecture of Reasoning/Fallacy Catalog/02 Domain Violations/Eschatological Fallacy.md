@@ -2,13 +2,13 @@
 title: "Eschatological Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Эсхатологическая ошибка.md"
-sourceBlob: e0bd995e2475cf3b49dc6360fae61fe4ca76e15c
+sourceBlob: 9b11b6a059bd3064f55a30acff4a925e500997ae
 translated: 2026-10-20
 status: draft
 description: "Arguing “This world will soon end, therefore...”"
 ---
 
-**2.3.1.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Category Mismatch
+**2.3.1.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Category Mismatch|2.3.1 · Category Mismatch]]
 
 **Formulation.** Arguing “This world will soon end, therefore...”
 
@@ -20,8 +20,8 @@ description: "Arguing “This world will soon end, therefore...”"
 
 **Psychological source.** Apocalyptic thinking
 
-**Related fallacies:** 2.3.5, [[Appeal to Heaven]]
+**Related fallacies:** [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]], [[Appeal to Heaven]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Measurability Fallacy]] →

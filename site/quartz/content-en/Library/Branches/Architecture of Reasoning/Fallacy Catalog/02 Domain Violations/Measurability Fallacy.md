@@ -2,13 +2,13 @@
 title: "Measurability Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка измеримости.md"
-sourceBlob: fd6b2bf11236f2ed3ae03712036bd732884c6eed
+sourceBlob: f6f42b7a67e080a2088649446b16fbac2105ddcb
 translated: 2026-10-20
 status: draft
 description: "If something cannot be measured, it does not exist or does not deserve consideration"
 ---
 
-**2.3.1.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Category Mismatch
+**2.3.1.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Category Mismatch|2.3.1 · Category Mismatch]]
 
 **Formulation.** If something cannot be measured, it does not exist or does not deserve consideration
 
@@ -24,4 +24,4 @@ description: "If something cannot be measured, it does not exist or does not des
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Eschatological Fallacy]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Procrustean Fallacy]] →

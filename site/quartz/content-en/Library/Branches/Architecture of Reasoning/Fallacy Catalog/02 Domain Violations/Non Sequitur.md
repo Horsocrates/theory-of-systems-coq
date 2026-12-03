@@ -2,13 +2,13 @@
 title: "Non Sequitur"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Non sequitur — «Не следует».md"
-sourceBlob: 7d5f5ff369282503ac5a043c774a54c47c13ca52
+sourceBlob: 75c8401774a8638fbf539cab5f07675e23f83010
 translated: 2026-10-20
 status: draft
 description: "Offering evidence or conclusions that are logically unconnected with the question under discussion"
 ---
 
-**2.5.1.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Logical Gap
+**2.5.1.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Logical Gap|2.5.1 · Logical Gap]]
 
 **Formulation.** Offering evidence or conclusions that are logically unconnected with the question under discussion
 
@@ -20,8 +20,8 @@ description: "Offering evidence or conclusions that are logically unconnected wi
 
 **Psychological source.** Loose associations, confused thinking
 
-**Related fallacies:** 2.5.4, [[Magical Thinking]]
+**Related fallacies:** [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]], [[Magical Thinking]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Jobs Comforter Fallacy|Job’s Comforter Fallacy]] →

@@ -2,13 +2,13 @@
 title: "Reifying / Hypostatization"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Реификация — Овеществление абстракций.md"
-sourceBlob: 68fab86ff1032723363e2b69ef3ab2a23f112f86
+sourceBlob: eb0152f3a407408a7be5d0ac26a0205f3ed1f4f4
 translated: 2026-10-20
 status: draft
 description: "Treating intellectual categories as real “things”"
 ---
 
-**2.2.1.7** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Clarification]] · subtype: Meaning Drift
+**2.2.1.7** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Meaning Drift|2.2.1 · Meaning Drift]]
 
 **Formulation.** Treating intellectual categories as real “things”
 
@@ -20,8 +20,8 @@ description: "Treating intellectual categories as real “things”"
 
 **Psychological source.** Abstraction confusion
 
-**Related fallacies:** [[Essentializing]], 2.2.1
+**Related fallacies:** [[Essentializing]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Political Correctness]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Passive Voice Fallacy]] →

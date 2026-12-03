@@ -2,13 +2,13 @@
 title: "Moral Superiority"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Моральное превосходство — Праведность.md"
-sourceBlob: 983ec5a0c7e13688f79acb863cdc3dd651b82de2
+sourceBlob: 7d09f99ff9ee9acd5455c40627d9c0115efba20a
 translated: 2026-10-20
 status: draft
 description: "Evil has no rights that Good is bound to respect; against the enemy everything is permitted"
 ---
 
-**2.3.6.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Framework for Result
+**2.3.6.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Framework for Result|2.3.6 · Framework for Result]]
 
 **Formulation.** Evil has no rights that Good is bound to respect; against the enemy everything is permitted
 
@@ -24,4 +24,4 @@ description: "Evil has no rights that Good is bound to respect; against the enem
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Moral Licensing]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Zero Tolerance]] →

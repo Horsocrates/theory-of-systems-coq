@@ -2,13 +2,13 @@
 title: "Worst Negates the Bad"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/«Худшее отменяет плохое».md"
-sourceBlob: 288fdf2e66c9041b91c7adf67e4959dfe527f6ae
+sourceBlob: ff1d992b4f4453f77c1a80c68e70fd5d00161eee
 translated: 2026-10-20
 status: draft
 description: "A bad situation is “not so bad” because it could have been worse"
 ---
 
-**2.4.3.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Comparison]] · subtype: Unstable Criteria
+**2.4.3.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · mechanism [[2.4 Domain 4 Comparison#Unstable Criteria|2.4.3 · Unstable Criteria]]
 
 **Formulation.** A bad situation is “not so bad” because it could have been worse
 
@@ -20,8 +20,8 @@ description: "A bad situation is “not so bad” because it could have been wor
 
 **Psychological source.** Relative deprivation, gaslighting
 
-**Related fallacies:** [[Moving the Goalposts]], 2.4.1
+**Related fallacies:** [[Moving the Goalposts]], [[2.4 Domain 4 Comparison#False Equation|2.4.1 · False Equation]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Moving the Goalposts]] · [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · [[Hero Busting|Hero-Busting]] →

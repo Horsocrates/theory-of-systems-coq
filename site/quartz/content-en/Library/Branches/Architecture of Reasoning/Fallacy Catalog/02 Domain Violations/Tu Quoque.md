@@ -2,13 +2,13 @@
 title: "Tu Quoque / Two Wrongs Make a Right"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Tu quoque — «Сам такой».md"
-sourceBlob: 1833993eb2920dbe9dd52844370c8a43b37b5f43
+sourceBlob: d0bcde452f8423da9c39f627edfa828c74ea536c
 translated: 2026-10-20
 status: draft
 description: "Defending a position by pointing out that the opponent does the same or worse"
 ---
 
-**2.1.2.16** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.16** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** Defending a position by pointing out that the opponent does the same or worse
 
@@ -24,4 +24,4 @@ description: "Defending a position by pointing out that the opponent does the sa
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Transfer|Transfer / Name Dropping]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Availability Bias]] →

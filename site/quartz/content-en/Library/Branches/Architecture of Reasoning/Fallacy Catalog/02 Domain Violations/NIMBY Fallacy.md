@@ -2,13 +2,13 @@
 title: "NIMBY Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка NIMBY — «Не на моём заднем дворе».md"
-sourceBlob: 8565ce88e62b091f6b0397aa66b1f3b3c75508c9
+sourceBlob: 547af4640b347309cf62d4c837a0103b64c33679
 translated: 2026-10-20
 status: draft
 description: "A problem that is not nearby or not visible has “disappeared” and ceased to exist"
 ---
 
-**2.1.3.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Data Filtering
+**2.1.3.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Data Filtering|2.1.3 · Data Filtering]]
 
 **Formulation.** A problem that is not nearby or not visible has “disappeared” and ceased to exist
 
@@ -24,4 +24,4 @@ description: "A problem that is not nearby or not visible has “disappeared” 
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Lying with Statistics]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Mind Reading|Mind-Reading]] →

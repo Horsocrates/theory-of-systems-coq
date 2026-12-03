@@ -2,13 +2,13 @@
 title: "Simpleton’s Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка простака.md"
-sourceBlob: 2175f61e9af65c651203468a5992ae13e75b1160
+sourceBlob: 9128b3ef282f1f7b5f59503bbd2844e652a68623
 translated: 2026-10-20
 status: draft
 description: "“My ignorance is as good as your knowledge”"
 ---
 
-**2.4.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Comparison]] · subtype: False Equation
+**2.4.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · mechanism [[2.4 Domain 4 Comparison#False Equation|2.4.1 · False Equation]]
 
 **Formulation.** “My ignorance is as good as your knowledge”
 
@@ -24,4 +24,4 @@ description: "“My ignorance is as good as your knowledge”"
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Scoring|Scoring / Sports World Fallacy]] · [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · [[Two Sides Fallacy|Two-Sides Fallacy / False Balance]] →

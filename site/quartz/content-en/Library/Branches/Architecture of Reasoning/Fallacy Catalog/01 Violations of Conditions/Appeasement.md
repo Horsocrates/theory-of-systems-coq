@@ -2,13 +2,13 @@
 title: "Appeasement"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/01 Нарушения условий/Умиротворение — «Скрипучее колесо смазывают».md"
-sourceBlob: 3aa87d5fc539eff2e8b89a0eb7fb2144da94d3f3
+sourceBlob: e9659d2265ef0cf76181b2ff62b749690fe74332
 translated: 2026-10-20
 status: draft
 description: "Yielding to demands not because they are justified but because the one demanding causes trouble"
 ---
 
-**1.B.10.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Manipulations]] · subtype: Pressure Instead of Argument
+**1.B.10.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Pressure Instead of Argument|1.B.10 · Pressure Instead of Argument]]
 
 **Formulation.** Yielding to demands not because they are justified but because the one demanding causes trouble
 
@@ -18,10 +18,10 @@ description: "Yielding to demands not because they are justified but because the
 
 **Diagnostic question.** Am I yielding because the demand is just, or because it is easier?
 
-**Psychological source.** Conflict avoidance, short-term optimization
+**Psychological source.** Conflict avoidance; the wish to end the inconvenience as soon as possible
 
-**Related fallacies:** 1.B.1
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Force Instead of Argument|1.B.1 · Force Instead of Argument]], [[Bribery]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Appeal to Heaven]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Argumentum ad Mysteriam]] →

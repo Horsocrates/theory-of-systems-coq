@@ -2,13 +2,13 @@
 title: "Ableism / Con Artist’s Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Эйблизм — Ошибка мошенника.md"
-sourceBlob: 5bf2d813c99957cdd4a27c0e0e9d27967d46294a
+sourceBlob: 8f47aa6c0503b00197e608b440eaeace4cefa281
 translated: 2026-10-20
 status: draft
 description: "The claim that less able, less fortunate, or more trusting people “naturally” deserve to be exploited"
 ---
 
-**2.3.5.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Framework Selection]] · subtype: Irrelevant Criterion
+**2.3.5.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]]
 
 **Formulation.** The claim that less able, less fortunate, or more trusting people “naturally” deserve to be exploited
 
@@ -24,4 +24,4 @@ description: "The claim that less able, less fortunate, or more trusting people 
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Procrustean Fallacy]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]] →

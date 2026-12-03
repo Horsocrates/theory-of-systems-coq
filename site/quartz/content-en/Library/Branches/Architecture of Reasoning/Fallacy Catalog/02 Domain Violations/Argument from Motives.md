@@ -2,13 +2,13 @@
 title: "Argument from Motives"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Аргумент от мотивов.md"
-sourceBlob: 9f468362947fec5c33a6d60bdece60ab8555d253
+sourceBlob: 43e8a190973837f659b70a76cd228fcc0cb1a3ec
 translated: 2026-10-20
 status: draft
 description: "An argument is declared invalid because of the motives of the one who advances it"
 ---
 
-**2.1.2.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** An argument is declared invalid because of the motives of the one who advances it
 
@@ -24,4 +24,4 @@ description: "An argument is declared invalid because of the motives of the one 
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Ad Hominem Argument]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Blood Is Thicker Than Water]] →

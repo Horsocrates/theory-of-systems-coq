@@ -2,13 +2,13 @@
 title: "Wisdom of the Crowd / Wikipedia Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Мудрость толпы.md"
-sourceBlob: 57e639b75f2227a412b328dbd060f352d506d4bc
+sourceBlob: 735ff30b991b87adfc6d22419ac5274e5ad938aa
 translated: 2026-10-20
 status: draft
 description: "Individuals err, but “the crowd” or “the market” is infallible"
 ---
 
-**2.5.4.9** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.9** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** Individuals err, but “the crowd” or “the market” is infallible
 
@@ -20,8 +20,8 @@ description: "Individuals err, but “the crowd” or “the market” is infall
 
 **Psychological source.** Social proof, diffusion of responsibility
 
-**Related fallacies:** Bandwagon, 2.5.4
+**Related fallacies:** [[Bandwagon Fallacy]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Where Theres Smoke Theres Fire|Where There’s Smoke, There’s Fire]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Worst Case Fallacy|Worst-Case Fallacy / Just in Case]] →

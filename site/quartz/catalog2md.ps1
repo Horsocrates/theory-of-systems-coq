@@ -14,7 +14,18 @@ function Read-Tsv([string]$name) {
 }
 function Esc([string]$s) { if ($null -eq $s) { '' } else { $s.Replace('|', '\|').Trim() } }
 function San([string]$s) { ($s -replace '\s*/\s*', ' — ' -replace '[\\/:*?"<>|]', '').Trim() }
-function DescQ([string]$s) { $t = $s.Replace('"', '«').Trim(); if ($t.Length -gt 180) { $t.Substring(0,177) + '…' } else { $t } }
+# Обрезка по слову, не посреди слова (Ко-4): режем по границе фразы (; : — ,) в конце допустимой части, иначе по последнему пробелу, и ставим «…».
+function Trunc([string]$t, [int]$limit, [int]$keep) {
+  if ($t.Length -le $limit) { return $t }
+  $cut = $t.Substring(0, $keep)
+  $cl = [Math]::Max([Math]::Max($cut.LastIndexOf('; '), $cut.LastIndexOf(': ')), [Math]::Max($cut.LastIndexOf(' — '), $cut.LastIndexOf(', ')))
+  $sp = $cut.LastIndexOf(' ')
+  if ($cl -gt ($keep * 0.6)) { $cut = $cut.Substring(0, $cl) } elseif ($sp -gt ($keep / 2)) { $cut = $cut.Substring(0, $sp) }
+  return ($cut.TrimEnd(' ', ',', ';', ':', '—', '–', '-') + '…')
+}
+function DescQ([string]$s) { Trunc ($s.Replace('"', '«').Trim()) 180 177 }
+# Синонимы «A / B» в alias — через тире: косая черта даёт в сборке вложенные адреса-переадресации (Ко-4).
+function AliasEn([string]$en) { ($en.Replace('"', '') -replace '\s*/\s*', ' — ').Trim() }
 function SortKey([string]$id) {
   (($id -split '\.') | ForEach-Object { if ($_ -match '^\d+$') { $_.PadLeft(4, '0') } else { $_ } }) -join '.'
 }
@@ -26,6 +37,27 @@ function SubHead([string]$s) {
   $t = ($s -replace '\s*\([^)]*\)\s*', ' ')
   $t = ($t -split '\s*/\s*')[0]
   return $t.Trim()
+}
+# Имя файла (адрес) карточки закреплено, когда карточку переименовали: заглавие новое, адрес прежний
+# (слово автора 2026-11-03, ответы Ко-3: вопрос 9 — А, вопрос 3 — А; внесено в Ко-4).
+$pinnedCardFile = @{
+  '1.A.6'   = 'Провокационный вопрос'                 # «Провокационный вопрос — Вопрос с ловушкой»
+  '1.B.1.3' = '«Никаких переговоров» — Фашизм силы'   # «„Никаких переговоров“ — Ультиматум»
+  '1.B.1.5' = 'Дуться — Молчаливое обращение'         # «Дуться — Игра в молчанку»
+  '1.B.3.3' = 'Игра на эмоциях — «Слёзная история»'   # «Игра на эмоциях»
+  # Ко-5, вопросы 2 и 3 — А (слово автора 2026-12-02 «Все А - вноси»; внесено в Ко-6): вторые имена сменены, адреса прежние.
+  '1.B.8.4'  = 'Заготовленное сообщение — Тезисы'                        # «… — Дежурные фразы»
+  '1.B.9'    = 'Апелляция к небесам — «Бог с нами»'                      # «… — «Так угодно небу»»
+  '1.B.10.1' = 'Умиротворение — «Скрипучее колесо смазывают»'            # «… — «Кто громче кричит, тому и уступают»»
+  '1.B.12.1' = 'Ошибка «Большой мозг — Маленький мозг» — Фюрер-принцип'  # «… — «Мне виднее»»
+  '1.B.14'   = 'Недобросовестная аргументация — Софизм'                  # «Недобросовестная аргументация»
+}
+function CardFile([string]$id, [string]$title) { if ($pinnedCardFile.ContainsKey($id)) { $pinnedCardFile[$id] } else { $title } }
+function CardLink([string]$id, [string]$title, [bool]$inTable = $false) {
+  $f = CardFile $id $title
+  if ($f -eq $title) { return '[[' + $title + ']]' }
+  $sep = if ($inTable) { '\|' } else { '|' }
+  return '[[' + $f + $sep + $title + ']]'
 }
 
 # ---------- load ----------
@@ -47,20 +79,31 @@ $catDir = Join-Path $lib "Направления\Архитектура Расс
 
 # name maps
 $k5ByName = @{}; foreach ($r in $k5) { $k5ByName[(San (Cell $r 2))] = $r }
-$idToRu = @{}; $enToRu = @{}
-foreach ($r in $cat) { $id = Cell $r 0; if ($id) { $ru = San (Cell $r 2); $idToRu[$id] = $ru; $en = Cell $r 1; if ($en -and -not $enToRu.ContainsKey($en)) { $enToRu[$en] = $ru } } }
+$idToRu = @{}; $enToId = @{}
+foreach ($r in $cat) { $id = Cell $r 0; if ($id) { $ru = San (Cell $r 2); $idToRu[$id] = $ru; $en = Cell $r 1; if ($en -and -not $enToId.ContainsKey($en)) { $enToId[$en] = $id } } }
 foreach ($r in $k5) { $id = Cell $r 0; if ($id) { $idToRu[$id] = San (Cell $r 2) } }
+# Английское имя из двух частей («A / B») находится и по первой части: в «Связанных ошибках» могло остаться
+# короткое имя (2.3.5.2 «Affective Fallacy / Follow Your Heart», Б-11, 2026-10-28; Ко-2).
+$enHeadToId = @{}
+foreach ($r in $cat) { $en = Cell $r 1; if ($en -match ' / ') { $h = ($en -split ' / ')[0].Trim(); if ($h -and -not $enToId.ContainsKey($h) -and -not $enHeadToId.ContainsKey($h)) { $enHeadToId[$h] = Cell $r 0 } } }
 $enCounts = @{}
 foreach ($r in $cat) { $en = Cell $r 1; if ($en) { $enCounts[$en]++ } }
 foreach ($r in $k5) { $en = Cell $r 1; if ($en) { $enCounts[$en]++ } }
 
-function Link-Related([string]$raw) {
+# «Связанные ошибки» (Ко-4): подписи — русские имена карточек; код механизма — ссылка на его раздел на странице группы,
+# код группы — на страницу группы; своя карточка и свой механизм не перечисляются. Нераспознанное остаётся текстом.
+function Link-Related([string]$raw, [string]$selfId, [string]$selfMech) {
   if (-not $raw) { return '' }
   $parts = $raw -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }
   $out = @()
   foreach ($p in $parts) {
-    if ($idToRu.ContainsKey($p)) { $out += ('[[' + $idToRu[$p] + ']]') }
-    elseif ($enToRu.ContainsKey($p)) { $out += ('[[' + $enToRu[$p] + '|' + $p + ']]') }
+    # код, совпадающий с номером записи (1.B.8 = «Альтернативная истина»), — всегда запись, не раздел механизма (Ко-5)
+    if ($p -eq $selfId -or ($selfMech -and $p -eq $selfMech -and -not $idToRu.ContainsKey($p))) { continue }
+    if ($idToRu.ContainsKey($p)) { $out += (CardLink $p $idToRu[$p]) }
+    elseif ($enToId.ContainsKey($p)) { $i = $enToId[$p]; $out += (CardLink $i $idToRu[$i]) }
+    elseif ($enHeadToId.ContainsKey($p)) { $i = $enHeadToId[$p]; $out += (CardLink $i $idToRu[$i]) }
+    elseif ($mechRef.ContainsKey($p)) { $out += $mechRef[$p] }
+    elseif ($subPage.ContainsKey($p)) { $gg = $subPage[$p]; $out += ('[[' + $gg.PageName + '|' + $gg.Code + ' · ' + $gg.Label + ']]') }
     else { $out += $p }
   }
   return $out -join ', '
@@ -87,6 +130,80 @@ foreach ($r in $k5) {
   if ($subPage.ContainsKey($code)) { continue }
   $name = ($sub -replace ('^' + [regex]::Escape($code) + '\s*'), '')
   $subPage[$code] = @{ Code = $code; PageName = (San ($code + ' ' + $name)); Label = $name; TypeKey = '5' }
+}
+# Имя файла (адрес страницы) группы закреплено, когда группу переименовали: подпись новая, адрес прежний.
+# 3.2 «Обратное движение» → «Обратный ход» (Арх-3, слово автора 2026-10-14; внесено 2026-11-02, Ко-2).
+$pinnedPageName = @{ '3.2' = '3.2 Обратное движение' }
+foreach ($pc in $pinnedPageName.Keys) { if ($subPage.ContainsKey($pc)) { $subPage[$pc].PageName = $pinnedPageName[$pc] } }
+# Полное заглавие группы и ссылка на неё (строка адреса карточки, «Навигация»; Ко-4).
+function GroupLink([string]$code) {
+  $gg = $subPage[$code]; $gt = $gg.Code + ' ' + $gg.Label
+  if ($gg.PageName -eq $gt) { '[[' + $gt + ']]' } else { '[[' + $gg.PageName + '|' + $gt + ']]' }
+}
+# Код механизма -> ссылка на раздел механизма на странице группы (заголовок раздела = подпись механизма).
+$mechRef = @{}
+foreach ($r in $cat) {
+  $mc = Cell $r 6; $ml = Cell $r 5
+  if (-not $mc -or -not $ml -or $mechRef.ContainsKey($mc)) { continue }
+  $gc = SubCode (NormSub (Cell $r 4))
+  if ($mc -eq $gc -or -not $subPage.ContainsKey($gc)) { continue }
+  $mh = SubHead $ml
+  $mechRef[$mc] = '[[' + $subPage[$gc].PageName + '#' + $mh + '|' + $mc + ' · ' + $mh + ']]'
+}
+# Подпись механизма берётся с первой его карточки; предупреждаем, если у карточек одного механизма подписи разные
+# (Ко-5, правка без вопроса; внесено в Ко-6, 2026-12-02).
+$mechLabels = @{}
+foreach ($r in $cat) {
+  $mc = Cell $r 6; $ml = Cell $r 5
+  if (-not $mc -or -not $ml) { continue }
+  if (-not $mechLabels.ContainsKey($mc)) { $mechLabels[$mc] = New-Object System.Collections.Generic.List[string] }
+  if (-not $mechLabels[$mc].Contains($ml)) { $mechLabels[$mc].Add($ml) }
+}
+foreach ($mc in ($mechLabels.Keys | Sort-Object { SortKey $_ })) {
+  if ($mechLabels[$mc].Count -gt 1) { Write-Warning ('механизм {0}: разные подписи у карточек — {1}' -f $mc, ($mechLabels[$mc] -join ' | ')) }
+}
+# «Навигация» (О-1; Ко-3, вопрос 13 — А): карточка — ← предыдущая · группа · следующая → (по номерам в группе);
+# группа — ← тип · следующая группа →; индекс типа — ← обзор каталога · следующий тип →.
+$navSeq = @{}
+foreach ($r in ($cat | Sort-Object { SortKey $_[0] })) {
+  if (-not $types.ContainsKey((Cell $r 3))) { continue }
+  $gc = SubCode (NormSub (Cell $r 4)); if (-not $gc) { continue }
+  if (-not $navSeq.ContainsKey($gc)) { $navSeq[$gc] = New-Object System.Collections.Generic.List[object] }
+  $navSeq[$gc].Add(@{ Id = (Cell $r 0); Title = (San (Cell $r 2)) })
+}
+foreach ($r in ($k5 | Sort-Object { SortKey $_[0] })) {
+  $gc = SubCode (Cell $r 3); if (-not $gc) { continue }
+  if (-not $navSeq.ContainsKey($gc)) { $navSeq[$gc] = New-Object System.Collections.Generic.List[object] }
+  $navSeq[$gc].Add(@{ Id = (Cell $r 0); Title = (San (Cell $r 2)) })
+}
+function CardNav([string]$id, [string]$gc) {
+  if (-not $navSeq.ContainsKey($gc) -or -not $subPage.ContainsKey($gc)) { return 'Навигация: [[Каталог ошибок|Обзор каталога]]' }
+  $seq = $navSeq[$gc]; $i = -1
+  for ($j = 0; $j -lt $seq.Count; $j++) { if ($seq[$j].Id -eq $id) { $i = $j; break } }
+  $line = 'Навигация: '
+  if ($i -gt 0) { $line += '← ' + (CardLink $seq[$i - 1].Id $seq[$i - 1].Title) + ' · ' }
+  $line += (GroupLink $gc)
+  if ($i -ge 0 -and $i -lt $seq.Count - 1) { $line += ' · ' + (CardLink $seq[$i + 1].Id $seq[$i + 1].Title) + ' →' }
+  return $line
+}
+$groupOrder = New-Object System.Collections.Generic.List[string]
+$subPage.Keys | Sort-Object { SortKey $_ } | ForEach-Object { $groupOrder.Add($_) }
+function GroupNav([string]$code, [string]$typeFolder, [string]$typeTitle) {
+  $i = $groupOrder.IndexOf($code)
+  $next = if ($i -ge 0 -and $i -lt $groupOrder.Count - 1) { GroupLink $groupOrder[$i + 1] } else { '[[Каталог парадоксов]]' }
+  return 'Навигация: ← [[' + $typeFolder + '|' + $typeTitle + ']] · ' + $next + ' →'
+}
+$typeNavOrder = @(
+  @{ Folder = '01 Нарушения условий';           Title = 'Нарушения условий (Тип 1)' },
+  @{ Folder = '02 Нарушения доменов';            Title = 'Нарушения доменов (Тип 2)' },
+  @{ Folder = '03 Нарушения последовательности'; Title = 'Нарушения последовательности (Тип 3)' },
+  @{ Folder = '04 Синдромы';                     Title = 'Синдромы (Тип 4)' },
+  @{ Folder = '05 Контекстные методы';           Title = 'Контекстно-зависимые методы (Тип 5)' }
+)
+function TypeNav([string]$folder) {
+  $i = -1; for ($j = 0; $j -lt $typeNavOrder.Count; $j++) { if ($typeNavOrder[$j].Folder -eq $folder) { $i = $j } }
+  $next = if ($i -ge 0 -and $i -lt $typeNavOrder.Count - 1) { '[[' + $typeNavOrder[$i + 1].Folder + '|' + $typeNavOrder[$i + 1].Title + ']]' } else { '[[Каталог парадоксов]]' }
+  return 'Навигация: ← [[Каталог ошибок|Обзор каталога]] · ' + $next + ' →'
 }
 
 # ---------- ПРОЗА-блоки: авторские главы (Том 2) на генерируемых страницах ----------
@@ -143,13 +260,18 @@ foreach ($r in $cat) {
   $s = New-Object System.Text.StringBuilder
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('title: "' + $ru + '"')
-  if ($en -and $enCounts[$en] -eq 1) { [void]$s.AppendLine('aliases: ["' + $en.Replace('"','') + '"]') }
+  if ($en -and $enCounts[$en] -eq 1) { [void]$s.AppendLine('aliases: ["' + (AliasEn $en) + '"]') }
   [void]$s.AppendLine('description: "' + (DescQ (Cell $r 7)) + '"')
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('')
-  $sc = SubCode $sub; $subRef = if ($subPage.ContainsKey($sc)) { '[[' + $subPage[$sc].PageName + '|' + $sub + ']]' } else { $sub }
+  $sc = SubCode $sub; $subRef = if ($subPage.ContainsKey($sc)) { GroupLink $sc } else { $sub }
   $crumb = '**' + (Cell $r 0) + '** · [[' + $types[$catKey].Folder + '|' + $types[$catKey].Title + ']] → ' + $subRef
-  if (Cell $r 5) { $crumb += ' · подтип: ' + (Cell $r 5) }
+  # «механизм» вместо «подтип» — ссылкой на раздел механизма на странице группы, как в «Связанных ошибках»
+  # (Ко-5, вопрос 10 — А; слово автора 2026-12-02; внесено в Ко-6). Механизм без своего раздела — подписью.
+  if (Cell $r 5) {
+    $mcc = Cell $r 6
+    if ($mcc -and $mechRef.ContainsKey($mcc)) { $crumb += ' · механизм ' + $mechRef[$mcc] } else { $crumb += ' · механизм: ' + (Cell $r 5) }
+  }
   if ($en) { $crumb += "`n`n*" + $en + '*' }
   [void]$s.AppendLine($crumb)
   [void]$s.AppendLine('')
@@ -158,13 +280,13 @@ foreach ($r in $cat) {
   if (Cell $r 9) { [void]$s.AppendLine('**Пример.** ' + (Cell $r 9)); [void]$s.AppendLine('') }
   if (Cell $r 11) { [void]$s.AppendLine('**Диагностический вопрос.** ' + (Cell $r 11)); [void]$s.AppendLine('') }
   if (Cell $r 12) { [void]$s.AppendLine('**Психологический источник.** ' + (Cell $r 12)); [void]$s.AppendLine('') }
-  $rel = Link-Related (Cell $r 10)
+  $rel = Link-Related (Cell $r 10) (Cell $r 0) (Cell $r 6)
   if ($rel) { [void]$s.AppendLine('**Связанные ошибки:** ' + $rel); [void]$s.AppendLine('') }
   if ($isMerged) { [void]$s.AppendLine((K5-Section $k5ByName[$ru])) }
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('')
-  [void]$s.AppendLine('Каталог: [[Каталог ошибок]] · Концепт: [[Ошибки рассуждения]]')
-  [System.IO.File]::WriteAllText((Join-Path (Join-Path $catDir $folder) ($ru + '.md')), $s.ToString(), $enc)
+  [void]$s.AppendLine((CardNav (Cell $r 0) $sc))
+  [System.IO.File]::WriteAllText((Join-Path (Join-Path $catDir $folder) ((CardFile (Cell $r 0) $ru) + '.md')), $s.ToString(), $enc)
   $pageCount++
 }
 foreach ($r in $k5) {
@@ -174,7 +296,7 @@ foreach ($r in $k5) {
   $s = New-Object System.Text.StringBuilder
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('title: "' + $ru + '"')
-  if ($en -and $enCounts[$en] -eq 1) { [void]$s.AppendLine('aliases: ["' + $en.Replace('"','') + '"]') }
+  if ($en -and $enCounts[$en] -eq 1) { [void]$s.AppendLine('aliases: ["' + (AliasEn $en) + '"]') }
   [void]$s.AppendLine('description: "Контекстно-зависимый метод: валиден при своих условиях, ошибочен вне их."')
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('')
@@ -183,7 +305,7 @@ foreach ($r in $k5) {
   [void]$s.AppendLine((K5-Section $r))
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('')
-  [void]$s.AppendLine('Каталог: [[Каталог ошибок]] · Концепт: [[Ошибки рассуждения]]')
+  [void]$s.AppendLine((CardNav (Cell $r 0) (SubCode (Cell $r 3))))
   [System.IO.File]::WriteAllText((Join-Path (Join-Path $catDir '05 Контекстные методы') ($ru + '.md')), $s.ToString(), $enc)
   $pageCount++
 }
@@ -212,8 +334,10 @@ foreach ($sub in $subPage.Keys) {
   [void]$s.AppendLine('')
   $hasCls = $clsMap.ContainsKey($g.Code) -and $clsMap[$g.Code].Desc -and $clsMap[$g.Code].Name -notmatch '^[A-Za-z]'
   if ($hasCls) {
-    [void]$s.AppendLine($clsMap[$g.Code].Desc + '.')
-    if ($clsMap[$g.Code].Principle) { [void]$s.AppendLine(''); [void]$s.AppendLine('**Принцип:** ' + $clsMap[$g.Code].Principle + '.') }
+    # точку ставим, только если описание ею не кончается (иначе «..», Ко-2)
+    $gd = $clsMap[$g.Code].Desc.TrimEnd(); if ($gd -notmatch '[.!?…]$') { $gd += '.' }
+    [void]$s.AppendLine($gd)
+    if ($clsMap[$g.Code].Principle) { $gp = $clsMap[$g.Code].Principle.TrimEnd(); if ($gp -notmatch '[.!?…]$') { $gp += '.' }; [void]$s.AppendLine(''); [void]$s.AppendLine('**Принцип:** ' + $gp) }
   } else {
     [void]$s.AppendLine('*Описание группы задаётся в классификаторе таблицы-источника и появится здесь после заполнения.*')
   }
@@ -248,14 +372,14 @@ foreach ($sub in $subPage.Keys) {
     foreach ($e in $lst) {
       $ru = San (Cell $e 2)
       $form = Esc (Cell $e 7); if (-not $form) { $form = Esc (Cell $e 5) }
-      if ($form.Length -gt 160) { $form = $form.Substring(0,157) + '…' }
-      [void]$s.AppendLine('| ' + (Cell $e 0) + ' | [[' + $ru + ']] | ' + $form + ' |')
+      $form = Trunc $form 160 157
+      [void]$s.AppendLine('| ' + (Cell $e 0) + ' | ' + (CardLink (Cell $e 0) $ru $true) + ' | ' + $form + ' |')
     }
     [void]$s.AppendLine('')
   }
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('')
-  [void]$s.AppendLine('Тип: [[' + $typeFolder + '|' + $typeTitle + ']] · Каталог: [[Каталог ошибок]] · Концепт: [[Ошибки рассуждения]]')
+  [void]$s.AppendLine((GroupNav $g.Code $typeFolder $typeTitle))
   [System.IO.File]::WriteAllText((Join-Path (Join-Path $catDir $typeFolder) ($g.PageName + '.md')), $s.ToString(), $enc)
   $groupCount++
 }
@@ -269,10 +393,10 @@ foreach ($catKey in $types.Keys) {
   $s = New-Object System.Text.StringBuilder
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('title: "' + $tt.Title + '"')
-  [void]$s.AppendLine('description: "' + ($tt.Intro -replace '\[\[[^\]|]*\|', '' -replace '\]\]', '' -replace '\[\[', '') + '"')
+  # без description и без строки «Источник» (О-1, О-2; так индекс типа 1 стоял с сентября; Ко-2)
   [void]$s.AppendLine('---')
   [void]$s.AppendLine('')
-  [void]$s.AppendLine($tt.Intro + ' Всего: **' + $sel.Count + '**. Обзор: [[Каталог ошибок]] · Концепт: [[Ошибки рассуждения]].')
+  [void]$s.AppendLine($tt.Intro + ' Всего: **' + $sel.Count + '**.')
   [void]$s.AppendLine('')
   $pk = $tt.Folder + '/index.md'
   if ($proseBlocks.ContainsKey($pk)) { [void]$s.AppendLine($proseBlocks[$pk]); [void]$s.AppendLine('') }
@@ -295,7 +419,7 @@ foreach ($catKey in $types.Keys) {
     foreach ($r in $syn) { [void]$s.AppendLine(('| {0} | {1} | {2} | {3} | {4} |' -f (Esc (Cell $r 0)), (Esc (Cell $r 1)), (Esc (Cell $r 2)), (Esc (Cell $r 4)), (Esc (Cell $r 5)))) }
   }
   [void]$s.AppendLine("`n---`n")
-  [void]$s.AppendLine('Каталог: [[Каталог ошибок|обзор]] · Источник: `docs/logical_fallacies_classification.xlsx`')
+  [void]$s.AppendLine((TypeNav $tt.Folder))
   [System.IO.File]::WriteAllText((Join-Path (Join-Path $catDir $tt.Folder) 'index.md'), $s.ToString(), $enc)
 }
 # 05 index
@@ -303,10 +427,9 @@ $s5 = New-Object System.Text.StringBuilder
 [void]$s5.AppendLine(@"
 ---
 title: "Контекстно-зависимые методы (Тип 5)"
-description: "Методы, валидные в одних контекстах и ошибочные в других: задача — не запрет, а различение условий."
 ---
 
-Методы, валидные при своих условиях и ошибочные вне их; четыре из шести имеют и «ошибочную» запись в доменах (двуликость — суть Типа 5). Всего: **$($k5.Count)**. Обзор: [[Каталог ошибок]] · Концепт: [[Ошибки рассуждения]].
+Методы, валидные при своих условиях и ошибочные вне их; у каждого из шести методов есть двойник — запись в нарушениях доменов (двуликость — суть Типа 5). Всего: **$($k5.Count)**.
 "@)
 if ($proseBlocks.ContainsKey('05 Контекстные методы/index.md')) { [void]$s5.AppendLine(''); [void]$s5.AppendLine($proseBlocks['05 Контекстные методы/index.md']) }
 [void]$s5.AppendLine(@"
@@ -331,7 +454,7 @@ foreach ($r in ($k5 | Sort-Object { SortKey $_[0] })) {
   [void]$s5.AppendLine('| ' + (Cell $r 0) + ' | [[' + (San (Cell $r 2)) + ']] |')
 }
 [void]$s5.AppendLine("`n---`n")
-[void]$s5.AppendLine('Каталог: [[Каталог ошибок|обзор]] · Источник: `docs/logical_fallacies_classification.xlsx`')
+[void]$s5.AppendLine((TypeNav '05 Контекстные методы'))
 [System.IO.File]::WriteAllText((Join-Path (Join-Path $catDir '05 Контекстные методы') 'index.md'), $s5.ToString(), $enc)
 Write-Output "type indexes written"
 
@@ -476,7 +599,7 @@ Write-Output "paradox: 3 category pages + $($par.Count) entries + index"
 $tw = New-Object System.Text.StringBuilder
 [void]$tw.AppendLine('## Дерево классификации')
 [void]$tw.AppendLine('')
-[void]$tw.AppendLine('Пять типов → группы → механизмы нарушения; каждый узел — ссылка. *(Генерируется из листа «Каталог ошибок» скриптом `catalog2md.ps1`.)*')
+[void]$tw.AppendLine('Пять типов → группы → механизмы нарушения; каждый узел — ссылка.')
 [void]$tw.AppendLine('')
 $typeOrder = @('1 - Условия', '2 - Домены', '3 - Последовательность', '4 - Синдромы')
 foreach ($catKey in $typeOrder) {

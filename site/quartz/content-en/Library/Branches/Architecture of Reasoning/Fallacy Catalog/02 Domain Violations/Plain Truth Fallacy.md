@@ -2,13 +2,13 @@
 title: "Plain Truth Fallacy / KISS Principle"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка простой истины.md"
-sourceBlob: 148f77a559009f762a5e3889b8a306528e7acff1
+sourceBlob: 992fd0d9af4ae4eef7013ad277853e6d40d6d8ce
 translated: 2026-10-20
 status: draft
 description: "Preferring simple explanations to complex ones that are closer to absolute truth"
 ---
 
-**2.2.3.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Clarification]] · subtype: Incomplete Analysis
+**2.2.3.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Incomplete Analysis|2.2.3 · Incomplete Analysis]]
 
 **Formulation.** Preferring simple explanations to complex ones that are closer to absolute truth
 
@@ -20,8 +20,8 @@ description: "Preferring simple explanations to complex ones that are closer to 
 
 **Psychological source.** Cognitive laziness, salience bias
 
-**Related fallacies:** [[Overexplanation|Overexplanation / Mansplaining]], Snow Job
+**Related fallacies:** [[Overexplanation|Overexplanation / Mansplaining]], [[Snow Job|Snow Job / Information Bias]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Either or Reasoning|Either/Or Reasoning]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Reductionism|Reductionism / Sloganeering]] →

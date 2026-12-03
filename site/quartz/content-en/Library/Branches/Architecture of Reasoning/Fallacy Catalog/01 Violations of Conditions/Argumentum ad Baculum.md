@@ -2,13 +2,13 @@
 title: "Argumentum ad Baculum"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/01 Нарушения условий/Аргумент к палке — Силовой аргумент.md"
-sourceBlob: d2d43b9fbb28357fc7a258528af22d82edceed09
+sourceBlob: 4a34a63464446b8a20cac6ba81cc5e0a36499c06
 translated: 2026-10-20
 status: draft
 description: "“Persuasion” by force, violence, threats, or superior power"
 ---
 
-**1.B.1.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Manipulations]] · subtype: Threat Instead of Argument
+**1.B.1.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Force Instead of Argument|1.B.1 · Force Instead of Argument]]
 
 **Formulation.** “Persuasion” by force, violence, threats, or superior power
 
@@ -18,10 +18,10 @@ description: "“Persuasion” by force, violence, threats, or superior power"
 
 **Diagnostic question.** Am I being persuaded or coerced? Does being right follow from force?
 
-**Psychological source.** The will to power, intolerance
+**Psychological source.** A drive to dominate; intolerance of disagreement
 
-**Related fallacies:** 1.B.10
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Pressure Instead of Argument|1.B.10 · Pressure Instead of Argument]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Just Do It]] →

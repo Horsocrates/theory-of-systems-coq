@@ -2,13 +2,13 @@
 title: "Third Person Effect"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Эффект третьего лица.md"
-sourceBlob: 74ec71b63c22102e757484402bcc2a2b144c2de0
+sourceBlob: 7de1f2626ef99b6ad57d4399cde6ff3a2dfd9693
 translated: 2026-10-20
 status: draft
 description: "Ignoring information from experts a priori because “they all lie”"
 ---
 
-**2.6.4.11** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Immunization from Testing
+**2.6.4.11** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 **Formulation.** Ignoring information from experts a priori because “they all lie”
 
@@ -24,4 +24,4 @@ description: "Ignoring information from experts a priori because “they all lie
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Theyre All Crooks|They’re All Crooks]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Venting|Venting / Letting Off Steam]] →

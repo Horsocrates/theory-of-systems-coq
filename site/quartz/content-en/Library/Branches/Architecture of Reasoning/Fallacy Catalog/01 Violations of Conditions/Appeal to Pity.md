@@ -2,13 +2,13 @@
 title: "Appeal to Pity"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/01 Нарушения условий/Апелляция к жалости.md"
-sourceBlob: 8eb485389bf27c9f1089377a4b4bb1c89e33d3f9
+sourceBlob: 88a3a75e10c45edcdc3429a548db12a77d758421
 translated: 2026-10-20
 status: draft
 description: "A call to “root for the underdog” regardless of the merits of the question"
 ---
 
-**1.B.2.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Manipulations]] · subtype: Pity Instead of Argument
+**1.B.2.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Pity Instead of Argument|1.B.2 · Pity Instead of Argument]]
 
 **Formulation.** A call to “root for the underdog” regardless of the merits of the question
 
@@ -16,12 +16,12 @@ description: "A call to “root for the underdog” regardless of the merits of 
 
 **Example.** “These poor sweet little mice squeak, and the wicked cats eat them!”—as an argument against cats that ignores ecology
 
-**Diagnostic question.** Is my sympathy for one side a ground for evaluating the situation on its merits?
+**Diagnostic question.** Would my assessment change if the sides swapped their strength?
 
 **Psychological source.** Empathy, identification with the weak
 
-**Related fallacies:** 1.B.3, 2.3.5
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]], [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[There Is No Alternative|TINA / There Is No Alternative]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Narrative Fallacy]] →

@@ -2,13 +2,13 @@
 title: "Positive Thinking Fallacy"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Ошибка позитивного мышления.md"
-sourceBlob: e240b7290883698fbc89729a8351cf32f8d6321b
+sourceBlob: e95ef02f8759cd418bfabefdeec82553670c0798
 translated: 2026-10-20
 status: draft
 description: "“Positive thinking” by itself bends reality in our favor before any action"
 ---
 
-**2.5.2.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Causal Error
+**2.5.2.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Causal Error|2.5.2 · Causal Error]]
 
 **Formulation.** “Positive thinking” by itself bends reality in our favor before any action
 
@@ -24,4 +24,4 @@ description: "“Positive thinking” by itself bends reality in our favor befor
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Personalization]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Post Hoc Ergo Propter Hoc]] →

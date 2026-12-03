@@ -2,13 +2,13 @@
 title: "Non-Recognition"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Непризнание.md"
-sourceBlob: e642d7660bcfe2938f87d54d0942ade5914eecbb
+sourceBlob: a0ad14895e430aaf8b5800e9cbb8dedf79c94b58
 translated: 2026-10-20
 status: draft
 description: "Refusing to acknowledge an obvious reality on the grounds that acknowledging it would “reward” the villains"
 ---
 
-**2.6.4.8** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Immunization from Testing
+**2.6.4.8** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 **Formulation.** Refusing to acknowledge an obvious reality on the grounds that acknowledging it would “reward” the villains
 
@@ -24,4 +24,4 @@ description: "Refusing to acknowledge an obvious reality on the grounds that ack
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Appeal to Privacy|MYOB / Appeal to Privacy]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Sending the Wrong Message]] →

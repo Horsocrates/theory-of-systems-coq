@@ -2,13 +2,13 @@
 title: "Just Plain Folks"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/«Простой народ» — Апелляция к простоте.md"
-sourceBlob: 33c70d5309ac92e8324e1c5887c4c64a0b3ec581
+sourceBlob: 880829fddff829d594fc9d4328c2de154b748eda
 translated: 2026-10-20
 status: draft
 description: "An argument deserves trust because the speaker is “an ordinary person” who “says what he thinks”"
 ---
 
-**2.1.2.6** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.6** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** An argument deserves trust because the speaker is “an ordinary person” who “says what he thinks”
 
@@ -24,4 +24,4 @@ description: "An argument deserves trust because the speaker is “an ordinary p
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Identity Fallacy]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Name Calling|Name-Calling]] →

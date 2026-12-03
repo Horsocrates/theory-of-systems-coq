@@ -2,13 +2,13 @@
 title: "Argumentum ex Silentio"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/05 Контекстные методы/Аргумент от молчания.md"
-sourceBlob: 24e96c3f6547ba2b1a4b8cb8345ab85eb97bc831
+sourceBlob: 5282537126bf7d0c7b54f6bf8153b190b42228a9
 translated: 2026-10-20
 status: draft
 description: "The silence of sources or the absence of data in itself proves that a claim is true"
 ---
 
-**2.5.4.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** The silence of sources or the absence of data in itself proves that a claim is true
 
@@ -39,4 +39,4 @@ description: "The silence of sources or the absence of data in itself proves tha
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Argument from Ignorance]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Draw Your Own Conclusion Fallacy]] →

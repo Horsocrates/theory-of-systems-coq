@@ -2,13 +2,13 @@
 title: "Actions Have Consequences"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/«Действия имеют последствия».md"
-sourceBlob: 5fa1bd8fa0a73a0dc3d3b763251b537d8a7cce90
+sourceBlob: 3e7e26ce66f20189b3e71343eabe5925ae090be4
 translated: 2026-10-20
 status: draft
 description: "An imposed punishment is described as a “natural consequence,” confusing causality and will"
 ---
 
-**2.2.1.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Clarification]] · subtype: Meaning Drift
+**2.2.1.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Meaning Drift|2.2.1 · Meaning Drift]]
 
 **Formulation.** An imposed punishment is described as a “natural consequence,” confusing causality and will
 
@@ -20,8 +20,8 @@ description: "An imposed punishment is described as a “natural consequence,”
 
 **Psychological source.** The wish to shed responsibility for a decision
 
-**Related fallacies:** 2.2.1, [[Appeal to Nature]]
+**Related fallacies:** [[Appeal to Nature]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Diminished Responsibility]] →

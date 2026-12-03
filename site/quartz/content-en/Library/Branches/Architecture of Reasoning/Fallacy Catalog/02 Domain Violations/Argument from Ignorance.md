@@ -2,13 +2,13 @@
 title: "Argument from Ignorance"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Аргумент от незнания.md"
-sourceBlob: 1ddc31ebb898674186931b3d8f35faea5d2dd7a7
+sourceBlob: cd021f349d778068e9cd1a1eec66f7cfe0f1e8e9
 translated: 2026-10-20
 status: draft
 description: "Since we cannot prove/disprove X, X is false/true"
 ---
 
-**2.5.4.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Inference]] · subtype: Scale Error / Exceeding the Grounds
+**2.5.4.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
 
 **Formulation.** Since we cannot prove/disprove X, X is false/true
 
@@ -20,8 +20,8 @@ description: "Since we cannot prove/disprove X, X is false/true"
 
 **Psychological source.** Intolerance of uncertainty
 
-**Related fallacies:** 2.2.3, [[A Priori Argument]]
+**Related fallacies:** [[2.2 Domain 2 Clarification#Incomplete Analysis|2.2.3 · Incomplete Analysis]], [[A Priori Argument]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Argument from Consequences]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Argumentum Ex Silentio|Argumentum ex Silentio]] →

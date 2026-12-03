@@ -2,13 +2,13 @@
 title: "Othering"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Отчуждение — «Они не такие, как мы».md"
-sourceBlob: 8b575fb43e939abc2d982feb8ff4e1c0b0c37ce1
+sourceBlob: 76243df36740df78845cd5eebba52e9b43499a44
 translated: 2026-10-20
 status: draft
 description: "Facts and arguments are rejected because their source is “not like us”"
 ---
 
-**2.1.2.9** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Recognition]] · subtype: Object Substitution (A→B)
+**2.1.2.9** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
 **Formulation.** Facts and arguments are rejected because their source is “not like us”
 
@@ -24,4 +24,4 @@ description: "Facts and arguments are rejected because their source is “not li
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Olfactory Rhetoric]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Paternalism]] →

@@ -2,13 +2,12 @@
 title: "Syndromes (Type 4)"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/04 Синдромы/index.md"
-sourceBlob: c3e0e37f63598aa4c62a461d536cd9bde56a8abb
+sourceBlob: f67a06f36751d2bbe020d2c30020e4a6c3b16d96
 translated: 2026-10-20
 status: draft
-description: "Systemic distortions of the whole process: pervasive, self-reinforcing, invisible to the one affected."
 ---
 
-Systemic distortions of the whole process: pervasive, self-reinforcing, invisible to the one affected. Total: **6**. Overview: [[Fallacy Catalog]] · Concept: [[Fallacies]].
+Systemic distortions of the whole process: pervasive, self-reinforcing, invisible to the one affected. Total: **6**.
 
 ## Groups
 
@@ -28,4 +27,4 @@ Systemic distortions of the whole process: pervasive, self-reinforcing, invisibl
 
 ---
 
-Catalog: [[Fallacy Catalog|overview]] · Source: `docs/logical_fallacies_classification.xlsx`
+Navigation: ← [[Fallacy Catalog|Catalog overview]] · [[05 Context Methods|Context-Dependent Methods (Type 5)]] →

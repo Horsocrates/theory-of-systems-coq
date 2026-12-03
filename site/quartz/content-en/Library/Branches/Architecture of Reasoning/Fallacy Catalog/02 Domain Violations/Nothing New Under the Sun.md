@@ -2,13 +2,13 @@
 title: "Nothing New Under the Sun"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/«Ничто не ново под солнцем».md"
-sourceBlob: 15bacfd00e1e942f86edbd632135c29ec1d4b030
+sourceBlob: 365d43da0cc767e6b9b4f0ffacdd4f56a962adb5
 translated: 2026-10-20
 status: draft
 description: "Any claim about something “new” is rejected a priori—all this has happened before"
 ---
 
-**2.6.1.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Illusion of Completion
+**2.6.1.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]]
 
 **Formulation.** Any claim about something “new” is rejected a priori—all this has happened before
 
@@ -24,4 +24,4 @@ description: "Any claim about something “new” is rejected a priori—all thi
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Law of Unintended Consequences]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Paralysis of Analysis|Paralysis of Analysis / Nirvana Fallacy]] →

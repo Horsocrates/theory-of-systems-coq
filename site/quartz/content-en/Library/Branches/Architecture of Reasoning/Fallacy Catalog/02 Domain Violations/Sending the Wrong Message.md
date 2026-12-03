@@ -2,13 +2,13 @@
 title: "Sending the Wrong Message"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/«Пошлёт неправильный сигнал».md"
-sourceBlob: de2b903d9fe4e42b33efa09eaefae4296e325c4d
+sourceBlob: 48dd32335120d6b3f2fff1a0e28bb0d78ac27fdb
 translated: 2026-10-20
 status: draft
 description: "Attacking a true statement because it would “send the wrong message”"
 ---
 
-**2.6.4.9** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Reflection]] · subtype: Immunization from Testing
+**2.6.4.9** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 **Formulation.** Attacking a true statement because it would “send the wrong message”
 
@@ -20,8 +20,8 @@ description: "Attacking a true statement because it would “send the wrong mess
 
 **Psychological source.** Image management, fear of truth
 
-**Related fallacies:** [[Mala Fides|Mala Fides / Arguing in Bad Faith]], 2.6.4
+**Related fallacies:** [[Mala Fides|Mala Fides / Arguing in Bad Faith]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Non Recognition|Non-Recognition]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Theyre All Crooks|They’re All Crooks]] →

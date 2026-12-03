@@ -1,14 +1,14 @@
 ---
-title: "Complex Question"
+title: "Double-Barreled Question"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/01 Нарушения условий/Слитые вопросы.md"
-sourceBlob: 584e266fe1741a0763a046035d2a3a64dafd04be
+sourceBlob: 880b81e43daecf67d49d3f0b2fca7cf92b68e380
 translated: 2026-10-20
 status: draft
 description: "Several different questions are merged into one and demand a single answer"
 ---
 
-**1.A.3.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.A Question Framing Errors|1.A Questions]] · subtype: Several Questions Merged into One
+**1.A.3.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.A Question Framing Errors|1.A Errors of Question-Setting]] · mechanism [[1.A Question Framing Errors#Several Questions Merged into One|1.A.3 · Several Questions Merged into One]]
 
 **Formulation.** Several different questions are merged into one and demand a single answer
 
@@ -20,8 +20,8 @@ description: "Several different questions are merged into one and demand a singl
 
 **Psychological source.** Impatience: a single answer instead of an analysis of the grounds
 
-**Related fallacies:** [[Loaded Question]], 2.2.3
+**Related fallacies:** [[Loaded Question]], [[2.2 Domain 2 Clarification#Incomplete Analysis|2.2.3 · Incomplete Analysis]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[1.A Question Framing Errors|1.A Errors of Question-Setting]] · [[Taboo|Taboo / Dogmatism]] →

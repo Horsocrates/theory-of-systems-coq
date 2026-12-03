@@ -2,13 +2,13 @@
 title: "Shifting the Burden of Proof"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/03 Нарушения последовательности/Перенос бремени доказательства.md"
-sourceBlob: 7de1c0c0680d77c262478360488e025bfbda97e8
+sourceBlob: 7363745e77fa698b7da31c8beee2c84e4e705650
 translated: 2026-10-20
 status: draft
 description: "Demanding that the opponent refute a claim instead of proving it oneself"
 ---
 
-**3.3.1** · [[03 Sequence Violations|Violations of Sequence (Type 3)]] → [[3.3 Burden Inversion|3.3 Inversion]] · subtype: Burden Inversion
+**3.3.1** · [[03 Sequence Violations|Violations of Sequence (Type 3)]] → [[3.3 Burden Inversion]] · mechanism: Burden Inversion
 
 **Formulation.** Demanding that the opponent refute a claim instead of proving it oneself
 
@@ -20,8 +20,8 @@ description: "Demanding that the opponent refute a claim instead of proving it o
 
 **Psychological source.** Rhetorical trick, evasion
 
-**Related fallacies:** [[Argument from Ignorance]], 3.2
+**Related fallacies:** [[Argument from Ignorance]], [[3.2 Backward Movement|3.2 · Reverse Movement]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: [[3.3 Burden Inversion]]

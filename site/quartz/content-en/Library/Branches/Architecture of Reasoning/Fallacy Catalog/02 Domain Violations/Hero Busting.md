@@ -2,13 +2,13 @@
 title: "Hero-Busting"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог ошибок/02 Нарушения доменов/Развенчание героев — «Идеальное — враг хорошего».md"
-sourceBlob: d4a4689912378601bf8ca8e3a4768bb6d3d087d3
+sourceBlob: f2f086a466c3d18010ca39ba5f3a9c3068b7b8d2
 translated: 2026-10-20
 status: draft
 description: "Since no one is perfect, there are no heroes—any flaw disqualifies"
 ---
 
-**2.4.5.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Comparison]] · subtype: Comparison with Nonexistent
+**2.4.5.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]] · mechanism [[2.4 Domain 4 Comparison#Comparison with Nonexistent|2.4.5 · Comparison with Nonexistent]]
 
 **Formulation.** Since no one is perfect, there are no heroes—any flaw disqualifies
 
@@ -20,8 +20,8 @@ description: "Since no one is perfect, there are no heroes—any flaw disqualifi
 
 **Psychological source.** Cynicism, disillusionment
 
-**Related fallacies:** 2.4.5, [[Either or Reasoning|Either/Or Reasoning]]
+**Related fallacies:** [[Either or Reasoning|Either/Or Reasoning]]
 
 ---
 
-Catalog: [[Fallacy Catalog]] · Concept: [[Fallacies]]
+Navigation: ← [[Worst Negates the Bad]] · [[2.4 Domain 4 Comparison|2.4 Domain 4: Comparison]]
