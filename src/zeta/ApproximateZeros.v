@@ -429,15 +429,17 @@ Proof.
     rewrite Qabs_pos by lra. rewrite Qabs_pos in HM by lra. lra.
 Qed.
 
-(** strip_processes_on_line implies strip_processes_re_to_half (trivial) *)
-Lemma RH_zeros_implies_process : strip_processes_on_line -> strip_processes_re_to_half.
+(** strip_processes_on_line implies strip_processes_re_to_half (trivial).
+    Renamed 2026-12-04 from RH_zeros_implies_process. *)
+Lemma strip_on_line_implies_re_to_half : strip_processes_on_line -> strip_processes_re_to_half.
 Proof.
   intros HRH rho Hnt eps Heps.
   exact (HRH rho Hnt eps Heps).
 Qed.
 
-(** strip_processes_re_to_half implies strip_processes_re_self_reflect *)
-Lemma RH_process_implies_fixed : strip_processes_re_to_half -> strip_processes_re_self_reflect.
+(** strip_processes_re_to_half implies strip_processes_re_self_reflect.
+    Renamed 2026-12-04 from RH_process_implies_fixed. *)
+Lemma strip_re_to_half_implies_self_reflect : strip_processes_re_to_half -> strip_processes_re_self_reflect.
 Proof.
   intros HRP rho Hnt eps Heps.
   destruct (HRP rho Hnt (eps * (1#2)) ltac:(lra)) as [N HN].
@@ -450,8 +452,9 @@ Proof.
   rewrite (Qabs_pos 2) by lra. lra.
 Qed.
 
-(** strip_processes_re_self_reflect implies strip_processes_on_line *)
-Lemma RH_fixed_implies_zeros : strip_processes_re_self_reflect -> strip_processes_on_line.
+(** strip_processes_re_self_reflect implies strip_processes_on_line.
+    Renamed 2026-12-04 from RH_fixed_implies_zeros. *)
+Lemma strip_self_reflect_implies_on_line : strip_processes_re_self_reflect -> strip_processes_on_line.
 Proof.
   intros HRF rho Hnt eps Heps.
   destruct (HRF rho Hnt eps ltac:(lra)) as [N HN].
@@ -465,14 +468,15 @@ Proof.
   lra.
 Qed.
 
-(** All three RH formulations are equivalent *)
-Theorem RH_three_equiv : strip_processes_on_line <-> strip_processes_re_to_half /\ strip_processes_re_self_reflect.
+(** The three strip statements are equivalent (each of them is refutable,
+    see zeta/RH_Forms.v). Renamed 2026-12-04 from RH_three_equiv. *)
+Theorem strip_three_forms_equiv : strip_processes_on_line <-> strip_processes_re_to_half /\ strip_processes_re_self_reflect.
 Proof.
   split.
   - intro HRH. split.
-    + exact (RH_zeros_implies_process HRH).
-    + exact (RH_process_implies_fixed (RH_zeros_implies_process HRH)).
-  - intros [_ HRF]. exact (RH_fixed_implies_zeros HRF).
+    + exact (strip_on_line_implies_re_to_half HRH).
+    + exact (strip_re_to_half_implies_self_reflect (strip_on_line_implies_re_to_half HRH)).
+  - intros [_ HRF]. exact (strip_self_reflect_implies_on_line HRF).
 Qed.
 
 (* ========================================================================= *)
@@ -580,10 +584,10 @@ Check is_critical_epsilon.
 Check critical_epsilon_concept.
 Check critical_epsilon_bracketed.
 Check zero_vs_approx.
-Check RH_zeros_implies_process.
-Check RH_process_implies_fixed.
-Check RH_fixed_implies_zeros.
-Check RH_three_equiv.
+Check strip_on_line_implies_re_to_half.
+Check strip_re_to_half_implies_self_reflect.
+Check strip_self_reflect_implies_on_line.
+Check strip_three_forms_equiv.
 Check tree_depth.
 Check margin_at_depth.
 Check margin_at_depth_pos.
@@ -592,6 +596,6 @@ Check zeta_partial_positive.
 Check integer_zeta_not_zero.
 Check zeta_partial_k0_grows.
 
-Print Assumptions RH_three_equiv.
+Print Assumptions strip_three_forms_equiv.
 Print Assumptions zeta_1_unbounded.
 Print Assumptions margin_vanishes.

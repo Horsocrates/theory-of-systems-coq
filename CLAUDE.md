@@ -503,7 +503,7 @@ ELIMINATED 2026-06-10 (Axiom -> Lemma, same names/statements, downstream unchang
   antisymmetry in the first and the third slot (`adv_energy_zero`, same file). Grid-space
   descent of the conservation (0-axiom): navier_stokes/AdvectionEnergyConservation.v.
 - `functional_equation_structure` (was zeta/FunctionalEquation.v Axiom): now a 2-line Lemma —
-  `is_nontrivial_zero` is FORMALLY `Cauchy /\ critical strip` (no vanishing condition), and
+  `in_strip_cauchy` (until 2026-12-04 `is_nontrivial_zero`) is FORMALLY `Cauchy /\ critical strip` (no vanishing condition), and
   both conjuncts are reflection-stable (reflect_zero_cauchy + reflect_zero_critical_strip).
   The axiom's NAME promised the analytic FE; its statement was free. The ANALYTIC functional
   equation (about actual zeta vanishing) remains unformalized — in prose, honestly flagged.
@@ -512,7 +512,9 @@ As of 2026-06-10 (superseded 2026-11-13, when the Navier-Stokes declarations bec
 premises): `millennium_reading2_capstone` / `ns_galerkin_bound_chain`
 (renamed 2026-06-10 from millennium_complete_final / navier_stokes_millennium) rest on
 `C_B_positive` (+ Parameter `C_B`) only; `reflect_zero_nontrivial` /
-`RH_critical_strip_symmetric` are "Closed under the global context" (0 axioms).
+`strip_on_line_symmetric` (until 2026-12-04 `RH_critical_strip_symmetric`; its premise is a
+refutable statement about strip processes, not RH — see zeta/RH_Forms.v) are "Closed under the
+global context" (0 axioms).
 
 Until 2026-11-13 the section had two axioms (`C_B_positive` — harmless input;
 `B_coeff_bounded` — LOAD-BEARING) and two abstract `Parameter`s (`B_raw`, `C_B`),

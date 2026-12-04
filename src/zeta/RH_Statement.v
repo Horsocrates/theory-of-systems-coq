@@ -6,7 +6,7 @@
 (*  PURPOSE: Three equivalent forms of the statement "every Cauchy         *)
 (*    process of the critical strip lies on the critical line".            *)
 (*    NOTE (2026-12-04): this is NOT the Riemann Hypothesis: the           *)
-(*    predicate is_nontrivial_zero carries no condition on zeta, and the   *)
+(*    predicate in_strip_cauchy carries no condition on zeta, and the      *)
 (*    three statements are refuted without axioms in zeta/RH_Forms.v,      *)
 (*    where the forms are stated for an arbitrary predicate of zero.       *)
 (*    Renamed 2026-12-04: RH_zeros -> strip_processes_on_line,             *)
@@ -39,21 +39,21 @@ From ToS Require Import zeta.ZetaZeros.
 Open Scope Q_scope.
 
 (* ========================================================================= *)
-(* SECTION 1: THREE FORMS OF RH                                              *)
+(* SECTION 1: THREE FORMS OF THE STRIP STATEMENT                             *)
 (* ========================================================================= *)
 
 (** Line form for the strip predicate: every Cauchy process of the critical
     strip lies on the critical line. Not a statement of RH (no condition on
-    zeta in is_nontrivial_zero); refuted in zeta/RH_Forms.v. *)
+    zeta in in_strip_cauchy); refuted in zeta/RH_Forms.v. *)
 Definition strip_processes_on_line : Prop :=
   forall rho : CauchyComplex,
-    is_nontrivial_zero rho -> on_critical_line rho.
+    in_strip_cauchy rho -> on_critical_line rho.
 
 (** Process form for the strip predicate: re of every Cauchy process of the
     strip converges to 1/2. Refuted in zeta/RH_Forms.v. *)
 Definition strip_processes_re_to_half : Prop :=
   forall rho : CauchyComplex,
-    is_nontrivial_zero rho ->
+    in_strip_cauchy rho ->
     forall eps : Q, 0 < eps ->
       exists N : nat, forall n : nat, (N <= n)%nat ->
         Qabs (tc_re (rho n) - (1#2)) < eps.
@@ -62,7 +62,7 @@ Definition strip_processes_re_to_half : Prop :=
     reflection 1 - re. Refuted in zeta/RH_Forms.v. *)
 Definition strip_processes_re_self_reflect : Prop :=
   forall rho : CauchyComplex,
-    is_nontrivial_zero rho ->
+    in_strip_cauchy rho ->
     forall eps : Q, 0 < eps ->
       exists N : nat, forall n : nat, (N <= n)%nat ->
         Qabs (tc_re (rho n) - (1 - tc_re (rho n))) < eps.
@@ -71,14 +71,16 @@ Definition strip_processes_re_self_reflect : Prop :=
 (* SECTION 2: EQUIVALENCES                                                   *)
 (* ========================================================================= *)
 
-(** strip_processes_on_line and strip_processes_re_to_half are definitionally equivalent *)
-Lemma RH_zeros_iff_process : strip_processes_on_line <-> strip_processes_re_to_half.
+(** strip_processes_on_line and strip_processes_re_to_half are definitionally equivalent.
+    Renamed 2026-12-04 from RH_zeros_iff_process. *)
+Lemma strip_on_line_iff_re_to_half : strip_processes_on_line <-> strip_processes_re_to_half.
 Proof.
   split; intros H rho Hnt; exact (H rho Hnt).
 Qed.
 
-(** strip_processes_re_to_half implies strip_processes_re_self_reflect (rescaling) *)
-Lemma RH_process_implies_fixed : strip_processes_re_to_half -> strip_processes_re_self_reflect.
+(** strip_processes_re_to_half implies strip_processes_re_self_reflect (rescaling).
+    Renamed 2026-12-04 from RH_process_implies_fixed. *)
+Lemma strip_re_to_half_implies_self_reflect : strip_processes_re_to_half -> strip_processes_re_self_reflect.
 Proof.
   intros Hproc rho Hnt eps Heps.
   destruct (Hproc rho Hnt (eps * (1#2)) ltac:(lra)) as [N HN].
@@ -98,8 +100,9 @@ Proof.
   lra.
 Qed.
 
-(** strip_processes_re_self_reflect implies strip_processes_re_to_half (descaling) *)
-Lemma RH_fixed_implies_process : strip_processes_re_self_reflect -> strip_processes_re_to_half.
+(** strip_processes_re_self_reflect implies strip_processes_re_to_half (descaling).
+    Renamed 2026-12-04 from RH_fixed_implies_process. *)
+Lemma strip_self_reflect_implies_re_to_half : strip_processes_re_self_reflect -> strip_processes_re_to_half.
 Proof.
   intros Hfix rho Hnt eps Heps.
   destruct (Hfix rho Hnt eps Heps) as [N HN].
@@ -119,40 +122,46 @@ Proof.
   lra.
 Qed.
 
-(** All three forms are equivalent *)
-Theorem RH_all_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect).
+(** The three strip statements are equivalent (each of them is refutable;
+    the equivalence for an arbitrary predicate of zero is RH_forms_equivalent
+    in zeta/RH_Forms.v). Renamed 2026-12-04 from RH_all_equivalent. *)
+Theorem strip_forms_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect).
 Proof.
   split.
   - intros Hz. split.
-    + apply RH_zeros_iff_process. exact Hz.
-    + split; [apply RH_process_implies_fixed | apply RH_fixed_implies_process].
-  - intros [Hp _]. apply RH_zeros_iff_process. exact Hp.
+    + apply strip_on_line_iff_re_to_half. exact Hz.
+    + split; [apply strip_re_to_half_implies_self_reflect | apply strip_self_reflect_implies_re_to_half].
+  - intros [Hp _]. apply strip_on_line_iff_re_to_half. exact Hp.
 Qed.
 
 (* ========================================================================= *)
-(* SECTION 3: CONSEQUENCES OF RH                                             *)
+(* SECTION 3: CONSEQUENCES OF THE STRIP STATEMENT                            *)
 (* ========================================================================= *)
 
-(** Under RH, conjugate pairs land on the same critical line point *)
-Lemma RH_conj_on_line : strip_processes_on_line ->
-  forall rho, is_nontrivial_zero rho -> on_critical_line (conj_zero rho).
+(** Under the strip statement the conjugate process lies on the critical line.
+    The premise is the (refutable) strip statement, not RH. Renamed 2026-12-04 from RH_conj_on_line. *)
+Lemma strip_on_line_conj_on_line : strip_processes_on_line ->
+  forall rho, in_strip_cauchy rho -> on_critical_line (conj_zero rho).
 Proof.
   intros HRH rho Hnt.
   apply HRH. apply conj_zero_nontrivial. exact Hnt.
 Qed.
 
-(** Under RH, re of any nontrivial zero is Cauchy *)
-Lemma RH_re_cauchy : strip_processes_on_line ->
-  forall rho, is_nontrivial_zero rho -> is_cauchy (cc_re rho).
+(** Under the strip statement, re of any Cauchy process of the strip is Cauchy.
+    The premise is the (refutable) strip statement, not RH. Renamed 2026-12-04 from RH_re_cauchy. *)
+Lemma strip_on_line_re_cauchy : strip_processes_on_line ->
+  forall rho, in_strip_cauchy rho -> is_cauchy (cc_re rho).
 Proof.
   intros HRH rho Hnt.
   apply on_critical_line_re_cauchy.
   exact (HRH rho Hnt).
 Qed.
 
-(** RH deviation bound: under RH, |re - 1/2| can be made arbitrarily small *)
-Lemma RH_deviation_bound : strip_processes_on_line ->
-  forall rho, is_nontrivial_zero rho ->
+(** Deviation bound: under the strip statement |re - 1/2| can be made
+    arbitrarily small. The premise is the (refutable) strip statement, not RH.
+    Renamed 2026-12-04 from RH_deviation_bound. *)
+Lemma strip_on_line_deviation_bound : strip_processes_on_line ->
+  forall rho, in_strip_cauchy rho ->
   forall delta : Q, 0 < delta ->
     exists N, forall n, (N <= n)%nat ->
       tc_re (rho n) > (1#2) - delta /\ tc_re (rho n) < (1#2) + delta.
@@ -181,13 +190,13 @@ Qed.
 Check strip_processes_on_line.
 Check strip_processes_re_to_half.
 Check strip_processes_re_self_reflect.
-Check RH_zeros_iff_process.
-Check RH_process_implies_fixed.
-Check RH_fixed_implies_process.
-Check RH_all_equivalent.
-Check RH_conj_on_line.
-Check RH_re_cauchy.
-Check RH_deviation_bound.
+Check strip_on_line_iff_re_to_half.
+Check strip_re_to_half_implies_self_reflect.
+Check strip_self_reflect_implies_re_to_half.
+Check strip_forms_equivalent.
+Check strip_on_line_conj_on_line.
+Check strip_on_line_re_cauchy.
+Check strip_on_line_deviation_bound.
 Check critical_strip_width.
 
-Print Assumptions RH_all_equivalent.
+Print Assumptions strip_forms_equivalent.

@@ -275,8 +275,10 @@ Definition pnt_optimal : Prop :=
   forall x : Q, 1 <= Qabs x ->
     pnt_rh_error x <= dvp_pnt_error x.
 
-(** RH implies PNT-optimal (the forward direction) *)
-Theorem rh_implies_pnt_optimal :
+(** The model statement implies pnt_optimal. The premise is refutable and is
+    not used: pnt_optimal holds without it (zeta/RH_ModelStatementsRefuted.v).
+    Renamed 2026-12-04 from rh_implies_pnt_optimal. *)
+Theorem strip_sigma_half_implies_pnt_optimal :
   strip_sigma_is_half -> pnt_optimal.
 Proof.
   intros _Hrh x Hx. apply rh_better_than_dvp. exact Hx.
@@ -340,7 +342,7 @@ Proof.
   - exact rh_better_than_dvp.
   - exact explicit_formula_computable.
   - exact pole_correction_unbounded.
-  - exact rh_implies_pnt_optimal.
+  - exact strip_sigma_half_implies_pnt_optimal.
   - exact critical_line_fixed.
 Qed.
 
@@ -392,7 +394,7 @@ Check explicit_formula_step.
 Check explicit_formula_step_bound.
 Check strip_sigma_is_half.
 Check pnt_optimal.
-Check rh_implies_pnt_optimal.
+Check strip_sigma_half_implies_pnt_optimal.
 Check pnt_optimal_implies_half_line.
 Check critical_line_optimal.
 Check zero_symmetry.

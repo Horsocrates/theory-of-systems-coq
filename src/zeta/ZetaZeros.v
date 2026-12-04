@@ -130,8 +130,11 @@ Qed.
 Definition in_critical_strip (rho : CauchyComplex) : Prop :=
   forall n, 0 < tc_re (rho n) /\ tc_re (rho n) < 1.
 
-(** A nontrivial zero: Cauchy complex in the critical strip *)
-Definition is_nontrivial_zero (rho : CauchyComplex) : Prop :=
+(** A Cauchy complex process of the critical strip. It is NOT "a zero of
+    zeta": the predicate carries no vanishing condition, and every constant
+    of the open strip satisfies it (zeta/RH_Forms.v).
+    Renamed 2026-12-04 from is_nontrivial_zero. *)
+Definition in_strip_cauchy (rho : CauchyComplex) : Prop :=
   is_cauchy_complex rho /\ in_critical_strip rho.
 
 (** The critical line: re approaches 1/2 *)
@@ -142,7 +145,7 @@ Definition on_critical_line (rho : CauchyComplex) : Prop :=
 
 (** Nontrivial zero has Cauchy re and im *)
 Lemma nontrivial_zero_cauchy : forall rho : CauchyComplex,
-  is_nontrivial_zero rho -> is_cauchy_complex rho.
+  in_strip_cauchy rho -> is_cauchy_complex rho.
 Proof.
   intros rho [Hcauchy _]. exact Hcauchy.
 Qed.
@@ -242,7 +245,7 @@ Qed.
 
 (** Conjugation preserves nontrivial zero property *)
 Lemma conj_zero_nontrivial : forall rho : CauchyComplex,
-  is_nontrivial_zero rho -> is_nontrivial_zero (conj_zero rho).
+  in_strip_cauchy rho -> in_strip_cauchy (conj_zero rho).
 Proof.
   intros rho [Hcauchy Hstrip]. split.
   - apply conj_zero_cauchy. exact Hcauchy.
@@ -277,7 +280,7 @@ Check cc_equiv_sym.
 Check cc_equiv_trans.
 Check cc_const.
 Check cc_const_cauchy.
-Check is_nontrivial_zero.
+Check in_strip_cauchy.
 Check on_critical_line.
 Check nontrivial_zero_cauchy.
 Check on_critical_line_re_cauchy.

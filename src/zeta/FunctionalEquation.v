@@ -11,7 +11,7 @@
 (*    - reflect: s -> 1-s on TComplex                                      *)
 (*    - reflect_involutive: reflect . reflect = id                          *)
 (*    - reflect_fixed_iff: re = 1/2 iff s is a fixed point                 *)
-(*    - RH_iff_reflect_equiv: RH iff reflect preserves every zero          *)
+(*    - strip_on_line_iff_reflect_equiv: strip statement iff re close to re of reflection *)
 (*    - Zero quadruple structure: rho, conj, reflect, reflect-conj         *)
 (*                                                                          *)
 (*  AXIOMS: classic only (June 2026: the mathematical axiom ELIMINATED —    *)
@@ -125,7 +125,7 @@ Qed.
 (* SECTION 3: THE FORMER AXIOM — NOW A LEMMA (June 2026)                      *)
 (*                                                                           *)
 (* HISTORICAL: this was the ONE domain Axiom of the zeta branch.  HONEST     *)
-(* RE-FRAME: in this branch `is_nontrivial_zero rho` is FORMALLY defined as  *)
+(* RE-FRAME: in this branch `in_strip_cauchy rho` is FORMALLY defined as     *)
 (* `is_cauchy_complex rho /\ in_critical_strip rho` (ZetaZeros.v:134) —      *)
 (* there is NO vanishing-of-zeta condition in the formal definition.  Both   *)
 (* conjuncts are reflection-stable, and both preservation lemmas are proven  *)
@@ -142,7 +142,7 @@ Qed.
 (* ============ E/R/R разбор ============                                    *)
 (*   Elements: процессы CauchyComplex rho; отражение reflect_zero            *)
 (*             (s -> 1-s покомпонентно).                                     *)
-(*   Roles:    is_nontrivial_zero = роль структурного носителя нуля          *)
+(*   Roles:    in_strip_cauchy = роль структурного носителя нуля             *)
 (*             (Коши + критическая полоса); обнуление дзеты в роль НЕ        *)
 (*             входит формально.                                             *)
 (*   Rules:    полоса 0<re<1 отражательно-симметрична; Коши-свойство         *)
@@ -193,11 +193,11 @@ Proof.
 Qed.
 
 (** The former "functional equation" axiom, now a lemma: reflection preserves
-    nontrivial zeros, because is_nontrivial_zero = Cauchy + critical strip
+    nontrivial zeros, because in_strip_cauchy = Cauchy + critical strip
     and both conjuncts are reflection-stable (the two lemmas above). *)
 Lemma functional_equation_structure :
   forall rho : CauchyComplex,
-    is_nontrivial_zero rho -> is_nontrivial_zero (reflect_zero rho).
+    in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho).
 Proof.
   intros rho [Hcauchy Hstrip]. split.
   - apply reflect_zero_cauchy. exact Hcauchy.
@@ -208,9 +208,11 @@ Qed.
 (* SECTION 4: CONSEQUENCES OF THE FUNCTIONAL EQUATION                        *)
 (* ========================================================================= *)
 
-(** RH iff reflect preserves every nontrivial zero's equivalence class *)
-Theorem RH_iff_reflect_equiv : strip_processes_on_line <->
-  (forall rho, is_nontrivial_zero rho ->
+(** The strip statement holds iff re of every Cauchy process of the strip is
+    close to re of its reflection. Both sides are refutable (zeta/RH_Forms.v).
+    Renamed 2026-12-04 from RH_iff_reflect_equiv. *)
+Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <->
+  (forall rho, in_strip_cauchy rho ->
     forall eps, 0 < eps ->
       exists N, forall n, (N <= n)%nat ->
         Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps).
@@ -249,10 +251,10 @@ Definition zero_quadruple (rho : CauchyComplex) :
 
 (** All four elements of the quadruple are nontrivial zeros *)
 Lemma quadruple_all_nontrivial : forall rho : CauchyComplex,
-  is_nontrivial_zero rho ->
+  in_strip_cauchy rho ->
   let '(z1, z2, z3, z4) := zero_quadruple rho in
-  is_nontrivial_zero z1 /\ is_nontrivial_zero z2 /\
-  is_nontrivial_zero z3 /\ is_nontrivial_zero z4.
+  in_strip_cauchy z1 /\ in_strip_cauchy z2 /\
+  in_strip_cauchy z3 /\ in_strip_cauchy z4.
 Proof.
   intros rho Hnt. unfold zero_quadruple. simpl.
   split; [| split; [| split]].
@@ -263,9 +265,10 @@ Proof.
     apply functional_equation_structure. exact Hnt.
 Qed.
 
-(** Under RH, the quadruple collapses: all four have re -> 1/2 *)
-Lemma RH_quadruple_collapses : strip_processes_on_line ->
-  forall rho, is_nontrivial_zero rho ->
+(** Under the strip statement the quadruple collapses: all four have re -> 1/2.
+    The premise is the (refutable) strip statement, not RH. Renamed 2026-12-04 from RH_quadruple_collapses. *)
+Lemma strip_on_line_quadruple_collapses : strip_processes_on_line ->
+  forall rho, in_strip_cauchy rho ->
   on_critical_line rho /\ on_critical_line (conj_zero rho) /\
   on_critical_line (reflect_zero rho) /\ on_critical_line (conj_zero (reflect_zero rho)).
 Proof.
@@ -301,11 +304,11 @@ Check on_critical_line_reflect_re.
 Check reflect_zero_cauchy.
 Check reflect_zero_critical_strip.
 Check functional_equation_structure.
-Check RH_iff_reflect_equiv.
+Check strip_on_line_iff_reflect_equiv.
 Check zero_quadruple.
 Check quadruple_all_nontrivial.
-Check RH_quadruple_collapses.
+Check strip_on_line_quadruple_collapses.
 Check reflect_conj_commute.
 
-Print Assumptions RH_iff_reflect_equiv.
+Print Assumptions strip_on_line_iff_reflect_equiv.
 Print Assumptions quadruple_all_nontrivial.

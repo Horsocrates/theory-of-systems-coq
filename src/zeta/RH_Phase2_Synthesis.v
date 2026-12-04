@@ -60,8 +60,8 @@ Definition rh_face3_prime_uniformity : Prop :=
        zero-free property, giving uniform distribution *)
     0 < eps /\ critical_line == (1#2).
 
-(** Face 1 is exactly strip_sigma_is_half *)
-Lemma face1_is_rh : strip_sigma_is_half <-> strip_sigma_is_half.
+(** Face 1 is exactly strip_sigma_is_half. Renamed 2026-12-04 from face1_is_rh. *)
+Lemma face1_is_strip_sigma_half : strip_sigma_is_half <-> strip_sigma_is_half.
 Proof. split; exact (fun H => H). Qed.
 
 (** Face 2: the critical line value is indeed 1/2 *)
@@ -81,8 +81,8 @@ Proof.
   - exact Heps.
 Qed.
 
-(** The three faces combined *)
-Theorem rh_three_faces :
+(** The three faces combined. Renamed 2026-12-04 from rh_three_faces. *)
+Theorem three_faces_combined :
   (* Face 1: zero location *)
   (strip_sigma_is_half <-> strip_sigma_is_half) /\
   (* Face 2: PNT error *)
@@ -93,7 +93,7 @@ Theorem rh_three_faces :
   critical_line == (1#2).
 Proof.
   split; [|split; [|split]].
-  - exact face1_is_rh.
+  - exact face1_is_strip_sigma_half.
   - exact face2_consistent.
   - intros eps Heps. split; [exact Heps | exact face2_critical_value].
   - exact face2_critical_value.
@@ -292,8 +292,8 @@ Proof.
   intros k N M Hk. apply log_zeta_process_increasing. exact Hk.
 Qed.
 
-(** Final Phase 2 synthesis theorem *)
-Theorem rh_phase2_complete :
+(** Final Phase 2 synthesis theorem. Renamed 2026-12-04 from rh_phase2_complete. *)
+Theorem zeta_phase2_complete :
   (* Three faces *)
   (strip_sigma_is_half <-> strip_sigma_is_half) /\
   rh_face2_pnt_error /\
@@ -313,7 +313,7 @@ Theorem rh_phase2_complete :
   (forall k N, zeta_partial k N <= zeta_partial k (S N)).
 Proof.
   split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]]]]]].
-  - exact face1_is_rh.
+  - exact face1_is_strip_sigma_half.
   - exact face2_consistent.
   - intros eps Heps. split; [exact Heps | exact face2_critical_value].
   - exact unconditional_zero_free_re1.
@@ -331,7 +331,7 @@ Qed.
 (*  SUMMARY                                                            *)
 (* ================================================================== *)
 
-Check rh_three_faces.
+Check three_faces_combined.
 Check rh_phase2_unconditional.
 Check gap_what_we_proved.
 Check gap_current_limit.
@@ -343,6 +343,6 @@ Check p4_zeros_computable.
 Check p4_zeta_deterministic.
 Check p4_zeta_monotone.
 Check p4_log_zeta_monotone.
-Check rh_phase2_complete.
+Check zeta_phase2_complete.
 
-Print Assumptions rh_phase2_complete.
+Print Assumptions zeta_phase2_complete.

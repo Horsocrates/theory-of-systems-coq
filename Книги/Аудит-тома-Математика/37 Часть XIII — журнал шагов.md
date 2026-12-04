@@ -161,7 +161,7 @@
 - База файлов: карточки № 2165 (`RH_Forms.v`) и № 2166 (`RH_ModelStatementsRefuted.v`); 2135 записей,
   проверка состояния чистая (без карточки один файл — тот же чужой).
 
-### Страницы: подготовлено 16 правок и одна строка «Формализации» (не внесены, ждут слова автора) и вопросы
+### Страницы: подготовка правок и вопросы 37–40 (состояние на момент вопросов; внесено — см. ниже)
 
 Описания: `правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt` (16 правок: XIII.7 — 13, XIII.4 — 2,
 XIII.5 — 1), вариант `…-в-б.txt` (17 правок; вопрос 37, вариант «б»), `шаг-01-формализация.txt` (строка
@@ -184,6 +184,70 @@ XIII.5 — 1), вариант `…-в-б.txt` (17 правок; вопрос 37,
 - **40.** Вносить ли подготовленные правки страниц: все, все кроме названных либо пока не вносить (список
   «было — стало» показан автору 04.12.2026).
 
+### Слово автора и закрытие шага (04.12.2026)
+
+Слово автора: «37 - а; 38 - а; 39 - а; 40 - а».
+
+**38-а — переименованы предикат и 21 теорема** (20 разных имён: `RH_process_implies_fixed` объявлена в двух
+файлах). Сценарий `tos-audit-build\_p13step1\rename2.cjs` (повторяемый; граница слова; прежнее имя сохранено
+в комментарии при объявлении: «Renamed 2026-12-04 from …»). Затронуто 12 файлов, 123 вхождения, 25
+комментариев при объявлениях и два заголовка разделов `RH_Statement.v`.
+
+| Прежнее имя | Новое имя | Файл |
+|---|---|---|
+| `is_nontrivial_zero` (предикат) | `in_strip_cauchy` | `ZetaZeros.v` |
+| `RH_zeros_iff_process` | `strip_on_line_iff_re_to_half` | `RH_Statement.v` |
+| `RH_process_implies_fixed` | `strip_re_to_half_implies_self_reflect` | `RH_Statement.v`, `ApproximateZeros.v` |
+| `RH_fixed_implies_process` | `strip_self_reflect_implies_re_to_half` | `RH_Statement.v` |
+| `RH_all_equivalent` | `strip_forms_equivalent` | `RH_Statement.v` |
+| `RH_conj_on_line` | `strip_on_line_conj_on_line` | `RH_Statement.v` |
+| `RH_re_cauchy` | `strip_on_line_re_cauchy` | `RH_Statement.v` |
+| `RH_deviation_bound` | `strip_on_line_deviation_bound` | `RH_Statement.v` |
+| `RH_zeros_implies_process` | `strip_on_line_implies_re_to_half` | `ApproximateZeros.v` |
+| `RH_fixed_implies_zeros` | `strip_self_reflect_implies_on_line` | `ApproximateZeros.v` |
+| `RH_three_equiv` | `strip_three_forms_equiv` | `ApproximateZeros.v` |
+| `RH_zeros_on_line` | `strip_on_line_pointwise` | `ContractionZeros.v` |
+| `RH_zero_near_reflect` | `strip_on_line_near_reflect` | `ContractionZeros.v` |
+| `RH_critical_strip_symmetric` | `strip_on_line_symmetric` | `ContractionZeros.v` |
+| `RH_iff_reflect_equiv` | `strip_on_line_iff_reflect_equiv` | `FunctionalEquation.v` |
+| `RH_quadruple_collapses` | `strip_on_line_quadruple_collapses` | `FunctionalEquation.v` |
+| `rh_implies_pnt_optimal` | `strip_sigma_half_implies_pnt_optimal` | `ExplicitFormula.v` |
+| `face1_is_rh` | `face1_is_strip_sigma_half` | `RH_Phase2_Synthesis.v` |
+| `rh_three_faces` | `three_faces_combined` | `RH_Phase2_Synthesis.v` |
+| `rh_phase2_complete` | `zeta_phase2_complete` | `RH_Phase2_Synthesis.v` |
+| `rh_implies_no_deviation` | `strip_beta_half_implies_no_deviation` | `ZeroCountingProcess.v` |
+
+Имена правились также там, где они употреблены: `ZeroStructure.v`, `RH_Forms.v`,
+`RH_ModelStatementsRefuted.v`, комментарии `foundation/HeavyWallAudit.v`; в `CLAUDE.md` (раздел «History») к
+двум именам добавлено «until 2026-12-04 …». Формулировки и доказательства не менялись. Сборка вне дерева:
+2134 из 2135 (не собирается только чужой `src/algebra/GaloisBridgeQuinticS5.v`); общая таблица допущений
+`pa-all.tsv` пересчитана и сличена с прежней (`_p13step1\pa-diff.cjs`): 43 699 строк до и после, исчезнувших
+и новых объявлений нет, цена не изменилась ни у одного; 22 строки несут новые имена (все замкнуты).
+
+**40-а, 37-а, 39-а — правки страниц внесены** (живая папка сайта и копия в репозитории; журнал «было — стало»
+— `правки-часть-XIII/журнал-правок-страниц.md`): 19 правок в трёх главах — 16 одобренных автором (7-А … 7-Н,
+4-А, 4-Б, 5-А; вопрос 37 — вариант «а») и три чисто именные замены как следствие 38-а (7-О:
+`rh_phase2_complete` → `zeta_phase2_complete`; 4-В: `RH_iff_reflect_equiv` →
+`strip_on_line_iff_reflect_equiv`; 5-Б: `is_nontrivial_zero` → `in_strip_cauchy`; прежнее имя названо в
+скобках «до декабря 2026 года — …»). В одобренных текстах после 38-а стоят окончательные имена: в 7-Б и 7-Л —
+`in_strip_cauchy`, в 5-А — `strip_beta_half_implies_no_deviation`; в сноску 1 главы XIII.7 добавлена одна
+справка о прежнем имени (`strip_forms_equivalent`, до декабря 2026 года — `RH_all_equivalent`). Строка Части
+XIII на странице «Формализация» и её источник `site/quartz/tools/highlights-vitrina.md` (и его копия в папке
+сайта): новая цена и имя `strip_on_line_iff_reflect_equiv` в последнем столбце; счётчик «692 Qed» не тронут.
+Сайт не выкладывался.
+
+**Ведомости и база.** Описания ведомостей глав 13.4, 13.5, 13.7 переведены на новый текст страниц
+(сценарий `tos-audit-build\_p13step1\spec-step1-pages.cjs`, повторяемый): 17 записей мест 7.1, 7.6, 4.3,
+5.5 получили вердикт «сходится»; прежние имена, названные на страницах как исторические, — 13 записей
+`external`. Сторож: записей 7231; расхождений с компилятором 0; потерянных цитат 0; записей с вердиктом,
+отличным от «сходится», — 134 (было 151); 20 записей прежней партии с изменившимся файлом — те же, что до
+шага. База файлов: имена синхронизированы в десяти карточках слоя `zeta` с датированным примечанием
+(`db-p13-step1b.cjs`); слова карточек и оценки не менялись.
+
+**Шаг 1 закрыт 04.12.2026.** Вопрос автору, поставленный при закрытии (41): две страницы Части XX
+(`20 Заключительный синтез/04 Построить или назвать.md`, сноска 6; `05 Карта Тома II всё — процесс.md`,
+сноска 2) называют `RH_critical_strip_symmetric` — имени больше нет; страницы не правились.
+
 ### Вне главы (не правилось; к закрытию Части)
 
 - На тех же страницах места шагов 2, 7, 8 (формула отражения, «тиски» и «стена», цена ярусов по шапкам) не
@@ -194,7 +258,16 @@ XIII.5 — 1), вариант `…-в-б.txt` (17 правок; вопрос 37,
 - Английские страницы глав 13.4, 13.5, 13.7 и `Formalization.md`, главы LaTeX XIII-04 и XIII-07 называют
   прежние имена — отдельное решение.
 - Шапки существующих файлов (`ExplicitFormula.v`: «Rules: RH ⟺ best PNT error» и другие) — развилка 6, шаг 8.
-- `face1_is_rh : strip_sigma_is_half <-> strip_sigma_is_half` — утверждение вида «P равносильно P» (к шагу 7).
+- `face1_is_strip_sigma_half : strip_sigma_is_half <-> strip_sigma_is_half` (до 04.12.2026 — `face1_is_rh`) —
+  утверждение вида «P равносильно P» (к шагу 7).
+- Имена, которых вопрос 38 не касался и которые оставлены: спутники предиката (`nontrivial_zero_cauchy`,
+  `conj_zero_nontrivial`, `trivial_zero_not_nontrivial`, `reflect_zero_nontrivial`,
+  `quadruple_all_nontrivial`) и определения и леммы с «rh» в имени, где посылки-гипотезы нет
+  (`rh_gap`, `rh_gap_approaches_half`, `rh_face2_pnt_error`, `rh_face3_prime_uniformity`,
+  `rh_phase1_complete`, `conditional_rh`, `conditional_rh_proved`, `rh_grand_summary`, `tos_rh_verified`,
+  `RH_epsilon`, `rh_check`, `rh_decidable`, `rh_theorem`, `rh_open` и другие — всего около сорока имён в
+  `src/zeta`). К шагам 7–8, по слову автора.
+- Страницы Части XX (главы 20.4 и 20.5) называют `RH_critical_strip_symmetric` — вопрос 41.
 - Сторож показывает 20 записей прежней партии `sverka-2026-11-12`, у которых файл `.v` изменился после
   проверки (`ShrinkingIntervals_ERR.v`, `IVT_ERR.v` и другие): это след правки шапок в коммите `7c36fcb`
   (только комментарии), к шагу не относится; записи обновятся при закрытии Части.

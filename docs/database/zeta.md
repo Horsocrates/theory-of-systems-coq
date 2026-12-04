@@ -10,26 +10,26 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Approximate zeros over Q: RH as a three-way equivalence**
 
-- **Topic.** is_approx_zero of partial zeta, an approx-zero tree (decidable, monotone, thin), margins decreasing, and RH_three_equiv (zeros <-> process <-> fixed-point).
+- **Topic.** is_approx_zero of partial zeta, an approx-zero tree (decidable, monotone, thin), margins decreasing, and strip_three_forms_equiv (zeros <-> process <-> fixed-point).
 - **Role.** Zeta/RH (epsilon framing). Self-contained. Book Part XIII.
 - **Counts.** Qed 34 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ частичные суммы дзеты; приближённые нули. _Roles:_ RH как тройная эквивалентность (нули/процесс/неподвижная точка). _Rules:_ approx_zero_tree decidable/monotone; RH_three_equiv. _P4:_ RH переформулирована как РАЗРЕШИМОЕ дерево приближённых нулей + тройная эквивалентность (вена C/E); margins убывают как процесс.
-- **Classical counterpart.** Approximate zeros of partial zeta sums and an epsilon-RH are an analytic-number-theory device; NEW is only the P4 framing: RH recast as a THREE-WAY equivalence (zeros / process / fixed-point), RH_three_equiv, axiom-free.
+- **E/R/R.** _Elements:_ частичные суммы дзеты; приближённые нули. _Roles:_ RH как тройная эквивалентность (нули/процесс/неподвижная точка). _Rules:_ approx_zero_tree decidable/monotone; strip_three_forms_equiv. _P4:_ RH переформулирована как РАЗРЕШИМОЕ дерево приближённых нулей + тройная эквивалентность (вена C/E); margins убывают как процесс.
+- **Classical counterpart.** Approximate zeros of partial zeta sums and an epsilon-RH are an analytic-number-theory device; NEW is only the P4 framing: RH recast as a THREE-WAY equivalence (zeros / process / fixed-point), strip_three_forms_equiv, axiom-free.
 - **Tags.** zeta, RH, three-equivalence, fixed-point, new-framing
 
 **Lemmas (1):**
 
 | name | kind | role |
 |---|---|---|
-| `is_approx_zero approx_zero_tree_decidable RH_epsilon RH_three_equiv margin_decreasing/vanishes zeta_partial_positive integer_zeta_not_zero` | Definition/Lemma | приближённые нули, дерево, RH-эквивалентность |
+| `is_approx_zero approx_zero_tree_decidable RH_epsilon strip_three_forms_equiv margin_decreasing/vanishes zeta_partial_positive integer_zeta_not_zero` | Definition/Lemma | приближённые нули, дерево, RH-эквивалентность |
 
 **Key lemmas (deep):**
 
-- **`RH_three_equiv`** - RH переформулирована как ТРОЙНАЯ эквивалентность: нули-на-линии ⟺ процесс ⟺ неподвижная точка отражения. Не доказательство RH, а её переобрамление как разрешимого/процессного вопроса (вена C/E). Margins убывают как процесс. _(RH, three-equivalence, fixed-point, P4)_
+- **`strip_three_forms_equiv`** - RH переформулирована как ТРОЙНАЯ эквивалентность: нули-на-линии ⟺ процесс ⟺ неподвижная точка отражения. Не доказательство RH, а её переобрамление как разрешимого/процессного вопроса (вена C/E). Margins убывают как процесс. _(RH, three-equivalence, fixed-point, P4)_
 
 **Uniqueness - score 3 (new-framing).** RH как тройная эквивалентность (нули/процесс/неподвижная точка) + разрешимое дерево приближённых нулей, аксиомо-свободно.
-> _Caveat:_ НЕ доказательство RH; переобрамление как процессный/неподвижно-точечный вопрос. RH остаётся open.
+> _Caveat:_ НЕ доказательство RH; переобрамление как процессный/неподвижно-точечный вопрос. RH остаётся open. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — RH_three_equiv → strip_three_forms_equiv. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -119,7 +119,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Contraction & zeros: reflection is an isometry, NOT a contraction (the sharp RH obstruction)**
 
 - **Topic.** A Euclidean critical metric, reflect_isometry and reflect_not_contraction_euclidean, a weighted distance, a corrected reflect-iterate moving toward Re=1/2, and the critical line minimizing reflect-distance.
-- **Role.** Zeta/RH FLAGSHIP (vein C/E sharp observation). Book Part XIII flagship. Self-contained. June 2026: with the upstream FE axiom eliminated, reflect_zero_nontrivial / RH_critical_strip_symmetric are Closed under the global context (verified).
+- **Role.** Zeta/RH FLAGSHIP (vein C/E sharp observation). Book Part XIII flagship. Self-contained. June 2026: with the upstream FE axiom eliminated, reflect_zero_nontrivial / strip_on_line_symmetric are Closed under the global context (verified).
 - **Counts.** Qed 43 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ критическая метрика; отражение reflect (s↦1−s). _Roles:_ отражение как ИЗОМЕТРИЯ (не сжатие); критическая линия как ось симметрии. _Rules:_ reflect_isometry; reflect_not_contraction_euclidean; critical_line_minimizes_reflect_dist. _P4:_ ★ отражение — ИЗОМЕТРИЯ, НЕ сжатие ⟹ RH НЕ наивная задача неподвижной точки/Банаха; критическая линия минимизирует reflect-расстояние.
@@ -138,7 +138,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **`critical_line_minimizes_reflect_dist`** - Критическая линия Re=1/2 минимизирует расстояние до отражения (ось симметрии функционального уравнения) над Q. Объясняет, ПОЧЕМУ Re=1/2 особая — но изометрия (не сжатие) не даёт доказательства RH. _(critical-line, reflection, minimum)_
 
 **Uniqueness - score 3 (synthesis+observation).** Резкое наблюдение: отражение функц. уравнения — ИЗОМЕТРИЯ, НЕ сжатие ⟹ RH не наивная банахова задача неподвижной точки; критическая линия минимизирует reflect-расстояние. Честная граница процессного подхода.
-> _Caveat:_ НЕ доказательство RH; ценность — точное наблюдение, почему процессный/неподвижно-точечный подход НЕ замыкает RH (изометрия). Флагман Части XIII.
+> _Caveat:_ НЕ доказательство RH; ценность — точное наблюдение, почему процессный/неподвижно-точечный подход НЕ замыкает RH (изометрия). Флагман Части XIII. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — RH_critical_strip_symmetric → strip_on_line_symmetric. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -231,7 +231,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Role.** Zeta/RH (explicit formula). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ вклады нулей; ошибка ТРПЧ. _Roles:_ RH как критическая-линия-оптимальность. _Rules:_ rh_better_than_dvp; rh_implies_pnt_optimal; critical_line_optimal. _P4:_ RH ⟺ оптимальная ошибка ТРПЧ (критическая линия); explicit_formula_axiom_check — честный статус.
+- **E/R/R.** _Elements:_ вклады нулей; ошибка ТРПЧ. _Roles:_ RH как критическая-линия-оптимальность. _Rules:_ rh_better_than_dvp; strip_sigma_half_implies_pnt_optimal; critical_line_optimal. _P4:_ RH ⟺ оптимальная ошибка ТРПЧ (критическая линия); explicit_formula_axiom_check — честный статус.
 - **Classical counterpart.** The explicit formula linking zeros to the PNT error, and that RH gives the optimal (sqrt) error, is classical; NEW is only the framing: RH = critical-line-optimal, with an axiom_check showing the formula's status.
 - **Tags.** zeta, explicit-formula, RH, PNT, new-framing
 
@@ -239,14 +239,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `zero_contribution rh_contribution pnt_rh_error dvp_pnt_error rh_better_than_dvp rh_implies_pnt_optimal critical_line_optimal explicit_formula_axiom_check` | Definition/Lemma | вклады нулей, RH=оптимальная ошибка June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `zero_contribution rh_contribution pnt_rh_error dvp_pnt_error rh_better_than_dvp strip_sigma_half_implies_pnt_optimal critical_line_optimal explicit_formula_axiom_check` | Definition/Lemma | вклады нулей, RH=оптимальная ошибка June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 
 **Key lemmas (deep):**
 
-- **`rh_implies_pnt_optimal`** - RH ⟹ оптимальная (√x) ошибка ТРПЧ, и оптимальность ⟹ нули на половинной линии — переобрамление RH как критической-линии-оптимальности над Q. Не доказательство, а эквивалентная формулировка. _(explicit-formula, RH, PNT-optimal)_
+- **`strip_sigma_half_implies_pnt_optimal`** - RH ⟹ оптимальная (√x) ошибка ТРПЧ, и оптимальность ⟹ нули на половинной линии — переобрамление RH как критической-линии-оптимальности над Q. Не доказательство, а эквивалентная формулировка. _(explicit-formula, RH, PNT-optimal)_
 
 **Uniqueness - score 2 (new-framing).** Явная формула над Q: RH ⟺ оптимальная ошибка ТРПЧ (критическая линия), RH лучше de-la-Vallee-Poussin.
-> _Caveat:_ Связь нули↔ошибка ТРПЧ классична; ново — Q-формулировка эквивалентности, не доказательство RH.
+> _Caveat:_ Связь нули↔ошибка ТРПЧ классична; ново — Q-формулировка эквивалентности, не доказательство RH. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — rh_implies_pnt_optimal → strip_sigma_half_implies_pnt_optimal. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -255,11 +255,11 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Functional equation over Q: reflection involution, zero quadruple (axiom eliminated 06.2026)**
 
 - **Topic.** The reflection s -> 1-s (involutive), reflect on zeros, RH iff reflect-equiv, the zero quadruple {rho, 1-rho, conj} collapsing on the critical line — FE structure a 2-line Lemma since June 2026 (was the branch's one axiom).
-- **Role.** Zeta/RH (functional equation). 0 axioms since June 2026: functional_equation_structure is a 2-line Lemma (is_nontrivial_zero = Cauchy + strip, both reflection-stable); the analytic FE stays in prose. Self-contained otherwise.
+- **Role.** Zeta/RH (functional equation). 0 axioms since June 2026: functional_equation_structure is a 2-line Lemma (in_strip_cauchy = Cauchy + strip, both reflection-stable); the analytic FE stays in prose. Self-contained otherwise.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ отражение reflect (s↦1−s); нули. _Roles:_ функциональное уравнение как роль симметрии; четвёрка нулей. _Rules:_ reflect_involutive; RH_iff_reflect_equiv; RH_quadruple_collapses. _P4:_ ★ functional_equation_structure — ЛЕММА с June 2026 (is_nontrivial_zero = Коши∧полоса, оба отражательно-устойчивы; аналитическое ФУ о занулении — в прозе); четвёрка нулей коллапсирует на критической линии.
-- **Classical counterpart.** The Riemann functional equation pairing a nontrivial zero rho with 1-rho (and the reflection involution) is classical; the structure WAS an axiom until June 2026; now a 2-line LEMMA — is_nontrivial_zero is formally Cauchy + critical strip (no vanishing condition), both conjuncts reflection-stable; the ANALYTIC FE (about actual zeta vanishing) stays unformalized in prose; NEW: only the P4 reading (zero quadruple collapses on the critical line).
+- **E/R/R.** _Elements:_ отражение reflect (s↦1−s); нули. _Roles:_ функциональное уравнение как роль симметрии; четвёрка нулей. _Rules:_ reflect_involutive; strip_on_line_iff_reflect_equiv; strip_on_line_quadruple_collapses. _P4:_ ★ functional_equation_structure — ЛЕММА с June 2026 (in_strip_cauchy = Коши∧полоса, оба отражательно-устойчивы; аналитическое ФУ о занулении — в прозе); четвёрка нулей коллапсирует на критической линии.
+- **Classical counterpart.** The Riemann functional equation pairing a nontrivial zero rho with 1-rho (and the reflection involution) is classical; the structure WAS an axiom until June 2026; now a 2-line LEMMA — in_strip_cauchy is formally Cauchy + critical strip (no vanishing condition), both conjuncts reflection-stable; the ANALYTIC FE (about actual zeta vanishing) stays unformalized in prose; NEW: only the P4 reading (zero quadruple collapses on the critical line).
 - **Tags.** zeta, functional-equation, reflection, axiom, new-framing
 - **Notes.** June 2026: axiom ELIMINATED — functional_equation_structure is a 2-line Lemma (Cauchy+strip both reflection-stable; the NAME promised the analytic FE, the statement was free). Print Assumptions of the reflection layer: Closed under the global context. axioms=0.
 
@@ -267,14 +267,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `reflect reflect_involutive reflect_re/im on_critical_line_reflect_re RH_iff_reflect_equiv zero_quadruple quadruple_all_nontrivial RH_quadruple_collapses reflect_conj_commute` | Definition/Lemma | ★ отражение, RH⟺reflect-equiv, четвёрка нулей |
+| `reflect reflect_involutive reflect_re/im on_critical_line_reflect_re strip_on_line_iff_reflect_equiv zero_quadruple quadruple_all_nontrivial strip_on_line_quadruple_collapses reflect_conj_commute` | Definition/Lemma | ★ отражение, RH⟺reflect-equiv, четвёрка нулей |
 
 **Key lemmas (deep):**
 
-- **`RH_quadruple_collapses`** - Нетривиальный ноль порождает четвёрку {ρ, 1−ρ, conj ρ, ...}, коллапсирующую в пару на критической линии (RH) над Q. Структура FE ДОКАЗАНА (June 2026, 2 строки): формальное определение нуля не содержит зануления, оба конъюнкта отражательно-устойчивы — имя аксиомы обещало больше, чем говорило утверждение; аналитическое ФУ честно в прозе. _(functional-equation, reflection, quadruple, axiom)_
+- **`strip_on_line_quadruple_collapses`** - Нетривиальный ноль порождает четвёрку {ρ, 1−ρ, conj ρ, ...}, коллапсирующую в пару на критической линии (RH) над Q. Структура FE ДОКАЗАНА (June 2026, 2 строки): формальное определение нуля не содержит зануления, оба конъюнкта отражательно-устойчивы — имя аксиомы обещало больше, чем говорило утверждение; аналитическое ФУ честно в прозе. _(functional-equation, reflection, quadruple, axiom)_
 
 **Uniqueness - score 2 (new-framing).** Функциональное уравнение над Q: отражение-инволюция, RH⟺reflect-equiv, коллапс четвёрки нулей на критической линии.
-> _Caveat:_ ★ 0 аксиом с 2026-06-10: бывшая аксиома = 2-строчная лемма (over-branding имени вскрыт: is_nontrivial_zero формально без зануления); аналитическое ФУ Римана неформализовано — в прозе. НЕ доказательство RH.
+> _Caveat:_ ★ 0 аксиом с 2026-06-10: бывшая аксиома = 2-строчная лемма (over-branding имени вскрыт: in_strip_cauchy формально без зануления); аналитическое ФУ Римана неформализовано — в прозе. НЕ доказательство RH. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — is_nontrivial_zero → in_strip_cauchy; RH_iff_reflect_equiv → strip_on_line_iff_reflect_equiv; RH_quadruple_collapses → strip_on_line_quadruple_collapses. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -564,14 +564,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `rh_three_faces unconditional_zero_free_re1 unconditional_squeeze unconditional_mertens unconditional_log_zeta_nonneg the_wall wall_holds wall_breaker rh_phase2_complete` | Definition/Lemma | ★ три грани, безусловное, стена June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `three_faces_combined unconditional_zero_free_re1 unconditional_squeeze unconditional_mertens unconditional_log_zeta_nonneg the_wall wall_holds wall_breaker zeta_phase2_complete` | Definition/Lemma | ★ три грани, безусловное, стена June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 
 **Key lemmas (deep):**
 
 - **`the_wall`** - ★ Явно назван the_wall — остаток RH за безусловными результатами (zero-free Re=1, Мертенс, log-zeta нонотр.). Честное разделение: что доказано безусловно vs где стена. Три грани RH (ошибка ТРПЧ/критич. значение/симметрия). _(RH, unconditional, wall, honest)_
 
 **Uniqueness - score 2 (new-framing).** Фаза-2 над Q: безусловные результаты (zero-free Re=1, Мертенс, log-zeta≥0) отделены от the_wall (RH-остаток); три грани RH.
-> _Caveat:_ Не доказательство RH; честное разделение безусловное/стена.
+> _Caveat:_ Не доказательство RH; честное разделение безусловное/стена. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — rh_three_faces → three_faces_combined; rh_phase2_complete → zeta_phase2_complete. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -579,26 +579,26 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **RH statement over Q: zeros <-> process <-> fixed-point**
 
-- **Topic.** strip_processes_on_line / strip_processes_re_to_half / strip_processes_re_self_reflect, their equivalences (RH_all_equivalent), conjugate on the line, Re-Cauchy, the deviation bound, critical strip width.
+- **Topic.** strip_processes_on_line / strip_processes_re_to_half / strip_processes_re_self_reflect, their equivalences (strip_forms_equivalent), conjugate on the line, Re-Cauchy, the deviation bound, critical strip width.
 - **Role.** Zeta/RH (the statement, P4 form). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ формулировки RH (нули/процесс/неподвижная точка). _Roles:_ RH как тройная эквивалентность. _Rules:_ RH_zeros_iff_process; RH_process_implies_fixed; RH_all_equivalent. _P4:_ ★ RH переформулирована как нули⟺процесс⟺неподвижная точка (RH_all_equivalent), аксиомо-свободно — вена C/E.
-- **Classical counterpart.** The Riemann Hypothesis statement (all nontrivial zeros on Re=1/2) is classical; NEW is only the P4 reformulation: RH as the equivalence zeros <-> process <-> fixed-point (RH_all_equivalent), axiom-free.
+- **E/R/R.** _Elements:_ формулировки RH (нули/процесс/неподвижная точка). _Roles:_ RH как тройная эквивалентность. _Rules:_ strip_on_line_iff_re_to_half; strip_re_to_half_implies_self_reflect; strip_forms_equivalent. _P4:_ ★ RH переформулирована как нули⟺процесс⟺неподвижная точка (strip_forms_equivalent), аксиомо-свободно — вена C/E.
+- **Classical counterpart.** The Riemann Hypothesis statement (all nontrivial zeros on Re=1/2) is classical; NEW is only the P4 reformulation: RH as the equivalence zeros <-> process <-> fixed-point (strip_forms_equivalent), axiom-free.
 - **Tags.** zeta, RH, three-equivalence, fixed-point, new-framing
 
 **Lemmas (1):**
 
 | name | kind | role |
 |---|---|---|
-| `strip_processes_on_line strip_processes_re_to_half strip_processes_re_self_reflect RH_zeros_iff_process RH_process_implies_fixed RH_fixed_implies_process RH_all_equivalent RH_conj_on_line RH_re_cauchy RH_deviation_bound` | Definition/Lemma | ★ три формулировки RH и их эквивалентность |
+| `strip_processes_on_line strip_processes_re_to_half strip_processes_re_self_reflect strip_on_line_iff_re_to_half strip_re_to_half_implies_self_reflect strip_self_reflect_implies_re_to_half strip_forms_equivalent strip_on_line_conj_on_line strip_on_line_re_cauchy strip_on_line_deviation_bound` | Definition/Lemma | ★ три формулировки RH и их эквивалентность |
 
 **Key lemmas (deep):**
 
-- **`RH_all_equivalent`** - ★ RH переформулирована как ТРОЙНАЯ эквивалентность: нули-на-линии ⟺ процесс-свойство ⟺ неподвижная-точка-отражения, аксиомо-свободно над Q. Книжный флагман Части XIII: RH как процессный/неподвижно-точечный вопрос (вена C/E). НЕ доказательство — переобрамление. _(RH, three-equivalence, fixed-point, flagship)_
+- **`strip_forms_equivalent`** - ★ RH переформулирована как ТРОЙНАЯ эквивалентность: нули-на-линии ⟺ процесс-свойство ⟺ неподвижная-точка-отражения, аксиомо-свободно над Q. Книжный флагман Части XIII: RH как процессный/неподвижно-точечный вопрос (вена C/E). НЕ доказательство — переобрамление. _(RH, three-equivalence, fixed-point, flagship)_
 
-**Uniqueness - score 3 (new-framing).** RH как тройная эквивалентность нули⟺процесс⟺неподвижная точка (RH_all_equivalent), аксиомо-свободно — книжный флагман Части XIII.
-> _Caveat:_ НЕ доказательство RH; переобрамление формулировки как процессного/неподвижно-точечного вопроса (с честной границей в ContractionZeros: отражение — изометрия не сжатие). [04.12.2026, Часть XIII, шаг 1: определения переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect. Постановкой гипотезы Римана они не являются: предикат is_nontrivial_zero условия на дзету не содержит, и каждое из трёх утверждений опровергнуто без допущений в zeta/RH_Forms.v (strip_processes_on_line_false и два других); формы для произвольного предиката нуля и их эквивалентность — там же (RH_forms_equivalent). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.]
+**Uniqueness - score 3 (new-framing).** RH как тройная эквивалентность нули⟺процесс⟺неподвижная точка (strip_forms_equivalent), аксиомо-свободно — книжный флагман Части XIII.
+> _Caveat:_ НЕ доказательство RH; переобрамление формулировки как процессного/неподвижно-точечного вопроса (с честной границей в ContractionZeros: отражение — изометрия не сжатие). [04.12.2026, Часть XIII, шаг 1: определения переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect. Постановкой гипотезы Римана они не являются: предикат in_strip_cauchy условия на дзету не содержит, и каждое из трёх утверждений опровергнуто без допущений в zeta/RH_Forms.v (strip_processes_on_line_false и два других); формы для произвольного предиката нуля и их эквивалентность — там же (RH_forms_equivalent). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.] [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — is_nontrivial_zero → in_strip_cauchy; RH_zeros_iff_process → strip_on_line_iff_re_to_half; RH_process_implies_fixed → strip_re_to_half_implies_self_reflect; RH_fixed_implies_process → strip_self_reflect_implies_re_to_half; RH_all_equivalent → strip_forms_equivalent; RH_conj_on_line → strip_on_line_conj_on_line; RH_re_cauchy → strip_on_line_re_cauchy; RH_deviation_bound → strip_on_line_deviation_bound. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -672,14 +672,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `zero_count_bound zero_count_asymptotic density_exponent zero_pair_re pair_average_half pair_involution strip_beta_is_half rh_implies_no_deviation zero_count_process zero_count_computable` | Definition/Lemma | ★ счёт нулей-процесс, RH=нулевая дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `zero_count_bound zero_count_asymptotic density_exponent zero_pair_re pair_average_half pair_involution strip_beta_is_half strip_beta_half_implies_no_deviation zero_count_process zero_count_computable` | Definition/Lemma | ★ счёт нулей-процесс, RH=нулевая дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 
 **Key lemmas (deep):**
 
 - **`strip_beta_is_half`** - RH переформулирована как НУЛЕВАЯ ДИСПЕРСИЯ: пары нулей {ρ, 1−ρ} усредняются к Re=1/2, и RH ⟺ отклонение каждой пары = 0 (нулевая дисперсия). P4: счёт нулей как процесс, RH как статистическое нулевое-отклонение над Q. Не доказательство. _(RH, zero-variance, zero-counting, P4)_
 
 **Uniqueness - score 2 (new-framing).** Счёт нулей как процесс над Q; RH ⟺ нулевая дисперсия отклонения пар нулей от 1/2 (strip_beta_is_half).
-> _Caveat:_ Счёт нулей и пары классичны; ново — RH как нулевая-дисперсия процессная формулировка, не доказательство. [04.12.2026, Часть XIII, шаг 1: определение переименовано по смыслу (решение автора 36-б): rh_zero_variance → strip_beta_is_half. Оно читается «всякое рациональное число между 0 и 1 равно 1/2», о нулях дзеты не говорит и опровергнуто без допущений (strip_beta_is_half_false, zeta/RH_ModelStatementsRefuted.v). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.]
+> _Caveat:_ Счёт нулей и пары классичны; ново — RH как нулевая-дисперсия процессная формулировка, не доказательство. [04.12.2026, Часть XIII, шаг 1: определение переименовано по смыслу (решение автора 36-б): rh_zero_variance → strip_beta_is_half. Оно читается «всякое рациональное число между 0 и 1 равно 1/2», о нулях дзеты не говорит и опровергнуто без допущений (strip_beta_is_half_false, zeta/RH_ModelStatementsRefuted.v). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.] [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — rh_implies_no_deviation → strip_beta_half_implies_no_deviation. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -799,7 +799,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Role.** Zeta/RH (zeros as Cauchy-complex). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ комплексные Коши-числа; нули. _Roles:_ нули как Cauchy-комплексные; критическая полоса/линия. _Rules:_ is_nontrivial_zero; on_critical_line; conj_zero_involutive. _P4:_ нули как Cauchy-комплексные процессы над Q (Element); сопряжённый ноль — инволюция.
+- **E/R/R.** _Elements:_ комплексные Коши-числа; нули. _Roles:_ нули как Cauchy-комплексные; критическая полоса/линия. _Rules:_ in_strip_cauchy; on_critical_line; conj_zero_involutive. _P4:_ нули как Cauchy-комплексные процессы над Q (Element); сопряжённый ноль — инволюция.
 - **Classical counterpart.** Nontrivial/trivial zeros, the critical strip/line, and conjugate symmetry over Cauchy-complex numbers are classical; NEW is only the constructive Q form: zeros as Cauchy-complex with decidable critical-strip/line predicates.
 - **Tags.** zeta, zeros, cauchy-complex, exposition
 
@@ -807,14 +807,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `CauchyComplex is_cauchy_complex is_nontrivial_zero on_critical_line trivial_zero conj_zero conj_zero_involutive trivial_zero_real` | Definition/Lemma | Cauchy-комплексные нули, полоса/линия |
+| `CauchyComplex is_cauchy_complex in_strip_cauchy on_critical_line trivial_zero conj_zero conj_zero_involutive trivial_zero_real` | Definition/Lemma | Cauchy-комплексные нули, полоса/линия |
 
 **Key lemmas (deep):**
 
 - **`conj_zero_involutive`** - Сопряжение нулей дзеты инволютивно над Cauchy-комплексными Q-числами; нетривиальные/тривиальные нули, критическая полоса/линия определены конструктивно. Element-сторона: нули как Cauchy-комплексные процессы. _(zeta-zeros, cauchy-complex, conjugate)_
 
 **Uniqueness - score 1 (exposition).** Нули дзеты как Cauchy-комплексные над Q (критическая полоса/линия, сопряжение инволютивно).
-> _Caveat:_ Структура нулей классична; ценность — конструктивная Cauchy-комплексная Q-форма.
+> _Caveat:_ Структура нулей классична; ценность — конструктивная Cauchy-комплексная Q-форма. [04.12.2026, Часть XIII, решение автора 38-а: предикат переименован по смыслу — is_nontrivial_zero → in_strip_cauchy: он описывает процесс Коши полосы и условия на дзету не содержит (см. RH_Forms.v). Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -822,7 +822,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Three forms of the Riemann Hypothesis for an arbitrary predicate of zero: equivalent for every predicate; at the strip predicate (Cauchy process inside the strip, no condition on zeta) the form is false, 0 axioms**
 
-- **Topic.** For a predicate is_zero on processes nat -> TComplex: RH_zeros_of (every zero is on the critical line), RH_process_of (re converges to 1/2), RH_fixed_of (re converges to its own reflection 1 - re). RH_forms_equivalent: the three are equivalent for every predicate. The strip predicate is_nontrivial_zero holds for every constant of the open strip (strip_constant_in_predicate); a constant is on the line exactly when its real part is 1/2 (constant_on_line_iff); hence the form at the strip predicate is false (formal_predicate_is_not_RH). The definitions of RH_Statement.v, renamed strip_processes_on_line / _re_to_half / _re_self_reflect (before 2026-12-04: RH_zeros, RH_process, RH_fixed), are the instances at the strip predicate and are refuted. form_alone_decides_nothing: among inhabited predicates inside the strip there is one for which the form holds and one for which it fails.
+- **Topic.** For a predicate is_zero on processes nat -> TComplex: RH_zeros_of (every zero is on the critical line), RH_process_of (re converges to 1/2), RH_fixed_of (re converges to its own reflection 1 - re). RH_forms_equivalent: the three are equivalent for every predicate. The strip predicate in_strip_cauchy holds for every constant of the open strip (strip_constant_in_predicate); a constant is on the line exactly when its real part is 1/2 (constant_on_line_iff); hence the form at the strip predicate is false (formal_predicate_is_not_RH). The definitions of RH_Statement.v, renamed strip_processes_on_line / _re_to_half / _re_self_reflect (before 2026-12-04: RH_zeros, RH_process, RH_fixed), are the instances at the strip predicate and are refuted. form_alone_decides_nothing: among inhabited predicates inside the strip there is one for which the form holds and one for which it fails.
 - **Role.** Audit of the tome «Математика», Part XIII, step 1 (2026-12-04). Replaces the reading of RH_Statement.v as "the statement of RH": the forms are kept, the place of the content is named (the predicate of zero), the boundary is proved. The Riemann Hypothesis itself is the line form at the predicate "zeta vanishes at the limit of rho" — a horizon (zeta at complex argument inside the strip is needed).
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith; CauchyReal.v; stdlib/TComplex.v; zeta/ZetaZeros.v; zeta/RH_Statement.v
@@ -845,7 +845,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `off_line_zero_refutes` | Theorem | один нуль вне прямой опровергает форму нулей |
 | `RH_zeros_of_antitone` | Theorem | более широкий предикат нуля даёт более сильное утверждение |
 | `RH_zeros_of_ext` | Theorem | предикаты с одними и теми же членами дают одно утверждение |
-| `strip_constant_in_predicate` | Lemma | ★ предикату полосы is_nontrivial_zero удовлетворяет всякая постоянная открытой полосы |
+| `strip_constant_in_predicate` | Lemma | ★ предикату полосы in_strip_cauchy удовлетворяет всякая постоянная открытой полосы |
 | `constant_on_line_iff` | Lemma | постоянная лежит на критической прямой в точности при вещественной части 1/2 |
 | `quarter` | Definition | свидетель: постоянный процесс 1/4 |
 | `quarter_in_strip_predicate` | Lemma | постоянная 1/4 удовлетворяет предикату полосы |
@@ -875,7 +875,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **`form_alone_decides_nothing`** - Истинность формы несёт предикат нуля: среди непустых предикатов внутри полосы есть такой, при котором форма истинна (сужение на прямую), и такой, при котором ложна (вся полоса). _(boundary, predicate-of-zero)_
 
 **Uniqueness - score 1 (exposition).** Три формы гипотезы Римана с местом для предиката нуля, их эквивалентность при всяком предикате и доказанная граница: при предикате полосы форма ложна.
-> _Caveat:_ Гипотеза Римана (1859) и равносильность её записей классические. Здесь нет ни гипотезы, ни предиката «дзета обращается в нуль»: записаны формы с местом для предиката и граница — при каком предикате форма ложна. Написано аудитором при вычитке Части XIII (шаг 1, решения автора 35-а и 36-б, 04.12.2026); все объявления без допущений по Print Assumptions.
+> _Caveat:_ Гипотеза Римана (1859) и равносильность её записей классические. Здесь нет ни гипотезы, ни предиката «дзета обращается в нуль»: записаны формы с местом для предиката и граница — при каком предикате форма ложна. Написано аудитором при вычитке Части XIII (шаг 1, решения автора 35-а и 36-б, 04.12.2026); все объявления без допущений по Print Assumptions. [04.12.2026, Часть XIII, решение автора 38-а: предикат переименован по смыслу — is_nontrivial_zero → in_strip_cauchy: он описывает процесс Коши полосы и условия на дзету не содержит (см. RH_Forms.v). Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -883,7 +883,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Four model statements of the zeta layer, formerly named as statements of RH, are refuted: "every rational of (0,1) equals 1/2" (three definitions) and "the model gap goes to zero", 0 axioms**
 
-- **Topic.** open_unit_not_all_half: the witness 1/4. strip_rational_is_half (RH_FinalAssessment.v; before 2026-12-04 the_honest_gap), strip_beta_is_half (ZeroCountingProcess.v; rh_zero_variance), strip_sigma_is_half (ExplicitFormula.v; rh_holds) are one and the same statement (three_model_statements_same) and are refuted. model_gap_to_zero (RH_Phase1_Synthesis.v; rh_requires_gap_to_zero) is refuted from rh_gap_approaches_half of the same file: the gap of the model width c/(1+|t|) approaches 1/2. pnt_optimal_holds: the conclusion of rh_implies_pnt_optimal holds without its premise.
+- **Topic.** open_unit_not_all_half: the witness 1/4. strip_rational_is_half (RH_FinalAssessment.v; before 2026-12-04 the_honest_gap), strip_beta_is_half (ZeroCountingProcess.v; rh_zero_variance), strip_sigma_is_half (ExplicitFormula.v; rh_holds) are one and the same statement (three_model_statements_same) and are refuted. model_gap_to_zero (RH_Phase1_Synthesis.v; rh_requires_gap_to_zero) is refuted from rh_gap_approaches_half of the same file: the gap of the model width c/(1+|t|) approaches 1/2. pnt_optimal_holds: the conclusion of strip_sigma_half_implies_pnt_optimal holds without its premise.
 - **Role.** Audit of the tome «Математика», Part XIII, step 1 (2026-12-04). Companion of RH_Forms.v: the definitions that pages 13.5 and 13.7 called formulations of RH are renamed by meaning and refuted as open theorems.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Lia; CauchyReal.v; zeta/PartialSumZeros.v; zeta/ZeroFreeRegion.v; zeta/ExplicitFormula.v; zeta/ZeroCountingProcess.v; zeta/RH_Phase1_Synthesis.v; zeta/RH_FinalAssessment.v
@@ -902,14 +902,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `strip_sigma_is_half_false` | Theorem | ★ опровержение определения ExplicitFormula.v (прежде rh_holds) |
 | `three_model_statements_same` | Theorem | три определения — одно и то же утверждение |
 | `model_gap_to_zero_false` | Theorem | ★ опровержение определения RH_Phase1_Synthesis.v (прежде rh_requires_gap_to_zero): зазор модели стремится к 1/2 |
-| `pnt_optimal_holds` | Theorem | pnt_optimal верно без посылки: в rh_implies_pnt_optimal посылка не используется |
+| `pnt_optimal_holds` | Theorem | pnt_optimal верно без посылки: в strip_sigma_half_implies_pnt_optimal посылка не используется |
 | `model_statements_all_false` | Theorem | сводка: ни одно из четырёх модельных утверждений не выполнено |
 
 **Key lemmas (deep):**
 
 - **`model_statements_all_false`** - Сводка четырёх опровержений. Три определения читаются «всякое рациональное число между 0 и 1 равно 1/2», четвёртое — «зазор модельной ширины c/(1+\|t\|) стремится к 0»; нулей дзеты ни в одном нет. _(refutation, model-statement)_
-- **`pnt_optimal_holds`** - Посылка теоремы rh_implies_pnt_optimal в её доказательстве не используется: заключение — сравнение двух модельных оценок — верно само. _(unused-premise)_
+- **`pnt_optimal_holds`** - Посылка теоремы strip_sigma_half_implies_pnt_optimal в её доказательстве не используется: заключение — сравнение двух модельных оценок — верно само. _(unused-premise)_
 
 **Uniqueness - score 0 (infrastructure).** Опровержения четырёх модельных утверждений; общих результатов нет.
-> _Caveat:_ Служебный файл вычитки: фиксирует, что названные определения постановкой гипотезы не являются. Написано аудитором при вычитке Части XIII (шаг 1, решения автора 35-а и 36-б, 04.12.2026); все объявления без допущений по Print Assumptions.
+> _Caveat:_ Служебный файл вычитки: фиксирует, что названные определения постановкой гипотезы не являются. Написано аудитором при вычитке Части XIII (шаг 1, решения автора 35-а и 36-б, 04.12.2026); все объявления без допущений по Print Assumptions. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — rh_implies_pnt_optimal → strip_sigma_half_implies_pnt_optimal. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
 

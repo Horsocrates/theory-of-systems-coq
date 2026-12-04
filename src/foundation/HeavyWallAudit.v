@@ -35,7 +35,7 @@
 
     UPDATE 2026-06-10: the 2 eliminable axioms WERE ELIMINATED (B_antisym -> antisymmetrization
       of Parameter B_raw, a Lemma by ring; functional_equation_structure -> a 2-line Lemma, since
-      is_nontrivial_zero is formally Cauchy + strip, both reflection-stable).  Print Assumptions
+      in_strip_cauchy is formally Cauchy + strip, both reflection-stable).  Print Assumptions
       verified: NS millennium capstones (millennium_reading2_capstone et al.,
       renamed June 2026) rest on C_B_positive (+ Parameter C_B) only; the zeta
       reflection layer is closed under the global context.  Remaining: 2 domain axioms
@@ -162,14 +162,14 @@ Qed.
         B_coeff k l m := B_raw k l m - B_raw k m l, so antisymmetry is a
         Lemma by construction (ring), not a postulate.
       functional_equation_structure (FunctionalEquation.v) — now a 2-line
-        Lemma: is_nontrivial_zero is FORMALLY Cauchy + critical strip
+        Lemma: in_strip_cauchy is FORMALLY Cauchy + critical strip
         (no vanishing condition), and both conjuncts are reflection-stable
         (reflect_zero_cauchy + reflect_zero_critical_strip).  The axiom's
         name promised the analytic FE; its statement was free.
     Verified by Print Assumptions: millennium_reading2_capstone and
     ns_galerkin_bound_chain (renamed June 2026 from millennium_complete_final /
     navier_stokes_millennium) now rest on C_B_positive (+ Parameter C_B)
-    only; reflect_zero_nontrivial and RH_critical_strip_symmetric are
+    only; reflect_zero_nontrivial and strip_on_line_symmetric are
     "Closed under the global context" (0 axioms).
     What remains: C_B_positive (harmless input) + B_coeff_bounded
     (LOAD-BEARING — NS regularity stays conditional on it). *)

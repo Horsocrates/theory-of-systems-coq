@@ -54,7 +54,7 @@ Section ZeroEncoding.
   (** The collection of encoded nontrivial zeros *)
   Definition zero_collection : BinCollection :=
     fun p => exists rho : CauchyComplex,
-      is_nontrivial_zero rho /\ bp_eq (encode rho) p.
+      in_strip_cauchy rho /\ bp_eq (encode rho) p.
 
   (** PCH DICHOTOMY: given closure, zeros are enumerable or have perfect subset *)
   Theorem zero_dichotomy :
@@ -67,7 +67,7 @@ Section ZeroEncoding.
 
   (** Empty collection is trivially enumerable (no closure needed) *)
   Lemma empty_zeros_enumerable :
-    (forall rho, ~ is_nontrivial_zero rho) ->
+    (forall rho, ~ in_strip_cauchy rho) ->
     is_enumerable zero_collection.
   Proof.
     intros Hempty.
@@ -79,8 +79,8 @@ Section ZeroEncoding.
   (** Singleton zero: all collection elements are bp_eq to encode rho0 *)
   Lemma singleton_zero_discrete :
     forall rho0 : CauchyComplex,
-      is_nontrivial_zero rho0 ->
-      (forall rho, is_nontrivial_zero rho -> cc_equiv rho rho0) ->
+      in_strip_cauchy rho0 ->
+      (forall rho, in_strip_cauchy rho -> cc_equiv rho rho0) ->
       forall p, zero_collection p ->
         bp_eq p (encode rho0).
   Proof.
@@ -94,8 +94,8 @@ Section ZeroEncoding.
   (** Singleton zero collection is enumerable *)
   Lemma singleton_enumerable :
     forall rho0 : CauchyComplex,
-      is_nontrivial_zero rho0 ->
-      (forall rho, is_nontrivial_zero rho -> cc_equiv rho rho0) ->
+      in_strip_cauchy rho0 ->
+      (forall rho, in_strip_cauchy rho -> cc_equiv rho rho0) ->
       is_enumerable zero_collection.
   Proof.
     intros rho0 Hnt0 Huniq.
@@ -108,7 +108,7 @@ Section ZeroEncoding.
 
   (** The zero collection respects the encode function *)
   Lemma zero_collection_encode : forall rho : CauchyComplex,
-    is_nontrivial_zero rho -> zero_collection (encode rho).
+    in_strip_cauchy rho -> zero_collection (encode rho).
   Proof.
     intros rho Hnt. exists rho. split.
     - exact Hnt.
@@ -117,7 +117,7 @@ Section ZeroEncoding.
 
   (** Conjugate zero is also in the collection *)
   Lemma zero_collection_conj : forall rho : CauchyComplex,
-    is_nontrivial_zero rho -> zero_collection (encode (conj_zero rho)).
+    in_strip_cauchy rho -> zero_collection (encode (conj_zero rho)).
   Proof.
     intros rho Hnt.
     apply zero_collection_encode.
@@ -155,13 +155,13 @@ Qed.
 
 (** Classification: the zero set falls into one of three classes *)
 Definition ZC_Empty_prop : Prop :=
-  forall rho, ~ is_nontrivial_zero rho.
+  forall rho, ~ in_strip_cauchy rho.
 
 Definition ZC_Discrete_prop (encode : CauchyComplex -> BinProcess) : Prop :=
-  (exists rho, is_nontrivial_zero rho) /\ is_enumerable (zero_collection encode).
+  (exists rho, in_strip_cauchy rho) /\ is_enumerable (zero_collection encode).
 
 Definition ZC_Continuum_prop (encode : CauchyComplex -> BinProcess) : Prop :=
-  (exists rho, is_nontrivial_zero rho) /\ has_perfect_subset (zero_collection encode).
+  (exists rho, in_strip_cauchy rho) /\ has_perfect_subset (zero_collection encode).
 
 (** Every closed encoding admits a three-way classification *)
 Theorem zero_classification :
@@ -172,7 +172,7 @@ Theorem zero_classification :
     ZC_Continuum_prop encode.
 Proof.
   intros encode Hclosed.
-  destruct (classic (exists rho, is_nontrivial_zero rho)) as [Hex | Hno].
+  destruct (classic (exists rho, in_strip_cauchy rho)) as [Hex | Hno].
   - destruct (process_continuum_hypothesis (zero_collection encode) Hclosed)
       as [Henum | Hperf].
     + right. left. split; assumption.
@@ -184,7 +184,7 @@ Qed.
 Lemma classify_empty :
   forall encode,
     is_closed (zero_collection encode) ->
-    (forall rho, ~ is_nontrivial_zero rho) ->
+    (forall rho, ~ in_strip_cauchy rho) ->
     ZC_Empty_prop.
 Proof.
   intros encode Hclosed Hempty. exact Hempty.

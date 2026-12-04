@@ -471,23 +471,26 @@ Proof.
   - apply Hn. lia.
 Qed.
 
-(** RH implies zeros on critical line: reformulation *)
-Lemma RH_zeros_on_line : strip_processes_on_line ->
-  forall rho, is_nontrivial_zero rho -> on_critical_line rho.
+(** The strip statement, unfolded at one process of the strip.
+    The premise is the (refutable) strip statement, not RH. Renamed 2026-12-04 from RH_zeros_on_line. *)
+Lemma strip_on_line_pointwise : strip_processes_on_line ->
+  forall rho, in_strip_cauchy rho -> on_critical_line rho.
 Proof.
   intros HRH rho Hnt. exact (HRH rho Hnt).
 Qed.
 
 (** Reflection of a nontrivial zero is also nontrivial *)
 Lemma reflect_zero_nontrivial : forall rho,
-  is_nontrivial_zero rho -> is_nontrivial_zero (reflect_zero rho).
+  in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho).
 Proof.
   exact functional_equation_structure.
 Qed.
 
-(** Under RH, every zero is close to its reflection *)
-Lemma RH_zero_near_reflect : strip_processes_on_line ->
-  forall rho, is_nontrivial_zero rho ->
+(** Under the strip statement every Cauchy process of the strip is close to
+    its reflection. The premise is the (refutable) strip statement, not RH.
+    Renamed 2026-12-04 from RH_zero_near_reflect. *)
+Lemma strip_on_line_near_reflect : strip_processes_on_line ->
+  forall rho, in_strip_cauchy rho ->
   forall eps, 0 < eps ->
   exists N, forall n, (N <= n)%nat ->
     Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps.
@@ -502,9 +505,11 @@ Proof.
   rewrite Qabs_opp. exact HN0.
 Qed.
 
-(** Critical strip bounds from RH *)
-Lemma RH_critical_strip_symmetric : strip_processes_on_line ->
-  forall rho, is_nontrivial_zero rho ->
+(** Under the strip statement a process of the strip and its reflection both
+    approach 1/2. The premise is the (refutable) strip statement, not RH.
+    Renamed 2026-12-04 from RH_critical_strip_symmetric. *)
+Lemma strip_on_line_symmetric : strip_processes_on_line ->
+  forall rho, in_strip_cauchy rho ->
   forall eps, 0 < eps ->
   exists N, forall n, (N <= n)%nat ->
     Qabs (tc_re (rho n) - (1#2)) < eps /\
@@ -627,10 +632,10 @@ Check re_fixed_point_half.
 Check re_corrected_fn.
 Check re_corrected_at_half_sym.
 Check contraction_approx_fixed.
-Check RH_zeros_on_line.
+Check strip_on_line_pointwise.
 Check reflect_zero_nontrivial.
-Check RH_zero_near_reflect.
-Check RH_critical_strip_symmetric.
+Check strip_on_line_near_reflect.
+Check strip_on_line_symmetric.
 Check critical_line_dist_im_only.
 Check reflect_critical_line.
 Check dist_to_conj.
@@ -640,4 +645,4 @@ Check zeta_weight_positive.
 
 Print Assumptions reflect_not_contractive_isometric.
 Print Assumptions contraction_approx_fixed.
-Print Assumptions RH_critical_strip_symmetric.
+Print Assumptions strip_on_line_symmetric.

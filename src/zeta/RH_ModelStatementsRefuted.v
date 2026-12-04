@@ -103,7 +103,7 @@ Qed.
 (* SECTION 3: WHAT THE DEPENDENT THEOREM REALLY SAYS                         *)
 (* ========================================================================= *)
 
-(** ExplicitFormula.v states rh_implies_pnt_optimal :
+(** ExplicitFormula.v states strip_sigma_half_implies_pnt_optimal :
     strip_sigma_is_half -> pnt_optimal. The premise is never used:
     pnt_optimal (a comparison of two model error bounds) holds by itself. *)
 Theorem pnt_optimal_holds : pnt_optimal.

@@ -257,8 +257,9 @@ Definition strip_beta_is_half : Prop :=
     0 < beta -> beta < 1 ->
     beta == critical_line.
 
-(** Consequence of the (refutable) model statement above *)
-Lemma rh_implies_no_deviation : forall beta,
+(** Consequence of the (refutable) model statement above.
+    Renamed 2026-12-04 from rh_implies_no_deviation. *)
+Lemma strip_beta_half_implies_no_deviation : forall beta,
   strip_beta_is_half ->
   0 < beta -> beta < 1 ->
   beta - critical_line == 0.
@@ -388,7 +389,7 @@ Check pair_in_strip.
 Check pair_deviation_symmetric.
 Check average_deviation_zero.
 Check strip_beta_is_half.
-Check rh_implies_no_deviation.
+Check strip_beta_half_implies_no_deviation.
 Check zero_count_process.
 Check zero_count_process_nonneg.
 Check zero_count_process_le_K.

@@ -11,7 +11,7 @@
    "claim": "лемма `functional_equation_structure` (до июня 2026 — аксиома)\nдоказывает только, что отражение $\\rho\\mapsto 1-\\rho$ сохраняет формальный предикат нетривиального\nнуля (Коши-процесс в критической полосе; условия обращения дзеты в нуль в нём нет)",
    "page_price": "",
    "verdict": "ok",
-   "note": "Сказано точно: functional_equation_structure : forall rho, is_nontrivial_zero rho -> is_nontrivial_zero (reflect_zero rho); предикат — процесс Коши в критической полосе, условия на дзету нет. Без допущений."
+   "note": "Сказано точно: functional_equation_structure : forall rho, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho); предикат — процесс Коши в критической полосе, условия на дзету нет. Без допущений."
   },
   {
    "line": 48,
@@ -42,12 +42,12 @@
   },
   {
    "line": 91,
-   "theorem": "RH_all_equivalent",
-   "file": "src/zeta/RH_Statement.v",
-   "claim": "В нашем слое Гипотеза Римана формализована в *трёх\nэквивалентных формах*, и эквивалентность машинно проверена",
+   "theorem": "RH_forms_equivalent",
+   "file": "src/zeta/RH_Forms.v",
+   "claim": "В нашем слое записаны *три эквивалентные формы* гипотезы —\nдля всякого предиката «быть нулём», — и их эквивалентность машинно проверена; содержание\nгипотезы несёт сам предикат нуля, а он для дзеты в полосе — горизонт формализации.[^3]",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.3. Шаг 1 (04.12.2026), доведено формализацией: три формы записаны для произвольного предиката нуля (RH_zeros_of, RH_process_of, RH_fixed_of; src/zeta/RH_Forms.v) и эквивалентны при всяком предикате (RH_forms_equivalent, без допущений). Предикат is_nontrivial_zero rho := is_cauchy_complex rho /\\ in_critical_strip rho условия на дзету не содержит: ему удовлетворяет всякая постоянная открытой полосы (strip_constant_in_predicate), и форма нулей при нём ложна (formal_predicate_is_not_RH, без допущений). Определения RH_Statement.v переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect; каждое опровергнуто (strip_processes_on_line_false, strip_processes_re_to_half_false, strip_processes_re_self_reflect_false; RH_Forms.v, без допущений). RH_all_equivalent (RH_Statement.v) верна как связь трёх ложных утверждений; записана она как strip_processes_on_line <-> (strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect)). Условие обращения дзеты в нуль в полосе — горизонт. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-А), ждёт слова автора."
+   "verdict": "ok",
+   "note": "Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-А). RH_forms_equivalent — эквивалентность трёх форм при произвольном предикате нуля; замкнута. Содержание гипотезы несёт предикат нуля; при предикате полосы форма ложна (formal_predicate_is_not_RH). Условие обращения дзеты в нуль в полосе — горизонт."
   },
   {
    "line": 175,
@@ -60,21 +60,30 @@
   },
   {
    "line": 175,
+   "theorem": "RH_iff_reflect_equiv",
+   "claim": "(до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — strip_on_line_iff_reflect_equiv.",
+   "external": true
+  },
+  {
+   "line": 175,
    "theorem": "reflect_involutive",
    "file": "src/zeta/FunctionalEquation.v",
-   "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `RH_iff_reflect_equiv`; само аналитическое уравнение — классическое чтение, не теорема.",
+   "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:51): Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 175,
-   "theorem": "RH_iff_reflect_equiv",
+   "theorem": "strip_on_line_iff_reflect_equiv",
    "file": "src/zeta/FunctionalEquation.v",
-   "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `RH_iff_reflect_equiv`; само аналитическое уравнение — классическое чтение, не теорема.",
+   "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение верно и связывает strip_processes_on_line (прежде RH_zeros; место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). Формулировка сверена с файлом (zeta/FunctionalEquation.v:212): Theorem RH_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, is_nontrivial_zero rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение верно и связывает strip_processes_on_line (место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). До 04.12.2026 теорема называлась RH_iff_reflect_equiv (решение автора 38-а). Формулировка сверена с файлом (zeta/FunctionalEquation.v:214): Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 176,
@@ -105,30 +114,39 @@
   },
   {
    "line": 177,
-   "theorem": "RH_zeros",
-   "file": "src/zeta/RH_Statement.v",
-   "claim": "`RH_zeros` (все нетривиальные нули на $\\Re s=1/2$)",
+   "theorem": "RH_zeros_of",
+   "file": "src/zeta/RH_Forms.v",
+   "claim": "`RH_zeros_of` (все нули на $\\Re s=1/2$)",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.3. Имени RH_zeros в формализации больше нет: определение переименовано в strip_processes_on_line := forall rho, is_nontrivial_zero rho -> on_critical_line rho (решение автора 36-б), где is_nontrivial_zero — всякий процесс Коши в полосе. Опровергнуто без допущений: strip_processes_on_line_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_zeros_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора."
+   "verdict": "ok",
+   "note": "Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-Б). RH_zeros_of := forall rho, is_zero rho -> on_critical_line rho при произвольном предикате is_zero (Definition, RH_Forms.v)."
   },
   {
    "line": 177,
-   "theorem": "RH_process",
-   "file": "src/zeta/RH_Statement.v",
-   "claim": "`RH_process` (процессная форма), `RH_fixed` (форма неподвижной точки), и `RH_all_equivalent` — их машинно проверенная эквивалентность. Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
+   "theorem": "RH_process_of",
+   "file": "src/zeta/RH_Forms.v",
+   "claim": "`RH_process_of` (процессная форма), `RH_fixed_of` (форма неподвижной точки) — для произвольного предиката нуля, и `RH_forms_equivalent` — их машинно проверенная эквивалентность (0 аксиом). При формальном предикате полосы форма ложна (`formal_predicate_is_not_RH`). Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.3. Имени RH_process в формализации больше нет: определение переименовано в strip_processes_re_to_half (решение автора 36-б). Опровергнуто без допущений: strip_processes_re_to_half_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_process_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора."
+   "verdict": "ok",
+   "note": "Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-Б). RH_process_of — процессная форма при произвольном предикате нуля (Definition, RH_Forms.v)."
   },
   {
    "line": 177,
-   "theorem": "RH_fixed",
-   "file": "src/zeta/RH_Statement.v",
-   "claim": "`RH_fixed` (форма неподвижной точки), и `RH_all_equivalent` — их машинно проверенная эквивалентность. Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
+   "theorem": "RH_fixed_of",
+   "file": "src/zeta/RH_Forms.v",
+   "claim": "`RH_fixed_of` (форма неподвижной точки) — для произвольного предиката нуля, и `RH_forms_equivalent` — их машинно проверенная эквивалентность (0 аксиом). При формальном предикате полосы форма ложна (`formal_predicate_is_not_RH`). Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.3. Имени RH_fixed в формализации больше нет: определение переименовано в strip_processes_re_self_reflect (решение автора 36-б). Опровергнуто без допущений: strip_processes_re_self_reflect_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_fixed_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора."
+   "verdict": "ok",
+   "note": "Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-Б). RH_fixed_of — форма неподвижной точки при произвольном предикате нуля (Definition, RH_Forms.v)."
+  },
+  {
+   "line": 177,
+   "theorem": "formal_predicate_is_not_RH",
+   "file": "src/zeta/RH_Forms.v",
+   "claim": "При формальном предикате полосы форма ложна (`formal_predicate_is_not_RH`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:211): Theorem formal_predicate_is_not_RH : ~ RH_zeros_of in_strip_cauchy. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 178,
@@ -137,7 +155,7 @@
    "claim": "и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`); сторона, зависящая от самого уравнения, — классическое чтение.",
    "page_price": "classic и L4_witness (названо верно)",
    "verdict": "mismatch-statement",
-   "note": "Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, RH_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами."
+   "note": "Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, strip_on_line_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами."
   }
  ]
 }

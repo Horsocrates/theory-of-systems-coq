@@ -14,12 +14,12 @@
   },
   {
    "line": 14,
-   "theorem": "is_nontrivial_zero",
+   "theorem": "in_strip_cauchy",
    "file": "src/zeta/ZetaZeros.v",
    "claim": "**Нуль как процесс.**  В ToS нуль дзеты — не точка завершённого множества, а\n*процесс*: комплексная последовательность Коши $\\rho\\colonℕ\\to\\mathbb{TC}$, чьё значение\nсходится к нулю.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 5.1. Условия «значение сходится к нулю» в формализации нет. is_nontrivial_zero rho := is_cauchy_complex rho /\\ in_critical_strip rho — процесс Коши, вещественная часть которого на каждой стадии лежит между 0 и 1; дзета в определении не участвует. Этому предикату удовлетворяет, например, постоянная 1/4. Глава 13.4 (стр. 29–30) говорит об этом прямо. Лечится словами; условие обращения дзеты в нуль — горизонт (нужна дзета в полосе)."
+   "note": "Место 5.1. Условия «значение сходится к нулю» в формализации нет. in_strip_cauchy rho := is_cauchy_complex rho /\\ in_critical_strip rho — процесс Коши, вещественная часть которого на каждой стадии лежит между 0 и 1; дзета в определении не участвует. Этому предикату удовлетворяет, например, постоянная 1/4. Глава 13.4 (стр. 29–30) говорит об этом прямо. Лечится словами; условие обращения дзеты в нуль — горизонт (нужна дзета в полосе)."
   },
   {
    "line": 64,
@@ -63,7 +63,16 @@
    "claim": "нуль — процесс Коши, сходящийся к нулевому значению (`nontrivial_zero_cauchy`).",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 5.1. nontrivial_zero_cauchy : forall rho, is_nontrivial_zero rho -> is_cauchy_complex rho — первая половина определения; о значении дзеты и о сходимости к нулю утверждения нет."
+   "note": "Место 5.1. nontrivial_zero_cauchy : forall rho, in_strip_cauchy rho -> is_cauchy_complex rho — первая половина определения; о значении дзеты и о сходимости к нулю утверждения нет."
+  },
+  {
+   "line": 146,
+   "theorem": "is_nontrivial_zero",
+   "claim": "(до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`; нуль — процесс Коши, сходящийся к нулевому значению (`nontrivial_zero_cauchy`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — in_strip_cauchy.",
+   "external": true
   },
   {
    "line": 147,
@@ -157,21 +166,21 @@
   },
   {
    "line": 150,
-   "theorem": "rh_zero_variance",
+   "theorem": "strip_beta_is_half",
    "file": "src/zeta/ZeroCountingProcess.v",
-   "claim": "В файле также введена процессная формулировка `rh_zero_variance` и доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
+   "claim": "В файле есть и модельное определение `strip_beta_is_half` (до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом);",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 5.5. Имени rh_zero_variance в формализации больше нет: определение переименовано в strip_beta_is_half := forall beta, 0 < beta -> beta < 1 -> beta == critical_line (решение автора 36-б) — «всякое рациональное число между 0 и 1 равно 1/2». Нулей и дзеты в нём нет; опровергнуто без допущений: strip_beta_is_half_false (src/zeta/RH_ModelStatementsRefuted.v). Сокращённые имена `_pos`, `_mono_K` — это zero_count_bound_pos и zero_count_bound_mono_K. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 5-А), ждёт слова автора."
+   "verdict": "ok",
+   "note": "Место 5.5. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 5-А). strip_beta_is_half := forall beta, 0 < beta -> beta < 1 -> beta == critical_line; опровергнуто без допущений: strip_beta_is_half_false (RH_ModelStatementsRefuted.v)."
   },
   {
    "line": 150,
-   "theorem": "rh_implies_no_deviation",
+   "theorem": "strip_beta_half_implies_no_deviation",
    "file": "src/zeta/ZeroCountingProcess.v",
-   "claim": "доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
+   "claim": "`strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 5.5. rh_implies_no_deviation : forall beta, strip_beta_is_half -> 0 < beta -> beta < 1 -> beta - critical_line == 0 — следствие из посылки, опровергнутой в RH_ModelStatementsRefuted.v (strip_beta_is_half_false). Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 5-А), ждёт слова автора."
+   "verdict": "ok",
+   "note": "Место 5.5. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 5-А). strip_beta_half_implies_no_deviation : forall beta, strip_beta_is_half -> 0 < beta -> beta < 1 -> beta - critical_line == 0 — следствие из опровергнутой посылки (имя с 04.12.2026, решение автора 38-а)."
   },
   {
    "line": 150,
@@ -185,7 +194,7 @@
   {
    "line": 150,
    "theorem": "_pos",
-   "claim": "(с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта. Полная асимптотика $N(T)\\sim(T\\log T)/(2\\pi)$ — классический результат. В файле также введена процессная формулировка `rh_zero_variance` и доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
+   "claim": "(с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта. Полная асимптотика $N(T)\\sim(T\\log T)/(2\\pi)$ — классический результат. В файле есть и модельное определение `strip_beta_is_half` (до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
    "page_price": "",
    "verdict": "ok",
    "note": "Сокращённая запись имени zero_count_bound_pos (ZeroCountingProcess.v:66); лемма существует, без допущений.",
@@ -194,10 +203,28 @@
   {
    "line": 150,
    "theorem": "_mono_K",
-   "claim": "(с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта. Полная асимптотика $N(T)\\sim(T\\log T)/(2\\pi)$ — классический результат. В файле также введена процессная формулировка `rh_zero_variance` и доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
+   "claim": "(с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта. Полная асимптотика $N(T)\\sim(T\\log T)/(2\\pi)$ — классический результат. В файле есть и модельное определение `strip_beta_is_half` (до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
    "page_price": "",
    "verdict": "ok",
    "note": "Сокращённая запись имени zero_count_bound_mono_K (ZeroCountingProcess.v:76); лемма существует, без допущений.",
+   "external": true
+  },
+  {
+   "line": 150,
+   "theorem": "rh_zero_variance",
+   "claim": "(до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — strip_beta_is_half.",
+   "external": true
+  },
+  {
+   "line": 150,
+   "theorem": "rh_implies_no_deviation",
+   "claim": "(до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — strip_beta_half_implies_no_deviation.",
    "external": true
   },
   {
@@ -208,6 +235,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/ZeroCountingProcess.v:50): Lemma zero_count_bound_nonneg : forall K T, 0 <= T -> 0 <= zero_count_bound K T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "strip_beta_is_half_false",
+   "file": "src/zeta/RH_ModelStatementsRefuted.v",
+   "claim": "О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/RH_ModelStatementsRefuted.v:63): Theorem strip_beta_is_half_false : ~ strip_beta_is_half. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 151,

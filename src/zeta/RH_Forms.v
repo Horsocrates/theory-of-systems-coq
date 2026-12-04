@@ -3,7 +3,7 @@
               constant processes of the open strip (witnesses), among them 1/4 and 1/2
     Roles:    is_zero selects WHICH processes count as zeros — it carries all the content
               of the hypothesis; the three forms (line / convergence to 1/2 / self-reflection)
-              state WHERE the selected processes lie; the strip predicate is_nontrivial_zero
+              state WHERE the selected processes lie; the strip predicate in_strip_cauchy
               (Cauchy + inside the strip) is a container of candidates, not a predicate of zero
     Rules:    the three forms are equivalent for EVERY predicate; a wider predicate gives a
               stronger statement; one member off the line refutes the statement; the strip
@@ -20,7 +20,7 @@
 (*  WHY THIS FILE (audit of Part XIII, step 1, 2026-12-04)                   *)
 (*                                                                           *)
 (*  RH_Statement.v wrote the three forms with the predicate                  *)
-(*  is_nontrivial_zero := is_cauchy_complex rho /\ in_critical_strip rho,    *)
+(*  in_strip_cauchy := is_cauchy_complex rho /\ in_critical_strip rho,       *)
 (*  which carries no condition on zeta. With that predicate each form says   *)
 (*  "every Cauchy process of the strip lies on the line" and is FALSE.       *)
 (*                                                                           *)
@@ -157,7 +157,7 @@ Qed.
 (** Every constant of the open strip satisfies the strip predicate:
     no condition on zeta is asked *)
 Lemma strip_constant_in_predicate : forall a b : Q,
-  0 < a -> a < 1 -> is_nontrivial_zero (cc_const (mkComplex a b)).
+  0 < a -> a < 1 -> in_strip_cauchy (cc_const (mkComplex a b)).
 Proof.
   intros a b H0 H1. split.
   - apply cc_const_cauchy.
@@ -189,7 +189,7 @@ Qed.
 (** The witness: the constant process 1/4 *)
 Definition quarter : CauchyComplex := cc_const (mkComplex (1#4) 0).
 
-Lemma quarter_in_strip_predicate : is_nontrivial_zero quarter.
+Lemma quarter_in_strip_predicate : in_strip_cauchy quarter.
 Proof.
   apply strip_constant_in_predicate; reflexivity.
 Qed.
@@ -201,27 +201,27 @@ Qed.
 
 (** The strip predicate is wider than the line: it has a member off the line *)
 Theorem strip_predicate_wider_than_line :
-  exists rho : CauchyComplex, is_nontrivial_zero rho /\ ~ on_critical_line rho.
+  exists rho : CauchyComplex, in_strip_cauchy rho /\ ~ on_critical_line rho.
 Proof.
   exists quarter. split; [exact quarter_in_strip_predicate | exact quarter_off_line].
 Qed.
 
 (** Hence the line form at the strip predicate is false: the strip predicate
     does not express "zero of zeta", and the form at it is not RH *)
-Theorem formal_predicate_is_not_RH : ~ RH_zeros_of is_nontrivial_zero.
+Theorem formal_predicate_is_not_RH : ~ RH_zeros_of in_strip_cauchy.
 Proof.
-  apply (off_line_zero_refutes is_nontrivial_zero quarter).
+  apply (off_line_zero_refutes in_strip_cauchy quarter).
   - exact quarter_in_strip_predicate.
   - exact quarter_off_line.
 Qed.
 
-Theorem formal_predicate_process_form_false : ~ RH_process_of is_nontrivial_zero.
+Theorem formal_predicate_process_form_false : ~ RH_process_of in_strip_cauchy.
 Proof.
   intro H. apply formal_predicate_is_not_RH.
-  apply (RH_zeros_of_iff_process_of is_nontrivial_zero). exact H.
+  apply (RH_zeros_of_iff_process_of in_strip_cauchy). exact H.
 Qed.
 
-Theorem formal_predicate_fixed_form_false : ~ RH_fixed_of is_nontrivial_zero.
+Theorem formal_predicate_fixed_form_false : ~ RH_fixed_of in_strip_cauchy.
 Proof.
   intro H. apply formal_predicate_process_form_false.
   apply RH_fixed_of_implies_process_of. exact H.
@@ -234,15 +234,15 @@ Qed.
 (** The definitions of RH_Statement.v (before 2026-12-04: RH_zeros, RH_process,
     RH_fixed) are the three forms at the strip predicate *)
 Lemma strip_processes_on_line_is_instance :
-  strip_processes_on_line = RH_zeros_of is_nontrivial_zero.
+  strip_processes_on_line = RH_zeros_of in_strip_cauchy.
 Proof. reflexivity. Qed.
 
 Lemma strip_processes_re_to_half_is_instance :
-  strip_processes_re_to_half = RH_process_of is_nontrivial_zero.
+  strip_processes_re_to_half = RH_process_of in_strip_cauchy.
 Proof. reflexivity. Qed.
 
 Lemma strip_processes_re_self_reflect_is_instance :
-  strip_processes_re_self_reflect = RH_fixed_of is_nontrivial_zero.
+  strip_processes_re_self_reflect = RH_fixed_of in_strip_cauchy.
 Proof. reflexivity. Qed.
 
 (** Each of them is refuted *)
@@ -262,7 +262,7 @@ Proof. exact formal_predicate_fixed_form_false. Qed.
 (** The constant process 1/2 *)
 Definition half_const : CauchyComplex := cc_const (mkComplex (1#2) 0).
 
-Lemma half_const_in_strip_predicate : is_nontrivial_zero half_const.
+Lemma half_const_in_strip_predicate : in_strip_cauchy half_const.
 Proof.
   apply strip_constant_in_predicate; reflexivity.
 Qed.
@@ -274,7 +274,7 @@ Qed.
 
 (** The strip predicate restricted to the line: the line form holds for it *)
 Definition strip_and_on_line (rho : CauchyComplex) : Prop :=
-  is_nontrivial_zero rho /\ on_critical_line rho.
+  in_strip_cauchy rho /\ on_critical_line rho.
 
 Lemma line_restricted_form_holds : RH_zeros_of strip_and_on_line.
 Proof.
@@ -286,10 +286,10 @@ Qed.
     The truth value of the form is carried entirely by the predicate of zero. *)
 Theorem form_alone_decides_nothing :
   (exists P : CauchyComplex -> Prop,
-     (forall rho, P rho -> is_nontrivial_zero rho) /\
+     (forall rho, P rho -> in_strip_cauchy rho) /\
      (exists rho, P rho) /\ RH_zeros_of P) /\
   (exists P : CauchyComplex -> Prop,
-     (forall rho, P rho -> is_nontrivial_zero rho) /\
+     (forall rho, P rho -> in_strip_cauchy rho) /\
      (exists rho, P rho) /\ ~ RH_zeros_of P).
 Proof.
   split.
@@ -297,7 +297,7 @@ Proof.
     split; [intros rho [H _]; exact H|].
     split; [|exact line_restricted_form_holds].
     exists half_const. split; [exact half_const_in_strip_predicate | exact half_const_on_line].
-  - exists is_nontrivial_zero.
+  - exists in_strip_cauchy.
     split; [intros rho H; exact H|].
     split; [|exact formal_predicate_is_not_RH].
     exists quarter. exact quarter_in_strip_predicate.

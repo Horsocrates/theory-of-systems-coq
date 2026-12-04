@@ -96,7 +96,7 @@ const add = (rel, e) => edits.push({ rel, old: e.old, neu: e.neu });
       '**Где лежит содержание гипотезы.**  Эквивалентность форм на предикат $Z$ не смотрит; истинность',
       'утверждения целиком несёт он. Гипотеза Римана — это форма нулей при предикате «дзета обращается',
       'в нуль в пределе процесса $¤rho$». Этот предикат — горизонт формализации: для него нужна дзета',
-      'при комплексном аргументе внутри полосы. Предикат, который в слое есть (`is_nontrivial_zero`),',
+      'при комплексном аргументе внутри полосы. Предикат, который в слое есть (`in_strip_cauchy`),',
       'описывает полосу: процесс Коши, вещественная часть которого на каждой стадии лежит между $0$',
       'и $1$. Ему удовлетворяет всякая постоянная из открытой полосы (`strip_constant_in_predicate`),',
       'например $1/4$; поэтому форма нулей при этом предикате ложна, и это доказано без аксиом',
@@ -175,7 +175,7 @@ const add = (rel, e) => edits.push({ rel, old: e.old, neu: e.neu });
   // 7-Л. Сноска 1 (место 7.1)
   add(REL7, {
     old: P.old('[^1]:', '[^1]:'),
-    neu: [L('[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`. Граница: `strip_constant_in_predicate` (предикату `is_nontrivial_zero` удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом). Там же `critical_strip_width`: процесс полосы отстоит от $¤tfrac12$ меньше чем на $¤tfrac12$.')],
+    neu: [L('[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`. Граница: `strip_constant_in_predicate` (предикату `in_strip_cauchy` — до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $¤tfrac12$ меньше чем на $¤tfrac12$.')],
   });
 
   // 7-М. Сноска 4, слова о «честном разрыве» (место 7.6)
@@ -187,6 +187,11 @@ const add = (rel, e) => edits.push({ rel, old: e.old, neu: e.neu });
   add(REL7, P.inline('[^5]:',
     'Определён и `the_honest_gap` — ровно то, что утверждает RH и что *не* доказывается.',
     'Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).'));
+
+  // 7-О. Чисто именная замена (решение автора 38-а): синтез второй фазы, карта границ
+  add(REL7, P.inline('- **С `classic` (L3)',
+    'синтезы `rh_phase1_complete`, `rh_phase2_complete`,',
+    'синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`),'));
 }
 
 // ---------------------------------------------------------------- глава XIII.4
@@ -208,16 +213,26 @@ const add = (rel, e) => edits.push({ rel, old: e.old, neu: e.neu });
     old: P.old('[^3]:', '[^3]:'),
     neu: [L('[^3]: `src/zeta/RH_Forms.v`: `RH_zeros_of` (все нули на $¤Re s=1/2$), `RH_process_of` (процессная форма), `RH_fixed_of` (форма неподвижной точки) — для произвольного предиката нуля, и `RH_forms_equivalent` — их машинно проверенная эквивалентность (0 аксиом). При формальном предикате полосы форма ложна (`formal_predicate_is_not_RH`). Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.')],
   });
+
+  // 4-В. Чисто именная замена (решение автора 38-а): сноска 1
+  add(REL4, P.inline('[^1]:',
+    'и `RH_iff_reflect_equiv`;',
+    'и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`);'));
 }
 
 // ---------------------------------------------------------------- глава XIII.5
 {
   const P = loader(REL5);
 
+  // 5-Б. Чисто именная замена (решение автора 38-а): сноска 1
+  add(REL5, P.inline('[^1]:',
+    'предикаты `in_critical_strip`, `is_nontrivial_zero`, `on_critical_line`;',
+    'предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`;'));
+
   // 5-А. Сноска 5, слова о rh_zero_variance (место 5.5)
   add(REL5, P.inline('[^5]:',
     'В файле также введена процессная формулировка `rh_zero_variance` и доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.',
-    'В файле есть и модельное определение `strip_beta_is_half` (до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `rh_implies_no_deviation` — следствие из этой ложной посылки.'));
+    'В файле есть и модельное определение `strip_beta_is_half` (до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.'));
 }
 
 // ---------------------------------------------------------------- страница «Формализация»
@@ -227,6 +242,10 @@ const formal = [];
   const e = P.inline('| Дзета-функция — процесс |',
     'формальное `RH_zeros` записано без условия ζ(ρ) = 0 и не совпадает с гипотезой Римана — она здесь исследовательская линия',
     'три формы гипотезы Римана записаны для всякого предиката нуля и эквивалентны (`RH_forms_equivalent`); при формальном предикате полосы, без условия ζ(ρ) = 0, форма ложна (`formal_predicate_is_not_RH`) — гипотеза здесь исследовательская линия');
+  // в той же строке — чисто именная замена (решение автора 38-а)
+  const A = '`euler_partial_nonzero`, `RH_iff_reflect_equiv` |';
+  if (e.neu[0].split(A).length !== 2) throw new Error(RELF + ': имя не найдено однозначно');
+  e.neu[0] = e.neu[0].replace(A, () => '`euler_partial_nonzero`, `strip_on_line_iff_reflect_equiv` |');
   formal.push({ rel: RELF, old: e.old, neu: e.neu });
 }
 
