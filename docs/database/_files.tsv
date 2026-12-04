@@ -1943,3 +1943,5 @@ num	path
 1942	src/stdlib/compression/QuantizationTrial.v
 1943	src/stdlib/compression/QuantizationTrialData.v
 1944	src/stdlib/compression/QuantizationTrialResults.v
+1945	src/stdlib/compression/IrisTrialData.v
+1946	src/stdlib/compression/IrisTrialResults.v

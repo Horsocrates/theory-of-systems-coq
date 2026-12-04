@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**723 files / 8507 Qed.** Score distribution: s5=1 / s4=28 / s3=101 / s2=252 / s1=318 / s0=23
+**725 files / 8560 Qed.** Score distribution: s5=1 / s4=28 / s3=101 / s2=253 / s1=318 / s0=24
 
 ---
 
@@ -31247,4 +31247,123 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Первые числа сертификата сохранения ответа на обученной сети, каждое — равенство, проверенное ядром: граница, измеренное отклонение, доля входов и доля области с сертификатом при семи шагах квантования.
 > _Caveat:_ Числа описывают одну малую сеть (51 параметр) и одну искусственную задачу; сеть обучена внутри проекта с функцией потерь, благоприятной для сертификата. О больших сетях и о настоящих данных числа не говорят. Шаг квантования один на оба слоя; смешанная точность не пробовалась. Округления при исполнении сети в машине не покрыты. Проверщик исполняется внутри ядра Rocq, отдельной программы ещё нет. Доказательства и числа подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: собственная сборка, все 50 объявлений Closed under the global context, сценарий проверки выдаёт те же числа.
+
+---
+
+## #1945 - `src/stdlib/compression/IrisTrialData.v` - score 0 (infrastructure)
+
+**Data of the second quantization trial: a network 4-8-3 with weights that are multiples of 1/4096 and the 150 rows of the Iris data set, normalized by exact rational formulas**
+
+- **Topic.** Three definitions: iris_net (hidden layer of 8 neurons, output layer of 3), iris_test (the 50 held-out rows: row numbers divisible by 3) and iris_train (the other 100 rows). Every input is the four measurements of a flower, normalized exactly: (k-60)/20, (k-30)/15, (k-40)/30, (2k-25)/25 for a recorded value k/10 cm. The file is written by tools/quantization-trial/gen-iris.cjs from tools/quantization-trial/iris/iris.data; a second run of the script gives the same bytes.
+- **Role.** Second trial of step K4 of the plan 'compression with a machine-checked guarantee' (decision of the author, question 27): the same trial on public data. Source of the data: UCI Machine Learning Repository, Iris, CC BY 4.0. The network is trained inside the project on the 100 training rows (multiclass hinge loss, weight decay); it is not a public model.
+- **Counts.** Qed 0 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith List; stdlib/NeuralNet.v
+- **E/R/R.** _Elements:_ One network; 150 labelled inputs in two parts. _Roles:_ iris_net — the network under trial; iris_test — the held-out rows; iris_train — the training rows. _Rules:_ None proved here: the file is data. _P4:_ 
+- **Classical counterpart.** A trained multilayer perceptron and the Iris data set (R. A. Fisher, 1936), written as exact rational numbers.
+- **Tags.** compression, quantization, neural-network, trial, data, iris, plan-K4
+- **Notes.** Файл написан сценарием исполнителя; повторяемость и совпадение с исходным файлом данных проверены аудитором 04.12.2026.
+
+**Lemmas (3):**
+
+| name | kind | role |
+|---|---|---|
+| `iris_net` | Definition | сеть пробы 4–8–3 |
+| `iris_test` | Definition | 50 отложенных строк с метками |
+| `iris_train` | Definition | 100 обучающих строк с метками |
+
+**Key lemmas (deep):**
+
+
+**Uniqueness - score 0 (infrastructure).** Данные пробы; утверждений нет.
+> _Caveat:_ Настройки обучения те же, что в первой пробе (шарнирная функция потерь, затухание весов) — выбор, благоприятный для сертификата. Данные сверены аудитором 04.12.2026: все 150 записей совпадают с файлом iris.data (контрольная сумма SHA-256 файла записана в задании 30), отложенные строки — каждая третья, по классам 17, 17 и 16 отложенных и 33, 33 и 34 обучающих; все 67 параметров сети кратны 1/4096, 52 из них не кратны 1/1024.
+
+---
+
+## #1946 - `src/stdlib/compression/IrisTrialResults.v` - score 2 (methods)
+
+**Numbers of the second quantization trial (Iris data), computed by the kernel: bound, measured deviation, certified inputs and certified boxes of the measurement tolerance at seven steps, 0 axioms**
+
+- **Topic.** For the network 4-8-3 of IrisTrialData.v and seven quantization steps from 1/16 to 1/1024 (the same step on both layers): the proved bound B (from 2.66 down to 0.041), the measured largest deviation of the outputs on the 150 inputs (from 0.096 down to 0.0034; B is 12 to 28 times larger), the number of inputs with a certificate (15, 34, 106, 145, 148, 148, 149 of 150), of inputs with the same answer (150 of 150 at every step), of boxes of the measurement tolerance with a certificate (8, 26, 83, 135, 138, 141, 143 of 150) and of correct answers on the 50 held-out rows (49 for the original network and for every quantized one; 97 of 100 on the training rows). The box of the measurement tolerance (box_around) is the set of all inputs within 0.05 cm of the recorded measurements: a certificate on it says that both networks give one answer whatever the true size within the precision of the record. Theorems from the general ones: at every step the measured deviation is within the bound; every recorded input lies in its tolerance box.
+- **Role.** Second trial of step K4 of the plan 'compression with a machine-checked guarantee': the certificate on public data, with a box that has a meaning outside the trial (the precision of the record). The same numbers for the step 1/64 are printed by tools/quantization-trial/check-quantization.cjs on tools/quantization-trial/iris/iris-trial.json.
+- **Counts.** Qed 53 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List Bool; stdlib/NeuralNet.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v; stdlib/compression/AnswerPreservation.v; stdlib/compression/QuantizationTrial.v; stdlib/compression/IrisTrialData.v
+- **E/R/R.** _Elements:_ The trial network 4-8-3, seven quantization steps, 150 inputs, 150 boxes of the measurement tolerance. _Roles:_ box_around — the box of all inputs within a tolerance of a recorded input; for every step: the bound, the measured deviation, the counts of certified inputs, agreeing inputs, certified tolerance boxes and correct answers on the held-out rows. _Rules:_ Every number is an equality checked by vm_compute; at every step the measured deviation is within the proved bound; every recorded input lies in its tolerance box. P4: finite data, exact rational arithmetic; the statement about every true size within the tolerance follows from finitely many comparisons. _P4:_ 
+- **Classical counterpart.** A table of an empirical evaluation on a public data set: bound against measured error, certified against empirical agreement, certified robustness to the rounding of the recorded measurements. Here every number of the table is an equality checked by the kernel.
+- **Tags.** compression, quantization, neural-network, certificate, trial, results, iris, public-data, plan-K4, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 30), числа вычислены ядром; принято 04.12.2026.
+
+**Lemmas (61):**
+
+| name | kind | role |
+|---|---|---|
+| `box_around` | Fixpoint | коробка допуска вокруг записанного входа |
+| `iris_R` | Definition | радиус коробки входов: 11/10 |
+| `iris_dim` | Definition | число признаков: 4 |
+| `iris_classes` | Definition | число классов: 3 |
+| `iris_tolerance` | Definition | допуск записи ±0,05 см в нормированных единицах |
+| `iris_inputs` | Definition | 150 входов: отложенные, затем обучающие |
+| `iris_steps` | Definition | семь шагов квантования от 1/16 до 1/1024 |
+| `iris_boxes` | Definition | 150 коробок допуска |
+| `box_around_contains` | Lemma | записанный вход лежит в своей коробке допуска |
+| `iris_test_count` | Example | отложенных строк 50 |
+| `iris_train_count` | Example | обучающих строк 100 |
+| `iris_points_ok` | Example | входы лежат в коробке и имеют нужную длину |
+| `iris_labels_ok` | Example | метки меньше числа классов |
+| `iris_net_shape` | Example | форма сети: 8 и 3 нейрона |
+| `iris_boxes_within` | Example | коробки допуска лежат в коробке входов |
+| `iris_boxes_contain` | Theorem | всякий записанный вход лежит в своей коробке допуска |
+| `iris_deviation_within_bound` | Theorem | ★ при каждом шаге измеренное отклонение не превосходит доказанной границы |
+| `iris_correct_test_original` | Example | исходная сеть: 49 верных ответов на 50 отложенных строках |
+| `iris_correct_train_original` | Example | исходная сеть: 97 верных ответов на 100 обучающих строках |
+| `iris_bound_16` | Example | шаг 1/16: доказанная граница |
+| `iris_deviation_16` | Example | шаг 1/16: измеренное отклонение |
+| `iris_certified_points_16` | Example | шаг 1/16: входов с сертификатом |
+| `iris_agreeing_points_16` | Example | шаг 1/16: входов с совпавшим ответом |
+| `iris_certified_boxes_16` | Example | шаг 1/16: коробок допуска с сертификатом |
+| `iris_correct_test_16` | Example | шаг 1/16: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_32` | Example | шаг 1/32: доказанная граница |
+| `iris_deviation_32` | Example | шаг 1/32: измеренное отклонение |
+| `iris_certified_points_32` | Example | шаг 1/32: входов с сертификатом |
+| `iris_agreeing_points_32` | Example | шаг 1/32: входов с совпавшим ответом |
+| `iris_certified_boxes_32` | Example | шаг 1/32: коробок допуска с сертификатом |
+| `iris_correct_test_32` | Example | шаг 1/32: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_64` | Example | шаг 1/64: доказанная граница |
+| `iris_deviation_64` | Example | шаг 1/64: измеренное отклонение |
+| `iris_certified_points_64` | Example | шаг 1/64: входов с сертификатом |
+| `iris_agreeing_points_64` | Example | шаг 1/64: входов с совпавшим ответом |
+| `iris_certified_boxes_64` | Example | шаг 1/64: коробок допуска с сертификатом |
+| `iris_correct_test_64` | Example | шаг 1/64: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_128` | Example | шаг 1/128: доказанная граница |
+| `iris_deviation_128` | Example | шаг 1/128: измеренное отклонение |
+| `iris_certified_points_128` | Example | шаг 1/128: входов с сертификатом |
+| `iris_agreeing_points_128` | Example | шаг 1/128: входов с совпавшим ответом |
+| `iris_certified_boxes_128` | Example | шаг 1/128: коробок допуска с сертификатом |
+| `iris_correct_test_128` | Example | шаг 1/128: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_256` | Example | шаг 1/256: доказанная граница |
+| `iris_deviation_256` | Example | шаг 1/256: измеренное отклонение |
+| `iris_certified_points_256` | Example | шаг 1/256: входов с сертификатом |
+| `iris_agreeing_points_256` | Example | шаг 1/256: входов с совпавшим ответом |
+| `iris_certified_boxes_256` | Example | шаг 1/256: коробок допуска с сертификатом |
+| `iris_correct_test_256` | Example | шаг 1/256: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_512` | Example | шаг 1/512: доказанная граница |
+| `iris_deviation_512` | Example | шаг 1/512: измеренное отклонение |
+| `iris_certified_points_512` | Example | шаг 1/512: входов с сертификатом |
+| `iris_agreeing_points_512` | Example | шаг 1/512: входов с совпавшим ответом |
+| `iris_certified_boxes_512` | Example | шаг 1/512: коробок допуска с сертификатом |
+| `iris_correct_test_512` | Example | шаг 1/512: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_1024` | Example | шаг 1/1024: доказанная граница |
+| `iris_deviation_1024` | Example | шаг 1/1024: измеренное отклонение |
+| `iris_certified_points_1024` | Example | шаг 1/1024: входов с сертификатом |
+| `iris_agreeing_points_1024` | Example | шаг 1/1024: входов с совпавшим ответом |
+| `iris_certified_boxes_1024` | Example | шаг 1/1024: коробок допуска с сертификатом |
+| `iris_correct_test_1024` | Example | шаг 1/1024: верных ответов квантованной сети на отложенных строках |
+
+**Key lemmas (deep):**
+
+- **`iris_certified_boxes_1024`** - При шаге 1/1024 проверщик ручается за 143 коробки допуска из 150: для этих цветков ответ исходной и квантованной сетей один, каким бы ни был настоящий размер в пределах точности записи. Семь коробок без сертификата — два цветка вида versicolor и пять вида virginica (эти два вида в данных перекрываются), ни одного вида setosa; среди семи — все четыре цветка, на которых исходная сеть отвечает неверно (сверка аудитора 04.12.2026). Сертификат на коробку при каждом из семи шагов влечёт сертификат на её середину — на этих данных проверено счётом, общей теоремой не записано. _(certificate, region, trial, measurement-tolerance)_
+- **`iris_certified_points_64`** - При шаге 1/64 сертификат выдан на 106 входах из 150, при шаге 1/128 — на 145. Ответ совпал на всех 150 входах при каждом шаге: отказ проверщика значит «не удостоверено», а не «ответ меняется». Сертификату нужен запас между выходами больше удвоенной границы (при шаге 1/64 — больше 1,32), а шарнирная функция потерь тянет запас к единице; поэтому при грубых шагах без сертификата остаётся и хорошо отделённый вид setosa (при шаге 1/64 без сертификата на коробку 44 цветка setosa, 10 versicolor и 13 virginica). _(certificate, margin, trial)_
+- **`iris_deviation_within_bound`** - Граница по нормам больше измеренного отклонения в 12–28 раз на этой сети. Измеренное отклонение при шаге 1/1024 (0,00344) немного больше, чем при шаге 1/512 (0,00337): более мелкая сетка не обязана уменьшать отклонение в каждой точке; доказанная граница убывает при каждом измельчении. _(bound, tightness)_
+
+**Uniqueness - score 2 (methods).** Числа сертификата сохранения ответа на общедоступных данных, каждое — равенство, проверенное ядром: граница, измеренное отклонение, доля входов с сертификатом и доля коробок допуска измерения с сертификатом при семи шагах квантования.
+> _Caveat:_ Числа описывают одну малую сеть (67 параметров) и один малый набор (150 строк); разбиение на обучающие и отложенные строки одно, задано заранее (каждая третья строка отложена). Настройки обучения те же, что в первой пробе, и благоприятны для сертификата; по словам исполнителя, на отложенных строках сеть проверена один раз, настройки после этого не менялись (сценарий обучения отложенных строк не читает — проверено аудитором по тексту сценария). Коробка допуска описывает только округление записи до 0,1 см, а не погрешность самого измерения. Шаг квантования один на оба слоя. Округления при исполнении сети в машине не покрыты. Доказательства и числа подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: собственная сборка, все 61 объявление Closed under the global context, 64 формулировки стоят дословно, сценарий проверки выдаёт те же числа.
 
