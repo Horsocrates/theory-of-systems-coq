@@ -1,5 +1,7 @@
 (** * CantorNormalForm.v — Constructive Cantor Normal Form below epsilon_0,
-      Kirby–Paris Hydra Termination, and Goodstein's Theorem (Part X.5–X.6, Direction X-Д)
+      Termination of Decreasing Normal-Form Sequences (the well-foundedness core of the
+      Kirby–Paris hydra argument; the hydra game itself is not formalized here),
+      and Goodstein's Theorem (Part X.5–X.6, Direction X-Д)
 
     Elements: Cantor Normal Form trees t : CTree (0 or omega^e * (c+1) + r);
               hereditary base-B evaluations eval_hbase B t and encodings to_hbase B n
@@ -220,7 +222,7 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  Part III: Embedding into Ordinal.v / epsilon_0 & Kirby–Paris Hydra   *)
+(*  Part III: Embedding into Ordinal.v / epsilon_0 & decreasing sequences *)
 (* ===================================================================== *)
 
 Fixpoint ctree_to_ord (t : CTree) : Ord :=
