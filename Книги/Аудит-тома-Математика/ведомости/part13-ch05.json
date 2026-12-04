@@ -1,0 +1,222 @@
+{
+ "batch": "audit-part-13",
+ "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+ "checked": "2026-12-04",
+ "auto": true,
+ "records": [
+  {
+   "line": 10,
+   "theorem": null,
+   "claim": "в репозитории доказаны *рациональные и алгебраические* куски (тождества,\nоценки, счётные процессы — всё с 0 аксиом)",
+   "page_price": "всё с 0 аксиом",
+   "verdict": "mismatch-price",
+   "note": "Место 5.2. По компилятору в ZeroFreeRegion.v пять утверждений из 25 стоят на законе исключённого третьего: pole_bound_unbounded, zeta_cube_unbounded, pole_drives_repulsion, gap_unbounded, zero_free_region_summary. Источник цены — неограниченность гармонических сумм (harmonic_diverges, pole_unbounded; место 2.3). TrigInequality.v (39 объявлений) и ZeroCountingProcess.v (39) замкнуты."
+  },
+  {
+   "line": 14,
+   "theorem": "is_nontrivial_zero",
+   "file": "src/zeta/ZetaZeros.v",
+   "claim": "**Нуль как процесс.**  В ToS нуль дзеты — не точка завершённого множества, а\n*процесс*: комплексная последовательность Коши $\\rho\\colonℕ\\to\\mathbb{TC}$, чьё значение\nсходится к нулю.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.1. Условия «значение сходится к нулю» в формализации нет. is_nontrivial_zero rho := is_cauchy_complex rho /\\ in_critical_strip rho — процесс Коши, вещественная часть которого на каждой стадии лежит между 0 и 1; дзета в определении не участвует. Этому предикату удовлетворяет, например, постоянная 1/4. Глава 13.4 (стр. 29–30) говорит об этом прямо. Лечится словами; условие обращения дзеты в нуль — горизонт (нужна дзета в полосе)."
+  },
+  {
+   "line": 64,
+   "theorem": null,
+   "file": "src/zeta/RH_Phase1_Synthesis.v",
+   "claim": "Эта *сборка* (комбинация неравенства, полюса и оценок) формализована на\nрациональном уровне в синтезе.[^4]",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.3. Сборки свободной зоны в файле нет: дзета при комплексном аргументе и её нули в нём не участвуют. left_wall, right_wall, squeeze — утверждения о модельной ширине dvp_width t c := c / (1 + |t|); rh_phase1_complete — конъюнкция ранее доказанных рациональных фактов (на classic). Рациональные куски — неравенство 2(1+x)² ≥ 0 и оценка pole_large — доказаны порознь и в рассуждение о нулях не соединены. То же в сноске 4 (стр. 149). Лечится словами; соединение — горизонт (нужна дзета при комплексном аргументе)."
+  },
+  {
+   "line": 94,
+   "theorem": null,
+   "file": "src/zeta/PartialSumZeros.v",
+   "claim": "Дополнительно\nоформлен *процессный каркас* для нулей усечённых $\\zeta_N$: возмущения, грубый счётчик,\nгеометрия отражения и фиксированная критическая прямая",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.6. Нулей усечённых сумм в файле нет: комплексного аргумента и уравнения ζ_N(s) = 0 в нём нет. Содержимое: no_zeros_re_gt_2 и оценки вещественных сумм при k ≥ 2; crude_zero_count N := N; reflect_sigma σ := 1 − σ, critical_line_fixed (1 − 1/2 = 1/2) и zero_squeeze (если 0 < σ < 1, то 0 < 1 − σ < 1). Страница оговаривает, что «миграция» — чтение. Лечится словами; нули частичных сумм — горизонт."
+  },
+  {
+   "line": 102,
+   "theorem": "pole_large",
+   "file": "src/zeta/ZeroFreeRegion.v",
+   "claim": "*полюсная оценка*: растущий\nразрыв между $k=1$ (расходимость) и $k\\ge 2$ (`pole_large`, `gap_unbounded`)",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.4. pole_large : forall N, 4 <= N -> 1 < pole_lower_bound N 0, где pole_lower_bound N delta := harmonic_sum N − delta·N²; при delta = 0 это «гармоническая сумма от N = 4 больше 1». Разрыва между k = 1 и k ≥ 2 в ней нет; растущий разрыв — gap_unbounded (на classic). Нули и прямая Re s = 1 в обоих утверждениях не участвуют (страница называет их «рациональным surrogate»). Лечится словами."
+  },
+  {
+   "line": 133,
+   "theorem": null,
+   "claim": "`TrigInequality.v` (алгебраическое $2(1+x)^2\\ge 0$ над $ℚ$), `ZeroFreeRegion.v`\n(полюсная оценка, модельная ширина $c/(1+|t|)$) и `ZeroCountingProcess.v` (грубая оценка\nсчёта $K(T+1)$) — *0 аксиом*; синтез `RH_Phase1_Synthesis.v` и слой\n`PartialSumZeros.v` наследуют `classic`.",
+   "page_price": "ZeroFreeRegion.v — 0 аксиом; RH_Phase1_Synthesis.v и PartialSumZeros.v наследуют classic",
+   "verdict": "mismatch-price",
+   "note": "Место 5.2. По компилятору в двух местах наоборот. ZeroFreeRegion.v: пять утверждений на законе исключённого третьего (остальные 20 замкнуты). PartialSumZeros.v: все 29 объявлений замкнуты. RH_Phase1_Synthesis.v: на classic одно — rh_phase1_complete (остальные 14 замкнуты). TrigInequality.v и ZeroCountingProcess.v замкнуты — верно. Лечится словами; цена ZeroFreeRegion.v уйдёт после доведения места 2.3."
+  },
+  {
+   "line": 146,
+   "theorem": "nontrivial_zero_cauchy",
+   "file": "src/zeta/ZetaZeros.v",
+   "claim": "нуль — процесс Коши, сходящийся к нулевому значению (`nontrivial_zero_cauchy`).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.1. nontrivial_zero_cauchy : forall rho, is_nontrivial_zero rho -> is_cauchy_complex rho — первая половина определения; о значении дзеты и о сходимости к нулю утверждения нет."
+  },
+  {
+   "line": 147,
+   "theorem": "gap_unbounded",
+   "file": "src/zeta/ZeroFreeRegion.v",
+   "claim": "`src/zeta/ZeroFreeRegion.v` (в шапке: «AXIOMS: none», 0 аксиом): `pole_lower_bound`, `pole_lower_bound_nonneg`, `pole_lower_bound_monotone` и `pole_large` — нижняя оценка «полюсного» вклада, выражающая отталкивание нулей от $\\Re s=1$ на рациональном/процессном уровне; также `mertens_combination`, `gap_unbounded`, `integer_zero_free` и *модельная* ширина $\\texttt{dvp\\_width}=c/(1+|t|)$ с $\\texttt{dvp\\_boundary}=1-\\texttt{dvp\\_width}\\to 1$. *Важно:* $c/(1+|t|)$ — рациональный surrogate, а *не* классическая ширина $c/\\log|t|$. Полная *комплексная* зона де ла Валле-Пуссена $\\Re s>1-c/\\log|t|$ — классический результат; в файле формализована его рациональная, оценочная сторона.",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-price",
+   "note": "Место 5.2. gap_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N - zeta_partial 2 N стоит на Classical_Prop.classic (через pole_unbounded). Шапка файла («AXIOMS: none») с компилятором расходится."
+  },
+  {
+   "line": 147,
+   "theorem": null,
+   "file": "src/zeta/ZeroFreeRegion.v",
+   "claim": "*Важно:* $c/(1+|t|)$ — рациональный surrogate, а *не* классическая ширина $c/\\log|t|$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Оговорка точна: dvp_width t c := c / (1 + |t|); логарифма в формализации нет."
+  },
+  {
+   "line": 147,
+   "theorem": "pole_lower_bound_nonneg",
+   "file": "src/zeta/ZeroFreeRegion.v",
+   "claim": "[^2]: `src/zeta/ZeroFreeRegion.v` (в шапке: «AXIOMS: none», 0 аксиом): `pole_lower_bound`, `pole_lower_bound_nonneg`, `pole_lower_bound_monotone` и `pole_large` — нижняя оценка «полюсного» вклада, выражающая отталкивание нулей от $\\Re s=1$ на рациональном/процессном уровне; также `mertens_combination`, `gap_unbounded`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:46): Lemma pole_lower_bound_nonneg : forall N delta, 0 <= delta -> delta * inject_Z (Z.of_nat (N * N)) <= harmonic_sum N -> 0 <= pole_lower_bound N delta. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
+   "theorem": "pole_lower_bound_monotone",
+   "file": "src/zeta/ZeroFreeRegion.v",
+   "claim": "[^2]: `src/zeta/ZeroFreeRegion.v` (в шапке: «AXIOMS: none», 0 аксиом): `pole_lower_bound`, `pole_lower_bound_nonneg`, `pole_lower_bound_monotone` и `pole_large` — нижняя оценка «полюсного» вклада, выражающая отталкивание нулей от $\\Re s=1$ на рациональном/процессном уровне; также `mertens_combination`, `gap_unbounded`, `integer_zero_free` и *модельная*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:62): Lemma pole_lower_bound_monotone : forall N d1 d2, 0 <= d1 -> d1 <= d2 -> pole_lower_bound N d2 <= pole_lower_bound N d1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
+   "theorem": "integer_zero_free",
+   "file": "src/zeta/ZeroFreeRegion.v",
+   "claim": "также `mertens_combination`, `gap_unbounded`, `integer_zero_free` и *модельная* ширина $\\texttt{dvp\\_width}=c/(1+|t|)$ с $\\texttt{dvp\\_boundary}=1-\\texttt{dvp\\_width}\\to 1$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:316): Corollary integer_zero_free : forall k N, ~ (zeta_partial k N == 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "mertens_f_nonneg",
+   "file": "src/zeta/TrigInequality.v",
+   "claim": "Здесь `mertens_f`$(x)=2(1+x)^2$ (комбинация Мертенса после подстановки $\\cos 2\\theta\\to{}$`double_angle_form`$(x)=2x^2-1$), и `mertens_f_nonneg`: $\\texttt{mertens\\_f}(x)\\ge 0$ для всех рациональных $x$; и `mertens_f_positive`: $\\texttt{mertens\\_f}(x)>0$ при $x\\ne -1$ (с нулём лишь при $x=-1$, `mertens_f_zero_iff`); `trig_inequality_algebraic`, `trig_inequality_double_angle`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:87): Theorem mertens_f_nonneg : forall x : Q, 0 <= mertens_f x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "mertens_f_positive",
+   "file": "src/zeta/TrigInequality.v",
+   "claim": "и `mertens_f_positive`: $\\texttt{mertens\\_f}(x)>0$ при $x\\ne -1$ (с нулём лишь при $x=-1$, `mertens_f_zero_iff`); `trig_inequality_algebraic`, `trig_inequality_double_angle`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:150): Theorem mertens_f_positive : forall x : Q, ~ (x == -(1)) -> 0 < mertens_f x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "mertens_f_zero_iff",
+   "file": "src/zeta/TrigInequality.v",
+   "claim": "и `mertens_f_positive`: $\\texttt{mertens\\_f}(x)>0$ при $x\\ne -1$ (с нулём лишь при $x=-1$, `mertens_f_zero_iff`); `trig_inequality_algebraic`, `trig_inequality_double_angle`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:141): Theorem mertens_f_zero_iff : forall x : Q, mertens_f x == 0 <-> x == -(1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "trig_inequality_algebraic",
+   "file": "src/zeta/TrigInequality.v",
+   "claim": "`trig_inequality_algebraic`, `trig_inequality_double_angle`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:75): Theorem trig_inequality_algebraic : forall x : Q, 0 <= 3 + 4 * x + (2 * x * x - 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "trig_inequality_double_angle",
+   "file": "src/zeta/TrigInequality.v",
+   "claim": "`trig_inequality_algebraic`, `trig_inequality_double_angle`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:210): Theorem trig_inequality_double_angle : forall x : Q, 0 <= 3 + 4 * x + double_angle_form x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "rh_zero_variance",
+   "file": "src/zeta/ZeroCountingProcess.v",
+   "claim": "В файле также введена процессная формулировка `rh_zero_variance` и доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.5. rh_zero_variance := forall beta, 0 < beta -> beta < 1 -> beta == critical_line — «всякое рациональное число между 0 и 1 равно 1/2». Опровергается ядром без допущений (zero_variance_false, пробный файл RefuteCheck.v). Нулей и дзеты в определении нет; формулировкой гипотезы оно не является. Сокращённые имена `_pos`, `_mono_K` — это zero_count_bound_pos и zero_count_bound_mono_K. Лечится словами и, вместе с местом 7.1, формализацией."
+  },
+  {
+   "line": 150,
+   "theorem": "rh_implies_no_deviation",
+   "file": "src/zeta/ZeroCountingProcess.v",
+   "claim": "доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.5. rh_implies_no_deviation : forall beta, rh_zero_variance -> 0 < beta -> beta < 1 -> beta - critical_line == 0 — следствие из опровержимой посылки (см. запись о rh_zero_variance)."
+  },
+  {
+   "line": 150,
+   "theorem": null,
+   "file": "src/zeta/ZeroCountingProcess.v",
+   "claim": "*грубая линейная* оценка (с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Оговорка точна: zero_count_bound K T := K·(T + 1)."
+  },
+  {
+   "line": 150,
+   "theorem": "_pos",
+   "claim": "(с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта. Полная асимптотика $N(T)\\sim(T\\log T)/(2\\pi)$ — классический результат. В файле также введена процессная формулировка `rh_zero_variance` и доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени zero_count_bound_pos (ZeroCountingProcess.v:66); лемма существует, без допущений.",
+   "external": true
+  },
+  {
+   "line": 150,
+   "theorem": "_mono_K",
+   "claim": "(с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта. Полная асимптотика $N(T)\\sim(T\\log T)/(2\\pi)$ — классический результат. В файле также введена процессная формулировка `rh_zero_variance` и доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени zero_count_bound_mono_K (ZeroCountingProcess.v:76); лемма существует, без допущений.",
+   "external": true
+  },
+  {
+   "line": 150,
+   "theorem": "zero_count_bound_nonneg",
+   "file": "src/zeta/ZeroCountingProcess.v",
+   "claim": "[^5]: `src/zeta/ZeroCountingProcess.v` (в шапке: «AXIOMS: none», 0 аксиом): $\\texttt{zero\\_count\\_bound} K T := K\\cdot(T+1)$ — *грубая линейная* оценка (с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZeroCountingProcess.v:50): Lemma zero_count_bound_nonneg : forall K T, 0 <= T -> 0 <= zero_count_bound K T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 151,
+   "theorem": "zero_squeeze",
+   "file": "src/zeta/PartialSumZeros.v",
+   "claim": "`zero_squeeze`, reflection distance; наследует `classic`. Это процессный каркас, а не доказательство миграции всех нулей $\\zeta_N$ к прямой.",
+   "page_price": "наследует classic",
+   "verdict": "mismatch-price",
+   "note": "Место 5.2. zero_squeeze : forall sigma, 0 < sigma -> sigma < 1 -> 0 < reflect_sigma sigma /\\ reflect_sigma sigma < 1 — замкнута, как и все 29 объявлений PartialSumZeros.v."
+  }
+ ]
+}

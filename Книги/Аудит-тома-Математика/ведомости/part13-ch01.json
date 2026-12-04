@@ -1,0 +1,220 @@
+{
+ "batch": "audit-part-13",
+ "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+ "checked": "2026-12-04",
+ "auto": true,
+ "records": [
+  {
+   "line": 19,
+   "theorem": null,
+   "claim": "Всё это в ToS проводится *без\nаксиомы выбора*, через явные алгоритмические конструкции.",
+   "page_price": "без аксиомы выбора, через явные алгоритмические конструкции",
+   "verdict": "mismatch-price",
+   "note": "Место 1.1. Сказано о всей Части. По компилятору в 33 файлах, названных в Части (881 объявление), 26 утверждений стоят на законе исключённого третьего (ZetaProcess.v — 3, ComplexZeta.v — 5, EulerExtension.v — 6, ZeroFreeRegion.v — 5, ExplicitFormula.v — 3, RH_FinalAssessment.v — 3, RH_Phase1_Synthesis.v — 1) и ещё три (ZeroStructure.v: zero_dichotomy, zero_structure, zero_classification) — на нём и на L4_witness (ex -> sig, выбор свидетеля). Такие утверждения явной конструкции не дают. Для четырёх файлов главы 13.1 всё замкнуто. Лечится словами (где цена названа по главам) и формализацией (места 2.2, 2.3)."
+  },
+  {
+   "line": 53,
+   "theorem": "smallest_factor",
+   "file": "src/stdlib/Primes.v",
+   "claim": "Отдельная функция\n`smallest_factor` ищет наименьший делитель пробным делением и останавливается уже\nпри $d^2>n$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 1.2. О функции доказаны три вычисленных значения: smallest_factor_2 (= 2), smallest_factor_6 (= 2), smallest_factor_7 (= 7). Общих утверждений — что значение делит n, что оно простое, что оно наименьшее среди делителей, больших единицы, — в формализации нет. Определение: smallest_factor n := smallest_factor_aux n n 2; перебор идёт от 2 и прекращается при n < d·d (описание хода на странице верно). Лечится формализацией: три общие леммы о функции (набросок не собран)."
+  },
+  {
+   "line": 76,
+   "theorem": "factor_exists",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "**Существование как алгоритм.**  Разложение не постулируется, а *строится*: для\n$n\\ge 2$ берётся наименьший делитель (он прост), число делится на него, и процедура повторяется.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 1.3. Функции разложения в формализации нет. factor_exists (PrimeFactorization.v:160): forall n, 1 <= n -> exists l, Forall is_prime l /\\ prod_list l = n — утверждение о существовании списка, доказанное сильной индукцией; список не вычисляется. Описанная процедура (наименьший делитель, деление, повтор) функцией не определена. Сноска 3 описывает теорему верно («сильная индукция»). Лечится формализацией: функция factorize и её спецификация (набросок не собран)."
+  },
+  {
+   "line": 99,
+   "theorem": "exists_larger_prime",
+   "file": "src/numbertheory/EuclidInfinitude.v",
+   "claim": "не «существует бесконечное множество», а *алгоритм неограниченного\nпостроения*.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 1.4. exists_larger_prime (EuclidInfinitude.v:59): forall N, exists p, is_prime p /\\ N < p — существование, без допущений. Функции, которая по N выдаёт простое число, большее N, в формализации нет; слова «алгоритм неограниченного построения» и «программно строим» (стр. 106–107) описывают ход доказательства. Лечится формализацией: функция next_prime со спецификацией (набросок не собран)."
+  },
+  {
+   "line": 127,
+   "theorem": null,
+   "file": "src/numbertheory/PrimeCounting.v",
+   "claim": "счётчик монотонно растёт и неограниченно (последнее — прямое\nследствие евклидовой бесконечности",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 1.5. Монотонность доказана (pi_monotone). Неограниченности счётчика в формализации нет: о росте в PrimeCounting.v есть pi_ge_1 (forall x, 2 <= x -> 1 <= pi x) и одно сравнение pi_grows (pi 10 < pi 1000). Лечится формализацией: forall M, exists x, M <= pi x из exists_larger_prime (набросок не собран)."
+  },
+  {
+   "line": 199,
+   "theorem": null,
+   "file": "src/zeta/LeeYangAnalogy.v",
+   "claim": "Никакой формализации этой связи мы не предъявляем; в\nрепозитории ей соответствует лишь аналогия «нули $\\leftrightarrow$ нули статистических сумм»,\nпроводимая отдельно.[^8]",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 1.6. Нулей статистических сумм в файле нет. LeeYangAnalogy.v (12 Qed, без допущений) содержит три перечисления-метки (ZeroLocus := Circle | Line | Plane; ProductType; Positivity), утверждения о метках (например, different_geometry : lee_yang_locus <> rh_locus, то есть Circle <> Line) и два положительных рациональных числа ising_Z_1, ising_Z_2. Статистическая сумма как функция и её нули не определены; дзета в файле не участвует. Сноска 8 (стр. 230) называет это «структурной аналогией между нулями дзеты и нулями статистических сумм». Лечится словами: аналогия изложена в комментариях файла, формализованы метки."
+  },
+  {
+   "line": 209,
+   "theorem": null,
+   "claim": "машинно проверена с\nнуля (0 аксиом, по `Print Assumptions`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Подтверждено компилятором: в четырёх файлах главы (stdlib/Primes.v — 29 объявлений, PrimeFactorization.v — 22, EuclidInfinitude.v — 5, PrimeCounting.v — 10) все объявления замкнуты."
+  },
+  {
+   "line": 223,
+   "theorem": null,
+   "claim": "(9 файлов, 138 `Qed`, 0 `Admitted`, 0 аксиом",
+   "page_price": "",
+   "verdict": "wrong-number",
+   "note": "Место 1.7. На 04.12.2026 в src/numbertheory/ 11 файлов и 195 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, VonMangoldt 15); Admitted нет; все 228 объявлений каталога замкнуты. То же устаревшее число — в главе 13.7 (стр. 141). Лечится словами."
+  },
+  {
+   "line": 223,
+   "theorem": null,
+   "claim": "Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`) и `PrimeCounting.v` (9 `Qed`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Счёт Qed сверен с файлами: 21, 21, 5, 9."
+  },
+  {
+   "line": 224,
+   "theorem": null,
+   "file": "src/stdlib/Primes.v",
+   "claim": "Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `sieve 8` вычисляется в $[2;3;5;7]$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Значения проверены вычислением в файле; лемма о решете названа sieve_10 и утверждает sieve 8 = [2; 3; 5; 7] (Primes.v:155)."
+  },
+  {
+   "line": 224,
+   "theorem": "prime_ge_2",
+   "file": "src/stdlib/Primes.v",
+   "claim": "В самом `Primes.v` имеются частичные reflection-леммы `prime_ge_2` и `prime_not_composite`; полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Primes.v:163): Lemma prime_ge_2 : forall n, is_prime_bool n = true -> 2 <= n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 224,
+   "theorem": "prime_not_composite",
+   "file": "src/stdlib/Primes.v",
+   "claim": "В самом `Primes.v` имеются частичные reflection-леммы `prime_ge_2` и `prime_not_composite`; полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Primes.v:213): Lemma prime_not_composite : forall n, is_prime_bool n = true -> forall d, 2 <= d -> d < n -> divides_bool d n = false. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 224,
+   "theorem": "is_prime_bool_true_is_prime",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:87): Lemma is_prime_bool_true_is_prime : forall n, is_prime_bool n = true -> is_prime n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 225,
+   "theorem": "prime_factorization_unique",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе. 21 `Qed`, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:243): Theorem prime_factorization_unique : forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = prod_list l2 -> Permutation l1 l2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 225,
+   "theorem": "fundamental_theorem_of_arithmetic",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе. 21 `Qed`, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:271): Theorem fundamental_theorem_of_arithmetic : forall n, 1 <= n -> (exists l, Forall is_prime l /\\ prod_list l = n) /\\ (forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = n -> prod_list l2 = n -> Permutation l1 l2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 226,
+   "theorem": "euclid_lemma",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "[^4]: `euclid_lemma` в `PrimeFactorization.v`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:138): Lemma euclid_lemma : forall p a b, is_prime p -> divides p (a * b) -> divides p a \\/ divides p b. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 227,
+   "theorem": "factorization_12",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "[^5]: `factorization_12` и `factorization_12_unique` в `PrimeFactorization.v`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:287): Example factorization_12 : Forall is_prime [2;2;3] /\\ prod_list [2;2;3] = 12. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 227,
+   "theorem": "factorization_12_unique",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "[^5]: `factorization_12` и `factorization_12_unique` в `PrimeFactorization.v`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:298): Example factorization_12_unique : forall l, Forall is_prime l -> prod_list l = 12 -> Permutation l [2;2;3]. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 228,
+   "theorem": "divides_fact",
+   "file": "src/numbertheory/EuclidInfinitude.v",
+   "claim": "вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:41): Lemma divides_fact : forall n p, 1 <= p -> p <= n -> divides p (fact n). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 228,
+   "theorem": "primes_not_finite",
+   "file": "src/numbertheory/EuclidInfinitude.v",
+   "claim": "вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:98): Theorem primes_not_finite : forall l, ~ (forall p, is_prime p -> In p l). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 228,
+   "theorem": "exists_prime_divisor",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "Опирается на `exists_prime_divisor` из `PrimeFactorization.v`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:186): Lemma exists_prime_divisor : forall n, 2 <= n -> exists p, is_prime p /\\ divides p n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 229,
+   "theorem": null,
+   "file": "src/numbertheory/PrimeCounting.v",
+   "claim": "машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Четыре значения счётчика простых проверены вычислением в файле."
+  },
+  {
+   "line": 229,
+   "theorem": "in_sieve_iff",
+   "file": "src/numbertheory/PrimeCounting.v",
+   "claim": "[^7]: `PrimeCounting.v`: `pi x := length (sieve x)`; машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$; доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`). 9 `Qed`, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeCounting.v:64): Lemma in_sieve_iff : forall x p, In p (sieve x) <-> (2 <= p /\\ p <= x) /\\ is_prime_bool p = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 229,
+   "theorem": "pi_monotone",
+   "file": "src/numbertheory/PrimeCounting.v",
+   "claim": "[^7]: `PrimeCounting.v`: `pi x := length (sieve x)`; машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$; доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`). 9 `Qed`, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeCounting.v:78): Lemma pi_monotone : forall x y, x <= y -> pi x <= pi y. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

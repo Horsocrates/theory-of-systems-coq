@@ -1,0 +1,124 @@
+{
+ "batch": "audit-part-13",
+ "chapter": "13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md",
+ "checked": "2026-12-04",
+ "auto": true,
+ "records": [
+  {
+   "line": 32,
+   "theorem": "zeta_partial",
+   "file": "src/zeta/ZetaProcess.v",
+   "claim": "Definition zeta_term (k n : nat) : Q := 1 / nat_power (S n) k.\nDefinition zeta_partial (k N : nat) : Q := (* sum of zeta_term k n over n < N *).\nDefinition zeta_process (k : nat) : nat -> Q := fun N => zeta_partial k N.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.1. Блок кода не совпадает с файлом. В файле: zeta_term (k : nat) (n : nat) : Q := / nat_power (S n) k; zeta_partial (k N : nat) : Q := partial_sum (zeta_term k) N; zeta_process (k : nat) : nat -> Q := zeta_partial k. Сдвиг счёта: partial_sum a N = a 0 + … + a N, поэтому zeta_partial k N есть сумма N+1 слагаемых, от n = 1 до n = N+1; комментарий блока «over n < N» и формула Σ_{n≤N} (стр. 185) дают на одно слагаемое меньше. Лечится словами (блок — дословно из файла)."
+  },
+  {
+   "line": 60,
+   "theorem": "zeta_process_cauchy",
+   "file": "src/zeta/ZetaProcess.v",
+   "claim": "телескопическая оценка хвоста *явная*: по данному\n$\\varepsilon>0$ выписывается $N(\\varepsilon)$, для которого $|\\zeta_N(k)-\\zeta_M(k)|<\\varepsilon$\nпри $M,N\\ge N(\\varepsilon)$.",
+   "page_price": "наследует classic (сказано на странице)",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.2. Выписанного N(ε) в формализации нет. zeta_process_cauchy (ZetaProcess.v:376): forall k, 2 <= k -> is_cauchy (zeta_process k) — получена через MonotoneConvergence и стоит на законе исключённого третьего (цена на странице названа верно). Леммы zeta_term_2_le_shifted_tele и zeta_partial_bounded дают оценку слагаемого и границу 2, модуля сходимости не дают. То же на стр. 185 («с явным модулем сходимости») и 214–215 («с явной телескопической оценкой»). Лечится формализацией: свойство Коши с выписанным N(ε), без classic (набросок не собран)."
+  },
+  {
+   "line": 62,
+   "theorem": "zeta_partial_bounded",
+   "file": "src/zeta/ZetaProcess.v",
+   "claim": "Сама эта оценка не использует аксиому выбора; при этом переход\n«монотонно ограниченная последовательность $\\Rightarrow$ процесс Коши» в текущем формальном слое\nидёт через `MonotoneConvergence` и наследует `classic` (L3, не AC).",
+   "page_price": "оценка без выбора; оформление Коши — classic",
+   "verdict": "ok",
+   "note": "Цена названа верно: zeta_term_2_le_shifted_tele и zeta_partial_bounded (forall k N, 2 <= k -> zeta_partial k N <= 2) замкнуты; zeta_process_cauchy стоит на Classical_Prop.classic."
+  },
+  {
+   "line": 94,
+   "theorem": "modulus_bound_integer",
+   "file": "src/zeta/ComplexZeta.v",
+   "claim": "нормы, оценка модуля\n$|\\zeta_N(\\sigma+it)|\\le\\zeta_N(\\sigma)$",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.4. Оценки при ненулевой мнимой части в формализации нет. modulus_bound_integer : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N — равенство квадрата нормы квадрату вещественной суммы в точке с нулевой мнимой частью. Комплексного показателя в файле нет (страница говорит это в сноске 5). Лечится словами; оценка при t ≠ 0 — горизонт (нужны экспонента и логарифм)."
+  },
+  {
+   "line": 116,
+   "theorem": null,
+   "file": "src/zeta/ComplexZeta.v",
+   "claim": "В репозитории `ComplexZeta.v` формализует процессы для отдельных областей и\nдихотомию сходимости",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.5. Областей плоскости в файле нет: показатель — натуральное число k. Формализованы суммы при целых k и дихотомия «k = 1 — не процесс Коши, k ≥ 2 — процесс Коши» (zeta_dichotomy). Лечится словами."
+  },
+  {
+   "line": 133,
+   "theorem": null,
+   "file": "src/zeta/ZetaProcess.v",
+   "claim": "машинно\nпроверяется *процесс* — сходимость частичных сумм и частичных произведений к этому пределу",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.7. Сходимости «к этому пределу» в формализации нет: числа π в ней нет. Доказано, что частичные суммы при k ≥ 2 образуют процесс Коши (на classic) и не превосходят 2 (zeta_partial_bounded, без допущений). Лечится словами: «свойство Коши и граница»."
+  },
+  {
+   "line": 230,
+   "theorem": "zeta_dichotomy",
+   "file": "src/zeta/ComplexZeta.v",
+   "claim": "*Оговорка об аксиомах:* `ZetaProcess.v` в Cauchy-оформлении наследует `classic` (L3 — исключённое третье, одна из двух базовых аксиом тома) через `MonotoneConvergence`; это L3, а не аксиома выбора.",
+   "page_price": "classic назван только для ZetaProcess.v",
+   "verdict": "mismatch-price",
+   "note": "Место 2.6. Оговорка неполна. В ComplexZeta.v на законе исключённого третьего стоят пять утверждений: harmonic_diverges, pole_unbounded, zeta_dichotomy, zeta_1_unbounded, complex_zeta_summary; два из них названы в сноске 5 без оговорки. В ZetaProcess.v — три: zeta_process_cauchy, zeta_real, zeta_gen_cauchy; остальные 28 объявлений замкнуты. Формулировка zeta_dichotomy странице отвечает: (~ is_cauchy (zeta_process 1)) /\\ (forall k, 2 <= k -> is_cauchy (zeta_process k)). Лечится словами; после доведения мест 2.2 и 2.3 цена уменьшится."
+  },
+  {
+   "line": 232,
+   "theorem": "zeta_term_2_le_shifted_tele",
+   "file": "src/zeta/ZetaProcess.v",
+   "claim": "[^3]: `zeta_process_cauchy` в `ZetaProcess.v`: $\\forall k,\\ 2\\le k\\Rightarrow \\texttt{is\\_cauchy}(\\texttt{zeta\\_process} k)$. Явную телескопическую оценку дают `zeta_term_2_le_shifted_tele` и `zeta_partial_bounded`; Cauchy-оформление наследует `classic` через `MonotoneConvergence`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:298): Lemma zeta_term_2_le_shifted_tele : forall n : nat, (1 <= n)%nat -> zeta_term 2 n <= / inject_Z (Z.of_nat n) - / inject_Z (Z.of_nat (S n)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 233,
+   "theorem": "pole_unbounded",
+   "file": "src/zeta/ComplexZeta.v",
+   "claim": "Стандартная группировка $1+\\tfrac12+(\\tfrac13+\\tfrac14)+\\dots>1+\\tfrac12+\\tfrac12+\\dots$ даёт неограниченный рост: для любого $M$ найдётся $N$ с $\\sum_{n\\le N}1/n>M$. Это алгоритмическое утверждение о расходимости.",
+   "page_price": "«алгоритмическое утверждение»",
+   "verdict": "mismatch-price",
+   "note": "Место 2.3. Неограниченность частичных сумм гармонического ряда доказана в ComplexZeta.v: pole_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N — и стоит на законе исключённого третьего (как и harmonic_diverges, zeta_1_unbounded). Названная в сноске zeta_1_not_cauchy (ZetaProcess.v:479, без допущений) утверждает иное: процесс не есть процесс Коши. Лечится формализацией: неограниченность с выписанным N без classic, из оценки блоков harmonic_block_lower_bound (набросок не собран)."
+  },
+  {
+   "line": 233,
+   "theorem": "zeta_1_not_cauchy",
+   "file": "src/zeta/ZetaProcess.v",
+   "claim": "[^4]: `zeta_1_not_cauchy` в `ZetaProcess.v`. Стандартная группировка $1+\\tfrac12+(\\tfrac13+\\tfrac14)+\\dots>1+\\tfrac12+\\tfrac12+\\dots$ даёт неограниченный рост: для любого $M$ найдётся $N$ с $\\sum_{n\\le N}1/n>M$. Это алгоритмическое утверждение о расходимости.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:479): Theorem zeta_1_not_cauchy : ~ is_cauchy (partial_sum (zeta_term 1)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 234,
+   "theorem": null,
+   "file": "src/zeta/ComplexZeta.v",
+   "claim": "*Честно:* полная формула $n^{-s}=e^{-s\\ln n}=n^{-\\sigma}\\bigl(\\cos(t\\ln n)-i\\sin(t\\ln n)\\bigr)$ для произвольного комплексного $s$ в этом файле *не* строится",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Подтверждено: показателя с ненулевой мнимой частью в файле нет; zeta_complex_at_integer k N := mkComplex (zeta_partial k N) 0."
+  },
+  {
+   "line": 235,
+   "theorem": null,
+   "claim": "Этот принцип («алгоритмическая жёсткость» аналитических функций) подробно обсуждается в линии об аналитических функциях Части VII",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.9. Ссылка без адреса: на страницах Части VII «алгоритмической жёсткости» и разбора единственности продолжения нет (корень «жёсткост» встречается в томе только в двух главах Части VIII об уравнениях и на этой странице). Лечится словами."
+  },
+  {
+   "line": 236,
+   "theorem": "zeta_neg_0",
+   "file": "src/experimental/BernoulliNumbers.v",
+   "claim": "Там же задан Bernoulli-слой $\\texttt{zeta\\_neg}(k):=-B_{k+1}/(k+1)$ и машинно вычислены первые значения (`zeta_neg_0..3`",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.8. zeta_neg_0 (BernoulliNumbers.v:315): zeta_neg 0 == 1#2. Классическое значение ζ(0) = −1/2: формула −B_{k+1}/(k+1) при B₁ = −1/2 верна для k ≥ 1, а при k = 0 даёт противоположный знак. Значения zeta_neg_1 (−1/12), zeta_neg_2 (0), zeta_neg_3 (1/120) классическим отвечают. Лечится формализацией или словами: значение при k = 0 определить отдельно либо убрать из перечня."
+  }
+ ]
+}

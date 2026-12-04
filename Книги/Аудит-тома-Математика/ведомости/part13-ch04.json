@@ -1,0 +1,143 @@
+{
+ "batch": "audit-part-13",
+ "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+ "checked": "2026-12-04",
+ "auto": true,
+ "records": [
+  {
+   "line": 28,
+   "theorem": "functional_equation_structure",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "лемма `functional_equation_structure` (до июня 2026 — аксиома)\nдоказывает только, что отражение $\\rho\\mapsto 1-\\rho$ сохраняет формальный предикат нетривиального\nнуля (Коши-процесс в критической полосе; условия обращения дзеты в нуль в нём нет)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сказано точно: functional_equation_structure : forall rho, is_nontrivial_zero rho -> is_nontrivial_zero (reflect_zero rho); предикат — процесс Коши в критической полосе, условия на дзету нет. Без допущений."
+  },
+  {
+   "line": 48,
+   "theorem": "reflect",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "есть отражение комплексной плоскости относительно прямой $\\Re s=1/2$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.1. reflect s := mkComplex (1 − tc_re s) (− tc_im s) — это s ↦ 1 − s, центральная симметрия относительно точки 1/2: мнимая часть меняет знак. Отражение относительно прямой Re s = 1/2 есть s ↦ 1 − s̄ (мнимая часть сохраняется); так оно записано в главе 13.7 (стр. 60–71). Ядром проверено (пробный файл Part13Sketch.v, без допущений): tc_eq (reflect s) s <-> tc_re s == 1/2 /\\ tc_im s == 0 — неподвижная точка у reflect одна. То же на стр. 35–36, 132, 137–138, 153–154, 161–163. Развилка для автора (формула): лечится формализацией — reflect_line := 1 − s̄ с теоремой «неподвижные точки — в точности прямая» (набросок собран) — и словами."
+  },
+  {
+   "line": 51,
+   "theorem": "reflect_fixed_iff",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "*неподвижные точки отражения — это в точности прямая $\\Re s=1/2$*.[^2]",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.1. reflect_fixed_iff : forall s, tc_re (reflect s) == tc_re s <-> tc_re s == 1#2 — сравниваются только вещественные части s и reflect s; о неподвижности точки (tc_eq (reflect s) s) утверждения нет. Точка прямой с ненулевой мнимой частью отображением reflect сдвигается (ядром проверено: reflect_moves_line_points, пробный файл). Сноска 2 (стр. 176) читает лемму как «s — неподвижная точка отражения»."
+  },
+  {
+   "line": 53,
+   "theorem": null,
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "$\\Re s=1/2$ — это линия неподвижных точек отражения $s\\mapsto 1-s$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.1. У отображения s ↦ 1 − s одна неподвижная точка, s = 1/2; линия неподвижных точек — у s ↦ 1 − s̄. См. первую запись места 4.1."
+  },
+  {
+   "line": 91,
+   "theorem": "RH_all_equivalent",
+   "file": "src/zeta/RH_Statement.v",
+   "claim": "В нашем слое Гипотеза Римана формализована в *трёх\nэквивалентных формах*, и эквивалентность машинно проверена",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.3. То же, что место 7.1. Три определения гипотезу не формулируют: is_nontrivial_zero rho := is_cauchy_complex rho /\\ in_critical_strip rho — условия обращения дзеты в нуль в нём нет (страница говорит это на стр. 29–30). Поэтому RH_zeros, RH_process, RH_fixed утверждают «всякий процесс Коши в полосе сходится к прямой» и опровергаются ядром без допущений (свидетель — постоянная 1/4; пробный файл RefuteCheck.v). RH_all_equivalent верна как связь трёх ложных утверждений; записана она как RH_zeros <-> (RH_process /\\ (RH_process <-> RH_fixed)). Лечится формализацией: три формы для произвольного предиката нуля и теорема о том, что формальный предикат гипотезу не выражает (набросок собран)."
+  },
+  {
+   "line": 175,
+   "theorem": null,
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "(в шапке прямо: «AXIOMS: classic only",
+   "page_price": "«AXIOMS: classic only» (по шапке файла)",
+   "verdict": "mismatch-price",
+   "note": "Место 4.2. Шапка файла процитирована верно, но по компилятору все 17 объявлений FunctionalEquation.v замкнуты: закон исключённого третьего в файле не используется. Лечится словами (и, по слову автора, правкой шапки файла)."
+  },
+  {
+   "line": 175,
+   "theorem": "reflect_involutive",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `RH_iff_reflect_equiv`; само аналитическое уравнение — классическое чтение, не теорема.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:51): Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 175,
+   "theorem": "RH_iff_reflect_equiv",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `RH_iff_reflect_equiv`; само аналитическое уравнение — классическое чтение, не теорема.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Утверждение верно и связывает RH_zeros (место 4.3) с формой через отражение; сама RH_zeros опровержима. Формулировка сверена с файлом (zeta/FunctionalEquation.v:212): Theorem RH_iff_reflect_equiv : RH_zeros <-> (forall rho, is_nontrivial_zero rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 176,
+   "theorem": "ring",
+   "claim": "(доказываются `ring`/`lra`), и они *не* зависят от функционального уравнения — лишь от определения отражения.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Тактика Rocq, не имя утверждения.",
+   "external": true
+  },
+  {
+   "line": 176,
+   "theorem": "reflect_re",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` ($\\Re s=\\tfrac12 \\Leftrightarrow s$ — неподвижная точка отражения).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:65): Lemma reflect_re : forall s : TComplex, tc_re (reflect s) == 1 - tc_re s. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 176,
+   "theorem": "reflect_im",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` ($\\Re s=\\tfrac12 \\Leftrightarrow s$ — неподвижная точка отражения).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:72): Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 177,
+   "theorem": "RH_zeros",
+   "file": "src/zeta/RH_Statement.v",
+   "claim": "`RH_zeros` (все нетривиальные нули на $\\Re s=1/2$)",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.3. RH_zeros := forall rho, is_nontrivial_zero rho -> on_critical_line rho, где «нетривиальный нуль» — всякий процесс Коши в полосе. Опровергается ядром без допущений (RH_zeros_false, пробный файл)."
+  },
+  {
+   "line": 177,
+   "theorem": "RH_process",
+   "file": "src/zeta/RH_Statement.v",
+   "claim": "`RH_process` (процессная форма), `RH_fixed` (форма неподвижной точки), и `RH_all_equivalent` — их машинно проверенная эквивалентность. Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.3. Опровергается ядром без допущений (RH_process_false, пробный файл); причина та же — предикат нуля без условия на дзету."
+  },
+  {
+   "line": 177,
+   "theorem": "RH_fixed",
+   "file": "src/zeta/RH_Statement.v",
+   "claim": "`RH_fixed` (форма неподвижной точки), и `RH_all_equivalent` — их машинно проверенная эквивалентность. Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.3. Опровергается ядром без допущений (RH_fixed_false, пробный файл); причина та же — предикат нуля без условия на дзету."
+  },
+  {
+   "line": 178,
+   "theorem": "zero_structure",
+   "file": "src/zeta/ZeroStructure.v",
+   "claim": "и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`); сторона, зависящая от самого уравнения, — классическое чтение.",
+   "page_price": "classic и L4_witness (названо верно)",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, RH_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами."
+  }
+ ]
+}

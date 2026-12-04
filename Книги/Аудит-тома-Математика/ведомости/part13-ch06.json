@@ -1,0 +1,150 @@
+{
+ "batch": "audit-part-13",
+ "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
+ "checked": "2026-12-04",
+ "auto": true,
+ "records": [
+  {
+   "line": 44,
+   "theorem": "chebyshev_theta",
+   "file": "src/zeta/PrimeSumBounds.v",
+   "claim": "чебышёвская сумма $\\texttt{chebyshev\\_theta} N=\n\\sum_{p\\le N}\\log_{\\text{прибл}}(p)$.[^2]",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.2. chebyshev_theta N := sum_over_primes (fun p => log_approx p) N, где log_approx n := harmonic n (LogZeta.v:50) — гармоническое число H_p = 1 + 1/2 + … + 1/p, а не логарифм: H_p = ln p + 0,577… + малое, так что сумма отличается от θ(N) = Σ ln p примерно на 0,577·π(N). Сноска 2 (стр. 170) пишет «соответствует θ(x) = Σ log p». Связи суммы с логарифмом в формализации нет (логарифма в ней нет). Лечится словами: «сумма гармонических чисел по простым — рациональная замена θ»."
+  },
+  {
+   "line": 66,
+   "theorem": null,
+   "file": "src/zeta/LogZeta.v",
+   "claim": "В ToS машинно проверена *рациональная* сторона логарифмирования произведения Эйлера:\nконечные частичные суммы ряда $\\sum_{m\\ge 1}\\frac{x^{m}}{m}$ (который классически представляет\n$\\log\\frac{1}{1-x}$) и сумм $\\sum_p\\sum_m p^{-ms}/m$, с положительностью и монотонностью.[^3]",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.3. Показатель в формализации — натуральное число k: prime_power_sum k N := Σ_{p≤N} 1/pᵏ, log_zeta_approx k M N := Σ_{p≤N} log_series_partial (1/pᵏ) M. Сумм с комплексным s (формула страницы p^{−ms}/m) нет. Остальное верно: частичные суммы ряда Σ xᵐ/m, неотрицательность, монотонность; все 40 объявлений LogZeta.v замкнуты. Лечится словами («при целом показателе k»)."
+  },
+  {
+   "line": 87,
+   "theorem": "explicit_formula_level",
+   "file": "src/zeta/ExplicitFormula.v",
+   "claim": "В ToS формализована *усечённая, вычислимая* форма явной формулы: на каждом уровне $K$ сумма\nвкладов нулей конечна, рациональна и вычислима.[^4]",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.4. explicit_formula_level K x := x − zeta_partial 1 K — число x минус частичная сумма гармонического ряда. Нулей, суммы по нулям и функции ψ в определении нет; K — число слагаемых гармонического ряда, а не уровень усечения по нулям. То же на стр. 89–90, 139–140, 147, 159–160 и в сноске 4. Лечится словами; усечённая явная формула с нулями — горизонт (нужны нули дзеты). Рядом доводится содержательное: psi_exp x = НОК(1, …, x) — экспоненцированная функция Чебышёва ψ (набросок не собран)."
+  },
+  {
+   "line": 116,
+   "theorem": "mangoldt_identity_upto_20",
+   "file": "src/numbertheory/VonMangoldt.v",
+   "claim": "экспоненцированная von Mangoldt и тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ (новый слой, локально)",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.1. Тождество доказано для n от 1 до 20 вычислением: mangoldt_identity_upto_20 : forall n, In n (seq 1 20) -> mangoldt_prod n = n. Общей теоремы (для всякого n ≥ 1) в формализации нет. Сноска 1 говорит об этом точно («для всех n ≤ 20»); основной текст (стр. 23–30, 128–129, 145, 157–159) и эта строка яруса — как о тождестве вообще. Лечится формализацией: forall n, 1 <= n -> mangoldt_prod n = n (тяжёлое; набросок не собран) — либо словами «проверено до 20». Слова «новый слой, локально» устарели (место 6.6)."
+  },
+  {
+   "line": 117,
+   "theorem": null,
+   "claim": "- **С `classic` (L3):** Cauchy-оформление дзеты/эйлерова процесса; усечённая явная формула (`ExplicitFormula`); синтезы свободной зоны и фаз 1/2.",
+   "page_price": "ExplicitFormula и синтезы фаз 1/2 — classic; рациональное ядро свободной зоны — 0 аксиом",
+   "verdict": "mismatch-price",
+   "note": "Место 6.5. По компилятору: ExplicitFormula.v — на classic три утверждения из 36 (pole_correction_unbounded, explicit_formula_summary, explicit_formula_axiom_check); названные в сноске 4 explicit_formula_computable и explicit_formula_step замкнуты. RH_Phase1_Synthesis.v — одно из 15; RH_Phase2_Synthesis.v — все 26 замкнуты. В строке «0 аксиом» (стр. 116) названо «рациональное ядро свободной зоны», а в ZeroFreeRegion.v пять утверждений стоят на classic (место 5.2). LogZeta.v (40) и PrimeSumBounds.v (33) замкнуты — верно. Лечится словами."
+  },
+  {
+   "line": 118,
+   "theorem": "functional_equation_structure",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "- **Лемма:** симметрия формального предиката нуля при отражении (`functional_equation_structure`); аналитическое уравнение — в классическом чтении.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, is_nontrivial_zero rho -> is_nontrivial_zero (reflect_zero rho). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 157,
+   "theorem": null,
+   "file": "src/numbertheory/VonMangoldt.v",
+   "claim": "(машинно — её\nэкспоненцированная форма с тождеством $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.1. Тождество машинно проверено для n ≤ 20; общей теоремы нет (первая запись места 6.1)."
+  },
+  {
+   "line": 169,
+   "theorem": null,
+   "claim": "*Оговорка о воспроизводимости:* слой `src/numbertheory/` ещё не вошёл в основную ветку — он собран и проверен локально (входит в `_CoqProject`); классическая *аддитивная* $\\Lambda$ с $\\log p$ при этом — стандартное математическое чтение, а машинно проверена её экспоненцированная форма.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.6. Устарело: слой src/numbertheory/ находится в origin/main (проверено 04.12.2026: VonMangoldt.v есть в origin/main). Лечится словами."
+  },
+  {
+   "line": 169,
+   "theorem": null,
+   "file": "src/numbertheory/VonMangoldt.v",
+   "claim": "`mangoldt_identity_upto_20` — тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ для всех $n\\le 20$ (0 аксиом, по `Print Assumptions`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сноска точна: тождество проверено для n от 1 до 20; все 20 объявлений VonMangoldt.v замкнуты. Lambda_exp n := if is_prime_power_bool n then smallest_factor n else 1."
+  },
+  {
+   "line": 169,
+   "theorem": "_CoqProject",
+   "claim": "(входит в `_CoqProject`); классическая *аддитивная* $\\Lambda$ с $\\log p$ при этом — стандартное математическое чтение, а машинно проверена её экспоненцированная форма.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Имя файла проекта, не имя утверждения; файлы слоя src/numbertheory/ в _CoqProject записаны.",
+   "external": true
+  },
+  {
+   "line": 170,
+   "theorem": null,
+   "file": "src/zeta/PrimeSumBounds.v",
+   "claim": "что соответствует $\\theta(x)=\\sum_{p\\le x}\\log p$ (по *простым*), а *не* полной $\\psi(x)=\\sum_{p^k\\le x}\\log p$ (по простым *степеням*)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Различение θ и ψ названо верно: сумма идёт по простым решета, не по простым степеням. О слове «соответствует» — место 6.2 (слагаемое есть гармоническое число)."
+  },
+  {
+   "line": 171,
+   "theorem": null,
+   "file": "src/zeta/LogZeta.v",
+   "claim": "`src/zeta/LogZeta.v` (в шапке: «AXIOMS: none», 0 аксиом): `log_series_term`, `log_series_partial`, `prime_power_sum`, `log_zeta_approx` — рациональные частичные суммы ряда, классически представляющего $\\log(1/(1-x))$, с неотрицательностью и монотонностью (настоящей функции `log` в файле нет). Переход к *комплексной* формуле $-\\zeta'(s)/\\zeta(s)=\\sum_n\\Lambda(n)/n^s$ требует дифференцирования, комплексного логарифма и аддитивной $\\Lambda$ — это классический аналитический слой, здесь не формализованный.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Подтверждено компилятором: все 40 объявлений LogZeta.v замкнуты. Оговорка «настоящей функции log в файле нет» точна."
+  },
+  {
+   "line": 171,
+   "theorem": "log",
+   "claim": "(настоящей функции `log` в файле нет). Переход к *комплексной* формуле $-\\zeta'(s)/\\zeta(s)=\\sum_n\\Lambda(n)/n^s$ требует дифференцирования, комплексного логарифма и аддитивной $\\Lambda$ — это классический аналитический слой, здесь не формализованный.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Страница сама говорит, что такого имени в файле нет; подтверждено.",
+   "external": true
+  },
+  {
+   "line": 172,
+   "theorem": "zero_contribution",
+   "file": "src/zeta/ExplicitFormula.v",
+   "claim": "`zero_contribution`$(\\beta,x)$ — рациональный вклад $x^{\\beta}$, `explicit_formula_level`$(K,x)$ — усечение явной формулы на уровне $K$ (вычислимо: `explicit_formula_computable`), `pole_correction`, `explicit_formula_step`. Это *усечённый процессный* вариант, наследующий `classic`; полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение поверх него.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.4. zero_contribution beta x := Qpow (Qabs x) (Z.to_nat (Qnum beta)) — |x| в степени числителя дроби beta: при beta = 1/2 это |x|, а не корень из x; значение зависит от записи дроби (1/2 и 2/4 дают разное). В explicit_formula_level определение не участвует."
+  },
+  {
+   "line": 172,
+   "theorem": "explicit_formula_computable",
+   "file": "src/zeta/ExplicitFormula.v",
+   "claim": "(вычислимо: `explicit_formula_computable`), `pole_correction`, `explicit_formula_step`. Это *усечённый процессный* вариант, наследующий `classic`; полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение поверх него.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.4. explicit_formula_computable : forall K x, exists num den, explicit_formula_level K x = num # den — у всякого рационального числа есть числитель и знаменатель; о вычислимости формулы содержательного утверждения нет."
+  },
+  {
+   "line": 172,
+   "theorem": "explicit_formula_step",
+   "file": "src/zeta/ExplicitFormula.v",
+   "claim": "ZetaProcess»): `zero_contribution`$(\\beta,x)$ — рациональный вклад $x^{\\beta}$, `explicit_formula_level`$(K,x)$ — усечение явной формулы на уровне $K$ (вычислимо: `explicit_formula_computable`), `pole_correction`, `explicit_formula_step`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Разность соседних уровней равна слагаемому гармонического ряда со знаком минус (см. место 6.4: уровень есть x минус гармоническая сумма). Формулировка сверена с файлом (zeta/ExplicitFormula.v:236): Lemma explicit_formula_step : forall K x, explicit_formula_level (S K) x - explicit_formula_level K x == -(zeta_term 1 (S K)). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}
