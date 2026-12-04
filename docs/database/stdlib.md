@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**725 files / 8560 Qed.** Score distribution: s5=1 / s4=28 / s3=101 / s2=253 / s1=318 / s0=24
+**726 files / 8586 Qed.** Score distribution: s5=1 / s4=28 / s3=101 / s2=254 / s1=318 / s0=24
 
 ---
 
@@ -31366,4 +31366,80 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Числа сертификата сохранения ответа на общедоступных данных, каждое — равенство, проверенное ядром: граница, измеренное отклонение, доля входов с сертификатом и доля коробок допуска измерения с сертификатом при семи шагах квантования.
 > _Caveat:_ Числа описывают одну малую сеть (67 параметров) и один малый набор (150 строк); разбиение на обучающие и отложенные строки одно, задано заранее (каждая третья строка отложена). Настройки обучения те же, что в первой пробе, и благоприятны для сертификата; по словам исполнителя, на отложенных строках сеть проверена один раз, настройки после этого не менялись (сценарий обучения отложенных строк не читает — проверено аудитором по тексту сценария). Коробка допуска описывает только округление записи до 0,1 см, а не погрешность самого измерения. Шаг квантования один на оба слоя. Округления при исполнении сети в машине не покрыты. Доказательства и числа подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: собственная сборка, все 61 объявление Closed under the global context, 64 формулировки стоят дословно, сценарий проверки выдаёт те же числа.
+
+---
+
+## #1947 - `src/stdlib/compression/FileContainer.v` - score 2 (methods)
+
+**A file of bytes around the proved codecs: the decompressed file equals the original byte for byte, integers return exactly, rationals within the tolerance — for every input, 0 axioms; the formal core of the executable program tosz**
+
+- **Topic.** Bits are packed into bytes (to_bytes, of_bytes), the record gets a self-delimiting length header and a padding to whole bytes (frame, unframe), two leading bits name one of four kinds of content: a file read as 8-bit bytes, a file read as 16-bit signed samples, a series of integers, a series of rationals with a tolerance. One reader decode serves all four writers. Theorems: from_file (to_file s) = Some s; decode (encode_bytes8 p b) = Some (CBytes b) for every list b and every code parameter p; the same for 16-bit samples when the values are bytes and the length is even; decode (encode_ints p d) = Some (CInts d); for eps > 0, decode (encode_rationals p eps d) returns a list within eps of d coordinate by coordinate; every written value is a byte; the length of the file is the record, the header and at most seven bits of padding.
+- **Role.** Step C5 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2). The definitions are extracted to OCaml with ExtrOcamlBasic only (numbers stay the inductive nat, positive, Z, Q of the proofs) and built into the programs of tools/tosz: tosz (compresses files; after every compression reads the record back from the disk, runs the extracted decode and compares with the input) and qcheck (the quantization checker of AnswerPreservation.v as a standalone program).
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lqa Lia PeanoNat ZArith List Bool; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/BoundedErrorCodec.v
+- **E/R/R.** _Elements:_ Lists of bits; bytes (natural numbers below 256); files (lists of bytes); four kinds of content. _Roles:_ to_bytes / of_bytes — bits and bytes; frame / unframe — the length of the record and the padding; encode_bytes8, encode_bytes16, encode_ints, encode_rationals — the writers; decode — the one reader. _Rules:_ The reader returns the file byte for byte, the integers exactly, the rationals within the tolerance; every written value is a byte. P4: finite lists; the statements hold for every length. _P4:_ 
+- **Classical counterpart.** A container format around a codec: bit packing into bytes, a length header, padding, a tag of the content kind. Verified compressors with a file-level round-trip theorem exist for lossless codecs (DEFLATE in Coq and Lean).
+- **Tags.** compression, container, file-format, roundtrip, extraction, ocaml, plan-C5, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 31), доказательства исполнителя; принято 04.12.2026.
+
+**Lemmas (47):**
+
+| name | kind | role |
+|---|---|---|
+| `bit` | Definition | бит как число 0 или 1 |
+| `byte_of_bits` | Definition | байт из восьми битов, старший первым |
+| `to_bytes` | Fixpoint | биты — в байты, по восемь |
+| `bits_of_byte` | Definition | восемь битов байта |
+| `of_bytes` | Definition | байты — в биты |
+| `pad8` | Definition | дополнение нулями до целого числа байтов |
+| `frame` | Definition | рамка: длина записи, запись, дополнение |
+| `unframe` | Definition | чтение рамки: длина и ровно столько битов |
+| `to_file` | Definition | список битов — в файл байтов |
+| `from_file` | Definition | файл байтов — в список битов |
+| `sample16` | Definition | 16-битный знаковый отсчёт из двух байтов, младший первым |
+| `samples16` | Fixpoint | файл байтов как ряд 16-битных отсчётов |
+| `bytes16` | Definition | два байта 16-битного отсчёта |
+| `unsamples16` | Definition | ряд отсчётов — в байты |
+| `Content` | Inductive | три вида содержимого: байты, целые, рациональные |
+| `encode_bytes8` | Definition | писатель: файл как ряд байтов |
+| `encode_bytes16` | Definition | писатель: файл как ряд 16-битных отсчётов |
+| `encode_ints` | Definition | писатель: ряд целых |
+| `encode_rationals` | Definition | писатель: ряд рациональных с допуском |
+| `decode` | Definition | единственный читатель: вид содержимого читается из записи |
+| `is_byte` | Definition | число меньше 256 |
+| `bit_le_one` | Lemma | бит не больше единицы |
+| `byte_of_bits_lt` | Lemma | байт из восьми битов меньше 256 |
+| `bits_of_byte_of_bits` | Lemma | восемь битов записанного байта — те же |
+| `list8_ind` | Lemma | индукция по спискам битов по восемь |
+| `to_bytes_short` | Lemma | меньше восьми битов байта не дают |
+| `to_bytes_bytes` | Lemma | всё записанное — байты |
+| `of_bytes_to_bytes` | Theorem | биты, уложенные в байты, читаются обратно (длина кратна восьми) |
+| `to_bytes_length` | Lemma | число байтов — восьмая часть числа битов |
+| `pad8_length` | Lemma | после дополнения длина кратна восьми |
+| `pad8_extra_le` | Lemma | дополнение не длиннее семи битов |
+| `unframe_frame` | Theorem | рамка читается обратно |
+| `from_file_to_file` | Theorem | ★ файл байтов читается обратно в тот же список битов |
+| `to_file_bytes` | Theorem | всякое значение файла — байт |
+| `to_file_length` | Theorem | длина файла: запись, заголовок длины и не больше семи битов дополнения |
+| `bytes16_sample16` | Lemma | пара байтов через знаковый отсчёт возвращается той же |
+| `unsamples16_samples16` | Theorem | файл чётной длины через ряд отсчётов возвращается тем же |
+| `map_to_nat_of_nat` | Lemma | байты через целые возвращаются теми же |
+| `decode_bytes8` | Theorem | ★ распакованный файл побайтно равен исходному (всякий список чисел, всякий параметр) |
+| `decode_bytes16` | Theorem | ★ то же для режима 16-битных отсчётов (байты, чётная длина) |
+| `decode_ints` | Theorem | ★ целые возвращаются в точности |
+| `decode_rationals` | Theorem | ★ рациональные возвращаются в пределах допуска |
+| `encode_ints_injective` | Theorem | разные ряды целых дают разные файлы |
+| `container_example_bytes` | Example | пример: пять байтов |
+| `container_example_16` | Example | пример: четыре 16-битных отсчёта, в том числе крайние |
+| `container_example_rationals` | Example | пример: три рациональных числа при допуске 1/20 |
+| `container_rejects_noise` | Example | пример: посторонние байты читатель отвергает |
+
+**Key lemmas (deep):**
+
+- **`decode_bytes8`** - Сквозное обещание для настоящего файла: какой бы файл ни был записан и какой бы параметр кода ни был выбран, читатель возвращает его побайтно. Посылок нет. Выбор параметра (он влияет только на размер) поэтому можно оставить без доказательства. _(roundtrip, file, lossless)_
+- **`decode_rationals`** - То же для режима с границей: каждое возвращённое число отстоит от исходного не больше чем на допуск; вид содержимого, шаг сетки и длину читатель берёт из записи. _(roundtrip, file, bounded-error)_
+- **`from_file_to_file`** - Рамка: длина записи стоит в заголовке (len_code), дополнение до целого байта — в хвосте; читатель берёт ровно столько битов, сколько записано. Обратное не утверждается: о записи, испорченной после записи, теоремы не говорят. Проверка аудитора: порча одного бита в 60 местах записи из 5000 целых — 4 отказа, 38 чтений без сообщения с изменёнными числами, 18 чтений с исходными числами; контрольной суммы в записи нет. _(frame, integrity-horizon)_
+
+**Uniqueness - score 2 (methods).** Сквозные теоремы о файле байтов для четырёх видов содержимого с одним читателем и исполняемая программа, собранная из извлечённых определений без перевода чисел в машинные; после каждого сжатия программа сама распаковывает запись доказанным читателем и сравнивает с исходным.
+> _Caveat:_ Устройство контейнера обычное (укладка битов, заголовок длины, дополнение, метка вида). Доказанные компрессоры без потерь с теоремой о файле известны (DEFLATE в Coq и Lean). Не доказаны: чтение и запись файлов, перевод байтов и чисел OCaml в структуры доказательств, разбор и печать десятичной записи, выбор параметра, компилятор OCaml и перевод ExtrOcamlBasic; для данного файла эту часть закрывает проверка распаковкой. Запись не защищена от порчи (нет контрольной суммы). Натуральные числа в извлечённом коде унарные: программа медленнее gzip, bzip2 и xz на каждом файле пробы (131072 отсчёта размаха около 30000 — 11–13 с сжатия). По размеру на пробе запись меньше, чем у gzip -9, bzip2 -9, xz -9, в 23 прогонах из 29 (плавные ряды), больше — в 6, в том числе на тексте (запись больше исходного файла). Доказательства и программы подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: 40 формулировок дословно, собственная сборка, все объявления Closed under the global context, повторное извлечение дало тот же текст побайтно, программы собраны заново и проверены на своих файлах.
 

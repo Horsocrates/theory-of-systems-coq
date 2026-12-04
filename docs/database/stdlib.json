@@ -35304,5 +35304,311 @@
       "0-axioms"
     ],
     "notes": "Формулировки закреплены аудитором (задание 30), числа вычислены ядром; принято 04.12.2026."
+  },
+  {
+    "num": 1947,
+    "path": "src/stdlib/compression/FileContainer.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "A container format around a codec: bit packing into bytes, a length header, padding, a tag of the content kind. Verified compressors with a file-level round-trip theorem exist for lossless codecs (DEFLATE in Coq and Lean).",
+    "title": "A file of bytes around the proved codecs: the decompressed file equals the original byte for byte, integers return exactly, rationals within the tolerance — for every input, 0 axioms; the formal core of the executable program tosz",
+    "topic": "Bits are packed into bytes (to_bytes, of_bytes), the record gets a self-delimiting length header and a padding to whole bytes (frame, unframe), two leading bits name one of four kinds of content: a file read as 8-bit bytes, a file read as 16-bit signed samples, a series of integers, a series of rationals with a tolerance. One reader decode serves all four writers. Theorems: from_file (to_file s) = Some s; decode (encode_bytes8 p b) = Some (CBytes b) for every list b and every code parameter p; the same for 16-bit samples when the values are bytes and the length is even; decode (encode_ints p d) = Some (CInts d); for eps > 0, decode (encode_rationals p eps d) returns a list within eps of d coordinate by coordinate; every written value is a byte; the length of the file is the record, the header and at most seven bits of padding.",
+    "role": "Step C5 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2). The definitions are extracted to OCaml with ExtrOcamlBasic only (numbers stay the inductive nat, positive, Z, Q of the proofs) and built into the programs of tools/tosz: tosz (compresses files; after every compression reads the record back from the disk, runs the extracted decode and compares with the input) and qcheck (the quantization checker of AnswerPreservation.v as a standalone program).",
+    "qed": 26,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Lqa Lia PeanoNat ZArith List Bool",
+      "stdlib/compression/PrefixCodeRoundtrip.v",
+      "stdlib/compression/LosslessCodec.v",
+      "stdlib/compression/WeightPerturbationBound.v",
+      "stdlib/compression/BoundedErrorCodec.v"
+    ],
+    "err": {
+      "elements": "Lists of bits; bytes (natural numbers below 256); files (lists of bytes); four kinds of content.",
+      "roles": "to_bytes / of_bytes — bits and bytes; frame / unframe — the length of the record and the padding; encode_bytes8, encode_bytes16, encode_ints, encode_rationals — the writers; decode — the one reader.",
+      "rules": "The reader returns the file byte for byte, the integers exactly, the rationals within the tolerance; every written value is a byte. P4: finite lists; the statements hold for every length."
+    },
+    "lemmas": [
+      {
+        "name": "bit",
+        "kind": "Definition",
+        "role": "бит как число 0 или 1"
+      },
+      {
+        "name": "byte_of_bits",
+        "kind": "Definition",
+        "role": "байт из восьми битов, старший первым"
+      },
+      {
+        "name": "to_bytes",
+        "kind": "Fixpoint",
+        "role": "биты — в байты, по восемь"
+      },
+      {
+        "name": "bits_of_byte",
+        "kind": "Definition",
+        "role": "восемь битов байта"
+      },
+      {
+        "name": "of_bytes",
+        "kind": "Definition",
+        "role": "байты — в биты"
+      },
+      {
+        "name": "pad8",
+        "kind": "Definition",
+        "role": "дополнение нулями до целого числа байтов"
+      },
+      {
+        "name": "frame",
+        "kind": "Definition",
+        "role": "рамка: длина записи, запись, дополнение"
+      },
+      {
+        "name": "unframe",
+        "kind": "Definition",
+        "role": "чтение рамки: длина и ровно столько битов"
+      },
+      {
+        "name": "to_file",
+        "kind": "Definition",
+        "role": "список битов — в файл байтов"
+      },
+      {
+        "name": "from_file",
+        "kind": "Definition",
+        "role": "файл байтов — в список битов"
+      },
+      {
+        "name": "sample16",
+        "kind": "Definition",
+        "role": "16-битный знаковый отсчёт из двух байтов, младший первым"
+      },
+      {
+        "name": "samples16",
+        "kind": "Fixpoint",
+        "role": "файл байтов как ряд 16-битных отсчётов"
+      },
+      {
+        "name": "bytes16",
+        "kind": "Definition",
+        "role": "два байта 16-битного отсчёта"
+      },
+      {
+        "name": "unsamples16",
+        "kind": "Definition",
+        "role": "ряд отсчётов — в байты"
+      },
+      {
+        "name": "Content",
+        "kind": "Inductive",
+        "role": "три вида содержимого: байты, целые, рациональные"
+      },
+      {
+        "name": "encode_bytes8",
+        "kind": "Definition",
+        "role": "писатель: файл как ряд байтов"
+      },
+      {
+        "name": "encode_bytes16",
+        "kind": "Definition",
+        "role": "писатель: файл как ряд 16-битных отсчётов"
+      },
+      {
+        "name": "encode_ints",
+        "kind": "Definition",
+        "role": "писатель: ряд целых"
+      },
+      {
+        "name": "encode_rationals",
+        "kind": "Definition",
+        "role": "писатель: ряд рациональных с допуском"
+      },
+      {
+        "name": "decode",
+        "kind": "Definition",
+        "role": "единственный читатель: вид содержимого читается из записи"
+      },
+      {
+        "name": "is_byte",
+        "kind": "Definition",
+        "role": "число меньше 256"
+      },
+      {
+        "name": "bit_le_one",
+        "kind": "Lemma",
+        "role": "бит не больше единицы"
+      },
+      {
+        "name": "byte_of_bits_lt",
+        "kind": "Lemma",
+        "role": "байт из восьми битов меньше 256"
+      },
+      {
+        "name": "bits_of_byte_of_bits",
+        "kind": "Lemma",
+        "role": "восемь битов записанного байта — те же"
+      },
+      {
+        "name": "list8_ind",
+        "kind": "Lemma",
+        "role": "индукция по спискам битов по восемь"
+      },
+      {
+        "name": "to_bytes_short",
+        "kind": "Lemma",
+        "role": "меньше восьми битов байта не дают"
+      },
+      {
+        "name": "to_bytes_bytes",
+        "kind": "Lemma",
+        "role": "всё записанное — байты"
+      },
+      {
+        "name": "of_bytes_to_bytes",
+        "kind": "Theorem",
+        "role": "биты, уложенные в байты, читаются обратно (длина кратна восьми)"
+      },
+      {
+        "name": "to_bytes_length",
+        "kind": "Lemma",
+        "role": "число байтов — восьмая часть числа битов"
+      },
+      {
+        "name": "pad8_length",
+        "kind": "Lemma",
+        "role": "после дополнения длина кратна восьми"
+      },
+      {
+        "name": "pad8_extra_le",
+        "kind": "Lemma",
+        "role": "дополнение не длиннее семи битов"
+      },
+      {
+        "name": "unframe_frame",
+        "kind": "Theorem",
+        "role": "рамка читается обратно"
+      },
+      {
+        "name": "from_file_to_file",
+        "kind": "Theorem",
+        "role": "★ файл байтов читается обратно в тот же список битов"
+      },
+      {
+        "name": "to_file_bytes",
+        "kind": "Theorem",
+        "role": "всякое значение файла — байт"
+      },
+      {
+        "name": "to_file_length",
+        "kind": "Theorem",
+        "role": "длина файла: запись, заголовок длины и не больше семи битов дополнения"
+      },
+      {
+        "name": "bytes16_sample16",
+        "kind": "Lemma",
+        "role": "пара байтов через знаковый отсчёт возвращается той же"
+      },
+      {
+        "name": "unsamples16_samples16",
+        "kind": "Theorem",
+        "role": "файл чётной длины через ряд отсчётов возвращается тем же"
+      },
+      {
+        "name": "map_to_nat_of_nat",
+        "kind": "Lemma",
+        "role": "байты через целые возвращаются теми же"
+      },
+      {
+        "name": "decode_bytes8",
+        "kind": "Theorem",
+        "role": "★ распакованный файл побайтно равен исходному (всякий список чисел, всякий параметр)"
+      },
+      {
+        "name": "decode_bytes16",
+        "kind": "Theorem",
+        "role": "★ то же для режима 16-битных отсчётов (байты, чётная длина)"
+      },
+      {
+        "name": "decode_ints",
+        "kind": "Theorem",
+        "role": "★ целые возвращаются в точности"
+      },
+      {
+        "name": "decode_rationals",
+        "kind": "Theorem",
+        "role": "★ рациональные возвращаются в пределах допуска"
+      },
+      {
+        "name": "encode_ints_injective",
+        "kind": "Theorem",
+        "role": "разные ряды целых дают разные файлы"
+      },
+      {
+        "name": "container_example_bytes",
+        "kind": "Example",
+        "role": "пример: пять байтов"
+      },
+      {
+        "name": "container_example_16",
+        "kind": "Example",
+        "role": "пример: четыре 16-битных отсчёта, в том числе крайние"
+      },
+      {
+        "name": "container_example_rationals",
+        "kind": "Example",
+        "role": "пример: три рациональных числа при допуске 1/20"
+      },
+      {
+        "name": "container_rejects_noise",
+        "kind": "Example",
+        "role": "пример: посторонние байты читатель отвергает"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "decode_bytes8",
+        "analysis": "Сквозное обещание для настоящего файла: какой бы файл ни был записан и какой бы параметр кода ни был выбран, читатель возвращает его побайтно. Посылок нет. Выбор параметра (он влияет только на размер) поэтому можно оставить без доказательства.",
+        "tags": [
+          "roundtrip",
+          "file",
+          "lossless"
+        ]
+      },
+      {
+        "name": "decode_rationals",
+        "analysis": "То же для режима с границей: каждое возвращённое число отстоит от исходного не больше чем на допуск; вид содержимого, шаг сетки и длину читатель берёт из записи.",
+        "tags": [
+          "roundtrip",
+          "file",
+          "bounded-error"
+        ]
+      },
+      {
+        "name": "from_file_to_file",
+        "analysis": "Рамка: длина записи стоит в заголовке (len_code), дополнение до целого байта — в хвосте; читатель берёт ровно столько битов, сколько записано. Обратное не утверждается: о записи, испорченной после записи, теоремы не говорят. Проверка аудитора: порча одного бита в 60 местах записи из 5000 целых — 4 отказа, 38 чтений без сообщения с изменёнными числами, 18 чтений с исходными числами; контрольной суммы в записи нет.",
+        "tags": [
+          "frame",
+          "integrity-horizon"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Сквозные теоремы о файле байтов для четырёх видов содержимого с одним читателем и исполняемая программа, собранная из извлечённых определений без перевода чисел в машинные; после каждого сжатия программа сама распаковывает запись доказанным читателем и сравнивает с исходным.",
+      "caveat": "Устройство контейнера обычное (укладка битов, заголовок длины, дополнение, метка вида). Доказанные компрессоры без потерь с теоремой о файле известны (DEFLATE в Coq и Lean). Не доказаны: чтение и запись файлов, перевод байтов и чисел OCaml в структуры доказательств, разбор и печать десятичной записи, выбор параметра, компилятор OCaml и перевод ExtrOcamlBasic; для данного файла эту часть закрывает проверка распаковкой. Запись не защищена от порчи (нет контрольной суммы). Натуральные числа в извлечённом коде унарные: программа медленнее gzip, bzip2 и xz на каждом файле пробы (131072 отсчёта размаха около 30000 — 11–13 с сжатия). По размеру на пробе запись меньше, чем у gzip -9, bzip2 -9, xz -9, в 23 прогонах из 29 (плавные ряды), больше — в 6, в том числе на тексте (запись больше исходного файла). Доказательства и программы подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: 40 формулировок дословно, собственная сборка, все объявления Closed under the global context, повторное извлечение дало тот же текст побайтно, программы собраны заново и проверены на своих файлах."
+    },
+    "tags": [
+      "compression",
+      "container",
+      "file-format",
+      "roundtrip",
+      "extraction",
+      "ocaml",
+      "plan-C5",
+      "0-axioms"
+    ],
+    "notes": "Формулировки закреплены аудитором (задание 31), доказательства исполнителя; принято 04.12.2026."
   }
 ]
