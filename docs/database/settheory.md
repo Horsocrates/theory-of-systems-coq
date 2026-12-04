@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**12 files / 203 Qed.** Score distribution: s5=0 / s4=6 / s3=3 / s2=2 / s1=1 / s0=0
+**12 files / 216 Qed.** Score distribution: s5=0 / s4=6 / s3=3 / s2=2 / s1=1 / s0=0
 
 ---
 
@@ -167,7 +167,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** An enumerated price function over the repo's set-theoretic results: general Cantor / countability of Q / transfinite-level = 0 axioms; Higman = L3 (classic); Schroeder-Bernstein / cardinal antisymmetry = L3+L4; full AC = the boundary. Proven results sit below the boundary.
 - **Role.** Vein B meta-artifact: the honest AC-price ledger for the whole set-theory cluster. Machine-checked. Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ имена результатов ResultName; цены AxiomPrice (PZero/PL3/PL3_L4/PBoundary). _Roles:_ цена аксиомы как роль-стоимость результата; граница AC как role-limit-порог. _Rules:_ price r = аксиоматическая стоимость; below_boundary отделяет доказанное от AC. _P4:_ результаты ниже границы AC = Element (доказуемы при L3/L4); полная AC = role-limit-порог; карта — машинно-проверенный честный реестр цены.
 - **Classical counterpart.** Reverse mathematics / the axiom-of-choice hierarchy is classical; NEW is a small AUDITED in-repo price table assigning each set-theoretic result its exact axiom cost (0 / L3 / L3+L4 / AC-boundary) and proving the proven results sit BELOW the AC boundary — vein B, the honesty ledger made machine-checked.
@@ -193,7 +193,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **`cantor_general_zero`** - Общий Кантор / счётность Q / трансфинитные уровни стоят 0 аксиом — Element-сторона. Локализует, что именно бесплатно, отделяя от L3/L4/AC-порога. _(0-axiom, price)_
 
 **Uniqueness - score 4 (synthesis+observation).** Машинно-проверенная аудированная КАРТА цены выбора: каждому set-результату назначена точная стоимость (0/L3/L3+L4/AC), доказано, что всё доказанное лежит ниже порога AC — реестр честности вены B.
-> _Caveat:_ Иерархия силы аксиом (обратная математика) известна; уникальность — в формализованном внутрирепозиторном реестре цены, не в новой метаматематике.
+> _Caveat:_ Иерархия силы аксиом (обратная математика) известна; уникальность — в формализованном внутрирепозиторном реестре цены, не в новой метаматематике. [04.12.2026, третья очередь: строка RHigmanGeneralAlphabet переведена из PHorizon в PZero (higman_general_alphabet_costs_nothing); непостроенных строк две (horizon_rows_exactly), не лежащих ниже границы — четыре (proven_results_below_boundary). Карточка составлена по виду файла на июнь 2026: ярусы и строки с тех пор менялись (см. шапку файла); счёт Qed приведён к файлу.]
 
 ---
 
@@ -532,5 +532,5 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **`higman_dickson_hybrid_wqo`** - Поскольку для слов доказан именно индуктивный сертификат Bar (Good (list_le eq)) [] (bar_good_higman_finite), d-кратная подача его в DicksonGeneral.bar_good_prod_nat даёт за 0 аксиом и без теоремы Рамсея WQO на пространстве конфигураций Sigma^* x N^d ненадёжных каналов с d-мерными счётчиками Петри. _(higman-dickson, petri-nets, lossy-channels, wqo, 0-axioms)_
 
 **Uniqueness - score 4 (synthesis+observation).** Полное 0-аксиомное закрытие бывшей позиции горизонта RHigmanGeneralAlphabet Части X: конструктивная лемма Хигмана для любого конечного алфавита и всех Fin k (0 Defined), теорема Хейнса, двухканальное произведение слов и безрамсеевский гибрид Хигмана–Диксона Sigma^* x N^d.
-> _Caveat:_ Конструктивное доказательство леммы Хигмана через индуктивные бары восходит к Мурти и Кокану–Фридлендеру (1994); вклад — самодостаточная безаксиомная формализация без конвойного зависимого паттерн-матчинга с прямым сцеплением с d-мерным баром Диксона и реестром ChoicePriceMap.v. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: лемма Хигмана для конечного алфавита — классика, её конструктивные доказательства и машинные записи известны (Кокан — Фридлендер и др.; сведения о литературе — по памяти, стоят в списке проверки); вклад — самодостаточная запись без аксиом внутри корпуса и сцепление с баром Диксона. Строка реестра ChoicePriceMap.RHigmanGeneralAlphabet = PHorizon после этого модуля устарела; правка существующего файла — за словом автора.]
+> _Caveat:_ Конструктивное доказательство леммы Хигмана через индуктивные бары восходит к Мурти и Кокану–Фридлендеру (1994); вклад — самодостаточная безаксиомная формализация без конвойного зависимого паттерн-матчинга с прямым сцеплением с d-мерным баром Диксона и реестром ChoicePriceMap.v. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: лемма Хигмана для конечного алфавита — классика, её конструктивные доказательства и машинные записи известны (Кокан — Фридлендер и др.; сведения о литературе — по памяти, стоят в списке проверки); вклад — самодостаточная запись без аксиом внутри корпуса и сцепление с баром Диксона. Строка реестра ChoicePriceMap.RHigmanGeneralAlphabet = PHorizon после этого модуля устарела; правка существующего файла — за словом автора.] [04.12.2026, третья очередь: по слову автора реестр ChoicePriceMap.v обновлён — price RHigmanGeneralAlphabet = PZero; higman_horizon_resolved утверждает новую строку; пакет P2.3d применён к страницам X.5 и X.6.]
 

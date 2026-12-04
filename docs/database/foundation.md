@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**311 files / 2531 Qed.** Score distribution: s5=0 / s4=26 / s3=103 / s2=151 / s1=31 / s0=0
+**312 files / 2551 Qed.** Score distribution: s5=0 / s4=26 / s3=104 / s2=151 / s1=31 / s0=0
 
 ---
 
@@ -9668,5 +9668,67 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **`identity_alone_does_not_give_P4`** - Независимость: система с тождественностью актов, но без ряда, допускает бесконечно много актуальных элементов на одной стадии. Вывод держится на порядке, а не на тождестве. _(independence, L1, L5, 0-axioms)_
 
 **Uniqueness - score 4 (synthesis+observation).** Первая в корпусе машинная запись вывода конечности из закона порядка: P4 — теорема для актов, стоящих в ряд; конечность завершённого уровня — теорема; незавершённый уровень — процесс без конечного списка; одной тождественности мало.
-> _Caveat:_ Математически вывод элементарен (счёт по начальному отрезку ряда). Посылкой остаётся одно: места ряда — натуральные числа, то есть до всякого момента от начала конечное число шагов; вывести её из законов — горизонт. Оценка 4 поставлена при сверке 04.12.2026 самим составителем файла и ждёт слова автора.
+> _Caveat:_ Математически вывод элементарен (счёт по начальному отрезку ряда). Посылкой остаётся одно: места ряда — натуральные числа, то есть до всякого момента от начала конечное число шагов; вывести её из законов — горизонт. Оценка 4 поставлена при сверке 04.12.2026 самим составителем файла и ждёт слова автора. [04.12.2026, третья очередь: посылка «места ряда суть натуральные числа» выведена в foundation/PlacesFromDistinction.v (places_are_numbers, sequential_of_row); оценка 4 принята автором 04.12.2026.]
+
+---
+
+## #1934 - `src/foundation/PlacesFromDistinction.v` - score 3 (new-framing)
+
+**The places of the row of acts are the numbers: the premise of SequentialOrderP4 derived from generation by acts of distinction, 0 axioms**
+
+- **Topic.** A row made by acts of distinction (DistinctionRow: first place, next place, injectivity, first place is not a next one, generation rule) with an order defined by the row itself (chain_le, no number in the definition). Theorems: every place has exactly one count; the order of the row is the order of counts; the row is linear; finitely many acts are performed by every place (statement and premises free of numbers); P4 at every place; every system of acts over such a row is a SequentialActSystem. The row of units of distinction (a place = the list of units made before it) satisfies the rules, generation by a theorem; the place of a given list of performed distinctions is its count in the sense of CountingPresence.v. Counterexample: without generation a place may have infinitely many places before it.
+- **Role.** Closes the premise named in SequentialOrderP4.v (task F-18 of Part IV): 'the places of the row are natural numbers' becomes a theorem; what stands in its place is the definition of a place as made by an act (generation).
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat Lia List ZArith; ToS: foundation.P4CompletedInfinity foundation.CausalHistoryP4 foundation.SequentialOrderP4 foundation.Distinction foundation.CountingPresence
+- **E/R/R.** _Elements:_ Places of the row (Place R); acts standing at places (h : Place R -> option A); units of distinction (list unit) in the canonical row. _Roles:_ first_place — the place of the first act; next_place — the place made by one more act; row_le — 'stands not later', defined by the steps of the row; place_of n — the place of count n; stage_place — the place of a given list of performed acts. _Rules:_ L1 for places (next_place_injective, first_place_not_next); generation (row_generated): the row has no place except those made by acts, one after another, from the first. No number in the three rules. _P4:_ 
+- **Classical counterpart.** Dedekind's categoricity theorem for simply infinite systems (Was sind und was sollen die Zahlen?, 1888): a structure with an injective successor, a first element outside its range and induction is isomorphic to the natural numbers. Classical counterpart of the counterexample: a non-standard 'row' with a Z-chain appended (the successor is injective, there is a first element, induction fails), in which an element has infinitely many predecessors.
+- **Tags.** P4, L5, L1, naturals, generation, counting, F-18, 0-axioms
+- **Notes.** Файл написан 04.12.2026 по слову автора «давай выведем, ведь число это единица различия»: собран вне дерева, все 29 объявлений Closed under the global context (Print Assumptions); 20 Qed + 2 Defined.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `DistinctionRow` | Record | ряд, созданный актами различения: первое место, следующее место, различие мест, правило порождения |
+| `chain_le` | Inductive | «p достигается из q шагами» — порядок, заданный самими шагами, без числа |
+| `row_le` | Definition | место q стоит не позже места p |
+| `row_lt` | Definition | место q стоит строго раньше места p |
+| `in_opt_list` | Lemma | служебная: вхождение в список из не более чем одного акта |
+| `row_le_first_inv` | Lemma | раньше первого места мест нет |
+| `row_le_next_inv` | Lemma | не позже следующего места — либо само оно, либо не позже предыдущего |
+| `place_of` | Fixpoint | место со счётом n |
+| `place_of_injective` | Lemma | разным счётам — разные места |
+| `place_of_surjective` | Lemma | у всякого места есть счёт (по правилу порождения) |
+| `places_are_numbers` | Theorem | ★★ у всякого места ровно один счёт: места ряда суть натуральные числа |
+| `row_le_place_of` | Theorem | ★ порядок ряда есть порядок счёта |
+| `row_le_total` | Theorem | ряд линеен |
+| `performed_by_place` | Definition | акт совершён к месту p |
+| `finitely_many_acts_by_every_place` | Theorem | ★★ к каждому месту совершено конечное число актов; чисел нет ни в формулировке, ни в посылках |
+| `row_performed_bound` | Lemma | список совершённых к месту со счётом n актов длины не больше n+1 |
+| `at_most_count_plus_one_acts` | Theorem | ★ к месту со счётом n совершено не больше n+1 различных актов |
+| `RowActSystem` | Record | система актов над рядом: история по местам, тождественность, правило уровней |
+| `sequential_of_row` | Definition | всякая система актов над рядом есть система SequentialOrderP4.v |
+| `row_order_implies_P4` | Theorem | ★ P4_stage_bounded для всякой системы актов над рядом |
+| `rid_actual_at` | Definition | элемент актуален на месте p |
+| `P4_at_every_place` | Theorem | ★★ P4 на каждом месте ряда: момент — место, а не заранее данное число |
+| `unit_row` | Definition | ряд единиц различения: место — список единиц, созданных до него; правило порождения — теорема |
+| `unit_place_is_its_length` | Lemma | место ряда единиц есть счёт своих единиц |
+| `stage_place` | Definition | место данного списка совершённых актов |
+| `stage_place_is_count` | Theorem | ★ место списка есть его счёт |
+| `place_of_stage_counts` | Theorem | ★ связь с CountingPresence.v: counts Ds n равносильно тому, что место списка есть место со счётом n |
+| `two_part_next` | Definition | «ряд» из двух частей: во второй у всякого места есть предыдущее и первого нет |
+| `two_part_chain` | Lemma | во второй части всякое место достигается из сколь угодно далёкого |
+| `two_part_row_not_generated` | Lemma | для двухчастного ряда правило порождения не выполнено |
+| `ungenerated_row_has_infinite_past` | Theorem | ★★ без правила порождения у места бывает бесконечное прошлое: никакой конечный список не вмещает предшествующие места |
+| `places_from_distinction_synthesis` | Theorem | свод |
+
+**Key lemmas (deep):**
+
+- **`places_are_numbers`** - Посылка SequentialOrderP4.v «места ряда суть натуральные числа» получена теоремой: у ряда, места которого создаются актами один за другим от первого, каждое место имеет ровно один счёт. Математически это категоричность Дедекинда; в корпусе — замена посылки определением места. _(L5, L1, naturals, categoricity, 0-axioms)_
+- **`finitely_many_acts_by_every_place`** - Конечность к каждому месту доказана индукцией по самому ряду: ни в формулировке, ни в посылках чисел нет. Список совершённых актов строится вдоль ряда — к следующему месту добавляется не больше одного акта. _(P4, finite-actuality, generation, 0-axioms)_
+- **`place_of_stage_counts`** - Связь с Частью II: счёт данного списка совершённых различений (CountingPresence.counts) равен n ровно тогда, когда место этого списка в ряду единиц есть место со счётом n. Число — счёт единиц различения; место ряда — такой счёт. _(counting, distinction, Part-II, 0-axioms)_
+- **`ungenerated_row_has_infinite_past`** - Граница: правило порождения существенно. В «ряду» с местами, не созданными никаким актом (вторая часть — целые числа), у места бесконечно много предшествующих. Это формальный вид «бесконечного прошлого» из первой ветви вывода P4. _(boundary, independence, infinite-past, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Посылка машинного вывода P4 о местах ряда заменена определением места как созданного актом различения; места — числа по теореме, конечность к каждому месту доказана без числа в посылках, необходимость правила порождения показана контрпримером.
+> _Caveat:_ Математическое содержание — теорема Дедекинда о категоричности (1888) и стандартный контрпример с добавленной цепью целых; новое — место довода в корпусе. Правило порождения в ряду единиц есть индукция по списку, то есть опирается на понятие индуктивного построения самой системы проверки. Оценка 3 поставлена составителем файла 04.12.2026.
 
