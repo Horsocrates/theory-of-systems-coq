@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**718 files / 8371 Qed.** Score distribution: s5=1 / s4=28 / s3=99 / s2=250 / s1=318 / s0=22
+**720 files / 8442 Qed.** Score distribution: s5=1 / s4=28 / s3=101 / s2=250 / s1=318 / s0=22
 
 ---
 
@@ -30919,7 +30919,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **`compress_constant_length`** - Исключает пустое исполнение: преобразование действительно сжимает — постоянный ряд из 2^k значений занимает около одного бита на значение. _(compression, sanity)_
 
 **Uniqueness - score 2 (methods).** Сквозная теорема режима без потерь для рядов целых: преобразование Хаара в целых, префиксный код и самоописывающая запись сцеплены в одно равенство decompress (compress p d) = Some d для всех входов.
-> _Caveat:_ Доказанные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq, QOI, ANS; список 27, Л19) — первенства здесь нет. Новое — только в корпусе: первое из двух обещаний плана; второе (режим с границей ошибки), где машинной записи в литературе не найдено, — впереди. Выборы, не вынужденные теоремой: дополнение нулями (до 1 + p бит на добавленное место), один параметр кода на все коэффициенты. О скорости и о степени сжатия на настоящих данных файл не говорит. Оценка 2 поставлена автором файла (аудитором) 04.12.2026.
+> _Caveat:_ Доказанные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq, QOI, ANS; список 27, Л19) — первенства здесь нет. Новое — только в корпусе: первое из двух обещаний плана; второе (режим с границей ошибки), где машинной записи в литературе не найдено, написано в тот же день: BoundedErrorCodec.v. Выборы, не вынужденные теоремой: дополнение нулями (до 1 + p бит на добавленное место), один параметр кода на все коэффициенты. О скорости и о степени сжатия на настоящих данных файл не говорит. Оценка 2 поставлена автором файла (аудитором) 04.12.2026.
 
 ---
 
@@ -31017,4 +31017,115 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Граница отклонения выхода при квантовании весов со своим шагом у каждого слоя, доказанная для всех сетей вида stdlib/NeuralNet.v и всех входов из коробки, с исполняемым примером.
 > _Caveat:_ Следствие шага К1 и оценки полшага; обе классические. Родственные записи: QEBVerif (CAV 2023) и последующие инструменты дают такую границу без машинной проверки самих инструментов; в нерецензированных Lean-репозиториях 2026 года есть игрушечный пример с проверкой ядром (QuantCert); список 27, Л20 — первенства здесь нет. Новое — только в корпусе: звено к сертификату с проверенным проверщиком (К3–К5). В пробной точке граница почти впятеро больше действительного отклонения: оценка по нормам груба. Округления при исполнении сети в машине не покрыты. Оценка 2 поставлена при приёмке 04.12.2026.
+
+---
+
+## #1940 - `src/stdlib/compression/BoundedErrorCodec.v` - score 3 (new-framing)
+
+**End-to-end codec with a proved pointwise error bound: every restored number within eps of the original, for every list of rationals, 0 axioms**
+
+- **Topic.** The record: the grid step 2*eps (numerator and denominator by the length code), then the lossless record (LosslessCodec.v) of the grid indices of the data. The reader takes the record alone. Main theorem bounded_error_roundtrip — for every list of rationals of any length, every eps > 0 and every code parameter the reader returns a list of the same length with every number within eps of the original. The bound is attained and a coarser grid breaks it; restored data are a fixed point of the codec (no loss on the second pass); data on the grid return exactly, integers at eps = 1/2 are the lossless mode; the sum of squared errors is at most n * eps^2; the length of the record is bounded through the ratio of the range of the data to the step; executable examples.
+- **Role.** Step S4, second half, of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2): the second of the two proved promises of the program. Built on LosslessCodec.v (first half) and on the half-step estimate of WeightQuantizationBound.v. Feeds S5 (executable program), S6 (certificate and checker) and K5 (compressed model with a guarantee).
+- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lqa Lia PeanoNat ZArith List Bool; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v; stdlib/compression/VerifiedQuantization.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v
+- **E/R/R.** _Elements:_ Finite lists of rational numbers (the data); the tolerance eps, a positive rational; bit strings (the record). _Roles:_ compress_eps p eps writes the record: the step of the grid, then the lossless record of the grid indices; decompress_eps reads it back with no knowledge from outside; indices sends a number to the nearest node of the grid, restore sends a node back to a number. _Rules:_ Every restored number is within eps of the original, for all inputs. P4: finite lists and rational numbers only; no limit and no role-limit enters. _P4:_ 
+- **Classical counterpart.** Error-bounded (near-lossless) compression of numerical series: uniform scalar quantization with step 2*eps followed by a lossless coder, as in the near-lossless mode of JPEG-LS and in the quantization stage of SZ; fixed-accuracy modes of ZFP and MGARD rest on paper analysis. Machine-checked lossless codecs exist (DEFLATE in Coq and Lean, Huffman in Isabelle and Coq, QOI, ANS); a compressor with a machine-checked error bound was not found in the literature check of 04.12.2026 (list 27, L19).
+- **Tags.** compression, error-bound, near-lossless, end-to-end, quantization, plan-C4, 0-axioms
+- **Notes.** Файл написан аудитором 04.12.2026 (шаг С4 плана, половина с границей ошибки) поверх LosslessCodec.v и оценки полшага из WeightQuantizationBound.v. Собран вне дерева; все 42 объявления Closed under the global context (Print Assumptions); 32 Qed.
+
+**Lemmas (25):**
+
+| name | kind | role |
+|---|---|---|
+| `q_floor_unique` | Lemma | целая часть — единственное целое z с z <= y < z + 1 |
+| `quantize_index_grid` | Lemma | узел сетки — сам себе ближайший узел |
+| `quantize_idempotent` | Theorem | повторное округление ничего не меняет |
+| `quantize_within_eps` | Theorem | сетка с шагом 2*eps держит число в пределах eps |
+| `bound_attained` | Theorem | граница eps достигается: для числа eps ошибка равна eps |
+| `coarser_step_breaks_bound` | Theorem | сетка грубее 2*eps нарушает обещание в своей середине |
+| `indices` | Definition | номера ближайших узлов сетки |
+| `restore` | Definition | узлы обратно в числа |
+| `compress_eps` | Definition | запись: шаг сетки, затем запись номеров без потерь |
+| `decompress_eps` | Definition | чтение записи без внешних сведений |
+| `dec_step_step_code` | Lemma | шаг читается из записи в точности |
+| `decompress_eps_compress_eps` | Theorem | что возвращает чтение: каждое число, сдвинутое в ближайший узел |
+| `bounded_error_roundtrip` | Theorem | ★ для всякого списка рациональных, всякого eps > 0 и всякого параметра кода каждое восстановленное число отстоит от исходного не больше чем на eps |
+| `decoded_within_eps` | Theorem | то же обещание в форме для проверщика |
+| `same_record_same_restored` | Theorem | два ряда с одной записью восстанавливаются в один ряд |
+| `recompress_stable` | Theorem | восстановленные данные при повторном сжатии возвращаются в точности |
+| `grid_data_exact` | Theorem | данные на сетке возвращаются в точности |
+| `integer_data_exact` | Theorem | целые при eps = 1/2: режим без потерь — частный случай |
+| `sq_error_le` | Theorem | сумма квадратов ошибок не больше n * eps^2 |
+| `bounded_sq_error` | Theorem | то же для результата чтения |
+| `quantize_index_bound` | Lemma | число в пределах M шагов от нуля имеет узел в пределах M шагов |
+| `compress_eps_length_le` | Theorem | граница длины записи через отношение размаха данных к шагу |
+| `bounded_example` | Example | семь рациональных чисел при допуске 1/20 |
+| `tolerance_and_length` | Example | один ряд при трёх допусках: 49, 87 и 138 бит |
+| `bounded_example_sq_error` | Example | сумма квадратов ошибок примера сосчитана точно |
+
+**Key lemmas (deep):**
+
+- **`bounded_error_roundtrip`** - Второе обещание программы сжатия: каждое восстановленное число отстоит от исходного не дальше заданного допуска. Доказано для всех списков рациональных чисел любой длины, всех допусков и всех параметров кода; читатель получает только запись. Округление делается до преобразования, поэтому обещание поточечно по построению и не зависит от устройства преобразования и кода. _(error-bound, end-to-end, 0-axioms)_
+- **`coarser_step_breaks_bound`** - Вынужденная часть: для равномерной сетки от нуля с округлением к ближайшему узлу шаг 2*eps — наибольший, при котором обещание держится; вместе с bound_attained это показывает, что граница не завышена. _(tightness, forced)_
+- **`recompress_stable`** - Восстановленные данные — неподвижная точка кодека: повторное сжатие с тем же допуском и любым параметром кода возвращает их в точности, ошибка не накапливается от поколения к поколению. _(idempotence, generations)_
+- **`compress_eps_length_le`** - Размер записи зависит от данных только через отношение их размаха к шагу: вдвое более грубый допуск вдвое уменьшает M в границе длины. _(length, rate-accuracy)_
+
+**Uniqueness - score 3 (new-framing).** Сквозная теорема режима с границей ошибки: запись, чтение и поточечная граница сцеплены в одно утверждение для всех входов. По сведениям сверки на 04.12.2026 (список 27, Л19) сжатия с границей ошибки, проверенного в системе доказательств, в литературе не найдено.
+> _Caveat:_ Схема известна (равномерное округление с шагом 2*eps и кодер без потерь — почти-без-потерь режим JPEG-LS, ступень квантования SZ); оценка полшага — школьная. Новое — машинная запись сквозного обещания для всех входов; слова о литературе — в пределах сверки 04.12.2026, без слова «впервые». Выборы, не вынужденные теоремой: равномерная сетка от нуля, округление до преобразования, один допуск на весь ряд. Режима относительной ошибки нет. Точное равенство энергий схемы «Уолш + маска + квантование коэффициентов» (process/ProcessCyclotomicFFTCompression.v) — другая схема: поточечной границы она по построению не даёт. О скорости и о степени сжатия на настоящих данных файл не говорит; данные — рациональные числа, перевод машинных чисел в рациональные лежит вне файла. Оценка 3 поставлена автором файла (аудитором) 04.12.2026 и ждёт слова автора.
+
+---
+
+## #1941 - `src/stdlib/compression/AnswerPreservation.v` - score 3 (new-framing)
+
+**The answer of a network survives quantization of its weights: margin theorem, interval bounds over a box of inputs, and a checker of the certificate with a soundness theorem, 0 axioms**
+
+- **Topic.** The answer of a network is the index of its largest output (top_index). Margin theorem: outputs within B of each other and a lead of more than 2*B leave the winner in place; the margin 2*B is sharp. For a network and its quantized copy: at one input (quantized_answer_preserved) and on a whole box of inputs when the interval bounds of the original network leave the margin (region_quantized_answer_preserved). Interval bounds of the outputs (net_ibox) with soundness for every network of lists of layers. Two checkers — for a box (certify) and for one input (certify_point) — with theorems: if the checker accepts, both networks give the claimed answer. A worked example: a classifier 2-2-2, step 1/16, a box around (1, 0) — the certificate is issued; with step 1/8 and on a wide box it is refused.
+- **Role.** Step K3 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2): the certificate 'on this region the answer is the same'. Built on K1 (WeightPerturbationBound.v) and K2 (WeightQuantizationBound.v). The functions certify and certify_point are the kernel of the checker of step K4 (extraction and a trial on a small network).
+- **Counts.** Qed 39 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List Bool; stdlib/NeuralNet.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v
+- **E/R/R.** _Elements:_ Outputs of a network (list Q); the answer — the index of the largest output; interval boxes of inputs (list (Q * Q)); two networks of one shape. _Roles:_ leads i m y — output i is ahead of every other by more than m; top_index — the answer as a function; net_ibox — interval bounds of the outputs over a box; certify, certify_point — the checkers of the certificate. _Rules:_ Outputs within B and a lead of more than 2*B give one answer for both networks; the checker accepts only when the theorem applies. P4: finite lists and rational numbers only; the box of inputs is not enumerated — the statement about all its points follows from finitely many rational comparisons. _P4:_ 
+- **Classical counterpart.** Robustness certification of classifiers: if the outputs move by at most B and the top output leads by more than 2*B, the predicted class does not change (margin argument); interval bound propagation (IBP) of the outputs over a box of inputs. Relatives: CROWN and alpha-beta-CROWN, verification of quantized networks (QEBVerif, CAV 2023) — tools not machine-checked themselves; soundness of IBP in Lean (TorchLean 2026); a toy kernel-checked example in unreviewed Lean repositories of 2026 (QuantCert).
+- **Tags.** compression, quantization, neural-network, certificate, checker, interval-bounds, argmax, plan-K3, 0-axioms
+- **Notes.** Файл написан аудитором 04.12.2026 (шаг К3 плана) поверх принятых файлов шагов К1 и К2. Собран вне дерева; все 60 объявлений Closed under the global context (Print Assumptions); 39 Qed.
+
+**Lemmas (27):**
+
+| name | kind | role |
+|---|---|---|
+| `wins` | Definition | выход i строго больше всех прочих |
+| `leads` | Definition | выход i опережает всякий другой больше чем на m |
+| `answer_preserved` | Theorem | ★ теорема о зазоре: выходы в пределах B и опережение больше 2*B оставляют победителя на месте |
+| `top_index` | Fixpoint | ответ как функция: номер наибольшего выхода |
+| `wins_top_index` | Theorem | у победителя номер top_index |
+| `answer_preserved_top` | Theorem | теорема о зазоре в форме ответа |
+| `leads_check` | Definition | проверщик зазора |
+| `leads_check_sound` | Theorem | проверщик зазора принимает только при выполненном зазоре |
+| `perturbed_answer_preserved` | Theorem | один вход: сеть со сдвинутыми весами даёт тот же ответ |
+| `quantized_answer_preserved` | Theorem | один вход: квантованная сеть даёт тот же ответ |
+| `in_ibox` | Definition | вход в интервальной коробке |
+| `ws_interval` | Lemma | концы взвешенной суммы над коробкой |
+| `net_ibox` | Fixpoint | интервальные границы выходов сети над коробкой входов |
+| `net_ibox_sound` | Theorem | границы верны: выход сети лежит в них при всяком входе из коробки |
+| `ibox_leads` | Definition | над коробкой нижний конец выхода i выше верхних концов прочих больше чем на m |
+| `region_answer_preserved` | Theorem | ★ вся коробка входов: обе сети дают ответ i |
+| `region_quantized_answer_preserved` | Theorem | вся коробка входов: исходная и квантованная сети дают ответ i |
+| `certify` | Definition | проверщик сертификата для коробки входов |
+| `certify_sound` | Theorem | ★ теорема о проверщике: если он принял, обе сети дают ответ i при всяком входе из коробки |
+| `certify_point` | Definition | проверщик сертификата для одного входа |
+| `certify_point_sound` | Theorem | теорема о проверщике для одного входа |
+| `margin_two_B_sharp` | Example | зазор 2*B точен: при опережении ровно 2*B победитель может потеряться |
+| `demo_certified` | Example | сеть 2-2-2, шаг 1/16, коробка вокруг (1, 0): сертификат выдан |
+| `demo_region` | Example | следствие: на всей коробке ответ обеих сетей — 0 |
+| `demo_networks_differ` | Example | сети различны: выходы в точке (1, 0) — 19/20 и 15/16 |
+| `demo_coarse_refused` | Example | шаг 1/8: сертификат не выдан |
+| `demo_wide_refused` | Example | широкая коробка у границы ответов: сертификат не выдан |
+
+**Key lemmas (deep):**
+
+- **`certify_sound`** - Проверщик — функция внутри системы доказательств, и его корректность доказана: принятый сертификат означает, что исходная и квантованная сети дают один и тот же ответ при всяком входе из коробки. Коробка не перебирается: утверждение обо всех её точках следует из конечного числа сравнений рациональных чисел. _(checker, certificate, 0-axioms)_
+- **`answer_preserved`** - Теорема о зазоре не знает о сетях: два вектора в пределах B и опережение больше 2*B. Зазор 2*B точен (margin_two_B_sharp). Вся зависимость от сети собрана в числе B из шага К1. _(margin, argmax)_
+- **`net_ibox_sound`** - Интервальные границы выходов — самые грубые из верных; этого достаточно для сертификата на малой коробке. Более тесные линейные границы (PInterval_CROWN.v, там — для одного нейрона) на слой здесь не подняты. _(interval-bounds, IBP)_
+
+**Uniqueness - score 3 (new-framing).** Сертификат «квантованная сеть даёт тот же ответ» для точки и для коробки входов с проверщиком, корректность которого доказана, — в одной записи с границами шагов К1 и К2. По сведениям сверки на 04.12.2026 (список 27, Л20) в рецензируемой литературе такой границы с проверенным проверщиком не найдено.
+> _Caveat:_ Составные части классические: довод о зазоре, интервальные границы. Родственные машинные записи есть: корректность интервальных границ в Lean (TorchLean 2026), граница по возмущению весов и игрушечный пример с проверкой ядром в нерецензированных Lean-репозиториях 2026 года (QuantCert) — слова о новизне держатся только в пределах сверки, без слова «впервые». Отказ проверщика значит «не выдан», а не «ответ меняется». Интервальные границы и граница по нормам грубы: на глубоких сетях и широких коробках сертификат выдаваться не будет; насколько — покажет проба К4. Округления при исполнении сети в машине не покрыты; при равенстве выходов победителя нет. Оценка 3 поставлена автором файла (аудитором) 04.12.2026 и ждёт слова автора.
 
