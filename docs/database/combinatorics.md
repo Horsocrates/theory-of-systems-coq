@@ -2,327 +2,393 @@
 
 _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**9 files / 100 Qed.** Score distribution: s5=0 / s4=0 / s3=5 / s2=4 / s1=0 / s0=0
+**9 files / 104 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=2 / s0=0
 
 ---
 
-## #1862 - `src/combinatorics/ErdosSzekeres.v` - score 2 (methods)
+## #2155 - `src/combinatorics/ErdosSzekeres.v` - score 2 (methods)
 
-**Erdős-Szekeres via L5/μ: monotone subsequence existence by pigeonhole**
+**Constructive L5/mu pigeonhole collision witness and abstract Erdos-Szekeres pair-labeling bound, 0 axioms**
 
-- **Topic.** Pigeonhole-via-mu_le finds the smallest j with a previous collision; abstract Erdős-Szekeres via length-pair encoding gives monotone subsequence existence.
-- **Role.** Foundation of combinatorics cluster (vein C/B applications of L5). Reused conceptually by M2/M5 cycle pigeonhole.
+- **Topic.** Proves injective_bound (f : [0..n) -> [0..m) injective => n <= m), constructs the canonical earliest-collision extractor first_collision_j via mu_le for m < n (pigeonhole_via_L5), encodes pairs in [0..r)x[0..s) into [0..r*s) via pair_encode, and derives abstract_erdos_szekeres (distinct pairs (a_i, d_i) in [1..r]x[1..s] imply n <= r*s) together with constructive witness-extracting erdos_szekeres_contrapositive (n > r*s => exists i < n, a_i > r \/ d_i > s).
+- **Role.** Showcases two distinct constructive uses of mu_le in finite combinatorics: canonical earliest pigeonhole collision and LEM-free contrapositive witness extraction.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia; cs.MuRecursion
-- **E/R/R.** _Elements:_ конечная последовательность; пары индексов; длины подпоследовательностей. _Roles:_ роль монотонности; роль свидетеля коллизии (наименьший j через mu_le). _Rules:_ pair_encode инъективен; pigeon: \|dom\|>\|cod\| ⟹ коллизия; формула n²+1. _P4:_ вся комбинаторика ограничена n; L5 извлекает наименьший свидетель — без classical existence.
-- **Classical counterpart.** Erdős–Szekeres (1935): any sequence of n²+1 distinct numbers contains a monotone subsequence of length n+1. Classical proof uses pigeonhole on length-pair encoding; NEW is recasting pigeon-via-mu_le as a CONSTRUCTIVE WITNESS EXTRACTION (smallest colliding j) rather than a classical existence.
-- **Tags.** erdos-szekeres, pigeon, mu_le, vein-C, combinatorics
-- **Notes.** Placeholder num: TBD on _files.tsv reconciliation (append-exception convention).
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia; ToS: combinatorics.CycleInPermutation
+- **E/R/R.** _Elements:_ Functions f : nat -> nat on [0..n), pair labelings (a, d) : (nat -> nat) * (nat -> nat), encoded values pair_encode s (a i - 1) (d i - 1). _Roles:_ first_collision_j as L5 earliest-collision witness for pigeonhole; mu_le on (a i >? r) and (d i >? s) as constructive contrapositive witness extractor. _Rules:_ Injective map [0..n) -> [0..m) forces n <= m; distinct pair labels in [1..r]x[1..s] inject into [0..r*s), forcing n <= r*s; boolean search over i < n decides whether any label exceeds r or s without LEM. _P4:_ Replaces classical proof-by-contradiction / excluded middle in Erdos-Szekeres with bounded boolean search mu_le over the finite domain [0..n-1].
+- **Classical counterpart.** Erdos-Szekeres monotone subsequence theorem (1935), pigeonhole pair-labeling core: any injective pair-labeling i \|-> (a_i, d_i) into {1..r} x {1..s} on [0..n-1] forces n <= r*s; contrapositively, for n > r*s some index i violates a_i <= r or d_i <= s. Caveat: proves the abstract distinct-pair theorem; the concrete longest-increasing/decreasing subsequence DP on a sequence is left outside the file.
+- **Tags.** combinatorics, pigeonhole, erdos-szekeres, L5-mu, constructive-witness, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 12 Qed. По pa-all.tsv все 15 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1862 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 2, прежний счёт — 12 Qed.
 
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `NoDup_map_seq/injective_bound/incl_bounded_seq` | Lemma | инъективные отображения ограничены |
-| `has_prev_collision/first_collision_j` | Definition | поиск наименьшего j с предыдущей коллизией через mu_le |
-| `pigeonhole_via_L5` | Theorem | ★ pigeon как L5-извлечение |
-| `pair_encode/pair_encode_bound/pair_encode_inj` | Definition | 0-based пары и инъективность |
-| `abstract_erdos_szekeres` | Theorem | ★ длина последовательности > n² ⟹ существует монотонная подпоследовательность длины n+1 |
-| `erdos_szekeres_contrapositive` | Theorem | контрапозитивный вариант |
-
-**Key lemmas (deep):**
-
-- **`pigeonhole_via_L5`** - Pigeonhole как μ-извлечение: наименьший j с предыдущей коллизией находится mu_le-поиском. КЛАССИЧЕСКОЕ pigeon = «существует коллизия»; ЗДЕСЬ — конкретный наименьший свидетель. Уровень не theorem-new (Эрдёш-Секереш классичен), но methods: способ замены classical existence на L5-конструктив. _(pigeon, mu_le, witness, no-classical-existence)_
-- **`abstract_erdos_szekeres`** - Главная теорема: pigeon на (i,j)-парах через pair_encode (биективен на бок-bounded пары). При длине > n² есть коллизия пар (длина-возр, длина-убыв), что даёт монотонную подпоследовательность длины n+1. Классична; новизна в конструктивной реализации pigeon-engine. _(erdos-szekeres, pigeon, vein-C)_
-
-**Uniqueness - score 2 (methods).** Конструктивная реализация Эрдёша-Секереша через L5/μ pigeonhole (наименьший j извлекается mu_le, не классическим существованием).
-> _Caveat:_ Сама теорема классична (1935); ново только формализационное обрамление — L5-извлечение наименьшего свидетеля как замена classical existence.
-
----
-
-## #1863 - `src/combinatorics/HallsMarriage.v` - score 2 (methods)
-
-**Strong Hall's marriage via greedy-with-μ: constructive SDR**
-
-- **Topic.** System of distinct representatives via greedy algorithm: at each step, find smallest unused element of current set via mu_le. Strong Hall hypothesis (|U_i| free) suffices.
-- **Role.** Combinatorics-cluster matching infrastructure. Demonstrates L5/μ matching the existence pattern. Building block for graph matching extensions (König, Gale-Shapley).
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia; cs.MuRecursion
-- **E/R/R.** _Elements:_ семейство множеств U_0,...,U_{n-1}; SDR = инъективное представительство. _Roles:_ роль представителя; роль использованных vs свободных элементов; роль pigeon-избытка. _Rules:_ find_unused через mu_le; greedy_sdr_aux строит SDR пошагово; strong_hall: \|U_i\| > i после i шагов. _P4:_ вся комбинаторика финитна; greedy ограничен n шагами; mu_le детерминистичен.
-- **Classical counterpart.** Hall's marriage theorem (1935): a system of distinct representatives exists iff \|N(S)\| ≥ \|S\| for every S. Classical proofs use augmenting paths or induction; NEW is the constructive greedy-with-mu_le that builds the SDR DIRECTLY when 'strong Hall' (each set has \|U_i\| free elements after i steps) holds.
-- **Tags.** hall, sdr, matching, greedy, mu_le, combinatorics
-- **Notes.** Placeholder num: TBD on _files.tsv reconciliation.
-
-**Lemmas (7):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `is_sdr/in_list` | Definition | SDR-предикат и список-членство |
-| `find_unused/find_unused_some_iff/find_unused_none_iff` | Definition/Lemma | mu_le-поиск наименьшего неиспользованного |
-| `remove_NoDup_length/remove_NoDup_preserves` | Lemma | remove сохраняет NoDup, длина-1 |
-| `greedy_sdr_aux/greedy_sdr` | Definition | greedy-конструкция SDR |
-| `greedy_sdr_aux_correct/greedy_sdr_correct` | Theorem | корректность greedy |
-| `find_unused_exists_long` | Lemma | pigeon-хелпер: длинный список + достаточно много свободных ⟹ find_unused успешен |
-| `strong_hall/strong_hall_sdr_exists` | Definition/Theorem | ★ strong Hall ⟹ существует SDR (constructively) |
+| `incl_bounded_seq` | Lemma | всякий список натуральных чисел, ограниченных сверху числом m, вложен в seq 0 m |
+| `NoDup_map_seq` | Lemma | образ seq 0 n под инъективным на [0..n) отображением не содержит повторов (NoDup) |
+| `injective_bound` | Theorem | ★ если f отображает [0..n) в [0..m) инъективно, то n <= m |
+| `has_prev_collision` | Definition | булева проверка наличия более раннего индекса i < j с совпадением f i = f j (через mu_le) |
+| `has_prev_collision_iff` | Lemma | равносильность has_prev_collision f j = true существованию индекса i < j с f i = f j |
+| `first_collision_j` | Definition | наименьший индекс j < n, на котором значение f j повторяет одно из предыдущих |
+| `first_collision_j_some` | Theorem | ★ конструктивный принцип Дирихле: при m < n и f([0..n)) ⊆ [0..m) функция first_collision_j выдаёт каноническое столкновение |
+| `pigeonhole_via_L5` | Theorem | принцип Дирихле с явной парой индексов 0 <= i < j < n и f i = f j, извлечённой через L5/mu_le |
+| `pair_encode` | Definition | кодирование пары (a, b) ∈ [0..r) × [0..s) числом a·s + b |
+| `pair_encode_bound` | Lemma | оценка кодирования пары: при a < r и b < s код a·s + b строго меньше r·s |
+| `pair_encode_inj` | Lemma | инъективность кодирования пар pair_encode при фиксированном основании s |
+| `abstract_erdos_szekeres` | Theorem | ★ абстрактная теорема Эрдёша — Секереша: попарно различные метки (a i, d i) ∈ [1..r]×[1..s] на [0..n) вынуждают n <= r·s |
+| `erdos_szekeres_contrapositive` | Theorem | ★ конструктивная контрапозиция: при n > r·s и попарно различных метках (a i, d i) с a i, d i >= 1 существует i < n с a i > r или d i > s |
+| `abstract_es_22` | Example | частный случай r = s = 2: не более 4 позиций при попарно различных метках в [1..2]×[1..2] |
+| `es_22_contrapositive` | Example | частный случай контрапозиции при n > 4 и r = s = 2 |
 
 **Key lemmas (deep):**
 
-- **`strong_hall_sdr_exists`** - Конструктивное SDR-существование: strong Hall (\|U_i\| > i после i шагов = pigeon-избыток) даёт явный greedy-алгоритм. Не классический Hall (требующий \|N(S)\| ≥ \|S\|), а УСИЛЕННАЯ форма с pigeon-избытком — конструктивно сильнее, классически слабее. Уровень methods: формализация greedy через mu_le. _(hall, sdr, greedy, mu_le, constructive)_
-- **`find_unused_exists_long`** - Pigeon-pattern: если множество длиной > k содержит > k уникальных элементов, mu_le находит свободный. Ядро greedy-аргумента. Кооперируется с remove-машинерией. _(pigeon, find-unused, mu_le)_
+- **`first_collision_j_some`** - При m < n и условии forall i < n, f i < m доказывает, что вычисление first_collision_j f n возвращает конкретный наименьший индекс столкновения Some j (иначе инъективность на [0..n) дала бы по injective_bound противоречие n <= m). _(pigeonhole, L5-mu, canonical-collision, 0-axioms)_
+- **`erdos_szekeres_contrapositive`** - При n > r * s, попарной различности пар (a i, d i) и положительности a i >= 1, d i >= 1 конструктивно проверяет через mu_le наличие индекса с a i > r или d i > s; если оба поиска дают None, все метки лежат в [1..r]×[1..s] и abstract_erdos_szekeres даёт противоречие n <= r * s — без применения классического закона исключённого третьего. _(erdos-szekeres, constructive-contrapositive, pair-encoding, 0-axioms)_
 
-**Uniqueness - score 2 (methods).** Конструктивный SDR через greedy-with-mu_le под strong Hall (pigeon-избыток). Альтернатива классическому Hall'у с augmenting paths.
-> _Caveat:_ Strong Hall классически тривиален (классический Hall сильнее: при |N(S)| ≥ |S| доказать SDR через теорему о расширении). Ново — формализация greedy через mu_le, не сама теорема.
+**Uniqueness - score 2 (methods).** Конструктивное извлечение канонического первого столкновения в принципе Дирихле и без-LEM доказательство абстрактного ядра теоремы Эрдёша — Секереша о попарно различных парах меток через mu_le.
+> _Caveat:_ Имя файла ErdosSzekeres.v шире доказанного утверждения: в файле формализовано только абстрактное комбинаторное ядро для уже заданных функций меток a, d : nat -> nat с посылкой попарной различности пар (a i, d i). Сами монотонные подпоследовательности, вычисление длин наибольшей возрастающей / убывающей подпоследовательности, оканчивающейся в позиции i, и доказательство различности пар для конкретной числовой последовательности в файл не включены (что прямо отмечено в комментарии PART V).
 
 ---
 
-## #1864 - `src/combinatorics/GreedyColoring.v` - score 3 (new-framing)
+## #2156 - `src/combinatorics/HallsMarriage.v` - score 2 (methods)
 
-**Greedy graph coloring: χ(G) ≤ Δ⁻(G) + 1 via L5/μ**
+**Greedy L5/mu System of Distinct Representatives (SDR) under the strong condition |S_i| > i, 0 axioms**
 
-- **Topic.** Greedy assigns to vertex x the smallest color k ≤ K not used by backward neighbors. mu_le extracts smallest color deterministically. Pigeonhole guarantees k exists.
-- **Role.** Deep combinatorics M1 (this session). Foundation file for graph coloring pillar. Reused conceptually by future Brooks/Vizing/Bipartite/Planar extensions.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia
-- **E/R/R.** _Elements:_ вершины [0..n-1]; цвета [0..K]; список-prev накопленных цветов. _Roles:_ роль backward-соседа; роль forbidden-цвета; роль наименьшего разрешённого. _Rules:_ color_ok prev i k = forallb (для всех y<i с adj y i: prev[y] ≠ k); build_colors добавляет mu_le-выбор; pigeon: K+1 ≥ Δ⁻+1. _P4:_ вся рекурсия ограничена n; mu_le-поиск bound K; pigeon-via-remove_one конструктивен.
-- **Classical counterpart.** Folklore: χ(G) ≤ Δ(G) + 1 by greedy coloring in any vertex order. NEW is the stronger statement χ(G) ≤ Δ⁻(G) + 1 (backward degree only) plus full L5/μ formalization with pigeon-via-remove_one.
-- **Tags.** greedy, coloring, L5, mu_le, pigeon, remove-one, M1, combinatorics
-- **Notes.** M1 of deep combinatorics pyramid. Placeholder num: TBD on _files.tsv reconciliation.
+- **Topic.** Defines Systems of Distinct Representatives is_sdr sets rep, builds the L5/mu selector find_unused s used picking the smallest element of s outside used (bounded by max(s)), and iterates it in greedy_sdr. Proves soundness greedy_sdr_correct whenever greedy_sdr returns Some rep, and proves completeness strong_hall_sdr_exists under strong_hall (each S_i is NoDup and satisfies |S_i| > i).
+- **Role.** Illustrates canonical smallest-unused L5/mu selection on set families in src/combinatorics/; serves as the greedy stepping stone toward full augmenting-path bipartite matching.
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia Arith.Compare_dec; ToS: combinatorics.CycleInPermutation
+- **E/R/R.** _Elements:_ Family of finite nat-lists sets : list (list nat), list of already chosen elements used : list nat, candidate representative list rep : list nat. _Roles:_ find_unused s used as L5 smallest-available representative selector; strong_hall as step-by-step size margin guaranteeing a fresh witness. _Rules:_ At step i, \|used\| = i while NoDup S_i and \|S_i\| > i force an unused element in S_i (find_unused_exists_long); mu_le up to fold_right max 0 S_i deterministically selects the smallest such element. _P4:_ Matching proceeds by bounded search up to max(S_i) over finite lists, with no choice principles.
+- **Classical counterpart.** Greedy System of Distinct Representatives (SDR) under the strong degree/size condition \|S_i\| > i (a direct pigeonhole special case of Hall's marriage theorem, sometimes called the triangular / Marshall Hall junior greedy bound). Caveat: does NOT prove classical Hall's marriage theorem \|Union_{i in I} S_i\| >= \|I\| via augmenting paths.
+- **Tags.** combinatorics, SDR, strong-hall, greedy-algorithm, pigeonhole, L5-mu, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 14 Qed (в прежней черновой записи с коллизией номера 1866 стояло устаревшее число 11). По pa-all.tsv все 20 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1863 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 2, прежний счёт — 11 Qed.
 
-**Lemmas (10):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
-| `mu_le/mu_le_sound/mu_le_none_all_false/mu_le_complete` | Fixpoint/Lemma | L5/μ инфраструктура |
-| `remove_one/remove_one_length/remove_one_preserves` | Fixpoint/Lemma | remove-one элемент из списка |
-| `exists_color_outside_K` | Lemma | ★ pigeon: длина ≤ K ⟹ некоторый k ≤ K не в списке |
-| `adj_rel/forbidden_colors/color_ok` | Definition | граф + проверка корректности цвета |
-| `color_ok_from_not_in/color_ok_correct` | Lemma | soundness color_ok |
-| `build_colors/build_colors_length/build_colors_step/build_colors_nth_stable` | Fixpoint/Lemma | ★ greedy-конструкция списка цветов |
-| `back_degree/forbidden_colors_length_eq/greedy_step_succeeds` | Definition/Lemma | оценка через backward-степень |
-| `back_deg_bounded/build_colors_proper/build_colors_bounded` | Definition/Theorem | ★ greedy даёт правильную раскраску с цветами ≤ K |
-| `is_proper_coloring/greedy_coloring/greedy_proper_symmetric/greedy_uses_at_most_K_plus_1_colors` | Definition/Theorem | ★ финальная теорема: χ(G) ≤ Δ⁻+1 для симметричных irreflexive графов |
-| `empty_graph_back_deg_0/empty_graph_chromatic` | Example/Corollary | пример: пустой граф — 1 цвет |
+| `is_sdr` | Definition | предикат системы различных представителей (SDR): совпадение длины, NoDup и принадлежность rep[i] ∈ sets[i] |
+| `in_list` | Fixpoint | булева проверка принадлежности натурального числа списку |
+| `in_list_iff` | Lemma | равносильность булевой проверки in_list x l = true пропозициональному предикату In x l |
+| `fold_right_max_le` | Lemma | верхняя оценка любого элемента списка числом fold_right Nat.max 0 l |
+| `remove_NoDup_length` | Lemma | удаление входящего элемента из списка NoDup уменьшает его длину ровно на 1 |
+| `remove_NoDup_preserves` | Lemma | сохранение свойства NoDup при удалении элемента стандартной функцией remove |
+| `find_unused` | Definition | поиск наименьшего элемента списка s, не входящего в used, через mu_le до максимума списка s |
+| `find_unused_some_iff` | Lemma | характеризация find_unused s used = Some x как наименьшего элемента x ∈ s \ used |
+| `find_unused_none_iff` | Lemma | равенство find_unused s used = None равносильно включению всего списка s в used |
+| `greedy_sdr_aux` | Fixpoint | вспомогательный рекурсивный обход семейства множеств с накоплением списка использованных представителей used |
+| `greedy_sdr` | Definition | жадный алгоритм построения системы различных представителей, стартующий с used = [] |
+| `greedy_sdr_simple` | Example | вычислительный пример успешного нахождения SDR для [[1;2]; [2;3]; [1;3]] |
+| `greedy_sdr_fail_when_too_few` | Example | вычислительный пример отказа greedy_sdr на семействе [[1]; [1]] без SDR |
+| `greedy_sdr_aux_correct` | Theorem | корректность greedy_sdr_aux относительно произвольного начального списка запрещённых элементов used |
+| `greedy_sdr_correct` | Theorem | ★ корректность жадного алгоритма: если greedy_sdr sets = Some rep, то rep есть настоящая SDR (is_sdr) |
+| `find_unused_exists_long` | Lemma | принцип Дирихле для множеств: в списке NoDup длины > \|used\| существует элемент, не лежащий в used |
+| `strong_hall` | Definition | сильное условие Холла: каждое множество S_i не имеет повторов (NoDup) и имеет длину \|S_i\| > i |
+| `strong_hall_sdr_exists` | Theorem | ★ главная теорема файла: при выполнении strong_hall жадный алгоритм greedy_sdr всегда находит корректную SDR |
+| `sdr_3x3` | Example | вычислительный пример проверки is_sdr на семействе из трёх трёхэлементных множеств |
+| `strong_hall_sdr_compute` | Example | вычислительный пример работы greedy_sdr при выполнении сильного условия \|S_i\| > i |
 
 **Key lemmas (deep):**
 
-- **`build_colors_proper`** - Правильность greedy: для любого ребра x<y с adj x y, цвета различны. ДОКАЗАТЕЛЬСТВО опирается на (1) stability nth (раннее не меняется) + (2) mu_le возвращает k с color_ok = true ⟹ k ≠ prev[x]. Класс standard greedy proof, ново — формализация через L5/μ-минимум + pigeon-via-remove_one (не через классический pigeon). _(greedy, coloring, mu_le, proper)_
-- **`exists_color_outside_K`** - ★ ЯДРО pigeonhole в L5-форме: список длиной ≤ K имеет некоторый k ≤ K вне его. ДОКАЗАТЕЛЬСТВО индукцией на K с remove_one (если K ∈ L, удалить и применить IH на K-1; иначе K — свободный). КОНСТРУКТИВНО даёт свидетеля. Это сам L5-pigeon-engine. _(pigeon, remove-one, constructive, L5)_
-- **`greedy_proper_symmetric`** - Капстоун: симметричный irreflexive граф ⟹ greedy даёт proper coloring. Объединяет build_colors_proper с симметрией: для x<y используем proper напрямую; для y<x — переход через сим. Бонус: каждый цвет ≤ K. _(greedy, symmetric, irreflexive, capstone)_
+- **`greedy_sdr_correct`** - Доказывает безусловную частичную корректность жадного алгоритма: для любого семейства списков sets (даже без условия strong_hall), если greedy_sdr sets возвращает Some rep, то rep имеет ту же длину, не содержит повторов и выбирает по элементу из каждого S_i. _(SDR, soundness, greedy-algorithm, 0-axioms)_
+- **`strong_hall_sdr_exists`** - При посылке strong_hall sets (для каждого i < \|sets\| список S_i удовлетворяет NoDup и \|S_i\| > i) обобщением индуктивной гипотезы на произвольный список уже занятых элементов used (с \|S_i\| > \|used\| + i) доказывает тотальность и корректность greedy_sdr. _(strong-hall, pigeonhole, L5-mu, 0-axioms)_
 
-**Uniqueness - score 3 (new-framing).** χ(G) ≤ Δ⁻(G)+1 через L5/μ: greedy = build_colors_step с mu_le, pigeon = exists_color_outside_K через remove_one. Усиленная форма bound (backward degree, не полная Δ) + полная axiom-free формализация.
-> _Caveat:_ Folklore-результат (greedy coloring), сама теорема не нова. Уровень — переосмысление через L5/μ оператор + конструктивный pigeon. Brooks (χ ≤ Δ кроме K_n/odd cycles) — открыто.
+**Uniqueness - score 2 (methods).** Конструктивный жадный выбор наименьшего незанятого представителя через mu_le с доказательством частичной корректности на всех входах и тотальности при сильном условии |S_i| > i.
+> _Caveat:_ Имя файла HallsMarriage.v обещает больше доказанного утверждения: в файле доказана разрешимость жадного алгоритма при сильном условии strong_hall (|S_i| > i и NoDup S_i, где на шаге i срабатывает прямой принцип Дирихле), а НЕ классическая теорема Холла о свадьбах (|⋃_{i∈I} S_i| >= |I| для всех подсемейств I, где жадный алгоритм без увеличивающих цепей отказывает — например, уже на [[1;2]; [1]; [2]], о чём честно сказано в комментарии PART VIII).
 
 ---
 
-## #1865 - `src/combinatorics/CycleInPermutation.v` - score 3 (new-framing)
+## #2157 - `src/combinatorics/GreedyColoring.v` - score 2 (methods)
 
-**Cycle existence in finite permutations via L5/μ + constructive pigeonhole**
+**Constructive L5/mu greedy graph coloring in at most Delta^- + 1 colors, 0 axioms**
 
-- **Topic.** For permutation σ of [0..n-1] and x<n: exists k, 1 ≤ k ≤ n, σ^k(x) = x. Proof: NoDup-bounded-length pigeon on iterates list, find collision indices, derive cycle via iter_inj.
-- **Role.** Deep combinatorics M2 (this session). Foundation for orbit/cycle theory. Reused by M3-M7.
+- **Topic.** Represents graphs on [0..n-1] via boolean adjacency adj : nat -> nat -> bool, defines backward degree back_degree adj i (count of neighbors y < i), and builds greedy coloring build_colors adj K n by choosing at each vertex i the smallest permitted color k <= K via mu_le. Proves pigeonhole availability exists_color_outside_K (any list of length <= K misses some k in [0..K]), edge properness build_colors_proper, color bound <= K, and properness greedy_proper_symmetric on symmetric irreflexive graphs.
+- **Role.** Self-contained graph-coloring module in src/combinatorics/ demonstrating nested P4 + L5 recursion (outer vertex induction + inner mu_le color search).
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia
-- **E/R/R.** _Elements:_ перестановка σ : nat→nat; итерации iter_sigma σ k x; список [iter 0..n]. _Roles:_ роль перестановки (инъективна); роль pigeon (n+1 значений в n слотах); роль cycle_length (наименьший положительный период). _Rules:_ iter_inj: σ^k инъективна; pigeon: NoDup + values < n ⟹ length ≤ n; cycle_length = mu_le. _P4:_ ВСЁ финитно: список длины S n, ограничен < n; cycle_length ≤ n; mu_le extract smallest.
-- **Classical counterpart.** Folklore: every finite permutation has cycles. Classical proof uses pigeon on iterates {σ^0(x), σ^1(x), ..., σ^n(x)} (n+1 values in n slots). NEW is the full L5/μ formalization with constructive NoDup-bounded-length pigeon (via remove_one) plus mu_le-canonical cycle_length.
-- **Tags.** cycle, permutation, pigeon, mu_le, NoDup, M2, combinatorics
-- **Notes.** M2 of deep combinatorics pyramid. Foundation for M3-M7.
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia
+- **E/R/R.** _Elements:_ Vertices 0..n-1, boolean adjacency adj : adj_rel, forbidden color list forbidden_colors adj prev i, and color assignment list build_colors adj K n. _Roles:_ back_degree adj i as local conflict count; mu_le (color_ok ...) K as canonical first-fit color selector. _Rules:_ length(forbidden_colors) = back_degree <= K < K+1 = \|[0..K]\| => exists_color_outside_K supplies an available color k <= K => mu_le picks the minimal valid color without ever hitting the fallback. _P4:_ Finite graph coloring is a double-bounded computable process (n vertices x (K+1) candidate colors), requiring neither De Bruijn-Erdos compactness nor choice.
+- **Classical counterpart.** Greedy vertex coloring bound chi(G) <= Delta^-(G) + 1 <= Delta(G) + 1 (degeneracy / Welsh-Powell / easy half of Brooks's theorem): ordering vertices 0..n-1 with backward degree at most K guarantees a proper coloring using at most K + 1 colors {0..K}.
+- **Tags.** combinatorics, graph-coloring, greedy-algorithm, degeneracy, L5-mu, P4, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 19 Qed (в прежней черновой записи с коллизией номера 1865 стояло устаревшее число 18). По pa-all.tsv все 29 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1864 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 3, прежний счёт — 18 Qed.
 
-**Lemmas (11):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
-| `mu_le/mu_le_sound/mu_le_none_all_false` | Fixpoint/Lemma | L5/μ инфраструктура |
-| `remove_one/remove_one_in/remove_one_length_in/NoDup_remove_one/remove_one_in_neq` | Fixpoint/Lemma | NoDup-сохраняющий remove |
-| `nodup_bounded_length` | Lemma | ★ NoDup + values < n ⟹ length ≤ n (constructive pigeon ядро) |
-| `is_perm` | Definition | перестановка [0..n-1] = bounded + injective |
-| `iter_sigma/iter_bound/iter_inj/iter_compose` | Fixpoint/Lemma | итерации σ + ограниченность + инъективность + композиция |
-| `iterates_list/iterates_list_length/iterates_list_bound` | Definition/Lemma | список iter 0..n + длина S n + bound |
-| `iterates_have_dup` | Lemma | ★ iterates_list НЕ NoDup (pigeon на n+1 значений) |
-| `first_repeat/not_nodup_dup_indices` | Definition/Lemma | извлечение пары коллизирующих индексов из not-NoDup |
-| `iterates_collision_indices` | Lemma | ★ существует i<j≤n с iter i x = iter j x |
-| `cycle_exists` | Theorem | ★★ главная теорема: ∃ k, 1 ≤ k ≤ n, iter k x = x |
-| `cycle_length/cycle_length_some/cycle_length_minimal` | Definition/Theorem | ★ канонический наименьший период через mu_le |
+| `mu_le` | Fixpoint | ограниченный поиск наименьшего k <= K с P k = true |
+| `mu_le_sound` | Lemma | корректность свидетеля, найденного ограниченным поиском mu_le |
+| `mu_le_none_all_false` | Lemma | равенство mu_le P K = None означает ложность P на всём отрезке 0..K |
+| `mu_le_complete` | Lemma | полнота mu_le: наличие свидетеля k <= K гарантирует возврат Some j с j <= k |
+| `remove_one` | Fixpoint | удаление первого вхождения элемента x из списка натуральных чисел |
+| `remove_one_length` | Lemma | уменьшение длины списка на 1 при удалении входящего элемента |
+| `remove_one_preserves` | Lemma | сохранение в списке всех элементов y ≠ x при вызове remove_one x L |
+| `exists_color_outside_K` | Lemma | конструктивный принцип Дирихле для цветов: вне любого списка длины <= K найдётся число k <= K |
+| `adj_rel` | Definition | тип булева отношения смежности вершин nat -> nat -> bool |
+| `forbidden_colors` | Definition | список цветов, уже назначенных меньшим соседям y < i вершины i |
+| `color_ok` | Definition | булева допустимость цвета k для вершины i относительно уже раскрашенных соседей y < i |
+| `color_ok_from_not_in` | Lemma | отсутствие цвета k в списке forbidden_colors гарантирует color_ok = true |
+| `color_ok_correct` | Lemma | при color_ok = true цвет k отличен от цвета каждого меньшего соседа y < i |
+| `build_colors` | Fixpoint | пошаговое построение списка жадной раскраски вершин 0..i-1 через mu_le |
+| `build_colors_length` | Lemma | длина списка build_colors adj K i равна числу обработанных вершин i |
+| `build_colors_step` | Lemma | уравнение одного шага дописывания цвета вершины i в build_colors |
+| `build_colors_nth_stable` | Lemma | стабильность префикса раскраски: добавление старших вершин не меняет цвета уже окрашенных x < i |
+| `back_degree` | Definition | обратная степень вершины i — число соседей y < i |
+| `forbidden_colors_length_eq` | Lemma | равенство числа запрещённых цветов на шаге i обратной степени back_degree adj i |
+| `greedy_step_succeeds` | Lemma | при back_degree adj i <= K всегда существует допустимый цвет k <= K |
+| `back_deg_bounded` | Definition | условие ограниченности обратных степеней всех вершин i < n числом K |
+| `build_colors_proper` | Theorem | ★ правильность жадной раскраски на ориентированных назад рёбрах x < y < n |
+| `build_colors_bounded` | Theorem | ★ оценка палитры: при back_deg_bounded все назначенные цвета лежат в диапазоне 0..K |
+| `is_proper_coloring` | Definition | определение правильной раскраски графа на вершинах 0..n-1 |
+| `greedy_coloring` | Definition | итоговая функция жадной раскраски вершин greedy_coloring : nat -> nat |
+| `greedy_proper_symmetric` | Theorem | ★ для симметричного иррефлексивного графа с back_deg_bounded n K функция greedy_coloring даёт правильную раскраску |
+| `greedy_uses_at_most_K_plus_1_colors` | Theorem | ★ жадная раскраска использует не более K + 1 цветов (значения в 0..K) |
+| `empty_graph_back_deg_0` | Example | пример: пустой граф без рёбер имеет обратную степень 0 во всех вершинах |
+| `empty_graph_chromatic` | Corollary | следствие: пустой граф правильно красится жадным алгоритмом в один цвет 0 |
 
 **Key lemmas (deep):**
 
-- **`cycle_exists`** - Главная теорема: всякая конечная перестановка имеет цикл через любой элемент. ДОКАЗАТЕЛЬСТВО: 3 шага — (1) iterates [iter 0..n] x содержат коллизию (pigeon), (2) от пары i<j с iter i = iter j через iter_inj получаем iter (j-i) x = x, (3) k = j-i в [1..n]. Уровень — methods (теорема классична, formalization L5/μ-aligned). _(cycle, permutation, pigeon, iter_inj)_
-- **`nodup_bounded_length`** - ★★ Сердце pigeon в L5-форме: NoDup-список с values < n имеет length ≤ n. ДОКАЗАТЕЛЬСТВО индукцией на n с remove_one (для S n': если n' ∈ L удалить и применить IH с bound n'; иначе все < n' и IH применяется). КОНСТРУКТИВНО, без classical, ядро pigeon-arithmetic. _(pigeon, NoDup, remove-one, constructive, L5-core)_
-- **`cycle_length_minimal`** - ★ L5-минимальность: cycle_length возвращает НАИМЕНЬШИЙ положительный период через mu_le_minimal. Никакой k' < k не даёт iter k' x = x. Это L5/μ-каноничность периода — ключ для M4 (PermutationOrder), M5 (FixedPoints), M6 (Involutions). _(cycle_length, minimal, mu_le, canonical)_
+- **`exists_color_outside_K`** - Индукцией по K с вычёркиванием числа K через remove_one (если K ∈ L) конструктивно предъявляет цвет k <= K, не входящий в список запрещённых цветов L длины <= K. _(pigeonhole, first-fit, constructive-witness, 0-axioms)_
+- **`greedy_proper_symmetric`** - Соединяет ориентированную правильность build_colors_proper (для x < y) со стабильностью префикса build_colors_nth_stable, симметричностью adj x y = adj y x и отсутствием петель adj x x = false, доказывая правильность раскраски в <= K + 1 цветов для всякого неориентированного простого графа с обратными степенями <= K. _(graph-coloring, degeneracy-bound, greedy-algorithm, 0-axioms)_
 
-**Uniqueness - score 3 (new-framing).** Существование цикла перестановки через NoDup-bounded-length pigeon (constructive remove_one) + cycle_length как L5/μ-канонический наименьший период. Фундамент для M3-M7 (orbit/order/fixed/involutions).
-> _Caveat:_ Сама теорема (всякая перестановка распадается на циклы) классична. Ново — формализация pigeon через remove_one (constructive) + cycle_length как mu_le-extraction.
+**Uniqueness - score 2 (methods).** Полностью конструктивная верификация жадной раскраски графа в <= Delta^- + 1 цветов через вложенную схему индукции по вершинам и ограниченного поиска наименьшего допустимого цвета mu_le.
+> _Caveat:_ Жадная оценка chi(G) <= Delta^-(G) + 1 <= Delta(G) + 1 — классическое базовое утверждение теории графов; более тонкая теорема Брукса (chi <= Delta кроме K_n и нечётных циклов) в этом файле не рассматривается.
 
 ---
 
-## #1866 - `src/combinatorics/CycleDecomposition.v` - score 3 (new-framing)
+## #2158 - `src/combinatorics/CycleInPermutation.v` - score 3 (new-framing)
 
-**Orbit structure: partition via orbit_same / disjoint**
+**Constructive cycle existence and canonical L5/mu cycle length in finite permutations, 0 axioms**
 
-- **Topic.** orbit(x) = list of iter 0..(cycle_length-1) x. Theorems: x ∈ orbit(x), closed under σ, symmetric (y ∈ orbit(x) ⟹ x ∈ orbit(y) via mod-reduction), orbit_same as sets, orbit_partition.
-- **Role.** Deep combinatorics M3 (this session). Provides equivalence-relation structure on permutation domain. Foundation for M7 (OrbitMin).
+- **Topic.** Defines bounded minimal search mu_le P K, list-removal constructive pigeonhole nodup_bounded_length, and finite permutations is_perm sigma n (bounded + injective on [0..n-1]). Extracts colliding indices 0 <= i < j <= n among the n+1 iterates of x, cancels iter_sigma^i by injectivity to prove cycle_exists (1 <= j-i <= n), and defines cycle_length via mu_le, proving total witness extraction cycle_length_some and minimality cycle_length_minimal.
+- **Role.** Root module of the finite-permutation subcluster in src/combinatorics/, imported by CycleDecomposition.v, OrbitMin.v, PermutationFixedPoints.v, PermutationOrder.v, PermutationInvolution.v, and HallsMarriage.v.
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia
+- **E/R/R.** _Elements:_ Bounded predicates P : nat -> bool, permutations sigma : nat -> nat on [0..n-1], iterate lists iterates_list sigma n x of length n+1. _Roles:_ mu_le as L5 canonical smallest-witness operator; remove_one as constructive pigeonhole induction step; cycle_length as minimal positive period. _Rules:_ n+1 iterates in [0..n-1] cannot be NoDup (iterates_have_dup) => explicit collision i < j <= n => iter_inj cancels i steps to give sigma^(j-i)(x) = x => mu_le extracts the minimal period k. _P4:_ Periodicity holds without Axiom of Infinity or classical double negation because all iterates stay < n and mu_le searches the finite interval 0..n.
+- **Classical counterpart.** Every element x of a finite permutation sigma on {0, ..., n-1} lies on a cycle of positive length k <= n (pigeonhole collision on the n+1 iterates x, sigma(x), ..., sigma^n(x) followed by cancellation via injectivity), with a unique smallest positive period.
+- **Tags.** combinatorics, permutations, pigeonhole, cycle-length, L5-mu, P4, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 19 Qed. По pa-all.tsv все 26 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1865 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 3, прежний счёт — 19 Qed.
+
+**Lemmas (26):**
+
+| name | kind | role |
+|---|---|---|
+| `mu_le` | Fixpoint | ограниченный оператор наименьшего свидетеля k <= K для булева предиката P |
+| `mu_le_sound` | Lemma | корректность mu_le: возвращённый индекс k удовлетворяет P k = true и k <= K |
+| `mu_le_none_all_false` | Lemma | полнота отказа mu_le: значение None означает P j = false на всём отрезке 0..K |
+| `mu_le_minimal` | Lemma | минимальность свидетеля mu_le: для всех j < k выполнено P j = false |
+| `remove_one` | Fixpoint | удаление первого вхождения числа x из списка натуральных чисел |
+| `remove_one_in` | Lemma | сохранение принадлежности элементов подсписка remove_one исходному списку |
+| `remove_one_length_in` | Lemma | уменьшение длины списка ровно на 1 при удалении входящего элемента |
+| `NoDup_remove_one` | Lemma | сохранение отсутствия повторов NoDup при удалении элемента remove_one |
+| `remove_one_in_neq` | Lemma | в списке без повторов удалённый элемент x более не встречается в remove_one x L |
+| `nodup_bounded_length` | Lemma | конструктивная оценка Дирихле: список без повторов со значениями < n имеет длину <= n |
+| `is_perm` | Definition | определение конечной перестановки на [0..n-1] через сохранение границ и инъективность |
+| `iter_sigma` | Fixpoint | k-кратная итерация отображения sigma в точке x |
+| `iter_bound` | Lemma | сохранение границы iter_sigma sigma k x < n для перестановки |
+| `iter_inj` | Lemma | инъективность k-кратной итерации перестановки на [0..n-1] |
+| `iter_compose` | Lemma | закон сложения показателей итерации iter_sigma sigma (a + b) x |
+| `iterates_list` | Definition | список первых n + 1 итераций [x, sigma x, ..., sigma^n x] |
+| `iterates_list_length` | Lemma | длина списка iterates_list равна n + 1 |
+| `iterates_list_bound` | Lemma | все элементы списка iterates_list для x < n лежат в [0..n-1] |
+| `iterates_have_dup` | Lemma | принцип Дирихле для итераций: список из n + 1 значений в [0..n-1] не может быть NoDup |
+| `first_repeat` | Definition | вычислимая функция поиска первой пары индексов совпадения итераций через mu_le |
+| `not_nodup_dup_indices` | Lemma | конструктивное извлечение пары индексов i < j совпадающих элементов из ~ NoDup L |
+| `iterates_collision_indices` | Lemma | существование индексов 0 <= i < j <= n с совпадением iter_sigma sigma i x = iter_sigma sigma j x |
+| `cycle_exists` | Theorem | ★ всякая точка x < n конечной перестановки лежит на цикле положительной длины k <= n |
+| `cycle_length` | Definition | каноническая длина цикла точки x как наименьшее 1 <= k <= n с sigma^k(x) = x через mu_le |
+| `cycle_length_some` | Theorem | ★ тотальность длины цикла: для x < n функция cycle_length возвращает Some k с 1 <= k <= n и sigma^k(x) = x |
+| `cycle_length_minimal` | Theorem | ★ минимальность периода: ни для какого 1 <= k' < k не выполнено sigma^k'(x) = x |
+
+**Key lemmas (deep):**
+
+- **`nodup_bounded_length`** - Конструктивное ядро принципа Дирихле: индукцией по n с вычёркиванием элемента n - 1 через remove_one доказывает, что любой список NoDup со значениями < n имеет длину <= n. _(pigeonhole, NoDup, constructive-combinatorics, 0-axioms)_
+- **`cycle_exists`** - Извлекает из ~ NoDup списка длины n + 1 конкретную пару индексов 0 <= i < j <= n с iter_sigma i x = iter_sigma j x и сокращает внешнюю итерацию iter_sigma i по инъективности iter_inj, получая положительный период j - i <= n. _(permutations, cycle-existence, injectivity, 0-axioms)_
+- **`cycle_length_some`** - Переводит экзистенциальное существование периода cycle_exists в детерминированное вычисление cycle_length sigma n x = Some k с минимальным положительным периодом (cycle_length_minimal) при помощи ограниченного поиска mu_le. _(L5-mu, minimal-period, canonical-witness, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Оформление конечной теории периодов перестановок в схеме P4 + L5/mu_le: инъективность на [0..n-1] и конструктивный принцип Дирихле дают детерминированно вычислимый наименьший период cycle_length без аксиом.
+> _Caveat:_ Существование цикла длины <= n у перестановки конечного множества и принцип Дирихле — элементарная классическая комбинаторика. Сюръективность конечной инъекции и обратная перестановка в этом файле отдельно не выводятся, так как для периодов достаточно инъективности iter_inj.
+
+---
+
+## #2159 - `src/combinatorics/CycleDecomposition.v` - score 2 (methods)
+
+**Orbit lists of finite permutations and set-level orbit partition (equal or disjoint), 0 axioms**
+
+- **Topic.** Builds on CycleInPermutation.v by defining orbit sigma n x as the list of first k iterates where k is the L5-minimal period cycle_length sigma n x. Proves x in orbit(x), range bound < n, sigma-closure and iteration-closure, modular reduction iter_in_orbit_any, symmetry of orbit membership, set-equality orbit_same, and dichotomy orbit_partition (any two orbits are equal as sets or disjoint).
+- **Role.** Orbit equivalence layer between CycleInPermutation.v and OrbitMin.v in the finite-combinatorics L5/mu cluster.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia; combinatorics.CycleInPermutation
-- **E/R/R.** _Elements:_ орбита = list nat = [x, σx, σ²x, ..., σ^(k-1)x]. _Roles:_ роль представителя цикла; роль закрытости (σ переводит орбиту в себя); роль симметричности (orbit_same). _Rules:_ orbit_wraps: iter k x = x; orbit_closed_sigma: σ перебрасывает внутри; mod-редукция: iter (m mod k) y = iter m y. _P4:_ финитная орбита длины ≤ n; mod-редукция конечна; partition децидабельна.
-- **Classical counterpart.** Folklore: orbits of a permutation partition the domain. NEW is the constructive orbit_same theorem via mod-reduction (Nat.Div0.div_mod) + orbit_partition (either same or disjoint).
-- **Tags.** orbit, partition, symmetric, mod-reduction, equivalence, M3, combinatorics
-- **Notes.** M3 of deep combinatorics pyramid.
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia; ToS: combinatorics.CycleInPermutation
+- **E/R/R.** _Elements:_ Vertices x, y, z < n, permutation sigma : nat -> nat satisfying is_perm sigma n, and finite lists orbit sigma n x. _Roles:_ cycle_length sigma n x as exact orbit horizon; orbit sigma n x as the finite carrier of x's cycle. _Rules:_ iter_sigma sigma m x = iter_sigma sigma (m mod k) x lands inside orbit(x); shared element z between orbit(x) and orbit(y) forces set-equality of the two orbits. _P4:_ Each orbit is computed in bounded time as map (iter_sigma sigma _ x) (seq 0 k) with k <= n; equivalence and disjointness are decidable via List.in_dec.
+- **Classical counterpart.** Orbit partition of a finite set [0..n-1] under a permutation sigma: the orbit [x, sigma(x), ..., sigma^(k-1)(x)] of length k = cycle_length(x) is closed under sigma, and any two orbits are either equal as sets or disjoint. Note: proves set-level partition of vertices into orbits rather than product factorization of sigma into disjoint cycle permutations.
+- **Tags.** combinatorics, permutations, orbits, cycle-decomposition, L5-mu, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 11 Qed. По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1866 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 3, прежний счёт — 11 Qed.
 
-**Lemmas (6):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
-| `orbit/orbit_length/x_in_orbit/orbit_bound/orbit_in_iff` | Definition/Theorem | базовая структура орбиты |
-| `orbit_wraps/orbit_closed_sigma/orbit_closed_iter` | Lemma | ★ закрытость под σ и iter |
-| `orbit_symmetric` | Theorem | ★ y ∈ orbit(x) ⟹ x ∈ orbit(y) через mod-редукцию |
-| `iter_in_orbit_any` | Theorem | ★ любая iter m x в orbit (через mod cycle_length) |
-| `orbit_same` | Theorem | ★★ orbit x = orbit y как множества |
-| `orbit_partition` | Theorem | ★★ orbits либо равны либо непересекаются |
+| `orbit` | Definition | список элементов цикла [x, sigma x, ..., sigma^(k-1) x] длины k = cycle_length sigma n x |
+| `orbit_length` | Lemma | длина списка orbit равна периоду k при cycle_length sigma n x = Some k |
+| `x_in_orbit` | Lemma | всякая точка x < n перестановки принадлежит собственной орбите orbit sigma n x |
+| `orbit_bound` | Lemma | все элементы орбиты точки x < n строго меньше n |
+| `orbit_in_iff` | Lemma | принадлежность y орбите точки x равносильна представлению y = iter_sigma sigma i x при i < k |
+| `orbit_wraps` | Lemma | замыкание цикла: k-я итерация iter_sigma sigma k x возвращает точку x |
+| `orbit_closed_sigma` | Lemma | замкнутость орбиты относительно однократного применения перестановки sigma |
+| `orbit_closed_iter` | Lemma | замкнутость орбиты относительно произвольной итерации iter_sigma sigma k |
+| `orbit_symmetric` | Lemma | симметричность отношения принадлежности орбите: y ∈ orbit x влечёт x ∈ orbit y |
+| `iter_in_orbit_any` | Theorem | ★ любая итерация iter_sigma sigma m x попадает в конечный список orbit sigma n x (редукция по модулю длины цикла) |
+| `orbit_same` | Theorem | ★ совпадение орбит как множеств при попадании y в орбиту точки x |
+| `orbit_partition` | Theorem | ★ разбиение на орбиты: для любых x, y < n их орбиты либо совпадают по составу элементов, либо не пересекаются |
 
 **Key lemmas (deep):**
 
-- **`orbit_symmetric`** - ★★ y ∈ orbit(x) ⟹ x ∈ orbit(y). ТЕХНИКА: если y = iter i x, то iter (k-i) y = iter k x = x. Но (k-i) может быть > k_y (длина цикла y), поэтому нужна mod-редукция: iter ((k-i) mod k_y) y = iter (k-i) y = x. Использует Nat.Div0.div_mod для (k-i) = k_y*q + r и Hround для iter (k_y*q) y = y. Не тривиально. _(orbit, symmetric, mod-reduction, div_mod)_
-- **`orbit_same`** - ★★ Если y ∈ orbit(x), то orbit(x) = orbit(y) как множества (forall z, In z orbit_x ↔ In z orbit_y). ДОКАЗАТЕЛЬСТВО через orbit_symmetric + orbit_closed_iter: z = iter i x ⟹ iter i x ∈ orbit y (закрытость орбиты y под iter, поскольку x ∈ orbit y). _(orbit, set-equality, closure)_
-- **`orbit_partition`** - ★★ Любые два orbits либо РАВНЫ как множества, либо НЕПЕРЕСЕКАЮТСЯ. ТРАНЗИТИВНОСТЬ-аргумент: если z ∈ orbit x ∩ orbit y, то orbit z = orbit x и orbit z = orbit y ⟹ orbit x = orbit y. Это даёт partition-структуру (equivalence relation). _(partition, equivalence, disjoint-or-equal)_
+- **`iter_in_orbit_any`** - Сводит произвольную итерацию iter_sigma sigma m x (для любого m : nat) к остатку idx = m mod k < k через деление с остатком и периодичность iter_sigma sigma (k * q) x = x, доказывая полноту конечного списка orbit sigma n x. _(orbit, modular-reduction, finite-permutation, 0-axioms)_
+- **`orbit_partition`** - По разрешимости вхождения y в список orbit sigma n x конструктивно разветвляет: либо orbit x и orbit y имеют один и тот же запас элементов (orbit_same), либо не имеют ни одного общего элемента z. _(orbit-partition, equivalence-classes, constructive-dichotomy, 0-axioms)_
 
-**Uniqueness - score 3 (new-framing).** Orbit-структура с явным orbit_same и orbit_partition через mod-редукцию. Конструктивная equivalence relation на [0..n-1] = orbit-разбиение.
-> _Caveat:_ Структурная теория орбит классична. Ново — формализация через mod-редукцию + явный orbit_partition. Mirsky/Dilworth-style chain/antichain декомпозиция — открыто.
+**Uniqueness - score 2 (methods).** Конструктивное построение списков орбит конечной перестановки через L5-минимальный период cycle_length и доказательство альтернативы «орбиты совпадают как множества или не пересекаются».
+> _Caveat:_ Разбиение конечного множества на орбиты перестановки — базовая классическая комбинаторика. Вопреки широкому имени файла CycleDecomposition.v, здесь доказано разбиение множества точек [0..n-1] на непересекающиеся орбиты (orbit_partition), а не разложение самой перестановки sigma в композицию независимых циклических перестановок и не отсутствие повторов NoDup внутри списка orbit.
 
 ---
 
-## #1867 - `src/combinatorics/PermutationOrder.v` - score 3 (new-framing)
+## #2160 - `src/combinatorics/PermutationOrder.v` - score 2 (methods)
 
-**Order characterization: σ^m = id iff cycle_length divides m**
+**Divisibility characterization sigma^m = id iff all cycle lengths divide m, and factorial order bound, 0 axioms**
 
-- **Topic.** iter σ^m(x) = x ⟺ cycle_length(x) | m. Direction: (⟹) via cycle_length_minimal (no smaller r < k has iter r x = x). (⟸) via Hround (iter (k*q) x = x). Plus factorial bound for existence.
-- **Role.** Deep combinatorics M4 (this session). Bridge from cycle structure to group order. Specialized in M5 (m=1, fixed points), M6 (m=2, involutions).
+- **Topic.** Proves pointwise period divisibility iter_id_iff_div (iter_sigma sigma m x = x <-> m mod k = 0 where k is cycle_length sigma n x) using Euclidean division and cycle_length_minimal, lifts it to global identity characterization perm_identity_iff, proves every 1 <= k <= n divides n! (divides_factorial), and concludes order_exists (sigma^(n!) = id on [0..n-1]).
+- **Role.** Connects cycle_length from CycleInPermutation.v to group-exponent arithmetic on permutations; reused by PermutationInvolution.v.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia; combinatorics.CycleInPermutation
-- **E/R/R.** _Elements:_ перестановка σ; экспонента m; cycle_length k = период. _Roles:_ роль идентификатора (σ^m = id); роль делимости (k \| m). _Rules:_ iter (k*q) x = x; iter_eq_x ⟹ k \| m через minimality; factorial n кратно каждому k ≤ n. _P4:_ ВСЁ финитно; m свободно но cycle_length ≤ n; factorial-bound = явный универсальный m.
-- **Classical counterpart.** Group theory of S_n: order(σ) = LCM of cycle lengths; σ^m = id iff m divisible by every cycle length. NEW is the constructive characterization via cycle_length_minimal + mod arithmetic, with order_exists via factorial bound.
-- **Tags.** order, permutation, divisibility, cycle_length, factorial, M4, combinatorics
-- **Notes.** M4 of deep combinatorics pyramid. Generalizes M5/M6 (specializations m=1, m=2).
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `iter_round` | Lemma | ★ iter (k*q) x = x (multiples of cycle length) |
-| `iter_eq_x_implies_div` | Lemma | ★ iter m x = x ⟹ k \| m (через cycle_length_minimal) |
-| `iter_id_iff_div` | Theorem | ★★ ГЛАВНАЯ: iter m x = x ⟺ m mod k = 0 |
-| `perm_identity_iff` | Theorem | ★ σ^m = id (pointwise) ⟺ ∀ x, cycle_length(x) \| m |
-| `factorial/factorial_pos/divides_factorial` | Fixpoint/Lemma | n! и k \| n! для k ∈ [1..n] |
-| `order_exists` | Theorem | ★ ∃ m ≥ 1 такое что σ^m = id (через factorial) |
-
-**Key lemmas (deep):**
-
-- **`iter_id_iff_div`** - ★★ ГЛАВНАЯ характеризация: iter σ^m x = x ⟺ cycle_length(x) \| m. (⟹) ЯДРО: предположим k ∤ m, разделим m = k*q + r с r ∈ (0, k). Тогда iter m x = iter r (iter (k*q) x) = iter r x (через Hround). Это даёт iter r x = x с r ∈ (0, k), что противоречит cycle_length_minimal. (⟸) ТРИВИАЛЬНО: m = k*q ⟹ iter m x = x через iter_round. _(order, divisibility, cycle_length_minimal, mod)_
-- **`perm_identity_iff`** - ★ Глобальная характеризация: σ^m = id поточечно на [0..n-1] ⟺ для каждой орбиты её длина делит m. Объединяет iter_id_iff_div через все элементы. Корень для order(σ) = LCM cycle_lengths (которое доказуемо через эту теорему). _(identity, global, lcm-implicit)_
-- **`order_exists`** - ★ ЯВНОЕ свидетельство существования: m = n! работает (поскольку n! кратно каждому cycle_length ≤ n). Не оптимально (оптимально = LCM), но конструктивно показывает, что order существует. divides_factorial доказывается индукцией с mod_mul. _(existence, factorial, constructive-witness)_
-
-**Uniqueness - score 3 (new-framing).** σ^m = id характеризация через cycle_length (минимальный период) + явное existence через факториал. Связь cycle_length_minimal с групповым порядком.
-> _Caveat:_ Сама теорема (order = LCM cycle lengths) классична. Ново — формализация через mu_le-минимальность + factorial-existence (не LCM-extraction).
-
----
-
-## #1868 - `src/combinatorics/PermutationFixedPoints.v` - score 2 (methods)
-
-**Fixed points = cycles of length 1**
-
-- **Topic.** σ(x) = x ⟺ cycle_length(x) = Some 1. Bidirectional through cycle_length_minimal (forward) and orbit_wraps (backward).
-- **Role.** Deep combinatorics M5 (this session). Specialization of M4 at m=1. Foundation for derangement count theory.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia; combinatorics.CycleInPermutation
-- **E/R/R.** _Elements:_ перестановка σ; неподвижная точка x с σ(x) = x; цикл длины 1. _Roles:_ роль fixed (σ x = x); роль minimal period (cycle_length = 1). _Rules:_ iter_sigma σ 1 x = σ x; cycle_length 1 ⟺ iter 1 x = x ⟺ σ x = x. _P4:_ финитно; cycle_length_minimal даёт L5-связь.
-- **Classical counterpart.** Trivial: σ(x) = x iff x is a fixed point iff cycle length is 1. NEW is bidirectional formalization via cycle_length_minimal (the L5/μ-link).
-- **Tags.** fixed, cycle_length, minimality, identity, M5, combinatorics
-- **Notes.** M5 of deep combinatorics pyramid. Specialization of M4 at m=1.
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `iter_sigma_1` | Lemma | iter σ 1 x = σ x |
-| `fixed_iff_cycle_length_1` | Theorem | ★★ ГЛАВНАЯ: σ x = x ⟺ cycle_length = Some 1 |
-| `fixed_point_iter` | Theorem | σ x = x ⟹ iter k x = x для всех k |
-| `non_fixed_cycle_length_ge_2` | Theorem | σ x ≠ x ⟹ cycle_length ≥ 2 |
-| `cycle_length_1_implies_fixed` | Corollary | обратное направление как corollary |
-| `identity_is_perm/identity_cycle_length_1` | Lemma/Theorem | ★ тождество — перестановка с cycle_length везде = 1 |
-
-**Key lemmas (deep):**
-
-- **`fixed_iff_cycle_length_1`** - ★★ Связь fixed ↔ cycle_length=1 через cycle_length_minimal. (⟹) Если σx=x, то iter 1 x = x. По cycle_length_minimal, нет k' < cycle_length с iter k' x = x; но 1 — кандидат, значит cycle_length ≤ 1. Поскольку cycle_length ≥ 1, она = 1. (⟸) cycle_length=1 ⟹ iter 1 x = x = σ x. L5-минимальность — ядро. _(fixed, cycle_length, minimality, L5)_
-- **`identity_cycle_length_1`** - Капстоун-пример: тождественная перестановка — every cycle_length = 1. ПРЯМОЕ применение fixed_iff_cycle_length_1: idenitity_fixes даёт σx=x, поэтому cycle_length = 1. _(identity, capstone-example)_
-
-**Uniqueness - score 2 (methods).** Bidirectional fixed-point characterization через L5/μ-минимальность cycle_length. Простое следствие M4 (m=1 case), но изолирует ключевой механизм минимальности.
-> _Caveat:_ Тривиальная теорема (fixed point ⟺ cycle of length 1). Уровень methods: показывает, как cycle_length_minimal даёт bidirectional связь.
-
----
-
-## #1869 - `src/combinatorics/PermutationInvolution.v` - score 2 (methods)
-
-**Involutions: σ² = id iff cycles are length 1 or 2**
-
-- **Topic.** σ² = id pointwise ⟺ every cycle_length ∈ {1, 2}. Proof via M4 (iter_id_iff_div) with m=2 + divides_2_iff (divisors of 2 are 1 and 2). Transposition property follows.
-- **Role.** Deep combinatorics M6 (this session). Specialization of M4 at m=2. Foundation for involution-count theory (telephone numbers).
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia; combinatorics.CycleInPermutation; combinatorics.PermutationOrder
-- **E/R/R.** _Elements:_ перестановка σ; инволюция σ² = id; цикл длины 1 (fixed) или 2 (transposition). _Roles:_ роль involution; роль divisor of 2 = {1, 2}. _Rules:_ divides_2_iff: 2 mod k = 0 ⟺ k ∈ {1, 2}; iter_id_iff_div специализирован m=2. _P4:_ финитно; делители 2 явно перечислены.
-- **Classical counterpart.** Group theory: an involution is σ with σ² = id; equivalent to cycles being length 1 or 2 (fixed points and transpositions). NEW is the formalization as specialization of M4 (PermutationOrder iter_id_iff_div) at m=2 + the divides_2_iff lemma.
-- **Tags.** involution, transposition, cycle_length, M6, specialization, combinatorics
-- **Notes.** M6 of deep combinatorics pyramid. Specialization of M4 at m=2.
-
-**Lemmas (5):**
-
-| name | kind | role |
-|---|---|---|
-| `divides_2_iff` | Lemma | ★ k \| 2 ⟺ k = 1 ∨ k = 2 |
-| `involution_iff_cycle_12` | Theorem | ★★ ГЛАВНАЯ: σ² = id ⟺ ∀ x, cycle_length ∈ {1, 2} |
-| `involution_cycle_length_bound` | Theorem | инволюция ⟹ length ≤ 2 |
-| `cycle_length_2_transposition` | Theorem | ★ cycle_length = 2 ⟹ σ x ≠ x И σ(σ x) = x |
-| `identity_is_involution` | Theorem | id² = id |
-
-**Key lemmas (deep):**
-
-- **`involution_iff_cycle_12`** - ★★ ГЛАВНАЯ инволюция-характеризация: специализация M4's iter_id_iff_div при m=2. (⟹) σ²=id ⟹ cycle_length \| 2 ⟹ ∈ {1, 2}. (⟸) cycle_length ∈ {1, 2} ⟹ k \| 2 ⟹ σ²=id. ДВЕРЬ — divides_2_iff характеризует делители 2. _(involution, specialization, M4-corollary)_
-- **`cycle_length_2_transposition`** - ★ Если cycle_length=2, то цикл — транспозиция: σ x ≠ x И σ(σ x) = x. (1) σx≠x: иначе cycle_length=1<2, противоречие cycle_length_minimal. (2) σ(σx)=x: iter 2 x = x по cycle_length_some. _(transposition, cycle_length_2)_
-
-**Uniqueness - score 2 (methods).** Инволюции характеризованы как σ² = id ⟺ cycle_lengths ⊆ {1,2}. Прямая специализация M4 (iter_id_iff_div m=2) + явные divisor-of-2 свойства + transposition property.
-> _Caveat:_ Классическая характеризация (involution = product of disjoint transpositions). Ново — формализация как тривиальная специализация M4.
-
----
-
-## #1870 - `src/combinatorics/OrbitMin.v` - score 3 (new-framing)
-
-**Canonical orbit representatives via mu_le; orbit_count**
-
-- **Topic.** orbit_min sigma n x := mu_le (in_orbit_b sigma n x) n — smallest y ≤ n in orbit. Properties: in_orbit, smallest, ≤ x, < n. Invariant under orbit equivalence (orbit_min_same). orbit_count = # x with orbit_min x = x.
-- **Role.** Deep combinatorics M7 (this session). Provides canonical representatives → orbit counting infrastructure. Bridge to Burnside-style theorems.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool List Lia; combinatorics.CycleInPermutation; combinatorics.CycleDecomposition
-- **E/R/R.** _Elements:_ перестановка σ; orbit как list; orbit_min = наименьший элемент. _Roles:_ роль представителя (orbit_min); роль orbit-invariant (orbit_min_same). _Rules:_ in_orbit_b — булева decidability; mu_le — L5-извлечение; mu_le_ext — extensionality. _P4:_ финитно; orbit_min ≤ x ≤ n; orbit_count ≤ n.
-- **Classical counterpart.** Folklore: each orbit has a canonical representative (the smallest element). NEW is the constructive orbit_min via mu_le over orbit membership + orbit_min_same invariance through orbit_same (via mu_le extensionality).
-- **Tags.** orbit_min, canonical, mu_le, orbit_count, Burnside-adjacent, M7, combinatorics
-- **Notes.** M7 of deep combinatorics pyramid. Canonical representatives + orbit_count.
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia; ToS: combinatorics.CycleInPermutation
+- **E/R/R.** _Elements:_ Permutation sigma on [0..n-1], exponent m : nat, canonical period k = cycle_length(x), and factorial bound factorial n. _Roles:_ cycle_length_minimal as Euclidean remainder killer forcing m mod k = 0; factorial n as universal common multiple of 1..n. _Rules:_ Writing m = k*q + r with 0 <= r < k reduces sigma^m(x) = x to sigma^r(x) = x, which contradicts cycle_length_minimal unless r = 0; since k <= n implies k \| n!, sigma^(n!) fixes every x < n. _P4:_ Order existence is witnessed constructively by the explicit bound m = n! without group-theoretic Lagrange coset partitioning of all n! permutations.
+- **Classical counterpart.** In S_n, sigma^m(x) = x iff the cycle length of x divides m, so sigma^m = id on {0..n-1} iff every cycle length divides m; in particular sigma^(n!) = id since every k in {1..n} divides n!.
+- **Tags.** combinatorics, permutations, permutation-order, divisibility, factorial, L5-mu, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 7 Qed. По pa-all.tsv все 8 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1867 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 3, прежний счёт — 7 Qed.
 
 **Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
-| `mu_le_complete` | Lemma | локальное доказательство witness extraction |
-| `in_orbit_b/in_orbit_b_iff` | Definition/Lemma | булевый тест ↔ In z (orbit x) |
-| `orbit_min` | Definition | ★ orbit_min := mu_le (in_orbit_b) n |
-| `orbit_min_in_orbit/orbit_min_smallest` | Theorem | ★ представитель ∈ orbit + smallest |
-| `orbit_min_le_x/orbit_min_bound` | Theorem | orbit_min ≤ x < n |
-| `mu_le_ext/in_orbit_b_ext` | Lemma | ★ extensionality для mu_le под orbit_same |
-| `orbit_min_same` | Theorem | ★★ orbit_min invariant под orbit equivalence |
-| `orbit_count/orbit_count_le_n` | Definition/Theorem | ★ orbit_count = # x с orbit_min x = x |
+| `iter_round` | Lemma | итерация перестановки кратное длине цикла число раз (k · q) возвращает точку x на место |
+| `iter_eq_x_implies_div` | Lemma | если sigma^m(x) = x, то длина цикла k точки x делит показатель m (m mod k = 0) |
+| `iter_id_iff_div` | Theorem | ★ поточечный критерий: sigma^m(x) = x тогда и только тогда, когда длина цикла точки x делит m |
+| `perm_identity_iff` | Theorem | ★ глобальный критерий: sigma^m тождественна на [0..n-1] тогда и только тогда, когда все длины циклов делят m |
+| `factorial` | Fixpoint | рекурсивное определение факториала n! |
+| `factorial_pos` | Lemma | строгая положительность факториала: 1 <= n! для всякого n |
+| `divides_factorial` | Lemma | всякое число k из диапазона 1..n делит факториал n! (factorial n mod k = 0) |
+| `order_exists` | Theorem | ★ существование положительного показателя m >= 1 (а именно n!), при котором sigma^m тождественна на [0..n-1] |
 
 **Key lemmas (deep):**
 
-- **`orbit_min_same`** - ★★ ИНВАРИАНТНОСТЬ orbit_min: y ∈ orbit(x) ⟹ orbit_min(y) = orbit_min(x). ТЕХНИКА: (1) orbit_same даёт extensionally равные in_orbit_b sigma n x и in_orbit_b sigma n y (через 4-разветвление с обоими iff). (2) mu_le_ext — pointwise-равные предикаты ⟹ равные mu_le. (3) Match-Some/None разрешается через x_in_orbit (x всегда в orbit x, mu_le даёт Some, не None). _(orbit_min, invariant, extensionality, mu_le)_
-- **`orbit_min_smallest`** - ★ Наименьший: orbit_min(x) ≤ y для каждого y ∈ orbit(x), y ≤ n. ДОКАЗАТЕЛЬСТВО: mu_le_complete с y как кандидатом даёт Some j ≤ y. j = orbit_min, поэтому orbit_min ≤ y. _(mu_le, minimality, smallest)_
-- **`orbit_count`** - ★ Счётчик орбит: orbit_count = # x ∈ [0..n-1] с orbit_min x = x. Поскольку orbit_min canonical per-orbit (через orbit_min_same), это = # различных орбит. Корень для Burnside-стиля подсчёта. _(orbit_count, canonical, Burnside-cousin)_
+- **`iter_id_iff_div`** - Доказывает для любой точки x < n перестановки sigma с cycle_length sigma n x = Some k равносильность iter_sigma sigma m x = x <-> m mod k = 0: ненулевой остаток r = m mod k дал бы меньший положительный период 1 <= r < k вопреки cycle_length_minimal. _(permutation-order, divisibility, euclidean-division, 0-axioms)_
+- **`perm_identity_iff`** - Поднимает поточечную делимость до всей области [0..n-1]: степень sigma^m действует тождественно тогда и только тогда, когда m делится на длину цикла каждой точки, откуда с divides_factorial сразу следует sigma^(n!) = id (order_exists). _(group-exponent, factorial-bound, permutations, 0-axioms)_
 
-**Uniqueness - score 3 (new-framing).** Канонические представители орбит через mu_le-extraction (наименьший элемент) + invariance под orbit_same (через mu_le extensionality). orbit_count infrastructure для подсчёта орбит.
-> _Caveat:_ Концепция канонического представителя классична (любой выбор работает). Ново — L5/μ-extraction + явный orbit_count + чистая extensionality-инфраструктура (mu_le_ext).
+**Uniqueness - score 2 (methods).** Прямое конструктивное доказательство равносильности sigma^m = id делимости m на все длины циклов через деление с остатком и минимальность L5-периода, с явным показателем m = n!.
+> _Caveat:_ Делимость показателя m на длины циклов и тождество sigma^(n!) = id — стандартные факты начальной теории групп подстановок. Наименьший положительный порядок перестановки как НОК длин циклов в этом файле не вычисляется (показатель в order_exists взят равным n!).
+
+---
+
+## #2161 - `src/combinatorics/PermutationFixedPoints.v` - score 1 (exposition)
+
+**Fixed points of finite permutations characterized as cycles of length 1, 0 axioms**
+
+- **Topic.** Derives directly from CycleInPermutation.v that for x < n (with 1 <= n), sigma x = x iff cycle_length sigma n x = Some 1 (fixed_iff_cycle_length_1), all iterates of a fixed point remain fixed, non-fixed points have cycle length >= 2, and the identity map is a permutation whose cycle lengths are all 1.
+- **Role.** Clean corollary sheet of CycleInPermutation.v used to illustrate cycle-length classification of fixed points and the identity permutation.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia; ToS: combinatorics.CycleInPermutation
+- **E/R/R.** _Elements:_ Permutation sigma on [0..n-1], points x < n, and period option cycle_length sigma n x. _Roles:_ cycle_length = Some 1 as canonical period test for fixedness. _Rules:_ Minimality of cycle_length forces k = 1 whenever sigma(x) = iter_sigma 1 x = x; conversely k = 1 implies sigma(x) = x. _P4:_ Fixedness and cycle-length-1 equivalence hold constructively by bounded period minimality on [0..n-1].
+- **Classical counterpart.** Elementary characterization of fixed points of a permutation: sigma(x) = x iff the cycle through x has length 1, and non-fixed points lie on cycles of length >= 2.
+- **Tags.** combinatorics, permutations, fixed-points, exposition, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 7 Qed. По pa-all.tsv все 7 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1868 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 2, прежний счёт — 7 Qed.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `iter_sigma_1` | Lemma | однократная итерация iter_sigma sigma 1 x совпадает с sigma x |
+| `fixed_iff_cycle_length_1` | Theorem | ★ точка x < n неподвижна (sigma x = x) тогда и только тогда, когда cycle_length sigma n x = Some 1 |
+| `fixed_point_iter` | Theorem | всякая k-кратная итерация неподвижной точки оставляет её на месте |
+| `non_fixed_cycle_length_ge_2` | Theorem | если точка x < n сдвигается перестановкой (sigma x ≠ x), длина её цикла не меньше 2 |
+| `cycle_length_1_implies_fixed` | Corollary | следствие: равенство cycle_length sigma n x = Some 1 влечёт sigma x = x |
+| `identity_is_perm` | Lemma | тождественное отображение удовлетворяет предикату перестановки is_perm на [0..n-1] |
+| `identity_cycle_length_1` | Theorem | у тождественной перестановки длина цикла каждой точки x < n равна 1 |
+
+**Key lemmas (deep):**
+
+- **`fixed_iff_cycle_length_1`** - При посылках is_perm sigma n, x < n и 1 <= n выводит двустороннюю равносильность sigma x = x <-> cycle_length sigma n x = Some 1 из существования периода cycle_length_some и его минимальности cycle_length_minimal. _(fixed-points, cycle-length, permutations, 0-axioms)_
+- **`non_fixed_cycle_length_ge_2`** - Показывает, что для всякой сдвигаемой точки sigma x <> x её каноническая длина цикла k >= 1 не может равняться 1, откуда 2 <= k. _(non-fixed-points, cycle-bound, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Короткий и аккуратный вывод характеризации неподвижных точек перестановки (sigma x = x <=> cycle_length = Some 1) из минимальности L5-периода.
+> _Caveat:_ Элементарные следствия определения длины цикла перестановки (7 Qed). В шапке файла упомянута разрешимость is_fixed_decidable, но отдельного объявления с таким именем в файле нет.
+
+---
+
+## #2162 - `src/combinatorics/PermutationInvolution.v` - score 1 (exposition)
+
+**Involutions characterized by cycle lengths in {1, 2} as the m=2 specialization of PermutationOrder, 0 axioms**
+
+- **Topic.** Specializes PermutationOrder.v's general divisibility theorem (sigma^m = id iff every cycle length divides m) to m = 2 via divides_2_iff (1 <= k -> 2 mod k = 0 <-> k = 1 \/ k = 2). Proves involution_iff_cycle_12, cycle length bound k <= 2, 2-cycle partner property cycle_length_2_transposition, and identity_is_involution.
+- **Role.** Concise m = 2 corollary module atop PermutationOrder.v in src/combinatorics/.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia; ToS: combinatorics.CycleInPermutation combinatorics.PermutationOrder
+- **E/R/R.** _Elements:_ Permutations sigma on [0..n-1] satisfying iter_sigma sigma 2 x = x and cycle lengths k in {1, 2}. _Roles:_ m = 2 exponent as involution constraint; k = 1 as fixed point and k = 2 as 2-cycle partner. _Rules:_ iter_id_iff_div at m = 2 reduces sigma^2(x) = x to 2 mod k = 0, which for k >= 1 is equivalent to k = 1 \/ k = 2. _P4:_ Cycle-type characterization of involutions reduces directly to bounded modular arithmetic on cycle_length.
+- **Classical counterpart.** A finite permutation sigma is an involution (sigma^2 = id) iff every cycle of sigma has length 1 or 2 (fixed points and disjoint transpositions).
+- **Tags.** combinatorics, permutations, involutions, transpositions, exposition, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 5 Qed. По pa-all.tsv все 5 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1869 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 2, прежний счёт — 5 Qed.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `divides_2_iff` | Lemma | положительное число k >= 1 делит 2 (2 mod k = 0) тогда и только тогда, когда k = 1 или k = 2 |
+| `involution_iff_cycle_12` | Theorem | ★ перестановка sigma на [0..n-1] является инволюцией (sigma^2 = id) тогда и только тогда, когда каждая длина цикла равна 1 или 2 |
+| `involution_cycle_length_bound` | Theorem | у инволюции длина цикла любой точки x < n не превосходит 2 |
+| `cycle_length_2_transposition` | Theorem | точка с cycle_length = Some 2 сдвигается перестановкой и возвращается на место за два шага |
+| `identity_is_involution` | Theorem | тождественное отображение является инволюцией на [0..n-1] |
+
+**Key lemmas (deep):**
+
+- **`involution_iff_cycle_12`** - Подставляет m = 2 в общую теорему PermutationOrder.iter_id_iff_div и комбинирует её с разбором делителей двойки divides_2_iff, получая двусторонний критерий инволютивности на [0..n-1]. _(involutions, cycle-length, permutations, 0-axioms)_
+- **`cycle_length_2_transposition`** - Из cycle_length sigma n x = Some 2 и минимальности периода cycle_length_minimal выводит одновременно нетривиальность шага sigma x <> x и двухшаговое замыкание sigma (sigma x) = x. _(transpositions, 2-cycles, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Чистая специализация общей теоремы о делимости показателей перестановки к случаю m = 2 (инволюции суть перестановки с циклами длины 1 и 2).
+> _Caveat:_ Непосредственное следствие из PermutationOrder.v (5 Qed). В шапке файла третья теорема названа cycle_length_2_means_pair, а в самом коде она носит имя cycle_length_2_transposition; подсчёт телефонных чисел I(n) оставлен в комментарии как направление развития.
+
+---
+
+## #2163 - `src/combinatorics/OrbitMin.v` - score 2 (methods)
+
+**Canonical minimum orbit representative orbit_min via L5/mu and orbit counting bound, 0 axioms**
+
+- **Topic.** Defines boolean orbit membership in_orbit_b and extracts the smallest element of x's orbit as orbit_min sigma n x via mu_le. Proves orbit_min belongs to the orbit, is <= every element of the orbit (and < n), is invariant across elements of the same orbit (orbit_min_same via extensionality of mu_le and CycleDecomposition.orbit_same), and defines orbit_count with upper bound orbit_count <= n.
+- **Role.** Canonical quotient-representative and orbit-counting layer atop CycleDecomposition.v in src/combinatorics/.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia; ToS: combinatorics.CycleInPermutation combinatorics.CycleDecomposition
+- **E/R/R.** _Elements:_ Vertices x, y < n, boolean predicate in_orbit_b sigma n x, canonical representatives orbit_min sigma n x, and count orbit_count sigma n. _Roles:_ orbit_min as canonical L5 quotient-set selector mapping equivalent elements to the identical nat representative; orbit_count as fixed-point count of orbit_min. _Rules:_ orbit_same => pointwise equality of in_orbit_b => mu_le_ext yields orbit_min(y) = orbit_min(x); filtering seq 0 n by orbit_min(x) =? x gives <= n orbits. _P4:_ Quotienting [0..n-1] by orbit equivalence requires no setoid quotient type: L5 minimal-element selection assigns each equivalence class a unique concrete natural number < n.
+- **Classical counterpart.** Canonical minimum representative of each equivalence class / permutation orbit on {0, ..., n-1}, enabling direct orbit counting as \|{x < n : min(orbit(x)) = x}\|.
+- **Tags.** combinatorics, permutations, orbits, canonical-representative, L5-mu, 0-axioms
+- **Notes.** В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 10 Qed. По pa-all.tsv все 13 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1870 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 3, прежний счёт — 10 Qed.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `mu_le_complete` | Lemma | полнота ограниченного поиска: из k <= K и P k = true следует mu_le P K = Some j при j <= k |
+| `in_orbit_b` | Definition | булева проверка принадлежности точки y списку орбиты orbit sigma n x |
+| `in_orbit_b_iff` | Lemma | равносильность in_orbit_b sigma n x y = true вхождению In y (orbit sigma n x) |
+| `orbit_min` | Definition | канонический наименьший элемент орбиты точки x, извлекаемый через mu_le (in_orbit_b sigma n x) n |
+| `orbit_min_in_orbit` | Theorem | ★ канонический минимум orbit_min sigma n x принадлежит самой орбите точки x |
+| `orbit_min_smallest` | Theorem | ★ минимальность: orbit_min sigma n x не превосходит любого элемента y <= n из орбиты точки x |
+| `orbit_min_le_x` | Theorem | неравенство orbit_min sigma n x <= x для всякого x < n |
+| `orbit_min_bound` | Theorem | строгая граница orbit_min sigma n x < n для всякого x < n |
+| `mu_le_ext` | Lemma | поточечная экстенсиональность ограниченного поиска mu_le по булеву предикату |
+| `in_orbit_b_ext` | Lemma | совпадение булевых характеристических функций орбит двух точек одной орбиты |
+| `orbit_min_same` | Theorem | ★ инвариантность канонического представителя: при y ∈ orbit x выполнено orbit_min y = orbit_min x |
+| `orbit_count` | Definition | число орбит перестановки как количество точек x < n, совпадающих со своим orbit_min |
+| `orbit_count_le_n` | Theorem | тривиальная верхняя оценка числа орбит: orbit_count sigma n <= n |
+
+**Key lemmas (deep):**
+
+- **`orbit_min_same`** - Выводит из теоремы совпадения орбит CycleDecomposition.orbit_same поточечное равенство булевых предикатов in_orbit_b sigma n y = in_orbit_b sigma n x и по экстенсиональности mu_le_ext доказывает точное равенство представителей orbit_min sigma n y = orbit_min sigma n x. _(canonical-representative, orbit-invariance, quotient-by-min, 0-axioms)_
+- **`orbit_min_smallest`** - Сочетает полноту ограниченного поиска mu_le_complete с непустотой орбиты x_in_orbit, гарантируя одновременно принадлежность orbit_min орбите (orbit_min_in_orbit) и его минимальность среди всех элементов орбиты. _(L5-mu, minimality, orbits, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Безаксиомная реализация канонических представителей классов эквивалентности орбит конечной перестановки через минимум mu_le без фактор-типов.
+> _Caveat:_ Выбор минимального элемента в каждом конечном классе эквивалентности на {0..n-1} — стандартный конструктивный приём (используемый, например, в finType / MathComp). Лемма Бёрнсайда и равенство суммы длин различных орбит числу n в этом файле не доказываются.
 
