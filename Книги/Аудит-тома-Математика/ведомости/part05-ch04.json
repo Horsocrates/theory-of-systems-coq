@@ -705,16 +705,7 @@
    "note": "MeanValueTheorem.v:697: forall a b, 2 * ((a + b) * (1#2)) * (b - a) == b * b - a * a — формула страницы совпадает. Это алгебраическое тождество (доказательство — ring); в утверждении нет ни функции, ни производной, ни условия, что середина лежит внутри отрезка. Чтение «точка c — середина» верно в соединении с deriv_square; единое утверждение с точкой и производной проверено пробным файлом (mvt_quadratic_exact, Check1.v)."
   },
   {
-   "line": 923,
-   "theorem": null,
-   "file": "src/MeanValueTheorem.v",
-   "claim": "`MeanValueTheorem.v` заканчивается на лемме `mvt_quadratic_midpoint` — без финального блока `Check` и `Print Assumptions`, который есть, например, в `Differentiation.v`. Это *не* признак незавершённости доказательств: все восемнадцать лемм файла закрыты `Qed`.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Счёт верен: 18 Lemma, 18 Qed, 0 Admitted; последняя строка файла (701) — Qed леммы mvt_quadratic_midpoint; блока Check и Print Assumptions нет. В Differentiation.v такой блок есть (:712–734)."
-  },
-  {
-   "line": 942,
+   "line": 943,
    "theorem": null,
    "file": "src/process/ProcessDerivative.v",
    "claim": "производная как *процесс* разностных отношений `deriv_process` с безопасным ненулевым шагом $h_n=1/(n+1)$; мост `deriv_process_converges` между критерием и процессом; `deriv_process_cauchy`;",
@@ -723,7 +714,7 @@
    "note": "Все три объявления существуют (ProcessDerivative.v:62, :152, :205); допущений нет."
   },
   {
-   "line": 943,
+   "line": 944,
    "theorem": null,
    "file": "src/process/ProcessDerivative.v",
    "claim": "линейность дифференцирования (скаляр, противоположность, сумма, разность) — в форме критерия и в процессной форме (`deriv_sum_process`, `deriv_scale_process`);",
@@ -732,7 +723,7 @@
    "note": "В форме критерия — четыре правила (Differentiation.v, SECTION 2); в процессной форме — два из четырёх, сумма и скалярное кратное, как и указано в скобках."
   },
   {
-   "line": 948,
+   "line": 949,
    "theorem": "bounded_deriv_bounded_increment",
    "claim": "`bounded_deriv_bounded_increment` — сеточное следствие теоремы о среднем — и монотонность с липшицевостью как дальнейшие следствия; точные формы на всём отрезке — `zero_deriv_constant`, `pos_deriv_strictly_increasing`, `bounded_deriv_lipschitz`.",
    "page_price": "",
@@ -740,7 +731,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 11, слово автора): к итогу добавлены три точные теоремы шага 11."
   },
   {
-   "line": 952,
+   "line": 953,
    "theorem": null,
    "file": "src/MeanValueTheorem.v",
    "claim": "классическая теорема о среднем с точкой $c$ — доказаны только сеточные следствия, и это сознательный выбор;",
@@ -749,15 +740,7 @@
    "note": "Верно. Над ℚ классическая форма в общем случае неверна (для w ↦ w³ на [0, 1] точка c = 1/√3 иррациональна), так что её отсутствие — не пробел формализации."
   },
   {
-   "line": 954,
-   "theorem": null,
-   "claim": "производные высших порядков и ряд Тейлора — за пределами опорных файлов;",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Верно для трёх опорных файлов. В src вне главы есть TaylorSeries.v (формулы первого порядка на udiff_on) и stdlib/Hessian.v (has_second_deriv)."
-  },
-  {
-   "line": 955,
+   "line": 956,
    "theorem": null,
    "file": "src/Differentiation.v",
    "claim": "цепное правило для композиции — в `Differentiation.v` его нет;",
@@ -766,15 +749,7 @@
    "note": "Верно. В остальном src общего цепного правила для has_derivative тоже нет; есть частный случай udiff_chain_affine (analysis/FTC.v:370, внутренняя функция аффинна) и fps_chain_rule для формальных степенных рядов (FormalPowerSeries.v:641)."
   },
   {
-   "line": 956,
-   "theorem": null,
-   "claim": "правило Лопиталя — вынесено за пределы главы; отдельный файл для него в репозитории есть",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "src/analysis/LHopital.v существует."
-  },
-  {
-   "line": 961,
+   "line": 962,
    "theorem": null,
    "file": "src/GradientDescent.v",
    "claim": "градиентный спуск как приложение — мост к нему намечен в § 4.5.4, полная теория содержится в `GradientDescent.v`.",
@@ -783,7 +758,7 @@
    "note": "GradientDescent.v озаглавлен «GRADIENT DESCENT CONVERGENCE FOR QUADRATIC LOSS»: сходимость весов и потерь для одной модели — квадратичной потери с множителем сжатия 1 − 2·eta. «Полная теория» верна в этих пределах."
   },
   {
-   "line": 974,
+   "line": 975,
    "theorem": null,
    "claim": "Ни того ни другого в опорных файлах нет; это честная граница главы, очерченная конкретно, а не общими словами.",
    "page_price": "",
@@ -791,7 +766,7 @@
    "note": "Верно: has_derivative используется в пяти файлах src (Differentiation, MeanValueTheorem, process/ProcessDerivative, process/ProcessFTC, stdlib/Hessian), всюду для f : Q -> Q; производной для функций на CauchySeq / RealPoint в src нет."
   },
   {
-   "line": 980,
+   "line": 981,
    "theorem": null,
    "file": "src/process/ProcessDerivative.v",
    "claim": "Все три опорных файла — `Differentiation.v`, `ProcessDerivative.v`, `MeanValueTheorem.v` — в своих шапках заявляют статус « AXIOMS: none » (`ProcessDerivative.v` — « 0 axioms, 17 Qed »).",
@@ -800,7 +775,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 11, слово автора): число приведено к файлу (17 Qed)."
   },
   {
-   "line": 984,
+   "line": 985,
    "theorem": null,
    "file": "src/MonotoneConvergence.v",
    "claim": "Однако все они импортируют файлы, через которые проходит классический слой: `Differentiation.v` опирается на `SeriesConvergence.v` и `GradientDescent.v`, а те — на `MonotoneConvergence.v`, несущий аксиому `classic`; `ProcessDerivative.v` опирается на `Differentiation.v`.",
@@ -809,7 +784,7 @@
    "note": "Импорты верны: Differentiation.v:26–27; SeriesConvergence.v:27 и GradientDescent.v:26 импортируют MonotoneConvergence; тот получает classic из стандартной библиотеки через ToS_Axioms (своего объявления Axiom в файле нет; пример зависимости — mct_inc_least: Classical_Prop.classic). У ProcessDerivative.v есть и второй путь: ProcessArithmetic.v:22 импортирует Stdlib Classical. Ни одна теорема трёх опорных файлов classic не использует: Closed under the global context у всех 53."
   },
   {
-   "line": 989,
+   "line": 990,
    "theorem": null,
    "file": "src/EVT_idx.v",
    "claim": "Кроме того, `MeanValueTheorem.v` импортирует `EVT_idx.v` (этот файл разбирался в § 5.3; его теоремы допущений не имеют).",
@@ -818,7 +793,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 1, слово автора): было «в EVT_idx.v аксиома classic объявлена локально»; объявление снято; после правки формализации 12.11 (x_between_grid_points доказана вычислением; местная Axiom classic из EVT_idx.v снята) Print Assumptions для EVT_strong_process (EVT_idx.v), EVT_complete (EVT_ERR.v) и всей цепочки — Closed under the global context"
   },
   {
-   "line": 991,
+   "line": 992,
    "theorem": null,
    "file": "src/MeanValueTheorem.v",
    "claim": "Импорт классического слоя не значит, что каждая теорема о среднем зависит от `classic` — значит лишь, что для конкретной теоремы нужно смотреть `Print Assumptions`.",
@@ -827,7 +802,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 1, слово автора): начало фразы изменено вслед за предыдущей; все 18 утверждений MeanValueTheorem.v — Closed under the global context"
   },
   {
-   "line": 1002,
+   "line": 1003,
    "theorem": null,
    "file": "src/Differentiation.v",
    "claim": "В финале `Differentiation.v` такая проверка выписана для ключевых теорем — `deriv_product`, `deriv_power_succ`, `local_min_zero_deriv`, `gradient_step_uses_derivative`, — и именно эти выводы дают фактическую картину.",
@@ -836,7 +811,7 @@
    "note": "Differentiation.v:731–734 — четыре команды Print Assumptions для названных теорем; вывод каждой: Closed under the global context."
   },
   {
-   "line": 1007,
+   "line": 1008,
    "theorem": null,
    "file": "src/MeanValueTheorem.v",
    "claim": "У `MeanValueTheorem.v` и `ProcessDerivative.v` финального блока `Print Assumptions` нет; для нужной теоремы его следует запускать отдельно.",
@@ -845,7 +820,7 @@
    "note": "Верно: команд Print Assumptions в обоих файлах нет. Запущено при аудите для всех 35 утверждений двух файлов: Closed under the global context."
   },
   {
-   "line": 1012,
+   "line": 1013,
    "theorem": "partial_sum_tail",
    "file": "src/SeriesConvergence.v",
    "claim": "лемма `partial_sum_tail` в `SeriesConvergence.v` оставлена незавершённой через `Abort` (с авторским комментарием, что прямая формулировка телескопа неудобна и свойство Коши доказывается иначе)",
@@ -854,7 +829,7 @@
    "note": "SeriesConvergence.v:313–320: объявление начато и снято командой Abort; комментарий: «This is tricky to state cleanly. Instead, prove the Cauchy property directly.» В окружении имени нет (Print Assumptions: reference not found); на счёт Qed файла (22) не влияет."
   },
   {
-   "line": 1016,
+   "line": 1017,
    "theorem": "mct_inc_least",
    "file": "src/MonotoneConvergence.v",
    "claim": "доказательство `mct_inc_least` в `MonotoneConvergence.v` содержит `Restart` — первая попытка доказательства брошена и заменена второй.",
@@ -863,7 +838,7 @@
    "note": "MonotoneConvergence.v:230; Restart на стр. 306, лемма закрыта Qed. Print Assumptions mct_inc_least: Classical_Prop.classic. На теоремы главы не влияет — верно."
   },
   {
-   "line": 1017,
+   "line": 1018,
    "theorem": "Restart",
    "external": true,
    "claim": "`MonotoneConvergence.v` содержит `Restart`",
@@ -872,7 +847,7 @@
    "note": "Команда Rocq, не имя формализации."
   },
   {
-   "line": 1037,
+   "line": 1038,
    "theorem": "bounded_deriv_lipschitz",
    "claim": "сеточная теорема о среднем и её следствия — монотонность и липшицевость.*",
    "page_price": "",
@@ -881,7 +856,7 @@
    "file": "src/MeanValueTheorem.v"
   },
   {
-   "line": 1050,
+   "line": 1051,
    "theorem": null,
    "file": "src/process/ProcessDerivative.v",
    "claim": "E/R/R-разметка в шапке файла `ProcessDerivative.v`; здесь разворачивается по образцу Части I.",
@@ -951,6 +926,42 @@
    "theorem": "derivative_does_not_give_topo_continuity",
    "file": "src/Differentiation.v",
    "claim": "без этого условия переход неверен, и контрпример проверен (`derivative_does_not_give_topo_continuity`)."
+  },
+  {
+   "line": 925,
+   "theorem": "local_modulus_continuous_at",
+   "file": "src/MeanValueTheorem.v",
+   "claim": "непрерывности вплоть до `local_modulus_continuous_at` — но без",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. MeanValueTheorem.v:951: Lemma local_modulus_continuous_at : forall (f f' : Q -> Q) (a b eps delta x : Q), 0 < eps -> 0 < delta -> (forall x h : Q, a <= x -> x <= b -> 0 < Qabs h -> Qabs h < delta -> Qabs (f (x + h) - f x - f' x * h) < eps * Qabs h) -> a <= x -> x <= b -> continuous_a"
+  },
+  {
+   "line": 955,
+   "theorem": "ibp_taylor1_decomp",
+   "file": "src/TaylorSeries.v",
+   "claim": "- производные высших порядков и формула Тейлора — вынесены из этой главы в отдельные безаксиомные модули `TaylorSeries.v` (18 Qed: разложение с интегральным остатком через ИБП `ibp_taylor1_decomp`, выпуклость `taylor_convexity` и достаточное условие локального",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. TaylorSeries.v:385: Lemma ibp_taylor1_decomp : forall (f' f'' : Q -> Q) (a b Mf' Mf'' Mbmt eps : Q), udiff_on f' f'' a b -> udiff_on (fun t => -(b - t)) (fun _ => 1) a b -> (forall x : Q, a <= x -> x <= b -> Qabs (f' x) <= Mf') -> (forall x : Q, a <= x -> x <= b -> Qabs (f'' x) <"
+  },
+  {
+   "line": 955,
+   "theorem": "taylor_convexity",
+   "file": "src/TaylorSeries.v",
+   "claim": "- производные высших порядков и формула Тейлора — вынесены из этой главы в отдельные безаксиомные модули `TaylorSeries.v` (18 Qed: разложение с интегральным остатком через ИБП `ibp_taylor1_decomp`, выпуклость `taylor_convexity` и достаточное условие локального",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. TaylorSeries.v:882: Lemma taylor_convexity : forall (f f' : Q -> Q) (a b eps : Q), udiff_on f f' a b -> (forall x : Q, a <= x -> x <= b -> f' a <= f' x) -> 0 < eps -> exists N : nat, let step := (b - a) / inject_Z (Z.of_nat (S N)) in f a + f' a * (b - a) - eps * (b - a) <= f (wal"
+  },
+  {
+   "line": 955,
+   "theorem": "taylor_local_min",
+   "file": "src/TaylorSeries.v",
+   "claim": "- производные высших порядков и формула Тейлора — вынесены из этой главы в отдельные безаксиомные модули `TaylorSeries.v` (18 Qed: разложение с интегральным остатком через ИБП `ibp_taylor1_decomp`, выпуклость `taylor_convexity` и достаточное условие локального",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. TaylorSeries.v:958: Lemma taylor_local_min : forall (f f' : Q -> Q) (a b eps : Q), udiff_on f f' a b -> f' a == 0 -> (forall x : Q, a <= x -> x <= b -> f' a <= f' x) -> 0 < eps -> exists N : nat, let step := (b - a) / inject_Z (Z.of_nat (S N)) in f a - eps * (b - a) <= f (walk_po"
   }
  ]
 }

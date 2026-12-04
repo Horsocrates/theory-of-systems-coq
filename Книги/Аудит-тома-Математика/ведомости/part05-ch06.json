@@ -261,18 +261,18 @@
   {
    "line": 319,
    "theorem": "ftc_error_const",
-   "claim": "Лемма `ftc_error_const` — единственный нетривиальный содержательный факт файла `ProcessFTC.v`: для $f(x)=c\\cdot x$ с производной $f'=c$ процесс ошибки основной теоремы эквивалентен постоянному процессу нуль,",
+   "claim": "Лемма `ftc_error_const` в файле `ProcessFTC.v` фиксирует асимптотический",
    "page_price": "",
    "verdict": "ok",
-   "note": "ProcessFTC.v:119: a < b -> process_equiv (ftc_error_process (fun x => c * x) (fun _ => c) a b) (const_process 0) — совпадает с формулой главы; доказательство — через integral_process_const."
+   "note": "ProcessFTC.v:119: a < b -> process_equiv (ftc_error_process (fun x => c * x) (fun _ => c) a b) (const_process 0) — совпадает с формулой главы; доказательство — через integral_process_const. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 329,
+   "line": 331,
    "theorem": "ftc_error_const_exact",
-   "claim": "То есть $\\int_a^b c = c (b-a) = f(b)-f(a)$ *точно*: ошибка тождественно нулевая на каждом уровне (лемма `ftc_error_const_exact`).",
+   "claim": "`ftc_error_const_exact`). Это *точный процессный",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 12.11 (Часть V, шаг 3, слово автора) — слова те же, добавлено имя: шагом 3 доказаны integral_process_const_exact (integral_process (fun _ => c) a b n == c * (b - a) при всяком n) и ftc_error_const_exact (ftc_error_process (fun x => c * x) (fun _ => c) a b n == 0); прежняя ftc_error_const давала это только как process_equiv; Closed under the global context",
+   "note": "исправлено 12.11 (Часть V, шаг 3, слово автора) — слова те же, добавлено имя: шагом 3 доказаны integral_process_const_exact (integral_process (fun _ => c) a b n == c * (b - a) при всяком n) и ftc_error_const_exact (ftc_error_process (fun x => c * x) (fun _ => c) a b n == 0); прежняя ftc_error_const давала это только как process_equiv; Closed under the global context [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "file": "src/process/ProcessFTC.v"
   },
   {
@@ -286,13 +286,13 @@
   {
    "line": 342,
    "theorem": "ftc_const_deriv",
-   "claim": "(Третий родственник, `ftc_const_deriv`, переэкспортирует `integral_process_const` из § 5.5.)",
+   "claim": "`ftc_const_deriv`, переэкспортирует",
    "page_price": "",
    "verdict": "ok",
-   "note": "ProcessFTC.v:64: доказательство — exact (integral_process_const c a b Hab); утверждения двух лемм совпадают дословно."
+   "note": "ProcessFTC.v:64: доказательство — exact (integral_process_const c a b Hab); утверждения двух лемм совпадают дословно. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 344,
+   "line": 343,
    "theorem": "integral_process_const",
    "claim": "`integral_process_const` из § 5.5.",
    "page_price": "",
@@ -300,7 +300,7 @@
    "note": "process/ProcessIntegral.v:64: a < b -> process_equiv (integral_process (fun _ => c) a b) (const_process (c * (b - a))); в доказательстве N = 0 и разность равна нулю на каждом уровне, но утверждение записано как process_equiv."
   },
   {
-   "line": 350,
+   "line": 349,
    "theorem": "ftc_grid",
    "file": "src/RiemannIntegration.v",
    "claim": "Для общих равномерно дифференцируемых функций основная теорема уже не точна, а сеточна: `ftc_grid` даёт ошибку $\\le\\varepsilon(b-a)$, но не нуль.",
@@ -309,7 +309,7 @@
    "note": "Соответствует утверждению ftc_grid (<= eps * (b - a))."
   },
   {
-   "line": 357,
+   "line": 356,
    "theorem": "ftc_error_process_vanishes",
    "file": "src/process/ProcessFTC.v",
    "claim": "С измельчением сетки этот остаток стремится к нулю.",
@@ -318,7 +318,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 2, слово автора): было «Чем мельче сетка, тем меньше этот остаток» — доказана сходимость ошибки к нулю (ftc_error_process_vanishes), а не её убывание на каждом шаге"
   },
   {
-   "line": 359,
+   "line": 358,
    "theorem": "ftc_grid",
    "file": "src/RiemannIntegration.v",
    "claim": "Сама сеточная оценка `ftc_grid` стоит на равномерной дифференцируемости (`udiff_on`), телескопе (`telescope_collapse`) и оценке `rs_tele_error_bound` — в дополнительной регулярности она не нуждается.",
@@ -327,7 +327,7 @@
    "note": "Посылки ftc_grid — только udiff_on f f' a b и 0 < eps; в доказательстве вызваны rs_tele_error_bound и telescope_collapse."
   },
   {
-   "line": 363,
+   "line": 362,
    "theorem": "udiff_bounded_on",
    "claim": "леммы вроде `udiff_bounded_on` (оценка значений функции на всём отрезке через границу производной) и `lipschitz_bounded` (ограниченность липшицевой функции) помогают контролировать классы функций",
    "page_price": "",
@@ -336,7 +336,7 @@
    "file": "src/analysis/FTC.v"
   },
   {
-   "line": 365,
+   "line": 364,
    "theorem": "lipschitz_bounded",
    "claim": "`lipschitz_bounded` (ограниченность липшицевой функции)",
    "page_price": "",
@@ -344,7 +344,7 @@
    "note": "analysis/FTC.v:601: Lipschitz_on f a b K -> forall x, a <= x -> x <= b -> |f x - f a| <= K * |b - a| — оценка на всём отрезке."
   },
   {
-   "line": 373,
+   "line": 372,
    "theorem": "riemann_sum_deriv_nonneg_exact",
    "file": "src/analysis/FTC.v",
    "claim": "Риманова сумма производной неотрицательна — точно, на каждом уровне сетки (лемма `riemann_sum_deriv_nonneg_exact`",
@@ -353,7 +353,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 3): лемма добавлена шагом 3 — a < b -> (g >= 0 на отрезке) -> 0 <= riemann_sum g a ((b - a) / (N+1)) (S N); Closed under the global context"
   },
   {
-   "line": 374,
+   "line": 373,
    "theorem": "ftc_nonneg_integral",
    "file": "src/RiemannIntegration.v",
    "claim": "прежняя `ftc_nonneg_integral` из `RiemannIntegration.v` давала то же с зазором",
@@ -362,7 +362,7 @@
    "note": "ftc_nonneg_integral (RiemannIntegration.v:386): exists N, -(eps*(b-a)) <= riemann_sum f' a step (S N) — с зазором eps и на одном уровне; Closed under the global context"
   },
   {
-   "line": 376,
+   "line": 375,
    "theorem": "nonneg_deriv_nondecreasing",
    "claim": "Содержательно: неотрицательная производная даёт неубывающее приращение — $f(a)\\le f(b)$ (теорема `nonneg_deriv_nondecreasing`).",
    "page_price": "",
@@ -371,7 +371,7 @@
    "file": "src/analysis/FTC.v"
   },
   {
-   "line": 385,
+   "line": 384,
    "theorem": "ftc_increment_bound",
    "claim": "Лемма `ftc_increment_bound` (`FTC.v`) есть по сути та же `bounded_deriv_bounded_increment` из теоремы о среднем § 4.6 главы 5.4: ограниченная производная даёт ограниченное приращение функции.",
    "page_price": "",
@@ -379,7 +379,7 @@
    "note": "analysis/FTC.v:211: доказательство — exact (bounded_deriv_bounded_increment …); утверждения совпадают, у ftc_increment_bound добавлена посылка 0 <= M, в доказательстве не используемая. Заключение: exists N, |f (walk_point a step (S N)) - f a| <= (M + eps) * (b - a)."
   },
   {
-   "line": 388,
+   "line": 387,
    "theorem": "bounded_deriv_bounded_increment",
    "claim": "Предохранитель C4: это та же лемма, что и в главе о производной, здесь прочитанная в контексте основной теоремы.",
    "page_price": "",
@@ -387,7 +387,7 @@
    "note": "MeanValueTheorem.v:218: udiff_on f f' a b -> (|f' x| <= M на [a,b]) -> 0 < eps -> exists N, |f (walk_point a step (S N)) - f a| <= (M + eps) * (b - a)."
   },
   {
-   "line": 395,
+   "line": 394,
    "theorem": "nonneg_deriv_nondecreasing",
    "claim": "Теорема `nonneg_deriv_nondecreasing`: при $f'\\ge 0$ приращение неотрицательно, $f(a)\\le f(b)$; её сеточная предшественница — лемма `ftc_monotone`, с зазором на одном уровне сетки.",
    "page_price": "",
@@ -396,7 +396,7 @@
    "file": "src/analysis/FTC.v"
   },
   {
-   "line": 399,
+   "line": 398,
    "theorem": "ftc_strict_monotone",
    "claim": "`ftc_strict_monotone` (то же, что `pos_deriv_increases` из § 5.4) даёт положительное приращение до последнего узла сетки при производной, отделённой от нуля.",
    "page_price": "",
@@ -404,7 +404,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 3, слово автора): было «даёт строгий рост» — лемма даёт положительность приращения до последнего узла на одном уровне сетки; слова приведены к утверждению"
   },
   {
-   "line": 399,
+   "line": 398,
    "theorem": "pos_deriv_increases",
    "claim": "то же, что `pos_deriv_increases` из § 5.4",
    "page_price": "",
@@ -412,7 +412,7 @@
    "note": "MeanValueTheorem.v:352: udiff_on f f' a b -> (c <= f' x на [a,b]) -> 0 < c -> exists N, 0 < f (walk_point a step (S N)) - f a — утверждение то же, что у ftc_strict_monotone."
   },
   {
-   "line": 408,
+   "line": 407,
    "theorem": "ftc_difference",
    "claim": "Лемма `ftc_difference` даёт приращение разности функций, `ftc_sum_rule` (она же `ftc_linearity`) и `ftc_scale_rule` (через `udiff_scale`) — приращения суммы и скалярного кратного.",
    "page_price": "",
@@ -420,7 +420,7 @@
    "note": "analysis/FTC.v:282: udiff_on f f' a b -> udiff_on g g' a b -> 0 < eps -> exists N, |RS(f' - g') - ((f y - g y) - (f a - g a))| <= eps * (b - a), y — последний узел; доказательство — udiff_sub и ftc_grid. Форма та же, что у ftc_grid."
   },
   {
-   "line": 409,
+   "line": 408,
    "theorem": "ftc_sum_rule",
    "claim": "`ftc_sum_rule` (она же `ftc_linearity`)",
    "page_price": "",
@@ -428,7 +428,7 @@
    "note": "analysis/FTC.v:324: доказательство — exact (ftc_linearity …), где ftc_linearity — лемма RiemannIntegration.v:530; утверждения совпадают."
   },
   {
-   "line": 409,
+   "line": 408,
    "theorem": "ftc_linearity",
    "file": "src/RiemannIntegration.v",
    "claim": "(она же `ftc_linearity`)",
@@ -437,7 +437,7 @@
    "note": "Имя объявлено дважды с разными утверждениями: RiemannIntegration.v:530 (сеточная форма для суммы; она и есть ftc_sum_rule) и process/ProcessFTC.v:77 (поуровневая аддитивность integral_process). Глава имеет в виду первую; файл стоит назвать."
   },
   {
-   "line": 410,
+   "line": 409,
    "theorem": "ftc_scale_rule",
    "claim": "`ftc_scale_rule` (через `udiff_scale`) — приращения суммы и скалярного кратного.",
    "page_price": "",
@@ -445,7 +445,7 @@
    "note": "analysis/FTC.v:351: udiff_on f f' a b -> 0 < eps -> exists N, |RS(c * f') - (c * f y - c * f a)| <= eps * (b - a); доказательство — udiff_scale и ftc_grid."
   },
   {
-   "line": 410,
+   "line": 409,
    "theorem": "udiff_scale",
    "claim": "(через `udiff_scale`)",
    "page_price": "",
@@ -453,7 +453,7 @@
    "note": "RiemannIntegration.v:480: udiff_on f f' a b -> udiff_on (fun x => c * f x) (fun x => c * f' x) a b."
   },
   {
-   "line": 419,
+   "line": 418,
    "theorem": "ftc_absolute_value_bound",
    "claim": "Лемма `ftc_absolute_value_bound` (`FTC.v`): при $|f'|\\le M$ Риманова сумма производной не превосходит $M\\cdot(b-a)$ по модулю.",
    "page_price": "",
@@ -461,7 +461,7 @@
    "note": "analysis/FTC.v:299: для произвольной функции f (о производной в утверждении речи нет) и каждого N: a < b -> (|f (y_k)| <= M в узлах k < S N) -> 0 <= M -> |riemann_sum f a step (S N)| <= M * (b - a); обёртка riemann_sum_abs_bound. В применении к f' — как в главе."
   },
   {
-   "line": 422,
+   "line": 421,
    "theorem": "ftc_absolute_value_bound",
    "claim": "В § 6.5 похожий контроль понадобится для множителей — там он входит прямо в условия: правило произведения и интегрирование по частям требуют границ $M_f, M_g, M_{f'}, M_{g'}$ на значения функций и производных.",
    "page_price": "",
@@ -469,7 +469,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 13, слово автора): было «она понадобится в § 6.5 … эта лемма даёт нужный контроль» — ftc_absolute_value_bound нигде не используется; в udiff_product, ftc_product, integration_by_parts границы — посылки о значениях функций и производных."
   },
   {
-   "line": 432,
+   "line": 431,
    "theorem": "udiff_product",
    "claim": "Главное нелинейное приложение основной теоремы — правило произведения, лемма `udiff_product` из `IntegralApplications.v`. Если $f$ и $g$ равномерно дифференцируемы на отрезке с ограниченными значениями и производными, то их произведение $f\\cdot g$ равномерно дифференцируемо с производной",
    "page_price": "",
@@ -477,7 +477,7 @@
    "note": "IntegralApplications.v:210: udiff_on f f' a b -> udiff_on g g' a b -> (|f| <= Mf, |g| <= Mg, |f'| <= Mf', |g'| <= Mg' на [a,b]) -> 0 <= Mf, Mg, Mf', Mg' -> udiff_on (fun x => f x * g x) (fun x => f' x * g x + f x * g' x) a b — условия названы, заключение совпадает. Само правило основную теорему не использует (ftc_grid в доказательстве нет): это её предпосылка для ftc_product."
   },
   {
-   "line": 442,
+   "line": 441,
    "theorem": "product_decomp",
    "claim": "Во-первых, `product_decomp` раскладывает приращение произведения на три слагаемых — по образцу разложения из правила производной § 4.4.2 главы 5.4.",
    "page_price": "",
@@ -485,7 +485,7 @@
    "note": "IntegralApplications.v:60: a1*b1 - a2*b2 - (c1*b2 + a2*c2)*h == (a1 - a2 - c1*h)*b2 + a2*(b1 - b2 - c2*h) + (a1 - a2)*(b1 - b2) — три слагаемых. В доказательстве udiff_product сама лемма не вызывается: то же тождество получено на месте тактикой ring (:277–280), имя стоит только в комментарии (:269). Доли eps/3 и границы Mf, Mg, Mf', Mg' — как в главе."
   },
   {
-   "line": 449,
+   "line": 448,
    "theorem": "udiff_square",
    "claim": "Частный случай — `udiff_square`: производная квадрата $(f^2)' = 2f f'$.",
    "page_price": "",
@@ -493,7 +493,7 @@
    "note": "IntegralApplications.v:398: при |f| <= Mf, |f'| <= Mf' на [a,b]: udiff_on (fun x => f x * f x) (fun x => 2 * f x * f' x) a b; доказательство — udiff_product и udiff_ext."
   },
   {
-   "line": 455,
+   "line": 454,
    "theorem": "ftc_product",
    "claim": "Применив `ftc_grid` к производной произведения, получаем лемму `ftc_product`: Риманова сумма выражения $f'g + fg'$ приближает приращение произведения $fg$.",
    "page_price": "",
@@ -501,7 +501,7 @@
    "note": "IntegralApplications.v:422: при границах Mf, Mg, Mf', Mg' и 0 < eps: exists N, |RS(f' * g + f * g') - (f y * g y - f a * g a)| <= eps * (b - a); доказательство — udiff_product и ftc_grid."
   },
   {
-   "line": 464,
+   "line": 463,
    "theorem": "integration_by_parts",
    "claim": "Перегруппировав `ftc_product`, получаем интегрирование по частям — лемму `integration_by_parts`. В сеточной форме она утверждает: Риманова сумма $f'g$ приближает граничный член $fg$ минус Риманова сумма $fg'$,",
    "page_price": "",
@@ -509,7 +509,7 @@
    "note": "IntegralApplications.v:447: exists N, |RS(f' * g) - (f y * g y - f a * g a) + RS(f * g')| <= eps * (b - a) — формула главы (стр. 455–459) совпадает; посылки — те же границы Mf, Mg, Mf', Mg', что у udiff_product (в этом разделе главы они не повторены)."
   },
   {
-   "line": 475,
+   "line": 474,
    "theorem": "integration_by_parts",
    "file": "src/IntegralApplications.v",
    "claim": "Доказательство — `ftc_product` плюс аддитивность Римановых сумм (`riemann_sum_add`).",
@@ -518,7 +518,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 13, слово автора): было «(riemann_sum_add, riemann_sum_sub)» — в доказательстве integration_by_parts леммы riemann_sum_sub нет: она объявлена в analysis/FTC.v, который сам подключает IntegralApplications.v."
   },
   {
-   "line": 475,
+   "line": 474,
    "theorem": "riemann_sum_add",
    "claim": "аддитивность Римановых сумм (`riemann_sum_add`).",
    "page_price": "",
@@ -526,7 +526,7 @@
    "note": "riemann_sum_add применяется в доказательстве integration_by_parts; слова приведены к этому шагом 13 Части V."
   },
   {
-   "line": 478,
+   "line": 477,
    "theorem": "ibp_self",
    "claim": "Частные случаи: `ibp_self` даёт $2\\int f'f \\approx f(\\text{конец})^2 - f(a)^2$, а `ibp_identity` — формулу с тождественным множителем, $\\int g \\approx xg |_a^b - \\int xg'$.",
    "page_price": "",
@@ -534,7 +534,7 @@
    "note": "IntegralApplications.v:551: при границах Mf, Mf' и 0 < eps: exists N, |2 * RS(f' * f) - (f y * f y - f a * f a)| <= eps * (b - a)."
   },
   {
-   "line": 479,
+   "line": 478,
    "theorem": "ibp_identity",
    "claim": "`ibp_identity` — формулу с тождественным множителем,",
    "page_price": "",
@@ -542,7 +542,7 @@
    "note": "IntegralApplications.v:693: exists N, |RS(1 * g) - (y * g y - a * g a) + RS(x * g')| <= eps * (b - a); посылки: границы Mg, Mg' и |x| <= Mab на [a,b]."
   },
   {
-   "line": 500,
+   "line": 499,
    "theorem": "antiderivative_unique",
    "claim": "Лемма `antiderivative_unique` из `IntegralApplications.v`: если функции $f$ и $g$ имеют на $[a,b]$ одну и ту же производную $h$, то их приращения совпадают (с точностью до сеточной ошибки $\\varepsilon(b-a)$).",
    "page_price": "",
@@ -550,7 +550,7 @@
    "note": "IntegralApplications.v:641: udiff_on f h a b -> udiff_on g h a b -> 0 < eps -> exists N, |(f y - f a) - (g y - g a)| <= eps * (b - a), y — последний узел."
   },
   {
-   "line": 503,
+   "line": 502,
    "theorem": "udiff_sub",
    "claim": "Доказательство опирается на `udiff_sub`: разность $f-g$ имеет нулевую производную, а тогда `ftc_grid` с нулевой производной даёт малое приращение разности.",
    "page_price": "",
@@ -558,15 +558,15 @@
    "note": "Так и в доказательстве (:651–690): udiff_sub, затем udiff_ext (h - h заменено на 0), затем ftc_grid для f - g с производной 0. udiff_sub — IntegralApplications.v:622."
   },
   {
-   "line": 509,
+   "line": 511,
    "theorem": "zero_deriv_near_constant",
-   "claim": "Прямая параллель с `zero_deriv_near_constant` из § 4.7 главы 5.4: нулевая производная влечёт почти-постоянство.",
+   "claim": "Прямая параллель с `zero_deriv_near_constant` и `zero_deriv_constant` из § 4.7 главы 5.4.",
    "page_price": "",
    "verdict": "ok",
-   "note": "MeanValueTheorem.v:331: udiff_on f f' a b -> (f' x == 0 на [a,b]) -> 0 < eps -> exists N, |f (walk_point a step (S N)) - f a| <= eps * (b - a)."
+   "note": "MeanValueTheorem.v:331: udiff_on f f' a b -> (f' x == 0 на [a,b]) -> 0 < eps -> exists N, |f (walk_point a step (S N)) - f a| <= eps * (b - a). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 514,
+   "line": 516,
    "theorem": null,
    "claim": "Общего цепного правила в ядре нет, как уже отмечалось в § 5.4 и § 5.5.",
    "page_price": "",
@@ -574,7 +574,7 @@
    "note": "Поиск по src: правил цепочки для has_derivative и udiff_on, кроме udiff_chain_affine и udiff_chain_affine_neg, нет (fps_chain_rule в FormalPowerSeries.v — о формальных степенных рядах). Проверено поиском, не компилятором."
   },
   {
-   "line": 515,
+   "line": 517,
    "theorem": "udiff_chain_affine",
    "claim": "Есть только *аффинный* случай: `udiff_chain_affine` (`FTC.v`) — цепное правило для внутренней функции $g = c\\cdot x + d$ при $c>0$, и `udiff_chain_affine_neg` при $c<0$; обе — для внешней функции, уважающей равенство рациональных.",
    "page_price": "",
@@ -582,7 +582,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 13, слово автора) — добавлено неназванное условие: у обеих цепных лемм посылка Proper (Qeq ==> Qeq) f."
   },
   {
-   "line": 518,
+   "line": 520,
    "theorem": "udiff_chain_affine_neg",
    "claim": "`udiff_chain_affine_neg` при $c<0$; обе — для внешней функции, уважающей равенство рациональных.",
    "page_price": "",
@@ -590,7 +590,7 @@
    "note": "Лемма существует (analysis/FTC.v); после шага 13 Части V она применяется в ftc_u_substitution_affine_neg."
   },
   {
-   "line": 519,
+   "line": 521,
    "theorem": "ftc_u_substitution_affine",
    "claim": "На них построены леммы `ftc_u_substitution_affine` ($c>0$) и `ftc_u_substitution_affine_neg` ($c<0$): Риманова сумма функции $f'(cx+d)\\cdot c$ по отрезку $[a,b]$ приближает приращение $f(cx+d)$ — сеточная основная теорема для сложной функции.",
    "page_price": "",
@@ -598,7 +598,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 13, слово автора): было — «на них построена аффинная замена» при одной применённой лемме (c > 0). Добавлена ftc_u_substitution_affine_neg (c < 0) и сама замена на уровне сумм — riemann_sum_affine_subst. Closed under the global context."
   },
   {
-   "line": 535,
+   "line": 537,
    "theorem": "lipschitz_uniform_cont",
    "file": "src/analysis/FTC.v",
    "claim": "Строгий мост есть один: `lipschitz_uniform_cont` (`FTC.v`) доказывает, что липшицева функция равномерно непрерывна.",
@@ -607,7 +607,7 @@
    "note": "analysis/FTC.v:179: Lipschitz_on f a b K -> uniformly_continuous_on f a b (delta = eps / (K + 1)). Одноимённая лемма есть и в analysis/HeineBorelComplete.v:307; глава называет FTC.v."
   },
   {
-   "line": 537,
+   "line": 539,
    "theorem": "Lipschitz_on",
    "file": "src/analysis/FTC.v",
    "claim": "Понятия `Lipschitz_on` и `uniformly_continuous_on` определены здесь же.",
@@ -616,7 +616,7 @@
    "note": "analysis/FTC.v:43 и :49. Оба имени объявлены и в других файлах: Lipschitz_on — ещё в analysis/Continuity.v:55 и analysis/HeineBorelComplete.v:72; uniformly_continuous_on — всего в семи файлах."
   },
   {
-   "line": 540,
+   "line": 542,
    "theorem": "udiff_bounded_deriv_lipschitz",
    "file": "src/analysis/FTC.v",
    "claim": "Мост от дифференцируемости к липшицевости тоже есть: теорема `udiff_bounded_deriv_lipschitz` (`FTC.v`) — равномерно дифференцируемая функция с ограниченной производной ($|f'|\\le M$ на отрезке) липшицева на этом отрезке с константой $M$.",
@@ -625,7 +625,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 14, слово автора): было «условие — функция уважает равенство рациональных» — оговорка снята вместе с посылкой. udiff_bounded_deriv_lipschitz : udiff_on f f' a b -> (|f'| <= M на отрезке) -> 0 <= M -> Lipschitz_on f a b M. Closed under the global context."
   },
   {
-   "line": 543,
+   "line": 545,
    "theorem": "udiff_bounded_on",
    "claim": "Из неё следует `udiff_bounded_on` — ограниченность значений на всём отрезке. Рядом стоят `lipschitz_bounded` — ограниченность функции, если она уже липшицева, — и сеточные MVT-оценки приращений (например, `bounded_deriv_bounded_increment` из § 5.4).",
    "page_price": "",
@@ -634,7 +634,7 @@
    "file": "src/analysis/FTC.v"
   },
   {
-   "line": 557,
+   "line": 559,
    "theorem": "derivative_integral_duality",
    "claim": "Теорема утверждает для $a<b$ две вещи: во-первых, существует процесс, и при `has_derivative` $f x (f' x)$ производная-процесс есть Коши (через `deriv_process_cauchy`); во-вторых, существует `integral_process` $f' a b$.",
    "page_price": "",
@@ -642,7 +642,7 @@
    "note": "ProcessFTC.v:166: a < b -> (exists proc_d, forall x, has_derivative f x (f' x) -> is_Cauchy (deriv_process f x)) /\\ (exists proc_i, proc_i = integral_process f' a b) — совпадает; proc_d под квантором не используется, посылка a < b — тоже."
   },
   {
-   "line": 563,
+   "line": 565,
    "theorem": "deriv_process_cauchy",
    "claim": "В коде первый процесс `proc_d` — *фиктивный* (буквально $\\lambda_. 0$, с авторским комментарием «dummy»); реальное содержание — переэкспорт `deriv_process_cauchy` из § 5.4 плюс тривиальное существование `integral_process`.",
    "page_price": "",
@@ -650,7 +650,7 @@
    "note": "ProcessFTC.v:176: exists (fun _ => 0). (* dummy, the point is the forall statement *); далее exact (deriv_process_cauchy f x (f' x) Hd). deriv_process_cauchy — process/ProcessDerivative.v:205: has_derivative f x L -> is_Cauchy (deriv_process f x)."
   },
   {
-   "line": 564,
+   "line": 566,
    "theorem": "proc_d",
    "file": "src/process/ProcessFTC.v",
    "external": true,
@@ -660,7 +660,7 @@
    "note": "Не объявление, а имя связанной переменной в утверждении derivative_integral_duality (ProcessFTC.v:168)."
   },
   {
-   "line": 577,
+   "line": 579,
    "theorem": "ftc_grid",
    "file": "src/RiemannIntegration.v",
    "claim": "Первый мост — `ftc_grid` этой главы: интеграл производной восстанавливает приращение функции.",
@@ -669,7 +669,7 @@
    "note": "В форме утверждения ftc_grid: один уровень N на каждое eps, сравнение с f (walk_point a step (S N)) — см. записи к стр. 46 и 285."
   },
   {
-   "line": 579,
+   "line": 581,
    "theorem": "deriv_process_converges",
    "claim": "Второй — `deriv_process_converges` из § 5.4: производная-процесс сходится к наклону.",
    "page_price": "",
@@ -677,7 +677,7 @@
    "note": "process/ProcessDerivative.v:152: has_derivative f x L -> process_equiv (deriv_process f x) (const_process L) — сходимость в смысле process_equiv."
   },
   {
-   "line": 589,
+   "line": 591,
    "theorem": "ftc_interval_split",
    "claim": "Лемма `ftc_interval_split` (`ProcessFTC.v`) утверждает, что для $a<m<b$ существуют процессы на $[a,m]$ и $[m,b]$, поточечно равные `integral_process`.",
    "page_price": "",
@@ -685,7 +685,7 @@
    "note": "ProcessFTC.v:96: a < m -> m < b -> exists proc_left proc_right, (forall k, proc_left k == integral_process f' a m k) /\\ (forall k, proc_right k == integral_process f' m b k)."
   },
   {
-   "line": 593,
+   "line": 595,
    "theorem": "ftc_interval_split",
    "claim": "Доказательство — предъявление двух процессов и `reflexivity`; лемма утверждает лишь *существование* под-процессов на подотрезках, но не равенство интеграла их сумме.",
    "page_price": "",
@@ -693,7 +693,7 @@
    "note": "ProcessFTC.v:101–105: exists (integral_process f' a m), (integral_process f' m b). split; intro k; reflexivity. Посылки a < m и m < b не используются."
   },
   {
-   "line": 596,
+   "line": 598,
    "theorem": null,
    "claim": "Полная аддитивность по интервалу потребовала бы отдельной теоремы, которой в опорных файлах нет.",
    "page_price": "",
@@ -701,7 +701,7 @@
    "note": "Поиск по src: леммы об аддитивности riemann_sum или integral_process по отрезку нет ни в опорных файлах, ни в других (measure_additive в Measure.v и analysis/LebesgueMeasure.v — о длине отрезков). Проверено поиском, не компилятором."
   },
   {
-   "line": 613,
+   "line": 615,
    "theorem": null,
    "claim": "в опорных файлах этой главы слабых производных и пространств Соболева *нет*.",
    "page_price": "",
@@ -709,24 +709,24 @@
    "note": "Поиск по src: слабой производной нет нигде; слово Sobolev есть в navier_stokes (ClassicalRegularity.v: sobolev_regularity s := s - 2 — счёт показателей, не пространство); stdlib/ProcessDistribution.v — функционалы на последовательностях, без производной. Проверено поиском."
   },
   {
-   "line": 632,
+   "line": 634,
    "theorem": "ftc_grid",
    "file": "src/RiemannIntegration.v",
-   "claim": "сеточная основная теорема `ftc_grid` (Риманова сумма $f'$ приближает приращение $f$ при `udiff_on`) — содержательное ядро; телескоп и `rs_tele_error_bound`;",
+   "claim": "- сеточная основная теорема `ftc_grid` (Риманова сумма $f'$ приближает приращение $f$ при `udiff_on`) и сходимость процесса ошибки `ftc_process_converges` — содержательное ядро; телескоп и `rs_tele_error_bound`;",
    "page_price": "",
    "verdict": "ok",
-   "note": "Три леммы RiemannIntegration.v (:314, :207, :219); все — Closed under the global context."
+   "note": "Три леммы RiemannIntegration.v (:314, :207, :219); все — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 633,
+   "line": 635,
    "theorem": "ftc_error_const",
-   "claim": "точный процессный случай для аффинной функции (`ftc_error_const`); нулевая производная (`ftc_zero_deriv`); аффинная $\\varepsilon$-форма (`ftc_affine`);",
+   "claim": "- точный процессный случай для аффинной функции (`ftc_error_const_exact`, `ftc_error_const`); нулевая производная (`ftc_zero_deriv`); аффинная $\\varepsilon$-форма (`ftc_affine`);",
    "page_price": "",
    "verdict": "ok",
-   "note": "Три леммы существуют и замкнуты. ftc_error_const — для f(x) = c * x (без свободного члена) и в форме process_equiv, не поуровневого нуля: см. запись к стр. 320."
+   "note": "Три леммы существуют и замкнуты. ftc_error_const — для f(x) = c * x (без свободного члена) и в форме process_equiv, не поуровневого нуля: см. запись к стр. 320. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 634,
+   "line": 636,
    "theorem": "ftc_is_process_construction",
    "claim": "процессная обёртка `ftc_error_process`, `ftc_is_process_construction`;",
    "page_price": "",
@@ -734,7 +734,7 @@
    "note": "Оба объявления существуют; ftc_is_process_construction после шага 5 Части V собирает определение процесса ошибки, свойство Коши процесса сумм и обе эквивалентности (см. запись к § 6.1)."
   },
   {
-   "line": 635,
+   "line": 637,
    "theorem": "ftc_monotone",
    "claim": "следствия: оценка приращения, монотонность, разность, абсолютная оценка;",
    "page_price": "",
@@ -742,15 +742,15 @@
    "note": "ftc_increment_bound, ftc_monotone и ftc_strict_monotone, ftc_difference, ftc_absolute_value_bound (analysis/FTC.v) — все замкнуты. Монотонность доказана с зазором eps: см. запись к стр. 385."
   },
   {
-   "line": 636,
+   "line": 638,
    "theorem": "udiff_product",
-   "claim": "правило произведения `udiff_product`, интегрирование по частям `integration_by_parts`, `ibp_self` и `ibp_identity`, единственность первообразной `antiderivative_unique`;",
+   "claim": "- правило произведения `udiff_product`, интегрирование по частям `integration_by_parts`, `ibp_self` и `ibp_identity`, единственность первообразной (`antiderivative_unique` и точная `antiderivative_unique_exact`);",
    "page_price": "",
    "verdict": "ok",
-   "note": "Пять лемм IntegralApplications.v (:210, :447, :551, :693, :641); все — Closed under the global context."
+   "note": "Пять лемм IntegralApplications.v (:210, :447, :551, :693, :641); все — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 637,
+   "line": 639,
    "theorem": "ftc_u_substitution_affine",
    "claim": "аффинная замена переменной `ftc_u_substitution_affine`;",
    "page_price": "",
@@ -758,7 +758,7 @@
    "note": "analysis/FTC.v:414 существует и замкнута; доказан случай c > 0 при Proper f, в форме сеточной основной теоремы для f (c*x+d): см. запись к стр. 504."
   },
   {
-   "line": 638,
+   "line": 640,
    "theorem": "lipschitz_uniform_cont",
    "file": "src/analysis/FTC.v",
    "claim": "липшицевость влечёт равномерную непрерывность (`lipschitz_uniform_cont`).",
@@ -767,7 +767,7 @@
    "note": "analysis/FTC.v:179: Lipschitz_on f a b K -> uniformly_continuous_on f a b."
   },
   {
-   "line": 642,
+   "line": 644,
    "theorem": null,
    "claim": "классическая двухчастная теорема ($F(x)=\\int_a^x f$, $F'=f$) в общем виде — доказана сеточная форма плюс точный аффинный случай; двухчастная формулировка — содержательное чтение, не теорема;",
    "page_price": "",
@@ -775,7 +775,7 @@
    "note": "Поиск по src: функции-интеграла с переменным верхним пределом и утверждения F' = f в общем виде нет (process/ProcessAnalysis.v: ftc_constant, ftc_linear — частные случаи для c*y и квадрата, с другим определением производной-процесса). Проверено поиском."
   },
   {
-   "line": 643,
+   "line": 645,
    "theorem": "RealPoint",
    "claim": "основная теорема для функций на классах `RealPoint` — здесь только $ℚ$-функции (предохранитель C2);",
    "page_price": "",
@@ -783,7 +783,7 @@
    "note": "RealPoint := CauchySeq (RealPointSetoid.v:74); имя используется только в RealPointSetoid.v, RealPointMetric.v, RealPointTopology.v — утверждений об интеграле или производной на RealPoint в src нет."
   },
   {
-   "line": 645,
+   "line": 647,
    "theorem": "ftc_interval_split",
    "claim": "аддитивность интеграла по интервалу как теорема (`ftc_interval_split` — лишь существование под-процессов);",
    "page_price": "",
@@ -791,7 +791,7 @@
    "note": "Соответствует утверждению ProcessFTC.v:96 (см. запись к стр. 571)."
   },
   {
-   "line": 670,
+   "line": 662,
    "theorem": null,
    "file": "src/RiemannIntegration.v",
    "claim": "Ядра — `RiemannIntegration.v`, `FTC.v`, `IntegralApplications.v` — в шапках заявляют « none » или « 0 axioms »;",
@@ -800,7 +800,7 @@
    "note": "Шапки: RiemannIntegration.v:13 и IntegralApplications.v:13 — «AXIOMS: none (fully constructive)»; analysis/FTC.v:16 — «STATUS: 28 Qed, 0 Admitted, 0 axioms». Объявлений Axiom и Parameter в трёх файлах нет; действительный счёт Qed — 18, 28, 19."
   },
   {
-   "line": 673,
+   "line": 665,
    "theorem": null,
    "file": "src/process/ProcessFTC.v",
    "claim": "14 Qed, 0 axioms",
@@ -809,7 +809,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 3, слово автора): после шага 3 в ProcessFTC.v 14 Qed (шапка файла исправлена); до шага 2 на странице стояло 8 при девяти"
   },
   {
-   "line": 674,
+   "line": 666,
    "theorem": "monotone_bounded_Cauchy",
    "claim": "Но *некоторые* из этих файлов импортируют слои, где встречается классическая логика: например, `ProcessArithmetic.v`, где `classic` используется в `monotone_bounded_Cauchy`.",
    "page_price": "classic используется в monotone_bounded_Cauchy",
@@ -817,7 +817,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 1, слово автора): из примера убран «EVT_idx.v с локальным classic» — объявление снято; monotone_bounded_Cauchy (ProcessArithmetic.v) — Classical_Prop.classic"
   },
   {
-   "line": 675,
+   "line": 667,
    "theorem": "monotone_bounded_Cauchy",
    "file": "src/process/ProcessArithmetic.v",
    "claim": "`ProcessArithmetic.v`, где `classic` используется в `monotone_bounded_Cauchy`",
@@ -826,7 +826,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 1, слово автора): прежняя запись была о местной аксиоме EVT_idx.v, её на странице больше нет; Print Assumptions monotone_bounded_Cauchy — Classical_Prop.classic"
   },
   {
-   "line": 676,
+   "line": 668,
    "theorem": null,
    "file": "src/MeanValueTheorem.v",
    "claim": "Сами `Differentiation.v` и `MeanValueTheorem.v` в шапках заявляют отсутствие аксиом.",
@@ -835,7 +835,7 @@
    "note": "Differentiation.v:12 и MeanValueTheorem.v:14 — «AXIOMS: none (fully constructive)»; объявлений Axiom и Parameter в обоих файлах нет; по 18 Qed."
   },
   {
-   "line": 678,
+   "line": 670,
    "theorem": null,
    "claim": "Огульно говорить «все тянут classic» не следует: импорт сам по себе не означает, что каждая лемма зависит от `classic` — статус конкретной теоремы устанавливается только командой `Print Assumptions` для неё самой.",
    "page_price": "цена теорем главы не названа: устанавливается командой Print Assumptions",
@@ -843,16 +843,7 @@
    "note": "Print Assumptions выполнен для всех 45 лемм и теорем, названных в главе: у 44 — Closed under the global context; у monotone_bounded_Cauchy — Classical_Prop.classic (её глава и приводит как пример). Глава может сказать это прямо."
   },
   {
-   "line": 683,
-   "theorem": null,
-   "file": "src/analysis/FTC.v",
-   "claim": "`Print Assumptions` выписан в финале `RiemannIntegration.v` (для `ftc_grid` и других) и `FTC.v` (для `lipschitz_uniform_cont`, `ftc_u_substitution_affine` и других); у `ProcessFTC.v` и `IntegralApplications.v` финального блока нет — для нужной теоремы его запускают отдельно.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "RiemannIntegration.v:599–601: ftc_grid, udiff_add, ftc_comparison; analysis/FTC.v:684–687: lipschitz_compose, lipschitz_uniform_cont, ftc_u_substitution_affine, udiff_sub_interval; в ProcessFTC.v и IntegralApplications.v команды Print Assumptions нет."
-  },
-  {
-   "line": 689,
+   "line": 682,
    "theorem": "derivative_integral_duality",
    "claim": "сходимость процесса в `ProcessFTC.v` доказана теоремой `ftc_process_converges` — через `ftc_grid_eventually`; теорема `derivative_integral_duality` содержит фиктивный процесс; `ftc_interval_split` не есть аддитивность; многие леммы `ProcessFTC.v` — переэкспорты уже доказанного.",
    "page_price": "",
@@ -860,7 +851,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 2, слово автора): первая часть фразы была «ftc_grid назван в шапке ProcessFTC.v среди правил, но в доказательствах файла не вызывается»; остальное без изменений"
   },
   {
-   "line": 698,
+   "line": 691,
    "theorem": "ftc_process_converges",
    "file": "src/process/ProcessFTC.v",
    "claim": "Под $P4$ основная теорема анализа — не одна завершённая предельная идентичность $\\int_a^b f' = f(b)-f(a)$, а *процессная связь*: семейство приближений, в котором на каждом уровне сетки Риманова сумма производной приближает приращение функции, а ошибка с измельчением стремится к нулю.",
@@ -869,7 +860,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 2, слово автора): было «а точность растёт с измельчением»; доказана сходимость (ftc_process_converges, ftc_error_process_vanishes), не убывание на каждом шаге"
   },
   {
-   "line": 703,
+   "line": 696,
    "theorem": "ftc_grid",
    "file": "src/RiemannIntegration.v",
    "claim": "Содержательное ядро — division-free сеточная оценка `ftc_grid`; для аффинных функций связь точна, для общих равномерно дифференцируемых функций — сеточно-приближённа, и приближение контролируется именно оценкой `ftc_grid`.",
@@ -878,7 +869,7 @@
    "note": "Соответствует ftc_grid и ftc_error_const; о форме точности аффинного случая — запись к стр. 320."
   },
   {
-   "line": 728,
+   "line": 721,
    "theorem": null,
    "file": "src/analysis/FTC.v",
    "claim": "E/R/R-разметка в шапках файлов `FTC.v` (объекты) и `ProcessFTC.v` (процессы); здесь разворачивается по образцу Части I.",
@@ -887,7 +878,7 @@
    "note": "Сноска верна: строки Elements / Roles / Rules стоят в шапках analysis/FTC.v:9–11 и process/ProcessFTC.v:2–4."
   },
   {
-   "line": 521,
+   "line": 523,
    "page_price": "",
    "verdict": "ok",
    "note": "Новая лемма шага 13: при c < 0 и udiff_on f f' (c*b+d) (c*a+d) Риманова сумма f'(cx+d)*c по [a,b] приближает приращение f(cx+d) с точностью eps*(b-a) на некотором уровне. Closed under the global context.",
@@ -896,7 +887,7 @@
    "claim": "`ftc_u_substitution_affine_neg` ($c<0$)"
   },
   {
-   "line": 523,
+   "line": 525,
    "page_price": "",
    "verdict": "ok",
    "note": "Новая лемма шага 13: Proper phi -> riemann_sum (fun x => phi (c*x+d) * c) a step n == riemann_sum phi (c*a+d) (c*step) n. Closed under the global context.",
@@ -912,6 +903,42 @@
    "theorem": "udiff_walk_endpoint_value",
    "file": "src/MeanValueTheorem.v",
    "claim": "функция, непрерывная в двух равных как числа точках, принимает в них равные значения (`udiff_walk_endpoint_value`)."
+  },
+  {
+   "line": 658,
+   "theorem": "ftc_part1_variable_upper_limit",
+   "file": "src/process/ProcessRiemannComplete.v",
+   "claim": "В базовом слое `ProcessFTC.v` доказана вторая (телескопическая) часть $\\int_a^b f' \\sim f(b)-f(a)$ и не было ни первой части с переменным верхним пределом, ни настоящей аддитивности по отрезку (`ftc_interval_split` лишь переназывала два процесса). Над $ℚ$-функциями обе эти лакуны закрыты с **0 аксиом** в модуле `proces",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessRiemannComplete.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 510,
+   "theorem": "antiderivative_unique_exact",
+   "file": "src/IntegralApplications.v",
+   "claim": "(`antiderivative_unique_exact` в `IntegralApplications.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. IntegralApplications.v:763: Theorem antiderivative_unique_exact : forall (f g h : Q -> Q) (a b : Q), udiff_on f h a b -> udiff_on g h a b -> f b - f a == g b - g a."
+  },
+  {
+   "line": 511,
+   "theorem": "zero_deriv_constant",
+   "file": "src/MeanValueTheorem.v",
+   "claim": "Прямая параллель с `zero_deriv_near_constant` и `zero_deriv_constant` из § 4.7 главы 5.4.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. MeanValueTheorem.v:878: Theorem zero_deriv_constant : forall (f f' : Q -> Q) (a b : Q), udiff_on f f' a b -> (forall x : Q, a <= x -> x <= b -> f' x == 0) -> forall x y : Q, a <= x -> x <= b -> a <= y -> y <= b -> f x == f y."
+  },
+  {
+   "line": 658,
+   "theorem": "riemann_interval_additivity",
+   "file": "src/process/ProcessRiemannComplete.v",
+   "claim": "В базовом слое `ProcessFTC.v` доказана вторая (телескопическая) часть $\\int_a^b f' \\sim f(b)-f(a)$ и не было ни первой части с переменным верхним пределом, ни настоящей аддитивности по отрезку (`ftc_interval_split` лишь переназывала два процесса). Над $ℚ$-функ",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. process/ProcessRiemannComplete.v:605: Theorem riemann_interval_additivity : forall (f : Q -> Q) (a m b : Q), a < m -> m < b -> ucont_on f a b -> integral_process f a b ~~ process_add (integral_process f a m) (integral_process f m b)."
   }
  ]
 }
