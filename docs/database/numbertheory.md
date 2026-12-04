@@ -2,7 +2,7 @@
 
 _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**9 files / 138 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=6 / s1=3 / s0=0
+**11 files / 195 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=3 / s0=0
 
 ---
 
@@ -313,4 +313,128 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 
 **Uniqueness - score 2 (methods).** Функция фон Мангольдта и psi Чебышёва в ЭКСПОНЕНТ-форме над nat, избегающей вещественного log (мультипликативное тождество = n) — лог-свободный P4-приём.
 > _Caveat:_ Lambda, psi и тождество классичны; вклад — лог-свободная вычислимая формулировка (мост к дзета/ТРПЧ), не новый результат.
+
+---
+
+## #2142 - `src/numbertheory/Bezout.v` - score 2 (methods)
+
+**Fuel-Bounded Euclidean GCD on Natural Numbers and Greatest Common Divisor Property**
+
+- **Topic.** Defines fuel-bounded Euclidean gcd_fuel and gcd a b := gcd_fuel (S a) a b on nat, proving fuel invariance, step equation gcd a b = gcd (b mod a) a, common divisibility, universal greatest-divisor property (gcd_largest), and positivity. Bezout coefficients, Euclid's lemma, gcd_comm, and gcd_unique are deferred in comments.
+- **Role.** Establishes fuel-bounded Euclidean gcd properties on nat using divides from numbertheory/FTA.v.
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, Arith.Wf_nat, micromega.Lia, setoid_ring.ArithRing; ToS: cs.MuRecursion, numbertheory.FTA
+- **E/R/R.** _Elements:_ Natural numbers a, b, d : nat and explicit recursion fuel bounds. _Roles:_ Common divisors d of (a, b) and Euclidean result gcd a b as greatest common divisor. _Rules:_ Step (a, b) \|-> (b mod a, a) preserves common divisors and strictly decreases the first argument. _P4:_ Termination uses explicit finite fuel S a via b mod S a' < S a' without infinite descent.
+- **Classical counterpart.** Euclidean GCD and Bezout's identity ax + by = gcd(a,b); here ONLY fuel-bounded Euclidean gcd on nat and greatest-divisor properties are proved, without Bezout coefficients.
+- **Tags.** number-theory, gcd, euclidean-algorithm, 0-axioms
+- **Notes.** Фактический счёт: 23 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 25 объявлений Closed under the global context. Шапка в строках 20–21 заявляет [gcd_comm] и [gcd_unique], тогда как строки 228–235 откладывают оба утверждения; импорты Wf_nat, ArithRing и MuRecursion не используются. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (25):**
+
+| name | kind | role |
+|---|---|---|
+| `gcd_fuel` | Fixpoint | рекурсивное вычисление алгоритма Евклида с запасом топлива |
+| `gcd` | Definition | наибольший общий делитель с достаточным запасом топлива S a |
+| `gcd_4_6` | Example | проверка равенства НОД 4 и 6 числу 2 |
+| `gcd_12_18` | Example | проверка равенства НОД 12 и 18 числу 6 |
+| `gcd_7_5` | Example | проверка взаимной простоты 7 и 5 |
+| `gcd_0_5` | Example | проверка равенства gcd 0 5 числу 5 |
+| `gcd_5_0` | Example | проверка равенства gcd 5 0 числу 5 |
+| `gcd_100_75` | Example | проверка равенства НОД 100 и 75 числу 25 |
+| `gcd_fuel_invariant` | Lemma | независимость результата gcd_fuel от топлива при fuel >= S a |
+| `gcd_fuel_eq_gcd` | Lemma | совпадение gcd_fuel с gcd при fuel >= S a |
+| `gcd_0_l` | Lemma | тождество gcd 0 b = b |
+| `gcd_a_0` | Lemma | тождество gcd a 0 = a |
+| `gcd_step` | Lemma | уравнение евклидова шага gcd a b = gcd (b mod a) a при a > 0 |
+| `gcd_fuel_divides_both` | Lemma | делимость a и b на gcd_fuel при достаточном топливе |
+| `gcd_divides_a` | Theorem | делимость первого аргумента a на gcd a b |
+| `gcd_divides_b` | Theorem | делимость второго аргумента b на gcd a b |
+| `gcd_fuel_largest` | Lemma | делимость gcd_fuel на всякий общий делитель a и b |
+| `gcd_largest` | Theorem | делимость gcd a b на любой общий делитель d чисел a и b |
+| `divides_pos_le` | Lemma | оценка d <= n для делителя положительного числа n > 0 |
+| `gcd_pos` | Theorem | положительность gcd a b > 0 при положительности хотя бы одного аргумента |
+| `gcd_0_0` | Theorem | вырожденное равенство gcd 0 0 = 0 |
+| `gcd_largest_4_6` | Example | вывод делимости на 2 из общей делимости чисел 4 и 6 |
+| `gcd_coprime` | Example | проверка равенства gcd 7 11 = 1 |
+| `gcd_pow_2` | Example | проверка равенства gcd 8 12 = 4 |
+| `gcd_two_primes` | Example | проверка равенства gcd 7 13 = 1 |
+
+**Key lemmas (deep):**
+
+- **`gcd_fuel_invariant`** - При условиях S a <= fuel1 и S a <= fuel2 индукцией по fuel1 с оценкой b mod S a' < S a' доказывает gcd_fuel fuel1 a b = gcd_fuel fuel2 a b. _(euclidean-algorithm, fuel-invariance, 0-axioms)_
+- **`gcd_fuel_divides_both`** - При S a <= fuel индукцией по топливу доказывает divides (gcd_fuel fuel a b) a /\ divides (gcd_fuel fuel a b) b через Nat.div_mod. _(gcd, divisibility, 0-axioms)_
+- **`gcd_largest`** - Для любых a, b, d из посылок divides d a и divides d b выводит divides d (gcd a b), устанавливая универсальное свойство НОД. _(gcd, universal-property, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Топливная формализация алгоритма Евклида на nat с доказательством общей делимости и универсального свойства наибольшего делителя без аксиом.
+> _Caveat:_ Вопреки имени Bezout.v и шапке (строки 20–21), линейное представление Безу, лемма Евклида, коммутативность gcd_comm, единственность gcd_unique и связь с mu_le_max (cs.MuRecursion импортирован вхолостую) НЕ доказаны.
+
+---
+
+## #2143 - `src/numbertheory/FTA.v` - score 2 (methods)
+
+**Constructive Existence of Prime Factorization via Smallest-Divisor Search**
+
+- **Topic.** Defines divides, divides_b, is_prime, and fuel-bounded recursive factorization factorize n := factorize_fuel n n using smallest_divisor from cs.MuRecursion. Proves smallest_divisor_is_prime and that factorize n yields a list of primes with product n (fta_existence).
+- **Role.** Establishes constructive prime-factorization existence and divisibility primitives in numbertheory, supplying divides to Bezout.v.
+- **Counts.** Qed 34 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, Lists.List, micromega.Lia; ToS: cs.MuRecursion
+- **E/R/R.** _Elements:_ Natural numbers n >= 2, divisors d in [2, n], and prime factor lists. _Roles:_ Boolean divisor test divides_b and primality predicate is_prime. _Rules:_ Transitivity of divides makes the smallest divisor d >= 2 prime, and exact division n / d strictly decreases n. _P4:_ Factorization terminates within finite fuel n by repeatedly extracting the canonical smallest prime divisor.
+- **Classical counterpart.** Fundamental Theorem of Arithmetic; here ONLY constructive prime-factorization existence is proved via mu_le smallest-divisor search, deferring uniqueness.
+- **Tags.** number-theory, fundamental-theorem-of-arithmetic, prime-factorization, 0-axioms
+- **Notes.** Фактический счёт: 34 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 41 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (41):**
+
+| name | kind | role |
+|---|---|---|
+| `divides` | Definition | пропозициональное отношение делимости n на d |
+| `divides_mod_iff` | Lemma | равносильность делимости при d > 0 равенству n mod d = 0 |
+| `divides_b` | Definition | булева проверка делимости с разбором d = 0 |
+| `divides_b_iff` | Lemma | корректность divides_b при положительном делителе d > 0 |
+| `divides_refl` | Lemma | рефлексивность делимости натуральных чисел |
+| `divides_1` | Lemma | делимость любого натурального числа на 1 |
+| `is_prime` | Definition | простота числа как n >= 2 без делителей в [2, n) |
+| `is_prime_b` | Definition | булев тест простоты через mu_le до n - 1 |
+| `prime_2` | Example | истинность is_prime_b для числа 2 |
+| `prime_3` | Example | истинность is_prime_b для числа 3 |
+| `prime_5` | Example | истинность is_prime_b для числа 5 |
+| `prime_7` | Example | истинность is_prime_b для числа 7 |
+| `prime_11` | Example | истинность is_prime_b для числа 11 |
+| `not_prime_4` | Example | ложность is_prime_b для составного числа 4 |
+| `not_prime_9` | Example | ложность is_prime_b для составного числа 9 |
+| `not_prime_15` | Example | ложность is_prime_b для составного числа 15 |
+| `divides_trans` | Lemma | транзитивность отношения делимости |
+| `divides_div_chain` | Lemma | перенос делителя числа d >= 2 на кратное ему n |
+| `smallest_divisor_is_prime` | Theorem | простота наименьшего нетривиального делителя числа n >= 2 |
+| `prime_divisor_exists` | Theorem | существование простого делителя у любого n >= 2 |
+| `factorize_fuel` | Fixpoint | топливная рекурсивная факторизация делением на smallest_divisor |
+| `factorize` | Definition | разложение числа n на простые множители с запасом топлива n |
+| `factorize_2` | Example | разложение [2] для числа 2 |
+| `factorize_4` | Example | разложение [2; 2] для числа 4 |
+| `factorize_6` | Example | разложение [2; 3] для числа 6 |
+| `factorize_12` | Example | разложение [2; 2; 3] для числа 12 |
+| `factorize_15` | Example | разложение [3; 5] для числа 15 |
+| `factorize_30` | Example | разложение [2; 3; 5] для числа 30 |
+| `list_prod` | Definition | произведение списка натуральных чисел через fold_right |
+| `list_prod_empty` | Example | равенство единице произведения пустого списка |
+| `list_prod_236` | Example | равенство шестёрке произведения списка [2; 3] |
+| `div_pos_iff` | Lemma | положительность n / d тогда и только тогда, когда n > 0 (при d \| n) |
+| `div_decreases` | Lemma | строгое убывание n / d < n при точном делении n >= 2 на d >= 2 |
+| `factorize_fuel_correct` | Lemma | равенство произведения n и простота элементов factorize_fuel при n <= fuel |
+| `factorize_correct` | Theorem | равенство произведения списка factorize n числу n при n >= 2 |
+| `factorize_all_prime` | Theorem | простота всех элементов списка factorize n при n >= 2 |
+| `fta_existence` | Theorem | существование списка простых множителей с произведением n для n >= 2 |
+| `fta_60` | Example | существование простого разложения для числа 60 |
+| `fta_100` | Example | существование простого разложения для числа 100 |
+| `factorize_60` | Example | явное каноническое разложение [2; 2; 3; 5] числа 60 |
+| `factorize_100` | Example | явное каноническое разложение [2; 2; 5; 5] числа 100 |
+
+**Key lemmas (deep):**
+
+- **`smallest_divisor_is_prime`** - При 2 <= n и smallest_divisor n = Some d доказывает is_prime d: меньший делитель 2 <= e < d по транзитивности делил бы n вопреки минимальности d в mu_le. _(primality, smallest-divisor, 0-axioms)_
+- **`factorize_fuel_correct`** - При 2 <= n и n <= fuel индукцией по fuel через div_decreases (n / d < n) доказывает list_prod (factorize_fuel n fuel) = n и простоту всех множителей. _(prime-factorization, fuel-recursion, 0-axioms)_
+- **`fta_existence`** - При условии 2 <= n конструктивно предъявляет список factorize n из простых чисел с произведением n. _(fundamental-theorem-of-arithmetic, existence, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Вычислимая без-аксиомная реализация существования факторизации через канонический выбор наименьшего делителя mu_le.
+> _Caveat:_ Доказана только половина ОТА (существование, о чём честно сказано в шапке); единственность и лемма Евклида отложены, а is_prime_b не связан теоремой эквивалентности с is_prime.
 

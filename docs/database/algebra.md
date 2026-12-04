@@ -2,7 +2,7 @@
 
 _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**14 files / 802 Qed.** Score distribution: s5=2 / s4=6 / s3=3 / s2=3 / s1=0 / s0=0
+**25 files / 1246 Qed.** Score distribution: s5=2 / s4=7 / s3=7 / s2=9 / s1=0 / s0=0
 
 ---
 
@@ -1299,4 +1299,959 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 5 (synthesis+observation).** Первое в корпусе полное 0-аксиомное конструктивное замыкание теории алгебраических чисел и алгебраического замыкания Q-bar как процесса: беспредельная фундаментальность корневых процессов любой степени, теорема Штурма без компактности Гейне–Бореля, безмарковское результантное подполе алгебраических процессов, полный факторизатор Кронекера над Q[x] и башня канонических полей Qbar_tower без леммы Цорна, расщепляющая все многочлены над Q и над каждой конечной ступенью.
 > _Caveat:_ Теорема Штурма, факторизация Кронекера и конструктивность алгебраического замыкания счётного поля с алгоритмом факторизации известны в конструктивной алгебре (Кронекер, Рихман, Мине, Кокан–Ломбарди); вклад — единая исполняемая в Rocq за 0 аксиом архитектура от беспредельных вещественных процессов Коши до лейбницевски-канонизированной башни Qbar_tower : ACP.AlgTower с закрытием открытого бэклога Главы XI.6. [Сверка 04.12.2026: оценка 5 принята с оговоркой: флагман линии «замыкание как процесс»; сама теорема классическая (оговорка карточки это называет); посылки разделов (Hypothesis) — условия теорем.] [Сверка с литературой 04.12.2026, список 27: Л6 — исход Б (найдена близкая машинная запись, отличие названо в списке).]
+
+---
+
+## #1948 - `src/algebra/FieldCbrt2.v` - score 2 (methods)
+
+**Constructive cubic field Q[cbrt(2)] on Q-triples via cubic norm descent, 0 axioms**
+
+- **Topic.** Explicit realization of the cubic extension Q[cbrt(2)] on rational triples Cbrt = (cb0, cb1, cb2) with multiplication rule t^3 = 2, cubic norm Cbnorm, adjugate Cbadj, and inverse Cbinv. Proves norm anisotropy over Q by parity descent, packages Qcbrt2_field : Field, establishes decidable equality, absence of zero divisors, Q-basis {1, t, t^2} of degree 3, and minimality of x^3 - 2.
+- **Role.** Concrete degree-3 radical rung for Chapter XI (cubic extensions beyond quadratic towers), contrasting with splitting field Q[sqrt(2), sqrt(3)] by lacking conjugate roots inside the real cubic field.
+- **Counts.** Qed 36 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lia Lra ZArith Morphisms Setoid List; ToS: stdlib.GroupTheory stdlib.RingField algebra.FieldExtension
+- **E/R/R.** _Elements:_ Rational triples u = mkCbrt a b c representing a + b*t + c*t^2, generator cbt = (0, 1, 0), rational norm Cbnorm u, and adjugate Cbadj u. _Roles:_ cbt as formal cube root of 2; Cbnorm as anisotropic multiplicative determinant; Cbadj / Cbnorm as constructive reciprocal witness. _Rules:_ Multiplication modulo t^3 = 2; identity u * Cbadj u = Cbofq (Cbnorm u); parity descent norm3_descent => norm3_zero_Q => Cbnorm_zero => Cbinv_r. _P4:_ Irrationality of cbrt(2) requires no completed real limit: arithmetic in Q[cbrt(2)] operates finitely on exact Q-triples under the polynomial rule t^3 = 2.
+- **Classical counterpart.** Dedekind-Kronecker simple cubic number field Q(cbrt(2)) ~= Q[x]/(x^3 - 2) of degree 3 with cubic norm N(a + b*t + c*t^2) = a^3 + 2b^3 + 4c^3 - 6abc and adjugate inverse. Classical algebra derives invertibility abstractly from maximal ideals in Q[x]; here non-vanishing of the cubic norm on Q^3 \ {0} is proved directly by 2-adic parity descent on Z^3, yielding an explicit rational inverse formula without quotient types or axioms.
+- **Tags.** algebra, cubic-field, cbrt2, norm-descent, minimal-polynomial, P4, 0-axioms
+- **Notes.** Счёт Qed совпадает с шапкой файла (36 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 53 объявления Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (53):**
+
+| name | kind | role |
+|---|---|---|
+| `cube_even` | Lemma | чётность куба целого числа влечёт чётность самого числа |
+| `norm3_descent` | Lemma | спуск по чётности: всякое целое решение a^3 + 2b^3 + 4c^3 = 6abc нулевое |
+| `frac_scaled` | Lemma | очистка знаменателя рациональной дроби при домножении на произведение знаменателей |
+| `norm3_zero_Q` | Theorem | ★ кубическая форма a^3 + 2b^3 + 4c^3 - 6abc над Q обращается в нуль только при a = b = c = 0 |
+| `Cbrt` | Record | запись тройки рациональных координат cb0 + cb1·t + cb2·t^2 элемента Q[∛2] |
+| `Cbeq` | Definition | покоординатное рациональное равенство троек в Q[∛2] |
+| `Cbadd` | Definition | покоординатное сложение в Q[∛2] |
+| `Cbneg` | Definition | покоординатное взятие противоположного элемента в Q[∛2] |
+| `Cbmul` | Definition | умножение троек в Q[∛2] по правилу t^3 = 2 |
+| `Cbofq` | Definition | вложение рационального числа a ↦ (a, 0, 0) в Q[∛2] |
+| `Cbzero` | Definition | нулевой элемент (0, 0, 0) поля Q[∛2] |
+| `Cbone` | Definition | единичный элемент (1, 0, 0) поля Q[∛2] |
+| `cbt` | Definition | присоединённый образующий t = (0, 1, 0), отвечающий ∛2 |
+| `Cbnorm` | Definition | кубическая норма a^3 + 2b^3 + 4c^3 - 6abc элемента Q[∛2] |
+| `Cbadj` | Definition | присоединённый элемент adj(u), дающий u · adj(u) = N(u) |
+| `Cbinv` | Definition | явная формула обратного элемента adj(u) / N(u) в Q[∛2] |
+| `Cbeq_refl` | Lemma | рефлексивность равенства Cbeq |
+| `Cbeq_sym` | Lemma | симметричность равенства Cbeq |
+| `Cbeq_trans` | Lemma | транзитивность равенства Cbeq |
+| `Cbeq_Equivalence` | Instance | экземпляр отношения эквивалентности для Cbeq |
+| `Cbadd_Proper` | Instance | согласованность сложения Cbadd с равенством Cbeq |
+| `Cbmul_Proper` | Instance | согласованность умножения Cbmul с равенством Cbeq |
+| `Cbneg_Proper` | Instance | согласованность противоположного элемента Cbneg с равенством Cbeq |
+| `Cbadd_assoc` | Lemma | ассоциативность сложения в Q[∛2] |
+| `Cbadd_0_l` | Lemma | нейтральность нуля слева при сложении в Q[∛2] |
+| `Cbneg_l` | Lemma | сокращение с противоположным элементом слева в Q[∛2] |
+| `Cbmul_assoc` | Lemma | ассоциативность умножения в Q[∛2] |
+| `Cbmul_comm` | Lemma | коммутативность умножения в Q[∛2] |
+| `Cbmul_1_l` | Lemma | нейтральность единицы слева при умножении в Q[∛2] |
+| `Cbmul_distr_l` | Lemma | левая дистрибутивность умножения относительно сложения в Q[∛2] |
+| `Cb_group` | Definition | аддитивная группа троек Q[∛2] как экземпляр Group |
+| `Cb_ring` | Definition | коммутативное кольцо Q[∛2] как экземпляр Ring |
+| `Cbnorm_compat` | Lemma | согласованность кубической нормы Cbnorm с равенством Cbeq |
+| `Cbmul_adj` | Lemma | тождество произведения элемента на присоединённый: u · adj(u) = N(u) |
+| `Cbnorm_mul` | Lemma | мультипликативность кубической нормы N(u·v) = N(u)·N(v) |
+| `Cbnorm_zero` | Theorem | ★ норма элемента Q[∛2] равна нулю только на нулевом элементе |
+| `Cbinv_compat` | Lemma | согласованность операции обращения Cbinv с равенством Cbeq |
+| `Cbinv_r` | Theorem | ★ правый обратный u · u^{-1} = 1 для всякого ненулевого элемента Q[∛2] |
+| `Cb_is_field` | Theorem | ★ существование мультипликативного обратного у каждого ненулевого элемента Q[∛2] |
+| `Qcbrt2_field` | Definition | поле Q[∛2] как экземпляр записи Field |
+| `Cb_nontrivial` | Lemma | нетривиальность поля Q[∛2]: 1 ≠ 0 |
+| `Cbeq_dec` | Lemma | разрешимость равенства Cbeq в Q[∛2] |
+| `Cb_integral` | Theorem | отсутствие делителей нуля в Q[∛2] |
+| `inv_cbrt2` | Example | вычислительный пример: обратный к ∛2 равен (1/2)·(∛2)^2 |
+| `cbt_cubed` | Lemma | проверка определяющего соотношения t^3 = 2 в Q[∛2] |
+| `cbt_not_rational` | Lemma | образующий t не лежит в образе вложения Q |
+| `Cbcomb` | Definition | линейная комбинация a + b·t + c·t^2 с рациональными коэффициентами |
+| `Cbcomb_coords` | Lemma | совпадение линейной комбинации Cbcomb a b c с тройкой (a, b, c) |
+| `Cb_basis` | Theorem | ★ тройка {1, t, t^2} порождает Q[∛2] над Q и линейно независима (степень 3) |
+| `Cb_eval` | Fixpoint | вычисление многочлена из Q[x] в точке поля Q[∛2] по схеме Горнера |
+| `cbrt2_poly_is_minimal` | Theorem | ★ многочлен x^3 - 2 аннулирует t, и никакой ненулевой многочлен степени <= 2 не аннулирует t |
+| `Cbofq_hom` | Lemma | инъективность и сохранение сложения, умножения и единицы при вложении Q в Q[∛2] |
+| `cbrt2_rung_three` | Theorem | ★ сводная теорема о поле Q[∛2]: обратимость, корень t^3 = 2, базис степени 3 и минимальность x^3 - 2 |
+
+**Key lemmas (deep):**
+
+- **`norm3_zero_Q`** - Доказывает анизотропность кубической нормы a^3 + 2b^3 + 4c^3 - 6abc = 0 над Q сведением к целым числам и индуктивным 2-адическим спуском norm3_descent по сумме модулей \|a\| + \|b\| + \|c\|, без обращения к факториальности кольца или неприводимости в абстрактном фактор-кольце. _(cubic-norm, infinite-descent, Q-arithmetic, 0-axioms)_
+- **`Cbinv_r`** - Соединяет полиномиальное тождество u · Cbadj u = Cbofq (Cbnorm u) с Cbnorm_zero: при ~ Cbeq u Cbzero знаменатель Cbnorm u ненулевой в Q, поэтому явная формула Cbinv u даёт точный мультипликативный обратный и упаковывает Qcbrt2_field : Field. _(field-inverse, cubic-extension, constructive-algebra, 0-axioms)_
+- **`cbrt2_poly_is_minimal`** - Устанавливает одновременно Cb_eval cbrt2_poly cbt = 0 и отсутствие ненулевых аннулирующих многочленов вида a + b·x + c·x^2 над Q, опираясь непосредственно на линейную независимость базиса {1, t, t^2} из Cb_basis. _(minimal-polynomial, degree-3, basis, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Безаксиомная реализация кубического поля Q[∛2] прямо на рациональных тройках через 2-адический спуск для кубической нормы и явную матрицу присоединённого элемента без фактор-типов.
+> _Caveat:_ Конструкция поля Q(∛2), его базиса степени 3 и нормы N(a+bt+ct^2)=a^3+2b^3+4c^3-6abc — классическая алгебраическая теория чисел. Модуль строит одно конкретное поле степени 3; общий функтор Кронекера F[x]/(p(x)) вынесен в KroneckerTowerQuintic.v.
+
+---
+
+## #1949 - `src/algebra/FieldQ23.v` - score 3 (new-framing)
+
+**Biquadratic splitting field Q[sqrt(2), sqrt(3)]: iterated Field structure, tower 2*2=4, and Aut(E/Q)=V4**
+
+- **Topic.** Bridges the 4-coordinate carrier E = Q[sqrt(2), sqrt(3)] from GaloisQ23.v to the general iterated quadratic functor tower2_top Q_field 2 ... 3 ..., transporting the field inverse to obtain E_field : Field. Proves the concrete tower law 2*2=4, full root characterization of (x^2-2)(x^2-3), and that every Q-algebra endomorphism of E equals one of the four Klein maps {id, sigma, tau, sigma*tau}.
+- **Role.** Foundation for GaloisCorrespondenceQ23.v and Chapter XI's concrete Galois showcase: upgrades GaloisQ23.v from ring/coordinate calculations to a certified Field and proves exhaustiveness of the four Galois automorphisms.
+- **Counts.** Qed 48 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Lia Lra Morphisms Setoid; ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisQ23 algebra.IndependenceQ23 algebra.QuadraticExtension algebra.QuadraticFieldsQ
+- **E/R/R.** _Elements:_ 4-coordinate elements u = mkE a b c k in E representing a + b*sqrt(2) + c*sqrt(3) + k*sqrt(6); nested pairs ((a,b),(c,k)) in Qsqrt2_sqrt3_field; endomorphisms f : E -> E. _Roles:_ to_pairs / of_pairs as ring isomorphism with the two-story quadratic tower; inK as the intermediate subfield Q[sqrt(2)] = Fix(tau); Q_alg_endo as Q-fixing ring homomorphisms. _Rules:_ 3 is non-square in Q[sqrt(2)] (three_nonsquare_in_Qsqrt2); in an integral domain E, x^2 = 2 forces x = +-r2 and x^2 = 3 forces x = +-r3, pinning every Q_alg_endo to one of four V4 maps. _P4:_ Splitting field and Galois group are realized as exact 4-coordinate rational arithmetic and four explicit coordinate involutions, with no appeal to embedding into C.
+- **Classical counterpart.** Biquadratic splitting field Q(sqrt(2), sqrt(3)) of (x^2 - 2)(x^2 - 3) of degree [E:Q] = [E:Q(sqrt(2))][Q(sqrt(2)):Q] = 2*2 = 4 with Galois group Aut(E/Q) ~= V_4 (Klein four-group). Here the 4-tuple carrier E of GaloisQ23.v is endowed with a genuine Field structure via explicit isomorphism with the iterated quadratic extension tower2_top, and Aut(E/Q) = V_4 is proved for all Q-algebra endomorphisms without assuming bijectivity upfront.
+- **Tags.** algebra, biquadratic-field, splitting-field, galois-group, V4, tower-law, 0-axioms
+- **Notes.** Счёт Qed совпадает со строкой STATUS в конце файла (48 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 65 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (65):**
+
+| name | kind | role |
+|---|---|---|
+| `Ezero` | Definition | нулевой элемент (0, 0, 0, 0) биквадратичного поля E = Q[√2, √3] |
+| `Eone` | Definition | единичный элемент (1, 0, 0, 0) поля E |
+| `Eneg` | Definition | покоординатное взятие противоположного элемента в E |
+| `Esub` | Definition | вычитание элементов в E |
+| `Eeq_Equivalence` | Instance | экземпляр отношения эквивалентности для равенства Eeq |
+| `Eadd_Proper` | Instance | согласованность сложения Eadd с равенством Eeq |
+| `Emul_Proper` | Instance | согласованность умножения Emul с равенством Eeq |
+| `Eneg_Proper` | Instance | согласованность противоположного элемента Eneg с равенством Eeq |
+| `Eeq_dec` | Lemma | разрешимость равенства Eeq в поле E |
+| `Eadd_assoc` | Lemma | ассоциативность сложения в E |
+| `Eadd_comm` | Lemma | коммутативность сложения в E |
+| `Eadd_0_l` | Lemma | нейтральность нуля слева при сложении в E |
+| `Eneg_l` | Lemma | сокращение с противоположным элементом слева в E |
+| `Emul_assoc` | Lemma | ассоциативность умножения в E |
+| `Emul_comm` | Lemma | коммутативность умножения в E |
+| `Emul_1_l` | Lemma | нейтральность единицы слева при умножении в E |
+| `Emul_distr_l` | Lemma | левая дистрибутивность умножения относительно сложения в E |
+| `three_in_Qsqrt2` | Definition | число 3 как элемент (3, 0) промежуточного поля Q[√2] |
+| `three_nonsquare_in_Qsqrt2` | Theorem | ★ 3 не является квадратом в поле Q[√2] (посылка второго этажа башни) |
+| `Qsqrt2_sqrt3_field` | Definition | двухэтажное квадратичное поле Q[√2][√3], построенное функтором tower2_top |
+| `to_pairs` | Definition | перевод четвёрки координат E в пару пар ((a, b), (c, k)) этажа Q[√2][√3] |
+| `of_pairs` | Definition | обратный перевод пары пар из Q[√2][√3] в четвёрку E |
+| `of_to_pairs` | Lemma | тождество of_pairs (to_pairs u) = u на элементах E |
+| `to_of_pairs` | Lemma | тождество to_pairs (of_pairs z) = z на парах пар |
+| `to_pairs_eq` | Lemma | сохранение и отражение равенства при биекции to_pairs |
+| `to_pairs_add` | Lemma | гомоморфность to_pairs относительно сложения |
+| `to_pairs_mul` | Lemma | гомоморфность to_pairs относительно умножения |
+| `to_pairs_generators` | Lemma | согласованность to_pairs на 0, 1, рациональных числах и корнях √2, √3 |
+| `E_is_iterated_quadratic` | Theorem | ★ изоморфизм колец между четырёхкоординатной записью E и башней Q[√2][√3] |
+| `Einv` | Definition | обратный элемент в E, перенесённый по изоморфизму из башни Q[√2][√3] |
+| `Einv_compat` | Lemma | согласованность обращения Einv с равенством Eeq |
+| `Einv_r` | Theorem | ★ тождество u · Einv u = 1 для всякого ненулевого элемента E |
+| `E_is_field` | Theorem | ★ всякий ненулевой элемент E обратим |
+| `E_nontrivial` | Lemma | нетривиальность поля E: 1 ≠ 0 |
+| `E_group` | Definition | аддитивная группа E как экземпляр Group |
+| `E_ring` | Definition | коммутативное кольцо E как экземпляр Ring |
+| `E_field` | Definition | поле E = Q[√2, √3] как экземпляр записи Field |
+| `E_integral` | Theorem | отсутствие делителей нуля в поле E |
+| `inv_sqrt2_plus_sqrt3` | Example | вычислительный пример: (√2 + √3)^{-1} = √3 - √2 |
+| `r6` | Definition | элемент √6 = r2 · r3 в поле E |
+| `r6_coords` | Lemma | координатное представление r6 = (0, 0, 0, 1) |
+| `combo4` | Definition | линейная Q-комбинация a + b·√2 + c·√3 + k·√6 в E |
+| `combo4_coords` | Lemma | совпадение комбинации combo4 a b c k с четвёркой (a, b, c, k) |
+| `E_basis_over_Q` | Theorem | ★ система {1, √2, √3, √6} порождает E над Q и линейно независима (степень 4) |
+| `inK` | Definition | предикат принадлежности нижнему этажу Q[√2] внутри E (c2 = 0 и c3 = 0) |
+| `inK_fixed_by_tau` | Lemma | совпадение подмножества inK с неподвижным множеством автоморфизма tau |
+| `K_is_subfield` | Theorem | замкнутость нижнего этажа Q[√2] относительно всех полевых операций внутри E |
+| `K_basis_over_Q` | Theorem | базис {1, √2} нижнего этажа K = Q[√2] над Q |
+| `E_basis_over_K` | Theorem | базис {1, √3} поля E над промежуточным подполем K = Q[√2] |
+| `prod_combo` | Definition | линейная комбинация четырёх попарных произведений базисов этажей {1, √2} × {1, √3} |
+| `prod_combo_coords` | Lemma | совпадение комбинации попарных произведений prod_combo с четвёркой координат |
+| `tower_law_Q23` | Theorem | ★ конкретный закон башни [E:Q] = [E:K]·[K:Q] = 2·2 = 4 на попарных произведениях базисов |
+| `sqrt_in_E_pm` | Lemma | в целостном поле E уравнение x^2 = r^2 имеет только решения x = r и x = -r |
+| `r2_sq` | Lemma | тождество (√2)^2 = 2 в поле E |
+| `r3_sq` | Lemma | тождество (√3)^2 = 3 в поле E |
+| `Eneg_sq` | Lemma | тождество (-r)^2 = r^2 в поле E |
+| `E_is_splitting_field` | Theorem | ★ E есть поле разложения (x^2 - 2)(x^2 - 3): оба сомножителя полностью распадаются в E, и E порождено Q, √2, √3 |
+| `Q_alg_endo` | Definition | предикат Q-эндоморфизма алгебры E (сохранение Eeq, сложения, умножения и точек Q) |
+| `sig_compat` | Lemma | согласованность автоморфизма a_sig с равенством Eeq |
+| `tau_compat` | Lemma | согласованность автоморфизма a_tau с равенством Eeq |
+| `st_compat` | Lemma | согласованность автоморфизма a_st с равенством Eeq |
+| `four_are_endo` | Lemma | четыре отображения id, sigma, tau, sigma·tau удовлетворяют Q_alg_endo |
+| `galois_group_exactly_four` | Theorem | ★★ всякий Q-эндоморфизм поля E поточечно равен одному из четырёх автоморфизмов {id, sigma, tau, sigma·tau} |
+| `V4_table` | Theorem | полная таблица умножения Клейновой четвёрки V4 на элементах E |
+| `degree_and_galois_order_Q23` | Theorem | ★ сводная теорема: базис степени 4 над Q и совпадение группы Q-эндоморфизмов E с четырёхэлементной группой V4 |
+
+**Key lemmas (deep):**
+
+- **`E_is_iterated_quadratic`** - Строит явный кольцевой изоморфизм to_pairs / of_pairs между четырёхкоординатной записью E и итерированным квадратичным расширением tower2_top Q_field 2 no_rational_sqrt2 three_in_Qsqrt2 three_nonsquare_in_Qsqrt2, перенося оттуда конструктивный обратный элемент без ручного разбора системы 4×4. _(iterated-extension, ring-isomorphism, biquadratic-field, 0-axioms)_
+- **`E_is_splitting_field`** - Соединяет обратимость всех ненулевых элементов E, исчерпывающее описание корней x^2 = 2 (только ±r2) и x^2 = 3 (только ±r3) через отсутствие делителей нуля sqrt_in_E_pm и порождение всего E над Q корнями r2 и r3. _(splitting-field, root-characterization, integral-domain, 0-axioms)_
+- **`galois_group_exactly_four`** - Доказывает без предварительной посылки биективности, что любой Q-эндоморфизм алгебры f : E -> E обязан переводить r2 в ±r2 и r3 в ±r3 (так как E — область целостности), а по линейности на базисе {1, r2, r3, r6} полностью совпадает с a_id, a_sig, a_tau или a_st. _(galois-group, klein-four-group, automorphism-rigidity, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Конструктивное сведение биквадратичного поля разложения Q[√2, √3] к двухэтажному функтору QuadExt с доказательством жёсткости всех Q-эндоморфизмов (|Aut(E/Q)| = [E:Q] = 4) без вложения в C.
+> _Caveat:_ Теория поля разложения Q(√2, √3) и его группы Галуа V_4 — классический учебный пример теории Галуа. Общая теорема о совпадении |Aut(E/F)| = [E:F] для произвольных конечных расширений Галуа в этом файле не формулируется.
+
+---
+
+## #1950 - `src/algebra/GaloisCorrespondenceQ23.v` - score 3 (new-framing)
+
+**Complete bidirectional Galois correspondence for Q[sqrt(2), sqrt(3)] / Q with group V4, 0 axioms**
+
+- **Topic.** Enumerates all 5 boolean subgroups of V4 = {id, sig, tau, st}, defines Fix and Stab, proves Stab(Fix(S)) = S, bidirectional inclusion reversal, strictness of all 6 lattice edges, subfield closure of Fix(S), and classifies every Q-subalgebra K with decided membership of r2, r3, r6 as one of the 5 fixed subfields, yielding Fix(Stab(K)) = K.
+- **Role.** Culminating concrete Galois correspondence module for Chapter XI, upgrading GaloisCorrespondence.v (numeric degree/order counts) and GaloisQ23.v (forward Fix table) to a full bidirectional lattice anti-isomorphism.
+- **Counts.** Qed 51 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Lia Lra Bool; ToS: algebra.GaloisQ23 algebra.FieldQ23
+- **E/R/R.** _Elements:_ Symmetry symbols V4 = {v_id, v_sig, v_tau, v_st}, boolean subsets S : V4 -> bool, coordinate predicates P_E, P_Q2, P_Q3, P_Q6, P_Q, and intermediate predicates K : E -> Prop. _Roles:_ Fix as invariant-locus functor from symmetry subgroups to subfields; Stab as symmetry-stabilizer functor from subalgebras to subgroups; r2, r3, r6 as separating witnesses on the 6 lattice edges. _Rules:_ v4_subgroups_exactly_five; Stab_Fix (Stab(Fix S) = S); galois_inclusion_reversing; intermediate_closed (Fix(Stab K) = K under decided membership of r2, r3, r6). _P4:_ Constructive honesty in subfield classification: instead of invoking excluded middle on arbitrary predicates K : E -> Prop, intermediate_classification states the exact 3-bit decision (K r2 \/ ~ K r2), (K r3 \/ ~ K r3), (K r6 \/ ~ K r6) needed to locate K in the lattice.
+- **Classical counterpart.** Fundamental Theorem of Galois Theory instantiated on Q(sqrt(2), sqrt(3)) / Q with Galois group V_4: order-reversing bijection H \|-> Fix(H) and K \|-> Stab(K) between the 5 subgroups of V_4 and the 5 intermediate fields {Q, Q(sqrt(2)), Q(sqrt(3)), Q(sqrt(6)), E}. Constructively, classification of an arbitrary Q-subalgebra K requires decidability of membership of the three radical generators r2, r3, r6 in K, stated explicitly as hypotheses.
+- **Tags.** algebra, galois-correspondence, V4, biquadratic-field, intermediate-fields, constructive-decidability, 0-axioms
+- **Notes.** Счёт Qed совпадает со строкой STATUS в конце файла (51 Qed, 0 Admitted, 0 axioms; локальная Hypothesis HK внутри Section Subalgebra погашена при закрытии раздела). По pa-all.tsv все 70 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (70):**
+
+| name | kind | role |
+|---|---|---|
+| `V4` | Inductive | индуктивный тип четырёх элементов группы Клейна {v_id, v_sig, v_tau, v_st} |
+| `act` | Definition | действие элементов V4 автоморфизмами a_id, a_sig, a_tau, a_st на поле E |
+| `v4_mul` | Definition | таблица умножения группы Клейна V4 |
+| `v4_group_laws` | Lemma | ассоциативность, нейтральность v_id, инволютивность каждого элемента и коммутативность V4 |
+| `act_mul` | Lemma | согласованность действия act с умножением в группе V4 |
+| `act_endo` | Lemma | каждый элемент V4 действует на E как Q-эндоморфизм алгебры |
+| `act_faithful` | Lemma | точность действия V4 на E: равные на всём E действия совпадают в V4 |
+| `galois_group_is_V4` | Theorem | ★ всякий Q-эндоморфизм поля E единственным образом представляется элементом группы V4 |
+| `is_subgroup` | Definition | предикат подгруппы булева подмножества S : V4 -> bool (содержит v_id и замкнута относительно v4_mul) |
+| `H_id` | Definition | тривиальная подгруппа {id} в V4 |
+| `H_sig` | Definition | двухэлементная подгруппа {id, sigma} в V4 |
+| `H_tau` | Definition | двухэлементная подгруппа {id, tau} в V4 |
+| `H_st` | Definition | двухэлементная подгруппа {id, sigma·tau} в V4 |
+| `H_all` | Definition | полная подгруппа V4 |
+| `same` | Definition | поточечное равенство булевых подмножеств V4 |
+| `five_are_subgroups` | Lemma | все пять выделенных подмножеств H_id, H_sig, H_tau, H_st, H_all являются подгруппами V4 |
+| `subgroup_same` | Lemma | перенос свойства подгруппы вдоль поточечного равенства same |
+| `v4_subgroups_exactly_five` | Theorem | ★ исчерпывающая классификация: подгрупп в V4 ровно пять |
+| `Fix` | Definition | неподвижное подмножество Fix S в E относительно булева набора симметрий S |
+| `FixP` | Definition | неподвижное подмножество FixP S в E относительно пропозиционального набора симметрий S |
+| `Stab` | Definition | стабилизатор Stab K в V4 подмножества K поля E |
+| `P_E` | Definition | координатный предикат всего поля E |
+| `P_Q3` | Definition | координатный предикат подполя Q[√3] (c1 = 0 и c3 = 0) |
+| `P_Q2` | Definition | координатный предикат подполя Q[√2] (c2 = 0 и c3 = 0) |
+| `P_Q6` | Definition | координатный предикат подполя Q[√6] (c1 = 0 и c2 = 0) |
+| `P_Q` | Definition | координатный предикат базового поля Q (c1 = c2 = c3 = 0) |
+| `Fix_same` | Lemma | инвариантность неподвижного множества Fix относительно поточечного равенства подгрупп |
+| `fixed_id` | Lemma | тождественная симметрия v_id оставляет неподвижным каждый элемент E |
+| `Fix_H_id` | Lemma | неподвижное множество тривиальной подгруппы H_id совпадает со всем E |
+| `Fix_H_sig` | Lemma | неподвижное множество подгруппы H_sig совпадает с Q[√3] |
+| `Fix_H_tau` | Lemma | неподвижное множество подгруппы H_tau совпадает с Q[√2] |
+| `Fix_H_st` | Lemma | неподвижное множество подгруппы H_st совпадает с Q[√6] |
+| `Fix_H_all` | Lemma | неподвижное множество всей группы V4 совпадает с Q |
+| `Fix_antitone` | Lemma | антимонотонность Fix: большей системе симметрий отвечает меньшее неподвижное множество |
+| `sig_moves_r2` | Lemma | автоморфизм sigma сдвигает √2 |
+| `st_moves_r2` | Lemma | автоморфизм sigma·tau сдвигает √2 |
+| `tau_moves_r3` | Lemma | автоморфизм tau сдвигает √3 |
+| `st_moves_r3` | Lemma | автоморфизм sigma·tau сдвигает √3 |
+| `sig_moves_r6` | Lemma | автоморфизм sigma сдвигает √6 |
+| `tau_moves_r6` | Lemma | автоморфизм tau сдвигает √6 |
+| `r3_in_Q3` | Lemma | образующий √3 принадлежит координатному подполю P_Q3 |
+| `r2_in_Q2` | Lemma | образующий √2 принадлежит координатному подполю P_Q2 |
+| `r6_in_Q6` | Lemma | образующий √6 принадлежит координатному подполю P_Q6 |
+| `Stab_Fix` | Theorem | ★ первое тождество замыкания Галуа: Stab(Fix S) = S для всякой подгруппы S в V4 |
+| `galois_inclusion_reversing` | Theorem | ★ двустороннее обращение включений: S ⊆ S' равносильно Fix S' ⊆ Fix S для подгрупп V4 |
+| `galois_map_injective` | Corollary | инъективность отображения Fix на подгруппах V4 |
+| `galois_links_strict` | Theorem | строгость всех шести рёбер решётки промежуточных полей со свидетелями √2, √3, √6 |
+| `Q_subalgebra` | Definition | предикат Q-подалгебры в E (согласованность с Eeq, содержание Q, замкнутость по + и ·) |
+| `fixed_by_endo_subalgebra` | Lemma | множество неподвижных точек любого Q-эндоморфизма образует Q-подалгебру |
+| `fixed_by_inv` | Lemma | неподвижность ненулевого элемента при Q-эндоморфизме сохраняется при взятии обратного |
+| `Fix_is_subfield` | Theorem | ★ для любого S неподвижное множество Fix S является Q-подполем в E (замкнуто и по обратным) |
+| `K_unscale` | Lemma | замкнутость Q-подалгебры K относительно деления на ненулевое рациональное число |
+| `K_all` | Lemma | Q-подалгебра K, содержащая √2 и √3, совпадает со всем полем E |
+| `K_r6` | Lemma | из принадлежности √2 и √3 подалгебре K следует принадлежность √6 |
+| `K_r3_from` | Lemma | из принадлежности √2 и √6 подалгебре K следует принадлежность √3 = (1/2)·√2·√6 |
+| `K_r2_from` | Lemma | из принадлежности √3 и √6 подалгебре K следует принадлежность √2 = (1/3)·√3·√6 |
+| `K_only2` | Lemma | если в K лежит √2, но не лежит √3, то все элементы K лежат в Q[√2] |
+| `K_only3` | Lemma | если в K лежит √3, но не лежит √2, то все элементы K лежат в Q[√3] |
+| `K_only6` | Lemma | если в K лежит √6, но не лежит √2, то все элементы K лежат в Q[√6] |
+| `K_pair_23` | Lemma | возведение в квадрат элемента b·√2 + c·√3 ∈ K с b, c ≠ 0 доставляет √6 ∈ K |
+| `K_pair_26` | Lemma | возведение в квадрат элемента b·√2 + k·√6 ∈ K с b, k ≠ 0 доставляет √3 ∈ K |
+| `K_pair_36` | Lemma | возведение в квадрат элемента c·√3 + k·√6 ∈ K с c, k ≠ 0 доставляет √2 ∈ K |
+| `K_none` | Lemma | если ни один из √2, √3, √6 не лежит в K, то K содержится в Q |
+| `K_has_Q2` | Lemma | если √2 ∈ K, то K содержит всё подполе Q[√2] |
+| `K_has_Q3` | Lemma | если √3 ∈ K, то K содержит всё подполе Q[√3] |
+| `K_has_Q6` | Lemma | если √6 ∈ K, то K содержит всё подполе Q[√6] |
+| `K_has_Q` | Lemma | всякая Q-подалгебра K содержит базовое поле Q |
+| `intermediate_classification` | Theorem | ★ всякая Q-подалгебра K с решённой принадлежностью √2, √3, √6 совпадает с одним из пяти Fix H |
+| `intermediate_closed` | Theorem | ★ автоматическая замкнутость такой подалгебры по обратным и второе тождество Галуа Fix(Stab K) = K |
+| `galois_correspondence_Q23` | Theorem | ★★ полный свод соответствия Галуа для Q[√2, √3]/Q: группа V4, 5 подгрупп, Stab(Fix S) = S, обращение включений и Fix(Stab K) = K |
+
+**Key lemmas (deep):**
+
+- **`Stab_Fix`** - Доказывает для всякой булевой подгруппы S : V4 -> bool точное совпадение Stab(Fix S) g <-> S g = true, используя классификацию v4_subgroups_exactly_five и явные сдвигаемые свидетели r2, r3, r6. _(galois-correspondence, stabilizer, fixed-field, 0-axioms)_
+- **`intermediate_classification`** - При явных посылках разрешимости (K r2 \/ ~ K r2), (K r3 \/ ~ K r3), (K r6 \/ ~ K r6) для произвольной Q-подалгебры K : E -> Prop доказывает через возведение в квадрат смешанных элементов (K_pair_23, K_pair_26, K_pair_36), что K обязана совпадать с одним из пяти неподвижных подполей Fix H_id, Fix H_sig, Fix H_tau, Fix H_st или Fix H_all. _(intermediate-subfields, constructive-decidability, biquadratic-lattice, 0-axioms)_
+- **`intermediate_closed`** - Выводит из intermediate_classification и Fix_is_subfield, что всякая Q-подалгебра K между Q и E (с решённым вхождением r2, r3, r6) автоматически замкнута относительно обращения ненулевых элементов и удовлетворяет двойственному тождеству FixP(Stab K) <-> K. _(galois-closure, subalgebra-is-field, V4, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Полное двустороннее соответствие Галуа Stab(Fix S) = S и Fix(Stab K) = K для Q[√2, √3]/Q с честной конструктивной посылкой 3-битной разрешимости вхождения образующих √2, √3, √6 в промежуточную подалгебру.
+> _Caveat:_ Соответствие Галуа для биквадратичного расширения Q(√2, √3) с группой V_4 — классический модельный пример. В теоремах intermediate_classification и intermediate_closed посылкой стоят дизъюнкции (K r2 \/ ~ K r2), (K r3 \/ ~ K r3), (K r6 \/ ~ K r6), заменяющие закон исключённого третьего для произвольного предиката K : E -> Prop; общая основная теорема теории Галуа для произвольных конечных расширений Галуа не формализована.
+
+---
+
+## #1951 - `src/algebra/IrreducibilityQ.v` - score 2 (methods)
+
+**True polynomial irreducibility over Q[x], degree-2/3 root criterion, nth-root test, and degree-4 boundary**
+
+- **Topic.** Defines polynomial multiplication poly_mul and true irreducibility irreducible_Q (requiring nonzero leading coefficient lead_nz and non-factorizability into degree >= 1 factors), exposing why raw list length poly_degree fails under trailing zeros. Proves the iff between irreducibility and rootlessness in degrees 2 and 3, derives irrationality of sqrt(2), sqrt(3), sqrt(5), cbrt(2) uniformly from Q_nth_root_integer, proves irreducibility of x^2-2, x^3-2, x^2-x-1, and refutes the rootless criterion in degree 4 via x^4 - 4.
+- **Role.** Audit and algebraic backbone for Chapter XI.1-XI.2: replaces syntactic list-length proxies in FieldExtension.v with genuine polynomial factorization over Q[x], reused by QuadraticTower.v and SturmClosureAlgebraic.v.
+- **Counts.** Qed 33 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith ZArith List Lia Lra; ToS: algebra.FieldExtension algebra.RationalRootTest
+- **E/R/R.** _Elements:_ Coefficient lists p : list Q (low-to-high degree), rational powers qpow r n, reference polynomials sqrt2_poly, cbrt2_poly, golden_poly, and quartic [-4; 0; 0; 0; 1]. _Roles:_ lead_nz as the canonical degree guard excluding trailing-zero padding; irreducible_Q as genuine multiplicative indivisibility; Q_nth_root_integer as uniform irrationality oracle. _Rules:_ Degree additivity factor_degrees under lead_nz; degree <= 3 split forces a degree-1 factor (hence a rational root); degree 4 splits as 2 + 2 without rational roots. _P4:_ Polynomials and divisibility tests operate on finite Q-lists and integer gcd/root bounds; irrationality is certified as absence of rational roots rather than construction of Dedekind cuts.
+- **Classical counterpart.** Irreducibility of degree-2 and degree-3 polynomials over Q[x] via absence of rational roots, the rational nth-root theorem (from Gauss's lemma), and the classic degree-4 counterexample x^4 - 4 = (x^2 - 2)(x^2 + 2) having no rational roots yet being reducible. Also audits the representation pitfall of list-based polynomials where trailing zeros inflate raw list length.
+- **Tags.** algebra, irreducibility, rational-root-test, polynomials, counterexample, 0-axioms
+- **Notes.** Счёт Qed совпадает со строкой STATUS в конце файла (33 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 39 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (39):**
+
+| name | kind | role |
+|---|---|---|
+| `poly_degree_any_four` | Lemma | демонстрация ловушки представления: всякий список длины 4 имеет poly_degree = 3 независимо от корней |
+| `degree3_list_with_rational_root` | Lemma | пример списка длины 4 (моном x^3) с poly_degree = 3 и рациональным корнем 0 |
+| `poly_degree_trailing_zero` | Lemma | пример: приписывание старшего нуля к x^2 - 2 меняет poly_degree с 2 на 3 без изменения функции |
+| `poly_mul` | Fixpoint | умножение многочленов над Q в списочном представлении коэффициентов |
+| `eval_poly_mul` | Lemma | гомоморфность вычисления значения многочлена: (p·q)(x) == p(x)·q(x) |
+| `length_poly_add` | Lemma | длина суммы списков коэффициентов равна максимуму длин слагаемых |
+| `length_poly_scale` | Lemma | сохранение длины списка коэффициентов при умножении на скаляр |
+| `length_poly_mul` | Lemma | формула длины произведения непустых списков коэффициентов: len p + len q - 1 |
+| `eval_Forall2` | Lemma | совпадение значений покоэффициентно равных (Forall2 Qeq) многочленов |
+| `lead_nz` | Definition | условие ненулевого старшего коэффициента списка ~ (last p 0 == 0) |
+| `reducible_Q` | Definition | определение приводимости многочлена над Q: разложение в произведение двух факторов степени >= 1 с lead_nz |
+| `irreducible_Q` | Definition | определение неприводимости многочлена над Q: lead_nz, степень >= 1 и отсутствие разложения reducible_Q |
+| `factor_degrees` | Lemma | аддитивность степеней deg p = deg f + deg g и мультипликативность значений при разложении p = f·g |
+| `linear_has_root` | Lemma | всякий многочлен первой степени b + a·x с a ≠ 0 имеет рациональный корень -b/a |
+| `one_nz` | Lemma | лемма невырожденности 1 ≠ 0 в Q |
+| `no_root_irreducible_deg23` | Theorem | ★ многочлен степени 2 или 3 с ненулевым старшим коэффициентом и без рациональных корней неприводим над Q |
+| `quadratic_irreducible_iff_no_root` | Theorem | ★ для квадратного трёхчлена неприводимость над Q равносильна отсутствию рациональных корней |
+| `cubic_irreducible_iff_no_root` | Theorem | ★ для кубического многочлена неприводимость над Q равносильна отсутствию рациональных корней |
+| `qpow` | Fixpoint | целая неотрицательная степень рационального числа |
+| `qpow_comp` | Lemma | согласованность возведения в степень qpow с равенством Qeq |
+| `frac_times_den` | Lemma | сокращение знаменателя дроби (p # d) при умножении на d |
+| `qpow_frac` | Lemma | формула n-й степени несократимой записи дроби через zpow |
+| `zpow_1` | Lemma | единица в любой натуральной степени zpow равна 1 |
+| `Q_nth_root_integer` | Theorem | ★ следствие теста рациональных корней: если r^(k+1) равно целому m, то r — целое число и m = z^(k+1) |
+| `no_int_square` | Lemma | целое число в интервалах (1, 4) и (4, 9) не является квадратом целого числа |
+| `sqrt2_from_test` | Theorem | вывод отсутствия рационального корня у r^2 = 2 из общего теста Q_nth_root_integer |
+| `sqrt3_from_test` | Theorem | вывод отсутствия рационального корня у r^2 = 3 из общего теста Q_nth_root_integer |
+| `sqrt5_from_test` | Theorem | вывод отсутствия рационального корня у r^2 = 5 из общего теста Q_nth_root_integer |
+| `cbrt2_from_test` | Theorem | вывод отсутствия рационального корня у r^3 = 2 из общего теста Q_nth_root_integer |
+| `cube_test_from_general` | Lemma | вывод прежнего кубического взаимно-простого теста из общей леммы Гаусса |
+| `sqrt2_poly_no_root` | Theorem | отсутствие рациональных корней у многочлена x^2 - 2 |
+| `cbrt2_poly_no_root` | Theorem | отсутствие рациональных корней у многочлена x^3 - 2 |
+| `sqrt2_poly_irreducible` | Theorem | ★ неприводимость многочлена x^2 - 2 степени 2 над Q |
+| `cbrt2_poly_irreducible` | Theorem | ★ неприводимость многочлена x^3 - 2 степени 3 над Q |
+| `golden_poly` | Definition | многочлен золотого сечения x^2 - x - 1 |
+| `golden_poly_at_x` | Lemma | тождество вычисления golden_poly в точке x |
+| `golden_poly_irreducible` | Theorem | ★ неприводимость многочлена золотого сечения x^2 - x - 1 над Q |
+| `quartic_no_root_but_reducible` | Theorem | ★ многочлен x^4 - 4 не имеет рациональных корней, но приводим над Q как (x^2 - 2)(x^2 + 2) |
+| `no_root_criterion_fails_at_degree_4` | Theorem | ★ опровержение корневого критерия неприводимости при степени 4 |
+
+**Key lemmas (deep):**
+
+- **`cubic_irreducible_iff_no_root`** - Доказывает для любого кубического многочлена [c0; c1; c2; c3] с ~ c3 == 0 двустороннюю равносильность настоящей неприводимости irreducible_Q и отсутствия рациональных корней: разложение степени 3 = deg f + deg g вынуждает один из множителей иметь степень 1 и корень -b/a. _(irreducibility, cubic-polynomial, Q-polynomials, 0-axioms)_
+- **`Q_nth_root_integer`** - Из общей леммы Гаусса RationalRootTest.gauss_coprime_power выводит единый критерий целочисленности корня k-й степени из целого числа m в Q, единообразно закрывая иррациональность √2, √3, √5 и ∛2 без отдельных ад-хок спусков по чётности. _(rational-root-test, gauss-lemma, irrationality, 0-axioms)_
+- **`no_root_criterion_fails_at_degree_4`** - Предъявляет явный многочлен четвёртой степени x^4 - 4 с lead_nz и без рациональных корней, распадающийся на квадратичные множители (x^2 - 2)(x^2 + 2), фиксируя точную границу применимости корневого признака неприводимости. _(counterexample, degree-4, boundary, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Честная формализация приводимости и неприводимости над Q[x] с явной защитой lead_nz от хвостовых нулей списочного представления, единым тестом корней n-й степени и границей на степени 4.
+> _Caveat:_ Все доказанные теоремы (корневой критерий неприводимости для степеней 2 и 3, целочисленность рациональных корней из целых чисел, контрпример x^4 - 4) — стандартная классическая алгебра. Общая факторизация Кронекера и критерий Эйзенштейна для степеней >= 4 находятся в KroneckerTowerQuintic.v и SturmClosureAlgebraic.v.
+
+---
+
+## #1952 - `src/algebra/NormTowerUnits.v` - score 4 (synthesis+observation)
+
+**Units of the 1-2-4-8 norm tower over Q, SO(2,Q) eigenvalue ElementZ gate, order-3 vs order-5 quaternion rotations, and octonion Moufang loop**
+
+- **Topic.** Unifies the unit spheres N(x)=1 across all four Hurwitz dimensions over Q: {+-1} in dim 1; abelian group SO(2,Q) ~= unit rung-2 pairs in dim 2, coupled with the 2x2 traceless symmetric matrix [[eps,del],[del,-eps]] whose rational eigenvalue existence is proved equivalent to ElementZ(4(eps^2+del^2)) (decidable on Z) and to rational circle normalization; non-abelian unit quaternion group in dim 4 with explicit order-3 rotation qhalf = (1/2,1/2,1/2,1/2) and impossibility of any order-5 rational quaternion rotation via the golden-ratio polynomial; and non-associative unit octonion Moufang loop in dim 8.
+- **Role.** Cross-chapter synthesis bridging Chapters VI/VIII/XI: connects TwoSquares.v, HurwitzTheorem.v, Quaternion.v, MenuMatrix.v, and Irrationality.ElementZ into a single ladder of norm-1 symmetries and rational-vs-role-limit gates.
+- **Counts.** Qed 62 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith ZArith Lia Lra; ToS: stdlib.TwoSquares stdlib.HurwitzTheorem stdlib.Quaternion stdlib.MenuMatrix stdlib.Irrationality algebra.IrreducibilityQ
+- **E/R/R.** _Elements:_ Rationals a in Q, 2x2 rational matrices Mat2 and circle pairs (x,y), rational quaternions H (including qhalf = (1/2,1/2,1/2,1/2)), and 8-coordinate rational octonions O8. _Roles:_ SO2Q / Hunit / Ounit as norm-preserving symmetry carriers at rungs 2, 4, 8; gap_matrix [[eps,del],[del,-eps]] as spectral probe whose rationality is gated by ElementZ; P5(a,\|v\|^2) as the 5-fold rotation obstruction. _Rules:_ Ladder of algebraic loss across 1-2-4-8: finite {+-1} -> infinite abelian group SO(2,Q) -> non-abelian group Hunit (admitting order-3 conjugation action but forbidding order 5 over Q because x^2=x+1 has no Q-root) -> non-associative Moufang loop Ounit. _P4:_ Whether a 2x2 integer interaction matrix [[eps,del],[del,-eps]] possesses an actual rational eigenvalue (Element) or only a role-limit quadratic surd is algorithmically decidable via gap_matrix_eigenvalue_decidable_Z; similarly, 5-fold spatial rotation is blocked over Q by the absence of the golden Element.
+- **Classical counterpart.** Hurwitz normed composition algebras in dimensions 1, 2, 4, 8 over Q (units {+-1}, rational circle group SO(2,Q), unit rational quaternions with crystallographic rotation orders vs forbidden order 5, and unit rational octonions forming a non-associative Moufang loop), together with the 2x2 traceless symmetric eigenvalue criterion det/discriminant squareness.
+- **Tags.** algebra, hurwitz-tower, SO2Q, quaternions, octonions, moufang-loop, ElementZ, golden-ratio, 0-axioms
+- **Notes.** Счёт Qed совпадает со строкой STATUS в конце файла (62 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 88 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (88):**
+
+| name | kind | role |
+|---|---|---|
+| `ntu_sq_nonneg` | Lemma | неотрицательность квадрата любого рационального числа |
+| `ntu_sq_pos` | Lemma | строгая положительность квадрата ненулевого рационального числа |
+| `unit_one_closed` | Lemma | замкнутость единичной сферы размерности 1 (a^2 = 1) относительно умножения |
+| `unit_one_is_pm1` | Lemma | единичные элементы одномерной нормы над Q исчерпываются ±1 |
+| `Mat2` | Record | запись рациональной матрицы 2×2 |
+| `Mat2_eq` | Definition | покоординатное рациональное равенство матриц 2×2 |
+| `Mat2_mul` | Definition | умножение рациональных матриц 2×2 |
+| `Mat2_id` | Definition | единичная матрица 2×2 |
+| `Mat2_transpose` | Definition | транспонирование матрицы 2×2 |
+| `Mat2_tr` | Definition | след рациональной матрицы 2×2 |
+| `Mat2_det` | Definition | определитель рациональной матрицы 2×2 |
+| `SO2Q` | Definition | предикат принадлежности матрицы группе собственных ортогональных поворотов SO(2, Q) |
+| `rot` | Definition | матрица плоского поворота [[x, -y], [y, x]] по паре (x, y) |
+| `unit2` | Definition | условие единичной двумерной нормы x^2 + y^2 == 1 |
+| `SO2Q_char` | Lemma | покоординатная характеризация матриц из SO(2, Q): a^2 + c^2 = 1, d = a, b = -c |
+| `SO2Q_iff_unit_of_rung2` | Theorem | ★ матрица лежит в SO(2, Q) тогда и только тогда, когда она есть rot(x, y) для единичного элемента этажа 2 |
+| `SO2Q_rot_iff` | Lemma | матрица rot z лежит в SO(2, Q) тогда и только тогда, когда z единичен |
+| `SO2Q_is_rot` | Corollary | всякая матрица из SO(2, Q) представляется матрицей поворота единичной пары |
+| `rot_mul` | Theorem | ★ изоморфизм умножения: произведение матриц поворота совпадает с композицией rcompose этажа 2 |
+| `Mat2_mul_assoc` | Lemma | ассоциативность умножения матриц 2×2 |
+| `Mat2_mul_id_l` | Lemma | нейтральность Mat2_id слева |
+| `Mat2_mul_id_r` | Lemma | нейтральность Mat2_id справа |
+| `SO2Q_mul_closed` | Theorem | замкнутость SO(2, Q) относительно умножения матриц |
+| `SO2Q_id` | Lemma | принадлежность единичной матрицы группе SO(2, Q) |
+| `SO2Q_transpose_inverse` | Theorem | обратимость матрицы из SO(2, Q) через транспонирование |
+| `SO2Q_commutative` | Theorem | коммутативность группы поворотов SO(2, Q) |
+| `SO2Q_group` | Theorem | ★ сводная теорема: SO(2, Q) образует коммутативную группу |
+| `rot_345_SO2Q` | Lemma | пифагорова точка (3/5, 4/5) задаёт матрицу из SO(2, Q) |
+| `Mat2_eigen` | Definition | определение рационального собственного значения матрицы 2×2 с ненулевым собственным вектором |
+| `eig_vec1` | Lemma | построение собственного вектора (b, lam - a) по корню характеристического многочлена при ненулевом слагаемом |
+| `eig_vec2` | Lemma | построение собственного вектора (lam - d, c) в вырожденном случае b = 0, lam = a |
+| `eigenvalue_iff_charpoly_root` | Theorem | ★ число lam есть собственное значение матрицы 2×2 тогда и только тогда, когда оно зануляет x^2 - tr(A)x + det(A) |
+| `gap_matrix` | Definition | бесследовая симметричная матрица зазора [[eps, del], [del, -eps]] |
+| `gap_matrix_tr_det` | Lemma | совпадение следа и определителя gap_matrix с функциями gap_tr и gap_det из MenuMatrix.v |
+| `gap_matrix_eigenvalue_iff` | Theorem | равносильность существования собственного значения gap_matrix предикату has_rat_eig |
+| `gap_disc_Z_bridge` | Lemma | мост между рациональным дискриминантом discQ и целочисленным gap_disc на целых параметрах |
+| `gap_eig_iff_elementZ` | Theorem | ★★ для целых (eps, del) рациональное собственное значение существует тогда и только тогда, когда выполнено ElementZ (4(eps^2 + del^2)) |
+| `gap_eig_decidable_Z` | Corollary | ★ алгоритмическая разрешимость has_rat_eig для целых параметров (eps, del) |
+| `gap_matrix_eigenvalue_decidable_Z` | Corollary | ★ алгоритмическая разрешимость существования рационального собственного значения у целочисленной матрицы [[eps, del], [del, -eps]] |
+| `gap_eig_iff_rational_circle_point` | Theorem | для ненулевых (eps, del) рациональное собственное значение равносильно нормируемости направления в рациональную точку окружности |
+| `gap_matrix_gate` | Theorem | ★ матричный критерий зазора: спектр [[eps, del], [del, -eps]] лежит в Q тогда и только тогда, когда (eps, del) кратно единичной паре из SO(2, Q) |
+| `qnorm4_is_Hnorm2` | Lemma | совпадение четырёхмерной нормы qnorm4 и кватернионной нормы Hnorm2 |
+| `Hunit` | Definition | предикат единичного рационального кватерниона Hnorm2 q == 1 |
+| `Hconj_mul_left` | Lemma | тождество Hconj a · a = (Hnorm2 a, 0, 0, 0) для кватернионов |
+| `unit_quaternions_form_group` | Theorem | ★ единичные рациональные кватернионы образуют некоммутативную группу с обратным Hconj |
+| `qhalf_sq` | Lemma | формула квадрата кватерниона Гурвица qhalf = (1/2, 1/2, 1/2, 1/2) |
+| `qhalf_pow6` | Lemma | шестая степень кватерниона qhalf равна 1 |
+| `qhalf_cube_not_one` | Lemma | куб кватерниона qhalf равен -1, а не 1 (сам кватернион имеет порядок 6, а не 3) |
+| `qhalf_action_formula` | Theorem | ★ сопряжение кватернионом qhalf циклически переставляет мнимые координаты (w, x, y, z) ↦ (w, z, x, y) |
+| `conjugate_action_Heq` | Lemma | согласованность действия сопряжением conjugate_action с равенством Heq |
+| `qhalf_action_not_id` | Lemma | действие сопряжением кватернионом qhalf нетривиально (сдвигает qi) |
+| `qhalf_action_order3_all` | Theorem | троекратное сопряжение кватернионом qhalf тождественно на всём H |
+| `qhalf_rotation_has_order_3` | Theorem | ★ единичный рациональный кватернион qhalf задаёт пространственный поворот точного порядка 3 |
+| `Hpow5` | Definition | пятая степень рационального кватерниона |
+| `P5` | Definition | однородный многочлен 5a^4 - 10a^2·n + n^2 векторной части пятой степени кватерниона |
+| `pow5_vector_part` | Lemma | разложение мнимой части q^5 в произведение P5(a, \|v\|^2) на векторную часть v |
+| `P5_zero_gives_golden` | Lemma | нуль формы P5(a, n) при n > 0 доставляет рациональный корень золотого уравнения g^2 = g + 1 |
+| `order5_quaternion_forces_golden` | Theorem | нескалярный кватернион с вещественной пятой степенью вынуждал бы рациональное золотое сечение |
+| `no_rational_quaternion_of_order5` | Theorem | ★★ запрет порядка 5: если q^5 скалярен у рационального кватерниона q, то и сам q скалярен (поворот тождествен) |
+| `pow5_scalar_part` | Lemma | явная формула скалярной части пятой степени кватерниона |
+| `q_pow5_one` | Lemma | единственность рационального корня уравнения a^5 == 1 (только a == 1) |
+| `rational_quaternion_pow5_one` | Theorem | ★ среди рациональных кватернионов нет элементов порядка 5: q^5 = 1 влечёт q = 1 |
+| `O8` | Record | запись восьмикоординатного рационального октониона |
+| `Oeq` | Definition | покоординатное рациональное равенство октонионов |
+| `Omul` | Definition | билинейное умножение октонионов по восьми квадратичным формам теоремы Дегена — Грейвса |
+| `Onorm` | Definition | евклидова норма суммы восьми квадратов на O8 |
+| `Oconj` | Definition | сопряжение октониона (обращение знаков семи мнимых координат) |
+| `Oscale` | Definition | умножение октониона на рациональный скаляр |
+| `Oone` | Definition | единичный октонион (1, 0, ..., 0) |
+| `oe2` | Definition | базисный мнимый октонион e_2 |
+| `oe3` | Definition | базисный мнимый октонион e_3 |
+| `oe5` | Definition | базисный мнимый октонион e_5 |
+| `Ounit` | Definition | предикат единичного рационального октониона Onorm a == 1 |
+| `Onorm_mult` | Theorem | мультипликативность восьмимерной нормы Onorm(a·b) = Onorm(a)·Onorm(b) |
+| `Omul_one_l` | Lemma | нейтральность единичного октониона слева |
+| `Omul_one_r` | Lemma | нейтральность единичного октониона справа |
+| `oe_units` | Lemma | единичность базисных мнимых октонионов oe2, oe3, oe5 |
+| `octonion_not_associative` | Theorem | ★ неассоциативность единичных октонионов: (oe2 · oe3) · oe5 ≠ oe2 · (oe3 · oe5) |
+| `Oconj_cancel_l` | Theorem | левое сокращение с сопряжённым октонионом conj(a)·(a·b) = N(a)·b |
+| `Oconj_cancel_r` | Theorem | правое сокращение с сопряжённым октонионом (b·a)·conj(a) = N(a)·b |
+| `O_alt_l` | Theorem | левая альтернативность умножения октонионов (a·a)·b = a·(a·b) |
+| `O_alt_r` | Theorem | правая альтернативность умножения октонионов (b·a)·a = b·(a·a) |
+| `O_moufang` | Theorem | ★ тождество Муфанг z·(x·(z·y)) = ((z·x)·z)·y на рациональных октонионах |
+| `Onorm_conj` | Lemma | сохранение нормы октониона при сопряжении |
+| `Oscale_unit` | Lemma | умножение на норму единичного октониона не меняет элемент |
+| `unit_octonions_moufang_loop` | Theorem | ★ единичные рациональные октонионы образуют неассоциативную петлю Муфанг с двусторонним обратным Oconj |
+| `qi_qj_units` | Lemma | единичность кватернионных образующих qi и qj (свидетели некоммутативности на этаже 4) |
+| `norm_tower_units_ladder` | Theorem | ★★ сводная лестница единиц башни норм 1-2-4-8: {±1}, абелева SO(2,Q), неабелева группа Hunit и неассоциативная петля Муфанг Ounit |
+
+**Key lemmas (deep):**
+
+- **`gap_eig_iff_elementZ`** - Связывает спектральную задачу бесследовой симметричной матрицы 2×2 с онтологическим предикатом ElementZ из Irrationality.v: для целых (eps, del) рациональное собственное значение существует тогда и только тогда, когда 4(eps^2 + del^2) есть точный квадрат (ElementZ), что немедленно даёт разрешающую процедуру gap_matrix_eigenvalue_decidable_Z. _(eigenvalues, ElementZ, role-limit-gate, decidability, 0-axioms)_
+- **`no_rational_quaternion_of_order5`** - Вычисляет векторную часть пятой степени кватерниона q^5 как P5(a, \|v\|^2)·v, где P5(a, n) = 5a^4 - 10a^2·n + n^2, и показывает, что нетривиальный поворот порядка, делящего 5, доставил бы рациональный корень многочлена золотого сечения x^2 - x - 1, противоречащий golden_poly_irreducible. _(quaternions, crystallographic-restriction, golden-ratio, order-5-impossibility, 0-axioms)_
+- **`unit_octonions_moufang_loop`** - Доказывает на восьмикоординатных рациональных октонионах замкнутость единичной сферы Onorm = 1, двустороннее сокращение с сопряжённым Oconj, левую и правую альтернативность, тождество Муфанг O_moufang и неассоциативность на тройке (oe2, oe3, oe5). _(octonions, moufang-loop, non-associative, hurwitz-1-2-4-8, 0-axioms)_
+- **`norm_tower_units_ladder`** - Сводит все четыре этажа композиционных норм 1, 2, 4, 8 над Q в единую теорему ступенчатой потери свойств единичной сферы: конечная группа {±1} -> бесконечная коммутативная группа SO(2, Q) -> некоммутативная группа единичных кватернионов -> неассоциативная петля Муфанг единичных октонионов. _(hurwitz-ladder, norm-units, SO2Q, synthesis, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Единый безаксиомный синтез лестницы единиц норм 1–2–4–8 над Q (от {±1} и SO(2,Q) до кватернионных поворотов и петли Муфанг октонионов) и точного критерия рациональности спектра матрицы зазора 2×2 через разрешимый предикат ElementZ.
+> _Caveat:_ Отдельные математические составляющие классические: башня Кэли — Диксона / Гурвица 1–2–4–8, теорема Муфанг для луп октонионов и кристаллографическое ограничение на конечные порядки рациональных кватернионных вращений (допустимы порядки 1, 2, 3, 4, 6, но не 5, так как cos(2π/5) иррационален). Полная классификация всех конечных подгрупп единичных рациональных кватернионов в файле не ставится целью.
+
+---
+
+## #1953 - `src/algebra/PermutationGroups.v` - score 2 (methods)
+
+**Exhaustive S3, decidability-free non-solvability engine, and constructive A5 / S5 perfection and non-solvability**
+
+- **Topic.** Certifies that GaloisGroup.v's six maps on {1,2,3} exhaust all permutations and are closed under composition; strengthens SolvableGroup.v by proving Perfect G -> NonAbelianFull G -> ~ Solvable G without decidable equality and exhibiting the trivial-group counterexample when NonAbelianFull is dropped; constructs S5 (120 elements) and A5 (60 elements) as genuine GroupStr instances via sig-types on 5-tuples, and proves by reflection + group engine that [A5,A5]=A5, [S5,S5]=A5, ~Solvable A5, and ~Solvable S5.
+- **Role.** Concrete group-theoretic engine for Chapter XI (Abel-Ruffini), directly reused by QuinticUnsolvable.v and KroneckerTowerQuintic.v to certify non-solvability of transitive subgroups generated by a 5-cycle and a transposition.
+- **Counts.** Qed 49 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Arith PeanoNat Lia Bool Logic.Eqdep_dec; ToS: algebra.GaloisGroup algebra.SolvableGroup
+- **E/R/R.** _Elements:_ 6 permutations of {1,2,3} in s3_all; 5-point set Pt5 = {f0..f4}, 5-tuples Perm5, sig-types gT S5 (120 perms) and gT A5 (60 even perms), and formal derived subgroup derivedS H. _Roles:_ isperm and evenperm as decidable membership guards; derivedS as universal intersection of commutator-containing subgroups; A5sub as the stalling floor of S5's derived series. _Rules:_ Every element of A5 is a single commutator [a,b] in A5 (A5_all_commutators), hence [A5,A5]=A5; [S5,S5]=A5; derived_perfect_not_solvable blocks any abelian tower from reaching {id}. _P4:_ Group orders 6, 60, 120 and commutator perfection of A5 are decided by finite boolean exhaustion over Pt5^5 (vm_compute), while Eqdep_dec.UIP_dec on bool gives proof-irrelevant sig-type equality with 0 axioms.
+- **Classical counterpart.** Symmetric and alternating groups S_3 (\|S_3\|=6) and A_5 < S_5 (\|S_5\|=120, \|A_5\|=60), perfection [A_5, A_5] = A_5, derived subgroup [S_5, S_5] = A_5, and non-solvability of A_5 and S_5 (the group-theoretic half of Abel-Ruffini). Removes the unused decidable-equality assumption from SolvableGroup.v's abstract obstruction theorem.
+- **Tags.** algebra, permutation-groups, S3, A5, S5, solvable-groups, abel-ruffini, reflection, 0-axioms
+- **Notes.** В файле 49 Qed и 4 прозрачных определения Defined (derivedS, unitGroup, PG, A5sub); строка STATUS в конце файла указывает 49 Qed, 0 Admitted, 0 axioms (локальные Hypothesis внутри Section выгружены в обычные импликации). По pa-all.tsv все 85 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (85):**
+
+| name | kind | role |
+|---|---|---|
+| `s3_all` | Definition | список шести именованных перестановок трёх точек из GaloisGroup.v |
+| `s3_image` | Definition | тройка образов (p 1, p 2, p 3) перестановки p |
+| `s3_images` | Lemma | явный список шести троек образов для элементов s3_all |
+| `s3_six_distinct` | Lemma | попарная различность шести расстановок списка s3_all (NoDup) |
+| `s3_arrangements_complete` | Lemma | полнота списка s3_all: всякая биекция на {1, 2, 3} даёт одну из шести троек |
+| `s3_closed` | Theorem | замкнутость шестиэлементного набора s3_all относительно композиции во всех точках nat |
+| `s3_order_is_length` | Lemma | совпадение константы s3_order = 6 с длиной списка s3_all |
+| `comm_closed` | Lemma | всякая подгруппа H содержит коммутаторы своих элементов |
+| `derivedS` | Definition | производная подгруппа [H, H] как пересечение всех подгрупп, содержащих коммутаторы из H (Defined) |
+| `derived_exists` | Theorem | существование производной подгруппы IsDerived G H (derivedS H) у всякой подгруппы |
+| `perfect_nonabelian_not_solvable_nodec` | Theorem | ★ совершенная неабелева группа неразрешима — без посылки разрешимости равенства в группе |
+| `derived_perfect_not_solvable` | Theorem | ★ если производная подгруппа D = [H, H] совершенна и нетривиальна, то H неразрешима (~ SolvableFrom G H) |
+| `unitGroup` | Definition | одноэлементная группа на типе unit (Defined) |
+| `unit_perfect` | Lemma | совершенность тривиальной одноэлементной группы |
+| `unit_solvable` | Lemma | разрешимость тривиальной одноэлементной группы |
+| `perfect_and_solvable_exists` | Theorem | существование совершенной и одновременно разрешимой группы (необходимость условия неабелевости) |
+| `Pt5` | Inductive | индуктивный тип пяти точек {f0, f1, f2, f3, f4} |
+| `eqF` | Definition | булево равенство точек типа Pt5 |
+| `eqF_true` | Lemma | корректность булева равенства eqF: eqF a b = true влечёт a = b |
+| `eqF_refl` | Lemma | рефлексивность булева равенства eqF |
+| `Perm5` | Record | запись пятёрки образов отображения Pt5 -> Pt5 |
+| `eqP` | Definition | булево покоординатное равенство пятёрок Perm5 |
+| `eqP_true` | Lemma | корректность булева равенства eqP: eqP p q = true влечёт p = q |
+| `eqP_refl` | Lemma | рефлексивность булева равенства eqP |
+| `ap` | Definition | применение пятёрки Perm5 к точке из Pt5 |
+| `cmp` | Definition | композиция пятёрок Perm5 |
+| `idP` | Definition | тождественная пятёрка (f0, f1, f2, f3, f4) |
+| `pre` | Definition | поиск прообраза точки j в пятёрке p |
+| `invP` | Definition | обратная пятёрка образов для перестановки из Perm5 |
+| `commP` | Definition | коммутатор a · b · a^{-1} · b^{-1} двух пятёрок Perm5 |
+| `ap_cmp` | Lemma | согласованность применения ap с композицией cmp |
+| `ap_id` | Lemma | тождественность применения idP на точках Pt5 |
+| `cmp_assoc` | Lemma | ассоциативность композиции cmp на Perm5 |
+| `cmp_id_l` | Lemma | нейтральность idP слева при композиции cmp |
+| `cmp_id_r` | Lemma | нейтральность idP справа при композиции cmp |
+| `isperm` | Definition | булев тест биективности пятёрки Perm5 (попарная различность пяти образов) |
+| `nF` | Definition | номер точки Pt5 в диапазоне 0..4 |
+| `gtF` | Definition | булево сравнение номеров точек для счёта инверсий |
+| `oddp` | Definition | булева чётность числа инверсий пятёрки Perm5 (через сложение по модулю 2) |
+| `evenperm` | Definition | булев тест чётной перестановки (isperm и чётное число инверсий) |
+| `allF` | Definition | список всех пяти точек типа Pt5 |
+| `allP` | Definition | полный список всех 5^5 = 3125 пятёрок типа Perm5 |
+| `In_allF` | Lemma | всякая точка Pt5 входит в список allF |
+| `In_allP` | Lemma | всякая пятёрка Perm5 входит в список allP |
+| `nodup_b` | Fixpoint | булева проверка отсутствия повторов в списке элементов Perm5 |
+| `nodup_b_NoDup` | Lemma | корректность булевой проверки nodup_b => NoDup |
+| `okl` | Definition | подсписок пятёрок из allP, удовлетворяющих булеву фильтру ok |
+| `ok_in` | Lemma | всякая пятёрка с ok p = true входит в отфильтрованный список okl |
+| `in_ok` | Lemma | всякий элемент списка okl удовлетворяет ok p = true |
+| `ok_cmp` | Lemma | замкнутость фильтра ok относительно композиции по проверенному на okl свойству |
+| `inv_facts` | Lemma | замкнутость фильтра ok относительно invP и двустороннее сокращение обратного |
+| `PermT` | Definition | сигма-тип элементов {p : Perm5 \| ok p = true} |
+| `PermT_ext` | Lemma | экстенсиональность равенства в PermT по первой проекции (через UIP_dec для bool) |
+| `Top` | Definition | умножение в подгруппе PermT |
+| `Tid` | Definition | единица в подгруппе PermT |
+| `Tinv` | Definition | обратный элемент в подгруппе PermT |
+| `PG` | Definition | общая конструкция структуры GroupStr на конечном булевом подмножестве PermT (Defined) |
+| `S5_cl` | Lemma | булева проверка замкнутости всех 120 перестановок S5 относительно композиции |
+| `S5_inv` | Lemma | булева проверка замкнутости и обратимости всех 120 перестановок S5 |
+| `S5` | Definition | симметрическая группа S5 как экземпляр GroupStr |
+| `A5_cl` | Lemma | булева проверка замкнутости всех 60 чётных перестановок A5 относительно композиции |
+| `A5_inv` | Lemma | булева проверка замкнутости и обратимости всех 60 чётных перестановок A5 |
+| `A5` | Definition | знакопеременная группа A5 как экземпляр GroupStr |
+| `S5_has_120_elements` | Theorem | ★ в группе S5 ровно 120 попарно различных перестановок |
+| `A5_has_60_elements` | Theorem | ★ в группе A5 ровно 60 попарно различных чётных перестановок |
+| `A5_all_commutators` | Lemma | булева проверка: каждый из 60 элементов A5 равен коммутатору двух элементов A5 |
+| `even_is_commutator` | Lemma | всякая чётная перестановка пяти точек представима как коммутатор двух чётных перестановок |
+| `A5_perfect` | Theorem | ★ совершенность знакопеременной группы A5: [A5, A5] = A5 |
+| `c012` | Definition | тройной цикл (0 1 2) в Perm5 |
+| `c013` | Definition | тройной цикл (0 1 3) в Perm5 |
+| `t01` | Definition | транспозиция (0 1) в Perm5 |
+| `mkA` | Definition | упаковка пятёрки с доказательством чётности в элемент gT A5 |
+| `mkS` | Definition | упаковка пятёрки с доказательством перестановочности в элемент gT S5 |
+| `A5_nonabelian` | Theorem | неабелевость группы A5 на некоммутирующих тройных циклах (0 1 2) и (0 1 3) |
+| `A5_not_solvable` | Theorem | ★ неразрешимость знакопеременной группы A5 (~ Solvable A5) |
+| `evenperm_isperm` | Lemma | всякая чётная перестановка является перестановкой |
+| `A5sub` | Definition | знакопеременная группа A5 как подгруппа SubGrp внутри S5 (Defined) |
+| `S5_comm_even` | Lemma | булева проверка чётности коммутатора любых двух перестановок из S5 |
+| `lift_comm` | Lemma | всякая подгруппа S5, содержащая коммутаторы A5, содержит всю подгруппу A5sub |
+| `A5sub_perfect` | Theorem | совершенность A5sub как подгруппы внутри S5: [A5sub, A5sub] = A5sub |
+| `S5_derived_is_A5` | Theorem | ★ производная подгруппа всей группы S5 в точности равна A5sub |
+| `A5sub_nontrivial` | Lemma | нетривиальность подгруппы A5sub в S5 (содержит цикл c012 ≠ id) |
+| `S5_not_solvable` | Theorem | ★★ неразрешимость симметрической группы S5 (~ Solvable S5) |
+| `S5_not_perfect` | Theorem | группа S5 не совершенна (транспозиция t01 не лежит в её производной подгруппе A5) |
+| `quintic_group_engine` | Theorem | ★ сводная теорема группового ядра Абеля — Руффини для A5 и S5 |
+
+**Key lemmas (deep):**
+
+- **`perfect_nonabelian_not_solvable_nodec`** - Усиливает абстрактную теорему SolvableGroup.perfect_nonabelian_not_solvable, полностью снимая лишнюю посылку разрешимости равенства в группе G; необходимость посылки NonAbelianFull отдельно удостоверена контрпримером perfect_and_solvable_exists на одноэлементной группе. _(solvable-groups, perfect-groups, premise-audit, 0-axioms)_
+- **`A5_perfect`** - Через конечную булеву проверку A5_all_commutators доказывает, что каждый из 60 элементов знакопеременной группы A5 уже является одиночным коммутатором двух элементов из A5, откуда A5 совпадает со своей производной подгруппой. _(A5, commutator-subgroup, reflection, 0-axioms)_
+- **`S5_not_solvable`** - Устанавливает S5_derived_is_A5 ([S5, S5] = A5sub) и применяет шаг derived_perfect_not_solvable к совершенной нетривиальной подгруппе A5sub, получая ~ Solvable S5 за 0 аксиом. _(S5, abel-ruffini, non-solvable, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конструктивное построение S5 (120 элементов) и A5 (60 элементов) как настоящих групп с вычислительным доказательством [A5, A5] = A5, [S5, S5] = A5 и снятием посылки разрешимости равенства в абстрактном критерии неразрешимости.
+> _Caveat:_ Неразрешимость A_5 и S_5 и совпадение [S_5, S_5] = A_5 — классическая теория групп. Модуль закрывает чисто групповую половину теоремы Абеля — Руффини на конечном типе из 5 точек.
+
+---
+
+## #1954 - `src/algebra/PrimeField.v` - score 2 (methods)
+
+**Parametric prime field F_p for every prime p, Fermat inverse a^(p-2), and multiplicative order dividing p-1**
+
+- **Topic.** Constructs F_p for arbitrary prime p (modular_arithmetic.is_prime p) in two dual presentations: as a setoid RingField.Field on nat with equality cong p and inverse a^(p-2) (Fp_field), and on canonical residues 0..p-1 with fp_add, fp_mul (Fp_residues_field). Proves absence of zero divisors, exact residue class representatives, existence and uniqueness of multiplicative order is_order p a k for p ∤ a, divisibility k | (p-1), and instantiates F5, F7 with cyclic unit groups.
+- **Role.** General prime-characteristic field rung for Chapter XI: places F_p into the exact same RingField.Field record as Q and its algebraic extensions, while upgrading FiniteFieldFp.v from p=5,7 tables to all primes.
+- **Counts.** Qed 59 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith PeanoNat Lia; ToS: stdlib.GroupTheory stdlib.RingField numbertheory.ModularArithmetic algebra.FiniteFieldFp
+- **E/R/R.** _Elements:_ Natural numbers under modular congruence cong p a b (a mod p = b mod p), canonical residues 0..p-1, and exponents k in is_order p a k. _Roles:_ a^(p-2) as uniform constructive multiplicative inverse across all primes; least_pos_witness as L5 minimal-period extractor for multiplicative order. _Rules:_ Fermat congruence a^(p-1) = 1 (mod p) => a * a^(p-2) = 1 (mod p); Euclidean division of p-1 by the minimal period k forces k \| (p-1). _P4:_ Each F_p has finitely many residue classes 0..p-1 (Fp_exactly_p_classes), and multiplicative orders are bounded witnesses in 1..p-1 extracted by decidable search.
+- **Classical counterpart.** Finite prime field F_p = Z / pZ for every prime p >= 2, Fermat's little theorem inverse a^(-1) = a^(p-2) mod p, and Lagrange's divisibility ord_p(a) \| (p - 1) in the multiplicative group F_p^*. Unifies FiniteFieldFp.v's hard-coded tables for p=5,7 into a single parametric Field instance over all primes.
+- **Tags.** algebra, numbertheory, prime-field, fermat-little-theorem, multiplicative-order, finite-fields, 0-axioms
+- **Notes.** Счёт Qed совпадает с шапкой файла (59 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 67 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (67):**
+
+| name | kind | role |
+|---|---|---|
+| `cong` | Definition | сравнимость натуральных чисел по модулю p: a mod p = b mod p |
+| `cong_refl` | Lemma | рефлексивность сравнимости cong p |
+| `cong_sym` | Lemma | симметричность сравнимости cong p |
+| `cong_trans` | Lemma | транзитивность сравнимости cong p |
+| `cong_add` | Lemma | совместимость сложения со сравнимостью по модулю p |
+| `cong_mul` | Lemma | совместимость умножения со сравнимостью по модулю p |
+| `cong_pow` | Lemma | совместимость возведения в степень со сравнимостью по модулю p |
+| `fp_opp` | Definition | противоположный представитель p - (a mod p) по модулю p |
+| `cong_opp` | Lemma | совместимость операции fp_opp со сравнимостью по модулю p |
+| `fp_opp_l` | Lemma | сравнимость суммы fp_opp p a + a с нулём по модулю p >= 1 |
+| `fpc_add_assoc` | Lemma | ассоциативность сложения по модулю p |
+| `fpc_add_0_l` | Lemma | нейтральность нуля слева по модулю p |
+| `fpc_add_comm` | Lemma | коммутативность сложения по модулю p |
+| `fpc_mul_assoc` | Lemma | ассоциативность умножения по модулю p |
+| `fpc_mul_comm` | Lemma | коммутативность умножения по модулю p |
+| `fpc_mul_1_l` | Lemma | нейтральность единицы слева при умножении по модулю p |
+| `fpc_distr` | Lemma | дистрибутивность умножения относительно сложения по модулю p |
+| `prime_ge_1` | Lemma | всякое простое число p удовлетворяет 1 <= p |
+| `not_cong0_not_divides` | Lemma | несравнимость с нулём по модулю p влечёт неделимость на p |
+| `Fp_fermat` | Theorem | малая теорема Ферма в записи сравнимости: a^(p-1) ≡ 1 (mod p) при простом p и a ≢ 0 |
+| `fp_inv_r` | Theorem | ★ формула обратного класса по модулю простого p: a · a^(p-2) ≡ 1 (mod p) |
+| `Fp_group` | Definition | аддитивная группа классов вычетов Z/pZ как экземпляр Group |
+| `Fp_ring` | Definition | коммутативное кольцо классов вычетов Z/pZ при p >= 1 как экземпляр Ring |
+| `Fp_field` | Definition | ★ простое поле F_p при произвольном простом p как экземпляр записи Field |
+| `Fp_field_data` | Lemma | раскрытие компонент записи Fp_field (носитель nat, равенство cong p, обратный a^(p-2)) |
+| `Fp_nontrivial` | Theorem | нетривиальность простого поля F_p: 0 ≢ 1 (mod p) |
+| `Fp_no_zero_divisors` | Theorem | отсутствие делителей нуля по простому модулю p |
+| `Fp_exactly_p_classes` | Theorem | ★ всякое натуральное число сравнимо по модулю p >= 1 ровно с одним каноническим вычетом 0..p-1 |
+| `Fp_residues_distinct` | Theorem | попарная несравнимость различных канонических вычетов из 0..p-1 |
+| `fp_add_class` | Lemma | согласованность операции на вычетах fp_add с обычным сложением по модулю p |
+| `fp_mul_class` | Lemma | согласованность операции на вычетах fp_mul с обычным умножением по модулю p |
+| `fp_add_comm` | Lemma | коммутативность сложения вычетов fp_add |
+| `fp_mul_comm` | Lemma | коммутативность умножения вычетов fp_mul |
+| `fp_add_assoc` | Lemma | ассоциативность сложения вычетов fp_add |
+| `fp_mul_assoc` | Lemma | ассоциативность умножения вычетов fp_mul |
+| `fp_distr` | Lemma | дистрибутивность умножения вычетов fp_mul относительно fp_add |
+| `fp_add_0` | Lemma | нейтральность нуля слева для вычетов a < p |
+| `fp_mul_1` | Lemma | нейтральность единицы слева для вычетов a < p |
+| `fp_add_opp` | Lemma | противоположный вычет (p - a) mod p аннулирует a < p относительно fp_add |
+| `zero_no_inverse_general` | Theorem | отсутствие мультипликативного обратного у нуля при всяком модуле p >= 2 |
+| `residue_not_divisible` | Lemma | ненулевой канонический вычет 1 <= a <= p - 1 не делится на p |
+| `Fp_has_inverses` | Theorem | формула (a^(p-2)) mod p удовлетворяет предикату обратимости вычетов has_inverses p |
+| `Fp_inverse_in_range` | Theorem | обратный вычет (a^(p-2)) mod p сам лежит в диапазоне 1..p-1 |
+| `Fp_residues_field` | Theorem | ★ сводная теорема полевых аксиом на канонических вычетах 0..p-1 для любого простого p |
+| `is_order` | Definition | определение мультипликативного порядка элемента a по модулю p как наименьшего k >= 1 с a^k mod p = 1 |
+| `pow_mul_mod_one` | Lemma | возведение сравнения a^k mod p = 1 в кратную степень k·q |
+| `order_divides_exponent` | Theorem | всякий показатель n с a^n mod p = 1 делится на мультипликативный порядок k |
+| `order_pow_one_iff` | Theorem | ★ двусторонний критерий: a^n mod p = 1 тогда и только тогда, когда порядок k делит n |
+| `order_divides_p_minus_1` | Theorem | ★ мультипликативный порядок не делящегося на простое p числа делит p - 1 |
+| `order_unique` | Lemma | единственность мультипликативного порядка элемента по модулю p |
+| `least_pos_witness` | Lemma | извлечение наименьшего положительного свидетеля разрешимого свойства на отрезке 1..m |
+| `order_exists_and_divides` | Theorem | ★ у всякого числа, не кратного простому p, существует мультипликативный порядок, делящий p - 1 |
+| `residue_order_divides` | Corollary | следствие о существовании и делимости порядка на p - 1 для каждого вычета 1 <= a <= p - 1 |
+| `prime_5` | Lemma | доказательство простоты числа 5 |
+| `prime_7` | Lemma | доказательство простоты числа 7 |
+| `F5` | Definition | поле F_5 как частный экземпляр общего конструктора Fp_field |
+| `F7` | Definition | поле F_7 как частный экземпляр общего конструктора Fp_field |
+| `general_inverse_is_inv5` | Lemma | совпадение общей формулы a^(5-2) mod 5 с таблицей inv5 на 1..4 |
+| `general_inverse_is_inv7` | Lemma | совпадение общей формулы a^(7-2) mod 7 с таблицей inv7 на 1..6 |
+| `zero_no_inverse_F5` | Theorem | частный случай необратимости нуля в F_5 |
+| `F5_orders` | Theorem | таблица точных мультипликативных порядков элементов 1..4 в F_5^* (1, 4, 4, 2) |
+| `F7_orders` | Theorem | таблица точных мультипликативных порядков элементов 1..6 в F_7^* (1, 3, 6, 3, 6, 2) |
+| `F5_orders_divide` | Corollary | делимость порядков всех ненулевых вычетов F_5 на 4 |
+| `F7_orders_divide` | Corollary | делимость порядков всех ненулевых вычетов F_7 на 6 |
+| `F5_units_cyclic` | Theorem | цикличность мультипликативной группы F_5^* с первообразным корнем 2 |
+| `F7_units_cyclic` | Theorem | цикличность мультипликативной группы F_7^* с первообразным корнем 3 |
+| `prime_field_synthesis` | Theorem | ★ сводная теорема о поле F_p: обратимость через a^(p-2), отсутствие делителей нуля, p классов и делимость порядков на p - 1 |
+
+**Key lemmas (deep):**
+
+- **`Fp_field`** - Упаковывает при произвольном простом p (is_prime p) натуральные числа со сравнимостью cong p и явным обратным a^(p-2) из малой теоремы Ферма в ту же запись RingField.Field, в которой живут Q и его алгебраические расширения. _(prime-field, fermat-little-theorem, setoid-field, 0-axioms)_
+- **`order_exists_and_divides`** - Соединяет малую теорему Ферма a^(p-1) mod p = 1 с конструктивным извлечением наименьшего положительного периода least_pos_witness и делением с остатком p - 1 на k, доказывая существование, единственность и делимость ord_p(a) \| (p - 1) для всех p и a с ~ divides p a. _(multiplicative-order, lagrange-divisibility, L5-minimal-witness, 0-axioms)_
+- **`Fp_residues_field`** - Даёт второе, чисто вычислительное представление простого поля F_p непосредственно на канонических остатках 0..p-1 с лейбницевским равенством nat и операциями fp_add, fp_mul. _(canonical-residues, finite-field, computable-arithmetic, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Единая параметрическая конструкция простого поля F_p для всех простых p сразу в двух представлениях (сетоидная запись RingField.Field и канонические остатки 0..p-1) с конструктивным выводом существования порядка и его делимости на p - 1.
+> _Caveat:_ Поле вычетов Z/pZ, обращение через a^(p-2) по малой теореме Ферма и делимость мультипликативного порядка на p - 1 — базовые классические результаты теории чисел и алгебры. Общая теорема о цикличности F_p^* для произвольного простого p здесь доказана только для конкретных p = 5 и p = 7 (F5_units_cyclic, F7_units_cyclic).
+
+---
+
+## #1955 - `src/algebra/QuadraticExtension.v` - score 2 (methods)
+
+**Decidability-free quadratic extension functor QuadExt F d Hd over any Field and two-story basis**
+
+- **Topic.** Builds the quadratic extension QuadExt F d Hd : Field on pairs K * K over an arbitrary RingField.Field F and non-square d (fld_nonsquare F d), without assuming decidable equality on F. Derives additive commutativity of any Field from ring distributivity, proves norm non-vanishing in constructive negated form (~ qx_eq z 0 -> ~ qx_norm z =f 0), establishes conjugation automorphism, basis {1, qx_root}, and iterates the functor once to obtain tower2_top with 4-element basis {1, sqrt(d), sqrt(e), sqrt(d)sqrt(e)}.
+- **Role.** Load-bearing algebraic functor reused across QuadraticFieldsQ.v, FieldQ23.v, QuadraticTower.v, RadicalTower.v, and SturmClosureAlgebraic.v.
+- **Counts.** Qed 43 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Ring Setoid Morphisms; ToS: stdlib.GroupTheory stdlib.RingField
+- **E/R/R.** _Elements:_ Base field F : Field with carrier K, non-square parameter d : K, pairs (a, b) : K * K, norm qx_norm, conjugate qx_conj, and two-story elements ((a,b),(c,k)) in tower2_top. _Roles:_ fld_nonsquare F d as the exact irreducibility guard; qx_conj as base-fixing involution; QuadExt as endofunctor on Field enabling arbitrary iteration. _Rules:_ z * conj(z) = N(z) = a^2 - d*b^2; ~ (a=0 /\ b=0) with fld_nonsquare d implies ~ (N(z) = 0) constructively without case-splitting on b =? 0; iterating QuadExt multiplies basis size 2 * 2 = 4. _P4:_ Adjoining sqrt(d) is a uniform pair-rule functor on Field->Field requiring neither field completion nor excluded middle / equality decidability on the base field.
+- **Classical counterpart.** Quadratic field extension F(sqrt(d)) ~= F[x]/(x^2 - d) over an arbitrary field F when d is not a square in F, together with norm N(a + b*sqrt(d)) = a^2 - d*b^2, Galois conjugation, degree-2 basis {1, sqrt(d)}, and iterated biquadratic extension F(sqrt(d))(sqrt(e)) of degree 4. Notably proved over RingField.Field without assuming decidable equality on F.
+- **Tags.** algebra, quadratic-extension, field-functor, constructive-algebra, no-decidable-eq, 0-axioms
+- **Notes.** Счёт Qed совпадает с шапкой файла (43 Qed, 0 Admitted, 0 axioms; локальные Hypothesis Hd и He внутри Section выгружены в явные аргументы). По pa-all.tsv все 74 объявления Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (74):**
+
+| name | kind | role |
+|---|---|---|
+| `fld_sub` | Definition | вычитание x + (-y) в произвольном поле записи Field |
+| `fld_nonsquare` | Definition | условие неквадратности элемента d в поле F: ни для какого r не выполнено r·r =f d |
+| `fld_sth` | Lemma | эквивалентность сетоидного равенства fld_eq произвольного поля F |
+| `fld_ext` | Lemma | морфизм операций сложения, умножения и противоположного относительно fld_eq (ring_eq_ext) |
+| `fld_eq_equiv` | Instance | локальный экземпляр Equivalence для равенства в базовом поле F |
+| `fld_add_proper` | Instance | локальный экземпляр Proper для сложения в базовом поле F |
+| `fld_mul_proper` | Instance | локальный экземпляр Proper для умножения в базовом поле F |
+| `fld_opp_proper` | Instance | локальный экземпляр Proper для противоположного элемента в базовом поле F |
+| `fld_inv_proper` | Lemma | согласованность обращения f_inv с равенством fld_eq в поле F |
+| `fld_double` | Lemma | тождество (1 + 1)·x =f x + x в любом поле |
+| `fld_add_comm` | Lemma | ★ вывод коммутативности сложения в произвольном RingField.Field из дистрибутивности (1 + 1)(x + y) |
+| `fld_rth` | Lemma | структура коммутативного кольца ring_theory для тактики ring над произвольным полем F |
+| `fld_no_zero_div` | Lemma | отсутствие делителей нуля в поле F в безразрешимой форме: x·y = 0 и x ≠ 0 влекут y = 0 |
+| `fld_sq_zero` | Lemma | конструктивная форма x^2 = 0 => ~ ~ (x = 0) над произвольным полем без разрешимого равенства |
+| `fld_trivial_all_zero` | Lemma | в вырожденном поле с 1 =f 0 все элементы равны нулю |
+| `qx_eq` | Definition | покоординатное равенство пар в квадратичном расширении F[√d] |
+| `qx_add` | Definition | покоординатное сложение пар в F[√d] |
+| `qx_opp` | Definition | покоординатное взятие противоположного элемента в F[√d] |
+| `qx_mul` | Definition | умножение пар (a, b)·(c, e) = (ac + d·be, ae + bc) в F[√d] |
+| `qx_0` | Definition | нулевая пара (0, 0) в F[√d] |
+| `qx_1` | Definition | единичная пара (1, 0) в F[√d] |
+| `qx_norm` | Definition | квадратичная норма N(a, b) = a^2 - d·b^2 со значениями в базовом поле F |
+| `qx_conj` | Definition | сопряжение Галуа (a, b) ↦ (a, -b) в F[√d] |
+| `qx_inv` | Definition | явная формула обратного элемента (a·N(z)^{-1}, -b·N(z)^{-1}) в F[√d] |
+| `qx_of` | Definition | вложение базового поля a ↦ (a, 0) в F[√d] |
+| `qx_root` | Definition | присоединённый квадратный корень (0, 1) из d в F[√d] |
+| `qx_eq_refl` | Lemma | рефлексивность равенства пар qx_eq |
+| `qx_eq_sym` | Lemma | симметричность равенства пар qx_eq |
+| `qx_eq_trans` | Lemma | транзитивность равенства пар qx_eq |
+| `qx_add_compat` | Lemma | согласованность сложения пар qx_add с qx_eq |
+| `qx_opp_compat` | Lemma | согласованность противоположного элемента qx_opp с qx_eq |
+| `qx_mul_compat` | Lemma | согласованность умножения пар qx_mul с qx_eq |
+| `qx_add_assoc` | Lemma | ассоциативность сложения пар в F[√d] |
+| `qx_add_0_l` | Lemma | нейтральность qx_0 слева при сложении в F[√d] |
+| `qx_opp_l` | Lemma | левый противоположный элемент qx_opp в F[√d] |
+| `qx_mul_assoc` | Lemma | ассоциативность умножения пар в F[√d] |
+| `qx_mul_comm` | Lemma | коммутативность умножения пар в F[√d] |
+| `qx_mul_1_l` | Lemma | нейтральность qx_1 слева при умножении в F[√d] |
+| `qx_distrib_l` | Lemma | левая дистрибутивность умножения относительно сложения в F[√d] |
+| `QuadExt_group` | Definition | аддитивная группа пар F[√d] при произвольном d как экземпляр Group |
+| `QuadExt_ring` | Definition | коммутативное кольцо пар F[√d] при произвольном d как экземпляр Ring |
+| `qx_norm_compat` | Lemma | согласованность квадратичной нормы qx_norm с равенством qx_eq |
+| `qx_norm_mul` | Lemma | мультипликативность квадратичной нормы N(z·w) =f N(z)·N(w) |
+| `qx_mul_conj` | Lemma | тождество z · conj(z) = qx_of(N(z)) в F[√d] |
+| `qx_conj_automorphism` | Theorem | ★ сопряжение qx_conj есть инволютивный F-автоморфизм кольца F[√d], переводящий qx_root в -qx_root |
+| `qx_of_hom` | Lemma | сохранение сложения, умножения и единицы при вложении базы qx_of |
+| `qx_of_inj` | Lemma | инъективность вложения базового поля qx_of |
+| `qx_root_sq` | Lemma | квадрат присоединённого корня qx_root равен вложенному элементу d |
+| `qx_lin` | Definition | линейная комбинация a + b·qx_root с коэффициентами из базового поля F |
+| `qx_lin_coords` | Lemma | совпадение линейной комбинации qx_lin a b с парой (a, b) |
+| `qx_basis` | Theorem | ★ пары {1, qx_root} образуют базис F[√d] над F (порождение и единственность координат) |
+| `fld_nonsquare_nontrivial` | Lemma | существование неквадрата в поле F вынуждает нетривиальность поля (~ 1 =f 0) |
+| `qx_form_zero` | Lemma | конструктивная анизотропность: x^2 =f d·y^2 влечёт ~ ~ (x =f 0 /\ y =f 0) без разрешимости равенства в F |
+| `qx_norm_nonzero` | Lemma | ★ ненулевая пара ~ qx_eq z qx_0 имеет ненулевую норму ~ qx_norm z =f 0 |
+| `qx_inv_compat` | Lemma | согласованность обращения qx_inv с равенством qx_eq |
+| `qx_inv_r` | Lemma | ★ правый обратный z · qx_inv z = qx_1 для всякой ненулевой пары при неквадратном d |
+| `qx_inv_in_base` | Lemma | замкнутость образа базового поля относительно обращения qx_inv |
+| `QuadExt` | Definition | ★★ функтор квадратичного расширения QuadExt F d Hd : Field над произвольным полем F |
+| `QuadExt_nontrivial` | Lemma | нетривиальность построенного поля QuadExt (~ qx_1 = qx_0) |
+| `qx_root_not_in_base` | Lemma | присоединённый корень qx_root не лежит в образе базового поля F |
+| `qx_proper` | Theorem | собственность расширения: в F уравнение x^2 = d не имеет корней, а в QuadExt имеет корень qx_root |
+| `tower2_low` | Definition | нижний этаж L = F[√d] двухэтажной квадратичной башни |
+| `tower2_top` | Definition | верхний этаж M = F[√d][√e] как повторное применение QuadExt |
+| `t2_eq_equiv` | Instance | локальный экземпляр Equivalence для секции двухэтажной башни |
+| `t2_add_proper` | Instance | локальный экземпляр Proper для сложения в секции двухэтажной башни |
+| `t2_mul_proper` | Instance | локальный экземпляр Proper для умножения в секции двухэтажной башни |
+| `t2_opp_proper` | Instance | локальный экземпляр Proper для противоположного в секции двухэтажной башни |
+| `t2_of` | Definition | сквозное вложение базового поля F в верхний этаж M = F[√d][√e] |
+| `t2_rd` | Definition | образ корня √d нижнего этажа внутри верхнего этажа M |
+| `t2_re` | Definition | присоединённый корень √e верхнего этажа M |
+| `t2_comb` | Definition | четырёхчленная F-линейная комбинация a + b·√d + c·√e + k·√d·√e в M |
+| `t2_comb_coords` | Lemma | совпадение линейной комбинации t2_comb a b c k с вложенной парой пар ((a, b), (c, k)) |
+| `t2_roots` | Lemma | проверка соотношений (√d)^2 = d и (√e)^2 = e в верхнем этаже M |
+| `tower2_basis` | Theorem | ★ базис {1, √d, √e, √d·√e} двухэтажного квадратичного расширения M над базовым полем F |
+
+**Key lemmas (deep):**
+
+- **`QuadExt`** - Принимает произвольное поле F : Field, элемент d : fld_car F и посылку неквадратности Hd : fld_nonsquare F d (без предположения разрешимости равенства в F или характеристики ≠ 2) и возвращает новое поле Field того же типа записи, допуская неограниченную итерацию. _(quadratic-extension, field-functor, decidability-free, 0-axioms)_
+- **`qx_norm_nonzero`** - Обходит отсутствие разрешимого равенства {b =f 0} + {~ b =f 0} в абстрактном поле F: так как отрицание равенства нулю уже является негативным утверждением, через двойное отрицание qx_form_zero выводится ~ qx_norm z =f 0 из ~ qx_eq z qx_0 и Hd : fld_nonsquare F d без исключённого третьего. _(constructive-negation, anisotropic-norm, no-LEM, 0-axioms)_
+- **`fld_add_comm`** - Показывает, что отсутствие аксиомы коммутативности сложения в записи GroupTheory.Group не ослабляет определение RingField.Field: раскрывая (1 + 1)·(x + y) двумя способами по левой и правой дистрибутивности, выводит x + y =f y + x для всякого поля. _(ring-axioms, commutativity-derivation, audit, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конструктивный эндофунктор квадратичного расширения QuadExt : Field -> Field над произвольным сетоидным полем без посылки разрешимости равенства, с выводом коммутативности сложения из дистрибутивности и интуиционистским доказательством невырожденности нормы.
+> _Caveat:_ Конструкция квадратичного расширения F(√d) через пары с нормой a^2 - db^2 — стандартная классическая алгебра. В характеристике 2 уравнение x^2 - d = 0 несепарабельно (сопряжение qx_conj при 1 = -1 оказывается тождественным, хотя при неквадратном d конструкция поля остаётся верной).
+
+---
+
+## #1956 - `src/algebra/QuadraticFieldsQ.v` - score 2 (methods)
+
+**Concrete quadratic fields Q[sqrt(d)], Q[i], Q[sqrt(n)] from QuadExt and audit of 1 != 0 in Field**
+
+- **Topic.** Specializes QuadraticExtension.QuadExt to Q_field to construct QD_field d Hd, Qsqrt2_field, Qsqrt3_field, Qsqrt6_field, Qi_field, and parametric QsqrtZ_field n Hn for every non-square integer n. Reconciles QD_field operations with stdlib/CliffordField.v, verifies inverse examples by vm_compute, and exhibits unit_field : Field with 1 = 0 while proving ~ (1 = 0) for every constructed QD_field.
+- **Role.** Concrete bridge between the abstract QuadExt functor and rational arithmetic modules (FieldQ23.v, QuadraticTower.v, RadicalTower.v, CliffordField.v), plus a formal record-hygiene audit on RingField.Field.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith ZArith Lia Lra; ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisGroup algebra.IndependenceQ23 algebra.IrreducibilityQ algebra.QuadraticExtension
+- **E/R/R.** _Elements:_ Rational non-squares d : Q (2, 3, 6, -1, inject_Z n), pairs (a, b) : Q * Q, and the degenerate carrier unit. _Roles:_ QD_field as uniform factory of quadratic number fields over Q; unit_field as boundary witness showing RingField.Field alone permits 1 = 0. _Rules:_ Z_nonsquare_Q lifts integer non-squareness m^2 <> n to Qnonsquare (inject_Z n) via Q_nth_root_integer; QD_nontrivial certifies 1 != 0 in every QD_field. _P4:_ All field operations and reciprocals in Q[sqrt(d)] and Q[i] reduce directly to exact rational pair arithmetic computable by vm_compute.
+- **Classical counterpart.** Quadratic number fields Q(sqrt(d)) for rational non-squares d (specifically Q(sqrt(2)), Q(sqrt(3)), Q(sqrt(6)), Gaussian rationals Q(i), and Q(sqrt(n)) for any non-square integer n in Z), plus the standard algebraic audit observation that omitting 1 != 0 from field axioms admits the trivial one-element ring.
+- **Tags.** algebra, quadratic-fields, gaussian-rationals, specification-audit, 0-axioms
+- **Notes.** Счёт Qed совпадает с шапкой файла (17 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 27 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (27):**
+
+| name | kind | role |
+|---|---|---|
+| `Qnonsquare` | Definition | предикат рационального числа d, не являющегося квадратом в Q |
+| `Qnonsquare_fld` | Lemma | совпадение предиката Qnonsquare d с общим fld_nonsquare Q_field d |
+| `QD_field` | Definition | поле Q[√d] как специализация общего функтора QuadExt к Q_field |
+| `QD_formulas` | Lemma | явные рациональные формулы сложения, умножения и обращения в поле QD_field |
+| `QD_norm_zero` | Lemma | анизотропность нормы a^2 - d·b^2 == 0 => a == 0 /\ b == 0 над Q при Qnonsquare d |
+| `QD_invertible` | Theorem | существование рационального обратного к ненулевой паре (a, b) в Q[√d] |
+| `QD_integral` | Theorem | отсутствие делителей нуля в Q[√d] (с использованием разрешимости равенства в Q) |
+| `QD_basis` | Theorem | базис {1, √d} поля Q[√d] над Q |
+| `QD_proper` | Theorem | собственность расширения Q[√d]: отсутствие корня из d в Q и наличие корня (0, 1) в Q[√d] |
+| `QD_nontrivial` | Lemma | невырожденность 1 ≠ 0 в каждом поле семейства QD_field |
+| `Qsqrt2_field` | Definition | поле Q[√2] как экземпляр Field |
+| `Qsqrt3_field` | Definition | поле Q[√3] как экземпляр Field |
+| `Qsqrt6_field` | Definition | поле Q[√6] как экземпляр Field |
+| `no_sq_neg1` | Lemma | доказательство неквадратности -1 в Q |
+| `Qi_field` | Definition | поле гауссовых рациональных чисел Q[i] как экземпляр Field |
+| `Z_nonsquare_Q` | Lemma | подъём неквадратности целого числа n в Z до Qnonsquare (inject_Z n) через тест корней |
+| `QsqrtZ_field` | Definition | единое семейство квадратичных полей Q[√n] для любого неквадратного целого n |
+| `Qsqrt2_field_is_RQ` | Lemma | совпадение операций Qsqrt2_field с моделью пар из stdlib/CliffordField.v |
+| `Qi_field_is_GQ` | Lemma | совпадение умножения Qi_field с гауссовым умножением из stdlib/CliffordField.v |
+| `inv_sqrt2` | Example | вычислительный пример: обратный к √2 равен (1/2)·√2 |
+| `inv_one_plus_sqrt2` | Example | вычислительный пример: (1 + √2)^{-1} = -1 + √2 |
+| `inv_i` | Example | вычислительный пример: i^{-1} = -i в Qi_field |
+| `unit_group` | Definition | вырожденная одноэлементная группа на типе unit |
+| `unit_ring` | Definition | вырожденное одноэлементное кольцо на типе unit |
+| `unit_field` | Definition | вырожденный одноэлементный экземпляр записи Field с 1 = 0 |
+| `Field_record_allows_one_eq_zero` | Lemma | ★ аудиторская фиксация: определение записи RingField.Field без отдельного поля 1 ≠ 0 допускает одноэлементную модель |
+| `quadratic_fields_over_Q` | Theorem | ★ сводная теорема о семействе квадратичных полей Q[√d] и Q[√n] |
+
+**Key lemmas (deep):**
+
+- **`QsqrtZ_field`** - Соединяет общий тест рациональных корней Q_nth_root_integer (через Z_nonsquare_Q) с функтором QuadExt, порождая сертифицированное поле Q[√n] для всякого целого n, не являющегося квадратом целого числа. _(quadratic-fields, gaussian-rationals, number-fields, 0-axioms)_
+- **`Field_record_allows_one_eq_zero`** - Явно предъявляет одноэлементную структуру unit_field : Field, в которой fld_1 = fld_0, документируя особенность базовой записи RingField.Field (в ней ~ x = 0 ложно на всех элементах unit, так что аксиома обратного вакуумно истинна) и обосновывая отдельную проверку QD_nontrivial. _(specification-audit, trivial-ring, field-axioms, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Единообразное порождение всех квадратичных полей Q[√d], Q[i] и Q[√n] из общего функтора QuadExt со сверкой совместимости с CliffordField.v и явной аудиторской фиксацией вырожденной модели 1 = 0 записи RingField.Field.
+> _Caveat:_ Квадратичные поля Q(√d) и гауссовы рациональные числа Q(i) — классическая базовая алгебра. Существующий файл stdlib/RingField.v не меняется; невырожденность 1 ≠ 0 доказывается отдельной леммой QD_nontrivial.
+
+---
+
+## #1957 - `src/algebra/QuadraticTower.v` - score 3 (new-framing)
+
+**Arbitrary-height quadratic towers over Q, cubic root descent, and impossibility of the three Greek cubics**
+
+- **Topic.** Defines the inductive family QuadTower F iota of arbitrary-height iterated quadratic extensions over Q (allowing non-squares d chosen from any floor F_k, e.g. Q[sqrt(sqrt(2))]). Proves cubic_root_descends over any Field via Vieta's sum-of-roots formula -(c2 + 2a*c3)/c3, lifts it by induction to cubic_no_root_in_tower, deduces no roots in any quadratic tower for x^3=2 (doubling the cube), y^3=3y+1 (60-degree trisection), and y^3+y^2=2y+1 (regular heptagon), and contrasts with the solvable pentagon equation x^2+x=1 on floor 1 (Q[sqrt(5)]).
+- **Role.** Upgrades Chapter XI's constructibility results from floor-0/floor-1 rational/single-quadratic checks (CubicRoleLimit.v, AngleTrisection.v) to arbitrary finite towers of genuine fields.
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith ZArith Lia Lra Ring Setoid Morphisms; ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField stdlib.CubicRoleLimit stdlib.AngleTrisection stdlib.HeptagonAlgebraic algebra.GaloisGroup algebra.GaloisQ23 algebra.IrreducibilityQ algebra.QuadraticExtension algebra.QuadraticFieldsQ algebra.FieldQ23
+- **E/R/R.** _Elements:_ Floors (F, iota) of the inductive predicate QuadTower, cubic polynomial evaluations fld_cubic c0 c1 c2 c3 x, nested extensions Qsqrt2_sqrt3_field, Q4rt2_field, Qsqrt5_field. _Roles:_ QuadTower as algebraic universe of iterated square-root extractions; -(c2 + 2a*c3)/c3 as constructive descent witness from F[sqrt(d)] back to F. _Rules:_ cubic_root_descends: a root a + b*sqrt(d) of a cubic over F gives either a in F (if b=0) or Vieta's rational-in-F third root -(c2 + 2a*c3)/c3 (if b!=0), contradicting rootlessness in F without decidable equality. _P4:_ No finite sequence of quadratic extension steps (however deep, and with radicands chosen freely on intermediate floors) can turn cbrt(2), 2cos(20 deg), or 2cos(2pi/7) into an Element of a quadratic tower.
+- **Classical counterpart.** Wantzel's theorem (1837), algebraic half: an irreducible cubic over Q has no root in any finite tower of quadratic field extensions Q = F_0 subset F_1 subset ... subset F_m with [F_{k+1}:F_k] = 2 (proved by Vieta's third-root descent from F[sqrt(d)] to F), blocking the three classical Greek cubic equations (x^3=2, y^3=3y+1, y^3+y^2=2y+1) while admitting the regular pentagon quadratic x^2+x=1 in Q[sqrt(5)].
+- **Tags.** algebra, quadratic-tower, wantzel-theorem, doubling-the-cube, angle-trisection, heptagon, pentagon, 0-axioms
+- **Notes.** Счёт Qed совпадает со строкой STATUS в конце файла (23 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 32 объявления Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `fld_cubic` | Definition | вычисление кубического многочлена c0 + c1·x + c2·x^2 + c3·x^3 в произвольном поле F |
+| `cd_eq_equiv` | Instance | локальный экземпляр Equivalence для равенства в поле F |
+| `cd_add_proper` | Instance | локальный экземпляр Proper для сложения в поле F |
+| `cd_mul_proper` | Instance | локальный экземпляр Proper для умножения в поле F |
+| `cd_opp_proper` | Instance | локальный экземпляр Proper для противоположного в поле F |
+| `qx_cubic` | Definition | вычисление кубического многочлена с коэффициентами из F на паре z ∈ F[√d] |
+| `cubic_root_descends` | Theorem | ★★ спуск Ванцеля — Виета: кубик над F без корней в F не имеет корней и в квадратичном расширении F[√d] по неквадрату d |
+| `fld_cubic_rel` | Lemma | перевод кубического уравнения x^3 + k·x^2 = t1·x + t0 к занулению fld_cubic |
+| `fld_cubic_rel0` | Lemma | перевод приведённого кубического уравнения x^3 = t1·x + t0 к занулению fld_cubic |
+| `fld_cubic_cube` | Lemma | перевод чистого кубического уравнения x^3 = t0 к занулению fld_cubic |
+| `fld_cubic_rel1` | Lemma | перевод семиугольного уравнения x^3 + x^2 = t1·x + t0 к занулению fld_cubic |
+| `QuadTower` | Inductive | индуктивное семейство произвольных конечных башен квадратичных расширений над Q_field по неквадратам текущего этажа |
+| `tower_iota_hom` | Lemma | сохранение 0, 1, сложения, умножения, противоположного и инъективность канонического вложения Q в любой этаж QuadTower |
+| `cubic_no_root_in_tower` | Theorem | ★★ кубический многочлен над Q без рациональных корней не имеет корней ни на одном этаже никакой башни QuadTower |
+| `Qone_nz` | Lemma | невырожденность 1 ≠ 0 в Q |
+| `no_cbrt2_in_quadratic_tower` | Theorem | ★ отсутствие корня уравнения удвоения куба x^3 = 2 во всякой квадратичной башне над Q |
+| `no_trisection_root_in_quadratic_tower` | Theorem | ★ отсутствие корня уравнения трисекции 60° (y^3 = 3y + 1) во всякой квадратичной башне над Q |
+| `no_heptagon_root_in_quadratic_tower` | Theorem | ★ отсутствие корня уравнения правильного семиугольника (y^3 + y^2 = 2y + 1) во всякой квадратичной башне над Q |
+| `greek_cubics_no_root_in_tower` | Theorem | ★ сводный запрет: ни одно из трёх классических кубических уравнений не разрешимо ни в какой башне QuadTower |
+| `Qsqrt2_in_tower` | Lemma | принадлежность первого этажа Q[√2] семейству QuadTower |
+| `Qsqrt2_sqrt3_in_tower` | Lemma | принадлежность биквадратичного этажа Q[√2][√3] семейству QuadTower |
+| `sqrt2_nonsquare_in_Qsqrt2` | Lemma | образующий √2 не является квадратом в поле Q[√2] |
+| `Q4rt2_field` | Definition | поле корня четвёртой степени Q[√2][√(√2)] с нерациональным подкоренным элементом |
+| `Q4rt2_in_tower` | Lemma | принадлежность поля Q4rt2_field семейству QuadTower |
+| `Q4rt2_root_fourth_power` | Lemma | проверка соотношения (∜2)^4 = 2 в поле Q4rt2_field |
+| `Qsqrt5_field` | Definition | поле первого этажа Q[√5] для правильного пятиугольника |
+| `Qsqrt5_in_tower` | Lemma | принадлежность поля Q[√5] семейству QuadTower |
+| `pentagon_root_on_first_floor` | Theorem | ★ положительный полюс: уравнение правильного пятиугольника x^2 + x = 1 имеет корень (-1/2 + (1/2)√5) уже на первом этаже башни |
+| `pentagon_no_rational_root` | Lemma | отсутствие рационального корня у уравнения пятиугольника x^2 + x = 1 |
+| `cbrt2_first_floor` | Theorem | вывод прежнего одноэтажного запрета для Q[√2] из общей теоремы башни |
+| `no_cbrt2_in_E` | Theorem | отсутствие корня уравнения u^3 = 2 в четырёхкоординатном поле E = Q[√2, √3] |
+| `no_greek_roots_in_E` | Theorem | отсутствие корней всех трёх греческих кубиков в поле E = Q[√2, √3] |
+
+**Key lemmas (deep):**
+
+- **`cubic_root_descends`** - Доказывает без предположения разрешимости равенства в базовом поле F, что если ~ c3 =f 0 и ни для какого x ∈ F не выполнено fld_cubic F c0 c1 c2 c3 x =f 0, то и ни для какой пары (a, b) ∈ F[√d] при d : fld_nonsquare F не выполнено qx_cubic = 0: при b ≠ 0 мнимая часть даёт d·b^2 = -(c1 + 2a·c2 + 3a^2·c3)/c3, откуда формула Виета -(c2 + 2a·c3)/c3 доставляет корень уже в F. _(wantzel-descent, vieta-formula, cubic-equations, no-decidable-eq, 0-axioms)_
+- **`cubic_no_root_in_tower`** - Индукцией по построению QuadTower F iota переносит отсутствие корня кубика с рациональными коэффициентами с базы Q_field на произвольный конечный этаж башни, в том числе при извлечении корней из элементов предыдущих этажей (как в Q4rt2_field). _(quadratic-tower, wantzel-theorem, inductive-tower, 0-axioms)_
+- **`greek_cubics_no_root_in_tower`** - Соединяет cubic_no_root_in_tower с доказанным в stdlib отсутствием рациональных корней у x^3 - 2, y^3 - 3y - 1 и y^3 + y^2 - 2y - 1, закрывая алгебраическую половину трёх задач древности для любых квадратичных башен (в паре с положительным решением x^2 + x = 1 в Q[√5]). _(doubling-the-cube, angle-trisection, heptagon, pentagon, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Индуктивное семейство произвольных квадратичных башен QuadTower над Q с безразрешимым спуском Ванцеля — Виета для кубических уравнений без вложения полей в C и без подсчёта векторной размерности 2^k.
+> _Caveat:_ Алгебраическая теорема Ванцеля (1837) о неразрешимости неприводимых кубиков в башнях квадратичных расширений классическая. В этом файле формализована именно алгебраическая половина (башни полей QuadTower): аналитико-геометрическая формализация пересечений прямых и окружностей на плоскости здесь не проводится, а общий запрет для любых нечётных степеней через закон башни вынесен в KroneckerTowerQuintic.v.
+
+---
+
+## #1958 - `src/algebra/RadicalTower.v` - score 3 (new-framing)
+
+**Infinite ascending tower of genuine radical fields Q[2^(1/2^n)] as an AlgTower process without maximal rung**
+
+- **Topic.** Proves over any Field F that if both t and -t are non-squares in F, then both w = sqrt(t) and -w remain non-squares in F[w] (root_nonsquare, root_opp_nonsquare). Iterates this invariant from Q with t_0 = 2 to construct the infinite sequence rung : nat -> Rung of genuine Field instances Q[2^(1/2^n)] with coherent injective homomorphisms raise, instantiates AlgebraicClosureProcess.AlgTower, proves no Greek cubic ever acquires a root on any rung, and builds the 3-floor multiquadratic tower Q[sqrt(2), sqrt(3), sqrt(5)].
+- **Role.** Upgrades AlgebraicClosureProcess.v from an abstract/toy carrier tower to a concrete infinite tower of certified RingField.Field instances, preparing the ground for full Q-bar splitting in SturmClosureAlgebraic.v.
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith ZArith Lia Lra Ring Setoid Morphisms; ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisGroup algebra.GaloisQ23 algebra.QuadraticExtension algebra.QuadraticFieldsQ algebra.FieldQ23 algebra.QuadraticTower algebra.AlgebraicClosureProcess
+- **E/R/R.** _Elements:_ Records Rung = (rF, rt, r_ns, r_ns') for n : nat representing Q[2^(1/2^n)] with distinguished generator t_n = 2^(1/2^n), lifting maps raise n d, and 3-floor field Qsqrt235_field. _Roles:_ Paired invariant (fld_nonsquare t, fld_nonsquare (-t)) as the self-perpetuating motor of infinite quadratic ascent; radical_tower as concrete AlgTower process. _Rules:_ If (a + b*w)^2 = +-w in F[w] then a^2 + t*b^2 = 0 and 2ab = +-1, forcing -t = (a/b)^2 in F (impossible by r_ns'); hence every step rung_step strictly doubles degree without ever terminating. _P4:_ Exemplifies an open potential-infinity tower of genuine fields: every element lives at a finite stage rung n and embeds unchanged into rung (d + n), there is no completed union field needed, yet even an infinite quadratic tower omits cbrt(2).
+- **Classical counterpart.** Infinite ascending dyadic radical tower Q subset Q(sqrt(2)) subset Q(2^(1/4)) subset ... subset Q(2^(1/2^n)) subset ... (each step of degree 2 by Karpilovsky/Capelli criterion since neither 2 nor -2 is a square in Q) and the multiquadratic tower Q subset Q(sqrt(2)) subset Q(sqrt(2),sqrt(3)) subset Q(sqrt(2),sqrt(3),sqrt(5)).
+- **Tags.** algebra, radical-tower, AlgTower, potential-infinity, P4, multiquadratic, 0-axioms
+- **Notes.** Счёт Qed совпадает со строкой STATUS в конце файла (23 Qed, 0 Admitted, 0 axioms; локальные Hypothesis Ht и Ht' выгружены в явные аргументы). По pa-all.tsv все 36 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (36):**
+
+| name | kind | role |
+|---|---|---|
+| `rs_eq_equiv` | Instance | локальный экземпляр Equivalence для равенства в поле F |
+| `rs_add_proper` | Instance | локальный экземпляр Proper для сложения в поле F |
+| `rs_mul_proper` | Instance | локальный экземпляр Proper для умножения в поле F |
+| `rs_opp_proper` | Instance | локальный экземпляр Proper для противоположного элемента в поле F |
+| `rs_nontrivial` | Lemma | нетривиальность базового поля F (~ 1 =f 0) при наличии неквадрата t |
+| `root_square_impossible` | Lemma | невозможность равенств a^2 + t·b^2 = 0 и 2ab = s ≠ 0 при неквадратности -t в F |
+| `root_nonsquare` | Lemma | ★ сохранение инварианта (часть 1): если t и -t не квадраты в F, то w = √t не квадрат в F[w] |
+| `root_opp_nonsquare` | Lemma | ★ сохранение инварианта (часть 2): если t и -t не квадраты в F, то -w также не квадрат в F[w] |
+| `Rung` | Record | запись ступени башни: поле rF, выделенный элемент rt и доказательства неквадратности rt и -rt |
+| `neg2_nonsquare` | Lemma | число -2 не является квадратом в поле Q |
+| `rung0` | Definition | нулевая ступень башни: поле Q с выделенным элементом 2 |
+| `rung_step` | Definition | шаг подъёма ступени R ↦ R[√rt] с новым выделенным элементом qx_root |
+| `rung` | Fixpoint | рекурсивная бесконечная башня полей rung n = Q[2^(1/2^n)] |
+| `rung_iota` | Fixpoint | каноническое вложение Q в n-ю ступень башни rung n |
+| `rung1_is_Qsqrt2` | Lemma | дефиниционное совпадение первой ступени rung 1 с полем Qsqrt2_field |
+| `step_embedding` | Lemma | инъективность и гомоморфность вложения ступени R в следующую ступень rung_step R |
+| `radical_tower_no_maximal_rung` | Theorem | ★★ отсутствие максимальной ступени: на каждом шаге n -> n+1 вложение инъективно, t_n не квадрат на ступени n и становится квадратом на ступени n+1 |
+| `radical_rung_basis` | Theorem | удвоение на каждом шаге: {1, t_{n+1}} есть базис ступени n+1 над ступенью n |
+| `raise` | Fixpoint | подъём элементов со ступени n на произвольную более высокую ступень d + n |
+| `raise_embedding` | Theorem | ★ подъём raise n d сохраняет равенство, инъективен и является гомоморфизмом полей |
+| `rung_in_tower` | Lemma | каждая ступень rung n бесконечной башни принадлежит индуктивному семейству QuadTower |
+| `no_greek_roots_in_radical_tower` | Theorem | ★ ни на одной ступени бесконечной башни Q[2^(1/2^n)] нет корней трёх классических кубических уравнений |
+| `radical_cemb_inj` | Lemma | инъективность структурного вложения qx_of по лейбницевскому равенству пар |
+| `radical_tower` | Definition | упаковка башни настоящих полей rung n (размерности 2^n) в запись AlgebraicClosureProcess.AlgTower |
+| `radical_tower_is_process` | Lemma | проверка процессных свойств AlgTower (неограниченный рост размерности, отсутствие всеобщего этажа, сохранение элементов при подъёме) |
+| `Z_not_square_between` | Lemma | целое число, строго зажатое между соседними квадратами s^2 и (s+1)^2, не является квадратом в Z |
+| `no_sq_10` | Lemma | отсутствие рационального квадратного корня из 10 |
+| `no_sq_15` | Lemma | отсутствие рационального квадратного корня из 15 |
+| `no_sq_30` | Lemma | отсутствие рационального квадратного корня из 30 |
+| `five_nonsquare_in_E` | Theorem | ★ число 5 не является квадратом в четырёхкоординатном поле E = Q[√2, √3] |
+| `five_in_Q23` | Definition | число 5 как элемент двухэтажного поля Qsqrt2_sqrt3_field |
+| `five_nonsquare_in_Q23` | Theorem | неквадратность 5 в поле Q[√2][√3] |
+| `Qsqrt235_field` | Definition | третий этаж мультиквадратичной башни — поле Q[√2, √3, √5] степени 8 |
+| `Qsqrt235_in_tower` | Lemma | принадлежность поля Q[√2, √3, √5] семейству QuadTower |
+| `page_tower_three_floors` | Theorem | ★ верификация трёхэтажной башни страницы Q ⊂ Q[√2] ⊂ Q[√2, √3] ⊂ Q[√2, √3, √5] со строгим ростом на каждом этаже |
+| `closure_process_tower` | Theorem | ★★ сводная теорема о процессной башне полей Q[2^(1/2^n)]: собственный подъём на каждом шаге и недостижимость кубических корней |
+
+**Key lemmas (deep):**
+
+- **`root_nonsquare`** - В паре с root_opp_nonsquare даёт замкнутый индуктивный инвариант для бесконечного квадратичного подъёма над любым полем F: если ни t, ни -t не квадраты в F, то ни √t, ни -√t не квадраты в F[√t] (так как равенство (a + b√t)^2 = ±√t вынуждает a^2 + t·b^2 = 0 и b ≠ 0, откуда -t = (a/b)^2 в F). _(capelli-invariant, iterated-radicals, quadratic-tower, 0-axioms)_
+- **`radical_tower_no_maximal_rung`** - Доказывает для конкретной бесконечной последовательности полей rung n = Q[2^(1/2^n)], что на каждом этаже n есть элемент rt (rung n), не имеющий корня на этаже n, но обретающий точный корень на этаже n + 1 при инъективном гомоморфизме вложения. _(potential-infinity, field-tower, P4, 0-axioms)_
+- **`no_greek_roots_in_radical_tower`** - Показывает через rung_in_tower и greek_cubics_no_root_in_tower принципиальное отличие бесконечной диадической башни радикалов от полного алгебраического замыкания Q-bar: даже при неограниченном росте степени 2^n ни одно из трёх кубических уравнений не получает корня ни на какой ступени. _(boundary, cubic-obstruction, AlgTower, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Самовоспроизводящийся парный инвариант неквадратности (±t), превращающий абстрактную схему AlgebraicClosureProcess.AlgTower в бесконечную открытую башню настоящих полей Q[2^(1/2^n)] с доказанной недостижимостью кубических корней.
+> _Caveat:_ Неприводимость x^(2^n) - 2 над Q и линейная независимость √2, √3, √5 — классическая теория полей (частный случай леммы Капелли и теории Куммера). Построенная здесь башня radical_tower исчерпывает только диадическую ветвь 2^(1/2^n), а не все алгебраические числа; башня полного расщепления Qbar_tower построена в SturmClosureAlgebraic.v.
 

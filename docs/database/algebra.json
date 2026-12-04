@@ -4523,5 +4523,3984 @@
       "0-axioms"
     ],
     "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis."
+  },
+  {
+    "num": 1948,
+    "path": "src/algebra/FieldCbrt2.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Dedekind-Kronecker simple cubic number field Q(cbrt(2)) ~= Q[x]/(x^3 - 2) of degree 3 with cubic norm N(a + b*t + c*t^2) = a^3 + 2b^3 + 4c^3 - 6abc and adjugate inverse. Classical algebra derives invertibility abstractly from maximal ideals in Q[x]; here non-vanishing of the cubic norm on Q^3 \\ {0} is proved directly by 2-adic parity descent on Z^3, yielding an explicit rational inverse formula without quotient types or axioms.",
+    "title": "Constructive cubic field Q[cbrt(2)] on Q-triples via cubic norm descent, 0 axioms",
+    "topic": "Explicit realization of the cubic extension Q[cbrt(2)] on rational triples Cbrt = (cb0, cb1, cb2) with multiplication rule t^3 = 2, cubic norm Cbnorm, adjugate Cbadj, and inverse Cbinv. Proves norm anisotropy over Q by parity descent, packages Qcbrt2_field : Field, establishes decidable equality, absence of zero divisors, Q-basis {1, t, t^2} of degree 3, and minimality of x^3 - 2.",
+    "role": "Concrete degree-3 radical rung for Chapter XI (cubic extensions beyond quadratic towers), contrasting with splitting field Q[sqrt(2), sqrt(3)] by lacking conjugate roots inside the real cubic field.",
+    "qed": 36,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Lia Lra ZArith Morphisms Setoid List",
+      "ToS: stdlib.GroupTheory stdlib.RingField algebra.FieldExtension"
+    ],
+    "err": {
+      "elements": "Rational triples u = mkCbrt a b c representing a + b*t + c*t^2, generator cbt = (0, 1, 0), rational norm Cbnorm u, and adjugate Cbadj u.",
+      "roles": "cbt as formal cube root of 2; Cbnorm as anisotropic multiplicative determinant; Cbadj / Cbnorm as constructive reciprocal witness.",
+      "rules": "Multiplication modulo t^3 = 2; identity u * Cbadj u = Cbofq (Cbnorm u); parity descent norm3_descent => norm3_zero_Q => Cbnorm_zero => Cbinv_r.",
+      "p4": "Irrationality of cbrt(2) requires no completed real limit: arithmetic in Q[cbrt(2)] operates finitely on exact Q-triples under the polynomial rule t^3 = 2."
+    },
+    "lemmas": [
+      {
+        "name": "cube_even",
+        "kind": "Lemma",
+        "role": "чётность куба целого числа влечёт чётность самого числа"
+      },
+      {
+        "name": "norm3_descent",
+        "kind": "Lemma",
+        "role": "спуск по чётности: всякое целое решение a^3 + 2b^3 + 4c^3 = 6abc нулевое"
+      },
+      {
+        "name": "frac_scaled",
+        "kind": "Lemma",
+        "role": "очистка знаменателя рациональной дроби при домножении на произведение знаменателей"
+      },
+      {
+        "name": "norm3_zero_Q",
+        "kind": "Theorem",
+        "role": "★ кубическая форма a^3 + 2b^3 + 4c^3 - 6abc над Q обращается в нуль только при a = b = c = 0"
+      },
+      {
+        "name": "Cbrt",
+        "kind": "Record",
+        "role": "запись тройки рациональных координат cb0 + cb1·t + cb2·t^2 элемента Q[∛2]"
+      },
+      {
+        "name": "Cbeq",
+        "kind": "Definition",
+        "role": "покоординатное рациональное равенство троек в Q[∛2]"
+      },
+      {
+        "name": "Cbadd",
+        "kind": "Definition",
+        "role": "покоординатное сложение в Q[∛2]"
+      },
+      {
+        "name": "Cbneg",
+        "kind": "Definition",
+        "role": "покоординатное взятие противоположного элемента в Q[∛2]"
+      },
+      {
+        "name": "Cbmul",
+        "kind": "Definition",
+        "role": "умножение троек в Q[∛2] по правилу t^3 = 2"
+      },
+      {
+        "name": "Cbofq",
+        "kind": "Definition",
+        "role": "вложение рационального числа a ↦ (a, 0, 0) в Q[∛2]"
+      },
+      {
+        "name": "Cbzero",
+        "kind": "Definition",
+        "role": "нулевой элемент (0, 0, 0) поля Q[∛2]"
+      },
+      {
+        "name": "Cbone",
+        "kind": "Definition",
+        "role": "единичный элемент (1, 0, 0) поля Q[∛2]"
+      },
+      {
+        "name": "cbt",
+        "kind": "Definition",
+        "role": "присоединённый образующий t = (0, 1, 0), отвечающий ∛2"
+      },
+      {
+        "name": "Cbnorm",
+        "kind": "Definition",
+        "role": "кубическая норма a^3 + 2b^3 + 4c^3 - 6abc элемента Q[∛2]"
+      },
+      {
+        "name": "Cbadj",
+        "kind": "Definition",
+        "role": "присоединённый элемент adj(u), дающий u · adj(u) = N(u)"
+      },
+      {
+        "name": "Cbinv",
+        "kind": "Definition",
+        "role": "явная формула обратного элемента adj(u) / N(u) в Q[∛2]"
+      },
+      {
+        "name": "Cbeq_refl",
+        "kind": "Lemma",
+        "role": "рефлексивность равенства Cbeq"
+      },
+      {
+        "name": "Cbeq_sym",
+        "kind": "Lemma",
+        "role": "симметричность равенства Cbeq"
+      },
+      {
+        "name": "Cbeq_trans",
+        "kind": "Lemma",
+        "role": "транзитивность равенства Cbeq"
+      },
+      {
+        "name": "Cbeq_Equivalence",
+        "kind": "Instance",
+        "role": "экземпляр отношения эквивалентности для Cbeq"
+      },
+      {
+        "name": "Cbadd_Proper",
+        "kind": "Instance",
+        "role": "согласованность сложения Cbadd с равенством Cbeq"
+      },
+      {
+        "name": "Cbmul_Proper",
+        "kind": "Instance",
+        "role": "согласованность умножения Cbmul с равенством Cbeq"
+      },
+      {
+        "name": "Cbneg_Proper",
+        "kind": "Instance",
+        "role": "согласованность противоположного элемента Cbneg с равенством Cbeq"
+      },
+      {
+        "name": "Cbadd_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность сложения в Q[∛2]"
+      },
+      {
+        "name": "Cbadd_0_l",
+        "kind": "Lemma",
+        "role": "нейтральность нуля слева при сложении в Q[∛2]"
+      },
+      {
+        "name": "Cbneg_l",
+        "kind": "Lemma",
+        "role": "сокращение с противоположным элементом слева в Q[∛2]"
+      },
+      {
+        "name": "Cbmul_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность умножения в Q[∛2]"
+      },
+      {
+        "name": "Cbmul_comm",
+        "kind": "Lemma",
+        "role": "коммутативность умножения в Q[∛2]"
+      },
+      {
+        "name": "Cbmul_1_l",
+        "kind": "Lemma",
+        "role": "нейтральность единицы слева при умножении в Q[∛2]"
+      },
+      {
+        "name": "Cbmul_distr_l",
+        "kind": "Lemma",
+        "role": "левая дистрибутивность умножения относительно сложения в Q[∛2]"
+      },
+      {
+        "name": "Cb_group",
+        "kind": "Definition",
+        "role": "аддитивная группа троек Q[∛2] как экземпляр Group"
+      },
+      {
+        "name": "Cb_ring",
+        "kind": "Definition",
+        "role": "коммутативное кольцо Q[∛2] как экземпляр Ring"
+      },
+      {
+        "name": "Cbnorm_compat",
+        "kind": "Lemma",
+        "role": "согласованность кубической нормы Cbnorm с равенством Cbeq"
+      },
+      {
+        "name": "Cbmul_adj",
+        "kind": "Lemma",
+        "role": "тождество произведения элемента на присоединённый: u · adj(u) = N(u)"
+      },
+      {
+        "name": "Cbnorm_mul",
+        "kind": "Lemma",
+        "role": "мультипликативность кубической нормы N(u·v) = N(u)·N(v)"
+      },
+      {
+        "name": "Cbnorm_zero",
+        "kind": "Theorem",
+        "role": "★ норма элемента Q[∛2] равна нулю только на нулевом элементе"
+      },
+      {
+        "name": "Cbinv_compat",
+        "kind": "Lemma",
+        "role": "согласованность операции обращения Cbinv с равенством Cbeq"
+      },
+      {
+        "name": "Cbinv_r",
+        "kind": "Theorem",
+        "role": "★ правый обратный u · u^{-1} = 1 для всякого ненулевого элемента Q[∛2]"
+      },
+      {
+        "name": "Cb_is_field",
+        "kind": "Theorem",
+        "role": "★ существование мультипликативного обратного у каждого ненулевого элемента Q[∛2]"
+      },
+      {
+        "name": "Qcbrt2_field",
+        "kind": "Definition",
+        "role": "поле Q[∛2] как экземпляр записи Field"
+      },
+      {
+        "name": "Cb_nontrivial",
+        "kind": "Lemma",
+        "role": "нетривиальность поля Q[∛2]: 1 ≠ 0"
+      },
+      {
+        "name": "Cbeq_dec",
+        "kind": "Lemma",
+        "role": "разрешимость равенства Cbeq в Q[∛2]"
+      },
+      {
+        "name": "Cb_integral",
+        "kind": "Theorem",
+        "role": "отсутствие делителей нуля в Q[∛2]"
+      },
+      {
+        "name": "inv_cbrt2",
+        "kind": "Example",
+        "role": "вычислительный пример: обратный к ∛2 равен (1/2)·(∛2)^2"
+      },
+      {
+        "name": "cbt_cubed",
+        "kind": "Lemma",
+        "role": "проверка определяющего соотношения t^3 = 2 в Q[∛2]"
+      },
+      {
+        "name": "cbt_not_rational",
+        "kind": "Lemma",
+        "role": "образующий t не лежит в образе вложения Q"
+      },
+      {
+        "name": "Cbcomb",
+        "kind": "Definition",
+        "role": "линейная комбинация a + b·t + c·t^2 с рациональными коэффициентами"
+      },
+      {
+        "name": "Cbcomb_coords",
+        "kind": "Lemma",
+        "role": "совпадение линейной комбинации Cbcomb a b c с тройкой (a, b, c)"
+      },
+      {
+        "name": "Cb_basis",
+        "kind": "Theorem",
+        "role": "★ тройка {1, t, t^2} порождает Q[∛2] над Q и линейно независима (степень 3)"
+      },
+      {
+        "name": "Cb_eval",
+        "kind": "Fixpoint",
+        "role": "вычисление многочлена из Q[x] в точке поля Q[∛2] по схеме Горнера"
+      },
+      {
+        "name": "cbrt2_poly_is_minimal",
+        "kind": "Theorem",
+        "role": "★ многочлен x^3 - 2 аннулирует t, и никакой ненулевой многочлен степени <= 2 не аннулирует t"
+      },
+      {
+        "name": "Cbofq_hom",
+        "kind": "Lemma",
+        "role": "инъективность и сохранение сложения, умножения и единицы при вложении Q в Q[∛2]"
+      },
+      {
+        "name": "cbrt2_rung_three",
+        "kind": "Theorem",
+        "role": "★ сводная теорема о поле Q[∛2]: обратимость, корень t^3 = 2, базис степени 3 и минимальность x^3 - 2"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "norm3_zero_Q",
+        "analysis": "Доказывает анизотропность кубической нормы a^3 + 2b^3 + 4c^3 - 6abc = 0 над Q сведением к целым числам и индуктивным 2-адическим спуском norm3_descent по сумме модулей |a| + |b| + |c|, без обращения к факториальности кольца или неприводимости в абстрактном фактор-кольце.",
+        "tags": [
+          "cubic-norm",
+          "infinite-descent",
+          "Q-arithmetic",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "Cbinv_r",
+        "analysis": "Соединяет полиномиальное тождество u · Cbadj u = Cbofq (Cbnorm u) с Cbnorm_zero: при ~ Cbeq u Cbzero знаменатель Cbnorm u ненулевой в Q, поэтому явная формула Cbinv u даёт точный мультипликативный обратный и упаковывает Qcbrt2_field : Field.",
+        "tags": [
+          "field-inverse",
+          "cubic-extension",
+          "constructive-algebra",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "cbrt2_poly_is_minimal",
+        "analysis": "Устанавливает одновременно Cb_eval cbrt2_poly cbt = 0 и отсутствие ненулевых аннулирующих многочленов вида a + b·x + c·x^2 над Q, опираясь непосредственно на линейную независимость базиса {1, t, t^2} из Cb_basis.",
+        "tags": [
+          "minimal-polynomial",
+          "degree-3",
+          "basis",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Безаксиомная реализация кубического поля Q[∛2] прямо на рациональных тройках через 2-адический спуск для кубической нормы и явную матрицу присоединённого элемента без фактор-типов.",
+      "caveat": "Конструкция поля Q(∛2), его базиса степени 3 и нормы N(a+bt+ct^2)=a^3+2b^3+4c^3-6abc — классическая алгебраическая теория чисел. Модуль строит одно конкретное поле степени 3; общий функтор Кронекера F[x]/(p(x)) вынесен в KroneckerTowerQuintic.v."
+    },
+    "tags": [
+      "algebra",
+      "cubic-field",
+      "cbrt2",
+      "norm-descent",
+      "minimal-polynomial",
+      "P4",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает с шапкой файла (36 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 53 объявления Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1949,
+    "path": "src/algebra/FieldQ23.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Biquadratic splitting field Q(sqrt(2), sqrt(3)) of (x^2 - 2)(x^2 - 3) of degree [E:Q] = [E:Q(sqrt(2))][Q(sqrt(2)):Q] = 2*2 = 4 with Galois group Aut(E/Q) ~= V_4 (Klein four-group). Here the 4-tuple carrier E of GaloisQ23.v is endowed with a genuine Field structure via explicit isomorphism with the iterated quadratic extension tower2_top, and Aut(E/Q) = V_4 is proved for all Q-algebra endomorphisms without assuming bijectivity upfront.",
+    "title": "Biquadratic splitting field Q[sqrt(2), sqrt(3)]: iterated Field structure, tower 2*2=4, and Aut(E/Q)=V4",
+    "topic": "Bridges the 4-coordinate carrier E = Q[sqrt(2), sqrt(3)] from GaloisQ23.v to the general iterated quadratic functor tower2_top Q_field 2 ... 3 ..., transporting the field inverse to obtain E_field : Field. Proves the concrete tower law 2*2=4, full root characterization of (x^2-2)(x^2-3), and that every Q-algebra endomorphism of E equals one of the four Klein maps {id, sigma, tau, sigma*tau}.",
+    "role": "Foundation for GaloisCorrespondenceQ23.v and Chapter XI's concrete Galois showcase: upgrades GaloisQ23.v from ring/coordinate calculations to a certified Field and proves exhaustiveness of the four Galois automorphisms.",
+    "qed": 48,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Lia Lra Morphisms Setoid",
+      "ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisQ23 algebra.IndependenceQ23 algebra.QuadraticExtension algebra.QuadraticFieldsQ"
+    ],
+    "err": {
+      "elements": "4-coordinate elements u = mkE a b c k in E representing a + b*sqrt(2) + c*sqrt(3) + k*sqrt(6); nested pairs ((a,b),(c,k)) in Qsqrt2_sqrt3_field; endomorphisms f : E -> E.",
+      "roles": "to_pairs / of_pairs as ring isomorphism with the two-story quadratic tower; inK as the intermediate subfield Q[sqrt(2)] = Fix(tau); Q_alg_endo as Q-fixing ring homomorphisms.",
+      "rules": "3 is non-square in Q[sqrt(2)] (three_nonsquare_in_Qsqrt2); in an integral domain E, x^2 = 2 forces x = +-r2 and x^2 = 3 forces x = +-r3, pinning every Q_alg_endo to one of four V4 maps.",
+      "p4": "Splitting field and Galois group are realized as exact 4-coordinate rational arithmetic and four explicit coordinate involutions, with no appeal to embedding into C."
+    },
+    "lemmas": [
+      {
+        "name": "Ezero",
+        "kind": "Definition",
+        "role": "нулевой элемент (0, 0, 0, 0) биквадратичного поля E = Q[√2, √3]"
+      },
+      {
+        "name": "Eone",
+        "kind": "Definition",
+        "role": "единичный элемент (1, 0, 0, 0) поля E"
+      },
+      {
+        "name": "Eneg",
+        "kind": "Definition",
+        "role": "покоординатное взятие противоположного элемента в E"
+      },
+      {
+        "name": "Esub",
+        "kind": "Definition",
+        "role": "вычитание элементов в E"
+      },
+      {
+        "name": "Eeq_Equivalence",
+        "kind": "Instance",
+        "role": "экземпляр отношения эквивалентности для равенства Eeq"
+      },
+      {
+        "name": "Eadd_Proper",
+        "kind": "Instance",
+        "role": "согласованность сложения Eadd с равенством Eeq"
+      },
+      {
+        "name": "Emul_Proper",
+        "kind": "Instance",
+        "role": "согласованность умножения Emul с равенством Eeq"
+      },
+      {
+        "name": "Eneg_Proper",
+        "kind": "Instance",
+        "role": "согласованность противоположного элемента Eneg с равенством Eeq"
+      },
+      {
+        "name": "Eeq_dec",
+        "kind": "Lemma",
+        "role": "разрешимость равенства Eeq в поле E"
+      },
+      {
+        "name": "Eadd_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность сложения в E"
+      },
+      {
+        "name": "Eadd_comm",
+        "kind": "Lemma",
+        "role": "коммутативность сложения в E"
+      },
+      {
+        "name": "Eadd_0_l",
+        "kind": "Lemma",
+        "role": "нейтральность нуля слева при сложении в E"
+      },
+      {
+        "name": "Eneg_l",
+        "kind": "Lemma",
+        "role": "сокращение с противоположным элементом слева в E"
+      },
+      {
+        "name": "Emul_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность умножения в E"
+      },
+      {
+        "name": "Emul_comm",
+        "kind": "Lemma",
+        "role": "коммутативность умножения в E"
+      },
+      {
+        "name": "Emul_1_l",
+        "kind": "Lemma",
+        "role": "нейтральность единицы слева при умножении в E"
+      },
+      {
+        "name": "Emul_distr_l",
+        "kind": "Lemma",
+        "role": "левая дистрибутивность умножения относительно сложения в E"
+      },
+      {
+        "name": "three_in_Qsqrt2",
+        "kind": "Definition",
+        "role": "число 3 как элемент (3, 0) промежуточного поля Q[√2]"
+      },
+      {
+        "name": "three_nonsquare_in_Qsqrt2",
+        "kind": "Theorem",
+        "role": "★ 3 не является квадратом в поле Q[√2] (посылка второго этажа башни)"
+      },
+      {
+        "name": "Qsqrt2_sqrt3_field",
+        "kind": "Definition",
+        "role": "двухэтажное квадратичное поле Q[√2][√3], построенное функтором tower2_top"
+      },
+      {
+        "name": "to_pairs",
+        "kind": "Definition",
+        "role": "перевод четвёрки координат E в пару пар ((a, b), (c, k)) этажа Q[√2][√3]"
+      },
+      {
+        "name": "of_pairs",
+        "kind": "Definition",
+        "role": "обратный перевод пары пар из Q[√2][√3] в четвёрку E"
+      },
+      {
+        "name": "of_to_pairs",
+        "kind": "Lemma",
+        "role": "тождество of_pairs (to_pairs u) = u на элементах E"
+      },
+      {
+        "name": "to_of_pairs",
+        "kind": "Lemma",
+        "role": "тождество to_pairs (of_pairs z) = z на парах пар"
+      },
+      {
+        "name": "to_pairs_eq",
+        "kind": "Lemma",
+        "role": "сохранение и отражение равенства при биекции to_pairs"
+      },
+      {
+        "name": "to_pairs_add",
+        "kind": "Lemma",
+        "role": "гомоморфность to_pairs относительно сложения"
+      },
+      {
+        "name": "to_pairs_mul",
+        "kind": "Lemma",
+        "role": "гомоморфность to_pairs относительно умножения"
+      },
+      {
+        "name": "to_pairs_generators",
+        "kind": "Lemma",
+        "role": "согласованность to_pairs на 0, 1, рациональных числах и корнях √2, √3"
+      },
+      {
+        "name": "E_is_iterated_quadratic",
+        "kind": "Theorem",
+        "role": "★ изоморфизм колец между четырёхкоординатной записью E и башней Q[√2][√3]"
+      },
+      {
+        "name": "Einv",
+        "kind": "Definition",
+        "role": "обратный элемент в E, перенесённый по изоморфизму из башни Q[√2][√3]"
+      },
+      {
+        "name": "Einv_compat",
+        "kind": "Lemma",
+        "role": "согласованность обращения Einv с равенством Eeq"
+      },
+      {
+        "name": "Einv_r",
+        "kind": "Theorem",
+        "role": "★ тождество u · Einv u = 1 для всякого ненулевого элемента E"
+      },
+      {
+        "name": "E_is_field",
+        "kind": "Theorem",
+        "role": "★ всякий ненулевой элемент E обратим"
+      },
+      {
+        "name": "E_nontrivial",
+        "kind": "Lemma",
+        "role": "нетривиальность поля E: 1 ≠ 0"
+      },
+      {
+        "name": "E_group",
+        "kind": "Definition",
+        "role": "аддитивная группа E как экземпляр Group"
+      },
+      {
+        "name": "E_ring",
+        "kind": "Definition",
+        "role": "коммутативное кольцо E как экземпляр Ring"
+      },
+      {
+        "name": "E_field",
+        "kind": "Definition",
+        "role": "поле E = Q[√2, √3] как экземпляр записи Field"
+      },
+      {
+        "name": "E_integral",
+        "kind": "Theorem",
+        "role": "отсутствие делителей нуля в поле E"
+      },
+      {
+        "name": "inv_sqrt2_plus_sqrt3",
+        "kind": "Example",
+        "role": "вычислительный пример: (√2 + √3)^{-1} = √3 - √2"
+      },
+      {
+        "name": "r6",
+        "kind": "Definition",
+        "role": "элемент √6 = r2 · r3 в поле E"
+      },
+      {
+        "name": "r6_coords",
+        "kind": "Lemma",
+        "role": "координатное представление r6 = (0, 0, 0, 1)"
+      },
+      {
+        "name": "combo4",
+        "kind": "Definition",
+        "role": "линейная Q-комбинация a + b·√2 + c·√3 + k·√6 в E"
+      },
+      {
+        "name": "combo4_coords",
+        "kind": "Lemma",
+        "role": "совпадение комбинации combo4 a b c k с четвёркой (a, b, c, k)"
+      },
+      {
+        "name": "E_basis_over_Q",
+        "kind": "Theorem",
+        "role": "★ система {1, √2, √3, √6} порождает E над Q и линейно независима (степень 4)"
+      },
+      {
+        "name": "inK",
+        "kind": "Definition",
+        "role": "предикат принадлежности нижнему этажу Q[√2] внутри E (c2 = 0 и c3 = 0)"
+      },
+      {
+        "name": "inK_fixed_by_tau",
+        "kind": "Lemma",
+        "role": "совпадение подмножества inK с неподвижным множеством автоморфизма tau"
+      },
+      {
+        "name": "K_is_subfield",
+        "kind": "Theorem",
+        "role": "замкнутость нижнего этажа Q[√2] относительно всех полевых операций внутри E"
+      },
+      {
+        "name": "K_basis_over_Q",
+        "kind": "Theorem",
+        "role": "базис {1, √2} нижнего этажа K = Q[√2] над Q"
+      },
+      {
+        "name": "E_basis_over_K",
+        "kind": "Theorem",
+        "role": "базис {1, √3} поля E над промежуточным подполем K = Q[√2]"
+      },
+      {
+        "name": "prod_combo",
+        "kind": "Definition",
+        "role": "линейная комбинация четырёх попарных произведений базисов этажей {1, √2} × {1, √3}"
+      },
+      {
+        "name": "prod_combo_coords",
+        "kind": "Lemma",
+        "role": "совпадение комбинации попарных произведений prod_combo с четвёркой координат"
+      },
+      {
+        "name": "tower_law_Q23",
+        "kind": "Theorem",
+        "role": "★ конкретный закон башни [E:Q] = [E:K]·[K:Q] = 2·2 = 4 на попарных произведениях базисов"
+      },
+      {
+        "name": "sqrt_in_E_pm",
+        "kind": "Lemma",
+        "role": "в целостном поле E уравнение x^2 = r^2 имеет только решения x = r и x = -r"
+      },
+      {
+        "name": "r2_sq",
+        "kind": "Lemma",
+        "role": "тождество (√2)^2 = 2 в поле E"
+      },
+      {
+        "name": "r3_sq",
+        "kind": "Lemma",
+        "role": "тождество (√3)^2 = 3 в поле E"
+      },
+      {
+        "name": "Eneg_sq",
+        "kind": "Lemma",
+        "role": "тождество (-r)^2 = r^2 в поле E"
+      },
+      {
+        "name": "E_is_splitting_field",
+        "kind": "Theorem",
+        "role": "★ E есть поле разложения (x^2 - 2)(x^2 - 3): оба сомножителя полностью распадаются в E, и E порождено Q, √2, √3"
+      },
+      {
+        "name": "Q_alg_endo",
+        "kind": "Definition",
+        "role": "предикат Q-эндоморфизма алгебры E (сохранение Eeq, сложения, умножения и точек Q)"
+      },
+      {
+        "name": "sig_compat",
+        "kind": "Lemma",
+        "role": "согласованность автоморфизма a_sig с равенством Eeq"
+      },
+      {
+        "name": "tau_compat",
+        "kind": "Lemma",
+        "role": "согласованность автоморфизма a_tau с равенством Eeq"
+      },
+      {
+        "name": "st_compat",
+        "kind": "Lemma",
+        "role": "согласованность автоморфизма a_st с равенством Eeq"
+      },
+      {
+        "name": "four_are_endo",
+        "kind": "Lemma",
+        "role": "четыре отображения id, sigma, tau, sigma·tau удовлетворяют Q_alg_endo"
+      },
+      {
+        "name": "galois_group_exactly_four",
+        "kind": "Theorem",
+        "role": "★★ всякий Q-эндоморфизм поля E поточечно равен одному из четырёх автоморфизмов {id, sigma, tau, sigma·tau}"
+      },
+      {
+        "name": "V4_table",
+        "kind": "Theorem",
+        "role": "полная таблица умножения Клейновой четвёрки V4 на элементах E"
+      },
+      {
+        "name": "degree_and_galois_order_Q23",
+        "kind": "Theorem",
+        "role": "★ сводная теорема: базис степени 4 над Q и совпадение группы Q-эндоморфизмов E с четырёхэлементной группой V4"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "E_is_iterated_quadratic",
+        "analysis": "Строит явный кольцевой изоморфизм to_pairs / of_pairs между четырёхкоординатной записью E и итерированным квадратичным расширением tower2_top Q_field 2 no_rational_sqrt2 three_in_Qsqrt2 three_nonsquare_in_Qsqrt2, перенося оттуда конструктивный обратный элемент без ручного разбора системы 4×4.",
+        "tags": [
+          "iterated-extension",
+          "ring-isomorphism",
+          "biquadratic-field",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "E_is_splitting_field",
+        "analysis": "Соединяет обратимость всех ненулевых элементов E, исчерпывающее описание корней x^2 = 2 (только ±r2) и x^2 = 3 (только ±r3) через отсутствие делителей нуля sqrt_in_E_pm и порождение всего E над Q корнями r2 и r3.",
+        "tags": [
+          "splitting-field",
+          "root-characterization",
+          "integral-domain",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "galois_group_exactly_four",
+        "analysis": "Доказывает без предварительной посылки биективности, что любой Q-эндоморфизм алгебры f : E -> E обязан переводить r2 в ±r2 и r3 в ±r3 (так как E — область целостности), а по линейности на базисе {1, r2, r3, r6} полностью совпадает с a_id, a_sig, a_tau или a_st.",
+        "tags": [
+          "galois-group",
+          "klein-four-group",
+          "automorphism-rigidity",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Конструктивное сведение биквадратичного поля разложения Q[√2, √3] к двухэтажному функтору QuadExt с доказательством жёсткости всех Q-эндоморфизмов (|Aut(E/Q)| = [E:Q] = 4) без вложения в C.",
+      "caveat": "Теория поля разложения Q(√2, √3) и его группы Галуа V_4 — классический учебный пример теории Галуа. Общая теорема о совпадении |Aut(E/F)| = [E:F] для произвольных конечных расширений Галуа в этом файле не формулируется."
+    },
+    "tags": [
+      "algebra",
+      "biquadratic-field",
+      "splitting-field",
+      "galois-group",
+      "V4",
+      "tower-law",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает со строкой STATUS в конце файла (48 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 65 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1950,
+    "path": "src/algebra/GaloisCorrespondenceQ23.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Fundamental Theorem of Galois Theory instantiated on Q(sqrt(2), sqrt(3)) / Q with Galois group V_4: order-reversing bijection H |-> Fix(H) and K |-> Stab(K) between the 5 subgroups of V_4 and the 5 intermediate fields {Q, Q(sqrt(2)), Q(sqrt(3)), Q(sqrt(6)), E}. Constructively, classification of an arbitrary Q-subalgebra K requires decidability of membership of the three radical generators r2, r3, r6 in K, stated explicitly as hypotheses.",
+    "title": "Complete bidirectional Galois correspondence for Q[sqrt(2), sqrt(3)] / Q with group V4, 0 axioms",
+    "topic": "Enumerates all 5 boolean subgroups of V4 = {id, sig, tau, st}, defines Fix and Stab, proves Stab(Fix(S)) = S, bidirectional inclusion reversal, strictness of all 6 lattice edges, subfield closure of Fix(S), and classifies every Q-subalgebra K with decided membership of r2, r3, r6 as one of the 5 fixed subfields, yielding Fix(Stab(K)) = K.",
+    "role": "Culminating concrete Galois correspondence module for Chapter XI, upgrading GaloisCorrespondence.v (numeric degree/order counts) and GaloisQ23.v (forward Fix table) to a full bidirectional lattice anti-isomorphism.",
+    "qed": 51,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Lia Lra Bool",
+      "ToS: algebra.GaloisQ23 algebra.FieldQ23"
+    ],
+    "err": {
+      "elements": "Symmetry symbols V4 = {v_id, v_sig, v_tau, v_st}, boolean subsets S : V4 -> bool, coordinate predicates P_E, P_Q2, P_Q3, P_Q6, P_Q, and intermediate predicates K : E -> Prop.",
+      "roles": "Fix as invariant-locus functor from symmetry subgroups to subfields; Stab as symmetry-stabilizer functor from subalgebras to subgroups; r2, r3, r6 as separating witnesses on the 6 lattice edges.",
+      "rules": "v4_subgroups_exactly_five; Stab_Fix (Stab(Fix S) = S); galois_inclusion_reversing; intermediate_closed (Fix(Stab K) = K under decided membership of r2, r3, r6).",
+      "p4": "Constructive honesty in subfield classification: instead of invoking excluded middle on arbitrary predicates K : E -> Prop, intermediate_classification states the exact 3-bit decision (K r2 \\/ ~ K r2), (K r3 \\/ ~ K r3), (K r6 \\/ ~ K r6) needed to locate K in the lattice."
+    },
+    "lemmas": [
+      {
+        "name": "V4",
+        "kind": "Inductive",
+        "role": "индуктивный тип четырёх элементов группы Клейна {v_id, v_sig, v_tau, v_st}"
+      },
+      {
+        "name": "act",
+        "kind": "Definition",
+        "role": "действие элементов V4 автоморфизмами a_id, a_sig, a_tau, a_st на поле E"
+      },
+      {
+        "name": "v4_mul",
+        "kind": "Definition",
+        "role": "таблица умножения группы Клейна V4"
+      },
+      {
+        "name": "v4_group_laws",
+        "kind": "Lemma",
+        "role": "ассоциативность, нейтральность v_id, инволютивность каждого элемента и коммутативность V4"
+      },
+      {
+        "name": "act_mul",
+        "kind": "Lemma",
+        "role": "согласованность действия act с умножением в группе V4"
+      },
+      {
+        "name": "act_endo",
+        "kind": "Lemma",
+        "role": "каждый элемент V4 действует на E как Q-эндоморфизм алгебры"
+      },
+      {
+        "name": "act_faithful",
+        "kind": "Lemma",
+        "role": "точность действия V4 на E: равные на всём E действия совпадают в V4"
+      },
+      {
+        "name": "galois_group_is_V4",
+        "kind": "Theorem",
+        "role": "★ всякий Q-эндоморфизм поля E единственным образом представляется элементом группы V4"
+      },
+      {
+        "name": "is_subgroup",
+        "kind": "Definition",
+        "role": "предикат подгруппы булева подмножества S : V4 -> bool (содержит v_id и замкнута относительно v4_mul)"
+      },
+      {
+        "name": "H_id",
+        "kind": "Definition",
+        "role": "тривиальная подгруппа {id} в V4"
+      },
+      {
+        "name": "H_sig",
+        "kind": "Definition",
+        "role": "двухэлементная подгруппа {id, sigma} в V4"
+      },
+      {
+        "name": "H_tau",
+        "kind": "Definition",
+        "role": "двухэлементная подгруппа {id, tau} в V4"
+      },
+      {
+        "name": "H_st",
+        "kind": "Definition",
+        "role": "двухэлементная подгруппа {id, sigma·tau} в V4"
+      },
+      {
+        "name": "H_all",
+        "kind": "Definition",
+        "role": "полная подгруппа V4"
+      },
+      {
+        "name": "same",
+        "kind": "Definition",
+        "role": "поточечное равенство булевых подмножеств V4"
+      },
+      {
+        "name": "five_are_subgroups",
+        "kind": "Lemma",
+        "role": "все пять выделенных подмножеств H_id, H_sig, H_tau, H_st, H_all являются подгруппами V4"
+      },
+      {
+        "name": "subgroup_same",
+        "kind": "Lemma",
+        "role": "перенос свойства подгруппы вдоль поточечного равенства same"
+      },
+      {
+        "name": "v4_subgroups_exactly_five",
+        "kind": "Theorem",
+        "role": "★ исчерпывающая классификация: подгрупп в V4 ровно пять"
+      },
+      {
+        "name": "Fix",
+        "kind": "Definition",
+        "role": "неподвижное подмножество Fix S в E относительно булева набора симметрий S"
+      },
+      {
+        "name": "FixP",
+        "kind": "Definition",
+        "role": "неподвижное подмножество FixP S в E относительно пропозиционального набора симметрий S"
+      },
+      {
+        "name": "Stab",
+        "kind": "Definition",
+        "role": "стабилизатор Stab K в V4 подмножества K поля E"
+      },
+      {
+        "name": "P_E",
+        "kind": "Definition",
+        "role": "координатный предикат всего поля E"
+      },
+      {
+        "name": "P_Q3",
+        "kind": "Definition",
+        "role": "координатный предикат подполя Q[√3] (c1 = 0 и c3 = 0)"
+      },
+      {
+        "name": "P_Q2",
+        "kind": "Definition",
+        "role": "координатный предикат подполя Q[√2] (c2 = 0 и c3 = 0)"
+      },
+      {
+        "name": "P_Q6",
+        "kind": "Definition",
+        "role": "координатный предикат подполя Q[√6] (c1 = 0 и c2 = 0)"
+      },
+      {
+        "name": "P_Q",
+        "kind": "Definition",
+        "role": "координатный предикат базового поля Q (c1 = c2 = c3 = 0)"
+      },
+      {
+        "name": "Fix_same",
+        "kind": "Lemma",
+        "role": "инвариантность неподвижного множества Fix относительно поточечного равенства подгрупп"
+      },
+      {
+        "name": "fixed_id",
+        "kind": "Lemma",
+        "role": "тождественная симметрия v_id оставляет неподвижным каждый элемент E"
+      },
+      {
+        "name": "Fix_H_id",
+        "kind": "Lemma",
+        "role": "неподвижное множество тривиальной подгруппы H_id совпадает со всем E"
+      },
+      {
+        "name": "Fix_H_sig",
+        "kind": "Lemma",
+        "role": "неподвижное множество подгруппы H_sig совпадает с Q[√3]"
+      },
+      {
+        "name": "Fix_H_tau",
+        "kind": "Lemma",
+        "role": "неподвижное множество подгруппы H_tau совпадает с Q[√2]"
+      },
+      {
+        "name": "Fix_H_st",
+        "kind": "Lemma",
+        "role": "неподвижное множество подгруппы H_st совпадает с Q[√6]"
+      },
+      {
+        "name": "Fix_H_all",
+        "kind": "Lemma",
+        "role": "неподвижное множество всей группы V4 совпадает с Q"
+      },
+      {
+        "name": "Fix_antitone",
+        "kind": "Lemma",
+        "role": "антимонотонность Fix: большей системе симметрий отвечает меньшее неподвижное множество"
+      },
+      {
+        "name": "sig_moves_r2",
+        "kind": "Lemma",
+        "role": "автоморфизм sigma сдвигает √2"
+      },
+      {
+        "name": "st_moves_r2",
+        "kind": "Lemma",
+        "role": "автоморфизм sigma·tau сдвигает √2"
+      },
+      {
+        "name": "tau_moves_r3",
+        "kind": "Lemma",
+        "role": "автоморфизм tau сдвигает √3"
+      },
+      {
+        "name": "st_moves_r3",
+        "kind": "Lemma",
+        "role": "автоморфизм sigma·tau сдвигает √3"
+      },
+      {
+        "name": "sig_moves_r6",
+        "kind": "Lemma",
+        "role": "автоморфизм sigma сдвигает √6"
+      },
+      {
+        "name": "tau_moves_r6",
+        "kind": "Lemma",
+        "role": "автоморфизм tau сдвигает √6"
+      },
+      {
+        "name": "r3_in_Q3",
+        "kind": "Lemma",
+        "role": "образующий √3 принадлежит координатному подполю P_Q3"
+      },
+      {
+        "name": "r2_in_Q2",
+        "kind": "Lemma",
+        "role": "образующий √2 принадлежит координатному подполю P_Q2"
+      },
+      {
+        "name": "r6_in_Q6",
+        "kind": "Lemma",
+        "role": "образующий √6 принадлежит координатному подполю P_Q6"
+      },
+      {
+        "name": "Stab_Fix",
+        "kind": "Theorem",
+        "role": "★ первое тождество замыкания Галуа: Stab(Fix S) = S для всякой подгруппы S в V4"
+      },
+      {
+        "name": "galois_inclusion_reversing",
+        "kind": "Theorem",
+        "role": "★ двустороннее обращение включений: S ⊆ S' равносильно Fix S' ⊆ Fix S для подгрупп V4"
+      },
+      {
+        "name": "galois_map_injective",
+        "kind": "Corollary",
+        "role": "инъективность отображения Fix на подгруппах V4"
+      },
+      {
+        "name": "galois_links_strict",
+        "kind": "Theorem",
+        "role": "строгость всех шести рёбер решётки промежуточных полей со свидетелями √2, √3, √6"
+      },
+      {
+        "name": "Q_subalgebra",
+        "kind": "Definition",
+        "role": "предикат Q-подалгебры в E (согласованность с Eeq, содержание Q, замкнутость по + и ·)"
+      },
+      {
+        "name": "fixed_by_endo_subalgebra",
+        "kind": "Lemma",
+        "role": "множество неподвижных точек любого Q-эндоморфизма образует Q-подалгебру"
+      },
+      {
+        "name": "fixed_by_inv",
+        "kind": "Lemma",
+        "role": "неподвижность ненулевого элемента при Q-эндоморфизме сохраняется при взятии обратного"
+      },
+      {
+        "name": "Fix_is_subfield",
+        "kind": "Theorem",
+        "role": "★ для любого S неподвижное множество Fix S является Q-подполем в E (замкнуто и по обратным)"
+      },
+      {
+        "name": "K_unscale",
+        "kind": "Lemma",
+        "role": "замкнутость Q-подалгебры K относительно деления на ненулевое рациональное число"
+      },
+      {
+        "name": "K_all",
+        "kind": "Lemma",
+        "role": "Q-подалгебра K, содержащая √2 и √3, совпадает со всем полем E"
+      },
+      {
+        "name": "K_r6",
+        "kind": "Lemma",
+        "role": "из принадлежности √2 и √3 подалгебре K следует принадлежность √6"
+      },
+      {
+        "name": "K_r3_from",
+        "kind": "Lemma",
+        "role": "из принадлежности √2 и √6 подалгебре K следует принадлежность √3 = (1/2)·√2·√6"
+      },
+      {
+        "name": "K_r2_from",
+        "kind": "Lemma",
+        "role": "из принадлежности √3 и √6 подалгебре K следует принадлежность √2 = (1/3)·√3·√6"
+      },
+      {
+        "name": "K_only2",
+        "kind": "Lemma",
+        "role": "если в K лежит √2, но не лежит √3, то все элементы K лежат в Q[√2]"
+      },
+      {
+        "name": "K_only3",
+        "kind": "Lemma",
+        "role": "если в K лежит √3, но не лежит √2, то все элементы K лежат в Q[√3]"
+      },
+      {
+        "name": "K_only6",
+        "kind": "Lemma",
+        "role": "если в K лежит √6, но не лежит √2, то все элементы K лежат в Q[√6]"
+      },
+      {
+        "name": "K_pair_23",
+        "kind": "Lemma",
+        "role": "возведение в квадрат элемента b·√2 + c·√3 ∈ K с b, c ≠ 0 доставляет √6 ∈ K"
+      },
+      {
+        "name": "K_pair_26",
+        "kind": "Lemma",
+        "role": "возведение в квадрат элемента b·√2 + k·√6 ∈ K с b, k ≠ 0 доставляет √3 ∈ K"
+      },
+      {
+        "name": "K_pair_36",
+        "kind": "Lemma",
+        "role": "возведение в квадрат элемента c·√3 + k·√6 ∈ K с c, k ≠ 0 доставляет √2 ∈ K"
+      },
+      {
+        "name": "K_none",
+        "kind": "Lemma",
+        "role": "если ни один из √2, √3, √6 не лежит в K, то K содержится в Q"
+      },
+      {
+        "name": "K_has_Q2",
+        "kind": "Lemma",
+        "role": "если √2 ∈ K, то K содержит всё подполе Q[√2]"
+      },
+      {
+        "name": "K_has_Q3",
+        "kind": "Lemma",
+        "role": "если √3 ∈ K, то K содержит всё подполе Q[√3]"
+      },
+      {
+        "name": "K_has_Q6",
+        "kind": "Lemma",
+        "role": "если √6 ∈ K, то K содержит всё подполе Q[√6]"
+      },
+      {
+        "name": "K_has_Q",
+        "kind": "Lemma",
+        "role": "всякая Q-подалгебра K содержит базовое поле Q"
+      },
+      {
+        "name": "intermediate_classification",
+        "kind": "Theorem",
+        "role": "★ всякая Q-подалгебра K с решённой принадлежностью √2, √3, √6 совпадает с одним из пяти Fix H"
+      },
+      {
+        "name": "intermediate_closed",
+        "kind": "Theorem",
+        "role": "★ автоматическая замкнутость такой подалгебры по обратным и второе тождество Галуа Fix(Stab K) = K"
+      },
+      {
+        "name": "galois_correspondence_Q23",
+        "kind": "Theorem",
+        "role": "★★ полный свод соответствия Галуа для Q[√2, √3]/Q: группа V4, 5 подгрупп, Stab(Fix S) = S, обращение включений и Fix(Stab K) = K"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "Stab_Fix",
+        "analysis": "Доказывает для всякой булевой подгруппы S : V4 -> bool точное совпадение Stab(Fix S) g <-> S g = true, используя классификацию v4_subgroups_exactly_five и явные сдвигаемые свидетели r2, r3, r6.",
+        "tags": [
+          "galois-correspondence",
+          "stabilizer",
+          "fixed-field",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "intermediate_classification",
+        "analysis": "При явных посылках разрешимости (K r2 \\/ ~ K r2), (K r3 \\/ ~ K r3), (K r6 \\/ ~ K r6) для произвольной Q-подалгебры K : E -> Prop доказывает через возведение в квадрат смешанных элементов (K_pair_23, K_pair_26, K_pair_36), что K обязана совпадать с одним из пяти неподвижных подполей Fix H_id, Fix H_sig, Fix H_tau, Fix H_st или Fix H_all.",
+        "tags": [
+          "intermediate-subfields",
+          "constructive-decidability",
+          "biquadratic-lattice",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "intermediate_closed",
+        "analysis": "Выводит из intermediate_classification и Fix_is_subfield, что всякая Q-подалгебра K между Q и E (с решённым вхождением r2, r3, r6) автоматически замкнута относительно обращения ненулевых элементов и удовлетворяет двойственному тождеству FixP(Stab K) <-> K.",
+        "tags": [
+          "galois-closure",
+          "subalgebra-is-field",
+          "V4",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Полное двустороннее соответствие Галуа Stab(Fix S) = S и Fix(Stab K) = K для Q[√2, √3]/Q с честной конструктивной посылкой 3-битной разрешимости вхождения образующих √2, √3, √6 в промежуточную подалгебру.",
+      "caveat": "Соответствие Галуа для биквадратичного расширения Q(√2, √3) с группой V_4 — классический модельный пример. В теоремах intermediate_classification и intermediate_closed посылкой стоят дизъюнкции (K r2 \\/ ~ K r2), (K r3 \\/ ~ K r3), (K r6 \\/ ~ K r6), заменяющие закон исключённого третьего для произвольного предиката K : E -> Prop; общая основная теорема теории Галуа для произвольных конечных расширений Галуа не формализована."
+    },
+    "tags": [
+      "algebra",
+      "galois-correspondence",
+      "V4",
+      "biquadratic-field",
+      "intermediate-fields",
+      "constructive-decidability",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает со строкой STATUS в конце файла (51 Qed, 0 Admitted, 0 axioms; локальная Hypothesis HK внутри Section Subalgebra погашена при закрытии раздела). По pa-all.tsv все 70 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1951,
+    "path": "src/algebra/IrreducibilityQ.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Irreducibility of degree-2 and degree-3 polynomials over Q[x] via absence of rational roots, the rational nth-root theorem (from Gauss's lemma), and the classic degree-4 counterexample x^4 - 4 = (x^2 - 2)(x^2 + 2) having no rational roots yet being reducible. Also audits the representation pitfall of list-based polynomials where trailing zeros inflate raw list length.",
+    "title": "True polynomial irreducibility over Q[x], degree-2/3 root criterion, nth-root test, and degree-4 boundary",
+    "topic": "Defines polynomial multiplication poly_mul and true irreducibility irreducible_Q (requiring nonzero leading coefficient lead_nz and non-factorizability into degree >= 1 factors), exposing why raw list length poly_degree fails under trailing zeros. Proves the iff between irreducibility and rootlessness in degrees 2 and 3, derives irrationality of sqrt(2), sqrt(3), sqrt(5), cbrt(2) uniformly from Q_nth_root_integer, proves irreducibility of x^2-2, x^3-2, x^2-x-1, and refutes the rootless criterion in degree 4 via x^4 - 4.",
+    "role": "Audit and algebraic backbone for Chapter XI.1-XI.2: replaces syntactic list-length proxies in FieldExtension.v with genuine polynomial factorization over Q[x], reused by QuadraticTower.v and SturmClosureAlgebraic.v.",
+    "qed": 33,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith ZArith List Lia Lra",
+      "ToS: algebra.FieldExtension algebra.RationalRootTest"
+    ],
+    "err": {
+      "elements": "Coefficient lists p : list Q (low-to-high degree), rational powers qpow r n, reference polynomials sqrt2_poly, cbrt2_poly, golden_poly, and quartic [-4; 0; 0; 0; 1].",
+      "roles": "lead_nz as the canonical degree guard excluding trailing-zero padding; irreducible_Q as genuine multiplicative indivisibility; Q_nth_root_integer as uniform irrationality oracle.",
+      "rules": "Degree additivity factor_degrees under lead_nz; degree <= 3 split forces a degree-1 factor (hence a rational root); degree 4 splits as 2 + 2 without rational roots.",
+      "p4": "Polynomials and divisibility tests operate on finite Q-lists and integer gcd/root bounds; irrationality is certified as absence of rational roots rather than construction of Dedekind cuts."
+    },
+    "lemmas": [
+      {
+        "name": "poly_degree_any_four",
+        "kind": "Lemma",
+        "role": "демонстрация ловушки представления: всякий список длины 4 имеет poly_degree = 3 независимо от корней"
+      },
+      {
+        "name": "degree3_list_with_rational_root",
+        "kind": "Lemma",
+        "role": "пример списка длины 4 (моном x^3) с poly_degree = 3 и рациональным корнем 0"
+      },
+      {
+        "name": "poly_degree_trailing_zero",
+        "kind": "Lemma",
+        "role": "пример: приписывание старшего нуля к x^2 - 2 меняет poly_degree с 2 на 3 без изменения функции"
+      },
+      {
+        "name": "poly_mul",
+        "kind": "Fixpoint",
+        "role": "умножение многочленов над Q в списочном представлении коэффициентов"
+      },
+      {
+        "name": "eval_poly_mul",
+        "kind": "Lemma",
+        "role": "гомоморфность вычисления значения многочлена: (p·q)(x) == p(x)·q(x)"
+      },
+      {
+        "name": "length_poly_add",
+        "kind": "Lemma",
+        "role": "длина суммы списков коэффициентов равна максимуму длин слагаемых"
+      },
+      {
+        "name": "length_poly_scale",
+        "kind": "Lemma",
+        "role": "сохранение длины списка коэффициентов при умножении на скаляр"
+      },
+      {
+        "name": "length_poly_mul",
+        "kind": "Lemma",
+        "role": "формула длины произведения непустых списков коэффициентов: len p + len q - 1"
+      },
+      {
+        "name": "eval_Forall2",
+        "kind": "Lemma",
+        "role": "совпадение значений покоэффициентно равных (Forall2 Qeq) многочленов"
+      },
+      {
+        "name": "lead_nz",
+        "kind": "Definition",
+        "role": "условие ненулевого старшего коэффициента списка ~ (last p 0 == 0)"
+      },
+      {
+        "name": "reducible_Q",
+        "kind": "Definition",
+        "role": "определение приводимости многочлена над Q: разложение в произведение двух факторов степени >= 1 с lead_nz"
+      },
+      {
+        "name": "irreducible_Q",
+        "kind": "Definition",
+        "role": "определение неприводимости многочлена над Q: lead_nz, степень >= 1 и отсутствие разложения reducible_Q"
+      },
+      {
+        "name": "factor_degrees",
+        "kind": "Lemma",
+        "role": "аддитивность степеней deg p = deg f + deg g и мультипликативность значений при разложении p = f·g"
+      },
+      {
+        "name": "linear_has_root",
+        "kind": "Lemma",
+        "role": "всякий многочлен первой степени b + a·x с a ≠ 0 имеет рациональный корень -b/a"
+      },
+      {
+        "name": "one_nz",
+        "kind": "Lemma",
+        "role": "лемма невырожденности 1 ≠ 0 в Q"
+      },
+      {
+        "name": "no_root_irreducible_deg23",
+        "kind": "Theorem",
+        "role": "★ многочлен степени 2 или 3 с ненулевым старшим коэффициентом и без рациональных корней неприводим над Q"
+      },
+      {
+        "name": "quadratic_irreducible_iff_no_root",
+        "kind": "Theorem",
+        "role": "★ для квадратного трёхчлена неприводимость над Q равносильна отсутствию рациональных корней"
+      },
+      {
+        "name": "cubic_irreducible_iff_no_root",
+        "kind": "Theorem",
+        "role": "★ для кубического многочлена неприводимость над Q равносильна отсутствию рациональных корней"
+      },
+      {
+        "name": "qpow",
+        "kind": "Fixpoint",
+        "role": "целая неотрицательная степень рационального числа"
+      },
+      {
+        "name": "qpow_comp",
+        "kind": "Lemma",
+        "role": "согласованность возведения в степень qpow с равенством Qeq"
+      },
+      {
+        "name": "frac_times_den",
+        "kind": "Lemma",
+        "role": "сокращение знаменателя дроби (p # d) при умножении на d"
+      },
+      {
+        "name": "qpow_frac",
+        "kind": "Lemma",
+        "role": "формула n-й степени несократимой записи дроби через zpow"
+      },
+      {
+        "name": "zpow_1",
+        "kind": "Lemma",
+        "role": "единица в любой натуральной степени zpow равна 1"
+      },
+      {
+        "name": "Q_nth_root_integer",
+        "kind": "Theorem",
+        "role": "★ следствие теста рациональных корней: если r^(k+1) равно целому m, то r — целое число и m = z^(k+1)"
+      },
+      {
+        "name": "no_int_square",
+        "kind": "Lemma",
+        "role": "целое число в интервалах (1, 4) и (4, 9) не является квадратом целого числа"
+      },
+      {
+        "name": "sqrt2_from_test",
+        "kind": "Theorem",
+        "role": "вывод отсутствия рационального корня у r^2 = 2 из общего теста Q_nth_root_integer"
+      },
+      {
+        "name": "sqrt3_from_test",
+        "kind": "Theorem",
+        "role": "вывод отсутствия рационального корня у r^2 = 3 из общего теста Q_nth_root_integer"
+      },
+      {
+        "name": "sqrt5_from_test",
+        "kind": "Theorem",
+        "role": "вывод отсутствия рационального корня у r^2 = 5 из общего теста Q_nth_root_integer"
+      },
+      {
+        "name": "cbrt2_from_test",
+        "kind": "Theorem",
+        "role": "вывод отсутствия рационального корня у r^3 = 2 из общего теста Q_nth_root_integer"
+      },
+      {
+        "name": "cube_test_from_general",
+        "kind": "Lemma",
+        "role": "вывод прежнего кубического взаимно-простого теста из общей леммы Гаусса"
+      },
+      {
+        "name": "sqrt2_poly_no_root",
+        "kind": "Theorem",
+        "role": "отсутствие рациональных корней у многочлена x^2 - 2"
+      },
+      {
+        "name": "cbrt2_poly_no_root",
+        "kind": "Theorem",
+        "role": "отсутствие рациональных корней у многочлена x^3 - 2"
+      },
+      {
+        "name": "sqrt2_poly_irreducible",
+        "kind": "Theorem",
+        "role": "★ неприводимость многочлена x^2 - 2 степени 2 над Q"
+      },
+      {
+        "name": "cbrt2_poly_irreducible",
+        "kind": "Theorem",
+        "role": "★ неприводимость многочлена x^3 - 2 степени 3 над Q"
+      },
+      {
+        "name": "golden_poly",
+        "kind": "Definition",
+        "role": "многочлен золотого сечения x^2 - x - 1"
+      },
+      {
+        "name": "golden_poly_at_x",
+        "kind": "Lemma",
+        "role": "тождество вычисления golden_poly в точке x"
+      },
+      {
+        "name": "golden_poly_irreducible",
+        "kind": "Theorem",
+        "role": "★ неприводимость многочлена золотого сечения x^2 - x - 1 над Q"
+      },
+      {
+        "name": "quartic_no_root_but_reducible",
+        "kind": "Theorem",
+        "role": "★ многочлен x^4 - 4 не имеет рациональных корней, но приводим над Q как (x^2 - 2)(x^2 + 2)"
+      },
+      {
+        "name": "no_root_criterion_fails_at_degree_4",
+        "kind": "Theorem",
+        "role": "★ опровержение корневого критерия неприводимости при степени 4"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "cubic_irreducible_iff_no_root",
+        "analysis": "Доказывает для любого кубического многочлена [c0; c1; c2; c3] с ~ c3 == 0 двустороннюю равносильность настоящей неприводимости irreducible_Q и отсутствия рациональных корней: разложение степени 3 = deg f + deg g вынуждает один из множителей иметь степень 1 и корень -b/a.",
+        "tags": [
+          "irreducibility",
+          "cubic-polynomial",
+          "Q-polynomials",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "Q_nth_root_integer",
+        "analysis": "Из общей леммы Гаусса RationalRootTest.gauss_coprime_power выводит единый критерий целочисленности корня k-й степени из целого числа m в Q, единообразно закрывая иррациональность √2, √3, √5 и ∛2 без отдельных ад-хок спусков по чётности.",
+        "tags": [
+          "rational-root-test",
+          "gauss-lemma",
+          "irrationality",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "no_root_criterion_fails_at_degree_4",
+        "analysis": "Предъявляет явный многочлен четвёртой степени x^4 - 4 с lead_nz и без рациональных корней, распадающийся на квадратичные множители (x^2 - 2)(x^2 + 2), фиксируя точную границу применимости корневого признака неприводимости.",
+        "tags": [
+          "counterexample",
+          "degree-4",
+          "boundary",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Честная формализация приводимости и неприводимости над Q[x] с явной защитой lead_nz от хвостовых нулей списочного представления, единым тестом корней n-й степени и границей на степени 4.",
+      "caveat": "Все доказанные теоремы (корневой критерий неприводимости для степеней 2 и 3, целочисленность рациональных корней из целых чисел, контрпример x^4 - 4) — стандартная классическая алгебра. Общая факторизация Кронекера и критерий Эйзенштейна для степеней >= 4 находятся в KroneckerTowerQuintic.v и SturmClosureAlgebraic.v."
+    },
+    "tags": [
+      "algebra",
+      "irreducibility",
+      "rational-root-test",
+      "polynomials",
+      "counterexample",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает со строкой STATUS в конце файла (33 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 39 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1952,
+    "path": "src/algebra/NormTowerUnits.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Hurwitz normed composition algebras in dimensions 1, 2, 4, 8 over Q (units {+-1}, rational circle group SO(2,Q), unit rational quaternions with crystallographic rotation orders vs forbidden order 5, and unit rational octonions forming a non-associative Moufang loop), together with the 2x2 traceless symmetric eigenvalue criterion det/discriminant squareness.",
+    "title": "Units of the 1-2-4-8 norm tower over Q, SO(2,Q) eigenvalue ElementZ gate, order-3 vs order-5 quaternion rotations, and octonion Moufang loop",
+    "topic": "Unifies the unit spheres N(x)=1 across all four Hurwitz dimensions over Q: {+-1} in dim 1; abelian group SO(2,Q) ~= unit rung-2 pairs in dim 2, coupled with the 2x2 traceless symmetric matrix [[eps,del],[del,-eps]] whose rational eigenvalue existence is proved equivalent to ElementZ(4(eps^2+del^2)) (decidable on Z) and to rational circle normalization; non-abelian unit quaternion group in dim 4 with explicit order-3 rotation qhalf = (1/2,1/2,1/2,1/2) and impossibility of any order-5 rational quaternion rotation via the golden-ratio polynomial; and non-associative unit octonion Moufang loop in dim 8.",
+    "role": "Cross-chapter synthesis bridging Chapters VI/VIII/XI: connects TwoSquares.v, HurwitzTheorem.v, Quaternion.v, MenuMatrix.v, and Irrationality.ElementZ into a single ladder of norm-1 symmetries and rational-vs-role-limit gates.",
+    "qed": 62,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith ZArith Lia Lra",
+      "ToS: stdlib.TwoSquares stdlib.HurwitzTheorem stdlib.Quaternion stdlib.MenuMatrix stdlib.Irrationality algebra.IrreducibilityQ"
+    ],
+    "err": {
+      "elements": "Rationals a in Q, 2x2 rational matrices Mat2 and circle pairs (x,y), rational quaternions H (including qhalf = (1/2,1/2,1/2,1/2)), and 8-coordinate rational octonions O8.",
+      "roles": "SO2Q / Hunit / Ounit as norm-preserving symmetry carriers at rungs 2, 4, 8; gap_matrix [[eps,del],[del,-eps]] as spectral probe whose rationality is gated by ElementZ; P5(a,|v|^2) as the 5-fold rotation obstruction.",
+      "rules": "Ladder of algebraic loss across 1-2-4-8: finite {+-1} -> infinite abelian group SO(2,Q) -> non-abelian group Hunit (admitting order-3 conjugation action but forbidding order 5 over Q because x^2=x+1 has no Q-root) -> non-associative Moufang loop Ounit.",
+      "p4": "Whether a 2x2 integer interaction matrix [[eps,del],[del,-eps]] possesses an actual rational eigenvalue (Element) or only a role-limit quadratic surd is algorithmically decidable via gap_matrix_eigenvalue_decidable_Z; similarly, 5-fold spatial rotation is blocked over Q by the absence of the golden Element."
+    },
+    "lemmas": [
+      {
+        "name": "ntu_sq_nonneg",
+        "kind": "Lemma",
+        "role": "неотрицательность квадрата любого рационального числа"
+      },
+      {
+        "name": "ntu_sq_pos",
+        "kind": "Lemma",
+        "role": "строгая положительность квадрата ненулевого рационального числа"
+      },
+      {
+        "name": "unit_one_closed",
+        "kind": "Lemma",
+        "role": "замкнутость единичной сферы размерности 1 (a^2 = 1) относительно умножения"
+      },
+      {
+        "name": "unit_one_is_pm1",
+        "kind": "Lemma",
+        "role": "единичные элементы одномерной нормы над Q исчерпываются ±1"
+      },
+      {
+        "name": "Mat2",
+        "kind": "Record",
+        "role": "запись рациональной матрицы 2×2"
+      },
+      {
+        "name": "Mat2_eq",
+        "kind": "Definition",
+        "role": "покоординатное рациональное равенство матриц 2×2"
+      },
+      {
+        "name": "Mat2_mul",
+        "kind": "Definition",
+        "role": "умножение рациональных матриц 2×2"
+      },
+      {
+        "name": "Mat2_id",
+        "kind": "Definition",
+        "role": "единичная матрица 2×2"
+      },
+      {
+        "name": "Mat2_transpose",
+        "kind": "Definition",
+        "role": "транспонирование матрицы 2×2"
+      },
+      {
+        "name": "Mat2_tr",
+        "kind": "Definition",
+        "role": "след рациональной матрицы 2×2"
+      },
+      {
+        "name": "Mat2_det",
+        "kind": "Definition",
+        "role": "определитель рациональной матрицы 2×2"
+      },
+      {
+        "name": "SO2Q",
+        "kind": "Definition",
+        "role": "предикат принадлежности матрицы группе собственных ортогональных поворотов SO(2, Q)"
+      },
+      {
+        "name": "rot",
+        "kind": "Definition",
+        "role": "матрица плоского поворота [[x, -y], [y, x]] по паре (x, y)"
+      },
+      {
+        "name": "unit2",
+        "kind": "Definition",
+        "role": "условие единичной двумерной нормы x^2 + y^2 == 1"
+      },
+      {
+        "name": "SO2Q_char",
+        "kind": "Lemma",
+        "role": "покоординатная характеризация матриц из SO(2, Q): a^2 + c^2 = 1, d = a, b = -c"
+      },
+      {
+        "name": "SO2Q_iff_unit_of_rung2",
+        "kind": "Theorem",
+        "role": "★ матрица лежит в SO(2, Q) тогда и только тогда, когда она есть rot(x, y) для единичного элемента этажа 2"
+      },
+      {
+        "name": "SO2Q_rot_iff",
+        "kind": "Lemma",
+        "role": "матрица rot z лежит в SO(2, Q) тогда и только тогда, когда z единичен"
+      },
+      {
+        "name": "SO2Q_is_rot",
+        "kind": "Corollary",
+        "role": "всякая матрица из SO(2, Q) представляется матрицей поворота единичной пары"
+      },
+      {
+        "name": "rot_mul",
+        "kind": "Theorem",
+        "role": "★ изоморфизм умножения: произведение матриц поворота совпадает с композицией rcompose этажа 2"
+      },
+      {
+        "name": "Mat2_mul_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность умножения матриц 2×2"
+      },
+      {
+        "name": "Mat2_mul_id_l",
+        "kind": "Lemma",
+        "role": "нейтральность Mat2_id слева"
+      },
+      {
+        "name": "Mat2_mul_id_r",
+        "kind": "Lemma",
+        "role": "нейтральность Mat2_id справа"
+      },
+      {
+        "name": "SO2Q_mul_closed",
+        "kind": "Theorem",
+        "role": "замкнутость SO(2, Q) относительно умножения матриц"
+      },
+      {
+        "name": "SO2Q_id",
+        "kind": "Lemma",
+        "role": "принадлежность единичной матрицы группе SO(2, Q)"
+      },
+      {
+        "name": "SO2Q_transpose_inverse",
+        "kind": "Theorem",
+        "role": "обратимость матрицы из SO(2, Q) через транспонирование"
+      },
+      {
+        "name": "SO2Q_commutative",
+        "kind": "Theorem",
+        "role": "коммутативность группы поворотов SO(2, Q)"
+      },
+      {
+        "name": "SO2Q_group",
+        "kind": "Theorem",
+        "role": "★ сводная теорема: SO(2, Q) образует коммутативную группу"
+      },
+      {
+        "name": "rot_345_SO2Q",
+        "kind": "Lemma",
+        "role": "пифагорова точка (3/5, 4/5) задаёт матрицу из SO(2, Q)"
+      },
+      {
+        "name": "Mat2_eigen",
+        "kind": "Definition",
+        "role": "определение рационального собственного значения матрицы 2×2 с ненулевым собственным вектором"
+      },
+      {
+        "name": "eig_vec1",
+        "kind": "Lemma",
+        "role": "построение собственного вектора (b, lam - a) по корню характеристического многочлена при ненулевом слагаемом"
+      },
+      {
+        "name": "eig_vec2",
+        "kind": "Lemma",
+        "role": "построение собственного вектора (lam - d, c) в вырожденном случае b = 0, lam = a"
+      },
+      {
+        "name": "eigenvalue_iff_charpoly_root",
+        "kind": "Theorem",
+        "role": "★ число lam есть собственное значение матрицы 2×2 тогда и только тогда, когда оно зануляет x^2 - tr(A)x + det(A)"
+      },
+      {
+        "name": "gap_matrix",
+        "kind": "Definition",
+        "role": "бесследовая симметричная матрица зазора [[eps, del], [del, -eps]]"
+      },
+      {
+        "name": "gap_matrix_tr_det",
+        "kind": "Lemma",
+        "role": "совпадение следа и определителя gap_matrix с функциями gap_tr и gap_det из MenuMatrix.v"
+      },
+      {
+        "name": "gap_matrix_eigenvalue_iff",
+        "kind": "Theorem",
+        "role": "равносильность существования собственного значения gap_matrix предикату has_rat_eig"
+      },
+      {
+        "name": "gap_disc_Z_bridge",
+        "kind": "Lemma",
+        "role": "мост между рациональным дискриминантом discQ и целочисленным gap_disc на целых параметрах"
+      },
+      {
+        "name": "gap_eig_iff_elementZ",
+        "kind": "Theorem",
+        "role": "★★ для целых (eps, del) рациональное собственное значение существует тогда и только тогда, когда выполнено ElementZ (4(eps^2 + del^2))"
+      },
+      {
+        "name": "gap_eig_decidable_Z",
+        "kind": "Corollary",
+        "role": "★ алгоритмическая разрешимость has_rat_eig для целых параметров (eps, del)"
+      },
+      {
+        "name": "gap_matrix_eigenvalue_decidable_Z",
+        "kind": "Corollary",
+        "role": "★ алгоритмическая разрешимость существования рационального собственного значения у целочисленной матрицы [[eps, del], [del, -eps]]"
+      },
+      {
+        "name": "gap_eig_iff_rational_circle_point",
+        "kind": "Theorem",
+        "role": "для ненулевых (eps, del) рациональное собственное значение равносильно нормируемости направления в рациональную точку окружности"
+      },
+      {
+        "name": "gap_matrix_gate",
+        "kind": "Theorem",
+        "role": "★ матричный критерий зазора: спектр [[eps, del], [del, -eps]] лежит в Q тогда и только тогда, когда (eps, del) кратно единичной паре из SO(2, Q)"
+      },
+      {
+        "name": "qnorm4_is_Hnorm2",
+        "kind": "Lemma",
+        "role": "совпадение четырёхмерной нормы qnorm4 и кватернионной нормы Hnorm2"
+      },
+      {
+        "name": "Hunit",
+        "kind": "Definition",
+        "role": "предикат единичного рационального кватерниона Hnorm2 q == 1"
+      },
+      {
+        "name": "Hconj_mul_left",
+        "kind": "Lemma",
+        "role": "тождество Hconj a · a = (Hnorm2 a, 0, 0, 0) для кватернионов"
+      },
+      {
+        "name": "unit_quaternions_form_group",
+        "kind": "Theorem",
+        "role": "★ единичные рациональные кватернионы образуют некоммутативную группу с обратным Hconj"
+      },
+      {
+        "name": "qhalf_sq",
+        "kind": "Lemma",
+        "role": "формула квадрата кватерниона Гурвица qhalf = (1/2, 1/2, 1/2, 1/2)"
+      },
+      {
+        "name": "qhalf_pow6",
+        "kind": "Lemma",
+        "role": "шестая степень кватерниона qhalf равна 1"
+      },
+      {
+        "name": "qhalf_cube_not_one",
+        "kind": "Lemma",
+        "role": "куб кватерниона qhalf равен -1, а не 1 (сам кватернион имеет порядок 6, а не 3)"
+      },
+      {
+        "name": "qhalf_action_formula",
+        "kind": "Theorem",
+        "role": "★ сопряжение кватернионом qhalf циклически переставляет мнимые координаты (w, x, y, z) ↦ (w, z, x, y)"
+      },
+      {
+        "name": "conjugate_action_Heq",
+        "kind": "Lemma",
+        "role": "согласованность действия сопряжением conjugate_action с равенством Heq"
+      },
+      {
+        "name": "qhalf_action_not_id",
+        "kind": "Lemma",
+        "role": "действие сопряжением кватернионом qhalf нетривиально (сдвигает qi)"
+      },
+      {
+        "name": "qhalf_action_order3_all",
+        "kind": "Theorem",
+        "role": "троекратное сопряжение кватернионом qhalf тождественно на всём H"
+      },
+      {
+        "name": "qhalf_rotation_has_order_3",
+        "kind": "Theorem",
+        "role": "★ единичный рациональный кватернион qhalf задаёт пространственный поворот точного порядка 3"
+      },
+      {
+        "name": "Hpow5",
+        "kind": "Definition",
+        "role": "пятая степень рационального кватерниона"
+      },
+      {
+        "name": "P5",
+        "kind": "Definition",
+        "role": "однородный многочлен 5a^4 - 10a^2·n + n^2 векторной части пятой степени кватерниона"
+      },
+      {
+        "name": "pow5_vector_part",
+        "kind": "Lemma",
+        "role": "разложение мнимой части q^5 в произведение P5(a, |v|^2) на векторную часть v"
+      },
+      {
+        "name": "P5_zero_gives_golden",
+        "kind": "Lemma",
+        "role": "нуль формы P5(a, n) при n > 0 доставляет рациональный корень золотого уравнения g^2 = g + 1"
+      },
+      {
+        "name": "order5_quaternion_forces_golden",
+        "kind": "Theorem",
+        "role": "нескалярный кватернион с вещественной пятой степенью вынуждал бы рациональное золотое сечение"
+      },
+      {
+        "name": "no_rational_quaternion_of_order5",
+        "kind": "Theorem",
+        "role": "★★ запрет порядка 5: если q^5 скалярен у рационального кватерниона q, то и сам q скалярен (поворот тождествен)"
+      },
+      {
+        "name": "pow5_scalar_part",
+        "kind": "Lemma",
+        "role": "явная формула скалярной части пятой степени кватерниона"
+      },
+      {
+        "name": "q_pow5_one",
+        "kind": "Lemma",
+        "role": "единственность рационального корня уравнения a^5 == 1 (только a == 1)"
+      },
+      {
+        "name": "rational_quaternion_pow5_one",
+        "kind": "Theorem",
+        "role": "★ среди рациональных кватернионов нет элементов порядка 5: q^5 = 1 влечёт q = 1"
+      },
+      {
+        "name": "O8",
+        "kind": "Record",
+        "role": "запись восьмикоординатного рационального октониона"
+      },
+      {
+        "name": "Oeq",
+        "kind": "Definition",
+        "role": "покоординатное рациональное равенство октонионов"
+      },
+      {
+        "name": "Omul",
+        "kind": "Definition",
+        "role": "билинейное умножение октонионов по восьми квадратичным формам теоремы Дегена — Грейвса"
+      },
+      {
+        "name": "Onorm",
+        "kind": "Definition",
+        "role": "евклидова норма суммы восьми квадратов на O8"
+      },
+      {
+        "name": "Oconj",
+        "kind": "Definition",
+        "role": "сопряжение октониона (обращение знаков семи мнимых координат)"
+      },
+      {
+        "name": "Oscale",
+        "kind": "Definition",
+        "role": "умножение октониона на рациональный скаляр"
+      },
+      {
+        "name": "Oone",
+        "kind": "Definition",
+        "role": "единичный октонион (1, 0, ..., 0)"
+      },
+      {
+        "name": "oe2",
+        "kind": "Definition",
+        "role": "базисный мнимый октонион e_2"
+      },
+      {
+        "name": "oe3",
+        "kind": "Definition",
+        "role": "базисный мнимый октонион e_3"
+      },
+      {
+        "name": "oe5",
+        "kind": "Definition",
+        "role": "базисный мнимый октонион e_5"
+      },
+      {
+        "name": "Ounit",
+        "kind": "Definition",
+        "role": "предикат единичного рационального октониона Onorm a == 1"
+      },
+      {
+        "name": "Onorm_mult",
+        "kind": "Theorem",
+        "role": "мультипликативность восьмимерной нормы Onorm(a·b) = Onorm(a)·Onorm(b)"
+      },
+      {
+        "name": "Omul_one_l",
+        "kind": "Lemma",
+        "role": "нейтральность единичного октониона слева"
+      },
+      {
+        "name": "Omul_one_r",
+        "kind": "Lemma",
+        "role": "нейтральность единичного октониона справа"
+      },
+      {
+        "name": "oe_units",
+        "kind": "Lemma",
+        "role": "единичность базисных мнимых октонионов oe2, oe3, oe5"
+      },
+      {
+        "name": "octonion_not_associative",
+        "kind": "Theorem",
+        "role": "★ неассоциативность единичных октонионов: (oe2 · oe3) · oe5 ≠ oe2 · (oe3 · oe5)"
+      },
+      {
+        "name": "Oconj_cancel_l",
+        "kind": "Theorem",
+        "role": "левое сокращение с сопряжённым октонионом conj(a)·(a·b) = N(a)·b"
+      },
+      {
+        "name": "Oconj_cancel_r",
+        "kind": "Theorem",
+        "role": "правое сокращение с сопряжённым октонионом (b·a)·conj(a) = N(a)·b"
+      },
+      {
+        "name": "O_alt_l",
+        "kind": "Theorem",
+        "role": "левая альтернативность умножения октонионов (a·a)·b = a·(a·b)"
+      },
+      {
+        "name": "O_alt_r",
+        "kind": "Theorem",
+        "role": "правая альтернативность умножения октонионов (b·a)·a = b·(a·a)"
+      },
+      {
+        "name": "O_moufang",
+        "kind": "Theorem",
+        "role": "★ тождество Муфанг z·(x·(z·y)) = ((z·x)·z)·y на рациональных октонионах"
+      },
+      {
+        "name": "Onorm_conj",
+        "kind": "Lemma",
+        "role": "сохранение нормы октониона при сопряжении"
+      },
+      {
+        "name": "Oscale_unit",
+        "kind": "Lemma",
+        "role": "умножение на норму единичного октониона не меняет элемент"
+      },
+      {
+        "name": "unit_octonions_moufang_loop",
+        "kind": "Theorem",
+        "role": "★ единичные рациональные октонионы образуют неассоциативную петлю Муфанг с двусторонним обратным Oconj"
+      },
+      {
+        "name": "qi_qj_units",
+        "kind": "Lemma",
+        "role": "единичность кватернионных образующих qi и qj (свидетели некоммутативности на этаже 4)"
+      },
+      {
+        "name": "norm_tower_units_ladder",
+        "kind": "Theorem",
+        "role": "★★ сводная лестница единиц башни норм 1-2-4-8: {±1}, абелева SO(2,Q), неабелева группа Hunit и неассоциативная петля Муфанг Ounit"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "gap_eig_iff_elementZ",
+        "analysis": "Связывает спектральную задачу бесследовой симметричной матрицы 2×2 с онтологическим предикатом ElementZ из Irrationality.v: для целых (eps, del) рациональное собственное значение существует тогда и только тогда, когда 4(eps^2 + del^2) есть точный квадрат (ElementZ), что немедленно даёт разрешающую процедуру gap_matrix_eigenvalue_decidable_Z.",
+        "tags": [
+          "eigenvalues",
+          "ElementZ",
+          "role-limit-gate",
+          "decidability",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "no_rational_quaternion_of_order5",
+        "analysis": "Вычисляет векторную часть пятой степени кватерниона q^5 как P5(a, |v|^2)·v, где P5(a, n) = 5a^4 - 10a^2·n + n^2, и показывает, что нетривиальный поворот порядка, делящего 5, доставил бы рациональный корень многочлена золотого сечения x^2 - x - 1, противоречащий golden_poly_irreducible.",
+        "tags": [
+          "quaternions",
+          "crystallographic-restriction",
+          "golden-ratio",
+          "order-5-impossibility",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "unit_octonions_moufang_loop",
+        "analysis": "Доказывает на восьмикоординатных рациональных октонионах замкнутость единичной сферы Onorm = 1, двустороннее сокращение с сопряжённым Oconj, левую и правую альтернативность, тождество Муфанг O_moufang и неассоциативность на тройке (oe2, oe3, oe5).",
+        "tags": [
+          "octonions",
+          "moufang-loop",
+          "non-associative",
+          "hurwitz-1-2-4-8",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "norm_tower_units_ladder",
+        "analysis": "Сводит все четыре этажа композиционных норм 1, 2, 4, 8 над Q в единую теорему ступенчатой потери свойств единичной сферы: конечная группа {±1} -> бесконечная коммутативная группа SO(2, Q) -> некоммутативная группа единичных кватернионов -> неассоциативная петля Муфанг единичных октонионов.",
+        "tags": [
+          "hurwitz-ladder",
+          "norm-units",
+          "SO2Q",
+          "synthesis",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Единый безаксиомный синтез лестницы единиц норм 1–2–4–8 над Q (от {±1} и SO(2,Q) до кватернионных поворотов и петли Муфанг октонионов) и точного критерия рациональности спектра матрицы зазора 2×2 через разрешимый предикат ElementZ.",
+      "caveat": "Отдельные математические составляющие классические: башня Кэли — Диксона / Гурвица 1–2–4–8, теорема Муфанг для луп октонионов и кристаллографическое ограничение на конечные порядки рациональных кватернионных вращений (допустимы порядки 1, 2, 3, 4, 6, но не 5, так как cos(2π/5) иррационален). Полная классификация всех конечных подгрупп единичных рациональных кватернионов в файле не ставится целью."
+    },
+    "tags": [
+      "algebra",
+      "hurwitz-tower",
+      "SO2Q",
+      "quaternions",
+      "octonions",
+      "moufang-loop",
+      "ElementZ",
+      "golden-ratio",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает со строкой STATUS в конце файла (62 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 88 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1953,
+    "path": "src/algebra/PermutationGroups.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Symmetric and alternating groups S_3 (|S_3|=6) and A_5 < S_5 (|S_5|=120, |A_5|=60), perfection [A_5, A_5] = A_5, derived subgroup [S_5, S_5] = A_5, and non-solvability of A_5 and S_5 (the group-theoretic half of Abel-Ruffini). Removes the unused decidable-equality assumption from SolvableGroup.v's abstract obstruction theorem.",
+    "title": "Exhaustive S3, decidability-free non-solvability engine, and constructive A5 / S5 perfection and non-solvability",
+    "topic": "Certifies that GaloisGroup.v's six maps on {1,2,3} exhaust all permutations and are closed under composition; strengthens SolvableGroup.v by proving Perfect G -> NonAbelianFull G -> ~ Solvable G without decidable equality and exhibiting the trivial-group counterexample when NonAbelianFull is dropped; constructs S5 (120 elements) and A5 (60 elements) as genuine GroupStr instances via sig-types on 5-tuples, and proves by reflection + group engine that [A5,A5]=A5, [S5,S5]=A5, ~Solvable A5, and ~Solvable S5.",
+    "role": "Concrete group-theoretic engine for Chapter XI (Abel-Ruffini), directly reused by QuinticUnsolvable.v and KroneckerTowerQuintic.v to certify non-solvability of transitive subgroups generated by a 5-cycle and a transposition.",
+    "qed": 49,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List Arith PeanoNat Lia Bool Logic.Eqdep_dec",
+      "ToS: algebra.GaloisGroup algebra.SolvableGroup"
+    ],
+    "err": {
+      "elements": "6 permutations of {1,2,3} in s3_all; 5-point set Pt5 = {f0..f4}, 5-tuples Perm5, sig-types gT S5 (120 perms) and gT A5 (60 even perms), and formal derived subgroup derivedS H.",
+      "roles": "isperm and evenperm as decidable membership guards; derivedS as universal intersection of commutator-containing subgroups; A5sub as the stalling floor of S5's derived series.",
+      "rules": "Every element of A5 is a single commutator [a,b] in A5 (A5_all_commutators), hence [A5,A5]=A5; [S5,S5]=A5; derived_perfect_not_solvable blocks any abelian tower from reaching {id}.",
+      "p4": "Group orders 6, 60, 120 and commutator perfection of A5 are decided by finite boolean exhaustion over Pt5^5 (vm_compute), while Eqdep_dec.UIP_dec on bool gives proof-irrelevant sig-type equality with 0 axioms."
+    },
+    "lemmas": [
+      {
+        "name": "s3_all",
+        "kind": "Definition",
+        "role": "список шести именованных перестановок трёх точек из GaloisGroup.v"
+      },
+      {
+        "name": "s3_image",
+        "kind": "Definition",
+        "role": "тройка образов (p 1, p 2, p 3) перестановки p"
+      },
+      {
+        "name": "s3_images",
+        "kind": "Lemma",
+        "role": "явный список шести троек образов для элементов s3_all"
+      },
+      {
+        "name": "s3_six_distinct",
+        "kind": "Lemma",
+        "role": "попарная различность шести расстановок списка s3_all (NoDup)"
+      },
+      {
+        "name": "s3_arrangements_complete",
+        "kind": "Lemma",
+        "role": "полнота списка s3_all: всякая биекция на {1, 2, 3} даёт одну из шести троек"
+      },
+      {
+        "name": "s3_closed",
+        "kind": "Theorem",
+        "role": "замкнутость шестиэлементного набора s3_all относительно композиции во всех точках nat"
+      },
+      {
+        "name": "s3_order_is_length",
+        "kind": "Lemma",
+        "role": "совпадение константы s3_order = 6 с длиной списка s3_all"
+      },
+      {
+        "name": "comm_closed",
+        "kind": "Lemma",
+        "role": "всякая подгруппа H содержит коммутаторы своих элементов"
+      },
+      {
+        "name": "derivedS",
+        "kind": "Definition",
+        "role": "производная подгруппа [H, H] как пересечение всех подгрупп, содержащих коммутаторы из H (Defined)"
+      },
+      {
+        "name": "derived_exists",
+        "kind": "Theorem",
+        "role": "существование производной подгруппы IsDerived G H (derivedS H) у всякой подгруппы"
+      },
+      {
+        "name": "perfect_nonabelian_not_solvable_nodec",
+        "kind": "Theorem",
+        "role": "★ совершенная неабелева группа неразрешима — без посылки разрешимости равенства в группе"
+      },
+      {
+        "name": "derived_perfect_not_solvable",
+        "kind": "Theorem",
+        "role": "★ если производная подгруппа D = [H, H] совершенна и нетривиальна, то H неразрешима (~ SolvableFrom G H)"
+      },
+      {
+        "name": "unitGroup",
+        "kind": "Definition",
+        "role": "одноэлементная группа на типе unit (Defined)"
+      },
+      {
+        "name": "unit_perfect",
+        "kind": "Lemma",
+        "role": "совершенность тривиальной одноэлементной группы"
+      },
+      {
+        "name": "unit_solvable",
+        "kind": "Lemma",
+        "role": "разрешимость тривиальной одноэлементной группы"
+      },
+      {
+        "name": "perfect_and_solvable_exists",
+        "kind": "Theorem",
+        "role": "существование совершенной и одновременно разрешимой группы (необходимость условия неабелевости)"
+      },
+      {
+        "name": "Pt5",
+        "kind": "Inductive",
+        "role": "индуктивный тип пяти точек {f0, f1, f2, f3, f4}"
+      },
+      {
+        "name": "eqF",
+        "kind": "Definition",
+        "role": "булево равенство точек типа Pt5"
+      },
+      {
+        "name": "eqF_true",
+        "kind": "Lemma",
+        "role": "корректность булева равенства eqF: eqF a b = true влечёт a = b"
+      },
+      {
+        "name": "eqF_refl",
+        "kind": "Lemma",
+        "role": "рефлексивность булева равенства eqF"
+      },
+      {
+        "name": "Perm5",
+        "kind": "Record",
+        "role": "запись пятёрки образов отображения Pt5 -> Pt5"
+      },
+      {
+        "name": "eqP",
+        "kind": "Definition",
+        "role": "булево покоординатное равенство пятёрок Perm5"
+      },
+      {
+        "name": "eqP_true",
+        "kind": "Lemma",
+        "role": "корректность булева равенства eqP: eqP p q = true влечёт p = q"
+      },
+      {
+        "name": "eqP_refl",
+        "kind": "Lemma",
+        "role": "рефлексивность булева равенства eqP"
+      },
+      {
+        "name": "ap",
+        "kind": "Definition",
+        "role": "применение пятёрки Perm5 к точке из Pt5"
+      },
+      {
+        "name": "cmp",
+        "kind": "Definition",
+        "role": "композиция пятёрок Perm5"
+      },
+      {
+        "name": "idP",
+        "kind": "Definition",
+        "role": "тождественная пятёрка (f0, f1, f2, f3, f4)"
+      },
+      {
+        "name": "pre",
+        "kind": "Definition",
+        "role": "поиск прообраза точки j в пятёрке p"
+      },
+      {
+        "name": "invP",
+        "kind": "Definition",
+        "role": "обратная пятёрка образов для перестановки из Perm5"
+      },
+      {
+        "name": "commP",
+        "kind": "Definition",
+        "role": "коммутатор a · b · a^{-1} · b^{-1} двух пятёрок Perm5"
+      },
+      {
+        "name": "ap_cmp",
+        "kind": "Lemma",
+        "role": "согласованность применения ap с композицией cmp"
+      },
+      {
+        "name": "ap_id",
+        "kind": "Lemma",
+        "role": "тождественность применения idP на точках Pt5"
+      },
+      {
+        "name": "cmp_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность композиции cmp на Perm5"
+      },
+      {
+        "name": "cmp_id_l",
+        "kind": "Lemma",
+        "role": "нейтральность idP слева при композиции cmp"
+      },
+      {
+        "name": "cmp_id_r",
+        "kind": "Lemma",
+        "role": "нейтральность idP справа при композиции cmp"
+      },
+      {
+        "name": "isperm",
+        "kind": "Definition",
+        "role": "булев тест биективности пятёрки Perm5 (попарная различность пяти образов)"
+      },
+      {
+        "name": "nF",
+        "kind": "Definition",
+        "role": "номер точки Pt5 в диапазоне 0..4"
+      },
+      {
+        "name": "gtF",
+        "kind": "Definition",
+        "role": "булево сравнение номеров точек для счёта инверсий"
+      },
+      {
+        "name": "oddp",
+        "kind": "Definition",
+        "role": "булева чётность числа инверсий пятёрки Perm5 (через сложение по модулю 2)"
+      },
+      {
+        "name": "evenperm",
+        "kind": "Definition",
+        "role": "булев тест чётной перестановки (isperm и чётное число инверсий)"
+      },
+      {
+        "name": "allF",
+        "kind": "Definition",
+        "role": "список всех пяти точек типа Pt5"
+      },
+      {
+        "name": "allP",
+        "kind": "Definition",
+        "role": "полный список всех 5^5 = 3125 пятёрок типа Perm5"
+      },
+      {
+        "name": "In_allF",
+        "kind": "Lemma",
+        "role": "всякая точка Pt5 входит в список allF"
+      },
+      {
+        "name": "In_allP",
+        "kind": "Lemma",
+        "role": "всякая пятёрка Perm5 входит в список allP"
+      },
+      {
+        "name": "nodup_b",
+        "kind": "Fixpoint",
+        "role": "булева проверка отсутствия повторов в списке элементов Perm5"
+      },
+      {
+        "name": "nodup_b_NoDup",
+        "kind": "Lemma",
+        "role": "корректность булевой проверки nodup_b => NoDup"
+      },
+      {
+        "name": "okl",
+        "kind": "Definition",
+        "role": "подсписок пятёрок из allP, удовлетворяющих булеву фильтру ok"
+      },
+      {
+        "name": "ok_in",
+        "kind": "Lemma",
+        "role": "всякая пятёрка с ok p = true входит в отфильтрованный список okl"
+      },
+      {
+        "name": "in_ok",
+        "kind": "Lemma",
+        "role": "всякий элемент списка okl удовлетворяет ok p = true"
+      },
+      {
+        "name": "ok_cmp",
+        "kind": "Lemma",
+        "role": "замкнутость фильтра ok относительно композиции по проверенному на okl свойству"
+      },
+      {
+        "name": "inv_facts",
+        "kind": "Lemma",
+        "role": "замкнутость фильтра ok относительно invP и двустороннее сокращение обратного"
+      },
+      {
+        "name": "PermT",
+        "kind": "Definition",
+        "role": "сигма-тип элементов {p : Perm5 | ok p = true}"
+      },
+      {
+        "name": "PermT_ext",
+        "kind": "Lemma",
+        "role": "экстенсиональность равенства в PermT по первой проекции (через UIP_dec для bool)"
+      },
+      {
+        "name": "Top",
+        "kind": "Definition",
+        "role": "умножение в подгруппе PermT"
+      },
+      {
+        "name": "Tid",
+        "kind": "Definition",
+        "role": "единица в подгруппе PermT"
+      },
+      {
+        "name": "Tinv",
+        "kind": "Definition",
+        "role": "обратный элемент в подгруппе PermT"
+      },
+      {
+        "name": "PG",
+        "kind": "Definition",
+        "role": "общая конструкция структуры GroupStr на конечном булевом подмножестве PermT (Defined)"
+      },
+      {
+        "name": "S5_cl",
+        "kind": "Lemma",
+        "role": "булева проверка замкнутости всех 120 перестановок S5 относительно композиции"
+      },
+      {
+        "name": "S5_inv",
+        "kind": "Lemma",
+        "role": "булева проверка замкнутости и обратимости всех 120 перестановок S5"
+      },
+      {
+        "name": "S5",
+        "kind": "Definition",
+        "role": "симметрическая группа S5 как экземпляр GroupStr"
+      },
+      {
+        "name": "A5_cl",
+        "kind": "Lemma",
+        "role": "булева проверка замкнутости всех 60 чётных перестановок A5 относительно композиции"
+      },
+      {
+        "name": "A5_inv",
+        "kind": "Lemma",
+        "role": "булева проверка замкнутости и обратимости всех 60 чётных перестановок A5"
+      },
+      {
+        "name": "A5",
+        "kind": "Definition",
+        "role": "знакопеременная группа A5 как экземпляр GroupStr"
+      },
+      {
+        "name": "S5_has_120_elements",
+        "kind": "Theorem",
+        "role": "★ в группе S5 ровно 120 попарно различных перестановок"
+      },
+      {
+        "name": "A5_has_60_elements",
+        "kind": "Theorem",
+        "role": "★ в группе A5 ровно 60 попарно различных чётных перестановок"
+      },
+      {
+        "name": "A5_all_commutators",
+        "kind": "Lemma",
+        "role": "булева проверка: каждый из 60 элементов A5 равен коммутатору двух элементов A5"
+      },
+      {
+        "name": "even_is_commutator",
+        "kind": "Lemma",
+        "role": "всякая чётная перестановка пяти точек представима как коммутатор двух чётных перестановок"
+      },
+      {
+        "name": "A5_perfect",
+        "kind": "Theorem",
+        "role": "★ совершенность знакопеременной группы A5: [A5, A5] = A5"
+      },
+      {
+        "name": "c012",
+        "kind": "Definition",
+        "role": "тройной цикл (0 1 2) в Perm5"
+      },
+      {
+        "name": "c013",
+        "kind": "Definition",
+        "role": "тройной цикл (0 1 3) в Perm5"
+      },
+      {
+        "name": "t01",
+        "kind": "Definition",
+        "role": "транспозиция (0 1) в Perm5"
+      },
+      {
+        "name": "mkA",
+        "kind": "Definition",
+        "role": "упаковка пятёрки с доказательством чётности в элемент gT A5"
+      },
+      {
+        "name": "mkS",
+        "kind": "Definition",
+        "role": "упаковка пятёрки с доказательством перестановочности в элемент gT S5"
+      },
+      {
+        "name": "A5_nonabelian",
+        "kind": "Theorem",
+        "role": "неабелевость группы A5 на некоммутирующих тройных циклах (0 1 2) и (0 1 3)"
+      },
+      {
+        "name": "A5_not_solvable",
+        "kind": "Theorem",
+        "role": "★ неразрешимость знакопеременной группы A5 (~ Solvable A5)"
+      },
+      {
+        "name": "evenperm_isperm",
+        "kind": "Lemma",
+        "role": "всякая чётная перестановка является перестановкой"
+      },
+      {
+        "name": "A5sub",
+        "kind": "Definition",
+        "role": "знакопеременная группа A5 как подгруппа SubGrp внутри S5 (Defined)"
+      },
+      {
+        "name": "S5_comm_even",
+        "kind": "Lemma",
+        "role": "булева проверка чётности коммутатора любых двух перестановок из S5"
+      },
+      {
+        "name": "lift_comm",
+        "kind": "Lemma",
+        "role": "всякая подгруппа S5, содержащая коммутаторы A5, содержит всю подгруппу A5sub"
+      },
+      {
+        "name": "A5sub_perfect",
+        "kind": "Theorem",
+        "role": "совершенность A5sub как подгруппы внутри S5: [A5sub, A5sub] = A5sub"
+      },
+      {
+        "name": "S5_derived_is_A5",
+        "kind": "Theorem",
+        "role": "★ производная подгруппа всей группы S5 в точности равна A5sub"
+      },
+      {
+        "name": "A5sub_nontrivial",
+        "kind": "Lemma",
+        "role": "нетривиальность подгруппы A5sub в S5 (содержит цикл c012 ≠ id)"
+      },
+      {
+        "name": "S5_not_solvable",
+        "kind": "Theorem",
+        "role": "★★ неразрешимость симметрической группы S5 (~ Solvable S5)"
+      },
+      {
+        "name": "S5_not_perfect",
+        "kind": "Theorem",
+        "role": "группа S5 не совершенна (транспозиция t01 не лежит в её производной подгруппе A5)"
+      },
+      {
+        "name": "quintic_group_engine",
+        "kind": "Theorem",
+        "role": "★ сводная теорема группового ядра Абеля — Руффини для A5 и S5"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "perfect_nonabelian_not_solvable_nodec",
+        "analysis": "Усиливает абстрактную теорему SolvableGroup.perfect_nonabelian_not_solvable, полностью снимая лишнюю посылку разрешимости равенства в группе G; необходимость посылки NonAbelianFull отдельно удостоверена контрпримером perfect_and_solvable_exists на одноэлементной группе.",
+        "tags": [
+          "solvable-groups",
+          "perfect-groups",
+          "premise-audit",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "A5_perfect",
+        "analysis": "Через конечную булеву проверку A5_all_commutators доказывает, что каждый из 60 элементов знакопеременной группы A5 уже является одиночным коммутатором двух элементов из A5, откуда A5 совпадает со своей производной подгруппой.",
+        "tags": [
+          "A5",
+          "commutator-subgroup",
+          "reflection",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "S5_not_solvable",
+        "analysis": "Устанавливает S5_derived_is_A5 ([S5, S5] = A5sub) и применяет шаг derived_perfect_not_solvable к совершенной нетривиальной подгруппе A5sub, получая ~ Solvable S5 за 0 аксиом.",
+        "tags": [
+          "S5",
+          "abel-ruffini",
+          "non-solvable",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Конструктивное построение S5 (120 элементов) и A5 (60 элементов) как настоящих групп с вычислительным доказательством [A5, A5] = A5, [S5, S5] = A5 и снятием посылки разрешимости равенства в абстрактном критерии неразрешимости.",
+      "caveat": "Неразрешимость A_5 и S_5 и совпадение [S_5, S_5] = A_5 — классическая теория групп. Модуль закрывает чисто групповую половину теоремы Абеля — Руффини на конечном типе из 5 точек."
+    },
+    "tags": [
+      "algebra",
+      "permutation-groups",
+      "S3",
+      "A5",
+      "S5",
+      "solvable-groups",
+      "abel-ruffini",
+      "reflection",
+      "0-axioms"
+    ],
+    "notes": "В файле 49 Qed и 4 прозрачных определения Defined (derivedS, unitGroup, PG, A5sub); строка STATUS в конце файла указывает 49 Qed, 0 Admitted, 0 axioms (локальные Hypothesis внутри Section выгружены в обычные импликации). По pa-all.tsv все 85 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1954,
+    "path": "src/algebra/PrimeField.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Finite prime field F_p = Z / pZ for every prime p >= 2, Fermat's little theorem inverse a^(-1) = a^(p-2) mod p, and Lagrange's divisibility ord_p(a) | (p - 1) in the multiplicative group F_p^*. Unifies FiniteFieldFp.v's hard-coded tables for p=5,7 into a single parametric Field instance over all primes.",
+    "title": "Parametric prime field F_p for every prime p, Fermat inverse a^(p-2), and multiplicative order dividing p-1",
+    "topic": "Constructs F_p for arbitrary prime p (modular_arithmetic.is_prime p) in two dual presentations: as a setoid RingField.Field on nat with equality cong p and inverse a^(p-2) (Fp_field), and on canonical residues 0..p-1 with fp_add, fp_mul (Fp_residues_field). Proves absence of zero divisors, exact residue class representatives, existence and uniqueness of multiplicative order is_order p a k for p ∤ a, divisibility k | (p-1), and instantiates F5, F7 with cyclic unit groups.",
+    "role": "General prime-characteristic field rung for Chapter XI: places F_p into the exact same RingField.Field record as Q and its algebraic extensions, while upgrading FiniteFieldFp.v from p=5,7 tables to all primes.",
+    "qed": 59,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith PeanoNat Lia",
+      "ToS: stdlib.GroupTheory stdlib.RingField numbertheory.ModularArithmetic algebra.FiniteFieldFp"
+    ],
+    "err": {
+      "elements": "Natural numbers under modular congruence cong p a b (a mod p = b mod p), canonical residues 0..p-1, and exponents k in is_order p a k.",
+      "roles": "a^(p-2) as uniform constructive multiplicative inverse across all primes; least_pos_witness as L5 minimal-period extractor for multiplicative order.",
+      "rules": "Fermat congruence a^(p-1) = 1 (mod p) => a * a^(p-2) = 1 (mod p); Euclidean division of p-1 by the minimal period k forces k | (p-1).",
+      "p4": "Each F_p has finitely many residue classes 0..p-1 (Fp_exactly_p_classes), and multiplicative orders are bounded witnesses in 1..p-1 extracted by decidable search."
+    },
+    "lemmas": [
+      {
+        "name": "cong",
+        "kind": "Definition",
+        "role": "сравнимость натуральных чисел по модулю p: a mod p = b mod p"
+      },
+      {
+        "name": "cong_refl",
+        "kind": "Lemma",
+        "role": "рефлексивность сравнимости cong p"
+      },
+      {
+        "name": "cong_sym",
+        "kind": "Lemma",
+        "role": "симметричность сравнимости cong p"
+      },
+      {
+        "name": "cong_trans",
+        "kind": "Lemma",
+        "role": "транзитивность сравнимости cong p"
+      },
+      {
+        "name": "cong_add",
+        "kind": "Lemma",
+        "role": "совместимость сложения со сравнимостью по модулю p"
+      },
+      {
+        "name": "cong_mul",
+        "kind": "Lemma",
+        "role": "совместимость умножения со сравнимостью по модулю p"
+      },
+      {
+        "name": "cong_pow",
+        "kind": "Lemma",
+        "role": "совместимость возведения в степень со сравнимостью по модулю p"
+      },
+      {
+        "name": "fp_opp",
+        "kind": "Definition",
+        "role": "противоположный представитель p - (a mod p) по модулю p"
+      },
+      {
+        "name": "cong_opp",
+        "kind": "Lemma",
+        "role": "совместимость операции fp_opp со сравнимостью по модулю p"
+      },
+      {
+        "name": "fp_opp_l",
+        "kind": "Lemma",
+        "role": "сравнимость суммы fp_opp p a + a с нулём по модулю p >= 1"
+      },
+      {
+        "name": "fpc_add_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность сложения по модулю p"
+      },
+      {
+        "name": "fpc_add_0_l",
+        "kind": "Lemma",
+        "role": "нейтральность нуля слева по модулю p"
+      },
+      {
+        "name": "fpc_add_comm",
+        "kind": "Lemma",
+        "role": "коммутативность сложения по модулю p"
+      },
+      {
+        "name": "fpc_mul_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность умножения по модулю p"
+      },
+      {
+        "name": "fpc_mul_comm",
+        "kind": "Lemma",
+        "role": "коммутативность умножения по модулю p"
+      },
+      {
+        "name": "fpc_mul_1_l",
+        "kind": "Lemma",
+        "role": "нейтральность единицы слева при умножении по модулю p"
+      },
+      {
+        "name": "fpc_distr",
+        "kind": "Lemma",
+        "role": "дистрибутивность умножения относительно сложения по модулю p"
+      },
+      {
+        "name": "prime_ge_1",
+        "kind": "Lemma",
+        "role": "всякое простое число p удовлетворяет 1 <= p"
+      },
+      {
+        "name": "not_cong0_not_divides",
+        "kind": "Lemma",
+        "role": "несравнимость с нулём по модулю p влечёт неделимость на p"
+      },
+      {
+        "name": "Fp_fermat",
+        "kind": "Theorem",
+        "role": "малая теорема Ферма в записи сравнимости: a^(p-1) ≡ 1 (mod p) при простом p и a ≢ 0"
+      },
+      {
+        "name": "fp_inv_r",
+        "kind": "Theorem",
+        "role": "★ формула обратного класса по модулю простого p: a · a^(p-2) ≡ 1 (mod p)"
+      },
+      {
+        "name": "Fp_group",
+        "kind": "Definition",
+        "role": "аддитивная группа классов вычетов Z/pZ как экземпляр Group"
+      },
+      {
+        "name": "Fp_ring",
+        "kind": "Definition",
+        "role": "коммутативное кольцо классов вычетов Z/pZ при p >= 1 как экземпляр Ring"
+      },
+      {
+        "name": "Fp_field",
+        "kind": "Definition",
+        "role": "★ простое поле F_p при произвольном простом p как экземпляр записи Field"
+      },
+      {
+        "name": "Fp_field_data",
+        "kind": "Lemma",
+        "role": "раскрытие компонент записи Fp_field (носитель nat, равенство cong p, обратный a^(p-2))"
+      },
+      {
+        "name": "Fp_nontrivial",
+        "kind": "Theorem",
+        "role": "нетривиальность простого поля F_p: 0 ≢ 1 (mod p)"
+      },
+      {
+        "name": "Fp_no_zero_divisors",
+        "kind": "Theorem",
+        "role": "отсутствие делителей нуля по простому модулю p"
+      },
+      {
+        "name": "Fp_exactly_p_classes",
+        "kind": "Theorem",
+        "role": "★ всякое натуральное число сравнимо по модулю p >= 1 ровно с одним каноническим вычетом 0..p-1"
+      },
+      {
+        "name": "Fp_residues_distinct",
+        "kind": "Theorem",
+        "role": "попарная несравнимость различных канонических вычетов из 0..p-1"
+      },
+      {
+        "name": "fp_add_class",
+        "kind": "Lemma",
+        "role": "согласованность операции на вычетах fp_add с обычным сложением по модулю p"
+      },
+      {
+        "name": "fp_mul_class",
+        "kind": "Lemma",
+        "role": "согласованность операции на вычетах fp_mul с обычным умножением по модулю p"
+      },
+      {
+        "name": "fp_add_comm",
+        "kind": "Lemma",
+        "role": "коммутативность сложения вычетов fp_add"
+      },
+      {
+        "name": "fp_mul_comm",
+        "kind": "Lemma",
+        "role": "коммутативность умножения вычетов fp_mul"
+      },
+      {
+        "name": "fp_add_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность сложения вычетов fp_add"
+      },
+      {
+        "name": "fp_mul_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность умножения вычетов fp_mul"
+      },
+      {
+        "name": "fp_distr",
+        "kind": "Lemma",
+        "role": "дистрибутивность умножения вычетов fp_mul относительно fp_add"
+      },
+      {
+        "name": "fp_add_0",
+        "kind": "Lemma",
+        "role": "нейтральность нуля слева для вычетов a < p"
+      },
+      {
+        "name": "fp_mul_1",
+        "kind": "Lemma",
+        "role": "нейтральность единицы слева для вычетов a < p"
+      },
+      {
+        "name": "fp_add_opp",
+        "kind": "Lemma",
+        "role": "противоположный вычет (p - a) mod p аннулирует a < p относительно fp_add"
+      },
+      {
+        "name": "zero_no_inverse_general",
+        "kind": "Theorem",
+        "role": "отсутствие мультипликативного обратного у нуля при всяком модуле p >= 2"
+      },
+      {
+        "name": "residue_not_divisible",
+        "kind": "Lemma",
+        "role": "ненулевой канонический вычет 1 <= a <= p - 1 не делится на p"
+      },
+      {
+        "name": "Fp_has_inverses",
+        "kind": "Theorem",
+        "role": "формула (a^(p-2)) mod p удовлетворяет предикату обратимости вычетов has_inverses p"
+      },
+      {
+        "name": "Fp_inverse_in_range",
+        "kind": "Theorem",
+        "role": "обратный вычет (a^(p-2)) mod p сам лежит в диапазоне 1..p-1"
+      },
+      {
+        "name": "Fp_residues_field",
+        "kind": "Theorem",
+        "role": "★ сводная теорема полевых аксиом на канонических вычетах 0..p-1 для любого простого p"
+      },
+      {
+        "name": "is_order",
+        "kind": "Definition",
+        "role": "определение мультипликативного порядка элемента a по модулю p как наименьшего k >= 1 с a^k mod p = 1"
+      },
+      {
+        "name": "pow_mul_mod_one",
+        "kind": "Lemma",
+        "role": "возведение сравнения a^k mod p = 1 в кратную степень k·q"
+      },
+      {
+        "name": "order_divides_exponent",
+        "kind": "Theorem",
+        "role": "всякий показатель n с a^n mod p = 1 делится на мультипликативный порядок k"
+      },
+      {
+        "name": "order_pow_one_iff",
+        "kind": "Theorem",
+        "role": "★ двусторонний критерий: a^n mod p = 1 тогда и только тогда, когда порядок k делит n"
+      },
+      {
+        "name": "order_divides_p_minus_1",
+        "kind": "Theorem",
+        "role": "★ мультипликативный порядок не делящегося на простое p числа делит p - 1"
+      },
+      {
+        "name": "order_unique",
+        "kind": "Lemma",
+        "role": "единственность мультипликативного порядка элемента по модулю p"
+      },
+      {
+        "name": "least_pos_witness",
+        "kind": "Lemma",
+        "role": "извлечение наименьшего положительного свидетеля разрешимого свойства на отрезке 1..m"
+      },
+      {
+        "name": "order_exists_and_divides",
+        "kind": "Theorem",
+        "role": "★ у всякого числа, не кратного простому p, существует мультипликативный порядок, делящий p - 1"
+      },
+      {
+        "name": "residue_order_divides",
+        "kind": "Corollary",
+        "role": "следствие о существовании и делимости порядка на p - 1 для каждого вычета 1 <= a <= p - 1"
+      },
+      {
+        "name": "prime_5",
+        "kind": "Lemma",
+        "role": "доказательство простоты числа 5"
+      },
+      {
+        "name": "prime_7",
+        "kind": "Lemma",
+        "role": "доказательство простоты числа 7"
+      },
+      {
+        "name": "F5",
+        "kind": "Definition",
+        "role": "поле F_5 как частный экземпляр общего конструктора Fp_field"
+      },
+      {
+        "name": "F7",
+        "kind": "Definition",
+        "role": "поле F_7 как частный экземпляр общего конструктора Fp_field"
+      },
+      {
+        "name": "general_inverse_is_inv5",
+        "kind": "Lemma",
+        "role": "совпадение общей формулы a^(5-2) mod 5 с таблицей inv5 на 1..4"
+      },
+      {
+        "name": "general_inverse_is_inv7",
+        "kind": "Lemma",
+        "role": "совпадение общей формулы a^(7-2) mod 7 с таблицей inv7 на 1..6"
+      },
+      {
+        "name": "zero_no_inverse_F5",
+        "kind": "Theorem",
+        "role": "частный случай необратимости нуля в F_5"
+      },
+      {
+        "name": "F5_orders",
+        "kind": "Theorem",
+        "role": "таблица точных мультипликативных порядков элементов 1..4 в F_5^* (1, 4, 4, 2)"
+      },
+      {
+        "name": "F7_orders",
+        "kind": "Theorem",
+        "role": "таблица точных мультипликативных порядков элементов 1..6 в F_7^* (1, 3, 6, 3, 6, 2)"
+      },
+      {
+        "name": "F5_orders_divide",
+        "kind": "Corollary",
+        "role": "делимость порядков всех ненулевых вычетов F_5 на 4"
+      },
+      {
+        "name": "F7_orders_divide",
+        "kind": "Corollary",
+        "role": "делимость порядков всех ненулевых вычетов F_7 на 6"
+      },
+      {
+        "name": "F5_units_cyclic",
+        "kind": "Theorem",
+        "role": "цикличность мультипликативной группы F_5^* с первообразным корнем 2"
+      },
+      {
+        "name": "F7_units_cyclic",
+        "kind": "Theorem",
+        "role": "цикличность мультипликативной группы F_7^* с первообразным корнем 3"
+      },
+      {
+        "name": "prime_field_synthesis",
+        "kind": "Theorem",
+        "role": "★ сводная теорема о поле F_p: обратимость через a^(p-2), отсутствие делителей нуля, p классов и делимость порядков на p - 1"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "Fp_field",
+        "analysis": "Упаковывает при произвольном простом p (is_prime p) натуральные числа со сравнимостью cong p и явным обратным a^(p-2) из малой теоремы Ферма в ту же запись RingField.Field, в которой живут Q и его алгебраические расширения.",
+        "tags": [
+          "prime-field",
+          "fermat-little-theorem",
+          "setoid-field",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "order_exists_and_divides",
+        "analysis": "Соединяет малую теорему Ферма a^(p-1) mod p = 1 с конструктивным извлечением наименьшего положительного периода least_pos_witness и делением с остатком p - 1 на k, доказывая существование, единственность и делимость ord_p(a) | (p - 1) для всех p и a с ~ divides p a.",
+        "tags": [
+          "multiplicative-order",
+          "lagrange-divisibility",
+          "L5-minimal-witness",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "Fp_residues_field",
+        "analysis": "Даёт второе, чисто вычислительное представление простого поля F_p непосредственно на канонических остатках 0..p-1 с лейбницевским равенством nat и операциями fp_add, fp_mul.",
+        "tags": [
+          "canonical-residues",
+          "finite-field",
+          "computable-arithmetic",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Единая параметрическая конструкция простого поля F_p для всех простых p сразу в двух представлениях (сетоидная запись RingField.Field и канонические остатки 0..p-1) с конструктивным выводом существования порядка и его делимости на p - 1.",
+      "caveat": "Поле вычетов Z/pZ, обращение через a^(p-2) по малой теореме Ферма и делимость мультипликативного порядка на p - 1 — базовые классические результаты теории чисел и алгебры. Общая теорема о цикличности F_p^* для произвольного простого p здесь доказана только для конкретных p = 5 и p = 7 (F5_units_cyclic, F7_units_cyclic)."
+    },
+    "tags": [
+      "algebra",
+      "numbertheory",
+      "prime-field",
+      "fermat-little-theorem",
+      "multiplicative-order",
+      "finite-fields",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает с шапкой файла (59 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 67 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1955,
+    "path": "src/algebra/QuadraticExtension.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Quadratic field extension F(sqrt(d)) ~= F[x]/(x^2 - d) over an arbitrary field F when d is not a square in F, together with norm N(a + b*sqrt(d)) = a^2 - d*b^2, Galois conjugation, degree-2 basis {1, sqrt(d)}, and iterated biquadratic extension F(sqrt(d))(sqrt(e)) of degree 4. Notably proved over RingField.Field without assuming decidable equality on F.",
+    "title": "Decidability-free quadratic extension functor QuadExt F d Hd over any Field and two-story basis",
+    "topic": "Builds the quadratic extension QuadExt F d Hd : Field on pairs K * K over an arbitrary RingField.Field F and non-square d (fld_nonsquare F d), without assuming decidable equality on F. Derives additive commutativity of any Field from ring distributivity, proves norm non-vanishing in constructive negated form (~ qx_eq z 0 -> ~ qx_norm z =f 0), establishes conjugation automorphism, basis {1, qx_root}, and iterates the functor once to obtain tower2_top with 4-element basis {1, sqrt(d), sqrt(e), sqrt(d)sqrt(e)}.",
+    "role": "Load-bearing algebraic functor reused across QuadraticFieldsQ.v, FieldQ23.v, QuadraticTower.v, RadicalTower.v, and SturmClosureAlgebraic.v.",
+    "qed": 43,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Ring Setoid Morphisms",
+      "ToS: stdlib.GroupTheory stdlib.RingField"
+    ],
+    "err": {
+      "elements": "Base field F : Field with carrier K, non-square parameter d : K, pairs (a, b) : K * K, norm qx_norm, conjugate qx_conj, and two-story elements ((a,b),(c,k)) in tower2_top.",
+      "roles": "fld_nonsquare F d as the exact irreducibility guard; qx_conj as base-fixing involution; QuadExt as endofunctor on Field enabling arbitrary iteration.",
+      "rules": "z * conj(z) = N(z) = a^2 - d*b^2; ~ (a=0 /\\ b=0) with fld_nonsquare d implies ~ (N(z) = 0) constructively without case-splitting on b =? 0; iterating QuadExt multiplies basis size 2 * 2 = 4.",
+      "p4": "Adjoining sqrt(d) is a uniform pair-rule functor on Field->Field requiring neither field completion nor excluded middle / equality decidability on the base field."
+    },
+    "lemmas": [
+      {
+        "name": "fld_sub",
+        "kind": "Definition",
+        "role": "вычитание x + (-y) в произвольном поле записи Field"
+      },
+      {
+        "name": "fld_nonsquare",
+        "kind": "Definition",
+        "role": "условие неквадратности элемента d в поле F: ни для какого r не выполнено r·r =f d"
+      },
+      {
+        "name": "fld_sth",
+        "kind": "Lemma",
+        "role": "эквивалентность сетоидного равенства fld_eq произвольного поля F"
+      },
+      {
+        "name": "fld_ext",
+        "kind": "Lemma",
+        "role": "морфизм операций сложения, умножения и противоположного относительно fld_eq (ring_eq_ext)"
+      },
+      {
+        "name": "fld_eq_equiv",
+        "kind": "Instance",
+        "role": "локальный экземпляр Equivalence для равенства в базовом поле F"
+      },
+      {
+        "name": "fld_add_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для сложения в базовом поле F"
+      },
+      {
+        "name": "fld_mul_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для умножения в базовом поле F"
+      },
+      {
+        "name": "fld_opp_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для противоположного элемента в базовом поле F"
+      },
+      {
+        "name": "fld_inv_proper",
+        "kind": "Lemma",
+        "role": "согласованность обращения f_inv с равенством fld_eq в поле F"
+      },
+      {
+        "name": "fld_double",
+        "kind": "Lemma",
+        "role": "тождество (1 + 1)·x =f x + x в любом поле"
+      },
+      {
+        "name": "fld_add_comm",
+        "kind": "Lemma",
+        "role": "★ вывод коммутативности сложения в произвольном RingField.Field из дистрибутивности (1 + 1)(x + y)"
+      },
+      {
+        "name": "fld_rth",
+        "kind": "Lemma",
+        "role": "структура коммутативного кольца ring_theory для тактики ring над произвольным полем F"
+      },
+      {
+        "name": "fld_no_zero_div",
+        "kind": "Lemma",
+        "role": "отсутствие делителей нуля в поле F в безразрешимой форме: x·y = 0 и x ≠ 0 влекут y = 0"
+      },
+      {
+        "name": "fld_sq_zero",
+        "kind": "Lemma",
+        "role": "конструктивная форма x^2 = 0 => ~ ~ (x = 0) над произвольным полем без разрешимого равенства"
+      },
+      {
+        "name": "fld_trivial_all_zero",
+        "kind": "Lemma",
+        "role": "в вырожденном поле с 1 =f 0 все элементы равны нулю"
+      },
+      {
+        "name": "qx_eq",
+        "kind": "Definition",
+        "role": "покоординатное равенство пар в квадратичном расширении F[√d]"
+      },
+      {
+        "name": "qx_add",
+        "kind": "Definition",
+        "role": "покоординатное сложение пар в F[√d]"
+      },
+      {
+        "name": "qx_opp",
+        "kind": "Definition",
+        "role": "покоординатное взятие противоположного элемента в F[√d]"
+      },
+      {
+        "name": "qx_mul",
+        "kind": "Definition",
+        "role": "умножение пар (a, b)·(c, e) = (ac + d·be, ae + bc) в F[√d]"
+      },
+      {
+        "name": "qx_0",
+        "kind": "Definition",
+        "role": "нулевая пара (0, 0) в F[√d]"
+      },
+      {
+        "name": "qx_1",
+        "kind": "Definition",
+        "role": "единичная пара (1, 0) в F[√d]"
+      },
+      {
+        "name": "qx_norm",
+        "kind": "Definition",
+        "role": "квадратичная норма N(a, b) = a^2 - d·b^2 со значениями в базовом поле F"
+      },
+      {
+        "name": "qx_conj",
+        "kind": "Definition",
+        "role": "сопряжение Галуа (a, b) ↦ (a, -b) в F[√d]"
+      },
+      {
+        "name": "qx_inv",
+        "kind": "Definition",
+        "role": "явная формула обратного элемента (a·N(z)^{-1}, -b·N(z)^{-1}) в F[√d]"
+      },
+      {
+        "name": "qx_of",
+        "kind": "Definition",
+        "role": "вложение базового поля a ↦ (a, 0) в F[√d]"
+      },
+      {
+        "name": "qx_root",
+        "kind": "Definition",
+        "role": "присоединённый квадратный корень (0, 1) из d в F[√d]"
+      },
+      {
+        "name": "qx_eq_refl",
+        "kind": "Lemma",
+        "role": "рефлексивность равенства пар qx_eq"
+      },
+      {
+        "name": "qx_eq_sym",
+        "kind": "Lemma",
+        "role": "симметричность равенства пар qx_eq"
+      },
+      {
+        "name": "qx_eq_trans",
+        "kind": "Lemma",
+        "role": "транзитивность равенства пар qx_eq"
+      },
+      {
+        "name": "qx_add_compat",
+        "kind": "Lemma",
+        "role": "согласованность сложения пар qx_add с qx_eq"
+      },
+      {
+        "name": "qx_opp_compat",
+        "kind": "Lemma",
+        "role": "согласованность противоположного элемента qx_opp с qx_eq"
+      },
+      {
+        "name": "qx_mul_compat",
+        "kind": "Lemma",
+        "role": "согласованность умножения пар qx_mul с qx_eq"
+      },
+      {
+        "name": "qx_add_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность сложения пар в F[√d]"
+      },
+      {
+        "name": "qx_add_0_l",
+        "kind": "Lemma",
+        "role": "нейтральность qx_0 слева при сложении в F[√d]"
+      },
+      {
+        "name": "qx_opp_l",
+        "kind": "Lemma",
+        "role": "левый противоположный элемент qx_opp в F[√d]"
+      },
+      {
+        "name": "qx_mul_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность умножения пар в F[√d]"
+      },
+      {
+        "name": "qx_mul_comm",
+        "kind": "Lemma",
+        "role": "коммутативность умножения пар в F[√d]"
+      },
+      {
+        "name": "qx_mul_1_l",
+        "kind": "Lemma",
+        "role": "нейтральность qx_1 слева при умножении в F[√d]"
+      },
+      {
+        "name": "qx_distrib_l",
+        "kind": "Lemma",
+        "role": "левая дистрибутивность умножения относительно сложения в F[√d]"
+      },
+      {
+        "name": "QuadExt_group",
+        "kind": "Definition",
+        "role": "аддитивная группа пар F[√d] при произвольном d как экземпляр Group"
+      },
+      {
+        "name": "QuadExt_ring",
+        "kind": "Definition",
+        "role": "коммутативное кольцо пар F[√d] при произвольном d как экземпляр Ring"
+      },
+      {
+        "name": "qx_norm_compat",
+        "kind": "Lemma",
+        "role": "согласованность квадратичной нормы qx_norm с равенством qx_eq"
+      },
+      {
+        "name": "qx_norm_mul",
+        "kind": "Lemma",
+        "role": "мультипликативность квадратичной нормы N(z·w) =f N(z)·N(w)"
+      },
+      {
+        "name": "qx_mul_conj",
+        "kind": "Lemma",
+        "role": "тождество z · conj(z) = qx_of(N(z)) в F[√d]"
+      },
+      {
+        "name": "qx_conj_automorphism",
+        "kind": "Theorem",
+        "role": "★ сопряжение qx_conj есть инволютивный F-автоморфизм кольца F[√d], переводящий qx_root в -qx_root"
+      },
+      {
+        "name": "qx_of_hom",
+        "kind": "Lemma",
+        "role": "сохранение сложения, умножения и единицы при вложении базы qx_of"
+      },
+      {
+        "name": "qx_of_inj",
+        "kind": "Lemma",
+        "role": "инъективность вложения базового поля qx_of"
+      },
+      {
+        "name": "qx_root_sq",
+        "kind": "Lemma",
+        "role": "квадрат присоединённого корня qx_root равен вложенному элементу d"
+      },
+      {
+        "name": "qx_lin",
+        "kind": "Definition",
+        "role": "линейная комбинация a + b·qx_root с коэффициентами из базового поля F"
+      },
+      {
+        "name": "qx_lin_coords",
+        "kind": "Lemma",
+        "role": "совпадение линейной комбинации qx_lin a b с парой (a, b)"
+      },
+      {
+        "name": "qx_basis",
+        "kind": "Theorem",
+        "role": "★ пары {1, qx_root} образуют базис F[√d] над F (порождение и единственность координат)"
+      },
+      {
+        "name": "fld_nonsquare_nontrivial",
+        "kind": "Lemma",
+        "role": "существование неквадрата в поле F вынуждает нетривиальность поля (~ 1 =f 0)"
+      },
+      {
+        "name": "qx_form_zero",
+        "kind": "Lemma",
+        "role": "конструктивная анизотропность: x^2 =f d·y^2 влечёт ~ ~ (x =f 0 /\\ y =f 0) без разрешимости равенства в F"
+      },
+      {
+        "name": "qx_norm_nonzero",
+        "kind": "Lemma",
+        "role": "★ ненулевая пара ~ qx_eq z qx_0 имеет ненулевую норму ~ qx_norm z =f 0"
+      },
+      {
+        "name": "qx_inv_compat",
+        "kind": "Lemma",
+        "role": "согласованность обращения qx_inv с равенством qx_eq"
+      },
+      {
+        "name": "qx_inv_r",
+        "kind": "Lemma",
+        "role": "★ правый обратный z · qx_inv z = qx_1 для всякой ненулевой пары при неквадратном d"
+      },
+      {
+        "name": "qx_inv_in_base",
+        "kind": "Lemma",
+        "role": "замкнутость образа базового поля относительно обращения qx_inv"
+      },
+      {
+        "name": "QuadExt",
+        "kind": "Definition",
+        "role": "★★ функтор квадратичного расширения QuadExt F d Hd : Field над произвольным полем F"
+      },
+      {
+        "name": "QuadExt_nontrivial",
+        "kind": "Lemma",
+        "role": "нетривиальность построенного поля QuadExt (~ qx_1 = qx_0)"
+      },
+      {
+        "name": "qx_root_not_in_base",
+        "kind": "Lemma",
+        "role": "присоединённый корень qx_root не лежит в образе базового поля F"
+      },
+      {
+        "name": "qx_proper",
+        "kind": "Theorem",
+        "role": "собственность расширения: в F уравнение x^2 = d не имеет корней, а в QuadExt имеет корень qx_root"
+      },
+      {
+        "name": "tower2_low",
+        "kind": "Definition",
+        "role": "нижний этаж L = F[√d] двухэтажной квадратичной башни"
+      },
+      {
+        "name": "tower2_top",
+        "kind": "Definition",
+        "role": "верхний этаж M = F[√d][√e] как повторное применение QuadExt"
+      },
+      {
+        "name": "t2_eq_equiv",
+        "kind": "Instance",
+        "role": "локальный экземпляр Equivalence для секции двухэтажной башни"
+      },
+      {
+        "name": "t2_add_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для сложения в секции двухэтажной башни"
+      },
+      {
+        "name": "t2_mul_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для умножения в секции двухэтажной башни"
+      },
+      {
+        "name": "t2_opp_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для противоположного в секции двухэтажной башни"
+      },
+      {
+        "name": "t2_of",
+        "kind": "Definition",
+        "role": "сквозное вложение базового поля F в верхний этаж M = F[√d][√e]"
+      },
+      {
+        "name": "t2_rd",
+        "kind": "Definition",
+        "role": "образ корня √d нижнего этажа внутри верхнего этажа M"
+      },
+      {
+        "name": "t2_re",
+        "kind": "Definition",
+        "role": "присоединённый корень √e верхнего этажа M"
+      },
+      {
+        "name": "t2_comb",
+        "kind": "Definition",
+        "role": "четырёхчленная F-линейная комбинация a + b·√d + c·√e + k·√d·√e в M"
+      },
+      {
+        "name": "t2_comb_coords",
+        "kind": "Lemma",
+        "role": "совпадение линейной комбинации t2_comb a b c k с вложенной парой пар ((a, b), (c, k))"
+      },
+      {
+        "name": "t2_roots",
+        "kind": "Lemma",
+        "role": "проверка соотношений (√d)^2 = d и (√e)^2 = e в верхнем этаже M"
+      },
+      {
+        "name": "tower2_basis",
+        "kind": "Theorem",
+        "role": "★ базис {1, √d, √e, √d·√e} двухэтажного квадратичного расширения M над базовым полем F"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "QuadExt",
+        "analysis": "Принимает произвольное поле F : Field, элемент d : fld_car F и посылку неквадратности Hd : fld_nonsquare F d (без предположения разрешимости равенства в F или характеристики ≠ 2) и возвращает новое поле Field того же типа записи, допуская неограниченную итерацию.",
+        "tags": [
+          "quadratic-extension",
+          "field-functor",
+          "decidability-free",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "qx_norm_nonzero",
+        "analysis": "Обходит отсутствие разрешимого равенства {b =f 0} + {~ b =f 0} в абстрактном поле F: так как отрицание равенства нулю уже является негативным утверждением, через двойное отрицание qx_form_zero выводится ~ qx_norm z =f 0 из ~ qx_eq z qx_0 и Hd : fld_nonsquare F d без исключённого третьего.",
+        "tags": [
+          "constructive-negation",
+          "anisotropic-norm",
+          "no-LEM",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "fld_add_comm",
+        "analysis": "Показывает, что отсутствие аксиомы коммутативности сложения в записи GroupTheory.Group не ослабляет определение RingField.Field: раскрывая (1 + 1)·(x + y) двумя способами по левой и правой дистрибутивности, выводит x + y =f y + x для всякого поля.",
+        "tags": [
+          "ring-axioms",
+          "commutativity-derivation",
+          "audit",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Конструктивный эндофунктор квадратичного расширения QuadExt : Field -> Field над произвольным сетоидным полем без посылки разрешимости равенства, с выводом коммутативности сложения из дистрибутивности и интуиционистским доказательством невырожденности нормы.",
+      "caveat": "Конструкция квадратичного расширения F(√d) через пары с нормой a^2 - db^2 — стандартная классическая алгебра. В характеристике 2 уравнение x^2 - d = 0 несепарабельно (сопряжение qx_conj при 1 = -1 оказывается тождественным, хотя при неквадратном d конструкция поля остаётся верной)."
+    },
+    "tags": [
+      "algebra",
+      "quadratic-extension",
+      "field-functor",
+      "constructive-algebra",
+      "no-decidable-eq",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает с шапкой файла (43 Qed, 0 Admitted, 0 axioms; локальные Hypothesis Hd и He внутри Section выгружены в явные аргументы). По pa-all.tsv все 74 объявления Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1956,
+    "path": "src/algebra/QuadraticFieldsQ.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Quadratic number fields Q(sqrt(d)) for rational non-squares d (specifically Q(sqrt(2)), Q(sqrt(3)), Q(sqrt(6)), Gaussian rationals Q(i), and Q(sqrt(n)) for any non-square integer n in Z), plus the standard algebraic audit observation that omitting 1 != 0 from field axioms admits the trivial one-element ring.",
+    "title": "Concrete quadratic fields Q[sqrt(d)], Q[i], Q[sqrt(n)] from QuadExt and audit of 1 != 0 in Field",
+    "topic": "Specializes QuadraticExtension.QuadExt to Q_field to construct QD_field d Hd, Qsqrt2_field, Qsqrt3_field, Qsqrt6_field, Qi_field, and parametric QsqrtZ_field n Hn for every non-square integer n. Reconciles QD_field operations with stdlib/CliffordField.v, verifies inverse examples by vm_compute, and exhibits unit_field : Field with 1 = 0 while proving ~ (1 = 0) for every constructed QD_field.",
+    "role": "Concrete bridge between the abstract QuadExt functor and rational arithmetic modules (FieldQ23.v, QuadraticTower.v, RadicalTower.v, CliffordField.v), plus a formal record-hygiene audit on RingField.Field.",
+    "qed": 17,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith ZArith Lia Lra",
+      "ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisGroup algebra.IndependenceQ23 algebra.IrreducibilityQ algebra.QuadraticExtension"
+    ],
+    "err": {
+      "elements": "Rational non-squares d : Q (2, 3, 6, -1, inject_Z n), pairs (a, b) : Q * Q, and the degenerate carrier unit.",
+      "roles": "QD_field as uniform factory of quadratic number fields over Q; unit_field as boundary witness showing RingField.Field alone permits 1 = 0.",
+      "rules": "Z_nonsquare_Q lifts integer non-squareness m^2 <> n to Qnonsquare (inject_Z n) via Q_nth_root_integer; QD_nontrivial certifies 1 != 0 in every QD_field.",
+      "p4": "All field operations and reciprocals in Q[sqrt(d)] and Q[i] reduce directly to exact rational pair arithmetic computable by vm_compute."
+    },
+    "lemmas": [
+      {
+        "name": "Qnonsquare",
+        "kind": "Definition",
+        "role": "предикат рационального числа d, не являющегося квадратом в Q"
+      },
+      {
+        "name": "Qnonsquare_fld",
+        "kind": "Lemma",
+        "role": "совпадение предиката Qnonsquare d с общим fld_nonsquare Q_field d"
+      },
+      {
+        "name": "QD_field",
+        "kind": "Definition",
+        "role": "поле Q[√d] как специализация общего функтора QuadExt к Q_field"
+      },
+      {
+        "name": "QD_formulas",
+        "kind": "Lemma",
+        "role": "явные рациональные формулы сложения, умножения и обращения в поле QD_field"
+      },
+      {
+        "name": "QD_norm_zero",
+        "kind": "Lemma",
+        "role": "анизотропность нормы a^2 - d·b^2 == 0 => a == 0 /\\ b == 0 над Q при Qnonsquare d"
+      },
+      {
+        "name": "QD_invertible",
+        "kind": "Theorem",
+        "role": "существование рационального обратного к ненулевой паре (a, b) в Q[√d]"
+      },
+      {
+        "name": "QD_integral",
+        "kind": "Theorem",
+        "role": "отсутствие делителей нуля в Q[√d] (с использованием разрешимости равенства в Q)"
+      },
+      {
+        "name": "QD_basis",
+        "kind": "Theorem",
+        "role": "базис {1, √d} поля Q[√d] над Q"
+      },
+      {
+        "name": "QD_proper",
+        "kind": "Theorem",
+        "role": "собственность расширения Q[√d]: отсутствие корня из d в Q и наличие корня (0, 1) в Q[√d]"
+      },
+      {
+        "name": "QD_nontrivial",
+        "kind": "Lemma",
+        "role": "невырожденность 1 ≠ 0 в каждом поле семейства QD_field"
+      },
+      {
+        "name": "Qsqrt2_field",
+        "kind": "Definition",
+        "role": "поле Q[√2] как экземпляр Field"
+      },
+      {
+        "name": "Qsqrt3_field",
+        "kind": "Definition",
+        "role": "поле Q[√3] как экземпляр Field"
+      },
+      {
+        "name": "Qsqrt6_field",
+        "kind": "Definition",
+        "role": "поле Q[√6] как экземпляр Field"
+      },
+      {
+        "name": "no_sq_neg1",
+        "kind": "Lemma",
+        "role": "доказательство неквадратности -1 в Q"
+      },
+      {
+        "name": "Qi_field",
+        "kind": "Definition",
+        "role": "поле гауссовых рациональных чисел Q[i] как экземпляр Field"
+      },
+      {
+        "name": "Z_nonsquare_Q",
+        "kind": "Lemma",
+        "role": "подъём неквадратности целого числа n в Z до Qnonsquare (inject_Z n) через тест корней"
+      },
+      {
+        "name": "QsqrtZ_field",
+        "kind": "Definition",
+        "role": "единое семейство квадратичных полей Q[√n] для любого неквадратного целого n"
+      },
+      {
+        "name": "Qsqrt2_field_is_RQ",
+        "kind": "Lemma",
+        "role": "совпадение операций Qsqrt2_field с моделью пар из stdlib/CliffordField.v"
+      },
+      {
+        "name": "Qi_field_is_GQ",
+        "kind": "Lemma",
+        "role": "совпадение умножения Qi_field с гауссовым умножением из stdlib/CliffordField.v"
+      },
+      {
+        "name": "inv_sqrt2",
+        "kind": "Example",
+        "role": "вычислительный пример: обратный к √2 равен (1/2)·√2"
+      },
+      {
+        "name": "inv_one_plus_sqrt2",
+        "kind": "Example",
+        "role": "вычислительный пример: (1 + √2)^{-1} = -1 + √2"
+      },
+      {
+        "name": "inv_i",
+        "kind": "Example",
+        "role": "вычислительный пример: i^{-1} = -i в Qi_field"
+      },
+      {
+        "name": "unit_group",
+        "kind": "Definition",
+        "role": "вырожденная одноэлементная группа на типе unit"
+      },
+      {
+        "name": "unit_ring",
+        "kind": "Definition",
+        "role": "вырожденное одноэлементное кольцо на типе unit"
+      },
+      {
+        "name": "unit_field",
+        "kind": "Definition",
+        "role": "вырожденный одноэлементный экземпляр записи Field с 1 = 0"
+      },
+      {
+        "name": "Field_record_allows_one_eq_zero",
+        "kind": "Lemma",
+        "role": "★ аудиторская фиксация: определение записи RingField.Field без отдельного поля 1 ≠ 0 допускает одноэлементную модель"
+      },
+      {
+        "name": "quadratic_fields_over_Q",
+        "kind": "Theorem",
+        "role": "★ сводная теорема о семействе квадратичных полей Q[√d] и Q[√n]"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "QsqrtZ_field",
+        "analysis": "Соединяет общий тест рациональных корней Q_nth_root_integer (через Z_nonsquare_Q) с функтором QuadExt, порождая сертифицированное поле Q[√n] для всякого целого n, не являющегося квадратом целого числа.",
+        "tags": [
+          "quadratic-fields",
+          "gaussian-rationals",
+          "number-fields",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "Field_record_allows_one_eq_zero",
+        "analysis": "Явно предъявляет одноэлементную структуру unit_field : Field, в которой fld_1 = fld_0, документируя особенность базовой записи RingField.Field (в ней ~ x = 0 ложно на всех элементах unit, так что аксиома обратного вакуумно истинна) и обосновывая отдельную проверку QD_nontrivial.",
+        "tags": [
+          "specification-audit",
+          "trivial-ring",
+          "field-axioms",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Единообразное порождение всех квадратичных полей Q[√d], Q[i] и Q[√n] из общего функтора QuadExt со сверкой совместимости с CliffordField.v и явной аудиторской фиксацией вырожденной модели 1 = 0 записи RingField.Field.",
+      "caveat": "Квадратичные поля Q(√d) и гауссовы рациональные числа Q(i) — классическая базовая алгебра. Существующий файл stdlib/RingField.v не меняется; невырожденность 1 ≠ 0 доказывается отдельной леммой QD_nontrivial."
+    },
+    "tags": [
+      "algebra",
+      "quadratic-fields",
+      "gaussian-rationals",
+      "specification-audit",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает с шапкой файла (17 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 27 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1957,
+    "path": "src/algebra/QuadraticTower.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Wantzel's theorem (1837), algebraic half: an irreducible cubic over Q has no root in any finite tower of quadratic field extensions Q = F_0 subset F_1 subset ... subset F_m with [F_{k+1}:F_k] = 2 (proved by Vieta's third-root descent from F[sqrt(d)] to F), blocking the three classical Greek cubic equations (x^3=2, y^3=3y+1, y^3+y^2=2y+1) while admitting the regular pentagon quadratic x^2+x=1 in Q[sqrt(5)].",
+    "title": "Arbitrary-height quadratic towers over Q, cubic root descent, and impossibility of the three Greek cubics",
+    "topic": "Defines the inductive family QuadTower F iota of arbitrary-height iterated quadratic extensions over Q (allowing non-squares d chosen from any floor F_k, e.g. Q[sqrt(sqrt(2))]). Proves cubic_root_descends over any Field via Vieta's sum-of-roots formula -(c2 + 2a*c3)/c3, lifts it by induction to cubic_no_root_in_tower, deduces no roots in any quadratic tower for x^3=2 (doubling the cube), y^3=3y+1 (60-degree trisection), and y^3+y^2=2y+1 (regular heptagon), and contrasts with the solvable pentagon equation x^2+x=1 on floor 1 (Q[sqrt(5)]).",
+    "role": "Upgrades Chapter XI's constructibility results from floor-0/floor-1 rational/single-quadratic checks (CubicRoleLimit.v, AngleTrisection.v) to arbitrary finite towers of genuine fields.",
+    "qed": 23,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith ZArith Lia Lra Ring Setoid Morphisms",
+      "ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField stdlib.CubicRoleLimit stdlib.AngleTrisection stdlib.HeptagonAlgebraic algebra.GaloisGroup algebra.GaloisQ23 algebra.IrreducibilityQ algebra.QuadraticExtension algebra.QuadraticFieldsQ algebra.FieldQ23"
+    ],
+    "err": {
+      "elements": "Floors (F, iota) of the inductive predicate QuadTower, cubic polynomial evaluations fld_cubic c0 c1 c2 c3 x, nested extensions Qsqrt2_sqrt3_field, Q4rt2_field, Qsqrt5_field.",
+      "roles": "QuadTower as algebraic universe of iterated square-root extractions; -(c2 + 2a*c3)/c3 as constructive descent witness from F[sqrt(d)] back to F.",
+      "rules": "cubic_root_descends: a root a + b*sqrt(d) of a cubic over F gives either a in F (if b=0) or Vieta's rational-in-F third root -(c2 + 2a*c3)/c3 (if b!=0), contradicting rootlessness in F without decidable equality.",
+      "p4": "No finite sequence of quadratic extension steps (however deep, and with radicands chosen freely on intermediate floors) can turn cbrt(2), 2cos(20 deg), or 2cos(2pi/7) into an Element of a quadratic tower."
+    },
+    "lemmas": [
+      {
+        "name": "fld_cubic",
+        "kind": "Definition",
+        "role": "вычисление кубического многочлена c0 + c1·x + c2·x^2 + c3·x^3 в произвольном поле F"
+      },
+      {
+        "name": "cd_eq_equiv",
+        "kind": "Instance",
+        "role": "локальный экземпляр Equivalence для равенства в поле F"
+      },
+      {
+        "name": "cd_add_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для сложения в поле F"
+      },
+      {
+        "name": "cd_mul_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для умножения в поле F"
+      },
+      {
+        "name": "cd_opp_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для противоположного в поле F"
+      },
+      {
+        "name": "qx_cubic",
+        "kind": "Definition",
+        "role": "вычисление кубического многочлена с коэффициентами из F на паре z ∈ F[√d]"
+      },
+      {
+        "name": "cubic_root_descends",
+        "kind": "Theorem",
+        "role": "★★ спуск Ванцеля — Виета: кубик над F без корней в F не имеет корней и в квадратичном расширении F[√d] по неквадрату d"
+      },
+      {
+        "name": "fld_cubic_rel",
+        "kind": "Lemma",
+        "role": "перевод кубического уравнения x^3 + k·x^2 = t1·x + t0 к занулению fld_cubic"
+      },
+      {
+        "name": "fld_cubic_rel0",
+        "kind": "Lemma",
+        "role": "перевод приведённого кубического уравнения x^3 = t1·x + t0 к занулению fld_cubic"
+      },
+      {
+        "name": "fld_cubic_cube",
+        "kind": "Lemma",
+        "role": "перевод чистого кубического уравнения x^3 = t0 к занулению fld_cubic"
+      },
+      {
+        "name": "fld_cubic_rel1",
+        "kind": "Lemma",
+        "role": "перевод семиугольного уравнения x^3 + x^2 = t1·x + t0 к занулению fld_cubic"
+      },
+      {
+        "name": "QuadTower",
+        "kind": "Inductive",
+        "role": "индуктивное семейство произвольных конечных башен квадратичных расширений над Q_field по неквадратам текущего этажа"
+      },
+      {
+        "name": "tower_iota_hom",
+        "kind": "Lemma",
+        "role": "сохранение 0, 1, сложения, умножения, противоположного и инъективность канонического вложения Q в любой этаж QuadTower"
+      },
+      {
+        "name": "cubic_no_root_in_tower",
+        "kind": "Theorem",
+        "role": "★★ кубический многочлен над Q без рациональных корней не имеет корней ни на одном этаже никакой башни QuadTower"
+      },
+      {
+        "name": "Qone_nz",
+        "kind": "Lemma",
+        "role": "невырожденность 1 ≠ 0 в Q"
+      },
+      {
+        "name": "no_cbrt2_in_quadratic_tower",
+        "kind": "Theorem",
+        "role": "★ отсутствие корня уравнения удвоения куба x^3 = 2 во всякой квадратичной башне над Q"
+      },
+      {
+        "name": "no_trisection_root_in_quadratic_tower",
+        "kind": "Theorem",
+        "role": "★ отсутствие корня уравнения трисекции 60° (y^3 = 3y + 1) во всякой квадратичной башне над Q"
+      },
+      {
+        "name": "no_heptagon_root_in_quadratic_tower",
+        "kind": "Theorem",
+        "role": "★ отсутствие корня уравнения правильного семиугольника (y^3 + y^2 = 2y + 1) во всякой квадратичной башне над Q"
+      },
+      {
+        "name": "greek_cubics_no_root_in_tower",
+        "kind": "Theorem",
+        "role": "★ сводный запрет: ни одно из трёх классических кубических уравнений не разрешимо ни в какой башне QuadTower"
+      },
+      {
+        "name": "Qsqrt2_in_tower",
+        "kind": "Lemma",
+        "role": "принадлежность первого этажа Q[√2] семейству QuadTower"
+      },
+      {
+        "name": "Qsqrt2_sqrt3_in_tower",
+        "kind": "Lemma",
+        "role": "принадлежность биквадратичного этажа Q[√2][√3] семейству QuadTower"
+      },
+      {
+        "name": "sqrt2_nonsquare_in_Qsqrt2",
+        "kind": "Lemma",
+        "role": "образующий √2 не является квадратом в поле Q[√2]"
+      },
+      {
+        "name": "Q4rt2_field",
+        "kind": "Definition",
+        "role": "поле корня четвёртой степени Q[√2][√(√2)] с нерациональным подкоренным элементом"
+      },
+      {
+        "name": "Q4rt2_in_tower",
+        "kind": "Lemma",
+        "role": "принадлежность поля Q4rt2_field семейству QuadTower"
+      },
+      {
+        "name": "Q4rt2_root_fourth_power",
+        "kind": "Lemma",
+        "role": "проверка соотношения (∜2)^4 = 2 в поле Q4rt2_field"
+      },
+      {
+        "name": "Qsqrt5_field",
+        "kind": "Definition",
+        "role": "поле первого этажа Q[√5] для правильного пятиугольника"
+      },
+      {
+        "name": "Qsqrt5_in_tower",
+        "kind": "Lemma",
+        "role": "принадлежность поля Q[√5] семейству QuadTower"
+      },
+      {
+        "name": "pentagon_root_on_first_floor",
+        "kind": "Theorem",
+        "role": "★ положительный полюс: уравнение правильного пятиугольника x^2 + x = 1 имеет корень (-1/2 + (1/2)√5) уже на первом этаже башни"
+      },
+      {
+        "name": "pentagon_no_rational_root",
+        "kind": "Lemma",
+        "role": "отсутствие рационального корня у уравнения пятиугольника x^2 + x = 1"
+      },
+      {
+        "name": "cbrt2_first_floor",
+        "kind": "Theorem",
+        "role": "вывод прежнего одноэтажного запрета для Q[√2] из общей теоремы башни"
+      },
+      {
+        "name": "no_cbrt2_in_E",
+        "kind": "Theorem",
+        "role": "отсутствие корня уравнения u^3 = 2 в четырёхкоординатном поле E = Q[√2, √3]"
+      },
+      {
+        "name": "no_greek_roots_in_E",
+        "kind": "Theorem",
+        "role": "отсутствие корней всех трёх греческих кубиков в поле E = Q[√2, √3]"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "cubic_root_descends",
+        "analysis": "Доказывает без предположения разрешимости равенства в базовом поле F, что если ~ c3 =f 0 и ни для какого x ∈ F не выполнено fld_cubic F c0 c1 c2 c3 x =f 0, то и ни для какой пары (a, b) ∈ F[√d] при d : fld_nonsquare F не выполнено qx_cubic = 0: при b ≠ 0 мнимая часть даёт d·b^2 = -(c1 + 2a·c2 + 3a^2·c3)/c3, откуда формула Виета -(c2 + 2a·c3)/c3 доставляет корень уже в F.",
+        "tags": [
+          "wantzel-descent",
+          "vieta-formula",
+          "cubic-equations",
+          "no-decidable-eq",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "cubic_no_root_in_tower",
+        "analysis": "Индукцией по построению QuadTower F iota переносит отсутствие корня кубика с рациональными коэффициентами с базы Q_field на произвольный конечный этаж башни, в том числе при извлечении корней из элементов предыдущих этажей (как в Q4rt2_field).",
+        "tags": [
+          "quadratic-tower",
+          "wantzel-theorem",
+          "inductive-tower",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "greek_cubics_no_root_in_tower",
+        "analysis": "Соединяет cubic_no_root_in_tower с доказанным в stdlib отсутствием рациональных корней у x^3 - 2, y^3 - 3y - 1 и y^3 + y^2 - 2y - 1, закрывая алгебраическую половину трёх задач древности для любых квадратичных башен (в паре с положительным решением x^2 + x = 1 в Q[√5]).",
+        "tags": [
+          "doubling-the-cube",
+          "angle-trisection",
+          "heptagon",
+          "pentagon",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Индуктивное семейство произвольных квадратичных башен QuadTower над Q с безразрешимым спуском Ванцеля — Виета для кубических уравнений без вложения полей в C и без подсчёта векторной размерности 2^k.",
+      "caveat": "Алгебраическая теорема Ванцеля (1837) о неразрешимости неприводимых кубиков в башнях квадратичных расширений классическая. В этом файле формализована именно алгебраическая половина (башни полей QuadTower): аналитико-геометрическая формализация пересечений прямых и окружностей на плоскости здесь не проводится, а общий запрет для любых нечётных степеней через закон башни вынесен в KroneckerTowerQuintic.v."
+    },
+    "tags": [
+      "algebra",
+      "quadratic-tower",
+      "wantzel-theorem",
+      "doubling-the-cube",
+      "angle-trisection",
+      "heptagon",
+      "pentagon",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает со строкой STATUS в конце файла (23 Qed, 0 Admitted, 0 axioms). По pa-all.tsv все 32 объявления Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 1958,
+    "path": "src/algebra/RadicalTower.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Infinite ascending dyadic radical tower Q subset Q(sqrt(2)) subset Q(2^(1/4)) subset ... subset Q(2^(1/2^n)) subset ... (each step of degree 2 by Karpilovsky/Capelli criterion since neither 2 nor -2 is a square in Q) and the multiquadratic tower Q subset Q(sqrt(2)) subset Q(sqrt(2),sqrt(3)) subset Q(sqrt(2),sqrt(3),sqrt(5)).",
+    "title": "Infinite ascending tower of genuine radical fields Q[2^(1/2^n)] as an AlgTower process without maximal rung",
+    "topic": "Proves over any Field F that if both t and -t are non-squares in F, then both w = sqrt(t) and -w remain non-squares in F[w] (root_nonsquare, root_opp_nonsquare). Iterates this invariant from Q with t_0 = 2 to construct the infinite sequence rung : nat -> Rung of genuine Field instances Q[2^(1/2^n)] with coherent injective homomorphisms raise, instantiates AlgebraicClosureProcess.AlgTower, proves no Greek cubic ever acquires a root on any rung, and builds the 3-floor multiquadratic tower Q[sqrt(2), sqrt(3), sqrt(5)].",
+    "role": "Upgrades AlgebraicClosureProcess.v from an abstract/toy carrier tower to a concrete infinite tower of certified RingField.Field instances, preparing the ground for full Q-bar splitting in SturmClosureAlgebraic.v.",
+    "qed": 23,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith ZArith Lia Lra Ring Setoid Morphisms",
+      "ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisGroup algebra.GaloisQ23 algebra.QuadraticExtension algebra.QuadraticFieldsQ algebra.FieldQ23 algebra.QuadraticTower algebra.AlgebraicClosureProcess"
+    ],
+    "err": {
+      "elements": "Records Rung = (rF, rt, r_ns, r_ns') for n : nat representing Q[2^(1/2^n)] with distinguished generator t_n = 2^(1/2^n), lifting maps raise n d, and 3-floor field Qsqrt235_field.",
+      "roles": "Paired invariant (fld_nonsquare t, fld_nonsquare (-t)) as the self-perpetuating motor of infinite quadratic ascent; radical_tower as concrete AlgTower process.",
+      "rules": "If (a + b*w)^2 = +-w in F[w] then a^2 + t*b^2 = 0 and 2ab = +-1, forcing -t = (a/b)^2 in F (impossible by r_ns'); hence every step rung_step strictly doubles degree without ever terminating.",
+      "p4": "Exemplifies an open potential-infinity tower of genuine fields: every element lives at a finite stage rung n and embeds unchanged into rung (d + n), there is no completed union field needed, yet even an infinite quadratic tower omits cbrt(2)."
+    },
+    "lemmas": [
+      {
+        "name": "rs_eq_equiv",
+        "kind": "Instance",
+        "role": "локальный экземпляр Equivalence для равенства в поле F"
+      },
+      {
+        "name": "rs_add_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для сложения в поле F"
+      },
+      {
+        "name": "rs_mul_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для умножения в поле F"
+      },
+      {
+        "name": "rs_opp_proper",
+        "kind": "Instance",
+        "role": "локальный экземпляр Proper для противоположного элемента в поле F"
+      },
+      {
+        "name": "rs_nontrivial",
+        "kind": "Lemma",
+        "role": "нетривиальность базового поля F (~ 1 =f 0) при наличии неквадрата t"
+      },
+      {
+        "name": "root_square_impossible",
+        "kind": "Lemma",
+        "role": "невозможность равенств a^2 + t·b^2 = 0 и 2ab = s ≠ 0 при неквадратности -t в F"
+      },
+      {
+        "name": "root_nonsquare",
+        "kind": "Lemma",
+        "role": "★ сохранение инварианта (часть 1): если t и -t не квадраты в F, то w = √t не квадрат в F[w]"
+      },
+      {
+        "name": "root_opp_nonsquare",
+        "kind": "Lemma",
+        "role": "★ сохранение инварианта (часть 2): если t и -t не квадраты в F, то -w также не квадрат в F[w]"
+      },
+      {
+        "name": "Rung",
+        "kind": "Record",
+        "role": "запись ступени башни: поле rF, выделенный элемент rt и доказательства неквадратности rt и -rt"
+      },
+      {
+        "name": "neg2_nonsquare",
+        "kind": "Lemma",
+        "role": "число -2 не является квадратом в поле Q"
+      },
+      {
+        "name": "rung0",
+        "kind": "Definition",
+        "role": "нулевая ступень башни: поле Q с выделенным элементом 2"
+      },
+      {
+        "name": "rung_step",
+        "kind": "Definition",
+        "role": "шаг подъёма ступени R ↦ R[√rt] с новым выделенным элементом qx_root"
+      },
+      {
+        "name": "rung",
+        "kind": "Fixpoint",
+        "role": "рекурсивная бесконечная башня полей rung n = Q[2^(1/2^n)]"
+      },
+      {
+        "name": "rung_iota",
+        "kind": "Fixpoint",
+        "role": "каноническое вложение Q в n-ю ступень башни rung n"
+      },
+      {
+        "name": "rung1_is_Qsqrt2",
+        "kind": "Lemma",
+        "role": "дефиниционное совпадение первой ступени rung 1 с полем Qsqrt2_field"
+      },
+      {
+        "name": "step_embedding",
+        "kind": "Lemma",
+        "role": "инъективность и гомоморфность вложения ступени R в следующую ступень rung_step R"
+      },
+      {
+        "name": "radical_tower_no_maximal_rung",
+        "kind": "Theorem",
+        "role": "★★ отсутствие максимальной ступени: на каждом шаге n -> n+1 вложение инъективно, t_n не квадрат на ступени n и становится квадратом на ступени n+1"
+      },
+      {
+        "name": "radical_rung_basis",
+        "kind": "Theorem",
+        "role": "удвоение на каждом шаге: {1, t_{n+1}} есть базис ступени n+1 над ступенью n"
+      },
+      {
+        "name": "raise",
+        "kind": "Fixpoint",
+        "role": "подъём элементов со ступени n на произвольную более высокую ступень d + n"
+      },
+      {
+        "name": "raise_embedding",
+        "kind": "Theorem",
+        "role": "★ подъём raise n d сохраняет равенство, инъективен и является гомоморфизмом полей"
+      },
+      {
+        "name": "rung_in_tower",
+        "kind": "Lemma",
+        "role": "каждая ступень rung n бесконечной башни принадлежит индуктивному семейству QuadTower"
+      },
+      {
+        "name": "no_greek_roots_in_radical_tower",
+        "kind": "Theorem",
+        "role": "★ ни на одной ступени бесконечной башни Q[2^(1/2^n)] нет корней трёх классических кубических уравнений"
+      },
+      {
+        "name": "radical_cemb_inj",
+        "kind": "Lemma",
+        "role": "инъективность структурного вложения qx_of по лейбницевскому равенству пар"
+      },
+      {
+        "name": "radical_tower",
+        "kind": "Definition",
+        "role": "упаковка башни настоящих полей rung n (размерности 2^n) в запись AlgebraicClosureProcess.AlgTower"
+      },
+      {
+        "name": "radical_tower_is_process",
+        "kind": "Lemma",
+        "role": "проверка процессных свойств AlgTower (неограниченный рост размерности, отсутствие всеобщего этажа, сохранение элементов при подъёме)"
+      },
+      {
+        "name": "Z_not_square_between",
+        "kind": "Lemma",
+        "role": "целое число, строго зажатое между соседними квадратами s^2 и (s+1)^2, не является квадратом в Z"
+      },
+      {
+        "name": "no_sq_10",
+        "kind": "Lemma",
+        "role": "отсутствие рационального квадратного корня из 10"
+      },
+      {
+        "name": "no_sq_15",
+        "kind": "Lemma",
+        "role": "отсутствие рационального квадратного корня из 15"
+      },
+      {
+        "name": "no_sq_30",
+        "kind": "Lemma",
+        "role": "отсутствие рационального квадратного корня из 30"
+      },
+      {
+        "name": "five_nonsquare_in_E",
+        "kind": "Theorem",
+        "role": "★ число 5 не является квадратом в четырёхкоординатном поле E = Q[√2, √3]"
+      },
+      {
+        "name": "five_in_Q23",
+        "kind": "Definition",
+        "role": "число 5 как элемент двухэтажного поля Qsqrt2_sqrt3_field"
+      },
+      {
+        "name": "five_nonsquare_in_Q23",
+        "kind": "Theorem",
+        "role": "неквадратность 5 в поле Q[√2][√3]"
+      },
+      {
+        "name": "Qsqrt235_field",
+        "kind": "Definition",
+        "role": "третий этаж мультиквадратичной башни — поле Q[√2, √3, √5] степени 8"
+      },
+      {
+        "name": "Qsqrt235_in_tower",
+        "kind": "Lemma",
+        "role": "принадлежность поля Q[√2, √3, √5] семейству QuadTower"
+      },
+      {
+        "name": "page_tower_three_floors",
+        "kind": "Theorem",
+        "role": "★ верификация трёхэтажной башни страницы Q ⊂ Q[√2] ⊂ Q[√2, √3] ⊂ Q[√2, √3, √5] со строгим ростом на каждом этаже"
+      },
+      {
+        "name": "closure_process_tower",
+        "kind": "Theorem",
+        "role": "★★ сводная теорема о процессной башне полей Q[2^(1/2^n)]: собственный подъём на каждом шаге и недостижимость кубических корней"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "root_nonsquare",
+        "analysis": "В паре с root_opp_nonsquare даёт замкнутый индуктивный инвариант для бесконечного квадратичного подъёма над любым полем F: если ни t, ни -t не квадраты в F, то ни √t, ни -√t не квадраты в F[√t] (так как равенство (a + b√t)^2 = ±√t вынуждает a^2 + t·b^2 = 0 и b ≠ 0, откуда -t = (a/b)^2 в F).",
+        "tags": [
+          "capelli-invariant",
+          "iterated-radicals",
+          "quadratic-tower",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "radical_tower_no_maximal_rung",
+        "analysis": "Доказывает для конкретной бесконечной последовательности полей rung n = Q[2^(1/2^n)], что на каждом этаже n есть элемент rt (rung n), не имеющий корня на этаже n, но обретающий точный корень на этаже n + 1 при инъективном гомоморфизме вложения.",
+        "tags": [
+          "potential-infinity",
+          "field-tower",
+          "P4",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "no_greek_roots_in_radical_tower",
+        "analysis": "Показывает через rung_in_tower и greek_cubics_no_root_in_tower принципиальное отличие бесконечной диадической башни радикалов от полного алгебраического замыкания Q-bar: даже при неограниченном росте степени 2^n ни одно из трёх кубических уравнений не получает корня ни на какой ступени.",
+        "tags": [
+          "boundary",
+          "cubic-obstruction",
+          "AlgTower",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Самовоспроизводящийся парный инвариант неквадратности (±t), превращающий абстрактную схему AlgebraicClosureProcess.AlgTower в бесконечную открытую башню настоящих полей Q[2^(1/2^n)] с доказанной недостижимостью кубических корней.",
+      "caveat": "Неприводимость x^(2^n) - 2 над Q и линейная независимость √2, √3, √5 — классическая теория полей (частный случай леммы Капелли и теории Куммера). Построенная здесь башня radical_tower исчерпывает только диадическую ветвь 2^(1/2^n), а не все алгебраические числа; башня полного расщепления Qbar_tower построена в SturmClosureAlgebraic.v."
+    },
+    "tags": [
+      "algebra",
+      "radical-tower",
+      "AlgTower",
+      "potential-infinity",
+      "P4",
+      "multiquadratic",
+      "0-axioms"
+    ],
+    "notes": "Счёт Qed совпадает со строкой STATUS в конце файла (23 Qed, 0 Admitted, 0 axioms; локальные Hypothesis Ht и Ht' выгружены в явные аргументы). По pa-all.tsv все 36 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
   }
 ]

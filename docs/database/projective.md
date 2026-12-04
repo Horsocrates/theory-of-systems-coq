@@ -2,7 +2,7 @@
 
 _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**7 files / 210 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=3 / s1=0 / s0=0
+**8 files / 222 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=4 / s1=0 / s0=0
 
 ---
 
@@ -235,4 +235,52 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Гильбертово пространство КМ как проективная Q-башня: усечённая метрика, Коши-Шварц и self-adjoint наблюдаемые постадийно, башня — проективная система.
 > _Caveat:_ Гильбертово пространство как пополнение/предел конечномерных стандартно; вклад — явная Q-башня с усечённой метрикой как процесс, не новая функан-конструкция.
+
+---
+
+## #2144 - `src/projective/ProjectiveLimitConstructive.v` - score 2 (methods)
+
+**Explicit Tail Moduli for Projective Frechet Distance and Dyadic Circle-Arc Threads**
+
+- **Topic.** Proves an explicit geometric tail bound for non-negative series dominated by (1/2)^n, yielding Cauchy modulus (1/2)^N for Frechet partial sums on any MetricProjSys, and builds a concrete instance Q_metric_tower with min(|x - y|, 1). Also defines a dyadic arc projective system arc_tower under Nat.div2 whose binary threads form nested intervals in [-1, 1] with Cauchy left endpoints.
+- **Role.** Bridges projective/ProjectiveSystem.v and ProjectiveLimit.v with CauchyReal.v, SeriesConvergence.v, and geometry/ManifoldAsLimit.v via explicit moduli and tower instances.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, ZArith, Lia, List, Lqa, PeanoNat, Qabs, Bool, Qminmax; ToS: CauchyReal, SeriesConvergence, projective.ProjectiveSystem, projective.ProjectiveLimit, geometry.ManifoldAsLimit
+- **E/R/R.** _Elements:_ Rational Frechet terms, capped distances capd x y, dyadic arc indices k : nat, and left endpoints tpar b n : Q. _Roles:_ Frechet partial sums as finite-stage distances, Nat.div2 as coarsening projection, and arc_thread b as point address. _Rules:_ Terms in [0, (1/2)^n] have tail sums <= (1/2)^N; binary choices satisfy Nat.div2 (arc_idx b (S n)) = arc_idx b n. _P4:_ Distances and circle-arc points are Cauchy processes with explicit stage modulus 2^(-n), without classic or completed continua.
+- **Classical counterpart.** Projective limit Frechet metric sum 2^(-n) d_n(x_n,y_n) and dyadic interval coding of [-1,1]; here constructive over Q with explicit geometric tail modulus 2^(-N).
+- **Tags.** projective-limit, frechet-distance, dyadic-intervals, 0-axioms
+- **Notes.** Фактический счёт: 12 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 19 объявлений Closed under the global context. 12 Qed и 2 Defined (Q_metric_tower, arc_thread). Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (19):**
+
+| name | kind | role |
+|---|---|---|
+| `Qpow_half_le` | Lemma | невозрастание степеней (1/2)^n при росте показателя |
+| `geometric_tail` | Lemma | двусторонняя оценка хвоста частичных сумм ряда с мажорантой (1/2)^n |
+| `dominated_series_cauchy_constructive` | Theorem | фундаментальность частичных сумм мажорируемого ряда без классических аксиом |
+| `frechet_partials_dominated` | Corollary | неотрицательность, геометрическая мажоранта и фундаментальность членов расстояния Фреше |
+| `frechet_tail_modulus` | Theorem | явный модуль сходимости (1/2)^N для хвоста частичных сумм Фреше в MetricProjSys |
+| `capd` | Definition | срезанная единицей рациональная метрика min(\|x - y\|, 1) |
+| `capd_cases` | Lemma | разбор случаев метрики capd при малом и большом расстоянии |
+| `capd_triangle` | Lemma | неравенство треугольника для срезанной метрики capd |
+| `Q_metric_tower` | Definition | экземпляр MetricProjSys для постоянной башни над Q с метрикой capd |
+| `Q_metric_tower_frechet_cauchy` | Corollary | фундаментальность частичных сумм Фреше в башне Q_metric_tower |
+| `arc_tower` | Definition | проективная башня диадических дуг с проекцией деления пополам Nat.div2 |
+| `arc_bit` | Definition | перевод булева выбора стадии n в бит 0 или 1 |
+| `arc_idx` | Fixpoint | вычисление индекса диадической дуги стадии n по потоку битов |
+| `arc_thread` | Definition | согласованная нить башни дуг arc_tower по последовательности битов |
+| `tpar` | Definition | рациональный левый конец дуги стадии n на отрезке [-1, 1] |
+| `thread_arcs_nested` | Theorem | вложенность соседних диадических дуг нити стадий n и S n |
+| `thread_within` | Lemma | вложенность дуги стадии n + k в дугу стадии n |
+| `thread_param_range` | Theorem | принадлежность всех диадических дуг нити сегменту [-1, 1] |
+| `thread_is_cauchy_point` | Theorem | оценка разности левых концов tpar b m - tpar b n модулем 2^(-n) при n <= m |
+
+**Key lemmas (deep):**
+
+- **`dominated_series_cauchy_constructive`** - При (forall n, 0 <= a n) и (forall n, a n <= Qpow (1#2) n) конструктивно доказывает is_cauchy (partial_sum a) через geometric_tail и Qpow_vanish. _(constructive-analysis, cauchy-modulus, 0-axioms)_
+- **`frechet_tail_modulus`** - Для любых M : MetricProjSys, нитей x, y и N <= k доказывает явную оценку 0 <= proj_dist_partial M x y k - proj_dist_partial M x y N <= Qpow (1#2) N. _(projective-limit, frechet-metric, 0-axioms)_
+- **`thread_is_cauchy_point`** - Для любого потока выборов b : nat -> bool и стадий n <= m доказывает 0 <= tpar b m - tpar b n <= half_pow n, задавая точку дуги как процесс Коши. _(circle-arcs, projective-thread, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Даёт явный геометрический модуль сходимости расстояния Фреше без аксиом, строит первый конкретный экземпляр MetricProjSys и связывает нити диадических дуг с точками Коши полуокружности.
+> _Caveat:_ Полнота проективного предела и топологическое отождествление башни дуг с полной окружностью не утверждаются и не формализованы.
 

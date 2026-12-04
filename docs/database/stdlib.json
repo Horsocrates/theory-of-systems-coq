@@ -35610,5 +35610,776 @@
       "0-axioms"
     ],
     "notes": "Формулировки закреплены аудитором (задание 31), доказательства исполнителя; принято 04.12.2026."
+  },
+  {
+    "num": 2147,
+    "path": "src/stdlib/CrossEntropyDyadic.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Shannon entropy, cross-entropy, and KL divergence on [0, +infinity]; here finite rational sums over dyadic exponent lists p_i = 2^(-k_i).",
+    "title": "Exact Rational Entropy, Cross-Entropy, and KL Sums on Dyadic Exponent Lists",
+    "topic": "Defines dyadic probability pdyad k := (1/2)^k, bit surprisal nll k := k, and finite Q-sums H_dyad, CE_dyad, and KL_dyad over nat lists. Checks concrete values by vm_compute and combines them with unboundedness of nat and DyadicBits.log2_3_irrational in cross_entropy_boundary.",
+    "role": "Self-contained stdlib exposition file extending DyadicBits.v to toy dyadic KL/cross-entropy examples.",
+    "qed": 12,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qpower, Lists.List, micromega.Lia",
+      "ToS: stdlib.DyadicBits"
+    ],
+    "err": {
+      "elements": "Bit exponents k : nat, dyadic rationals 2^(-k), and finite exponent lists.",
+      "roles": "Exact rational sums H_dyad / CE_dyad / KL_dyad on dyadic lists versus irrational log2(3) as role-limit.",
+      "rules": "Dyadic surprisal -log2(2^(-k)) equals integer k in Q; uniform trit entropy requires 2^a = 3^b, impossible for b >= 1.",
+      "p4": "Replaces extended-real KL = +infinity with unbounded integer surprisals k > B and finite dyadic sums."
+    },
+    "lemmas": [
+      {
+        "name": "pdyad",
+        "kind": "Definition",
+        "role": "диадическая вероятность (1/2)^k при суражизале k бит"
+      },
+      {
+        "name": "pdyad_zero",
+        "kind": "Lemma",
+        "role": "равенство pdyad 0 == 1"
+      },
+      {
+        "name": "pdyad_half",
+        "kind": "Lemma",
+        "role": "равенство pdyad 1 == 1/2"
+      },
+      {
+        "name": "nll",
+        "kind": "Definition",
+        "role": "суражизал диадического события 2^(-k) как рациональное число k"
+      },
+      {
+        "name": "nll_dyadic_integer",
+        "kind": "Lemma",
+        "role": "проверка равенства nll 3 == 3"
+      },
+      {
+        "name": "H_dyad",
+        "kind": "Fixpoint",
+        "role": "конечная сумма Σ 2^(-k_i) * k_i по списку показателей"
+      },
+      {
+        "name": "CE_dyad",
+        "kind": "Fixpoint",
+        "role": "конечная сумма кросс-энтропии Σ 2^(-p_i) * q_i по двум спискам"
+      },
+      {
+        "name": "KL_dyad",
+        "kind": "Definition",
+        "role": "разность CE_dyad ps qs и H_dyad ps"
+      },
+      {
+        "name": "H_fair_coin",
+        "kind": "Lemma",
+        "role": "равенство единице энтропии честной монеты [1; 1]"
+      },
+      {
+        "name": "H_half_quarter_quarter",
+        "kind": "Lemma",
+        "role": "равенство 3/2 энтропии распределения (1/2, 1/4, 1/4)"
+      },
+      {
+        "name": "CE_dyadic_exact",
+        "kind": "Lemma",
+        "role": "вычисление CE_dyad [1; 1] [1; 2] == 3/2"
+      },
+      {
+        "name": "KL_self_zero",
+        "kind": "Lemma",
+        "role": "равенство нулю KL_dyad [1; 1] [1; 1]"
+      },
+      {
+        "name": "KL_dyadic_exact",
+        "kind": "Lemma",
+        "role": "вычисление KL_dyad [1; 1] [1; 2] == 1/2"
+      },
+      {
+        "name": "surprisal_unbounded",
+        "kind": "Lemma",
+        "role": "неограниченность натурального ряда: для каждого B есть k > B"
+      },
+      {
+        "name": "nll_exceeds_integer_bounds",
+        "kind": "Lemma",
+        "role": "превышение величиной nll k любой целой границы B в Q"
+      },
+      {
+        "name": "trit_entropy_role_limit",
+        "kind": "Theorem",
+        "role": "переэкспорт неразрешимости 2^a = 3^b при b >= 1 из DyadicBits"
+      },
+      {
+        "name": "cross_entropy_boundary",
+        "kind": "Theorem",
+        "role": "конъюнкция двух значений KL_dyad, неограниченности nat и иррациональности log2(3)"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "KL_dyadic_exact",
+        "analysis": "Без внешних посылок вычислением vm_compute проверяет равенство KL_dyad [1; 1]%nat [1; 2]%nat == 1 # 2 над Q.",
+        "tags": [
+          "dyadic-probabilities",
+          "kl-divergence",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "trit_entropy_role_limit",
+        "analysis": "Без дополнительных посылок доказывает ~ (exists a b : nat, 1 <= b /\\ 2^a = 3^b) прямой ссылкой на DyadicBits.log2_3_irrational.",
+        "tags": [
+          "irrationality",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Иллюстрация точной рациональности энтропийных сумм на диадических вероятностях 2^(-k) в контрасте с иррациональностью log2(3).",
+      "caveat": "Функции H_dyad, CE_dyad, KL_dyad не проверяют нормировку Σ 2^(-k_i) = 1 (в KL_dyadic_exact список [1; 2] имеет сумму весов 3/4, а не 1), общее неравенство Гиббса KL >= 0 не доказано, а surprisal_unbounded — тривиальное exists (S B)."
+    },
+    "tags": [
+      "stdlib",
+      "information-theory",
+      "dyadic-probabilities",
+      "exposition",
+      "0-axioms"
+    ],
+    "notes": "Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2148,
+    "path": "src/stdlib/CrystallographicOrders.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "2D crystallographic restriction classifying finite-order elements of GL_2(Z) into {1, 2, 3, 4, 6}; here proved purely algebraically without trigonometry or R.",
+    "title": "Exact Classification of Finite Orders of Integer 2x2 Matrices as {1, 2, 3, 4, 6}",
+    "topic": "Proves over Q that any trace x with tau_n(x) == 2 lies in {-2, -1, 0, 1, 2} (eliminating the fraction/bound premises of CrystallographicRestriction.v) with first-return orders {1, 2, 3, 4, 6}, while order 5 lives in Q[sqrt 5]. Formalizes 2x2 integer matrices M2Z, proves Cayley-Hamilton, bridges M_tr(A^k) with cheb and tau, handles unipotent shears and det = -1 reflections, and proves integer_matrix_orders_exactly : (exists A : M2Z, M_order A n) <-> n in {1, 2, 3, 4, 6}.",
+    "role": "Synthesizes CrystallographicRestriction.v, CrystallographicTrace.v, and ConstructiblePolygons.v into a complete, premise-free classification of finite-order matrices in GL_2(Z).",
+    "qed": 49,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, ZArith, Lia, Lqa, Compare_dec, Qcanon",
+      "ToS: stdlib.CrystallographicRestriction, stdlib.CrystallographicTrace, stdlib.ConstructiblePolygons"
+    ],
+    "err": {
+      "elements": "Integer 2x2 matrices M2Z, rational traces x : Q, golden element g5 in Q[sqrt 5], and witness matrices M_id, R2, R3, R4, R6.",
+      "roles": "First-return order M_order / trace_order, trace M_tr as order invariant, det +-1 as Z-invertibility, and non-returning shears.",
+      "rules": "Cayley-Hamilton drives power traces; det = 1 with finite order forces tr A in {-2..2} fixing n in {1,2,3,4,6}, while det = -1 forces tr A = 0 and n = 2.",
+      "p4": "Classifies finite return steps of 4-integer matrices without infinite lattice objects or transcendental cosine functions."
+    },
+    "lemmas": [
+      {
+        "name": "tau_compat",
+        "kind": "Lemma",
+        "role": "морфизм последовательности tau по рациональному равенству Qeq"
+      },
+      {
+        "name": "tau_grow",
+        "kind": "Lemma",
+        "role": "строгий рост последовательности tau x k выше 2 при x > 2"
+      },
+      {
+        "name": "tsgn",
+        "kind": "Definition",
+        "role": "знаковая последовательность (-1)^k в Q"
+      },
+      {
+        "name": "tsgn_S",
+        "kind": "Lemma",
+        "role": "смена знака tsgn при переходе к S k"
+      },
+      {
+        "name": "tsgn_cases",
+        "kind": "Lemma",
+        "role": "дизъюнкция значений +1 и -1 для tsgn k"
+      },
+      {
+        "name": "tau_neg",
+        "kind": "Lemma",
+        "role": "связь tau (-x) k со знакопеременной формулой tsgn k * tau x k"
+      },
+      {
+        "name": "tau_closing_bound",
+        "kind": "Lemma",
+        "role": "вывод границ -2 <= x <= 2 из возврата tau x n == 2 при n >= 1"
+      },
+      {
+        "name": "closing_trace_values",
+        "kind": "Theorem",
+        "role": "классификация рациональных следов с возвратом к 2 списком {-2,-1,0,1,2}"
+      },
+      {
+        "name": "trace_order",
+        "kind": "Definition",
+        "role": "наименьший положительный номер возврата последовательности tau к 2"
+      },
+      {
+        "name": "trace_order_compat",
+        "kind": "Lemma",
+        "role": "инвариантность trace_order относительно Qeq"
+      },
+      {
+        "name": "trace_order_only",
+        "kind": "Theorem",
+        "role": "принадлежность любого рационального порядка следа списку {1,2,3,4,6}"
+      },
+      {
+        "name": "trace_order_realized",
+        "kind": "Theorem",
+        "role": "достижимость порядков следа 1, 2, 3, 4, 6 на целых следах"
+      },
+      {
+        "name": "trace_orders_exactly",
+        "kind": "Theorem",
+        "role": "критерий реализуемости n как порядка рационального следа"
+      },
+      {
+        "name": "no_trace_order_5",
+        "kind": "Corollary",
+        "role": "несуществование рационального следа порядка 5"
+      },
+      {
+        "name": "closing_is_not_order",
+        "kind": "Lemma",
+        "role": "кратные возвраты tau к 2, не совпадающие с минимальным порядком"
+      },
+      {
+        "name": "tau_sqrt5",
+        "kind": "Fixpoint",
+        "role": "последовательность следов Чебышёва над полем Q[sqrt 5]"
+      },
+      {
+        "name": "golden_trace_order_5",
+        "kind": "Theorem",
+        "role": "точный порядок следа 5 у величины (sqrt 5 - 1)/2 в Q[sqrt 5]"
+      },
+      {
+        "name": "M2Z",
+        "kind": "Record",
+        "role": "структура целочисленной матрицы 2x2 из четырёх чисел Z"
+      },
+      {
+        "name": "M_id",
+        "kind": "Definition",
+        "role": "единичная целочисленная матрица 2x2"
+      },
+      {
+        "name": "M_mul",
+        "kind": "Definition",
+        "role": "умножение целочисленных матриц 2x2"
+      },
+      {
+        "name": "M_pow",
+        "kind": "Fixpoint",
+        "role": "натуральная степень целочисленной матрицы 2x2"
+      },
+      {
+        "name": "M_tr",
+        "kind": "Definition",
+        "role": "след целочисленной матрицы 2x2"
+      },
+      {
+        "name": "M_det",
+        "kind": "Definition",
+        "role": "определитель целочисленной матрицы 2x2"
+      },
+      {
+        "name": "M_mul_id_r",
+        "kind": "Lemma",
+        "role": "правая единичность M_id при умножении матриц"
+      },
+      {
+        "name": "M_mul_id_l",
+        "kind": "Lemma",
+        "role": "левая единичность M_id при умножении матриц"
+      },
+      {
+        "name": "M_mul_assoc",
+        "kind": "Lemma",
+        "role": "ассоциативность умножения матриц M2Z"
+      },
+      {
+        "name": "M_det_mul",
+        "kind": "Lemma",
+        "role": "мультипликативность определителя M_det"
+      },
+      {
+        "name": "M_pow_add",
+        "kind": "Lemma",
+        "role": "сложение показателей степени матрицы M_pow A (n + m)"
+      },
+      {
+        "name": "M_pow_sq",
+        "kind": "Lemma",
+        "role": "тождество (A^2)^n = A^(n + n) для матриц M2Z"
+      },
+      {
+        "name": "cayley_hamilton_left",
+        "kind": "Lemma",
+        "role": "тождество Кэли–Гамильтона в форме A * (A * P)"
+      },
+      {
+        "name": "cayley_hamilton",
+        "kind": "Theorem",
+        "role": "тождество Кэли–Гамильтона A^2 = (tr A) A - (det A) I"
+      },
+      {
+        "name": "tr_pow_rec",
+        "kind": "Lemma",
+        "role": "линейная рекуррента следов последовательных степеней матрицы"
+      },
+      {
+        "name": "tr_pow_cheb",
+        "kind": "Theorem",
+        "role": "совпадение следа A^k при det A = 1 с последовательностью cheb"
+      },
+      {
+        "name": "sl2z_finite_order_trace",
+        "kind": "Theorem",
+        "role": "оценка -2 <= M_tr A <= 2 для матрицы конечного порядка с det = 1"
+      },
+      {
+        "name": "M_pow3",
+        "kind": "Lemma",
+        "role": "выражение куба матрицы A^3 через след и определитель"
+      },
+      {
+        "name": "M_pow4",
+        "kind": "Lemma",
+        "role": "выражение четвёртой степени A^4 через след и определитель"
+      },
+      {
+        "name": "M_pow6_sq",
+        "kind": "Lemma",
+        "role": "представление шестой степени A^6 как квадрата A^3"
+      },
+      {
+        "name": "unip_pow",
+        "kind": "Lemma",
+        "role": "формула k A - (k - 1) I для степеней матрицы со следом 2 и det = 1"
+      },
+      {
+        "name": "unip_finite_order_id",
+        "kind": "Lemma",
+        "role": "равенство A = I для матрицы конечного порядка со следом 2 и det = 1"
+      },
+      {
+        "name": "nunip_pow",
+        "kind": "Lemma",
+        "role": "знакопеременная линейная формула степеней при следе -2 и det = 1"
+      },
+      {
+        "name": "nunip_finite_order",
+        "kind": "Lemma",
+        "role": "равенство A = -I для матрицы конечного порядка со следом -2 и det = 1"
+      },
+      {
+        "name": "M_order",
+        "kind": "Definition",
+        "role": "точный мультипликативный порядок матрицы как первый n >= 1 с A^n = I"
+      },
+      {
+        "name": "sl2z_order_trace",
+        "kind": "Theorem",
+        "role": "таблица соответствия между следом и порядком для элементов SL_2(Z)"
+      },
+      {
+        "name": "sl2z_order",
+        "kind": "Theorem",
+        "role": "ограничение конечных порядков в SL_2(Z) списком {1,2,3,4,6}"
+      },
+      {
+        "name": "R2",
+        "kind": "Definition",
+        "role": "матрица центральной инверсии -I порядка 2"
+      },
+      {
+        "name": "R3",
+        "kind": "Definition",
+        "role": "целочисленная матрица порядка 3 со следом -1"
+      },
+      {
+        "name": "R4",
+        "kind": "Definition",
+        "role": "целочисленная матрица порядка 4 со следом 0"
+      },
+      {
+        "name": "R6",
+        "kind": "Definition",
+        "role": "целочисленная матрица порядка 6 со следом 1"
+      },
+      {
+        "name": "sl2z_orders_realized",
+        "kind": "Theorem",
+        "role": "проверка det = 1 и порядков 1, 2, 3, 4, 6 на матрицах-свидетелях"
+      },
+      {
+        "name": "sl2z_orders_exactly",
+        "kind": "Theorem",
+        "role": "критерий реализуемости n как порядка матрицы с определителем 1"
+      },
+      {
+        "name": "finite_order_det",
+        "kind": "Lemma",
+        "role": "равенство определителя +1 или -1 у любой матрицы конечного порядка"
+      },
+      {
+        "name": "M_tr_square",
+        "kind": "Lemma",
+        "role": "формула следа квадрата tr(A^2) = (tr A)^2 - 2 det A"
+      },
+      {
+        "name": "det_minus_one_finite_order",
+        "kind": "Theorem",
+        "role": "равенство tr A = 0 и A^2 = I при det A = -1 и конечном порядке"
+      },
+      {
+        "name": "integer_matrix_order",
+        "kind": "Theorem",
+        "role": "принадлежность порядка любой целочисленной матрицы 2x2 списку {1,2,3,4,6}"
+      },
+      {
+        "name": "det_minus_one_order",
+        "kind": "Theorem",
+        "role": "равенство порядка двойке и следа нулю при det A = -1"
+      },
+      {
+        "name": "reflection_order_2",
+        "kind": "Example",
+        "role": "проверка det = -1 и порядка 2 для матрицы отражения diag(1, -1)"
+      },
+      {
+        "name": "integer_matrix_orders_exactly",
+        "kind": "Theorem",
+        "role": "точный критерий: порядок матрицы из M2Z равен n тогда и только тогда, когда n из {1,2,3,4,6}"
+      },
+      {
+        "name": "no_integer_matrix_of_order_5",
+        "kind": "Corollary",
+        "role": "отсутствие целочисленных матриц 2x2 порядка 5"
+      },
+      {
+        "name": "no_integer_matrix_of_order_ge_7",
+        "kind": "Corollary",
+        "role": "отсутствие целочисленных матриц 2x2 любого конечного порядка n >= 7"
+      },
+      {
+        "name": "tau_inject_cheb",
+        "kind": "Lemma",
+        "role": "совпадение tau (inject_Z t) k и вложения cheb t k"
+      },
+      {
+        "name": "tau_is_trace_of_power",
+        "kind": "Theorem",
+        "role": "равенство tau от следа матрицы из SL_2(Z) следу её k-й степени"
+      },
+      {
+        "name": "sl2z_order_is_trace_order",
+        "kind": "Theorem",
+        "role": "совпадение матричного порядка и порядка следа при det A = 1"
+      },
+      {
+        "name": "crystallographic_orders_synthesis",
+        "kind": "Theorem",
+        "role": "сводная конъюнкция классификации порядков в GL_2(Z), таблицы следов и моста с tau"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "closing_trace_values",
+        "analysis": "Для любого x : Q из одной посылки (exists n, 1 <= n /\\ tau x n == 2) выводит x in {-2, -1, 0, 1, 2}, снимая посылки о несократимой дроби и границах из CrystallographicRestriction.v через Qred и tau_closing_bound.",
+        "tags": [
+          "chebyshev-trace",
+          "premise-elimination",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "golden_trace_order_5",
+        "analysis": "В расширении Q[sqrt 5] из ConstructiblePolygons.v доказывает tau_sqrt5 g5 5 = (2, 0) и отсутствие возврата при 1 <= k < 5 для g5 = (sqrt 5 - 1)/2.",
+        "tags": [
+          "fivefold-symmetry",
+          "quadratic-field",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "sl2z_order_trace",
+        "analysis": "При M_det A = 1 и M_order A n доказывает точное разбиение на пять пар (M_tr A, n) из {(2,1), (-2,2), (-1,3), (0,4), (1,6)}, отсекая неединичные унипотентные матрицы.",
+        "tags": [
+          "sl2z",
+          "cayley-hamilton",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "integer_matrix_orders_exactly",
+        "analysis": "Для любого n без посылок об определителе или следе доказывает (exists A : M2Z, M_order A n) <-> n in {1, 2, 3, 4, 6}.",
+        "tags": [
+          "crystallographic-restriction",
+          "gl2z",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Замкнутый без-аксиомный синтез двумерного кристаллографического ограничения для произвольных целочисленных матриц 2x2 без тригонометрии и R, формально соединяющий CrystallographicRestriction.v, CrystallographicTrace.v и ConstructiblePolygons.v.",
+      "caveat": "Геометрия плоских решёток в R^2, переход от симметрии решётки к целочисленной матрице в базисе, формула 2 cos(2 pi / n) и случай матриц 3x3 не формализованы."
+    },
+    "tags": [
+      "stdlib",
+      "crystallographic-restriction",
+      "integer-matrices",
+      "gl2z",
+      "cayley-hamilton",
+      "0-axioms"
+    ],
+    "notes": "Фактический счёт: 49 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 63 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2149,
+    "path": "src/stdlib/ExpectationProcess.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Discrete expectation sum p_i f_i versus integral_0^1 x dx = 1/2; here finite Q-weighted lists versus right-Riemann sums tri(n)/n^2.",
+    "title": "Discrete Rational Weighted Sums versus Right-Riemann Sums of x on [0, 1]",
+    "topic": "Defines rational list sum Qsum and weighted pair sum Eexp, proving scalar linearity, constant factorization, and concrete examples. Contrasts discrete sums with right-Riemann sums rsum n := tri n / n^2 of f(x) = x on [0, 1], proving 2 * tri n = n * (n + 1), strict overshoot n^2 < 2 * tri n for n >= 1, and grid unboundedness.",
+    "role": "Standalone stdlib exposition file contrasting finite discrete sums with Riemann-sum stages over Q.",
+    "qed": 9,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Lists.List, micromega.Lia"
+    ],
+    "err": {
+      "elements": "Finite lists of rational pairs d : list (Q * Q) and grid sizes n : nat.",
+      "roles": "Discrete weighted sum Eexp as exact Element value versus integral 1/2 approached from above by rsum n.",
+      "rules": "Eexp scales linearly; right-Riemann sum of x on n intervals equals tri(n)/n^2 and strictly exceeds 1/2.",
+      "p4": "Finite sums and Riemann grids are exact rationals, whereas completed continuum integrals are role-limits."
+    },
+    "lemmas": [
+      {
+        "name": "Qsum",
+        "kind": "Fixpoint",
+        "role": "сумма списка рациональных чисел"
+      },
+      {
+        "name": "Eexp",
+        "kind": "Fixpoint",
+        "role": "взвешенная сумма Σ p * v по списку рациональных пар"
+      },
+      {
+        "name": "Eexp_concrete",
+        "kind": "Lemma",
+        "role": "проверка равенства 7/4 на трёхточечном списке"
+      },
+      {
+        "name": "Eexp_scale",
+        "kind": "Lemma",
+        "role": "линейность Eexp при умножении значений на константу c"
+      },
+      {
+        "name": "Eexp_const",
+        "kind": "Lemma",
+        "role": "вынесение константы c в виде c * Qsum ps"
+      },
+      {
+        "name": "mc_stage_exact",
+        "kind": "Lemma",
+        "role": "вычисление суммы трёх рациональных чисел 3/2"
+      },
+      {
+        "name": "tri",
+        "kind": "Fixpoint",
+        "role": "рекурсивное вычисление n-го треугольного числа"
+      },
+      {
+        "name": "tri_closed",
+        "kind": "Lemma",
+        "role": "тождество 2 * tri n = n * (n + 1)"
+      },
+      {
+        "name": "rsum",
+        "kind": "Definition",
+        "role": "правая риманова сумма tri n / n^2 функции x на [0, 1]"
+      },
+      {
+        "name": "rsum_2",
+        "kind": "Lemma",
+        "role": "равенство rsum 2 == 3/4"
+      },
+      {
+        "name": "riemann_exceeds_integral",
+        "kind": "Lemma",
+        "role": "неравенство n^2 < 2 * tri n при n >= 1 (превышение интеграла 1/2)"
+      },
+      {
+        "name": "grid_unbounded",
+        "kind": "Lemma",
+        "role": "неограниченность размера сетки: для любого B есть n > B"
+      },
+      {
+        "name": "expectation_boundary",
+        "kind": "Theorem",
+        "role": "сводная конъюнкция свойств Eexp, riemann_exceeds_integral и grid_unbounded"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "Eexp_scale",
+        "analysis": "Для любых c : Q и списка пар d : list (Q * Q) без условий нормировки индукцией по списку доказывает Eexp (map (fun pv => (fst pv, c * snd pv)) d) == c * Eexp d.",
+        "tags": [
+          "discrete-expectation",
+          "linearity",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "riemann_exceeds_integral",
+        "analysis": "При условии 1 <= n выводит из 2 * tri n = n * (n + 1) строгое неравенство (n * n < 2 * tri n)%nat, означающее rsum n > 1/2.",
+        "tags": [
+          "riemann-sum",
+          "triangular-numbers",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Элементарная иллюстрация разницы между конечной взвешенной суммой над Q и правой римановой суммой функции x на [0, 1].",
+      "caveat": "Eexp не требует p_i >= 0 и Σ p_i = 1, mc_stage_exact не делит сумму на объём выборки, интегральная часть ограничена одной функцией f(x) = x, а grid_unbounded сводится к exists (S B)."
+    },
+    "tags": [
+      "stdlib",
+      "expectation",
+      "riemann-sum",
+      "exposition",
+      "0-axioms"
+    ],
+    "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2150,
+    "path": "src/stdlib/WidthProcessKernel.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Infinite-width NTK/NNGP kernel limit; here a toy 1D monomial Gram partial sum sum_{i < n} (x y)^i approaching 1 / (1 - x y).",
+    "title": "Monomial Gram Partial Sums over Q as a Toy Finite-Width Kernel Process",
+    "topic": "Defines rational power rpow, geometric partial sum ksum, and monomial Gram sum Theta x y n := sum_{i < n} (x * y)^i over Q. Proves (1 - r) * ksum r n == 1 - r^n, strict growth in n when x * y > 0, strict bound Theta x y n * (1 - x * y) < 1 for 0 < x * y < 1, and width unboundedness.",
+    "role": "Standalone stdlib exposition file giving a geometric-series toy model for the width-as-process discussion.",
+    "qed": 9,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, micromega.Lia, Lqa"
+    ],
+    "err": {
+      "elements": "Rational inputs x, y : Q, finite width n : nat, and powers rpow (x * y) i.",
+      "roles": "Finite Gram sum Theta x y n as exact rational stage versus unattained limit 1 / (1 - x * y).",
+      "rules": "Incrementing n adds (x * y)^n > 0 when x * y > 0, and (1 - r) * ksum r n == 1 - r^n.",
+      "p4": "Every finite width n gives an exact Q value strictly below the infinite geometric limit on (0, 1)."
+    },
+    "lemmas": [
+      {
+        "name": "rpow",
+        "kind": "Fixpoint",
+        "role": "натуральная степень r^n рационального числа"
+      },
+      {
+        "name": "rpow_pos",
+        "kind": "Lemma",
+        "role": "строгая положительность rpow r n при r > 0"
+      },
+      {
+        "name": "ksum",
+        "kind": "Fixpoint",
+        "role": "частичная геометрическая сумма первых n степеней r"
+      },
+      {
+        "name": "Theta",
+        "kind": "Definition",
+        "role": "мономиальная сумма Грама ширины n от произведения x * y"
+      },
+      {
+        "name": "Theta_zero_width",
+        "kind": "Lemma",
+        "role": "равенство нулю ядра Theta при нулевой ширине"
+      },
+      {
+        "name": "Theta_finite_exact",
+        "kind": "Lemma",
+        "role": "равенство Theta (1#2) (1#2) 3 == 21/16"
+      },
+      {
+        "name": "Theta_finite_exact2",
+        "kind": "Lemma",
+        "role": "равенство Theta (1#3) (1#3) 2 == 10/9"
+      },
+      {
+        "name": "ksum_geom",
+        "kind": "Lemma",
+        "role": "телескопическое тождество (1 - r) * ksum r n == 1 - rpow r n"
+      },
+      {
+        "name": "Theta_grows",
+        "kind": "Lemma",
+        "role": "строгий рост Theta x y n < Theta x y (S n) при x * y > 0"
+      },
+      {
+        "name": "infinite_width_never_reached",
+        "kind": "Lemma",
+        "role": "неравенство Theta x y n * (1 - x * y) < 1 при 0 < x * y < 1"
+      },
+      {
+        "name": "width_unbounded",
+        "kind": "Lemma",
+        "role": "неограниченность ширины: для всякого B существует n > B"
+      },
+      {
+        "name": "width_kernel_boundary",
+        "kind": "Theorem",
+        "role": "сводная конъюнкция примера Theta, строгого роста, верхней оценки и неограниченности n"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "ksum_geom",
+        "analysis": "Для любых r : Q и n : nat без доп. посылок индукцией по n доказывает тождество (1 - r) * ksum r n == 1 - rpow r n.",
+        "tags": [
+          "geometric-series",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "infinite_width_never_reached",
+        "analysis": "При условиях 0 < x * y и x * y < 1 для любого n выводит из ksum_geom и rpow_pos строгое неравенство Theta x y n * (1 - x * y) < 1.",
+        "tags": [
+          "geometric-bound",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Самодостаточная демонстрация на геометрической сумме Σ_{i<n} (xy)^i строгого роста и недостижимости предела 1/(1 - xy) при конечной ширине n.",
+      "caveat": "Несмотря на отсылки к NTK/NNGP в заголовке, нейронные сети, случайные веса, нелинейные активации и якобианы не формализованы: доказана только арифметика геометрической прогрессии и exists (S B) в width_unbounded."
+    },
+    "tags": [
+      "stdlib",
+      "geometric-series",
+      "gram-kernel",
+      "exposition",
+      "0-axioms"
+    ],
+    "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
   }
 ]

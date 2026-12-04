@@ -2,7 +2,7 @@
 
 _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**37 files / 612 Qed.** Score distribution: s5=0 / s4=1 / s3=10 / s2=15 / s1=11 / s0=0
+**41 files / 658 Qed.** Score distribution: s5=0 / s4=1 / s3=10 / s2=17 / s1=13 / s0=0
 
 ---
 
@@ -1112,4 +1112,173 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 3 (new-framing).** Стоун-Вейерштрасс над Q: явное полиномиальное приближение непрерывных функций с epsilon-границами на рациональной сетке — приближение как конструктивный процесс.
 > _Caveat:_ Стоун-Вейерштрасс классичен; вклад — конструктивная эпсилон-Q-версия, не новый результат.
+
+---
+
+## #2132 - `src/analysis/DiscreteBolzanoWeierstrass.v` - score 2 (methods)
+
+**Discrete Pigeonhole Pair Extraction via Bounded Mu-Search (Labeled Discrete BW)**
+
+- **Topic.** Defines occurrence counting on finite prefixes, proves the finite injection bound ([0, n) -> [0, m) implies n <= m) via NoDup_incl_length, and uses nested bounded mu_le search to prove that any sequence a : nat -> nat bounded by M on [0, M+1] repeats a value at two indices i < j <= M + 1 (bounded_seq_const_pair, discrete_BW_pair). Also defines bounded next-occurrence search find_next_occurrence.
+- **Role.** Standalone discrete pigeonhole companion to analysis/BolzanoWeierstrass.v built on cs/MuRecursion.v.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, Lists.List, micromega.Lia; ToS: cs.MuRecursion
+- **E/R/R.** _Elements:_ Natural-number sequence values a n bounded by M over finite index prefixes [0, M+1]. _Roles:_ Bucket value v in [0, M] and collision witness pair (i, j) with i < j. _Rules:_ Decidable equality Nat.eqb on nat and finite pigeonhole bound injection_bound. _P4:_ Strictly finite prefix inspection up to index M + 1 via bounded mu_le without constructing an infinite subsequence.
+- **Classical counterpart.** Bolzano-Weierstrass theorem (every bounded real sequence has a convergent subsequence); here reduced to finite Dirichlet pigeonhole extracting a single colliding pair i < j <= M + 1 in a bounded nat sequence.
+- **Tags.** analysis, pigeonhole, mu-recursion, discrete-sequences, 0-axioms
+- **Notes.** Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `count_occurrences` | Fixpoint | подсчёт числа вхождений значения v на префиксе [0, N) последовательности натуральных чисел |
+| `count_occurrences_bound` | Lemma | оценка сверху числа вхождений count_occurrences длиной префикса N |
+| `count_occurrences_monotone` | Lemma | монотонность счётчика вхождений count_occurrences по длине префикса N |
+| `count_const_seq` | Example | вычислительный пример подсчёта вхождений тройки в постоянной последовательности |
+| `count_alternating` | Example | вычислительный пример подсчёта нулей в чередующейся по модулю 2 последовательности |
+| `incl_bounded_seq` | Lemma | включение любого списка натуральных чисел, ограниченных сверху m, в стандартный список seq 0 m |
+| `NoDup_map_seq` | Lemma | отсутствие дубликатов в образе seq 0 n при инъективности функции на [0, n) |
+| `injection_bound` | Theorem | конечный принцип Дирихле: существование инъекции из [0, n) в [0, m) влечёт n <= m |
+| `bounded_seq_const_pair` | Theorem | существование пары индексов совпадения i < j <= S M у ограниченной сверху числом M последовательности |
+| `find_next_occurrence` | Definition | ограниченный mu_le-поиск наименьшего индекса вхождения значения v на отрезке [start, bound] |
+| `find_next_occurrence_some` | Lemma | корректность найденного индекса n >= start и равенства a n = v для find_next_occurrence |
+| `find_next_const` | Example | пример нахождения следующего кратного трём индекса функцией find_next_occurrence |
+| `find_next_none` | Example | пример отсутствия искомого значения на отрезке в функции find_next_occurrence |
+| `discrete_BW_pair` | Corollary | следствие о совпадении значений на двух индексах i < j <= S M для всюду ограниченной последовательности |
+
+**Key lemmas (deep):**
+
+- **`injection_bound`** - Для любой функции f : nat -> nat и границ n, m : nat при посылках (forall i, i < n -> f i < m) и инъективности на [0, n) доказывает n <= m через NoDup_map_seq и стандартную лемму NoDup_incl_length. _(pigeonhole, combinatorics, lists, 0-axioms)_
+- **`bounded_seq_const_pair`** - Для последовательности a : nat -> nat и границы M : nat при посылке (forall n, n <= S M -> a n <= M) доказывает exists i j, i < j /\ j <= S M /\ a i = a j, комбинируя двойной поиск mu_le с противоречием по injection_bound. _(pigeonhole, mu-search, bounded-sequence, 0-axioms)_
+- **`discrete_BW_pair`** - При глобальной ограниченности (forall n, a n <= M) последовательности a : nat -> nat выводит существование значения v и двух индексов i < j <= S M с a i = v и a j = v (непосредственная переупаковка bounded_seq_const_pair). _(pigeonhole, discrete-compactness, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конструктивное извлечение первой коллизии в ограниченной последовательности натуральных чисел через вложенный ограниченный оператор минимизации mu_le и списочный принцип Дирихле.
+> _Caveat:_ Несмотря на имя файла DiscreteBolzanoWeierstrass и следствие discrete_BW_pair, доказан только конечный принцип Дирихле для одной пары совпадающих элементов (2-элементной константной подпоследовательности на первых M+2 индексах), а не существование бесконечной или K-элементной сходящейся подпоследовательности; кроме того, функция count_occurrences в доказательстве основных теорем не используется.
+
+---
+
+## #2133 - `src/analysis/EulerTrajectoryGeneral.v` - score 2 (methods)
+
+**Exact Closed Forms of Rational-Grid Euler Trajectories for Model ODEs and the e-Ladder**
+
+- **Topic.** Analyzes PicardLindelof.euler_traj at arbitrary grid resolution N and step k for three model ODEs over Q: exactness y_k = y0 + a * t_k for constant slopes y' = a, closed form t_k^2 - t_k / N and exact terminal error 1/N for y' = 2t, and geometric growth y0 * (1 + 1/N)^k for y' = y. Identifies the terminal stage of y' = y with ProcessExpProcess.exp1_process to transfer sandwich bounds [2, 3), strict monotonicity, and the Cauchy modulus 3/(N0 + 1).
+- **Role.** Bridges analysis/PicardLindelof.v with process/ProcessExpProcess.v and process/ProcessExpLadder.v by generalizing finite-grid numerical checks to symbolic N and k.
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: analysis.PicardLindelof, process.ProcessCore, process.ProcessExpProcess, process.ProcessExpLadder
+- **E/R/R.** _Elements:_ Rational grid nodes grid N k = k/N and Euler trajectory values euler_traj f y0 N k over Q. _Roles:_ Grid resolution N, stage index k, step size 1/N, quadratic truncation defect t_k/N, and terminal e-ladder approximation. _Rules:_ Forward Euler recurrence y_{k+1} = y_k + (1/N) * f(t_k, y_k) specialized to f_const, f_two_t, and f_identity. _P4:_ Resolution N and node k remain explicit finite parameters; grid refinement forms a Cauchy process at t = 1 without taking N -> infinity as a completed object.
+- **Classical counterpart.** Explicit Euler method y_{k+1} = y_k + h f(t_k, y_k) with O(h) global truncation error and convergence of (1 + 1/N)^N to e; here proved in exact closed rational form for three model ODEs.
+- **Tags.** analysis, ODE, Euler-method, discretization-error, exponential-ladder, 0-axioms
+- **Notes.** Фактический счёт: 18 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 19 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (19):**
+
+| name | kind | role |
+|---|---|---|
+| `grid_NN` | Lemma | совпадение правого конца сетки grid N N с рациональной единицей при N > 0 |
+| `traj_N0_constant` | Lemma | неподвижность траектории Эйлера при вырожденном разрешении N = 0 из-за 1/0 = 0 в Q |
+| `euler_traj_const_exact` | Theorem | точное совпадение траектории Эйлера для y' = a с линейной функцией y0 + a * t_k в каждом узле |
+| `euler_traj_linear_exact` | Corollary | точное равенство траектории Эйлера для y' = 1, y(0) = 0 узлу сетки grid N k |
+| `euler_traj_linear_end` | Corollary | приход траектории Эйлера для y' = 1, y(0) = 0 точно в единицу при k = N > 0 |
+| `euler_traj_quadratic_closed` | Theorem | замкнутая формула t_k^2 - t_k * (1/N) траектории Эйлера для уравнения y' = 2t |
+| `euler_quadratic_defect` | Corollary | точное выражение узлового дефекта метода Эйлера для y' = 2t через произведение t_k * (1/N) |
+| `euler_quadratic_error_general` | Corollary | точное равенство финальной погрешности 1 - y_N шагу сетки 1/N для y' = 2t при N > 0 |
+| `euler_quadratic_underestimates` | Corollary | строгая заниженность приближения Эйлера y_N < 1 для y' = 2t на правом конце t = 1 |
+| `euler_quadratic_error_decreases` | Corollary | строгое убывание финальной погрешности метода Эйлера для y' = 2t при измельчении сетки с N до N + 1 |
+| `euler_traj_exp_closed` | Theorem | замкнутая степенная формула y0 * (1 + 1/N)^k траектории Эйлера для уравнения y' = y |
+| `euler_traj_is_euler_yeqy` | Theorem | совпадение общей траектории euler_traj на y' = y с локальной рекурсией euler_yeqy |
+| `exp1_is_euler_traj` | Theorem | совпадение лестницы экспоненты exp1_process N с финальным узлом траектории Эйлера при разрешении S N |
+| `euler_traj_exp_lower_all` | Corollary | оценка снизу двойкой финального значения траектории Эйлера для y' = y при всех N |
+| `euler_traj_exp_sandwich_all` | Corollary | двусторонняя вилка 2 <= (1 + 1/(N+1))^(N+1) < 3 на траектории Эйлера для y' = y |
+| `euler_traj_exp_increasing` | Corollary | строгий рост финальных значений траектории Эйлера для y' = y с увеличением разрешения N |
+| `euler_exp_ladder` | Definition | процесс финальных значений траектории Эйлера для y' = y, y(0) = 1 в момент t = 1 |
+| `euler_exp_ladder_modulus` | Theorem | явный модуль сходимости Коши 3 / (N0 + 1) для лестницы Эйлера euler_exp_ladder |
+| `euler_exp_ladder_is_Cauchy` | Theorem | фундаментальность последовательности приближений Эйлера euler_exp_ladder в точке t = 1 |
+
+**Key lemmas (deep):**
+
+- **`euler_traj_quadratic_closed`** - Для любых натуральных N, k без дополнительных посылок (включая N = 0 за счёт 1/0 == 0 в Q) доказывает индукцией по k точную формулу euler_traj f_two_t 0 N k == (grid N k)^2 - grid N k * (1 / N). _(Euler-method, ODE, truncation-error, 0-axioms)_
+- **`exp1_is_euler_traj`** - Для каждого натурального N доказывает exp1_process N == euler_traj f_identity 1 (S N) (S N), отождествляя канонический процесс приближений числа e из ProcessExpProcess.v со значением траектории Эйлера задачи y' = y, y(0) = 1 в точке t = 1. _(Euler-method, exponential, bridge-lemma, 0-axioms)_
+- **`euler_exp_ladder_modulus`** - Для любых разрешений m, n >= N0 доказывает оценку \|euler_exp_ladder m - euler_exp_ladder n\| < 3 / (N0 + 1), перенося количественный модуль фундаментальности exp1_modulus из ProcessExpLadder.v через тождество exp1_is_euler_traj. _(Cauchy-modulus, Euler-method, exponential, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Символьные по N и k замкнутые формулы метода Эйлера для линейного, квадратичного и экспоненциального ОДУ над Q со строгой склейкой PicardLindelof.euler_traj и лестницы экспоненты ProcessExpLadder.
+> _Caveat:_ Слово General в названии файла означает произвольное разрешение сетки N и произвольный узел k (в отличие от конкретных численных сеток в PicardLindelof.v), а не общую теорему сходимости метода Эйлера для произвольной липшицевой правой части f : ODE — содержательные формулы доказаны только для трёх модельных уравнений y' = a, y' = 2t и y' = y.
+
+---
+
+## #2134 - `src/analysis/KnasterTarski.v` - score 1 (exposition)
+
+**Smallest Fixed Point of Inflationary Maps on [0, M] via Bounded Mu-Search**
+
+- **Topic.** Defines smallest_fixed_point on [0, M] via mu_le and iterated application iter_fix, proving that any function f : nat -> nat preserving [0, M] and satisfying x <= f x on [0, M] has a fixed point (knaster_tarski_above_id) and hence a smallest fixed point returned by mu_le (smallest_fixed_point_exists). Includes three concrete vm_compute examples.
+- **Role.** Elementary discrete fixed-point module in src/analysis built directly on cs/MuRecursion.v.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, micromega.Lia; ToS: cs.MuRecursion
+- **E/R/R.** _Elements:_ Natural numbers x in the bounded discrete interval [0, M]. _Roles:_ Boolean fixed-point test Nat.eqb (f x) x and smallest fixed-point witness selected by mu_le. _Rules:_ Range preservation f x <= M and inflationary condition x <= f x on [0, M]. _P4:_ Finite-step iteration and bounded linear search on [0, M] without transfinite recursion, lattices, or Zorn's lemma.
+- **Classical counterpart.** Knaster-Tarski / Kleene fixed-point theorem on complete lattices; here narrowed to inflationary ('above-identity', x <= f x) self-maps on the finite nat interval [0, M].
+- **Tags.** analysis, fixed-point, mu-recursion, finite-interval, exposition, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. В заголовочном комментарии заявлено совпадение итерационного метода из нуля и поиска smallest_fixed_point («Both methods agree»), но монотонность f в теоремах не предполагается и леммы о равенстве двух методов в файле нет. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `smallest_fixed_point` | Definition | ограниченный mu_le-поиск наименьшей неподвижной точки f x = x на отрезке [0, M] |
+| `smallest_fixed_point_some_iff` | Lemma | спецификация smallest_fixed_point как наименьшего индекса x <= M со свойством f x = x |
+| `iter_fix` | Fixpoint | хвостово-рекурсивная k-кратная итерация функции f из начальной точки x |
+| `iter_fix_S` | Lemma | развёртка внешнего шага итерации iter_fix f (S k) x = f (iter_fix f k x) |
+| `iter_fix_bound` | Lemma | инвариантность верхней границы M при итерациях функции, сохраняющей отрезок [0, M] |
+| `iter_fix_grows` | Lemma | неубывание траектории iter_fix для инфляционной (x <= f x) функции на [0, M] |
+| `iter_fix_at_least_k` | Lemma | нижняя оценка iter_fix f k 0 >= k при строгом росте на первых k шагах |
+| `knaster_tarski_above_id` | Theorem | существование неподвижной точки на [0, M] у ограниченной инфляционной функции |
+| `smallest_fixed_point_exists` | Theorem | успешное нахождение наименьшей неподвижной точки оператором smallest_fixed_point при условиях x <= f x <= M |
+| `cap_succ` | Definition | усечённый на уровне M сдвиг на единицу min(S x, M) |
+| `cap_succ_fixed_point` | Example | вычислительный пример неподвижной точки 5 для функции cap_succ 5 на [0, 10] |
+| `identity_fp` | Example | вычислительный пример наименьшей неподвижной точки 0 у тождественной функции |
+| `constant_7_fp` | Example | вычислительный пример неподвижной точки 7 у константной функции на [0, 10] |
+
+**Key lemmas (deep):**
+
+- **`knaster_tarski_above_id`** - Для f : nat -> nat и M : nat при посылках (forall x, x <= M -> f x <= M) и (forall x, x <= M -> x <= f x) доказывает exists x, x <= M /\ f x = x через стабилизацию iter_fix f k 0 за M шагов (хотя при этих посылках точка x = M уже тривиально удовлетворяет f M = M). _(fixed-point, inflationary-map, finite-interval, 0-axioms)_
+- **`smallest_fixed_point_exists`** - При тех же двух посылках (f x <= M и x <= f x для всех x <= M) доказывает exists x, smallest_fixed_point f M = Some x, передавая существование неподвижной точки из knaster_tarski_above_id в mu_process_finds_smallest. _(fixed-point, mu-search, canonical-witness, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Учебная демонстрация извлечения наименьшей неподвижной точки на конечном отрезке [0, M] через ограниченный оператор mu_le и стабилизацию итераций инфляционного отображения.
+> _Caveat:_ Существенное сужение относительно классической теоремы Кнастера—Тарского и теоремы Клини: вместо монотонности x <= y -> f x <= f y на полной решётке приняты посылки f x <= M и x <= f x на [0, M], из которых равенство f M = M следует в одну строку при подстановке x = M; кроме того, вопреки комментарию в шапке («Both methods agree»), без монотонности итерация из 0 не обязана попадать в наименьшую неподвижную точку (например, f 0 = 2, f 1 = 1, f 2 = 2), и теорема об их совпадении в файле отсутствует.
+
+---
+
+## #2135 - `src/analysis/SignChange.v` - score 1 (exposition)
+
+**Discrete Sign-Change Location via Mu-Search and Integer Interval Bisection**
+
+- **Topic.** Uses bounded mu_le search to locate the smallest index k <= M where an integer-valued sequence f : nat -> Z jumps from f k < 0 to 0 <= f (S k) given f 0 < 0 and 0 <= f (S M) (discrete_IVT). Also defines integer midpoint halving bisect_step / bisect_iter on Z and proves sign-bracket preservation across n iterations.
+- **Role.** Small discrete root-bracketing companion to DiscreteBolzanoWeierstrass.v based on cs/MuRecursion.v.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, ZArith.ZArith, micromega.Lia; ToS: cs.MuRecursion
+- **E/R/R.** _Elements:_ Integer-valued sequences f : nat -> Z on [0, M+1] and integer bracket endpoints (a, b) : Z * Z. _Roles:_ Negative-to-nonnegative sign transition between k and S k, and canonical smallest transition index found by mu_le. _Rules:_ Boolean sign test f k < 0 && 0 <= f (S k) and integer midpoint selection m = (a + b) / 2. _P4:_ Finite scan over [0, M] and n-step integer bracket updates without infinite root extraction.
+- **Classical counterpart.** Intermediate Value Theorem / Sturm sign-change location and interval bisection; here discretized to integer-valued functions on nat / Z.
+- **Tags.** analysis, sign-change, discrete-IVT, bisection, mu-recursion, exposition, 0-axioms
+- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 9 объявлений Closed under the global context. В оглавлении шапки (строка 30) указана лемма [bisect_iter_width] о геометрическом сжатии ширины, которой в коде файла нет (вместо неё доказана bisect_iter_preserves). Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `find_sign_change` | Definition | ограниченный mu_le-поиск наименьшего индекса k <= M смены знака с f k < 0 на 0 <= f (S k) |
+| `find_sign_change_some_iff` | Lemma | спецификация find_sign_change как первого перехода от отрицательного значения к неотрицательному |
+| `discrete_IVT` | Theorem | существование наименьшего индекса смены знака на [0, M] при посылках f 0 < 0 и 0 <= f (S M) |
+| `bisect_step` | Definition | один шаг целочисленной бисекции интервала [a, b] в Z по знаку в точке (a + b) / 2 |
+| `bisect_step_correct` | Theorem | сохранение вложенности концов и знаковой вилки f a' < 0 <= f b' за один шаг bisect_step |
+| `bisect_iter` | Fixpoint | рекурсивная n-шаговая итерация целочисленного деления отрезка пополам bisect_step |
+| `bisect_iter_preserves` | Theorem | сохранение знаковой вилки и вложенности интервала после n шагов целочисленной бисекции |
+| `sign_change_linear` | Example | вычислительный пример нахождения смены знака при k = 4 для линейной функции k - 5 |
+| `bisect_linear` | Example | вычислительный пример трёх шагов целочисленной бисекции для функции x - 3 на [0, 10] |
+
+**Key lemmas (deep):**
+
+- **`discrete_IVT`** - Для любой целочисленной последовательности f : nat -> Z и границы M : nat при посылках (f 0 < 0)%Z и (0 <= f (S M))%Z доказывает exists k, find_sign_change f M = Some k индуктивным опровержением случая всюду отрицательных значений. _(discrete-IVT, sign-change, mu-search, 0-axioms)_
+- **`bisect_iter_preserves`** - Для любой функции f : Z -> Z, числа шагов n и целых концов a < b при (f a < 0)%Z, (0 <= f b)%Z и bisect_iter f a b n = (a', b') доказывает a <= a', b' <= b, a' < b' и сохранение знаков f a' < 0 <= f b'. _(bisection, invariant, integer-intervals, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Компактная формализация дискретного скачка знака на конечной сетке через mu_le и сохранения знаковой вилки при целочисленном делении отрезка пополам.
+> _Caveat:_ Теорема discrete_IVT находит лишь соседнюю пару индексов смены знака f k < 0 <= f (S k) для произвольной последовательности nat -> Z (без обращения в нуль), а бисекция определена на целых числах Z через целочисленное деление (a + b) / 2 (останавливающееся при ширине b - a = 1); заявленная в шапке лемма bisect_iter_width о геометрическом сжатии ширины в файле отсутствует.
 

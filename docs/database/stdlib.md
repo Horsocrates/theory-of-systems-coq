@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**726 files / 8586 Qed.** Score distribution: s5=1 / s4=28 / s3=101 / s2=254 / s1=318 / s0=24
+**730 files / 8665 Qed.** Score distribution: s5=1 / s4=28 / s3=102 / s2=254 / s1=321 / s0=24
 
 ---
 
@@ -31442,4 +31442,223 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Сквозные теоремы о файле байтов для четырёх видов содержимого с одним читателем и исполняемая программа, собранная из извлечённых определений без перевода чисел в машинные; после каждого сжатия программа сама распаковывает запись доказанным читателем и сравнивает с исходным.
 > _Caveat:_ Устройство контейнера обычное (укладка битов, заголовок длины, дополнение, метка вида). Доказанные компрессоры без потерь с теоремой о файле известны (DEFLATE в Coq и Lean). Не доказаны: чтение и запись файлов, перевод байтов и чисел OCaml в структуры доказательств, разбор и печать десятичной записи, выбор параметра, компилятор OCaml и перевод ExtrOcamlBasic; для данного файла эту часть закрывает проверка распаковкой. Запись не защищена от порчи (нет контрольной суммы). Натуральные числа в извлечённом коде унарные: программа медленнее gzip, bzip2 и xz на каждом файле пробы (131072 отсчёта размаха около 30000 — 11–13 с сжатия). По размеру на пробе запись меньше, чем у gzip -9, bzip2 -9, xz -9, в 23 прогонах из 29 (плавные ряды), больше — в 6, в том числе на тексте (запись больше исходного файла). Доказательства и программы подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: 40 формулировок дословно, собственная сборка, все объявления Closed under the global context, повторное извлечение дало тот же текст побайтно, программы собраны заново и проверены на своих файлах.
+
+---
+
+## #2147 - `src/stdlib/CrossEntropyDyadic.v` - score 1 (exposition)
+
+**Exact Rational Entropy, Cross-Entropy, and KL Sums on Dyadic Exponent Lists**
+
+- **Topic.** Defines dyadic probability pdyad k := (1/2)^k, bit surprisal nll k := k, and finite Q-sums H_dyad, CE_dyad, and KL_dyad over nat lists. Checks concrete values by vm_compute and combines them with unboundedness of nat and DyadicBits.log2_3_irrational in cross_entropy_boundary.
+- **Role.** Self-contained stdlib exposition file extending DyadicBits.v to toy dyadic KL/cross-entropy examples.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qpower, Lists.List, micromega.Lia; ToS: stdlib.DyadicBits
+- **E/R/R.** _Elements:_ Bit exponents k : nat, dyadic rationals 2^(-k), and finite exponent lists. _Roles:_ Exact rational sums H_dyad / CE_dyad / KL_dyad on dyadic lists versus irrational log2(3) as role-limit. _Rules:_ Dyadic surprisal -log2(2^(-k)) equals integer k in Q; uniform trit entropy requires 2^a = 3^b, impossible for b >= 1. _P4:_ Replaces extended-real KL = +infinity with unbounded integer surprisals k > B and finite dyadic sums.
+- **Classical counterpart.** Shannon entropy, cross-entropy, and KL divergence on [0, +infinity]; here finite rational sums over dyadic exponent lists p_i = 2^(-k_i).
+- **Tags.** stdlib, information-theory, dyadic-probabilities, exposition, 0-axioms
+- **Notes.** Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (17):**
+
+| name | kind | role |
+|---|---|---|
+| `pdyad` | Definition | диадическая вероятность (1/2)^k при суражизале k бит |
+| `pdyad_zero` | Lemma | равенство pdyad 0 == 1 |
+| `pdyad_half` | Lemma | равенство pdyad 1 == 1/2 |
+| `nll` | Definition | суражизал диадического события 2^(-k) как рациональное число k |
+| `nll_dyadic_integer` | Lemma | проверка равенства nll 3 == 3 |
+| `H_dyad` | Fixpoint | конечная сумма Σ 2^(-k_i) * k_i по списку показателей |
+| `CE_dyad` | Fixpoint | конечная сумма кросс-энтропии Σ 2^(-p_i) * q_i по двум спискам |
+| `KL_dyad` | Definition | разность CE_dyad ps qs и H_dyad ps |
+| `H_fair_coin` | Lemma | равенство единице энтропии честной монеты [1; 1] |
+| `H_half_quarter_quarter` | Lemma | равенство 3/2 энтропии распределения (1/2, 1/4, 1/4) |
+| `CE_dyadic_exact` | Lemma | вычисление CE_dyad [1; 1] [1; 2] == 3/2 |
+| `KL_self_zero` | Lemma | равенство нулю KL_dyad [1; 1] [1; 1] |
+| `KL_dyadic_exact` | Lemma | вычисление KL_dyad [1; 1] [1; 2] == 1/2 |
+| `surprisal_unbounded` | Lemma | неограниченность натурального ряда: для каждого B есть k > B |
+| `nll_exceeds_integer_bounds` | Lemma | превышение величиной nll k любой целой границы B в Q |
+| `trit_entropy_role_limit` | Theorem | переэкспорт неразрешимости 2^a = 3^b при b >= 1 из DyadicBits |
+| `cross_entropy_boundary` | Theorem | конъюнкция двух значений KL_dyad, неограниченности nat и иррациональности log2(3) |
+
+**Key lemmas (deep):**
+
+- **`KL_dyadic_exact`** - Без внешних посылок вычислением vm_compute проверяет равенство KL_dyad [1; 1]%nat [1; 2]%nat == 1 # 2 над Q. _(dyadic-probabilities, kl-divergence, 0-axioms)_
+- **`trit_entropy_role_limit`** - Без дополнительных посылок доказывает ~ (exists a b : nat, 1 <= b /\ 2^a = 3^b) прямой ссылкой на DyadicBits.log2_3_irrational. _(irrationality, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Иллюстрация точной рациональности энтропийных сумм на диадических вероятностях 2^(-k) в контрасте с иррациональностью log2(3).
+> _Caveat:_ Функции H_dyad, CE_dyad, KL_dyad не проверяют нормировку Σ 2^(-k_i) = 1 (в KL_dyadic_exact список [1; 2] имеет сумму весов 3/4, а не 1), общее неравенство Гиббса KL >= 0 не доказано, а surprisal_unbounded — тривиальное exists (S B).
+
+---
+
+## #2148 - `src/stdlib/CrystallographicOrders.v` - score 3 (new-framing)
+
+**Exact Classification of Finite Orders of Integer 2x2 Matrices as {1, 2, 3, 4, 6}**
+
+- **Topic.** Proves over Q that any trace x with tau_n(x) == 2 lies in {-2, -1, 0, 1, 2} (eliminating the fraction/bound premises of CrystallographicRestriction.v) with first-return orders {1, 2, 3, 4, 6}, while order 5 lives in Q[sqrt 5]. Formalizes 2x2 integer matrices M2Z, proves Cayley-Hamilton, bridges M_tr(A^k) with cheb and tau, handles unipotent shears and det = -1 reflections, and proves integer_matrix_orders_exactly : (exists A : M2Z, M_order A n) <-> n in {1, 2, 3, 4, 6}.
+- **Role.** Synthesizes CrystallographicRestriction.v, CrystallographicTrace.v, and ConstructiblePolygons.v into a complete, premise-free classification of finite-order matrices in GL_2(Z).
+- **Counts.** Qed 49 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, ZArith, Lia, Lqa, Compare_dec, Qcanon; ToS: stdlib.CrystallographicRestriction, stdlib.CrystallographicTrace, stdlib.ConstructiblePolygons
+- **E/R/R.** _Elements:_ Integer 2x2 matrices M2Z, rational traces x : Q, golden element g5 in Q[sqrt 5], and witness matrices M_id, R2, R3, R4, R6. _Roles:_ First-return order M_order / trace_order, trace M_tr as order invariant, det +-1 as Z-invertibility, and non-returning shears. _Rules:_ Cayley-Hamilton drives power traces; det = 1 with finite order forces tr A in {-2..2} fixing n in {1,2,3,4,6}, while det = -1 forces tr A = 0 and n = 2. _P4:_ Classifies finite return steps of 4-integer matrices without infinite lattice objects or transcendental cosine functions.
+- **Classical counterpart.** 2D crystallographic restriction classifying finite-order elements of GL_2(Z) into {1, 2, 3, 4, 6}; here proved purely algebraically without trigonometry or R.
+- **Tags.** stdlib, crystallographic-restriction, integer-matrices, gl2z, cayley-hamilton, 0-axioms
+- **Notes.** Фактический счёт: 49 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 63 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (63):**
+
+| name | kind | role |
+|---|---|---|
+| `tau_compat` | Lemma | морфизм последовательности tau по рациональному равенству Qeq |
+| `tau_grow` | Lemma | строгий рост последовательности tau x k выше 2 при x > 2 |
+| `tsgn` | Definition | знаковая последовательность (-1)^k в Q |
+| `tsgn_S` | Lemma | смена знака tsgn при переходе к S k |
+| `tsgn_cases` | Lemma | дизъюнкция значений +1 и -1 для tsgn k |
+| `tau_neg` | Lemma | связь tau (-x) k со знакопеременной формулой tsgn k * tau x k |
+| `tau_closing_bound` | Lemma | вывод границ -2 <= x <= 2 из возврата tau x n == 2 при n >= 1 |
+| `closing_trace_values` | Theorem | классификация рациональных следов с возвратом к 2 списком {-2,-1,0,1,2} |
+| `trace_order` | Definition | наименьший положительный номер возврата последовательности tau к 2 |
+| `trace_order_compat` | Lemma | инвариантность trace_order относительно Qeq |
+| `trace_order_only` | Theorem | принадлежность любого рационального порядка следа списку {1,2,3,4,6} |
+| `trace_order_realized` | Theorem | достижимость порядков следа 1, 2, 3, 4, 6 на целых следах |
+| `trace_orders_exactly` | Theorem | критерий реализуемости n как порядка рационального следа |
+| `no_trace_order_5` | Corollary | несуществование рационального следа порядка 5 |
+| `closing_is_not_order` | Lemma | кратные возвраты tau к 2, не совпадающие с минимальным порядком |
+| `tau_sqrt5` | Fixpoint | последовательность следов Чебышёва над полем Q[sqrt 5] |
+| `golden_trace_order_5` | Theorem | точный порядок следа 5 у величины (sqrt 5 - 1)/2 в Q[sqrt 5] |
+| `M2Z` | Record | структура целочисленной матрицы 2x2 из четырёх чисел Z |
+| `M_id` | Definition | единичная целочисленная матрица 2x2 |
+| `M_mul` | Definition | умножение целочисленных матриц 2x2 |
+| `M_pow` | Fixpoint | натуральная степень целочисленной матрицы 2x2 |
+| `M_tr` | Definition | след целочисленной матрицы 2x2 |
+| `M_det` | Definition | определитель целочисленной матрицы 2x2 |
+| `M_mul_id_r` | Lemma | правая единичность M_id при умножении матриц |
+| `M_mul_id_l` | Lemma | левая единичность M_id при умножении матриц |
+| `M_mul_assoc` | Lemma | ассоциативность умножения матриц M2Z |
+| `M_det_mul` | Lemma | мультипликативность определителя M_det |
+| `M_pow_add` | Lemma | сложение показателей степени матрицы M_pow A (n + m) |
+| `M_pow_sq` | Lemma | тождество (A^2)^n = A^(n + n) для матриц M2Z |
+| `cayley_hamilton_left` | Lemma | тождество Кэли–Гамильтона в форме A * (A * P) |
+| `cayley_hamilton` | Theorem | тождество Кэли–Гамильтона A^2 = (tr A) A - (det A) I |
+| `tr_pow_rec` | Lemma | линейная рекуррента следов последовательных степеней матрицы |
+| `tr_pow_cheb` | Theorem | совпадение следа A^k при det A = 1 с последовательностью cheb |
+| `sl2z_finite_order_trace` | Theorem | оценка -2 <= M_tr A <= 2 для матрицы конечного порядка с det = 1 |
+| `M_pow3` | Lemma | выражение куба матрицы A^3 через след и определитель |
+| `M_pow4` | Lemma | выражение четвёртой степени A^4 через след и определитель |
+| `M_pow6_sq` | Lemma | представление шестой степени A^6 как квадрата A^3 |
+| `unip_pow` | Lemma | формула k A - (k - 1) I для степеней матрицы со следом 2 и det = 1 |
+| `unip_finite_order_id` | Lemma | равенство A = I для матрицы конечного порядка со следом 2 и det = 1 |
+| `nunip_pow` | Lemma | знакопеременная линейная формула степеней при следе -2 и det = 1 |
+| `nunip_finite_order` | Lemma | равенство A = -I для матрицы конечного порядка со следом -2 и det = 1 |
+| `M_order` | Definition | точный мультипликативный порядок матрицы как первый n >= 1 с A^n = I |
+| `sl2z_order_trace` | Theorem | таблица соответствия между следом и порядком для элементов SL_2(Z) |
+| `sl2z_order` | Theorem | ограничение конечных порядков в SL_2(Z) списком {1,2,3,4,6} |
+| `R2` | Definition | матрица центральной инверсии -I порядка 2 |
+| `R3` | Definition | целочисленная матрица порядка 3 со следом -1 |
+| `R4` | Definition | целочисленная матрица порядка 4 со следом 0 |
+| `R6` | Definition | целочисленная матрица порядка 6 со следом 1 |
+| `sl2z_orders_realized` | Theorem | проверка det = 1 и порядков 1, 2, 3, 4, 6 на матрицах-свидетелях |
+| `sl2z_orders_exactly` | Theorem | критерий реализуемости n как порядка матрицы с определителем 1 |
+| `finite_order_det` | Lemma | равенство определителя +1 или -1 у любой матрицы конечного порядка |
+| `M_tr_square` | Lemma | формула следа квадрата tr(A^2) = (tr A)^2 - 2 det A |
+| `det_minus_one_finite_order` | Theorem | равенство tr A = 0 и A^2 = I при det A = -1 и конечном порядке |
+| `integer_matrix_order` | Theorem | принадлежность порядка любой целочисленной матрицы 2x2 списку {1,2,3,4,6} |
+| `det_minus_one_order` | Theorem | равенство порядка двойке и следа нулю при det A = -1 |
+| `reflection_order_2` | Example | проверка det = -1 и порядка 2 для матрицы отражения diag(1, -1) |
+| `integer_matrix_orders_exactly` | Theorem | точный критерий: порядок матрицы из M2Z равен n тогда и только тогда, когда n из {1,2,3,4,6} |
+| `no_integer_matrix_of_order_5` | Corollary | отсутствие целочисленных матриц 2x2 порядка 5 |
+| `no_integer_matrix_of_order_ge_7` | Corollary | отсутствие целочисленных матриц 2x2 любого конечного порядка n >= 7 |
+| `tau_inject_cheb` | Lemma | совпадение tau (inject_Z t) k и вложения cheb t k |
+| `tau_is_trace_of_power` | Theorem | равенство tau от следа матрицы из SL_2(Z) следу её k-й степени |
+| `sl2z_order_is_trace_order` | Theorem | совпадение матричного порядка и порядка следа при det A = 1 |
+| `crystallographic_orders_synthesis` | Theorem | сводная конъюнкция классификации порядков в GL_2(Z), таблицы следов и моста с tau |
+
+**Key lemmas (deep):**
+
+- **`closing_trace_values`** - Для любого x : Q из одной посылки (exists n, 1 <= n /\ tau x n == 2) выводит x in {-2, -1, 0, 1, 2}, снимая посылки о несократимой дроби и границах из CrystallographicRestriction.v через Qred и tau_closing_bound. _(chebyshev-trace, premise-elimination, 0-axioms)_
+- **`golden_trace_order_5`** - В расширении Q[sqrt 5] из ConstructiblePolygons.v доказывает tau_sqrt5 g5 5 = (2, 0) и отсутствие возврата при 1 <= k < 5 для g5 = (sqrt 5 - 1)/2. _(fivefold-symmetry, quadratic-field, 0-axioms)_
+- **`sl2z_order_trace`** - При M_det A = 1 и M_order A n доказывает точное разбиение на пять пар (M_tr A, n) из {(2,1), (-2,2), (-1,3), (0,4), (1,6)}, отсекая неединичные унипотентные матрицы. _(sl2z, cayley-hamilton, 0-axioms)_
+- **`integer_matrix_orders_exactly`** - Для любого n без посылок об определителе или следе доказывает (exists A : M2Z, M_order A n) <-> n in {1, 2, 3, 4, 6}. _(crystallographic-restriction, gl2z, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Замкнутый без-аксиомный синтез двумерного кристаллографического ограничения для произвольных целочисленных матриц 2x2 без тригонометрии и R, формально соединяющий CrystallographicRestriction.v, CrystallographicTrace.v и ConstructiblePolygons.v.
+> _Caveat:_ Геометрия плоских решёток в R^2, переход от симметрии решётки к целочисленной матрице в базисе, формула 2 cos(2 pi / n) и случай матриц 3x3 не формализованы.
+
+---
+
+## #2149 - `src/stdlib/ExpectationProcess.v` - score 1 (exposition)
+
+**Discrete Rational Weighted Sums versus Right-Riemann Sums of x on [0, 1]**
+
+- **Topic.** Defines rational list sum Qsum and weighted pair sum Eexp, proving scalar linearity, constant factorization, and concrete examples. Contrasts discrete sums with right-Riemann sums rsum n := tri n / n^2 of f(x) = x on [0, 1], proving 2 * tri n = n * (n + 1), strict overshoot n^2 < 2 * tri n for n >= 1, and grid unboundedness.
+- **Role.** Standalone stdlib exposition file contrasting finite discrete sums with Riemann-sum stages over Q.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lists.List, micromega.Lia
+- **E/R/R.** _Elements:_ Finite lists of rational pairs d : list (Q * Q) and grid sizes n : nat. _Roles:_ Discrete weighted sum Eexp as exact Element value versus integral 1/2 approached from above by rsum n. _Rules:_ Eexp scales linearly; right-Riemann sum of x on n intervals equals tri(n)/n^2 and strictly exceeds 1/2. _P4:_ Finite sums and Riemann grids are exact rationals, whereas completed continuum integrals are role-limits.
+- **Classical counterpart.** Discrete expectation sum p_i f_i versus integral_0^1 x dx = 1/2; here finite Q-weighted lists versus right-Riemann sums tri(n)/n^2.
+- **Tags.** stdlib, expectation, riemann-sum, exposition, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `Qsum` | Fixpoint | сумма списка рациональных чисел |
+| `Eexp` | Fixpoint | взвешенная сумма Σ p * v по списку рациональных пар |
+| `Eexp_concrete` | Lemma | проверка равенства 7/4 на трёхточечном списке |
+| `Eexp_scale` | Lemma | линейность Eexp при умножении значений на константу c |
+| `Eexp_const` | Lemma | вынесение константы c в виде c * Qsum ps |
+| `mc_stage_exact` | Lemma | вычисление суммы трёх рациональных чисел 3/2 |
+| `tri` | Fixpoint | рекурсивное вычисление n-го треугольного числа |
+| `tri_closed` | Lemma | тождество 2 * tri n = n * (n + 1) |
+| `rsum` | Definition | правая риманова сумма tri n / n^2 функции x на [0, 1] |
+| `rsum_2` | Lemma | равенство rsum 2 == 3/4 |
+| `riemann_exceeds_integral` | Lemma | неравенство n^2 < 2 * tri n при n >= 1 (превышение интеграла 1/2) |
+| `grid_unbounded` | Lemma | неограниченность размера сетки: для любого B есть n > B |
+| `expectation_boundary` | Theorem | сводная конъюнкция свойств Eexp, riemann_exceeds_integral и grid_unbounded |
+
+**Key lemmas (deep):**
+
+- **`Eexp_scale`** - Для любых c : Q и списка пар d : list (Q * Q) без условий нормировки индукцией по списку доказывает Eexp (map (fun pv => (fst pv, c * snd pv)) d) == c * Eexp d. _(discrete-expectation, linearity, 0-axioms)_
+- **`riemann_exceeds_integral`** - При условии 1 <= n выводит из 2 * tri n = n * (n + 1) строгое неравенство (n * n < 2 * tri n)%nat, означающее rsum n > 1/2. _(riemann-sum, triangular-numbers, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Элементарная иллюстрация разницы между конечной взвешенной суммой над Q и правой римановой суммой функции x на [0, 1].
+> _Caveat:_ Eexp не требует p_i >= 0 и Σ p_i = 1, mc_stage_exact не делит сумму на объём выборки, интегральная часть ограничена одной функцией f(x) = x, а grid_unbounded сводится к exists (S B).
+
+---
+
+## #2150 - `src/stdlib/WidthProcessKernel.v` - score 1 (exposition)
+
+**Monomial Gram Partial Sums over Q as a Toy Finite-Width Kernel Process**
+
+- **Topic.** Defines rational power rpow, geometric partial sum ksum, and monomial Gram sum Theta x y n := sum_{i < n} (x * y)^i over Q. Proves (1 - r) * ksum r n == 1 - r^n, strict growth in n when x * y > 0, strict bound Theta x y n * (1 - x * y) < 1 for 0 < x * y < 1, and width unboundedness.
+- **Role.** Standalone stdlib exposition file giving a geometric-series toy model for the width-as-process discussion.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, micromega.Lia, Lqa
+- **E/R/R.** _Elements:_ Rational inputs x, y : Q, finite width n : nat, and powers rpow (x * y) i. _Roles:_ Finite Gram sum Theta x y n as exact rational stage versus unattained limit 1 / (1 - x * y). _Rules:_ Incrementing n adds (x * y)^n > 0 when x * y > 0, and (1 - r) * ksum r n == 1 - r^n. _P4:_ Every finite width n gives an exact Q value strictly below the infinite geometric limit on (0, 1).
+- **Classical counterpart.** Infinite-width NTK/NNGP kernel limit; here a toy 1D monomial Gram partial sum sum_{i < n} (x y)^i approaching 1 / (1 - x y).
+- **Tags.** stdlib, geometric-series, gram-kernel, exposition, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `rpow` | Fixpoint | натуральная степень r^n рационального числа |
+| `rpow_pos` | Lemma | строгая положительность rpow r n при r > 0 |
+| `ksum` | Fixpoint | частичная геометрическая сумма первых n степеней r |
+| `Theta` | Definition | мономиальная сумма Грама ширины n от произведения x * y |
+| `Theta_zero_width` | Lemma | равенство нулю ядра Theta при нулевой ширине |
+| `Theta_finite_exact` | Lemma | равенство Theta (1#2) (1#2) 3 == 21/16 |
+| `Theta_finite_exact2` | Lemma | равенство Theta (1#3) (1#3) 2 == 10/9 |
+| `ksum_geom` | Lemma | телескопическое тождество (1 - r) * ksum r n == 1 - rpow r n |
+| `Theta_grows` | Lemma | строгий рост Theta x y n < Theta x y (S n) при x * y > 0 |
+| `infinite_width_never_reached` | Lemma | неравенство Theta x y n * (1 - x * y) < 1 при 0 < x * y < 1 |
+| `width_unbounded` | Lemma | неограниченность ширины: для всякого B существует n > B |
+| `width_kernel_boundary` | Theorem | сводная конъюнкция примера Theta, строгого роста, верхней оценки и неограниченности n |
+
+**Key lemmas (deep):**
+
+- **`ksum_geom`** - Для любых r : Q и n : nat без доп. посылок индукцией по n доказывает тождество (1 - r) * ksum r n == 1 - rpow r n. _(geometric-series, 0-axioms)_
+- **`infinite_width_never_reached`** - При условиях 0 < x * y и x * y < 1 для любого n выводит из ksum_geom и rpow_pos строгое неравенство Theta x y n * (1 - x * y) < 1. _(geometric-bound, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Самодостаточная демонстрация на геометрической сумме Σ_{i<n} (xy)^i строгого роста и недостижимости предела 1/(1 - xy) при конечной ширине n.
+> _Caveat:_ Несмотря на отсылки к NTK/NNGP в заголовке, нейронные сети, случайные веса, нелинейные активации и якобианы не формализованы: доказана только арифметика геометрической прогрессии и exists (S B) в width_unbounded.
 

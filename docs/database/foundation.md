@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**312 files / 2551 Qed.** Score distribution: s5=0 / s4=26 / s3=104 / s2=151 / s1=31 / s0=0
+**421 files / 3982 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -9731,4 +9731,5331 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** Посылка машинного вывода P4 о местах ряда заменена определением места как созданного актом различения; места — числа по теореме, конечность к каждому месту доказана без числа в посылках, необходимость правила порождения показана контрпримером.
 > _Caveat:_ Математическое содержание — теорема Дедекинда о категоричности (1888) и стандартный контрпример с добавленной цепью целых; новое — место довода в корпусе. Правило порождения в ряду единиц есть индукция по списку, то есть опирается на понятие индуктивного построения самой системы проверки. Оценка 3 поставлена составителем файла 04.12.2026 и принята автором в тот же день. [Сверка с литературой 04.12.2026, список 27: Л25 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).]
+
+---
+
+## #1959 - `src/foundation/BinarityVsTotality.v` - score 3 (new-framing)
+
+**Splitting L3 into Constructive Binarity and Classical Totality**
+
+- **Topic.** Separates the Law of Excluded Middle into constructive binarity (no third truth value, ~~(P \/ ~P) on propositions and PendingDistinction) and classical totality (universal side-assignment via classic). Defines actualize to turn a PendingDistinction plus a disjunction witness into a completed Distinction.
+- **Role.** Foundational logical bridge clarifying exactly where Classical_Prop.classic enters Distinction.distinction_of and introducing PendingDistinction for downstream co-definition and potentiality modules.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** ToS: foundation.Distinction (Distinction, mkDistinction, positive, negative, exclusive, exhaustive, distinction_of, classic)
+- **E/R/R.** _Elements:_ Propositional sides (P, ~P), PendingDistinction records, completed Distinction records, and disjunction witnesses _Roles:_ Positive and negative side roles plus the side-assignment witness treated as an explicit actualization event _Rules:_ Co-definition (p_neg <-> ~p_pos), constructive non-contradiction, constructive binarity, actualize transition, and posited totality (classic) _P4:_ Binarity is constructively forced in pure CIC, whereas universal assignment (totality) is isolated as an unforced counting-regime postulate
+- **Classical counterpart.** Brouwerian intuitionistic double-negated excluded middle (~~(P \/ ~P)) vs classical Law of Excluded Middle (P \/ ~P); separated here via PendingDistinction and explicit actualization into Distinction.
+- **Tags.** foundation, distinction, excluded-middle, binarity, totality, classic
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 14 объявлений 11 Closed under the global context; опираются на аксиомы (3): classic_decides, totality_completes, distinction_of_is_actualization. Локально в файле вводится двухэлементный тип Side := Pos | Neg (отличный по именам конструкторов от Side := Marked | Unmarked в Binarity.v). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `Side` | Inductive | Двухэлементный индуктивный тип знаков стороны (Pos и Neg) |
+| `side_binarity` | Theorem | Исчерпаемость типа Side двумя конструкторами Pos и Neg по разбору случаев |
+| `L3_binarity` | Theorem | Интуиционистский закон двойного отрицания исключённого третьего ~~(P \/ ~P) без аксиом |
+| `L2_constructive` | Theorem | Конструктивный закон непротиворечия ~(P /\ ~P) без аксиом |
+| `PendingDistinction` | Record | Запись незавершённого различения с со-определёнными и несовместными сторонами без выбранной стороны |
+| `pending_binarity` | Theorem | Невозможность третьего исхода ~~(p_pos D \/ p_neg D) уже для незавершённого различения PendingDistinction |
+| `pending_of` | Definition | Безаксиомный конструктор канонического незавершённого различения (P, ~P) для любого высказывания P |
+| `actualize` | Definition | Переход от PendingDistinction и свидетельства дизъюнкции сторон к завершённому Distinction |
+| `actualize_sides` | Theorem | Сохранение положительной и отрицательной сторон при применении actualize (по рефлексивности) |
+| `L3_completed` | Theorem | Проекция поля exhaustive: в уже завершённом Distinction выполняется дизъюнкция сторон |
+| `decided` | Definition | Предикат разрешённости высказывания P, определённый как дизъюнкция P \/ ~P |
+| `classic_decides` | Lemma | Переформулировка аксиомы classic: каждое высказывание P удовлетворяет предикату decided |
+| `totality_completes` | Theorem | Теорема (через classic): каждое PendingDistinction допускает завершение до Distinction с теми же сторонами |
+| `distinction_of_is_actualization` | Theorem | Дефиниционное равенство distinction_of P = actualize (pending_of P) (classic P) |
+
+**Key lemmas (deep):**
+
+- **`L3_binarity`** - Для любого высказывания P : Prop доказывает интуиционистскую тавтологию ~ ~ (P \/ ~ P) без каких-либо аксиом или дополнительных посылок. _(logic, intuitionistic, binarity, 0-axioms)_
+- **`pending_binarity`** - Для любой записи D : PendingDistinction (с полем p_codef : p_neg D <-> ~ p_pos D) конструктивно выводит ~ ~ (p_pos D \/ p_neg D) до назначения стороны. _(distinction, potentiality, binarity, 0-axioms)_
+- **`totality_completes`** - Для любого D : PendingDistinction с помощью аксиомы Classical_Prop.classic по p_pos D и поля p_codef строит C : Distinction с positive C = p_pos D и negative C = p_neg D. _(distinction, totality, classic)_
+- **`distinction_of_is_actualization`** - Для любого P : Prop устанавливает по рефлексивности тождество distinction_of P = actualize (pending_of P) (classic P), локализуя вход аксиомы classic в аргументе назначения. _(distinction, bridge, classic)_
+
+**Uniqueness - score 3 (new-framing).** Концептуальное разделение L3 в корпусе на конструктивно доказуемую бинарность (PendingDistinction и ~~(P \/ ~P)) и постулируемую тотальность (actualize + classic) с точным конверсионным мостом к каноническому distinction_of.
+> _Caveat:_ Три декларации (classic_decides, totality_completes, distinction_of_is_actualization) опираются на аксиому Classical_Prop.classic, импортированную из Distinction.v; сами доказательства компактны и технически сводятся к элементарным тавтологиям ИИК и обёрткам над полями записей.
+
+---
+
+## #1960 - `src/foundation/BitStringCount.v` - score 2 (methods)
+
+**Binary BitString Enumeration (2^K) and Functional Relation to Distinction Lists**
+
+- **Topic.** Proves that duplicate-free complete enumerations of Side have length 2 and of length-K BitStrings have length 2^K, establishes mutual derivability of induction on non-empty bitstrings and nat >= 1, and links list Distinction to BitString via binary_record := Forall2 side_holds.
+- **Role.** Connects the binary distinction path (Binarity, BitString, DistinctionSideRole) with the cardinal list-counting path (CountingPresence, PrimalityOfOne) inside foundation.
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Bool, Lia, Arith, PeanoNat, FinFun (NoDup_incl_length, Injective_map_NoDup, Forall2); ToS: foundation.Distinction, Binarity, BitString, PrimalityOfOne, CountingPresence, DistinctionSideRole
+- **E/R/R.** _Elements:_ Binary sides Marked/Unmarked (Side), bit lists (BitString), and finite lists of performed distinctions (list Distinction) _Roles:_ Individual bit position as the side placed by one distinction, bit_length as positive count, and 2^K list length as outcome count _Rules:_ L2 exclusivity yields NoDup, L3 exhaustiveness yields completeness of all_bitstrings, and Forall2 side_holds fixes a unique binary record per distinction list _P4:_ Works strictly over finite lists and finite bitstrings; binary_record is relational in Prop rather than a Type-valued function because exhaustive lives in Prop
+- **Classical counterpart.** Finite combinatorics of binary strings ({0,1}^K has cardinality 2^K) and Forall2 graph correspondence; framed here as the binary path of distinction counting tied to list Distinction.
+- **Tags.** foundation, bitstring, counting, combinatorics, distinction, 0-axioms
+- **Notes.** Фактический счёт: 30 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 33 объявлений Closed under the global context. Содержит 30 Qed и 1 прозрачную лемму разрешимости Side_eq_dec (Defined); полностью закрыт без аксиом. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (33):**
+
+| name | kind | role |
+|---|---|---|
+| `complete_length_two_is_not_exactly_two` | Lemma | Контрпример на типе unit ([tt; tt]): полнота списка и длина 2 без NoDup не гарантируют двух различных элементов |
+| `all_sides_nodup` | Lemma | Отсутствие повторов (NoDup) в каноническом списке сторон all_sides из L2_exclusive |
+| `side_count_exactly_two` | Theorem | Любое полное перечисление типа Side без повторов имеет длину ровно 2 |
+| `Side_eq_dec` | Lemma | Разрешимость равенства элементов типа Side в Set/Type (Defined) |
+| `repeat_marked_length` | Lemma | Длина битовой строки repeat Marked n равна n |
+| `positive_nat_is_bit_count` | Theorem | Для каждого n >= 1 существует непустая битовая строка длины n |
+| `empty_not_positive_count` | Theorem | Пустая битовая строка не имеет положительной битовой длины |
+| `positive_bit_count_iff_nonempty` | Theorem | Эквивалентность положительности битовой длины и непустоты битовой строки |
+| `bit_count_iff_positive` | Theorem | Длинами непустых битовых строк являются в точности числа n >= 1 |
+| `one_bit_is_least_positive_count` | Theorem | Однобитовая строка one_bit имеет наименьшую положительную битовую длину |
+| `add_bit_right_increments_length` | Lemma | Приписывание одного бита справа увеличивает bit_length на единицу |
+| `all_bitstrings` | Fixpoint | Рекурсивное перечисление всех битовых строк фиксированной длины K |
+| `all_bitstrings_length` | Lemma | Длина списка all_bitstrings K равна two_pow K (2^K) |
+| `all_bitstrings_sound` | Lemma | Каждая строка из списка all_bitstrings K имеет битовую длину K |
+| `all_bitstrings_complete` | Lemma | Каждая битовая строка bs входит в список all_bitstrings (bit_length bs) |
+| `add_bit_injective` | Lemma | Инъективность приписывания фиксированного бита add_bit b в голову строки |
+| `all_bitstrings_nodup` | Lemma | Отсутствие повторов (NoDup) в списке all_bitstrings K |
+| `bitstrings_of_length_count` | Theorem | Сводная теорема: all_bitstrings K без повторов перечисляет все строки длины K и имеет длину microstates K |
+| `bitstrings_count_is_forced` | Theorem | Инвариантность числа 2^K: любой полный список строк длины K без повторов имеет длину two_pow K |
+| `one_more_bit_doubles_records` | Theorem | Увеличение длины строки на один бит удваивает число перечисляемых битовых строк |
+| `induction_from_one_bit_misses_empty` | Theorem | Опровержение принципа индукции с базой на однобитовых строках при распространении на пустую строку |
+| `nonempty_bitstring_ind_via_nat` | Theorem | Вывод принципа индукции по непустым битовым строкам из обычной индукции по nat |
+| `nat_ind_from_one_via_bitstrings` | Theorem | Обратный вывод индукции по числам n >= 1 из индукции по непустым битовым строкам |
+| `binary_record` | Definition | Отношение Forall2 side_holds, сопоставляющее списку различений битовую запись их удерживаемых сторон |
+| `placed_side_unique` | Lemma | Единственность стороны s : Side, удерживаемой данным актом различения D |
+| `record_keeps_count` | Theorem | Совпадение битовой длины записи bs с длиной исходного списка различений Ds |
+| `record_exists` | Lemma | Существование битовой записи bs для любого конечного списка различений Ds |
+| `record_unique` | Lemma | Функциональная единственность битовой записи bs для заданного списка различений Ds |
+| `every_list_has_exactly_one_record` | Theorem | Для каждого списка различений существует единственная битовая запись той же длины |
+| `record_of_one_more_act` | Theorem | Добавление акта различения D с удерживаемой стороной s добавляет бит s в битовую запись |
+| `record_nonempty_iff_presented` | Theorem | Непустота битовой записи эквивалентна непустоте (presented) списка различений |
+| `count_from_one_is_bit_count` | Theorem | Список различений со счётом n от единицы обладает непустой битовой записью длины n |
+| `cardinal_and_binary_counts_coincide` | Theorem | Совпадение множеств чисел, достижимых кардинальным счётом от единицы и длинами непустых битовых строк |
+
+**Key lemmas (deep):**
+
+- **`bitstrings_count_is_forced`** - Для любого K : nat и любого списка l : list BitString из посылок NoDup l и (forall bs, In bs l <-> bit_length bs = K) выводит length l = two_pow K через антисимметрию NoDup_incl_length. _(combinatorics, bitstring, nodup, 0-axioms)_
+- **`every_list_has_exactly_one_record`** - Для произвольного конечного списка Ds : list Distinction без дополнительных посылок доказывает существование и единственность bs : BitString со свойством Forall2 side_holds Ds bs и bit_length bs = length Ds. _(distinction, bitstring, bridge, 0-axioms)_
+- **`nat_ind_from_one_via_bitstrings`** - Для предиката Q : nat -> Prop из базы Q 1 и шага (forall n, 1 <= n -> Q n -> Q (S n)) выводит Q n при 1 <= n путём подъёма к непустой битовой строке длины n и применения nonempty_bitstring_ind. _(induction, bitstring, peano, 0-axioms)_
+- **`cardinal_and_binary_counts_coincide`** - Для любого n : nat доказывает эквивалентность distinction_count_from_one n <-> (exists bs : BitString, bs <> [] /\ bit_length bs = n), сводя обе части к условию 1 <= n. _(counting, cardinal-vs-binary, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратная безаксиомная увязка комбинаторики битовых строк длины K (инвариантность счёта 2^K относительно перечисления без повторов) со списками актов различения через функциональное в Prop отношение Forall2 side_holds.
+> _Caveat:_ Комбинаторная часть (all_bitstrings, 2^K, NoDup_incl_length) представляет собой стандартную конечную комбинаторику списков в Coq; из-за Prop-значности поля exhaustive соответствие Ds -> bs оформлено как отношение Forall2, а не вычислимая функция.
+
+---
+
+## #1961 - `src/foundation/ComparisonLevels.v` - score 1 (exposition)
+
+**Four-Floor Data Hierarchy and Measure-Tag Uniformity in Comparison**
+
+- **Topic.** Models the four-level hierarchy Data -> Info -> Quality -> Characteristic as an enum DataLevel with downward-closed boolean profiles, defining floor comparability via boolean conjunction and list validity via uniform nat measure tags.
+- **Role.** Self-contained formalization of the Domain-4 comparison rules (downward profile closure, shared floor requirement, and invariant measure tag) with no ToS dependencies.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Bool, Arith, Lia
+- **E/R/R.** _Elements:_ Four DataLevel constructors, boolean floor profiles (DataLevel -> bool), and tagged relation pairs (nat * nat) _Roles:_ Comparison floor l, side profiles a and b, and measure tag (fst r) attached to collected comparison records _Rules:_ Downward monotonicity (wellformed), conjunction comparability (comparable_at), and measure-tag uniformity across a relation list (valid) _P4:_ Strictly finite four-step enum and finite lists of nat pairs with decidable boolean predicates
+- **Classical counterpart.** Rylean category-mistake / multi-sorted measurement theory and monotone boolean filters on a 4-element chain {0,1,2,3}.
+- **Tags.** foundation, comparison, data-levels, boolean-model, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Имена category_mistake_iff и switch_invalidates звучат содержательнее своих формулировок: первая является свойством andb_false_iff, вторая — проверкой неравенства первых компонент двух первых пар в списке (nat * nat). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `DataLevel` | Inductive | Четырёхэлементный индуктивный тип этажей данных: LData, LInfo, LQuality, LCharacteristic |
+| `rank` | Definition | Числовой ранг этажа данных от 0 (LData) до 3 (LCharacteristic) |
+| `Profile` | Definition | Булев профиль стороны (DataLevel -> bool), указывающий наличие каждого этажа |
+| `wellformed` | Definition | Условие замкнутости профиля вниз по рангу: наличие верхнего этажа требует всех нижних |
+| `char_needs_quality` | Theorem | В корректном профиле наличие LCharacteristic влечёт наличие LQuality |
+| `quality_needs_info` | Theorem | В корректном профиле наличие LQuality влечёт наличие LInfo |
+| `info_needs_data` | Theorem | В корректном профиле наличие LInfo влечёт наличие LData |
+| `comparable_at` | Definition | Булева сравнимость двух профилей на этаже l как конъюнкция andb (a l) (b l) |
+| `category_mistake_iff` | Theorem | Несравнимость на этаже l (comparable_at = false) равносильна отсутствию этажа l хотя бы у одной стороны |
+| `comparable_symmetric` | Theorem | Симметричность булевой функции comparable_at по двум профилям |
+| `comparable_downward` | Theorem | Наследование сравнимости вниз по рангу для двух корректных (wellformed) профилей |
+| `Rel` | Definition | Тип собранного отношения как пары натуральных чисел (тег меры, значение) |
+| `uniform` | Definition | Булева проверка совпадения первого компонента (тега меры) всех записей списка с числом m |
+| `valid` | Definition | Булева корректность списка собранных отношений: все элементы имеют тот же тег меры, что и первый |
+| `uniform_map` | Lemma | Список пар, построенный с константным тегом m через map, удовлетворяет uniform m |
+| `uniform_valid` | Theorem | Список пар с единым тегом меры m на всём протяжении корректен (valid = true) |
+| `switch_invalidates` | Theorem | Смена тега меры между первым и вторым элементами (m1 <> m2) делает список некорректным (valid = false) |
+| `comparison_canon` | Theorem | Итоговая конъюнкция трёх свойств: спуск от LCharacteristic к LData, критерий ошибки этажа и инвалидация при смене меры |
+
+**Key lemmas (deep):**
+
+- **`comparable_downward`** - Для профилей a, b : Profile из посылок wellformed a, wellformed b, rank l' <= rank l и comparable_at l a b = true выводит comparable_at l' a b = true. _(comparison, hierarchy, monotonicity, 0-axioms)_
+- **`category_mistake_iff`** - Для любого этажа l : DataLevel и любых профилей a, b : Profile устанавливает булеву эквивалентность andb (a l) (b l) = false <-> a l = false \/ b l = false. _(comparison, boolean, 0-axioms)_
+- **`switch_invalidates`** - Для натуральных m1, m2, r1, r2 и хвоста l : list Rel при посылке m1 <> m2 доказывает valid ((m1, r1) :: (m2, r2) :: l) = false разбором Nat.eqb. _(comparison, uniformity, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Компактная самодостаточная иллюстрация правил сравнения (общий этаж и неизменность меры) на конечной четырёхуровневой булевой шкале.
+> _Caveat:_ Все 10 доказательств представляют собой элементарные булевы и арифметические проверки над четырёхточечным типом DataLevel, конъюнкцией andb и проверкой совпадения первого компонента пары в list (nat * nat); философские имена теорем (category_mistake_iff, switch_invalidates) шире их буквального содержания.
+
+---
+
+## #1962 - `src/foundation/CountingPresence.v` - score 2 (methods)
+
+**Cardinal Counting of Performed Distinctions and Positive Numbers (ToS_nat)**
+
+- **Topic.** Defines counting predicates on finite lists of Distinction records (counts, presented, counts_from_one) and the subtype ToS_nat of non-empty distinction lists, proving that counts of presented lists coincide with positive naturals n >= 1 while 0 marks only the empty list.
+- **Role.** Establishes the cardinal list-counting layer over Distinction and PrimalityOfOne, feeding CountingStages and BitStringCount.
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia; ToS: foundation.Distinction, DistinctionCoDefinition, IndivisibleDistinction, PrimalityOfOne
+- **E/R/R.** _Elements:_ Finite lists of completed distinctions (Ds : list Distinction) and non-empty sigma-packaged lists (ToS_nat) _Roles:_ List length as cardinal count, 1 as the count of a single distinction, and 0 as the boundary mark of absence ([]) _Rules:_ Presence forces count >= 1, emptiness characterizes count 0, and head/tail attachment increments count by S _P4:_ Strictly finite lists of performed acts; explicitly proves that the numeric predicates depend only on carrier inhabitation, not on individual distinctions
+- **Classical counterpart.** Unary list-length representation of positive natural numbers (non-empty lists over a singleton/inhabited type vs Peano nat >= 1).
+- **Tags.** foundation, counting, primality-of-one, lists, distinction, 0-axioms
+- **Notes.** Фактический счёт: 30 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 38 объявлений Closed under the global context. Приятная методологическая деталь: теорема count_predicates_ignore_what_is_counted прямо в коде фиксирует границу утверждения (числовые предикаты длины одинаковы над любым обитаемым типом). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (38):**
+
+| name | kind | role |
+|---|---|---|
+| `counts` | Definition | Отношение счёта списка различений Ds числом n, определённое как length Ds = n |
+| `presented` | Definition | Предикат представленности хотя бы одного акта различения (непустота списка Ds <> []) |
+| `counts_from_one` | Definition | Счёт наличного: конъюнкция непустоты списка (presented Ds) и равенства его длины числу n |
+| `counts_functional` | Theorem | Функциональность отношения counts: один список различений не может иметь двух разных чисел счёта |
+| `every_list_has_exactly_one_count` | Theorem | Существование и единственность числа счёта length Ds для каждого списка различений Ds |
+| `counts_is_count_nat` | Theorem | Совпадение отношения counts Ds n с равенством distinction_count_nat Ds = n |
+| `presented_iff_count_ge_one` | Theorem | Непустота списка различений равносильна оценке 1 <= length Ds |
+| `presence_starts_at_one` | Theorem | Следствие наличности: если counts_from_one Ds n, то 1 <= n |
+| `zero_from_absence` | Theorem | Нулевой счёт counts Ds 0 достигается тогда и только тогда, когда список пуст (Ds = []) |
+| `zero_counts_nothing_present` | Theorem | Ноль никогда не является счётом наличного (~ counts_from_one Ds 0) |
+| `one_is_first` | Theorem | Одноэлементный список [D] любого различения имеет единственный счёт наличного, равный 1 |
+| `succ_from_distinction` | Theorem | Присоединение любого акта D к списку со счётом n даёт наличный список со счётом S n |
+| `succ_count_iff_one_more_act` | Theorem | Список имеет счёт S n тогда и только тогда, когда он получен добавлением одного акта к списку со счётом n |
+| `every_count_starts_with_one` | Theorem | Всякий непустой список различений оканчивается первым совершённым актом [D] со счётом 1 |
+| `distinction_count_of_every_number` | Theorem | Безаксиомная реализуемость distinction_count n для любого n через повторение distinction_true_false |
+| `count_from_one_iff_positive` | Theorem | Эквивалентность предиката distinction_count_from_one n арифметическому условию 1 <= n |
+| `from_one_iff_some_present_list` | Theorem | Эквивалентность distinction_count_from_one n существованию списка Ds со свойством counts_from_one Ds n |
+| `zero_is_not_a_presented_count` | Theorem | Несуществование списка различений, для которого выполнялось бы counts_from_one Ds 0 |
+| `positive_number_is_presented_count` | Theorem | Каждое положительное число 1 <= n реализуется счётом некоторого непустого списка различений без аксиом |
+| `counts_differ_only_at_zero` | Theorem | При n <> 0 предикаты distinction_count n и distinction_count_from_one n эквивалентны |
+| `count_predicates_ignore_what_is_counted` | Theorem | Честная лемма об инвариантности: те же числовые предикаты длины выполняются для списков над любым обитаемым типом A |
+| `ToS_nat` | Definition | Сигма-тип { Ds : list Distinction \| presented Ds } непустых списков актов различения |
+| `tos_count` | Definition | Функция чтения числового счёта элемента ToS_nat как длины базового списка |
+| `tos_count_from_one` | Theorem | Для каждого элемента c : ToS_nat его базовый список и tos_count c удовлетворяют counts_from_one |
+| `tos_count_positive` | Theorem | Значение tos_count c на любом элементе ToS_nat строго положительно (1 <= tos_count c) |
+| `presented_single` | Lemma | Доказательство непустоты одноэлементного списка [D] |
+| `presented_cons` | Lemma | Доказательство непустоты списка с головой D :: Ds |
+| `tos_one` | Definition | Конструктор единичного элемента ToS_nat из одного акта различения D |
+| `tos_succ` | Definition | Операция добавления нового акта различения D к элементу ToS_nat |
+| `tos_count_one` | Theorem | Счёт единичного элемента tos_one D равен 1 |
+| `tos_count_succ` | Theorem | Операция tos_succ D увеличивает числовой счёт tos_count на S |
+| `tos_count_range` | Theorem | Образом функции tos_count на типе ToS_nat являются в точности числа n >= 1 |
+| `from_one_is_range_of_tos_count` | Theorem | Предикат distinction_count_from_one совпадает с образом функции tos_count |
+| `snoc_distinction` | Definition | Хронологическое добавление нового акта различения в конец списка (Ds ++ [D]) |
+| `snoc_distinction_increments` | Theorem | Добавление акта в конец списка увеличивает его длину на единицу |
+| `add_and_snoc_same_count` | Theorem | Совпадение числового счёта при добавлении акта в начало (add_distinction) и в конец (snoc_distinction) |
+| `snoc_is_reversed_add` | Theorem | Обращение списка переводит стековое добавление add_distinction в хронологическое snoc_distinction |
+| `conceptual_ordering_from_counts` | Theorem | Равенство пары tos_conceptual_ordering = (1, 0) паре длин одноэлементного и пустого списков различений |
+
+**Key lemmas (deep):**
+
+- **`presence_starts_at_one`** - Для любого списка Ds : list Distinction и числа n из посылки counts_from_one Ds n (то есть Ds <> [] /\ length Ds = n) без аксиом выводит оценку 1 <= n. _(counting, presence, 0-axioms)_
+- **`tos_count_range`** - Для любого n : nat доказывает эквивалентность (exists c : ToS_nat, tos_count c = n) <-> 1 <= n, используя безаксиомный свидетель distinction_true_false из DistinctionCoDefinition. _(counting, sigma-type, 0-axioms)_
+- **`count_predicates_ignore_what_is_counted`** - Для любого типа A, обитателя a : A и числа n : nat доказывает (exists l : list A, length l = n) и ((exists l : list A, length l = n /\ 1 <= n) <-> 1 <= n), фиксируя, что арифметика счёта зависит лишь от обитаемости носителя. _(honesty-lemma, list-length, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Безаксиомная формализация счёта от единицы над списками актов различения (включая подтип ToS_nat и эквивалентность стекового и хронологического роста списка) с явной леммой о независимости числового образа от конкретного обитаемого носителя.
+> _Caveat:_ Натуральные числа не конструируются заново, а считываются стандартной функцией length : list Distinction -> nat; содержательная связь с Distinction обеспечивается безаксиомным обитателем distinction_true_false.
+
+---
+
+## #1963 - `src/foundation/CountingStages.v` - score 2 (methods)
+
+**Counting as a Stage-Bounded Process and Compatibility with P4 Finiteness**
+
+- **Topic.** Models stages of counting as finite lists of distinctions where earlier non-empty tails witness present counts 1..length Ds, proves uniqueness of length and list-based induction from 1, and shows compatibility of pointwise stage realization (and incompatibility of single-stage completion) with P4_stage_bounded.
+- **Role.** Bridges the cardinal distinction-counting thread (CountingPresence, PrimalityOfOne) with the P4 potential-infinity framework (P4CompletedInfinity).
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia (firstn, skipn); ToS: foundation.Distinction, PrimalityOfOne, P4CompletedInfinity, CountingPresence
+- **E/R/R.** _Elements:_ Performed distinctions organized into finite stage lists Ds : list Distinction and stage indices nat _Roles:_ Current stage Ds, earlier non-empty tail counts present_at Ds n, and successor stage add_distinction Ds D _Rules:_ Uniqueness of 0/+1 list counting, interval characterization 1 <= n <= length Ds, and P4_stage_bounded upper bounds per stage _P4:_ Every positive number is present at some finite stage, yet no single stage holds all positive numbers; pointwise realization coexists consistently with P4
+- **Classical counterpart.** Potential vs actual infinity in Aristotelian/constructive arithmetic: nested finite initial intervals {1..k} exhausting N+ without a maximal stage.
+- **Tags.** foundation, counting, stages, P4, potential-infinity, 0-axioms
+- **Notes.** Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. Полностью безаксиомный файл (22 Qed), аккуратно обобщающий противоречие из P4CompletedInfinity.v со стадии 0 на произвольную фиксированную стадию s. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (24):**
+
+| name | kind | role |
+|---|---|---|
+| `length_is_the_count` | Theorem | Единственность функции длины: любая f : list A -> nat с f [] = 0 и f (a :: l) = S (f l) совпадает с length |
+| `counting_of_acts_is_unique` | Theorem | Любая функция на списках различений с нулём на [] и шагом S при add_distinction задаёт отношение counts |
+| `count_induction_along_list` | Theorem | Принцип индукции от 1 для length Ds по индукции вдоль самого непустого списка различений Ds |
+| `count_induction_from_list` | Theorem | Перенос индукции от 1 на все числа, удовлетворяющие предикату distinction_count_from_one |
+| `induction_from_one_via_counts` | Theorem | Индукция от 1 по всем n >= 1 через реализуемость положительных чисел списками различений |
+| `present_at` | Definition | Присутствие счёта n на стадии Ds как счёта некоторой непустой более ранней хвостовой части списка Ds |
+| `present_at_iff` | Theorem | Точная характеризация стадии: present_at Ds n выполняется тогда и только тогда, когда 1 <= n <= length Ds |
+| `stage_is_bounded` | Theorem | Ограниченность каждой стадии счёта сверху её собственной длиной length Ds |
+| `empty_stage_presents_nothing` | Theorem | На пустой стадии [] не представлен ни один положительный счёт |
+| `stage_presents_its_own_count` | Theorem | Всякая непустая стадия Ds представляет свой собственный счёт length Ds |
+| `present_at_depends_only_on_count` | Theorem | Множество представленных на стадии чисел зависит только от длины стадии, а не от природы её актов |
+| `next_stage_adds_exactly_one` | Theorem | Переход к следующей стадии add_distinction Ds D сохраняет прежние числа и добавляет ровно одно новое S (length Ds) |
+| `next_stage_keeps_present` | Theorem | Монотонность стадий: всё представленное на стадии Ds остаётся представленным после добавления акта D |
+| `no_last_stage` | Theorem | Отсутствие последней стадии: счёт S (length Ds) не представлен на Ds, но представлен на add_distinction Ds D |
+| `every_positive_present_at_some_stage` | Theorem | Каждое положительное число n >= 1 представлено на некоторой конечной стадии Ds |
+| `no_stage_presents_all` | Theorem | Ни одна конечная стадия Ds не представляет сразу все положительные числа (свидетель S (length Ds)) |
+| `every_number_but_not_all_at_once` | Theorem | Соединение потенциальной реализуемости каждого n >= 1 и невозможности актуальной полноты на одной стадии |
+| `P4_no_stage_holds_all` | Theorem | При условии P4_stage_bounded ни одна стадия не может содержать все натуральные числа одновременно |
+| `completed_inf_contradicts_P4_at_any_stage` | Theorem | Противоречие между CompletedInfSet M, P4_stage_bounded actual и погружением всего M в любую одну фиксированную стадию s |
+| `pointwise_bridge_is_compatible` | Theorem | Совместность CompletedInfSet M и P4_stage_bounded actual при поточечном мосте «каждый элемент на своей стадии» |
+| `count_actual` | Definition | Числовая форма стадий счёта: на стадии k актуальны все счёты от единицы с оценкой n <= k |
+| `count_actual_iff_present_at` | Theorem | Эквивалентность числовой актуальности count_actual (length Ds) n и списочной представленности present_at Ds n |
+| `cardinal_path_is_P4_process` | Theorem | Сводная теорема: count_actual ограничен на каждой стадии, вложен по S, покрывает все n >= 1 и не полон ни на одной стадии |
+| `counts_not_completed_at_any_stage` | Theorem | Невозможность уместить все положительные счёты n >= 1 в одну числовую стадию s |
+
+**Key lemmas (deep):**
+
+- **`present_at_iff`** - Для любого списка Ds : list Distinction и числа n : nat доказывает эквивалентность present_at Ds n <-> 1 <= n /\ n <= length Ds, конструируя разбиение Ds = Later ++ Earlier через firstn и skipn. _(counting, stages, lists, 0-axioms)_
+- **`completed_inf_contradicts_P4_at_any_stage`** - Для M : nat -> Prop, actual : nat -> nat -> Prop и фиксированной стадии s : nat из посылок CompletedInfSet M, P4_stage_bounded actual и (forall n, M n -> actual s n) выводит False. _(P4, potential-infinity, no-go, 0-axioms)_
+- **`pointwise_bridge_is_compatible`** - Без дополнительных посылок строит конкретную модель M := (fun _ => True) и actual := (fun stage n => n <= stage), доказывая совместность CompletedInfSet M, P4_stage_bounded actual и поточечной реализуемости forall n, M n -> exists stage, actual stage n. _(P4, consistency, model, 0-axioms)_
+- **`cardinal_path_is_P4_process`** - Доказывает четырёхчастную характеристику отношения count_actual: пошаговую ограниченность P4_stage_bounded, монотонность от stage к S stage, достижимость каждого n >= 1 и неполноту любой отдельной стадии. _(P4, counting, process, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Явная формализация стадий счёта через хвостовые подсписки актов различения (firstn/skipn) и точное разграничение противоречивого одностадийного и непротиворечивого поточечного мостов к P4_stage_bounded.
+> _Caveat:_ Арифметическое ядро сводится к свойствам интервалов 1 <= n <= k в PeanoNat; как честно отмечено в заголовке файла, сам принцип индукции по nat и условие P4_stage_bounded здесь не выводятся из Distinction, а используются как свойства типов list/nat и посылки общих теорем.
+
+---
+
+## #1964 - `src/foundation/DiagonalUnification.v` - score 1 (exposition)
+
+**Pointwise Boolean Cantor Diagonal and Self-Reference Negation Lemmas**
+
+- **Topic.** Defines cantor_diagonal f k := negb (f k k) on binary boolean tables nat -> nat -> bool, proving pointwise disagreement, non-surjectivity onto nat -> bool, and elementary abstract/boolean self-application negation lemmas.
+- **Role.** Standalone elementary diagonal template in foundation (pure Stdlib), surrounded by commentary linking diagonalization to L5/mu decidability limits.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, Bool.Bool, micromega.Lia
+- **E/R/R.** _Elements:_ Indexed boolean families f : nat -> nat -> bool and abstract binary evaluations apply : T -> T -> bool _Roles:_ Candidate enumeration row f n versus the negated diagonal sequence cantor_diagonal f _Rules:_ Fixed-point-free boolean negation (negb b <> b) evaluated at the self-application index (n, n) _P4:_ Interpreted in commentary as the self-referential boundary where bounded decidable L5/mu search ceases to apply
+- **Classical counterpart.** Cantor's boolean diagonal argument (no surjection N -> 2^N) and Lawvere-style fixed-point negation on bool.
+- **Tags.** foundation, diagonal, cantor, self-reference, exposition, 0-axioms
+- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 7 объявлений Closed under the global context. Существенное расхождение масштаба заголовка и кода: упоминаемые в шапке Рассел, проблема остановки, Гёдель, Тарский, Райс и оператор L5/mu присутствуют исключительно в комментариях, а формальная часть состоит из 6 базовых лемм о negb (f k k). В шапке также не указано число Qed (фактически 6 Qed). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `cantor_diagonal` | Definition | Диагональная булева последовательность fun k => negb (f k k) для таблицы f : nat -> nat -> bool |
+| `cantor_pointwise` | Theorem | Поточечное расхождение f n n <> cantor_diagonal f n в диагональном индексе n |
+| `cantor_no_self_diagonal` | Theorem | Ни одна функция f : nat -> nat -> bool не совпадает со своей диагональю во всех точках (оценка в 0) |
+| `cantor_no_surj` | Theorem | Теорема Кантора в булевой форме: ни одна f : nat -> nat -> bool не сюръективна на пространство nat -> bool |
+| `diag_no_id_match` | Theorem | Для любой функции neg без неподвижных точек и элемента t поточечно отрицаемая таблица расходится с исходной в точке (t, t) |
+| `diag_self_reference` | Theorem | Ни одна булева таблица P : nat -> nat -> bool не содержит строки n, равной fun k => negb (P k k) |
+| `cantor_self_undecidable` | Theorem | Несуществование булевой функции decide, удовлетворяющей decide n k = true <-> ~(decide k k = true) |
+
+**Key lemmas (deep):**
+
+- **`cantor_no_surj`** - Для любой таблицы f : nat -> nat -> bool без аксиом опровергает (forall g : nat -> bool, exists n, forall k, f n k = g k), подставляя g := cantor_diagonal f и специализируя k := n. _(cantor, diagonal, no-go, 0-axioms)_
+- **`cantor_self_undecidable`** - Для любой функции decide : nat -> nat -> bool опровергает универсальную эквивалентность (forall n k, decide n k = true <-> ~ (decide k k = true)) подстановкой n = 0, k = 0 и разбором булева значения decide 0 0. _(diagonal, self-reference, boolean, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Короткая учебная формализация булевой диагонали Кантора (6 лемм без аксиом) с развёрнутым комментарием о связи диагонального аргумента с границей применимости поиска L5/mu.
+> _Caveat:_ Заголовок и имя файла обещают унификацию теорем Кантора, Рассела, Тьюринга (Halting), Гёделя, Тарского и Райса и разрушение оператора L5/mu, однако в самом Coq-коде нет ни машин Тьюринга, ни арифметизации, ни L5/mu — доказаны только элементарные трёхстрочные свойства negb на nat -> nat -> bool; лемма diag_no_id_match и вовсе тривиально полагает s := t и negate x y := neg (apply x y).
+
+---
+
+## #1965 - `src/foundation/DistinctionCoDefinition.v` - score 3 (new-framing)
+
+**Logical Anatomy of Distinction: Co-Definition, EM Equivalences, and Trichotomy**
+
+- **Topic.** Derives mutual negation of sides from Distinction's two fields, proves independence of exclusive and exhaustive, shows constructively that universal completion of co-defined pairs is equivalent to Excluded Middle, establishes side-extensionality of Distinction under classic, and proves the actual/potential/absent trichotomy (no_partial_distinction).
+- **Role.** Central foundational ledger auditing what follows constructively from Distinction and PendingDistinction versus what is strictly equivalent to or dependent on Classical_Prop.classic.
+- **Counts.** Qed 40 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ClassicalFacts (proof_irrelevance_cci); ToS: foundation.Distinction, foundation.BinarityVsTotality
+- **E/R/R.** _Elements:_ Completed Distinctions, PendingDistinctions, and arbitrary propositional pairs (p, n : Prop) _Roles:_ Record rules exclusive and exhaustive, co-definition relation (n <-> ~p), actual_on, and potential_on predicates _Rules:_ Co-definition constructively yields L2, L4, and binarity; universal side-assignment is constructively equivalent to Excluded Middle; partial distinctions are refutable _P4:_ Strictly finitary propositional logic; cleanly isolates the five statements requiring Classical_Prop.classic in Section 6 from the 36 constructive declarations
+- **Classical counterpart.** Intuitionistic vs classical propositional analysis of complementary propositions (n <-> ~p), proof irrelevance of classical Prop records (ClassicalFacts.proof_irrelevance_cci), and modal trichotomy of actual/potential/impossible pairs.
+- **Tags.** foundation, distinction, co-definition, excluded-middle, potentiality, classic
+- **Notes.** Фактический счёт: 40 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 46 объявлений 41 Closed under the global context; опираются на аксиомы (5): distinction_proof_fields_irrelevant, distinction_determined_by_sides, every_distinction_canonical_up_to_iff, distinction_of_by_steps, distinction_of_by_steps_eq. В шапке честно указано: 40 Qed (плюс 1 тактическое определение distinction_of_by_steps через Defined) и ровно один изолированный классический блок (раздел 6, где 5 деклараций зависят от Classical_Prop.classic; в комментарии шапки написано «four statements», так как вспомогательная лемма distinction_proof_fields_irrelevant посчитана вместе со следствием). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (46):**
+
+| name | kind | role |
+|---|---|---|
+| `negative_iff_not_positive` | Theorem | В каждом завершённом различении D отрицательная сторона эквивалентна ~ positive D (использует оба поля записи) |
+| `positive_iff_not_negative` | Theorem | В каждом завершённом различении D положительная сторона эквивалентна ~ negative D |
+| `sides_codetermined` | Theorem | Двусторонняя со-определённость сторон любого завершённого различения D |
+| `negative_determined_by_positive` | Theorem | Эквивалентность положительных сторон двух различений влечёт эквивалентность их отрицательных сторон |
+| `positive_determined_by_negative` | Theorem | Эквивалентность отрицательных сторон двух различений влечёт эквивалентность их положительных сторон |
+| `sides_not_equivalent` | Theorem | Положительная и отрицательная стороны одного различения никогда не эквивалентны |
+| `sides_distinct` | Theorem | Несовпадение высказываний positive D <> negative D для любого различения D |
+| `exclusive_not_from_exhaustive` | Theorem | Невыводимость несовместности из исчерпаемости (контрпример True, True) |
+| `exhaustive_not_from_exclusive` | Theorem | Невыводимость исчерпаемости из несовместности (контрпример False, False) |
+| `codefinition_needs_exclusive` | Theorem | Одной исчерпаемости p \/ n недостаточно для со-определения n <-> ~p (контрпример True, True) |
+| `codefinition_needs_exhaustive` | Theorem | Одной несовместности ~(p /\ n) недостаточно для со-определения n <-> ~p (контрпример False, False) |
+| `third_way_without_exhaustive` | Theorem | При отсутствии исчерпаемости возможен «третий случай» ~p /\ ~n при соблюдении ~(p /\ n) |
+| `L2_from_codefinition` | Theorem | Конструктивный вывод несовместности ~(p /\ n) из одного лишь со-определения n <-> ~p |
+| `L4_from_codefinition` | Theorem | Конструктивный вывод p -> ~n из со-определения n <-> ~p |
+| `binarity_from_codefinition` | Theorem | Конструктивный вывод бинарности ~~(p \/ n) из со-определения n <-> ~p без аксиом |
+| `L4_form_iff_L2_form` | Theorem | Пропозициональная эквивалентность импликативной формы (p -> ~n) и формы непересечения ~(p /\ n) |
+| `pending_from_codefinition` | Definition | Построение PendingDistinction из одного со-определения c : n <-> ~p с вычислением поля несовместности |
+| `fields_iff_codefinition_and_assignment` | Theorem | Эквивалентность пары полей (~(p /\ n) /\ (p \/ n)) конъюнкции со-определения и назначения стороны |
+| `totality_from_codefinition_iff_EM` | Theorem | Конструктивная эквивалентность тотальности для всех со-определённых пар и закона исключённого третьего |
+| `codefinition_iff_fields_when_decided` | Theorem | При разрешённости p со-определение n <-> ~p равносильно паре полей записи Distinction |
+| `distinction_on_P_iff_decided` | Theorem | Завершённое различение с положительной стороной P существует тогда и только тогда, когда P \/ ~P |
+| `every_prop_distinguishes_iff_EM` | Theorem | Существование различения с положительной стороной P для каждого P конструктивно эквивалентно исключённому третьему |
+| `pending_completes_iff_decided` | Theorem | Незавершённое различение D завершается до Distinction тогда и только тогда, когда разрешена его положительная сторона |
+| `distinction_of_decided` | Definition | Безаксиомный конструктор канонического различения на высказывании P по готовому свидетельству P \/ ~P |
+| `distinction_of_decided_sides` | Theorem | Проверка сторон различения distinction_of_decided P d (равны P и ~P) |
+| `distinction_true_false` | Definition | Конкретное безаксиомное различение со сторонами True и False (без знака отрицания в записи) |
+| `distinction_exists_without_axiom` | Theorem | Безаксиомная обитаемость типа Distinction (на примере distinction_true_false) |
+| `distinction_proof_fields_irrelevant` | Lemma | Нерелевантность доказательных полей mkDistinction при принятии аксиомы classic (через proof_irrelevance_cci) |
+| `distinction_determined_by_sides` | Theorem | Экстенсиональность записи Distinction по равенству её двух сторон (опирается на classic) |
+| `every_distinction_canonical_up_to_iff` | Theorem | Эквивалентность сторон любого D сторонам канонического distinction_of (positive D) (использует classic через distinction_of) |
+| `distinction_of_by_steps` | Definition | Пошаговое тактическое построение канонического различения на P (Defined, использует classic) |
+| `distinction_of_by_steps_eq` | Theorem | Рефлексивное равенство пошагового определения distinction_of_by_steps P и distinction_of P (использует classic) |
+| `actual_on` | Definition | Предикат актуального существования завершённого различения с заданными сторонами p и n |
+| `potential_on` | Definition | Предикат наличия потенциала различения (PendingDistinction) с заданными сторонами p и n |
+| `potential_iff_codefinition` | Theorem | Наличие потенциала potential_on p n конструктивно равносильно со-определению n <-> ~p |
+| `actual_iff_potential_and_assignment` | Theorem | Актуальное различение actual_on p n равносильно конъюнкции потенциала и назначения стороны (p \/ n) |
+| `actual_is_potential` | Theorem | Всякое актуальное различение на паре (p, n) несёт в себе и потенциал potential_on p n |
+| `potential_cannot_be_absent` | Theorem | При наличии потенциала potential_on p n отсутствие актуального различения невозможно: ~~ actual_on p n |
+| `absent_iff_no_potential` | Theorem | Отсутствие актуального различения (~ actual_on p n) равносильно отсутствию потенциала (~ potential_on p n) |
+| `absent_iff_not_codefined` | Theorem | Отсутствие актуального различения равносильно нарушению со-определения сторон ~(n <-> ~p) |
+| `no_partial_distinction` | Theorem | Исключение четвёртого случая: не существует «частичного» различения (потенциала, который при этом отсутствует) |
+| `part_of_structure_is_no_distinction` | Theorem | Пара высказываний без со-определения не образует ни потенциала, ни актуального различения |
+| `exclusive_alone_is_no_distinction` | Theorem | Существование несовместной пары (False, False), не дающей ни потенциала, ни актуального различения |
+| `exhaustive_alone_is_no_distinction` | Theorem | Существование исчерпывающей пары (True, True), не дающей ни потенциала, ни актуального различения |
+| `potential_is_actual_iff_decided` | Theorem | При наличии потенциала его актуальность равносильна разрешённости положительной стороны (p \/ ~p) |
+| `every_potential_completes_iff_EM` | Theorem | Утверждение «всякий потенциал актуализируется» конструктивно эквивалентно закону исключённого третьего |
+
+**Key lemmas (deep):**
+
+- **`fields_iff_codefinition_and_assignment`** - Для любых p, n : Prop без аксиом доказывает эквивалентность (~(p /\ n) /\ (p \/ n)) <-> ((n <-> ~p) /\ (p \/ n)), выделяя со-определение и выбор стороны как точное содержание полей Distinction. _(distinction, co-definition, propositional, 0-axioms)_
+- **`every_prop_distinguishes_iff_EM`** - Конструктивно (без аксиом) доказывает двустороннюю эквивалентность (forall P : Prop, exists D : Distinction, positive D = P) <-> (forall P : Prop, P \/ ~ P). _(excluded-middle, reverse-mathematics, distinction, 0-axioms)_
+- **`distinction_determined_by_sides`** - Для любых D1, D2 : Distinction из равенств positive D1 = positive D2 и negative D1 = negative D2 выводит D1 = D2, применяя ClassicalFacts.proof_irrelevance_cci к аксиоме classic. _(distinction, proof-irrelevance, classic)_
+- **`no_partial_distinction`** - Для любых p, n : Prop конструктивно опровергает конъюнкцию potential_on p n /\ ~ actual_on p n, опираясь на binarity_from_codefinition. _(distinction, potentiality, trichotomy, 0-axioms)_
+- **`every_potential_completes_iff_EM`** - Конструктивно устанавливает эквивалентность (forall p n : Prop, potential_on p n -> actual_on p n) <-> (forall P : Prop, P \/ ~ P) без использования внешних аксиом. _(potentiality, excluded-middle, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Полная конструктивная ревизия записи Distinction (40 Qed): точные двусторонние эквивалентности между универсальной завершаемостью различений и законом исключённого третьего, независимость полей exclusive/exhaustive и доказательство трихотомии актуальное / потенциальное / отсутствующее без четвёртого («частичного») режима.
+> _Caveat:_ Пять деклараций раздела 6 (distinction_proof_fields_irrelevant, distinction_determined_by_sides, every_distinction_canonical_up_to_iff, distinction_of_by_steps и distinction_of_by_steps_eq) опираются на аксиому Classical_Prop.classic (напрямую через proof_irrelevance_cci или через distinction_of); остальные 41 декларация полностью конструктивны, но технически лежат в чистом пропозициональном исчислении.
+
+---
+
+## #1966 - `src/foundation/DistinctionSideRole.v` - score 1 (exposition)
+
+**Sides of a Distinction as Marked (1) and Unmarked (0) Roles**
+
+- **Topic.** Assigns numeric role values 1 and 0 to Side (Marked/Unmarked), relates them to proof-level mark/unmark from AsymmetricDistinction, and proves via side_holds that every Distinction satisfies a unique side role which flips under swap_distinction.
+- **Role.** Adapter module tying the two-element type Side (Binarity.v) to Distinction and AsymmetricDistinction.v, providing side_holds and exactly_one_side_holds to BitStringCount.v.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Lia; ToS: foundation.Distinction, foundation.Binarity, foundation.AsymmetricDistinction
+- **E/R/R.** _Elements:_ Completed distinctions D : Distinction and the two-element side type DistinctionSide := Side _Roles:_ Marked (value 1) and Unmarked (value 0) interpreted via side_holds D s as the two mutually exclusive roles of D _Rules:_ exhaustive guarantees at least one role holds, exclusive guarantees at most one holds, and swap_distinction exchanges them _P4:_ Finite two-element role type; side_holds remains a Prop relation because exhaustive is a Prop disjunction
+- **Classical counterpart.** Indicator / characteristic relation associating a two-element tag set {Marked, Unmarked} with a complementary proposition pair.
+- **Tags.** foundation, distinction, roles, binarity, asymmetry, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Заголовок файла прямо оговаривает, что назначение Marked -> 1, Unmarked -> 0 задано определением side_value, а не выведено как теорема. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `DistinctionSide` | Definition | Синоним двухэлементного типа Side (Marked \| Unmarked) в роли стороны различения |
+| `side_value` | Definition | Отображение роли стороны в nat: Marked переходит в 1, Unmarked — в 0 |
+| `marked_role_gt_unmarked_role` | Theorem | Неравенство значений ролей side_value Unmarked < side_value Marked (сводится к 0 < 1) |
+| `mark_is_marked_value` | Theorem | Совпадение функции mark D p на доказательстве положительной стороны со значением роли Marked |
+| `unmark_is_unmarked_value` | Theorem | Совпадение функции unmark D n на доказательстве отрицательной стороны со значением роли Unmarked |
+| `mark_unmark_premises_incompatible` | Theorem | Несовместность одновременного наличия доказательств positive D и negative D одного различения |
+| `side_holds` | Definition | Предикат удерживания роли s в различении D (positive D для Marked и negative D для Unmarked) |
+| `exactly_one_side_holds` | Theorem | В каждом завершённом различении D удерживается ровно одна из двух ролей Marked или Unmarked |
+| `other_side` | Definition | Инволюция смены роли стороны (Marked <-> Unmarked) |
+| `swap_exchanges_roles` | Theorem | Перестановка сторон swap_distinction D переводит удерживание роли s в удерживание other_side s |
+| `other_side_involutive` | Theorem | Двукратное применение other_side возвращает исходную сторону |
+| `distinction_order_from_roles` | Theorem | Совпадение пары distinction_order с парой значений ролей (side_value Marked, side_value Unmarked) |
+
+**Key lemmas (deep):**
+
+- **`exactly_one_side_holds`** - Для любого завершённого различения D : Distinction без дополнительных аксиом из полей exhaustive D и exclusive D выводит существование единственной стороны s : DistinctionSide со свойством side_holds D s. _(distinction, roles, uniqueness, 0-axioms)_
+- **`swap_exchanges_roles`** - Для любого D : Distinction и роли s : DistinctionSide разбором конструкторов s доказывает эквивалентность side_holds (swap_distinction D) s <-> side_holds D (other_side s). _(distinction, symmetry, roles, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Прозрачный связующий модуль (8 Qed без аксиом), соединяющий двухэлементный тип Side с записью Distinction через функциональное в Prop отношение side_holds.
+> _Caveat:_ Большинство лемм доказывается в одну строку по рефлексивности или разбором двух конструкторов (в частности, marked_role_gt_unmarked_role редуцируется к 0 < 1, о чём честно предупреждает P4-диагностика в заголовке файла).
+
+---
+
+## #1967 - `src/foundation/ERR2Category.v` - score 3 (new-framing)
+
+**Locally Thin 2-Category of E/R/R Systems with Target Roles as 2-Cells**
+
+- **Topic.** Defines 2-cells Roles2 f g between parallel ERRMorphisms as pointwise Roles-connectedness in the target FunctionalSystem, proving hom-setoid equivalence under roles_equiv, gate-free pre/post-whiskering, horizontal congruence, collapse to equality on discrete SDisc, and strict coarseness on full SB.
+- **Role.** Upgrades the 1-category of FunctionalSystems (ERRComposition) to a locally thin 2-category, directly supporting the internal hom construction in ERR2CategoryHom.v and coequalizers in ERRCoequalizer.v.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, ERRDynamics, ERRDynamicsArrow, ERRQuotient
+- **E/R/R.** _Elements:_ FunctionalSystems at level L, parallel 1-morphisms (ERRMorphism S1 S2), and witness boolean systems SB and SDisc _Roles:_ 2-cells Roles2 f g expressing pointwise target-Roles indistinguishability between parallel morphisms _Rules:_ Target EquivalenceConstitution supplies roles_equiv S2, gating vertical composition and horizontal congruence while whiskering needs no gate _P4:_ Checked pointwise on elements with 0 axioms; Prop-valued Roles make the 2-category locally thin without requiring proof irrelevance
+- **Classical counterpart.** Setoid-enriched category / locally thin 2-category (groupoid-enriched hom-setoids where 2-cells are pointwise target equivalence relations).
+- **Tags.** foundation, ERR, 2-category, setoid-enrichment, roles, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Все 11 Qed полностью закрыты без аксиом; доказательство горизонтальной композиции аккуратно разделяет безшлюзовый шаг whiskering и шлюз эквивалентности на финальной мишени. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `roles_equiv` | Definition | Предикат того, что отношение ролей get_Roles системы S образует эквивалентность на её элементах |
+| `equiv_system_roles_equiv` | Lemma | Правило-шлюз: конституция EquivalenceConstitution гарантирует выполнение roles_equiv S |
+| `Roles2` | Definition | Двумерная клетка между параллельными морфизмами f и g: поточечная связанность их образов ролями целевой системы |
+| `Roles2_refl` | Lemma | Тождественная 2-клетка Roles2 f f при условии эквивалентности ролей целевой системы S2 |
+| `Roles2_sym` | Lemma | Обратимость (симметричность) 2-клеток при условии roles_equiv S2 |
+| `Roles2_trans` | Lemma | Вертикальная композиция (транзитивность) 2-клеток при условии roles_equiv S2 |
+| `morph_eq_refines_Roles2` | Lemma | Поточечное равенство морфизмов err_morph_eq влечёт их 2-клеточную связанность Roles2 |
+| `Roles2_whisker_post` | Lemma | Внешнее подкручивание (post-whiskering) 2-клетки 1-морфизмом h без дополнительных условий на конституцию |
+| `Roles2_whisker_pre` | Lemma | Внутреннее подкручивание (pre-whiskering) 2-клетки предкомпозицией с 1-морфизмом k без дополнительных условий |
+| `Roles2_hcomp` | Lemma | Горизонтальная композиция 2-клеток (конгруэнтность err_comp относительно Roles2) при условии roles_equiv S3 |
+| `Roles2_on_discrete_iff_eq` | Lemma | На дискретной булевой системе SDisc отношение 2-клеток Roles2 вырождается в поточечное равенство морфизмов |
+| `Roles2_full_strictly_coarser` | Lemma | На системе SB с полным отношением ролей 2-клетка связывает неравные морфизмы err_id SB и flip |
+| `err_2category` | Theorem | Сводная теорема о локально тонкой 2-категорной структуре E/R/R: эквивалентность на hom, горизонтальная конгруэнтность и градуированность конституцией |
+
+**Key lemmas (deep):**
+
+- **`Roles2_whisker_post`** - Для любого морфизма h : ERRMorphism S2 S3 и параллельных f, g : ERRMorphism S1 S2 без предположения roles_equiv выводит Roles2 (err_comp f h) (err_comp g h) из Roles2 f g напрямую через поле сохранения ролей err_pres h. _(2-category, whiskering, ERR, 0-axioms)_
+- **`Roles2_hcomp`** - При условии roles_equiv S3 для морфизмов f, g : ERRMorphism S1 S2 и f', g' : ERRMorphism S2 S3 из Roles2 f g и Roles2 f' g' выводит Roles2 (err_comp f f') (err_comp g g') композицией двух подкручиваний. _(2-category, setoid-enrichment, ERR, 0-axioms)_
+- **`Roles2_full_strictly_coarser`** - На конкретной системе SB (носитель bool с тотальным отношением ролей) доказывает Roles2 (err_id SB) flip /\ ~ err_morph_eq (err_id SB) flip, демонстрируя нетривиальность двумерного слоя. _(2-category, witness, separation, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Естественная интерпретация среднего яруса E/R/R (Roles) как слоя 2-клеток категории функциональных систем: сохранение ролей 1-морфизмами становится функториальностью подкручивания, а конституция эквивалентности целевой системы — точным шлюзом вертикальной и горизонтальной композиции.
+> _Caveat:_ Из-за Prop-значности get_Roles построенная структура является локально тонкой 2-категорией (категорией, обогащённой над группоидами/сетоидами), а не строгой бикатегорией с данными когерентности между различными доказательствами 2-клеток — это честно зафиксировано в заголовке файла.
+
+---
+
+## #1968 - `src/foundation/ERR2CategoryHom.v` - score 2 (methods)
+
+**Level-Shifted Internal Hom System Enriching the E/R/R Category Over Itself**
+
+- **Topic.** Packages ERRMorphism S1 S2 equipped with Roles2 and EquivalenceConstitution into a new FunctionalSystem (LS L) one hierarchy level up (fs_hom), proving self-enrichment closure (iterated homs at LS (LS L)) and role-compatibility of morphism composition.
+- **Role.** Extends ERR2Category.v by internalizing hom-setoids back into FunctionalSystem objects one level higher, realizing Products(L) = Elements(L+1) for morphisms.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, ERR2Category, ERRDynamics, ERRDynamicsArrow, ERRQuotient
+- **E/R/R.** _Elements:_ 1-morphisms f : ERRMorphism S1 S2 elevated to elements of fs_hom S1 S2 He at level LS L _Roles:_ 2-cells Roles2 serving directly as the 1-dimensional get_Roles relation of the hom-system _Rules:_ EquivalenceConstitution on fs_hom, discharged via Roles2_refl/sym/trans under target gate roles_equiv S2 _P4:_ Stratifies morphism spaces strictly upward (L to LS L and LS (LS L)) without impredicative self-containment
+- **Classical counterpart.** Internal hom-setoid in a setoid-enriched category, stratified here across universe/hierarchy indices L -> LS L.
+- **Tags.** foundation, ERR, internal-hom, enriched-category, hierarchy, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Содержит 10 Qed и 1 прозрачное определение fs_hom (Defined) с 0 аксиом. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `fs_hom` | Definition | Внутренний hom-объект на уровне LS L: носитель ERRMorphism S1 S2, роли Roles2, конституция эквивалентности (Defined) |
+| `fs_hom_elements` | Lemma | Носителем элементов системы fs_hom S1 S2 He служит тип морфизмов ERRMorphism S1 S2 |
+| `fs_hom_roles` | Lemma | Отношением ролей системы fs_hom S1 S2 He служит отношение 2-клеток Roles2 |
+| `fs_hom_rules` | Lemma | Конституцией системы fs_hom S1 S2 He является EquivalenceConstitution |
+| `fs_hom_roles_equiv` | Lemma | Замкнутость конструкции: роли самого hom-объекта fs_hom снова образуют отношение эквивалентности |
+| `hom_iterated` | Definition | Итерированный эндо-hom объект hom(hom(S1,S2), hom(S1,S2)) на два уровня выше (LS (LS L)) |
+| `hom_iterated_carrier` | Lemma | Носитель итерированного hom-объекта совпадает с типом эндоморфизмов системы fs_hom S1 S2 He |
+| `hom_comp_is_role_morphism` | Lemma | Внутренняя композиция морфизмов сохраняет отношение ролей hom-объектов (непрерывность обогащённой композиции) |
+| `SB_roles_equiv` | Lemma | Доказательство эквивалентности полного отношения ролей на булевой системе SB |
+| `flip_id_related_in_hom` | Lemma | Внутри эндо-hom системы fs_hom SB SB различные морфизмы err_id SB и flip связаны ролью |
+| `SDisc_roles_equiv` | Definition | Свидетельство эквивалентности дискретных ролей системы SDisc |
+| `hom_into_discrete_roles_is_eq` | Lemma | Роли hom-объекта со значениями в дискретной системе SDisc совпадают с поточечным равенством морфизмов |
+| `err_internal_hom` | Theorem | Сводная теорема о внутреннем hom-объекте: триада fs_hom, замкнутость итерации, сохранение ролей композицией и градуировка мишенью |
+
+**Key lemmas (deep):**
+
+- **`fs_hom_roles_equiv`** - Для любых систем S1, S2 : FunctionalSystem L при условии He : roles_equiv S2 доказывает roles_equiv (fs_hom S1 S2 He), что позволяет итерировать конструкцию fs_hom на следующих уровнях. _(internal-hom, enrichment, closure, 0-axioms)_
+- **`hom_comp_is_role_morphism`** - Для систем S1, S2, S3 уровня L при условиях He2 : roles_equiv S2 и He3 : roles_equiv S3 переносит связанность ролями в fs_hom S1 S2 и fs_hom S2 S3 на композицию err_comp в fs_hom S1 S3. _(internal-hom, composition, ERR, 0-axioms)_
+- **`err_internal_hom`** - Сводно фиксирует структуру fs_hom на уровне LS L, его замкнутость относительно roles_equiv, согласованность композиции и контраст между полной мишенью SB и дискретной мишенью SDisc. _(internal-hom, capstone, ERR, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конструктивная упаковка сетоида морфизмов (ERRMorphism, Roles2) во внутренний объект FunctionalSystem (LS L) на следующем иерархическом уровне с доказательством замкнутости для повторного взятия hom.
+> _Caveat:_ Технически fs_hom напрямую переупаковывает леммы Roles2_refl/sym/trans и Roles2_hcomp из ERR2Category.v в запись mkFunctionalSystem с константной градуировкой элементов уровнем L; композиция ещё не оформлена как единый морфизм из тензорного/декартова произведения hom-объектов.
+
+---
+
+## #1969 - `src/foundation/ERRActualization.v` - score 1 (exposition)
+
+**General Level-Lift Operator fs_lift Realizing Products(L) = Elements(L+1)**
+
+- **Topic.** Defines fs_lift : FunctionalSystem L -> FunctionalSystem (LS L), re-situating any level-L system one level higher with identical Elements, Roles, Constitution, and element grading by transitivity of level ordering <<.
+- **Role.** Provides the general level-embedding operator over TheoryOfSystems_Core_ERR, abstracting concrete per-level transitions.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR (FunctionalSystem, Level, LS, level_lt_trans)
+- **E/R/R.** _Elements:_ FunctionalSystems S at arbitrary level L and their underlying domain elements _Roles:_ Level-transition operator fs_lift preserving fs_element_level and re-validating << LS L via transitivity _Rules:_ Preservation of Elements, Roles, and Constitution across L -> LS L (Products(L) = Elements(L+1)) _P4:_ Captures only the static level-indexing shift L -> LS L; dynamic completion of processes into products remains arena-specific
+- **Classical counterpart.** Cumulative universe/stage embedding (lifting a structure from stage L to stage L+1 via transitivity of <).
+- **Tags.** foundation, ERR, level-lift, hierarchy, actualization, 0-axioms
+- **Notes.** Фактический счёт: 6 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 7 объявлений Closed under the global context. Имя err_actualization шире формального утверждения: оператор fs_lift является вложением (re-indexing) записи FunctionalSystem с уровня L на LS L без какого-либо предельного перехода или завершения процесса. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `fs_lift` | Definition | Оператор подъёма функциональной системы с уровня L на уровень LS L с сохранением носителя, ролей и конституции (Defined) |
+| `lift_elements` | Lemma | Сохранение типа элементов при подъёме: get_Elements (fs_lift S) = get_Elements S |
+| `lift_roles` | Lemma | Сохранение отношения ролей при подъёме: get_Roles (fs_lift S) = get_Roles S |
+| `lift_rules` | Lemma | Сохранение конституции при подъёме: fs_constitution (fs_lift S) = fs_constitution S |
+| `lift_grading` | Lemma | Неизменность поуровневой градуировки каждого элемента при применении fs_lift |
+| `lift_elements_valid_up` | Lemma | Корректность градуировки после подъёма: уровень каждого элемента системы S строго меньше LS L |
+| `err_actualization` | Theorem | Сводная теорема о сохранении всей триады E/R/R и допустимости элементов на уровне LS L |
+
+**Key lemmas (deep):**
+
+- **`lift_elements_valid_up`** - Для любой системы S : FunctionalSystem L и любого элемента e доказывает fs_element_level (fs_lift S) e << LS L по транзитивности level_lt_trans из исходного инварианта fs_level_valid S e и L << LS L. _(hierarchy, level-lift, ERR, 0-axioms)_
+- **`err_actualization`** - Для любой системы S : FunctionalSystem L сводно удостоверяет сохранение get_Elements, get_Roles, fs_constitution и выполнение оценки << LS L для всех элементов поднятой системы fs_lift S. _(hierarchy, actualization, ERR, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Лаконичная формализация оператора подъёма уровня fs_lift : FunctionalSystem L -> FunctionalSystem (LS L), превращающая формулу Products(L) = Elements(L+1) в полиморфную по L операцию.
+> _Caveat:_ Название файла ERRActualization и теоремы err_actualization звучат шире реализации: как честно указано в шапке, динамическая актуализация (Process + Constitution = Product) здесь не моделируется — fs_lift лишь переупаковывает ту же запись на уровне LS L через level_lt_trans, а 4 из 6 лемм доказываются по reflexivity.
+
+---
+
+## #1970 - `src/foundation/ERRBeingAndStatus.v` - score 1 (exposition)
+
+**Presupposition Ladder of Three Being Levels and Relational Status Evaluation**
+
+- **Topic.** Replaces prose/True placeholders in Core_ERR and Roles.v with two small Stdlib-only models: a strictly nested three-step predicate chain (functioning -> belonging -> existence) witnessed on nat (0, 1, 2), and status defined as rule application status rule e := rule e.
+- **Role.** Standalone clarifying supplement closing interpretive placeholders from TheoryOfSystems_Core_ERR (§9.6-9.7) and Roles.v without ToS imports.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Lia
+- **E/R/R.** _Elements:_ Abstract carrier E (with concrete witness nat: 0, 1, 2) and status codomain St (witness bool) _Roles:_ Membership predicate member, role predicate role_filter, and status-assigning rule E -> St _Rules:_ L5 presupposition hypothesis (forall e, role_filter e -> member e) and functional determination of status by (rule, element) _P4:_ Minimalist finite/elementary predicate encoding; explicitly disclaims ontological depth beyond strict implication and relationality
+- **Classical counterpart.** Nested unary predicates (role_filter -> member -> True) with a 3-point nat separating model, and plain function application (rule : E -> St).
+- **Tags.** foundation, ERR, levels-of-being, status, exposition, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Философские имена err_three_levels_of_being и err_status_derived заметно громче своих Coq-формулировок (предикат True + посылка импликации и обычное применение функции rule e), хотя сам автор честно предупреждает об этом в шапке файла. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (17):**
+
+| name | kind | role |
+|---|---|---|
+| `being_exists` | Definition | Нижний (абсолютный) уровень бытия элемента e : E, определённый константой True |
+| `being_belongs` | Definition | Реляционный уровень принадлежности элемента системе, заданный предикатом member e |
+| `being_functions` | Definition | Активный уровень функционирования элемента, заданный ролевым фильтром role_filter e |
+| `functioning_presupposes_belonging` | Lemma | Вывод принадлежности из функционирования по гипотезе role_needs_member |
+| `belonging_presupposes_existence` | Lemma | Тривиальное следование being_exists (True) из принадлежности being_belongs |
+| `three_levels_chain` | Lemma | Цепочка предпосылок: функционирующий элемент одновременно принадлежит системе и существует |
+| `mem1` | Definition | Конкретный предикат принадлежности (1 <= n) на натуральных числах |
+| `rol2` | Definition | Конкретный предикат функционирования (2 <= n) на натуральных числах |
+| `exists_not_belongs` | Lemma | Свидетель строгости первой ступени: 0 удовлетворяет being_exists, но не mem1 |
+| `belongs_not_functions` | Lemma | Свидетель строгости второй ступени: 1 удовлетворяет mem1, но не rol2 |
+| `all_three_inhabited` | Lemma | Совместная обитаемость всех трёх уровней на числе 2 |
+| `err_three_levels_of_being` | Theorem | Сводная теорема части A: импликативная лестница трёх уровней и её строгая разделённость на модели nat |
+| `status` | Definition | Определение статуса элемента как результата применения правила: status rule e := rule e |
+| `status_determined` | Lemma | Конгруэнтность статуса при совпадении правил r1 = r2 и элементов e1 = e2 |
+| `status_realizable` | Lemma | Всякое приписывание статусов assign : E -> St реализуется самим этим отображением как правилом |
+| `status_needs_rule` | Lemma | Реляционность статуса: один и тот же элемент true получает разные статусы при константных правилах true и false |
+| `err_status_derived` | Theorem | Сводная теорема части B: детерминированность парой (правило, элемент), отсутствие нового примитива и реляционность статуса |
+
+**Key lemmas (deep):**
+
+- **`err_three_levels_of_being`** - Соединяет общую импликацию (при гипотезе forall e, role_filter e -> member e из being_functions следует being_belongs /\ True) с разделяющими примерами 0, 1, 2 для предикатов 1 <= n и 2 <= n. _(ERR, presupposition, model, 0-axioms)_
+- **`err_status_derived`** - Для определения status E St rule e := rule e доказывает конгруэнтность по аргументам, тривиальную реализуемость любого отображения E -> St и различие значений на bool при двух разных константных функциях. _(ERR, status, relational, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Замена пустого маркера three_levels_of_being := True и словесного тезиса «статус производен от правила и элемента» минимальными формальными предикатами с разделяющими примерами.
+> _Caveat:_ Как прямо указано в «Honesty wall» самого файла, обе конструкции почти дефиниционны: being_exists положен равным True, цепочка уровней — прямое применение гипотезы role_filter e -> member e с моделью 1 <= n и 2 <= n, а status — обычное применение функции rule e.
+
+---
+
+## #1971 - `src/foundation/ERRCoequalizer.v` - score 2 (methods)
+
+**Setoid-Style Coequalizers, Pushouts, and Finite Cocompleteness in E/R/R**
+
+- **Topic.** Constructs the coequalizer of parallel ERRMorphisms f, g : S1 -> S2 by taking the quotient of S2 (unchanged Elements carrier, coarsened Roles) over the inductively generated congruence gen_cong f g, proving universal factorization with full mediator uniqueness and deriving pushouts via coproducts.
+- **Role.** Dual to ERREqualizer.v, completing the finite cocompleteness triad (initial object + coproducts + coequalizers) of the E/R/R system category.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, ERRQuotient, ERR2Category, ERRCoproduct, ERRFirstIso
+- **E/R/R.** _Elements:_ Unchanged target carrier get_Elements S2 (and coproduct carrier B + C for pushouts), keeping f x and g x distinct as elements _Roles:_ Inductively generated congruence gen_cong f g merging f x and g x at the Roles tier _Rules:_ Universal factorization and full uniqueness of coeq_mediator into any target system T satisfying roles_equiv T _P4:_ Avoids quotient-type / equivalence-class formation by coarsening Roles on the existing carrier, achieving 0-axiom full mediator uniqueness
+- **Classical counterpart.** Setoid coequalizers and pushouts (coarsening the equivalence relation on an unchanged underlying carrier via inductive equivalence closure).
+- **Tags.** foundation, ERR, coequalizer, pushout, cocompleteness, setoid, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Отмечает любопытную двойственную асимметрию с ERREqualizer.v: здесь комедиатор полностью единственен без proof-irrelevance (носитель тот же), но сам копредел склеивает элементы только по ролям, а не в фактор-тип. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (17):**
+
+| name | kind | role |
+|---|---|---|
+| `gen_cong` | Inductive | Индуктивное замыкание эквивалентности на S2, содержащее исходные роли S2 и отождествляющее пары (f x, g x) |
+| `gen_cong_congruence` | Lemma | Доказательство того, что gen_cong f g является конгруэнцией (эквивалентностью, расширяющей роли S2) |
+| `fs_coequalizer` | Definition | Объект коуравнителя морфизмов f и g как фактор-система fs_quotient S2 по конгруэнции gen_cong f g |
+| `fs_coequalizer_roles` | Lemma | Отношение ролей коуравнителя fs_coequalizer f g совпадает с gen_cong f g |
+| `coeq_quot` | Definition | Канонический коуравнивающий морфизм из S2 в fs_coequalizer f g |
+| `coeq_coequalizes` | Lemma | Морфизм coeq_quot отождествляет образы f x и g x на уровне ролей коуравнителя |
+| `gen_cong_respects` | Lemma | Любой морфизм h : S2 -> T в эквивалентностную систему T, склеивающий f и g до ролей T, сохраняет всю gen_cong f g |
+| `coeq_mediator` | Definition | Универсальный комедиатор из fs_coequalizer f g в целевую систему T |
+| `coeq_mediator_factors` | Lemma | Факторизация морфизма h через композицию coeq_quot и комедиатора coeq_mediator |
+| `coeq_mediator_unique` | Lemma | Полная поточечная единственность комедиатора без аксиом (так как носитель элементов не менялся) |
+| `po_f` | Definition | Левая нога кодекартова квадрата: композиция морфизма f : A -> B с вложением fs_inl в копроизведение B + C |
+| `po_g` | Definition | Правая нога кодекартова квадрата: композиция морфизма g : A -> C с вложением fs_inr в копроизведение B + C |
+| `fs_pushout` | Definition | Кодекартов квадрат (pushout) пары морфизмов из A как коуравнитель ног po_f и po_g |
+| `po_quot` | Definition | Канонический морфизм из копроизведения B + C в pushout fs_pushout |
+| `fs_pushout_cocommutes` | Lemma | Кокоммутативность квадрата pushout с точностью до отношения ролей системы fs_pushout |
+| `coeq_concrete` | Lemma | Конкретный пример: коуравнитель тождественного и константно-истинного морфизмов на SDisc связывает ролью false и true |
+| `err_coequalizer` | Theorem | Сводная теорема об универсальном свойстве коуравнителя: склейка ролей, факторизация и полная единственность комедиатора |
+
+**Key lemmas (deep):**
+
+- **`gen_cong_respects`** - Для морфизмов f, g : ERRMorphism S1 S2 и h : ERRMorphism S2 T при условиях HT : roles_equiv T и Hcoeq : (forall x, get_Roles T (h (f x)) (h (g x))) индукцией по выводу gen_cong f g a b доказывает get_Roles T (h a) (h b). _(coequalizer, congruence, induction, 0-axioms)_
+- **`coeq_mediator_unique`** - При тех же посылках HT : roles_equiv T и Hcoeq доказывает полную единственность err_morph_eq u (coeq_mediator ...) из условия err_morph_eq (err_comp (coeq_quot f g) u) h без аксиомы нерелевантности доказательств. _(coequalizer, universal-property, uniqueness, 0-axioms)_
+- **`fs_pushout_cocommutes`** - При посылках эквивалентностных конституций HB и HC для систем B и C строит fs_pushout как коуравнитель вложений в fs_coproduct B C и выводит ролевую кокоммутативность квадрата. _(pushout, colimits, ERR, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конструктивное построение сетоидного коуравнителя и кодекартова квадрата (pushout) в категории функциональных систем через индуктивное замыкание конгруэнции ролей с полной безаксиомной единственностью комедиатора.
+> _Caveat:_ Как явно подчёркнуто в файле, склейка происходит на ярусе Roles (сетоидный копредел), тогда как носитель элементов get_Elements S2 остаётся неизменным, а условие факторизации и кокоммутативности формулируется с точностью до ролей целевой системы T при шлюзе roles_equiv T.
+
+---
+
+## #1972 - `src/foundation/ERRCombinationCalculus.v` - score 2 (methods)
+
+**Tier-Graded Combination Calculus: Free Elements, Emergent Roles, Gated Rules**
+
+- **Topic.** Contrasts how the three E/R/R tiers combine: Elements pair unconditionally via Cartesian product, Roles form a relation-inclusion preorder and unital associative relational algebra capable of strictly exceeding prod_rel, and Constitutions form a conjunctive meet-semilattice where product-closed rules form a gated sub-semilattice excluding connexity.
+- **Role.** Synthesizes and deepens ERRRankAsymmetry.v and ERRComposition.v into a tier-by-tier algebraic comparison of system combination.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR (Constitution, TrivialConstitution, EquivalenceConstitution); ToS: foundation.ERRComposition (prod_rel, product_closed, ConnexConstitution, equiv_product_closed, connex_not_product_closed)
+- **E/R/R.** _Elements:_ Carrier pairs A * B, binary relations D -> D -> Prop, and Constitutions _Roles:_ Relation inclusion rsub, sequential relational composition rcomp with unit rid (@eq), and Constitution refinement cstronger / meet cmeet _Rules:_ Increasing constraint gradient across tiers: unconditional pairing on Elements, super-additive freedom above prod_rel on Roles, and product_closed gate on Rules _P4:_ Elementary first-order relational and predicate-meet algebra with finite boolean counterexamples/witnesses and 0 axioms
+- **Classical counterpart.** Cartesian product of sets, relation algebra (inclusion preorder and relational composition), and conjunctive meet-semilattice of predicates.
+- **Tags.** foundation, ERR, combination-calculus, relation-algebra, constitution-lattice, 0-axioms
+- **Notes.** Фактический счёт: 13 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Лемма roles_super_additive иллюстрирует строгий выход составных ролей за пределы prod_rel минимальным формальным свидетелем — тотальным отношением True на bool * bool поверх равенства eq на компонентах. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `elements_combine_free` | Lemma | Безусловное спаривание элементов любых двух типов A и B в декартово произведение A * B |
+| `rsub` | Definition | Порядок включения бинарных отношений ролей на носителе D |
+| `rsub_refl` | Lemma | Рефлексивность включения бинарных отношений rsub |
+| `rsub_trans` | Lemma | Транзитивность включения бинарных отношений rsub |
+| `rcomp` | Definition | Последовательная (реляционная) композиция двух бинарных отношений ролей через промежуточный элемент |
+| `rid` | Definition | Тождественное бинарное отношение ролей (@eq D) |
+| `rcomp_assoc` | Lemma | Поточечная ассоциативность последовательной композиции ролей rcomp |
+| `rcomp_id_l` | Lemma | Левая унитальность тождественной роли rid относительно композиции rcomp |
+| `rcomp_id_r` | Lemma | Правая унитальность тождественной роли rid относительно композиции rcomp |
+| `roles_super_additive` | Lemma | Существование составного отношения ролей на bool * bool, строго расширяющего базовое произведение prod_rel |
+| `cstronger` | Definition | Порядок уточнения конституций: C1 сильнее C2, если всякое допустимое по C1 отношение допустимо по C2 |
+| `cmeet` | Definition | Пересечение (точная нижняя грань) двух конституций как поточечная конъюнкция их условий |
+| `cmeet_refines_l` | Lemma | Пересечение конституций cmeet C1 C2 уточняет левый сомножитель C1 |
+| `cmeet_refines_r` | Lemma | Пересечение конституций cmeet C1 C2 уточняет правый сомножитель C2 |
+| `cmeet_glb` | Lemma | Свойство наибольшей нижней грани для пересечения конституций cmeet относительно порядка cstronger |
+| `trivial_top` | Lemma | Тривиальная конституция TrivialConstitution является наибольшим элементом предпорядка cstronger |
+| `cmeet_product_closed` | Lemma | Замкнутость класса комбинируемых (product_closed) конституций относительно пересечения cmeet |
+| `err_combination_calculus` | Theorem | Сводная теорема об исчислении комбинирования ярусов: свободное произведение элементов, надалдитивность и единица ролей, полурешётка и шлюз правил |
+
+**Key lemmas (deep):**
+
+- **`rcomp_assoc`** - Для любого типа D и трёх бинарных отношений R, S, T : D -> D -> Prop без аксиом доказывает поточечную эквивалентность rcomp (rcomp R S) T x z <-> rcomp R (rcomp S T) x z. _(relation-algebra, roles, associativity, 0-axioms)_
+- **`cmeet_product_closed`** - Для любых двух конституций C1, C2 из посылок product_closed C1 и product_closed C2 доказывает product_closed (cmeet C1 C2), показывая, что допустимые для произведения правила образуют нижнюю подполурешётку. _(constitution, lattice, ERR, 0-axioms)_
+- **`err_combination_calculus`** - Сводно объединяет шесть утверждений о градиенте ограничений по ярусам E/R/R, включая cmeet_glb, cmeet_product_closed и контраст product_closed EquivalenceConstitution /\ ~ product_closed ConnexConstitution из ERRComposition. _(ERR, rank-asymmetry, combination, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Единообразное алгебраическое сопоставление операций комбинирования на трёх ярусах E/R/R (декартово спаривание элементов, реляционный моноид и надалдитивность ролей, нижняя полурешётка конституций с подполурешёткой product_closed).
+> _Caveat:_ Все 13 доказательств элементарны (логика первого порядка над парами, композицией отношений и конъюнкцией предикатов); в частности, лемма roles_super_additive («эмерджентность») доказывается выбором равенства eq на сомножителях bool и тривиального тотального отношения fun _ _ => True на bool * bool.
+
+---
+
+## #1973 - `src/foundation/ERRComposition.v` - score 3 (new-framing)
+
+**E/R/R Morphisms, Category Laws, and Rule-Gated Product of Functional Systems**
+
+- **Topic.** Defines structure-preserving E/R/R morphisms between same-level FunctionalSystems as Elements-maps preserving Roles, proves categorical identity and associativity laws up to pointwise map equality, and constructs binary products for EquivalenceConstitution systems while proving ConnexConstitution is not product-closed.
+- **Role.** Core foundation composition brick ('Кирпич 2') imported across the ERR categorical, dynamical, and emergence modules to supply ERRMorphism, prod_rel, and fs_product.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR
+- **E/R/R.** _Elements:_ FunctionalSystems S1, S2 at level L, ordered pairs in D1 * D2, and concrete boolean witnesses. _Roles:_ Element maps err_map, role-preservation proofs err_pres, product relation prod_rel, and projection morphisms fs_proj1/fs_proj2. _Rules:_ Morphisms preserve Roles while Rules remain the ambient frame; binary products preserve Rules iff the Constitution is product_closed (true for equivalence, false for connex). _P4:_ Composition of Elements and Roles is uniform on finite pairs, whereas Constitution preservation is contingent on structural closure under prod_rel.
+- **Classical counterpart.** Category of setoids / relational structures (Rel-homomorphisms) and direct product of binary relations; here framed on level-indexed FunctionalSystems where Rules (Constitution) act as a global gating predicate rather than a pointwise-transported tier.
+- **Tags.** foundation, err-triad, category-theory, system-product, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed + 3 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 22 объявлений Closed under the global context. Все 11 Qed конструктивны (0 аксиом). В fs_product уровни элементов пары берутся только по первой проекции fs_element_level S1 (fst p), поэтому уровень элементов второй системы в произведении фактически забывается. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (22):**
+
+| name | kind | role |
+|---|---|---|
+| `ERRMorphism` | Record | Запись морфизма функциональных систем одного уровня: отображение элементов err_map с доказательством сохранения ролей err_pres |
+| `err_id` | Definition | Тождественный E/R/R-морфизм на функциональной системе |
+| `err_comp` | Definition | Композиция двух E/R/R-морфизмов с транзитивной склейкой сохранения ролей |
+| `err_morph_eq` | Definition | Экстенсиональное (поточечное) равенство двух морфизмов на уровне отображений элементов |
+| `err_id_left` | Lemma | Левый закон единицы для композиции E/R/R-морфизмов относительно err_morph_eq |
+| `err_id_right` | Lemma | Правый закон единицы для композиции E/R/R-морфизмов относительно err_morph_eq |
+| `err_comp_assoc` | Lemma | Ассоциативность композиции E/R/R-морфизмов относительно поточечного равенства |
+| `prod_rel` | Definition | Покомпонентное произведение двух бинарных отношений на декартовом произведении носителей |
+| `product_closed` | Definition | Предикат замкнутости конституции (Rules) относительно прямого произведения отношений prod_rel |
+| `equiv_product_closed` | Lemma | Доказательство замкнутости конституции эквивалентности EquivalenceConstitution относительно произведения отношений |
+| `trivial_product_closed` | Lemma | Доказательство тривиальной замкнутости TrivialConstitution относительно произведения отношений |
+| `ConnexConstitution` | Definition | Связная (тотальная) конституция, требующая сравнимости любых двух элементов по R x y \/ R y x |
+| `tot` | Definition | Конкретное тотальное бинарное отношение x = y \/ x = false на типе bool |
+| `tot_connex` | Lemma | Проверка выполнимости связной конституции ConnexConstitution для отношения tot на bool |
+| `connex_not_product_closed` | Lemma | Опровержение замкнутости ConnexConstitution относительно произведения на контрпримере пар (true, false) и (false, true) |
+| `fs_product` | Definition | Конструкция прямого произведения двух функциональных систем с конституцией EquivalenceConstitution |
+| `fs_product_elements` | Lemma | Вычислительное равенство носителя Elements произведения fs_product декартову произведению носителей частей |
+| `fs_product_roles` | Lemma | Вычислительное равенство отношения Roles произведения fs_product отношению prod_rel частей |
+| `fs_product_rules` | Lemma | Вычислительное равенство конституции произведения fs_product конституции EquivalenceConstitution |
+| `fs_proj1` | Definition | Первая проекция из произведения систем fs_product в первый сомножитель как E/R/R-морфизм |
+| `fs_proj2` | Definition | Вторая проекция из произведения систем fs_product во второй сомножитель как E/R/R-морфизм |
+| `err_composition_capstone` | Theorem | Итоговая конъюнкция законов левой единицы, структуры триады произведения и дихотомии замкнутости Equivalence vs Connex |
+
+**Key lemmas (deep):**
+
+- **`connex_not_product_closed`** - Безусловное конструктивное доказательство ~ product_closed ConnexConstitution: инстанцирует гипотезу замкнутости отношением tot на bool и выводит противоречие из несравнимости пар (true, false) и (false, true) в prod_rel tot tot. _(counterexample, composition-gating, 0-axioms)_
+- **`equiv_product_closed`** - Доказывает product_closed EquivalenceConstitution: при посылках рефлексивности, симметричности и транзитивности R1 на D1 и R2 на D2 выводит все три аксиомы эквивалентности для покомпонентного отношения prod_rel R1 R2 на D1 * D2. _(equivalence-relation, product-closure, 0-axioms)_
+- **`fs_product`** - Строит FunctionalSystem L над D1 * D2 с отношением prod_rel при явных посылках H1 : fs_constitution S1 = EquivalenceConstitution и H2 : fs_constitution S2 = EquivalenceConstitution, перенося уровень элементов с первой компоненты. _(system-product, constructive-definition, 0-axioms)_
+- **`err_composition_capstone`** - Сводная теорема без внешних аксиом, объединяющая левую единичность err_id, покоординатное устройство триады fs_product (при посылках H1, H2 равенства конституций EquivalenceConstitution), замкнутость эквивалентности и незамкнутость связной конституции. _(capstone, category-of-systems, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Формализует ранговую асимметрию E/R/R на уровне морфизмов и произведений: морфизмы действуют на двух нижних ярусах (Elements и Roles), тогда как ярус Rules выступает ограничивающим условием компонуемости систем (product_closed).
+> _Caveat:_ Категорные законы доказываются тривиально (reflexivity) относительно поточечного равенства err_morph_eq; сама конструкция fs_product жестко привязана к EquivalenceConstitution (а не параметризована произвольным свидетельством product_closed), а универсальное свойство произведения вынесено в отдельный модуль.
+
+---
+
+## #1974 - `src/foundation/ERRCoproduct.v` - score 2 (methods)
+
+**Categorical Coproduct of Functional Systems and Universal Copairing**
+
+- **Topic.** Constructs the disjoint-sum relation sum_rel and the coproduct FunctionalSystem fs_coproduct for EquivalenceConstitution systems, together with injection morphisms fs_inl, fs_inr, the copairing mediator fs_copair, its uniqueness, and absence of cross-summand relations.
+- **Role.** Provides the categorical dual to ERRComposition.fs_product within the foundation ERR hierarchy and serves as the separated baseline for ERRCoproductEmergence.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition
+- **E/R/R.** _Elements:_ Systems S1, S2, T at level L and disjoint-union elements in get_Elements S1 + get_Elements S2. _Roles:_ Disjoint-union relation sum_rel, injection morphisms fs_inl/fs_inr, and copairing mediator fs_copair. _Rules:_ Coproduct preserves EquivalenceConstitution via equiv_coproduct_closed, enforces unique copairing up to err_morph_eq, and forbids cross-summand role relations. _P4:_ Each element of the coproduct belongs constructively to a definite summand (inl or inr) with disjoint alternatives and zero cross-relating.
+- **Classical counterpart.** Categorical coproduct (disjoint union) in the category of setoids / binary relational structures, equipped with canonical injections inl, inr and universal copairing [g1, g2].
+- **Tags.** foundation, err-triad, coproduct, universal-property, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed + 4 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (17):**
+
+| name | kind | role |
+|---|---|---|
+| `sum_rel` | Definition | Прямая сумма бинарных отношений на дизъюнктном объединении D1 + D2 без связей между разными слагаемыми |
+| `coproduct_closed` | Definition | Предикат замкнутости конституции C относительно дизъюнктной суммы отношений sum_rel |
+| `equiv_coproduct_closed` | Lemma | Доказательство замкнутости EquivalenceConstitution относительно суммы отношений sum_rel |
+| `fs_coproduct` | Definition | Конструкция копроизведения двух функциональных систем с конституцией эквивалентности |
+| `fs_coproduct_elements` | Lemma | Равенство носителя Elements копроизведения fs_coproduct сумме типов носителей частей |
+| `fs_coproduct_roles` | Lemma | Равенство отношения Roles копроизведения fs_coproduct сумме отношений sum_rel частей |
+| `fs_coproduct_rules` | Lemma | Равенство конституции копроизведения fs_coproduct конституции EquivalenceConstitution |
+| `fs_inl` | Definition | Левое каноническое вложение первой системы в копроизведение как E/R/R-морфизм |
+| `fs_inr` | Definition | Правое каноническое вложение второй системы в копроизведение как E/R/R-морфизм |
+| `fs_copair` | Definition | Универсальный морфизм-коспаривание [g1, g2] из копроизведения S1 + S2 в целевую систему T |
+| `coproduct_inl_compute` | Lemma | Вычислительное правило редукции коспаривания fs_copair на левом вложении inl |
+| `coproduct_inr_compute` | Lemma | Вычислительное правило редукции коспаривания fs_copair на правом вложении inr |
+| `coproduct_mediator_unique` | Lemma | Единственность посредника копроизведения с точностью до поточечного равенства err_morph_eq |
+| `coproduct_cases` | Lemma | Конструктивный разбор случаев принадлежности элемента копроизведения левому или правому слагаемому |
+| `coproduct_inl_neq_inr` | Lemma | Дизъюнктность образов левого и правого вложений в носителе копроизведения |
+| `coproduct_no_cross_roles` | Lemma | Отсутствие ролевых связей между элементами разных слагаемых в копроизведении систем |
+| `err_coproduct` | Theorem | Итоговая теорема о триаде копроизведения, замкнутости эквивалентности, универсальном свойстве и разделенности частей |
+
+**Key lemmas (deep):**
+
+- **`equiv_coproduct_closed`** - Доказывает coproduct_closed EquivalenceConstitution: из аксиом эквивалентности для R1 на D1 и R2 на D2 разбором конструкторов inl/inr выводит рефлексивность, симметричность и транзитивность sum_rel R1 R2 на D1 + D2. _(coproduct-closure, equivalence-relation, 0-axioms)_
+- **`coproduct_mediator_unique`** - При посылках H1, H2 равенства конституций S1, S2 конституции EquivalenceConstitution и поточечного совпадения морфизма h с g1 на inl и с g2 на inr доказывает err_morph_eq h (fs_copair H1 H2 g1 g2) разбором суммы. _(universal-property, uniqueness, 0-axioms)_
+- **`coproduct_no_cross_roles`** - Для любых систем S1, S2 с конституцией EquivalenceConstitution и любых a : get_Elements S1, b : get_Elements S2 доказывает ~ get_Roles (fs_coproduct S1 S2 H1 H2) (inl a) (inr b) непосредственно из определения sum_rel. _(decomposition, separation, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Переносит стандартную конструкцию категорного копроизведения реляционных систем и универсального коспаривания на тип FunctionalSystem с сохранением инвариантов уровней элементов.
+> _Caveat:_ Все доказательства сводятся к элементарному разбору случаев по сумме типов D1 + D2; копроизведение fs_coproduct определено только для систем с фиксированной конституцией EquivalenceConstitution (хотя целевая система T в fs_copair произвольна).
+
+---
+
+## #1975 - `src/foundation/ERRCoproductEmergence.v` - score 2 (methods)
+
+**Sum-Reducibility vs Cross-Summand Emergence over System Coproducts**
+
+- **Topic.** Defines sum_reducible and cross_emergent relations on disjoint unions as the coproduct-side counterpart to product separability, proves fs_coproduct is sum-reducible with full-and-faithful summand embeddings, and constructs a concrete cross_system with cross-summand relations.
+- **Role.** Bridges the coproduct thread (ERRCoproduct) with the product-side entanglement/emergence thread (ERREntanglement).
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRCoproduct, foundation.ERREntanglement
+- **E/R/R.** _Elements:_ Disjoint-union carriers D1 + D2 (specifically unit + unit), binary relations, and FunctionalSystems. _Roles:_ Predicates sum_reducible and cross_emergent, faithful summand embeddings, and the witness system cross_system. _Rules:_ Coproduct systems never relate across summands (sum_reducible), whereas any cross-summand relation breaks sum-factorizability (cross_emergent), mirroring non-separability on products. _P4:_ Cross-summand coupling is witnessed finitely on the two-point sum unit + unit by comparing (inl tt) and (inr tt).
+- **Classical counterpart.** Block-diagonal (direct sum) binary relations vs relations with off-diagonal cross-block couplings on a disjoint union D1 + D2.
+- **Tags.** foundation, coproduct, emergence, separability, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 11 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (11):**
+
+| name | kind | role |
+|---|---|---|
+| `sum_reducible` | Definition | Предикат представимости отношения на D1 + D2 в виде прямой суммы sum_rel R1 R2 некоторых отношений на слагаемых |
+| `cross_emergent` | Definition | Предикат кросс-эмерджентности отношения на дизъюнктной сумме как отрицание sum_reducible |
+| `sum_rel_reducible` | Lemma | Тривиальная сводимость любой прямой суммы отношений sum_rel R1 R2 к сумме по определению |
+| `coproduct_is_reducible` | Lemma | Доказательство суммарной сводимости ролевого отношения копроизведения систем fs_coproduct |
+| `coproduct_not_cross_emergent` | Lemma | Отсутствие кросс-эмерджентности у канонического копроизведения систем fs_coproduct |
+| `inl_faithful` | Lemma | Полная и точная вложимость левого отношения R1 в sum_rel R1 R2 на конструкторе inl |
+| `inr_faithful` | Lemma | Полная и точная вложимость правого отношения R2 в sum_rel R1 R2 на конструкторе inr |
+| `full_cross_emergent` | Lemma | Кросс-эмерджентность тотального отношения True на unit + unit за счет связи между inl tt и inr tt |
+| `cross_system` | Definition | Конкретная функциональная система уровня L2 на unit + unit с тотальным отношением эквивалентности |
+| `cross_system_emergent` | Lemma | Несводимость ролей системы cross_system ни к какой прямой сумме отношений на слагаемых |
+| `err_coproduct_emergence` | Theorem | Сводная теорема, сопоставляющая сводимость копроизведения, кросс-эмерджентность cross_system и несепарабельность parity_roles |
+
+**Key lemmas (deep):**
+
+- **`full_cross_emergent`** - Безусловно доказывает cross_emergent (fun _ _ : unit + unit => True): предполагая эквивалентность с некоторым sum_rel R1 R2 на паре (inl tt, inr tt), немедленно получает False из определения sum_rel. _(emergence, disjoint-union, 0-axioms)_
+- **`coproduct_is_reducible`** - Для любых систем S1, S2 уровня L с посылками H1, H2 конституции эквивалентности доказывает sum_reducible (get_Roles (fs_coproduct S1 S2 H1 H2)), предъявляя исходные отношения get_Roles S1 и get_Roles S2. _(coproduct, reducibility, 0-axioms)_
+- **`err_coproduct_emergence`** - Сводная конъюнкция без аксиом, объединяющая sum_rel_reducible, coproduct_is_reducible, full_cross_emergent, ~ sum_reducible (get_Roles cross_system) и импортированное ~ separable parity_roles из ERREntanglement. _(capstone, sum-product-duality, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Вводит структурную параллель между несепарабельностью на произведении D1 * D2 и кросс-эмерджентностью (нарушением блочной диагональности sum_rel) на копроизведении D1 + D2.
+> _Caveat:_ Все 8 лемм доказываются в 1–3 строки прямым разворачиванием определений; двойственность между sum_reducible и separable чисто структурная (на разных носителях D1 + D2 и D1 * D2), а не выведена через функториальную двойственность.
+
+---
+
+## #1976 - `src/foundation/ERRDynamics.v` - score 2 (methods)
+
+**Discrete System Dynamics via Iterated Inside-Operators and Irreversibility**
+
+- **Topic.** Models discrete system evolution as iteration of an endomorphism InsideOperator (ERRMorphism S S), proving process step equations, additive monoid composition in time, preservation of Roles along orbits, invariance of fixed-point equilibria, and irreversibility of a state-collapsing operator.
+- **Role.** Base module of the ERRDynamics sub-hierarchy, imported by ERRDynamicsArrow, ERRDynamicsGroupBasin, ERRDynamicsConjugacy, ERRDynamicsInvariant, ERRDynamicsLyapunov, and ERRDynamicsAction.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition
+- **E/R/R.** _Elements:_ System states in get_Elements S, discrete time steps n : nat, and boolean witness system SB. _Roles:_ Endomorphism InsideOperator, iterated state map evolve, process trajectory, equilibrium fixed points, and reversible predicate. _Rules:_ Evolution iterates an inside-operator preserving Roles at every step, composes additively over nat, fixes equilibria, and loses invertibility under non-injective collapse. _P4:_ Trajectories are nat-indexed processes (nat -> get_Elements S) where each finite step is explicitly computed without assuming a completed infinite orbit.
+- **Classical counterpart.** Discrete-time autonomous dynamical system (endomorphism iteration x_{n+1} = f(x_n) on a relational structure), with fixed points as equilibria and bijection as reversibility.
+- **Tags.** foundation, dynamics, iteration, irreversibility, 0-axioms
+- **Notes.** Фактический счёт: 6 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `InsideOperator` | Definition | Тип внутреннего оператора (эндоморфизма ERRMorphism S S), задающего шаг дискретной динамики системы |
+| `iterate` | Fixpoint | Рекурсивная функция n-кратной итерации произвольного эндоотображения g : A -> A |
+| `evolve` | Definition | Состояние функциональной системы после n шагов эволюции под действием внутреннего оператора f |
+| `trajectory` | Definition | Траектория эволюции системы из начального состояния x0 как процесс nat -> get_Elements S |
+| `equilibrium` | Definition | Предикат положения равновесия как неподвижной точки отображения элементов err_map f x = x |
+| `reversible` | Definition | Предикат обратимости динамики как существования двустороннего обратного оператора в InsideOperator S |
+| `trajectory_is_process` | Lemma | Начальное условие и рекуррентное соотношение шага для траектории эволюции системы |
+| `evolve_compose` | Lemma | Полугрупповой (моноидальный) закон сложения временных шагов m + n вдоль траектории |
+| `evolution_preserves_roles` | Lemma | Сохранение ролевого отношения get_Roles S между состояниями на любом конечном шаге эволюции n |
+| `equilibrium_stays` | Lemma | Инвариантность положения равновесия на всех последующих шагах дискретной эволюции |
+| `SB` | Definition | Двухэлементная булева функциональная система уровня L2 с тривиальной конституцией и полным отношением |
+| `collapse` | Definition | Схлопывающий внутренний оператор на SB, переводящий любое булево состояние в true |
+| `collapse_irreversible` | Lemma | Необратимость схлопывающей динамики collapse ввиду неинъективности константного отображения |
+| `err_dynamics` | Theorem | Итоговая теорема, собирающая рекуррентность траектории, сложение времен, сохранение ролей, инвариантность равновесий и необратимость collapse |
+
+**Key lemmas (deep):**
+
+- **`evolution_preserves_roles`** - По индукции по числу шагов n : nat доказывает, что для любого InsideOperator S из посылки get_Roles S x y следует get_Roles S (evolve f x n) (evolve f y n) благодаря полю err_pres морфизма. _(invariance, roles-preservation, 0-axioms)_
+- **`evolve_compose`** - Для любых m, n : nat, оператора f : InsideOperator S и начальной точки x0 по индукции по m доказывает закон действия времени trajectory f x0 (m + n) = trajectory f (trajectory f x0 n) m. _(monoid-action, discrete-dynamics, 0-axioms)_
+- **`collapse_irreversible`** - Безусловно доказывает ~ reversible collapse: из предположения левой обратимости g (collapse false) = false и g (collapse true) = true получает false = true через дискриминацию булевых конструкторов. _(irreversibility, counterexample, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Задает базовый интерфейс дискретной динамики над FunctionalSystem через итерацию роле-сохраняющих эндоморфизмов, связывая процессную траекторию со структурным сохранением конституции.
+> _Caveat:_ Математическое содержание представляет собой стандартные элементарные свойства итерации эндоотображения (6 коротких индукций по nat и разбор константного отображения на bool); равновесие понимается чисто алгебраически как неподвижная точка без метрической устойчивости.
+
+---
+
+## #1977 - `src/foundation/ERRDynamicsAction.v` - score 2 (methods)
+
+**Time-Monoid Action and Point Classification by Return-Time Submonoids**
+
+- **Topic.** Frames discrete evolution as an action of the additive monoid (nat, +, 0), proves that the return times of any state form a submonoid containing 0 and closed under addition and multiples, and classifies aperiodic (shift), periodic (flip), and equilibrium (collapse) points by their return-time submonoids.
+- **Role.** Synthesis module of the ERRDynamics thread combining ERRDynamics, ERRDynamicsArrow, ERRDynamicsGroupBasin, and ERRDynamicsConjugacy.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, Lia; ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRDynamics, foundation.ERRDynamicsArrow, foundation.ERRDynamicsGroupBasin, foundation.ERRDynamicsConjugacy
+- **E/R/R.** _Elements:_ Time steps n : nat, system states in get_Elements S (specifically Z and bool witnesses), and inside-operators. _Roles:_ Monoid action evolve, point stabilizer predicate return_times, and three canonical strata (shift, flip, collapse). _Rules:_ Time acts unital-additively on states, forcing return_times f x to be a submonoid of (nat, +, 0) whose structure is invariant under conjugacy and distinguishes dynamic regimes. _P4:_ Return-time classification is formulated as pointwise arithmetic predicates over finite step counts n : nat without materializing infinite subsets.
+- **Classical counterpart.** Discrete monoid action of (N, +, 0) on a state space X and the point stabilizer (isotropy / return-time submonoid) Stab(x) = {n in N \| f^n(x) = x}.
+- **Tags.** foundation, dynamics, monoid-action, return-times, 0-axioms
+- **Notes.** Фактический счёт: 13 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Лемма action_compose имеет в точности ту же формулировку, что и evolve_add строкой выше, и доказывается прямым вызовом apply evolve_add. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `evolve_add` | Lemma | Аддитивный закон композиции шагов эволюции evolve f x (m + n) = evolve f (evolve f x n) m |
+| `action_zero` | Lemma | Закон действия нейтрального элемента моноида времени: нулевой шаг оставляет состояние на месте |
+| `action_compose` | Lemma | Закон совместимости действия эволюции со сложением в моноиде времени (nat, +, 0) |
+| `return_times` | Definition | Предикат времен возврата точки x под действием оператора f: evolve f x n = x |
+| `return_times_zero` | Lemma | Принадлежность нуля множеству времен возврата любой точки (единица подмоноида) |
+| `return_times_closed` | Lemma | Замкнутость времен возврата точки относительно сложения временных шагов |
+| `return_times_multiples` | Lemma | Принадлежность всех кратных k * p периода возврата p подмоноиду времен возврата |
+| `return_one_equilibrium` | Lemma | Критерий равновесия: возврат точки за 1 шаг влечет неподвижность equilibrium f x |
+| `equilibrium_all_return` | Lemma | Полнота подмоноида времен возврата для положения равновесия (возврат на каждом шаге n) |
+| `shift_return_only_zero` | Lemma | Тривиальность подмоноида времен возврата сдвига shift на Z: возврат возможен только при n = 0 |
+| `flip_return_even` | Lemma | Возврат булевой инволюции flip в состояние true на всех четных шагах вида k * 2 |
+| `flip_not_return_one` | Lemma | Отсутствие возврата булевой инволюции flip в состояние true за один шаг |
+| `collapse_return_all` | Lemma | Совпадение времен возврата неподвижной точки true оператора collapse со всем nat |
+| `err_dynamics_action` | Theorem | Сводная теорема о моноидальном действии времени, подмоноиде возвратов, трех модельных режимах и эквивариантности относительно сопряженности |
+
+**Key lemmas (deep):**
+
+- **`return_times_closed`** - Для любых m, n : nat из посылок return_times f x m и return_times f x n выводит return_times f x (m + n), переписывая evolve f x (m + n) через evolve_add. _(submonoid, return-times, 0-axioms)_
+- **`shift_return_only_zero`** - Для любого начального целого x0 : Z и шага n : nat из посылки return_times shift x0 n выводит n = 0, сводя случай n = S k к противоречию с апериодичностью shift_aperiodic. _(aperiodic, stabilizer, 0-axioms)_
+- **`err_dynamics_action`** - Сводная теорема без аксиом, объединяющая аксиомы действия моноида (nat, +, 0), замкнутость подмоноида return_times, разделение подмоноидов для shift, flip и collapse и сплетённость эволюции при conjugacy. _(capstone, monoid-action, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Систематизирует орбитальную классификацию дискретной динамики FunctionalSystem через стабилизатор (подмоноид времен возврата) действия аддитивного моноида времени (nat, +, 0).
+> _Caveat:_ Леммы evolve_add и action_compose буквально дублируют друг друга и ранее доказанную evolve_compose из ERRDynamics; для инволюции flip доказаны лишь включение четных чисел k * 2 и невозврат в 1, но не точное совпадение подмоноида со всеми четными числами.
+
+---
+
+## #1978 - `src/foundation/ERRDynamicsArrow.v` - score 2 (methods)
+
+**State Recurrence vs Stage Arrow and Bounded/Escaping Rational Orbits**
+
+- **Topic.** Contrasts contingent state-space reversibility and periodicity (flip vs collapse) with unconditional stage progression from L5_Arrow, and classifies rational halving and doubling trajectories into mutually exclusive RegularLimit (bounded) and SingularLimit (escaping) regimes.
+- **Role.** Connects ERRDynamics with foundation.L5_Arrow and RoleLimitSpecies, providing witness operators flip, halve, and double reused across downstream dynamics modules.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lia; ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRDynamics, foundation.L5_Arrow, RoleLimitSpecies
+- **E/R/R.** _Elements:_ Discrete stages, boolean states in SB, and rational states q : Q in SQ. _Roles:_ Periodicity predicate periodic, boolean involution flip, rational operators halve/double, and orbit regimes bounded_orbit/escaping_orbit. _Rules:_ Periodic state orbits close at multiples of the period while stages strictly advance; RegularLimit and SingularLimit orbit size regimes are constructively mutually exclusive. _P4:_ Long-run attractor vs escape behavior is expressed over finite rational stage values via RegularLimit and SingularLimit without invoking classical dichotomy.
+- **Classical counterpart.** Periodic vs contracting/expanding discrete dynamical orbits (x -> x/2 vs x -> 2x over Q) contrasted with an irreversible monotone discrete clock n -> n + 1.
+- **Tags.** foundation, dynamics, arrow-of-time, role-limit, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Переоценка в именовании и комментариях: (1) state_recurs_time_does_not заявляет единство динамики состояний и стрелы времени L5, но является простой конъюнкцией несвязанных фактов flip_period2 и arrow_never_returns; (2) bounded_orbit с тождественным весом fun q => q означает лишь ограниченность сверху exists M, x_n <= M (RegularLimit), чему удовлетворяет даже убегающая в -бесконечность последовательность. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `periodic` | Definition | Предикат периодичности точки x0 с положительным периодом p > 0 для оператора динамики f |
+| `periodic_closes` | Lemma | Замыкание периодической орбиты: возврат в начальное состояние x0 на каждом шаге кратности k * p |
+| `flip` | Definition | Обратимый внутренний оператор булева отрицания negb на двухэлементной системе SB |
+| `flip_reversible` | Lemma | Доказательство обратимости оператора flip как собственной двусторонней инволюции |
+| `flip_period2` | Lemma | Тождество возврата любого булева состояния за два шага под действием инволюции flip |
+| `flip_orbit_closes` | Lemma | Замыкание траектории flip из состояния true на всех четных шагах k * 2 |
+| `state_recurs_time_does_not` | Lemma | Конъюнкция периодического возврата состояний flip за 2 шага и неравенства arrow_forward K <> K для стрелы стадий |
+| `SQ` | Definition | Функциональная система уровня L2 с рациональным носителем Q и тривиальной конституцией |
+| `halve` | Definition | Сжимающий оператор деления на два q \|-> (1#2) * q на рациональной системе SQ |
+| `double` | Definition | Растягивающий оператор удвоения q \|-> 2 * q на рациональной системе SQ |
+| `bounded_orbit` | Definition | Предикат ограниченности орбиты сверху через RegularLimit последовательности размеров состояний |
+| `escaping_orbit` | Definition | Предикат убегания орбиты на бесконечность через SingularLimit последовательности размеров состояний |
+| `traj_halve` | Lemma | Совпадение траектории оператора halve из 1 с канонической последовательностью степеней (1/2)^n |
+| `traj_double` | Lemma | Совпадение траектории оператора double из 1 с канонической последовательностью степеней 2^n |
+| `halve_orbit_bounded` | Lemma | Принадлежность траектории половинного сжатия из 1 режиму ограниченной орбиты bounded_orbit |
+| `double_orbit_escapes` | Lemma | Принадлежность траектории удвоения из 1 режиму убегающей орбиты escaping_orbit |
+| `attractor_excludes_escape` | Lemma | Конструктивная взаимная исключительность режимов bounded_orbit и escaping_orbit для одной орбиты |
+| `err_dynamics_deepened` | Theorem | Сводная теорема о необратимости collapse, обратимости flip, двух стрелах и разделении ограниченного и убегающего режимов |
+
+**Key lemmas (deep):**
+
+- **`periodic_closes`** - При посылке periodic f x0 p (то есть 0 < p и evolve f x0 p = x0) по индукции по k : nat с использованием evolve_compose доказывает trajectory f x0 (k * p) = x0. _(periodicity, recurrence, 0-axioms)_
+- **`halve_orbit_bounded`** - Безусловно доказывает bounded_orbit halve 1 (fun q => q), переписывая траекторию через traj_halve к последовательности halfpow и применяя верхнюю оценку halfpow_regular из RoleLimitSpecies. _(role-limit, contraction, 0-axioms)_
+- **`attractor_excludes_escape`** - Для любой системы Sys, оператора f, точки x0 и функции размера size : get_Elements Sys -> Q конструктивно выводит bounded_orbit f x0 size -> ~ escaping_orbit f x0 size через regular_not_singular. _(exclusivity, role-limit, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Связывает дискретную динамику над FunctionalSystem с классификацией ролевых пределов RegularLimit / SingularLimit из RoleLimitSpecies на модельных рациональных операторах сжатия и удвоения.
+> _Caveat:_ Лемма state_recurs_time_does_not представляет собой формально несвязанную конъюнкцию двух независимых утверждений (flip_period2 и S K <> K из L5_Arrow без общей переменной времени); кроме того, bounded_orbit использует RegularLimit без модуля Qabs, что проверяет лишь ограниченность сверху (<= M), а не двустороннюю ограниченность или сходимость к аттрактору.
+
+---
+
+## #1979 - `src/foundation/ERRDynamicsConjugacy.v` - score 2 (methods)
+
+**Set-Theoretic Dynamical Conjugacy, Orbit Invariants, and Non-Conjugacy**
+
+- **Topic.** Defines bijective state-space conjugacy intertwining two InsideOperators, proves that Conjugate is an equivalence relation preserving n-step trajectories, equilibria, and periods, and proves flip and collapse are non-conjugate via fixed-point existence.
+- **Role.** Supplies dynamical equivalence and equivariance lemmas (conjugacy_evolve, collapse_has_fixed_point) used in ERRDynamicsAction.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRDynamics, foundation.ERRDynamicsArrow
+- **E/R/R.** _Elements:_ State carriers get_Elements S, get_Elements S' and mutually inverse relabeling maps phi, psi. _Roles:_ Intertwining relation conjugacy, existential equivalence Conjugate, and orbit invariants (equilibria and periods). _Rules:_ Conjugacy forms an equivalence relation across systems at level L and transports fixed points and periods, separating dynamics with distinct invariants. _P4:_ Conjugacy is witnessed constructively by an explicit forward-backward bijection pair (phi, psi) rather than classical surjectivity+injectivity.
+- **Classical counterpart.** Set-theoretic dynamical conjugacy (bijection phi : X -> Y with inverse psi such that phi o f = g o phi) and conjugacy invariants (fixed points, periodic points).
+- **Tags.** foundation, dynamics, conjugacy, invariants, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `conjugacy` | Definition | Предикат сопряженности двух операторов через взаимно обратную пару отображений состояний (phi, psi), сплетающую шаг динамики |
+| `Conjugate` | Definition | Отношение динамической сопряженности операторов как существования сплетающей биекции (phi, psi) |
+| `conjugacy_evolve` | Lemma | Сплетённость всей n-шаговой эволюции под действием сопрягающего отображения phi |
+| `conjugacy_preserves_equilibrium` | Lemma | Перенос положения равновесия оператора f в положение равновесия сопряженного оператора f' |
+| `conjugacy_preserves_period` | Lemma | Сохранение уравнения возврата за p шагов при переходе к образу точки под сопряжением phi |
+| `Conjugate_refl` | Lemma | Рефлексивность отношения динамической сопряженности Conjugate (тождественная перекодировка) |
+| `Conjugate_sym` | Lemma | Симметричность отношения динамической сопряженности за счет обращения пары биекций |
+| `Conjugate_trans` | Lemma | Транзитивность отношения динамической сопряженности за счет композиции биекций |
+| `flip_no_fixed_point` | Lemma | Отсутствие неподвижных точек (положений равновесия) у булевой инволюции flip |
+| `collapse_has_fixed_point` | Lemma | Наличие положения равновесия true у схлопывающего оператора collapse |
+| `flip_not_conjugate_collapse` | Lemma | Несопряженность операторов flip и collapse, разделяемых инвариантом существования неподвижной точки |
+| `err_dynamics_conjugacy` | Theorem | Сводная теорема об эквивалентности Conjugate, сохранении равновесий и несопряженности flip и collapse |
+
+**Key lemmas (deep):**
+
+- **`conjugacy_evolve`** - Из посылки conjugacy phi psi f f' по индукции по числу шагов n : nat доказывает тождество сплетённости траекторий phi (evolve f x n) = evolve f' (phi x) n для всех начальных состояний x. _(equivariance, conjugacy, 0-axioms)_
+- **`Conjugate_sym`** - Из посылки Conjugate f f' (наличия взаимно обратных phi, psi с phi (f x) = f' (phi x)) строит обратное сопряжение (psi, phi), алгебраически выводя psi (f' y) = f (psi y) через тождества обратимости. _(equivalence-relation, symmetry, 0-axioms)_
+- **`flip_not_conjugate_collapse`** - Безусловно доказывает ~ Conjugate flip collapse: симметризует гипотезу сопряженности, переносит неподвижную точку true оператора collapse через conjugacy_preserves_equilibrium и получает противоречие с flip_no_fixed_point. _(invariant-separation, counterexample, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Формализует теоретико-множественную сопряженность дискретных динамик над FunctionalSystem как отношение эквивалентности с конструктивным разделением систем по инварианту неподвижных точек.
+> _Caveat:_ Отображения сопряжения phi и psi заданы как обычные функции между носителями get_Elements без требования сохранения ролевых отношений get_Roles (не являются E/R/R-изоморфизмами), что прямо оговорено автором в шапке файла.
+
+---
+
+## #1980 - `src/foundation/ERRDynamicsGroupBasin.v` - score 2 (methods)
+
+**Iterated Inverses, Aperiodic Integer Shift, and Asymptotic vs Exact Arrival**
+
+- **Topic.** Proves that every n-step iterate of a reversible InsideOperator admits a left inverse, constructs the reversible aperiodic integer shift on Z, defines finite-time arrival reaches, and contrasts total 1-step arrival for collapse with never-arriving rational contraction halve from 1.
+- **Role.** Extends ERRDynamicsArrow along backward (invertibility/aperiodicity) and forward (arrival basin) axes, exporting shift and shift_aperiodic to ERRDynamicsAction.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, ZArith, Lia; ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRDynamics, foundation.ERRDynamicsArrow, RoleLimitSpecies
+- **E/R/R.** _Elements:_ Time steps n : nat and states in boolean SB, integer SZ, and rational SQ systems. _Roles:_ Iterated inverses, arrival basin predicate reaches, integer operators shift/unshift, and closed-form rational powers. _Rules:_ Reversible dynamics remain invertible at every finite power n with either periodic (flip) or aperiodic (shift) orbits, while contracting dynamics over Q never hit 0 in finite steps from nonzero starts. _P4:_ Highlights the P4 distinction between finite-time arrival (reaches, actualized at step N) and asymptotic contraction (never reaching 0 at any finite n).
+- **Classical counterpart.** Invertible discrete-time cascades (group actions of Z, periodic vs aperiodic Z-shift) and asymptotic vs finite-time basins of attraction.
+- **Tags.** foundation, dynamics, reversibility, basin-of-attraction, 0-axioms
+- **Notes.** Фактический счёт: 12 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. Два расхождения между именем/описанием и формулировкой: (1) reversible_power_invertible утверждает лишь существование левой обратной функции h (evolve f x n) = x, а не двустороннего обратимого морфизма или действия группы Z; (2) halve_one_approaches_never_arrives доказывает ~ (evolve halve 1 n == 0) и верхнюю ограниченность bounded_orbit, но не стремление последовательности к 0 по метрике. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `iterate_commute` | Lemma | Коммутирование одного шага функции h с её k-кратной итерацией: iterate h (S k) x = iterate h k (h x) |
+| `reversible_iterate_inverse` | Lemma | Обращение n-кратной итерации: если g обращает f слева за один шаг, то g^n обращает f^n слева |
+| `reversible_power_invertible` | Lemma | Существование левого обратного отображения состояний для любой n-й степени обратимого оператора |
+| `reaches` | Definition | Предикат точного попадания и удержания траектории из x0 в целевом состоянии xstar начиная с некоторого шага N |
+| `collapse_basin_total` | Lemma | Тотальность бассейна точного достижения точки true для оператора collapse за один шаг |
+| `SZ` | Definition | Функциональная система уровня L2 с целочисленным носителем Z и тривиальной конституцией |
+| `shift` | Definition | Оператор целочисленного сдвига Z.succ как внутренний оператор на системе SZ |
+| `unshift` | Definition | Обратный оператор целочисленного сдвига Z.pred как внутренний оператор на системе SZ |
+| `evolve_shift_val` | Lemma | Явная формула n-шаговой эволюции целочисленного сдвига: evolve shift x n = x + Z.of_nat n |
+| `shift_reversible` | Lemma | Доказательство обратимости целочисленного сдвига shift с помощью обратного оператора unshift |
+| `shift_aperiodic` | Lemma | Апериодичность целочисленного сдвига shift: отсутствие возврата при любом положительном числе шагов n > 0 |
+| `halfpow_pos` | Lemma | Строгая положительность рациональной степени 0 < (1/2)^n на каждом конечном шаге n |
+| `evolve_halve_val` | Lemma | Явная рациональная формула эволюции половинного сжатия: evolve halve x0 n == halfpow n * x0 |
+| `halve_arrival_only_zero` | Lemma | Достижимость нуля за конечное число шагов при половинном сжатии только из самого нуля x0 == 0 |
+| `halve_one_approaches_never_arrives` | Lemma | Конъюнкция недостижимости нуля из 1 ни за какое конечное число шагов n и ограниченности орбиты halve |
+| `err_dynamics_group_basin` | Theorem | Сводная теорема об обратимости степеней, периодичности flip, апериодичности shift, бассейне collapse и недостижимости нуля при сжатии |
+
+**Key lemmas (deep):**
+
+- **`reversible_iterate_inverse`** - Для любых f, g : InsideOperator Sys при посылке левой обратимости forall x, err_map g (err_map f x) = x по индукции по n с использованием iterate_commute доказывает iterate g n (iterate f n x) = x. _(reversibility, iteration, 0-axioms)_
+- **`halve_arrival_only_zero`** - Для любого x0 : Q и шага n : nat из посылки evolve halve x0 n == 0 выводит x0 == 0, переписывая итерацию в halfpow n * x0 и исключая halfpow n == 0 по строгой положительности halfpow_pos. _(contraction, rational-arithmetic, 0-axioms)_
+- **`shift_aperiodic`** - Для любого целого x0 : Z и шага n : nat при посылке (0 < n)%nat доказывает evolve shift x0 n <> x0, подставляя явную формулу x0 + Z.of_nat n из evolve_shift_val и решая линейное неравенство тактикой lia. _(aperiodic, integer-shift, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Демонстрирует конструктивное различие между конечным попаданием в аттрактор (reaches для collapse) и бесконечным рациональным сжатием без конечного достижения неподвижной точки (halve), а также между периодической и апериодической обратимой динамикой.
+> _Caveat:_ Название файла GroupBasin и комментарий к reversible_power_invertible говорят о групповом действии, хотя формально доказано лишь существование поточечного левого обратного отображения h без структуры Z-индексированного гомоморфизма и без сохранения ролей; в halve_one_approaches_never_arrives сходимость к 0 заменена слабым предикатом верхней ограниченности bounded_orbit.
+
+---
+
+## #1981 - `src/foundation/ERRDynamicsInvariant.v` - score 2 (methods)
+
+**Forward-Invariant Subsets, Powerset Sublattice, Reachable Orbits, and Sub-Dynamics**
+
+- **Topic.** Defines forward-invariant state predicates invariant f A, proves orbit confinement, lattice closure under top/bottom/intersection/union, singleton invariance of equilibria, characterization of the forward orbit reachable f x as the least invariant set containing x, and subtype restriction restrict.
+- **Role.** Provides the dynamical counterpart to subsystems within the ERRDynamics module family.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRDynamics
+- **E/R/R.** _Elements:_ States in get_Elements S, subset predicates A : get_Elements S -> Prop, and sigma-type elements {x \| A x}. _Roles:_ Closure predicate invariant, forward-orbit predicate reachable, and restricted subtype endomorphism restrict. _Rules:_ Forward step-invariance confines all future iterates, is closed under lattice operations, has reachable f x as least generator over x, and induces a commuting subtype map. _P4:_ Forward reachability reachable f x y is defined existentially via a finite step witness n : nat.
+- **Classical counterpart.** Forward-invariant subsets f(A) subseteq A of a discrete dynamical system, the sublattice of invariant sets, forward orbits, and restricted sub-endomorphisms.
+- **Tags.** foundation, dynamics, invariant-sets, reachability, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `invariant` | Definition | Предикат прямой инвариантности подмножества состояний A относительно шага динамики f |
+| `invariant_trajectory_stays` | Lemma | Удержание всей траектории evolve f x n внутри инвариантного подмножества при старте из A |
+| `invariant_full` | Lemma | Инвариантность всего пространства состояний (верхний элемент решетки) |
+| `invariant_empty` | Lemma | Вакуумная инвариантность пустого подмножества состояний (нижний элемент решетки) |
+| `invariant_inter` | Lemma | Замкнутость семейства инвариантных подмножеств относительно пересечения предикатов |
+| `invariant_union` | Lemma | Замкнутость семейства инвариантных подмножеств относительно объединения предикатов |
+| `equilibrium_invariant_singleton` | Lemma | Инвариантность одноэлементного подмножества {x*}, порожденного положением равновесия |
+| `reachable` | Definition | Предикат множества достижимости вперед (прямой орбиты) из начального состояния x |
+| `reachable_contains_start` | Lemma | Принадлежность начального состояния x собственному множеству достижимости за 0 шагов |
+| `reachable_invariant` | Lemma | Прямая инвариантность множества достижимости reachable f x относительно шага динамики |
+| `reachable_smallest` | Lemma | Минимальность reachable f x среди всех инвариантных подмножеств, содержащих начальную точку x |
+| `restrict` | Definition | Сужение оператора динамики f на сигма-подтип {x \| A x} инвариантного подмножества |
+| `restrict_commutes` | Lemma | Коммутирование суженной динамики restrict с забывающей проекцией proj1_sig в объемлющую систему |
+| `err_dynamics_invariant` | Theorem | Сводная теорема об удержании орбит, решеточных свойствах, минимальности прямой орбиты и сужении динамики |
+
+**Key lemmas (deep):**
+
+- **`invariant_trajectory_stays`** - Из посылок invariant f A и A x по индукции по числу шагов n : nat доказывает A (evolve f x n) для любого внутреннего оператора f : InsideOperator S. _(invariance, confinement, 0-axioms)_
+- **`reachable_smallest`** - Для любого предиката A при посылках invariant f A и A x доказывает включение forall y, reachable f x y -> A y, распаковывая конечный шаг достижимости n и применяя invariant_trajectory_stays. _(forward-orbit, least-fixed-point, 0-axioms)_
+- **`restrict_commutes`** - Для любого инвариантного подмножества A с доказательством Hinv : invariant f A и элемента xa : {x \| A x} по рефлексивности устанавливает proj1_sig (restrict f A Hinv xa) = err_map f (proj1_sig xa). _(sub-dynamics, subtype, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Переносит стандартную алгебру прямо-инвариантных подмножеств, минимальных орбит достижимости и сужений на сигма-подтипы в контекст дискретной динамики над FunctionalSystem.
+> _Caveat:_ Все доказательства представляют собой элементарные 1–3-строчные манипуляции с предикатами и индукцией по nat; сужение restrict строит лишь функцию на {x | A x}, а не полноценную подсистему FunctionalSystem (так как произвольная конституция не обязана наследоваться на подмножество).
+
+---
+
+## #1982 - `src/foundation/ERRDynamicsLyapunov.v` - score 2 (methods)
+
+**Rational-Valued Discrete Lyapunov Functions and Cycle Exclusion**
+
+- **Topic.** Defines Q-valued non-increasing Lyapunov and strictly decreasing StrictLyapunov functions for InsideOperators, proves monotone orbit descent, upper-boundedness (RegularLimit), constructive non-return of non-equilibrium points under strict descent, and instantiates on collapse.
+- **Role.** Connects ERRDynamics stability certificates to RoleLimitSpecies.RegularLimit without invoking excluded middle.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lia; ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRDynamics, RoleLimitSpecies
+- **E/R/R.** _Elements:_ System states x : get_Elements S, rational energy values V x : Q, and boolean states in SB. _Roles:_ Energy certificates Lyapunov and StrictLyapunov, indicator energy Vcol, and orbit energy sequences. _Rules:_ Non-increasing step energy forces monotone non-increasing trajectories bounded above by V(x0), while strict descent off equilibria constructively forbids positive-step state return. _P4:_ Energy along an orbit is evaluated at finite steps n : nat in Q, avoiding real-valued infima or classical convergence axioms.
+- **Classical counterpart.** Discrete-time Lyapunov and strict Lyapunov energy functions V(f(x)) <= V(x) certifying monotone energy descent and ruling out periodic cycles off equilibria.
+- **Tags.** foundation, dynamics, lyapunov-function, cycle-exclusion, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Существенная математическая тонкость: отсутствие условия 0 <= V x в Lyapunov f V и односторонность RegularLimit (только <= M) означают, что lyapunov_regular и комментарии про 'confinement to the bounded (attractor) regime' формально не исключают убегания V(f^n x) -> -infinity (например, для сдвига x - 1 с V(x) = x). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `q0_le_1` | Lemma | Вспомогательное рациональное неравенство 0 <= 1 в Q |
+| `Lyapunov` | Definition | Предикат невозрастающей рациональной функции Ляпунова V (err_map f x) <= V x |
+| `lyapunov_step` | Lemma | Невозрастание функции Ляпунова V при переходе от шага n к шагу S n вдоль орбиты |
+| `lyapunov_bounded` | Lemma | Ограниченность значений функции Ляпунова вдоль всей орбиты начальным значением V x |
+| `lyapunov_nonincreasing` | Lemma | Монотонное невозрастание функции Ляпунова V вдоль орбиты при m <= n |
+| `lyapunov_regular` | Lemma | Принадлежность последовательности значений энергии V вдоль орбиты классу RegularLimit |
+| `StrictLyapunov` | Definition | Предикат строгой функции Ляпунова со строгим убыванием V (err_map f x) < V x вне равновесий |
+| `not_equilibrium_no_return` | Lemma | Конструктивная невозможность возврата неравновесной точки за S p шагов при наличии строгой функции Ляпунова |
+| `Vcol` | Definition | Индикаторная рациональная функция энергии на bool (0 на аттракторе true, 1 на false) |
+| `collapse_lyapunov` | Lemma | Проверка условия невозрастания функции Ляпунова Vcol для оператора collapse |
+| `collapse_false_not_equilibrium` | Lemma | Доказательство того, что состояние false не является равновесием оператора collapse |
+| `collapse_strict` | Lemma | Проверка условия строгой функции Ляпунова Vcol для схлопывающего оператора collapse |
+| `collapse_false_never_returns` | Lemma | Отсутствие возврата неравновесного состояния false за любое положительное число шагов под действием collapse |
+| `err_dynamics_lyapunov` | Theorem | Сводная теорема о монотонном убывании, верхней границе RegularLimit, запрете циклов и свидетельстве collapse |
+
+**Key lemmas (deep):**
+
+- **`not_equilibrium_no_return`** - Из посылок StrictLyapunov f V и ~ equilibrium f x конструктивно доказывает forall p, evolve f x (S p) <> x: комбинирует V(f^{S p} x) <= V(f x) из lyapunov_nonincreasing со строгим шагом V(f x) < V(x) и получает противоречие с иррефлексивностью Qlt. _(lyapunov, no-cycles, 0-axioms)_
+- **`lyapunov_nonincreasing`** - При посылке Lyapunov f V и m <= n по индукции по доказательству неравенства (m <= n)%nat доказывает монотонность V (evolve f x n) <= V (evolve f x m) через транзитивность Qle_trans. _(monotonicity, energy-descent, 0-axioms)_
+- **`lyapunov_regular`** - Из посылки Lyapunov f V для любого состояния x предъявляет константу M := V x в определении RegularLimit (fun n => V (evolve f x n)), опираясь на оценку сверху lyapunov_bounded. _(role-limit, upper-bound, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Дает полностью конструктивное (без исключенного третьего и полноты R) доказательство запрета нетривиальных циклов вне положений равновесия при наличии строго убывающей рациональной функции Ляпунова.
+> _Caveat:_ Определение Lyapunov f V не требует ограниченности энергии снизу (0 <= V x), а RegularLimit требует лишь верхней оценки (<= M); поэтому lyapunov_regular сертифицирует только тривиальную оценку V(f^n x) <= V(x), которой удовлетворяет даже убегающий на бесконечность сдвиг x |-> x - 1 с V(x) = x, а не реальное удержание в области аттрактора.
+
+---
+
+## #1983 - `src/foundation/ERREmergenceMeasure.v` - score 2 (methods)
+
+**Finite Hamming-Distance Emergence Measure on Two-Bit Composite Relations**
+
+- **Topic.** Defines emergence_measure on boolean binary relations over bool * bool as the count of ordered state-pairs (out of 16) disagreeing with a baseline relation, proves zero self-distance and disagreement extraction for positive measure, and computes scores 4 (parity) < 12 (full) over componentwise equality.
+- **Role.** Standalone quantitative companion to ERREmergenceTaxonomy and ERREmergenceSystem over finite boolean carriers.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia
+- **E/R/R.** _Elements:_ The 4 states of bool * bool (allBB), all 16 ordered pairs (allpairs), and boolean relations BR. _Roles:_ Pairwise discrepancy predicate disagree, count functional emergence_measure, and model relations beq, bfull, bpar. _Rules:_ Zero measure characterizes exact agreement with the baseline, positive measure constructively witnesses a disagreeing pair, and concrete counts induce a strict ordinal comparison (4 < 12). _P4:_ Computes exact natural-number counts by finite enumeration over the 16-element list allpairs via vm_compute.
+- **Classical counterpart.** Hamming distance between adjacency matrices (truth tables) of two binary relations on a 4-element set {0,1}^2 (out of 16 ordered pairs).
+- **Tags.** foundation, emergence, hamming-distance, finite-computation, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed (0 Admitted, 0 собственных аксиом). Упоминания Qed в тексте/шапке: 9 Qed, 0 Admitted, 0 axioms; 9 Qed, 0 Admitted, 0 axioms.. По pa-all.tsv все 16 объявлений Closed under the global context. Расхождение счетчика в шапке и резюме: указано 'STATUS: 9 Qed, 0 Admitted, 0 axioms', тогда как фактически в файле ровно 8 доказательств Qed. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `allBB` | Definition | Явный список всех четырех булевых пар носителя bool * bool |
+| `allpairs` | Definition | Декартов квадрат списка allBB из всех 16 упорядоченных пар состояний |
+| `BR` | Definition | Тип разрешимых булевозначных бинарных отношений на составном носителе bool * bool |
+| `disagree` | Definition | Булев индикатор несовпадения двух отношений R и base на заданной паре состояний |
+| `emergence_measure` | Definition | Количественная мера эмерджентности как число пар из allpairs, на которых R отличается от base |
+| `beq` | Definition | Булева тень базового покоординатного равенства prod_rel eq eq на bool * bool |
+| `bfull` | Definition | Тотально истинное булево отношение на bool * bool (супераддитивный свидетель) |
+| `bpar` | Definition | Булево отношение совпадения четности XOR компонент пары (корреляция четности) |
+| `filter_all_false` | Lemma | Вспомогательная лемма о пустоте результата фильтрации списка тождественно ложным предикатом |
+| `measure_self_zero` | Lemma | Равенство нулю меры эмерджентности любого отношения относительно самого себя |
+| `measure_pos_means_disagreement` | Lemma | Конструктивное извлечение конкретной пары расхождения из условия положительности emergence_measure |
+| `measure_eq_par` | Lemma | Вычисление меры эмерджентности отношения четности bpar над базой beq, равной 4 |
+| `measure_eq_full` | Lemma | Вычисление меры эмерджентности полного отношения bfull над базой beq, равной 12 |
+| `measure_full_diag` | Lemma | Вычисление меры отклонения диагонали beq от полного отношения bfull, равной 12 |
+| `parity_less_emergent_than_full` | Lemma | Строгое порядковое неравенство мер эмерджентности: четность (4) строго менее эмерджентна, чем полное отношение (12) |
+| `err_emergence_measure` | Theorem | Сводная теорема о нулевой самомере, свидетеле расхождения и конкретных значениях 4 < 12 |
+
+**Key lemmas (deep):**
+
+- **`measure_pos_means_disagreement`** - Для любых булевых отношений base, R : BR из посылки emergence_measure base R > 0 разбором списка filter (disagree R base) allpairs извлекает пару pq из allpairs с R (fst pq) (snd pq) <> base (fst pq) (snd pq). _(witness-extraction, hamming-distance, 0-axioms)_
+- **`measure_self_zero`** - Для любого отношения base : BR безусловно доказывает emergence_measure base base = 0, сводя фильтр несовпадений к пустому списку через filter_all_false. _(metric-identity, finite-enumeration, 0-axioms)_
+- **`parity_less_emergent_than_full`** - Доказывает неравенство emergence_measure beq bpar < emergence_measure beq bfull подстановкой вычисленных через vm_compute констант 4 и 12 с последующим применением lia. _(emergence-order, computation, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Дополняет качественную таксономию эмерджентности вычислимой конечной метрикой Хэмминга между булевыми отношениями целого и базового произведения на носителе bool * bool.
+> _Caveat:_ Файл полностью автономен (не импортирует ядро ToS и ERREmergenceTaxonomy), жестко зафиксирован на носителе размера 4 (bool * bool, 16 пар) и не параметризован произвольным конечным типом с разрешимым равенством; кроме того, measure_self_zero доказывает лишь R = base -> measure = 0, но не обратную импликацию экстенсиональности.
+
+---
+
+## #1984 - `src/foundation/ERREmergenceSystem.v` - score 1 (exposition)
+
+**System-Level Emergence, Carrier Underdetermination, and Baseline Ordering**
+
+- **Topic.** Instantiates relational emergence at the FunctionalSystem level by contrasting fs_product BEq BEq (separable) with parity_system (non-separable) over bool * bool, records rsub order projections around prod_rel, and shows parity_roles is simultaneously super-additive over equality and absolutely non-separable.
+- **Role.** Lightweight system-level corollary and synthesis layer sitting directly atop ERREmergenceTaxonomy and ERREntanglement.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRCombinationCalculus, foundation.ERREntanglement, foundation.ERREmergenceTaxonomy
+- **E/R/R.** _Elements:_ Boolean carrier bool, composite carrier bool * bool, part system BEq, product system fs_product BEq BEq, and parity_system. _Roles:_ Composite system Roles compared via rsub inclusion, super_additive, sub_additive, reducible, and separable predicates. _Rules:_ Composite emergence is underdetermined by Elements alone and governed by the Roles tier, with relative (super/sub over fixed parts) and absolute (non_separable) axes remaining distinct. _P4:_ Demonstrated constructively on finite boolean systems without classical axioms or heterogeneous transport.
+- **Classical counterpart.** Comparison of composite relational structures over the same underlying Cartesian product carrier (direct product equivalence vs parity equivalence on {0,1}^2).
+- **Tags.** foundation, emergence, system-level, exposition, 0-axioms
+- **Notes.** Фактический счёт: 7 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 9 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `BEq` | Definition | Элементарная функциональная система уровня L2 на носителе bool с отношением равенства eq и конституцией эквивалентности |
+| `Hbe` | Definition | Рефлексивное свидетельство равенства конституции системы BEq конституции EquivalenceConstitution |
+| `parity_system_emergent_over_product` | Lemma | Неравенство ролевых отношений системы четности parity_system и прямого произведения fs_product BEq BEq |
+| `emergence_underdetermined` | Lemma | Сосуществование сепарабельного произведения и несепарабельной системы parity_system над одним и тем же носителем bool * bool |
+| `super_above_baseline` | Lemma | Включение базового произведения отношений prod_rel R1 R2 в супераддитивное отношение R по порядку rsub |
+| `sub_below_baseline` | Lemma | Включение субаддитивного отношения R в базовое произведение отношений prod_rel R1 R2 по порядку rsub |
+| `reducible_at_baseline` | Lemma | Двустороннее включение по порядку rsub между сводимым отношением R и базовым произведением prod_rel R1 R2 |
+| `parity_super_over_eq` | Lemma | Супераддитивность отношения четности parity_roles относительно пары отношений равенства (eq, eq) на bool |
+| `err_emergence_deepened` | Theorem | Сводная теорема об эмерджентности parity_system, недоопределенности носителем, порядке вокруг базы и совмещении двух осей |
+
+**Key lemmas (deep):**
+
+- **`parity_super_over_eq`** - Безусловно доказывает super_additive (@eq bool) (@eq bool) parity_roles: проверяет сохранение четности при покоординатном равенстве и опровергает обратное включение на паре ((false, false), (true, true)). _(super-additive, parity-witness, 0-axioms)_
+- **`parity_system_emergent_over_product`** - Доказывает get_Roles parity_system <> get_Roles (fs_product BEq BEq Hbe Hbe): переписывание равенства привело бы к противоречию между несепарабельностью parity_system_entangled и сепарабельностью prod_rel_separable. _(system-emergence, separation, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Наглядно сопоставляет относительную ось эмерджентности (супераддитивность над выбранными частями BEq) и абсолютную ось (несепарабельность ни в какое произведение) на паре конкретных систем над bool * bool.
+> _Caveat:_ Короткий файл-следствие из 7 элементарных лемм: три леммы о порядке (super_above_baseline, sub_below_baseline, reducible_at_baseline) — однострочные проекции конъюнкций и эквивалентности, а системные утверждения напрямую комбинируют готовые теоремы из ERREntanglement.
+
+---
+
+## #1985 - `src/foundation/ERREmergenceTaxonomy.v` - score 2 (methods)
+
+**Four-Stratum Relational Emergence Taxonomy Relative to Product Baselines**
+
+- **Topic.** Classifies composite binary relations R on D1 * D2 relative to prod_rel R1 R2 into reducible, super_additive, sub_additive, and non_separable strata, proves each stratum inhabited on bool * bool, and shows reducible implies separable while super- and sub-additive exclude reducibility.
+- **Role.** Defines the qualitative emergence predicates imported by ERREmergenceSystem and complemented quantitatively by ERREmergenceMeasure.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS: foundation.ERRComposition, foundation.ERRCombinationCalculus, foundation.ERREntanglement
+- **E/R/R.** _Elements:_ Component carriers D1, D2 (witnessed on bool) and binary relations on D1, D2, and D1 * D2. _Roles:_ Four taxonomic predicates (reducible, super_additive, sub_additive, non_separable) and subrelation order rsub. _Rules:_ Reducible relations lie inside the separable product image, whereas strict super-additive, strict sub-additive, and non-separable relations provably deviate from the baseline. _P4:_ Constructively inhabits and separates the four strata via concrete boolean witnesses without claiming classical exhaustiveness.
+- **Classical counterpart.** Comparison of a binary relation R on D1 * D2 with a product of marginal relations R1 x R2 via strict inclusion (super-/sub-relation) and non-factorizability.
+- **Tags.** foundation, emergence, taxonomy, relations, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `reducible` | Definition | Предикат точной сводимости отношения целого R к прямому произведению отношений частей prod_rel R1 R2 |
+| `super_additive` | Definition | Предикат строгой супераддитивности: отношение целого R строго шире произведения prod_rel R1 R2 по rsub |
+| `sub_additive` | Definition | Предикат строгой субаддитивности: отношение целого R строго уже произведения prod_rel R1 R2 по rsub |
+| `non_separable` | Definition | Предикат абсолютной несепарабельности отношения R как непредставимости ни в виде какого произведения |
+| `reducible_inhabited` | Lemma | Обитаемость сводимого класса на примере произведения булевых равенств prod_rel eq eq |
+| `super_additive_inhabited` | Lemma | Обитаемость супераддитивного класса на примере полного отношения True над парой булевых равенств |
+| `sub_additive_inhabited` | Lemma | Обитаемость субаддитивного класса на примере диагонали равенства пар над полными отношениями частей |
+| `non_separable_inhabited` | Lemma | Обитаемость несепарабельного класса на примере корреляции четности parity_roles |
+| `reducible_is_separable` | Lemma | Следствие сепарабельности составного отношения R из его сводимости reducible R1 R2 R |
+| `super_not_reducible` | Lemma | Несовместимость строгой супераддитивности отношения с его сводимостью к произведению частей |
+| `sub_not_reducible` | Lemma | Несовместимость строгой субаддитивности отношения с его сводимостью к произведению частей |
+| `err_emergence_taxonomy` | Theorem | Сводная теорема об обитаемости всех четырех классов таксономии, сепарабельности сводимых и несводимости супер- и субаддитивных отношений |
+
+**Key lemmas (deep):**
+
+- **`super_additive_inhabited`** - Безусловно доказывает super_additive (@eq bool) (@eq bool) (fun _ _ => True), проверяя тривиальное включение снизу и опровергая включение сверху на несовпадающей паре ((true, false), (false, true)). _(super-additive, witness, 0-axioms)_
+- **`sub_additive_inhabited`** - Безусловно доказывает sub_additive (fun _ _ : bool => True) (fun _ _ : bool => True) eq на bool * bool: диагональ вложена в полное произведение, но не содержит пару ((true, false), (false, true)). _(sub-additive, constraint, 0-axioms)_
+- **`super_not_reducible`** - Для любых отношений R1, R2, R из посылки super_additive R1 R2 R выводит ~ reducible R1 R2 R, извлекая прямое включение rsub R (prod_rel R1 R2) из эквивалентности reducible вопреки второй компоненте super_additive. _(taxonomy, irreducibility, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Формализует четырехчастную реляционную схему отклонений целого от произведения частей (сводимость, супераддитивность, субаддитивность и абсолютная несепарабельность) с конструктивными свидетелями каждого режима.
+> _Caveat:_ Все 8 доказательств занимают 1–5 строк элементарной пропозициональной логики и дискриминации на bool; классы таксономии не являются попарно непересекающимся разбиением (например, parity_roles одновременно супераддитивно над eq и несепарабельно, а супераддитивное полное отношение сепарабельно).
+
+---
+
+## #1986 - `src/foundation/ERREnrichedComposition.v` - score 2 (methods)
+
+**Self-Enriched Composition and Identity Morphisms for E/R/R Hom-Objects**
+
+- **Topic.** Packages composition and identity of FunctionalSystem morphisms as actual ERRMorphism arrows at level LS L using a one-point unit object fs_point and products of hom-objects fs_hom. Proves representability via global elements and pointwise left/right unit and associativity equations.
+- **Role.** Closes the enriched-category packaging over ERR2CategoryHom, ERR2Category, and ERRComposition within the foundation categorical layer.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (fs_product, err_comp, err_id, err_map, err_morph_eq, mkERRMorphism); ToS.foundation.ERR2Category (roles_equiv, Roles2, Roles2_refl, Roles2_hcomp); ToS.foundation.ERR2CategoryHom (fs_hom, fs_hom_rules, SB_roles_equiv); ToS.foundation.ERRDynamics (SB); ToS.foundation.ERRDynamicsArrow (flip)
+- **E/R/R.** _Elements:_ Pairs of morphisms in the product of hom-objects, single morphisms in fs_hom, and the single inhabitant tt of fs_point. _Roles:_ Product of pointwise 2-cell relations (prod_rel of Roles2) mapped into target Roles2 by horizontal composition. _Rules:_ EquivalenceConstitution on fs_point and on hom-objects (gated by roles_equiv on target systems). _P4:_ Composition and global elements act on concrete morphism records at finite level LS L; 2-cell coherence stays thin in Prop.
+- **Classical counterpart.** Self-enriched categories (Kelly): internal hom-objects equipped with composition and unit morphisms, restricted here to Prop-thin 2-cells and pointwise err_morph_eq laws without associator/unitor coherence diagrams.
+- **Tags.** foundation, err-category, enriched-category, hom-object, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Лемма comp_morph_assoc обещает в имени обогащённую ассоциативность морфизма comp_morph, но фактически формулирует поточечную ассоциативность базового оператора err_comp (доказываемую intro x; reflexivity). Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `fs_point` | Definition | Одноточечная терминальная система уровня LS L с полным отношением ролей True и эквивалентностной конституцией |
+| `global_elt` | Definition | Глобальный элемент hom-объекта: константный морфизм из fs_point в fs_hom S1 S2, выбирающий заданный морфизм m |
+| `global_elt_computes` | Lemma | Вычислительное равенство: применение отображения global_elt к элементу unit возвращает исходный морфизм m |
+| `global_elt_recovers_all` | Lemma | Представимость морфизмов: всякий морфизм S1 -> S2 реализуется как образ tt некоторого глобального элемента hom-объекта |
+| `id_morph` | Definition | Обогащённый тождественный морфизм 1 -> fs_hom S S, определённый как глобальный элемент для err_id S |
+| `id_morph_computes` | Lemma | Вычисление обогащённой единицы: id_morph переводит любой элемент unit в тождественный морфизм err_id S |
+| `comp_morph` | Definition | Обогащённый морфизм композиции из произведения fs_hom S2 S3 × fs_hom S1 S2 в fs_hom S1 S3, сохраняющий 2-клетки через Roles2_hcomp |
+| `comp_morph_computes` | Lemma | Вычислительное правило обогащённой композиции: пара (g, f) переводится отображением comp_morph в err_comp f g |
+| `comp_morph_left_unit` | Lemma | Закон левой единицы на уровне err_morph_eq: применение comp_morph к паре (err_id S2, f) поточечно равно f |
+| `comp_morph_right_unit` | Lemma | Закон правой единицы на уровне err_morph_eq: применение comp_morph к паре (g, err_id S1) поточечно равно g |
+| `comp_morph_assoc` | Lemma | Поточечная ассоциативность базовой композиции err_comp трёх морфизмов f, g, h относительно err_morph_eq |
+| `comp_SB_flip_flip` | Lemma | Конкретная проверка инволютивности на системе SB: обогащённая композиция (flip, flip) поточечно равна err_id SB |
+| `err_self_enriched` | Theorem | Сводная теорема самообогащения категории E/R/R: конъюнкция вычислительных правил comp_morph, id_morph, законов единиц и ассоциативности |
+
+**Key lemmas (deep):**
+
+- **`comp_morph`** - При посылках эквивалентности ролей He2 : roles_equiv S2 и He3 : roles_equiv S3 строит ERRMorphism уровня LS L из произведения fs_product (fs_hom S2 S3 He3) (fs_hom S1 S2 He2) в fs_hom S1 S3 He3, опираясь на горизонтальную композицию 2-клеток Roles2_hcomp. _(category-theory, enriched-category, hom-object, 0-axioms)_
+- **`global_elt_recovers_all`** - При посылке He : roles_equiv S2 доказывает, что для каждого морфизма m : ERRMorphism S1 S2 существует глобальный элемент ge : ERRMorphism fs_point (fs_hom S1 S2 He) с err_map ge tt = m (через рефлексивность Roles2_refl). _(representability, global-elements, 0-axioms)_
+- **`err_self_enriched`** - Сводная теорема (при посылках roles_equiv на соответствующих объектах), объединяющая вычислительные тождества для comp_morph и id_morph, левый и правый законы единицы и поточечную ассоциативность err_comp без аксиом. _(capstone, enriched-category, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратная упаковка внутренней композиции и тождественного морфизма в виде собственных морфизмов категории систем уровня LS L с опорой на горизонтальную композицию 2-клеток Roles2_hcomp.
+> _Caveat:_ Все законы обогащённой категории доказаны однострочной редукцией (reflexivity) на поточечном уровне err_map / err_morph_eq без когерентных изоморфизмов ассоциатора и униторов; лемма comp_morph_assoc формулирует ассоциативность обычного err_comp, даже не упоминая comp_morph в формулировке.
+
+---
+
+## #1987 - `src/foundation/ERREntanglement.v` - score 3 (new-framing)
+
+**Qualitative Relational Non-Separability as Non-Product FunctionalSystem**
+
+- **Topic.** Defines relational separability (factorization as componentwise prod_rel) and swap-closure on product carriers D1 * D2, proving that every separable relation is swap-closed. Constructs parity_system on bool * bool with XOR-parity Roles and proves it is a valid EquivalenceConstitution system that fails swap-closure and is therefore non-separable.
+- **Role.** Provides the qualitative bipartite non-product witness over ERRComposition, later lifted to 2x2 rational matrices in ERREntanglementMeasure and echoed in ERRLink.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (prod_rel, fs_product); Stdlib.Bool.Bool
+- **E/R/R.** _Elements:_ Composite pairs in D1 * D2 and concrete two-bit states in bool * bool at element level L1. _Roles:_ Separable product relations prod_rel R1 R2 versus the joint XOR-parity relation parity_roles, separated by swap_closed. _Rules:_ EquivalenceConstitution satisfied both by product systems and by the non-separable parity_system. _P4:_ Under identical finite carrier bool * bool and EquivalenceConstitution rules, the Roles tier remains underdetermined between separable products and global parity.
+- **Classical counterpart.** Separable vs entangled bipartite relations / categorical quantum mechanics product states (Abramsky-Coecke): reduced here to qualitative factorization of binary Prop-relations on D1 * D2 without Hilbert spaces or amplitudes.
+- **Tags.** foundation, err-category, non-separability, parity, product-systems, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Название файла ERREntanglement и лемм parity_system_entangled / err_entanglement используют квантовомеханический термин «запутанность» для элементарной неразложимости булева отношения эквивалентности xorb a b = xorb c d в прямое произведение двух отношений (автор честно фиксирует это в Honesty wall). Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `separable` | Definition | Предикат сепарабельности бинарного отношения на D1 * D2: эквивалентность покомпонентному произведению prod_rel R1 R2 |
+| `swap_closed` | Definition | Структурное свойство замкнутости относительно перекрёстной перестановки вторых компонент в парах из R |
+| `separable_swap_closed` | Lemma | Необходимый признак сепарабельности: всякое факторизуемое через prod_rel отношение удовлетворяет swap_closed |
+| `prod_rel_separable` | Lemma | Обратная импликация: всякое покомпонентное отношение prod_rel R1 R2 по определению сепарабельно |
+| `par` | Definition | Совместная чётность пары булевых значений, вычисляемая через исключающее ИЛИ xorb (fst p) (snd p) |
+| `parity_roles` | Definition | Корреляция чётности на bool * bool: два двухбитных состояния связаны тогда и только тогда, когда их par совпадают |
+| `parity_equiv` | Lemma | Доказательство того, что отношение parity_roles образует отношение эквивалентности EquivalenceConstitution |
+| `parity_not_swap_closed` | Lemma | Опровержение swap_closed для parity_roles на контрпримере пар (false,false)~(true,true) и (false,true)~(false,true) |
+| `parity_not_separable` | Lemma | Доказательство несепарабельности отношения parity_roles через контрпозицию к separable_swap_closed |
+| `parity_differs_from_product` | Lemma | Явный свидетель отличия parity_roles от канонического произведения равенств: пара (false,false) и (true,true) |
+| `parity_system` | Definition | Оформление двухбитной корреляции чётности как полноценного объекта FunctionalSystem уровня L2 |
+| `parity_system_roles` | Lemma | Проекционное тождество: ролевое отношение системы parity_system совпадает с parity_roles |
+| `parity_system_entangled` | Lemma | Утверждение о несепарабельности ролевого отношения системы parity_system (~ separable (get_Roles parity_system)) |
+| `err_entanglement` | Theorem | Сводная теорема файла: критерий swap_closed, сепарабельность prod_rel, несепарабельность и корректность конституции parity_system |
+
+**Key lemmas (deep):**
+
+- **`separable_swap_closed`** - Для произвольных типов D1, D2 и отношения R на D1 * D2 доказывает, что при посылке separable R (разложимости R p q <-> prod_rel R1 R2 p q) выполняется свойство независимой рекомбинации компонент swap_closed R. _(non-separability, categorical-product, swap-closure, 0-axioms)_
+- **`parity_not_separable`** - Без дополнительных посылок доказывает ~ separable parity_roles на bool * bool, комбинируя общую лемму separable_swap_closed с конкретным опровержением parity_not_swap_closed для XOR-чётности. _(parity, counterexample, non-separability, 0-axioms)_
+- **`err_entanglement`** - Сводная безоксиомная теорема, соединяющая импликацию separable -> swap_closed, сепарабельность prod_rel, несепарабельность parity_roles и выполнимость EquivalenceConstitution на объекте parity_system : FunctionalSystem L2. _(capstone, functional-system, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Концептуальная переформулировка несепарабельности составной системы в терминах E/R/R: свойство swap_closed выделяет категориальные произведения на уровне ролей, а двухбитная чётность даёт минимальную эквивалентностную систему вне класса произведений.
+> _Caveat:_ Несмотря на физическую терминологию («entanglement», «Bell/GHZ»), формализация чисто качественная и теоретико-множественная (отношение эквивалентности по XOR на bool * bool без гильбертовых пространств, амплитуд, вероятностей и неравенств Белла).
+
+---
+
+## #1988 - `src/foundation/ERREntanglementMeasure.v` - score 2 (methods)
+
+**Rational 2x2 Determinant as Rank-1 Factorization Test for Enriched Roles**
+
+- **Topic.** Models Q-valued binary correlation matrices QCorr := bool -> bool -> Q, defining rank-1 factorizability, the 2x2 determinant q_det, and multiplicative swap closure. Proves soundness of nonzero q_det as a non-factorizability witness, generic-pivot completeness when E false false /= 0, and evaluates q_det = -2 on the 2x2 Walsh-Hadamard matrix.
+- **Role.** Upgrades ERREntanglement from Prop-valued relations to Q-valued 2x2 correlation tables with an exact rational separator.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.QArith.QArith; ToS.foundation.ERREntanglement (separable, parity_roles, parity_not_separable)
+- **E/R/R.** _Elements:_ Binary indices in bool representing two components or settings, paired with rational entries in Q. _Roles:_ Enriched Q-valued correlation matrices QCorr, split into rank-1 factorizable products and full-rank matrices. _Rules:_ Algebraic ring/field identities over Q governing rank-1 factorization, q_swap_closed, and vanishing of q_det. _P4:_ The separability boundary q_det == 0 is exact and decidable over Q, whereas normalized extremal amplitudes (1/sqrt 2) remain outside Q as role-limits.
+- **Classical counterpart.** Rank-1 characterization of separable two-qubit states via 2x2 determinant / unnormalized Wootters concurrence: reduced here to elementary 2x2 matrices over Q (bool -> bool -> Q) without L2 normalization or quantum state constraints.
+- **Tags.** foundation, rational-matrices, determinant, non-separability, walsh-hadamard, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Небольшое расхождение внутри шапки файла: в списке результатов (строка 22) и в коде (лемма det_zero_factorizable_pivot) доказана полнота критерия при ~ E false false == 0, тогда как в текстовом абзаце Honesty wall (строки 54–55) остался старый комментарий «COMPLETENESS (det 0 => factorizable) is ... noted not proved (avoids Q-division)». Кроме того, термин «entanglement measure / concurrence» обозначает здесь обычный определитель матрицы 2x2 над Q. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `QCorr` | Definition | Тип рациональной матрицы корреляций или амплитуд размера 2x2, заданной как функция bool -> bool -> Q |
+| `factorizable` | Definition | Предикат факторизуемости (ранг <= 1) матрицы QCorr в поточечное произведение двух функций bool -> Q относительно Qeq |
+| `q_det` | Definition | Определитель матрицы 2x2 над Q: выражение E false false * E true true - E false true * E true false |
+| `q_swap_closed` | Definition | Мультипликативное тождество перестановки индексов E x y * E x' y' == E x' y * E x y' над Q |
+| `factorizable_swap` | Lemma | Всякая факторизуемая матрица QCorr удовлетворяет мультипликативному тождеству перестановки q_swap_closed |
+| `factorizable_det_zero` | Lemma | Всякая факторизуемая матрица QCorr имеет нулевой рациональный определитель q_det E == 0 |
+| `det_nonzero_not_factorizable` | Lemma | Корректность детектора: при ненулевом определителе ~ q_det E == 0 матрица E не факторизуема |
+| `det_zero_factorizable_pivot` | Lemma | Полнота детектора при ненулевом ведущем элементе: из ~ E false false == 0 и q_det E == 0 следует factorizable E |
+| `ent` | Definition | Конкретная матрица Уолша—Адамара [[1, 1], [1, -1]] над Q как знаковый аналог чётности |
+| `ent_det` | Lemma | Точное вычисление определителя матрицы Уолша—Адамара ent: q_det ent == -2 |
+| `ent_not_factorizable` | Lemma | Доказательство нефакторизуемости матрицы ent вследствие ненулевого определителя -2 |
+| `ent_not_swap_closed` | Lemma | Опровержение мультипликативного тождества q_swap_closed для матрицы ent на наборе (false, false, true, true) |
+| `err_entanglement_measure` | Theorem | Сводная теорема: свойства q_det, полнота при ненулевом пивоте, оценка матрицы ent и связь с ~ separable parity_roles |
+
+**Key lemmas (deep):**
+
+- **`det_zero_factorizable_pivot`** - Для произвольной матрицы E : QCorr при посылках ненулевого ведущего элемента ~ E false false == 0 и нулевого определителя q_det E == 0 явно строит множители f, g : bool -> Q через деление в Q и доказывает factorizable E тактикой field. _(linear-algebra, determinant, rank-one, rational-arithmetic, 0-axioms)_
+- **`det_nonzero_not_factorizable`** - Для матрицы E : QCorr при посылке ~ q_det E == 0 доказывает ~ factorizable E контрпозицией к лемме factorizable_det_zero (которая сводится к кольцевому тождеству над Q). _(soundness, non-separability, determinant, 0-axioms)_
+- **`err_entanglement_measure`** - Сводная теорема без аксиом, объединяющая корректность и пивотную полноту критерия q_det == 0 для QCorr, вычисление q_det ent == -2, нефакторизуемость ent и качественную несепарабельность parity_roles из ERREntanglement. _(capstone, two-tier-bridge, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Чистая конструктивная реализация над Q критерия ранга <= 1 через определитель 2x2 (включая полноту при ненулевом ведущем элементе и проверку на матрице Адамара) как количественного спутника ERREntanglement.
+> _Caveat:_ Математическое содержание представляет собой элементарную алгебру матриц 2x2 над полем рациональных чисел Q без привязки к записи FunctionalSystem (Core_ERR даже не импортируется напрямую), без нормировки квантовых состояний и без вырожденного случая E false false == 0 в теореме полноты.
+
+---
+
+## #1989 - `src/foundation/ERREqualizer.v` - score 2 (methods)
+
+**Equalizers, Pullback Squares, and Finite Limits in the E/R/R Category**
+
+- **Topic.** Constructs the equalizer fs_equalizer of parallel morphisms f, g : S1 -> S2 (for S1 with EquivalenceConstitution) as the restriction subsystem on {x | err_map f x = err_map g x}, proving equalization, cone factorization, and projection-level uniqueness. Builds fs_pullback from fs_product and fs_equalizer and proves commutation of the pullback square.
+- **Role.** Completes the finite-limit infrastructure of FunctionalSystem alongside ERRTerminalInitial and ERRComposition, feeding ERRGrandTour.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (fs_product, fs_proj1, fs_proj2, fs_product_rules, err_comp, err_map, err_morph_eq, mkERRMorphism, err_pres); ToS.foundation.ERRTierIIResidue (fs_subsystem, fs_incl, equiv_restriction_stable); ToS.foundation.ERRQuotient (SDisc); ToS.foundation.ERRFirstIso (fconst)
+- **E/R/R.** _Elements:_ Sigma-type agreement locus {x : get_Elements S1 \| err_map f x = err_map g x} for equalizers and fibered pairs for pullbacks. _Roles:_ Restriction of S1 Roles (or product Roles) to the agreement sub-carrier, preserved by inclusion and mediators. _Rules:_ Restriction-stable EquivalenceConstitution inherited from the ambient domain system via equiv_restriction_stable. _P4:_ Carving the agreement sub-locus is an Element-side finitization step; only proof equality inside sig hits the intensional UIP boundary.
+- **Classical counterpart.** Equalizers and pullbacks in finitely complete categories (Mac Lane): constructed as sigma-type subsystems on the agreement locus, yielding subobject uniqueness 0-axiom while full mediator equality hits intensional UIP.
+- **Tags.** foundation, err-category, equalizer, pullback, finite-limits, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. Полная единственность медиатора в самом сигма-типе fs_equalizer требует UIP на носителе S2 и потому честно ослаблена до равенства первых проекций eq_mediator_unique_in_S1. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `fs_equalizer` | Definition | Уравнитель параллельных морфизмов f, g : S1 -> S2 как подсистема S1 на множестве совпадения {x \| f x = g x} |
+| `fs_equalizer_carrier` | Lemma | Тождество носителя уравнителя fs_equalizer с сигма-типом {x : get_Elements S1 \| err_map f x = err_map g x} |
+| `eq_incl` | Definition | Уравнивающий морфизм включения подсистемы совпадения fs_equalizer обратно в систему S1 |
+| `eq_incl_equalizes` | Lemma | Основное тождество уравнителя: композиция включения eq_incl с f поточечно равна композиции с g |
+| `eq_mediator` | Definition | Универсальный медиатор T -> fs_equalizer для любого морфизма h : T -> S1, уравнивающего f и g |
+| `eq_mediator_factors` | Lemma | Факторизация конуса: композиция медиатора eq_mediator и включения eq_incl поточечно совпадает с h |
+| `eq_mediator_unique_in_S1` | Lemma | Единственность медиатора как подобъекта: первая проекция образа любого факторизующего морфизма u совпадает с err_map h |
+| `pb_prod` | Definition | Вспомогательное бинарное произведение систем A и B с эквивалентностными конституциями для построения расслоённого произведения |
+| `pb_m1` | Definition | Первая составная стрелка расслоённого произведения: проекция fs_proj1 с последующим применением морфизма f : A -> C |
+| `pb_m2` | Definition | Вторая составная стрелка расслоённого произведения: проекция fs_proj2 с последующим применением морфизма g : B -> C |
+| `fs_pullback` | Definition | Расслоённое произведение (pullback) морфизмов f и g над C, определённое как уравнитель стрелок pb_m1 и pb_m2 на A × B |
+| `pb_incl` | Definition | Канонический морфизм включения расслоённого произведения fs_pullback в прямое произведение A × B |
+| `fs_pullback_commutes` | Lemma | Коммутативность квадрата расслоённого произведения: пути через pb_m1 и pb_m2 совпадают с точностью до err_morph_eq |
+| `eq_agree_true` | Lemma | Конкретная проверка на SDisc: элемент true принадлежит множеству совпадения err_id SDisc и константы fconst |
+| `eq_agree_false` | Lemma | Конкретная проверка на SDisc: элемент false не принадлежит множеству совпадения err_id SDisc и fconst |
+| `err_equalizer` | Theorem | Сводная теорема об уравнителях в категории E/R/R: уравнивание, существование медиатора и его единственность в S1 |
+
+**Key lemmas (deep):**
+
+- **`eq_mediator_factors`** - При посылке H1 : fs_constitution S1 = EquivalenceConstitution и условии уравнивания Heq : err_morph_eq (err_comp h f) (err_comp h g) доказывает, что построенный морфизм eq_mediator факторизует h через eq_incl с точностью до err_morph_eq. _(equalizer, universal-property, category-theory, 0-axioms)_
+- **`eq_mediator_unique_in_S1`** - При посылке H1 : fs_constitution S1 = EquivalenceConstitution и факторизации Hu : err_morph_eq (err_comp u (eq_incl H1 f g)) h доказывает единственность первой проекции proj1_sig (err_map u t) = err_map h t без аксиомы иррелевантности доказательств. _(subobject-uniqueness, uip-boundary, 0-axioms)_
+- **`fs_pullback_commutes`** - При эквивалентностных конституциях HA и HB систем A и B доказывает коммутативность квадрата расслоённого произведения fs_pullback над C как прямое следствие леммы eq_incl_equalizes для pb_m1 и pb_m2. _(pullback, finite-limits, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Безоксиомное построение уравнителей и расслоённых произведений в категории FunctionalSystem через ограничение эквивалентностной конституции на сигма-носитель совпадения с аккуратной фиксацией границы UIP.
+> _Caveat:_ Конструкция требует эквивалентностной конституции источника (H1 : fs_constitution S1 = EquivalenceConstitution); единственность медиатора доказана только для проекции в S1 (proj1_sig), а для fs_pullback проверена лишь коммутативность квадрата без отдельного вывода универсального свойства расслоённого произведения.
+
+---
+
+## #1990 - `src/foundation/ERRFiniteQuotient.v` - score 2 (methods)
+
+**Carrier-Merging First Isomorphism Bijection via Canonical Representatives**
+
+- **Topic.** Defines a canonical-representative structure CanonRepr (decidable carrier equality plus sound and kernel-complete representative map) for an ERRMorphism f, constructing the merged subtype Qfin := {x | cr_repr x = x}. Uses UIP_dec to prove extensional subtype equality and establishes factorization, surjectivity of qfin, injectivity of medfin, and surjectivity onto the image of f.
+- **Role.** Complements ERRFirstIso by showing how carrier-merge and proof-irrelevance obstacles vanish 0-axiom on decidable carriers with canonical representatives.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (ERRMorphism, err_map); ToS.foundation.ERRQuotient (SDisc); ToS.foundation.ERRFirstIso (fconst); Stdlib.Logic.Eqdep_dec; Stdlib.Bool.Bool
+- **E/R/R.** _Elements:_ Actual canonical representative elements inside get_Elements S carved into the merged subtype Qfin. _Roles:_ Kernel equivalence err_map f x = err_map f y collapsed onto unique fixed points of cr_repr. _Rules:_ Soundness (f(repr x) = f x), completeness (f x = f y -> repr x = repr y), and decidable equality feeding UIP_dec. _P4:_ On the finite/decidable side of H1, a quotient class is replaced by an actual selected representative element rather than an completed equivalence-class object.
+- **Classical counterpart.** First Isomorphism Theorem S/ker f ≅ im f via canonical representatives in constructive algebra (Bridges-Richman / ssreflect finType quotients): uses a CanonRepr record and Hedberg UIP_dec to merge carriers into a sigma subtype without quotient axioms.
+- **Tags.** foundation, quotient, canonical-representatives, uip-dec, first-isomorphism, 0-axioms
+- **Notes.** Фактический счёт: 7 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Заголовок обещает «FULL first isomorphism theorem S/ker f ≅ im f», однако теорема err_finite_first_iso формулирует биекцию на уровне теоретико-типовых носителей (Qfin и err_map f), не наделяя Qfin и образ структурой FunctionalSystem и не выводя SystemIso. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `CanonRepr` | Record | Запись канонических представителей для морфизма f: разрешимое равенство носителя и корректно-полная функция выбора cr_repr |
+| `cr_idem` | Definition | Идемпотентность выбора канонического представителя cr_repr (cr_repr x) = cr_repr x, выводимая из cr_sound и cr_complete |
+| `Qfin` | Definition | Склеенный фактор-носитель {x : get_Elements S \| cr_repr CR x = x}, состоящий из неподвижных канонических представителей |
+| `Qfin_eq` | Lemma | Лемма о равенстве элементов подтипа Qfin по первой проекции, доказываемая без аксиом через теорему Хедберга UIP_dec |
+| `qfin` | Definition | Фактор-отображение склейки носителя get_Elements S -> Qfin, переводящее x в его канонический представитель с доказательством cr_idem |
+| `medfin` | Definition | Индуцированное отображение-медиатор Qfin -> get_Elements T, вычисляющее err_map f на выбранном представителе |
+| `medfin_factor` | Lemma | Факторизация морфизма на уровне носителей: err_map f x совпадает с композицией medfin CR (qfin CR x) |
+| `qfin_surjective` | Lemma | Сюръективность фактор-отображения qfin на склеенный подтип канонических представителей Qfin |
+| `medfin_injective` | Lemma | Инъективность медиатора medfin на склеенном носителе Qfin — ключевой шаг изоморфизма с образом |
+| `medfin_onto_image` | Lemma | Полнота медиатора относительно образа: всякое значение err_map f x достигается на некотором элементе из Qfin |
+| `fconst_repr` | Definition | Конкретный экземпляр CanonRepr для константного морфизма fconst на булевой системе SDisc с представителем true |
+| `fconst_carrier_merged` | Lemma | Демонстрация реальной склейки носителя: в bool два различных элемента, но фактор-носитель Qfin fconst_repr одноэлементен |
+| `err_finite_first_iso` | Theorem | Сводная теорема о первой теореме об изоморфизме на уровне носителей при наличии структуры CanonRepr |
+
+**Key lemmas (deep):**
+
+- **`Qfin_eq`** - При наличии структуры CR : CanonRepr S T f (содержащей разрешимое равенство cr_dec на get_Elements S) доказывает proj1_sig q1 = proj1_sig q2 -> q1 = q2 в подтипе Qfin CR с помощью стандартной теоремы UIP_dec без аксиомы Proof Irrelevance. _(uip-dec, hedberg, subtype-equality, 0-axioms)_
+- **`medfin_injective`** - При наличии CR : CanonRepr S T f доказывает инъективность медиатора medfin CR q1 = medfin CR q2 -> q1 = q2, используя полноту представителя cr_complete, неподвижность q1, q2 и лемму Qfin_eq. _(first-isomorphism-theorem, injectivity, canonical-representative, 0-axioms)_
+- **`err_finite_first_iso`** - Для любого морфизма f : ERRMorphism S T со структурой CR : CanonRepr S T f объединяет факторизацию err_map f = medfin ∘ qfin, сюръективность qfin, инъективность medfin и покрытие образа err_map f. _(capstone, first-isomorphism-theorem, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конструктивный обход аксиом фактор-типов и Proof Irrelevance с помощью записи канонических представителей CanonRepr и теоремы Хедберга UIP_dec, дающий инъективный медиатор на склеенном подтипе Qfin.
+> _Caveat:_ Изоморфизм S/ker f ≅ im f построен только на уровне голых типов-носителей и функций (Qfin, qfin, medfin не упакованы в объекты FunctionalSystem и морфизмы ERRMorphism / SystemIso), а существование CanonRepr для конечных разрешимых систем постулируется как входной параметр записи (построено явно только для константы на bool).
+
+---
+
+## #1991 - `src/foundation/ERRFirstIso.v` - score 3 (new-framing)
+
+**Exact Obstacles and Surviving Fragment of First Isomorphism in E/R/R**
+
+- **Topic.** Defines the equality kernel and the roles_collapsing condition for ERRMorphism, proving that kernel f is a congruence iff f is roles_collapsing. Proves the surviving 0-axiom factorization through the Roles-coarsening quotient and shows that mediator injectivity is equivalent to carrier injectivity of f, witnessed by the counterexample fconst on SDisc.
+- **Role.** Pinpoints the exact boundary between intensional Roles-coarsening quotients (ERRQuotient/ERRIso) and carrier-merging quotients (ERRFiniteQuotient), while exporting SDisc_equiv and fconst to downstream files.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (ERRMorphism, mkERRMorphism, err_map, err_comp, err_morph_eq); ToS.foundation.ERRQuotient (congruence, fs_quotient, fs_quot, fs_quot_mediator, fs_quot_surjective, surjective, SDisc); ToS.foundation.ERRIso (injective_map)
+- **E/R/R.** _Elements:_ Carrier elements of S and T, and the two-element discrete boolean carrier of SDisc. _Roles:_ Source get_Roles S versus equality kernel (err_map f x = err_map f y) and the coarsened quotient Roles. _Rules:_ Congruence condition requiring kernel f to contain get_Roles S, alongside EquivalenceConstitution on target T. _P4:_ Distinguishes Roles-coarsening (re-identifying roles on an unchanged carrier) from carrier-merging (selecting canonical elements in ERRFiniteQuotient).
+- **Classical counterpart.** Algebraic First Isomorphism Theorem (Noether): in a category where quotients coarsen Roles rather than merging carrier elements, kernel congruence requires Roles-collapsing maps and the mediator fails injectivity unless the map was already carrier-injective.
+- **Tags.** foundation, err-category, first-isomorphism, kernel-congruence, quotient, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Отличный пример самокритичной формализации: вместо имитации изоморфизма через сетоидное переименование явно доказана лемма mediator_inj_iff_f_inj и построен контрпример fconst_factors_but_not_iso. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (17):**
+
+| name | kind | role |
+|---|---|---|
+| `kernel` | Definition | Ядерная пара морфизма f на носителе источника: отношение равенства образов err_map f x = err_map f y |
+| `roles_collapsing` | Definition | Условие схлопывания ролей морфизмом f: любые связанные отношением get_Roles S элементы переходят в равные элементы |
+| `kernel_equiv` | Lemma | Ядро kernel f любого морфизма всегда удовлетворяет аксиомам эквивалентности EquivalenceConstitution |
+| `kernel_congruence_iff_roles_collapsing` | Lemma | Точная характеризация препятствия (c): ядро kernel f является конгруэнцией системы S тогда и только тогда, когда f схлопывает роли |
+| `kernel_cong` | Definition | Упаковка доказательства конгруэнтности ядра kernel f для морфизма со свойством roles_collapsing |
+| `roles_refl_of_equiv` | Lemma | Вспомогательная лемма о рефлексивности отношения ролей любой системы с конституцией EquivalenceConstitution |
+| `first_iso_quotient` | Definition | Фактор-система S по ядру морфизма f (через укрупнение ролей fs_quotient без склейки носителя) |
+| `first_iso_mediator` | Definition | Индуцированный морфизм-медиатор из ядерной фактор-системы first_iso_quotient в эквивалентностную цель T |
+| `first_iso_factor` | Lemma | Фрагмент первой теоремы об изоморфизме: схлопывающий роли морфизм f факторизуется через ядерную фактор-проекцию и медиатор |
+| `first_iso_epi` | Lemma | Сюръективность ядерного фактор-морфизма fs_quot на уровне базовых отображений носителей |
+| `mediator_inj_iff_f_inj` | Lemma | Точная локализация остатка (a): медиатор инъективен на носителе тогда и только тогда, когда исходный морфизм f уже инъективен |
+| `SDisc_equiv` | Definition | Доказательство того, что дискретная булева система SDisc имеет конституцию EquivalenceConstitution |
+| `fconst` | Definition | Константный морфизм SDisc -> SDisc, переводящий оба элемента bool в true |
+| `fconst_collapsing` | Lemma | Доказательство того, что константный морфизм fconst удовлетворяет условию roles_collapsing |
+| `fconst_not_injective` | Lemma | Опровержение инъективности константного отображения fconst на двухэлементном носителе bool |
+| `fconst_factors_but_not_iso` | Lemma | Конкретный контрпример остатка (a): fconst факторизуется через ядерный фактор, но его медиатор не инъективен |
+| `err_first_iso` | Theorem | Сводная теорема: эквивалентность ядра, критерий конгруэнтности, факторизация и эквивалентность инъективности медиатора и f |
+
+**Key lemmas (deep):**
+
+- **`kernel_congruence_iff_roles_collapsing`** - Для произвольного морфизма f : ERRMorphism S T доказывает эквивалентность congruence S (kernel f) <-> roles_collapsing f, фиксируя, почему в категории морфизмов, сохраняющих роли (а не переводящих их в равенство), ядро по равенству не обязано быть конгруэнцией. _(kernel, congruence, first-isomorphism, 0-axioms)_
+- **`mediator_inj_iff_f_inj`** - При посылках Hrc : roles_collapsing f и HT : fs_constitution T = EquivalenceConstitution доказывает injective_map (err_map (first_iso_mediator f Hrc HT)) <-> injective_map (err_map f), показывая, что укрупнение ролей без склейки носителя не делает медиатор инъективным. _(first-isomorphism, limitation-analysis, carrier-injectivity, 0-axioms)_
+- **`fconst_factors_but_not_iso`** - На конкретном морфизме fconst : ERRMorphism SDisc SDisc без дополнительных посылок доказывает одновременную выполнимость факторизации через first_iso_quotient и неинъективности медиатора. _(counterexample, witness, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Честная структурная диагностика первой теоремы об изоморфизме в категории FunctionalSystem: разделение препятствия конгруэнтности ядра (решаемого условием roles_collapsing) и препятствия склейки носителя (доказательство того, что без склейки медиатор инъективен лишь для уже инъективных f).
+> _Caveat:_ Поскольку fs_quotient оставляет носитель и базовое отображение неизменными (тождественными по определению), доказательства факторизации и эквивалентности инъективностей технически элементарны; основная ценность файла — точная архитектурная демаркация.
+
+---
+
+## #1992 - `src/foundation/ERRGrandTour.v` - score 1 (exposition)
+
+**Worked Grand Tour of the Discrete Two-Element System Across E/R/R Core**
+
+- **Topic.** Instantiates every layer of the foundation E/R/R apparatus on the discrete boolean system SDisc and its constant endomorphism fconst: object triad, equilibrium true, 2-cell rigidity, equalizer vs coequalizer duality, image {true}, and non-completion of the level tower.
+- **Role.** Serves as an integrative demonstration/capstone script importing ten foundation ERR modules without introducing new abstract definitions.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (err_id, err_map, err_morph_eq); ToS.foundation.ERRDynamics (equilibrium); ToS.foundation.ERR2Category (Roles2, Roles2_on_discrete_iff_eq); ToS.foundation.ERREqualizer (fs_equalizer); ToS.foundation.ERRCoequalizer (fs_coequalizer, gc_gen); ToS.foundation.ERRImageFactorization (im_pred, image_fconst_true, image_fconst_not_false); ToS.foundation.ERRActualization (fs_lift); ToS.foundation.ERRLevelTower (lvl_iter, no_completed_tower); ToS.foundation.ERRQuotient (SDisc); ToS.foundation.ERRFirstIso (fconst, SDisc_equiv)
+- **E/R/R.** _Elements:_ The two-element boolean carrier of SDisc and the carved agreement subtype {x : bool \| x = true}. _Roles:_ Discrete equality @eq bool on SDisc contrasted with merged false ~ true in fs_coequalizer and rigid Roles2. _Rules:_ EquivalenceConstitution on SDisc and its derived equalizer, coequalizer, image, and lifted systems. _P4:_ Exhibits in miniature the Element-carving equalizer versus Roles-merging coequalizer and the unbounded level tower over L2.
+- **Classical counterpart.** Worked toy example / running boolean two-point space in category theory textbooks: instantiates triads, fixed points, 2-cells, limits/colimits, images, and universe/level towers on a discrete two-element object.
+- **Tags.** foundation, exposition, worked-example, sdisc, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 9 объявлений Closed under the global context. Образцовая экспозиционная карточка (уровень 1): полезна как интеграционный тест совместимости десяти модулей серии ERR*. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `tour_triad` | Lemma | Проверка триады дискретной системы SDisc: носитель bool, роли @eq bool и конституция EquivalenceConstitution |
+| `tour_equilibrium` | Lemma | Проверка того, что элемент true является неподвижной точкой равновесия для оператора fconst на SDisc |
+| `tour_2cell_rigid` | Lemma | Жёсткость 2-клеток на дискретной цели SDisc: отсутствие 2-клетки Roles2 между err_id SDisc и fconst |
+| `tour_equalizer_carrier` | Lemma | Вычисление носителя уравнителя пары (err_id SDisc, fconst) как подтипа совпадения на bool |
+| `tour_coequalizer_merges` | Lemma | Двойственное склеивание на уровне ролей: коуравнитель пары (err_id SDisc, fconst) связывает false и true |
+| `tour_image` | Lemma | Точное описание предиката образа fconst на SDisc: true входит в образ, а false не входит |
+| `tour_lift_carrier` | Lemma | Сохранение булева носителя системы SDisc при подъёме уровня функтором fs_lift |
+| `tour_tower_no_completion` | Lemma | Специализация теоремы о незавершаемости башни уровней lvl_iter над базовым уровнем L2 системы SDisc |
+| `err_grand_tour` | Theorem | Сводная демонстрационная теорема, объединяющая все восемь проверок поведения системы SDisc в ядре E/R/R |
+
+**Key lemmas (deep):**
+
+- **`tour_2cell_rigid`** - Без дополнительных посылок доказывает ~ Roles2 (err_id SDisc) fconst, сводя 2-клетку на дискретной системе SDisc к поточечному равенству через Roles2_on_discrete_iff_eq и различая образы на false. _(2-category, discrete-system, example, 0-axioms)_
+- **`err_grand_tour`** - Сводная демонстрационная теорема для SDisc и fconst, собирающая в одну конъюнкцию триаду объекта, равновесие true, отсутствие 2-клетки, дуальность уравнителя и коуравнителя, образ и незавершаемость башни уровней над L2. _(capstone, exposition, worked-example, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Наглядная сквозная демонстрация всех построенных конструкций ядра foundation.ERR* на одной минимальной двухэлементной системе SDisc.
+> _Caveat:_ Чисто экспозиционный файл: как прямо указано автором в шапке, ни одно утверждение не вводит новой общей теории и каждое в одну строку специализирует уже доказанные леммы из импортируемых модулей.
+
+---
+
+## #1993 - `src/foundation/ERRHilbertProcess.v` - score 1 (exposition)
+
+**Arithmetic Skeleton of Unbounded Dimension Stages vs Finite Completion**
+
+- **Topic.** Defines the stage-dimension function hdim (N : nat) := N and the boundedness predicate completed_as_object, proving by elementary arithmetic that every stage has a natural dimension while no single natural number bounds all stages.
+- **Role.** Standalone philosophical-demarcation note in foundation (importing only PeanoNat and Lia) intended as a conceptual comment on HilbertAsProcess and QObservable.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.Arith.PeanoNat; Stdlib.micromega.Lia
+- **E/R/R.** _Elements:_ Natural numbers N representing finite stage dimensions hdim N := N. _Roles:_ Strict growth B < hdim N across stages versus the refuted uniform upper bound hdim N <= D. _Rules:_ Peano arithmetic order laws on nat deciding stage boundedness. _P4:_ Frames infinite dimensionality as an non-terminating sequence of finite stages rather than a completed object, though encoded solely via nat.
+- **Classical counterpart.** Inductive direct limit of finite-dimensional spaces Q^N vs completed infinite-dimensional Hilbert space l^2: reduced here to the elementary arithmetic fact that the identity sequence hdim N = N on nat has no finite upper bound.
+- **Tags.** foundation, exposition, p4-philosophy, nat-skeleton, overclaim, 0-axioms
+- **Notes.** Фактический счёт: 5 Qed (0 Admitted, 0 собственных аксиом). Упоминания Qed в тексте/шапке: 10 Qed, 0 axioms);; 5 Qed, 0 Admitted, 0 axioms; 5 Qed, 0 Admitted, 0 axioms.. По pa-all.tsv все 7 объявлений Closed under the global context. Явный overclaim в названиях файла и теорем (ERRHilbertProcess, completion_demands_actualization, err_hilbert_is_process): формальное содержание исчерпывается тождественной функцией hdim N := N на nat, тривиальностью exists d, N = d и тем, что у nat нет наибольшего элемента. В шапке также упоминается «10 Qed, 0 axioms» при цитировании внешнего файла HilbertAsProcess.v, тогда как собственный статус файла — 5 Qed. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `hdim` | Definition | Функция размерности этапа N процесса Гильберта, тождественно заданная на nat как hdim N := N |
+| `stage_is_finite` | Lemma | Тривиальная проверка конечности этапа: для каждого N : nat существует d : nat такое, что hdim N = d |
+| `dimension_unbounded` | Lemma | Неограниченность размерности: для любой границы B : nat существует этап N (а именно S B), где B < hdim N |
+| `completed_as_object` | Definition | Предикат конечной завершённости процесса размерностей: существование единой верхней границы D для всех hdim N |
+| `no_finite_completion` | Lemma | Опровержение completed_as_object: не существует натурального числа D, ограничивающего сверху все N |
+| `completion_demands_actualization` | Theorem | Конъюнкция конечности каждого этапа stage_is_finite и отсутствия конечной верхней границы no_finite_completion |
+| `err_hilbert_is_process` | Theorem | Сводная теорема файла: конъюнкция конечности этапов, неограниченного роста hdim и отсутствия верхней границы в nat |
+
+**Key lemmas (deep):**
+
+- **`no_finite_completion`** - Без дополнительных посылок доказывает ~ completed_as_object (то есть ~ exists D : nat, forall N : nat, N <= D), подставляя N := S D и решая линейное противоречие тактикой lia. _(peano-arithmetic, p4-demarcation, 0-axioms)_
+- **`err_hilbert_is_process`** - Без дополнительных посылок объединяет три элементарных свойства тождественной функции hdim N := N на nat: существование значения на каждом N, превышение любого порога B и отсутствие глобальной верхней оценки D. _(capstone, exposition, peano-arithmetic, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Краткая арифметическая фиксация тезиса P4 о различии между конечностью каждого шага N и отсутствием единой конечной границы последовательности размерностей.
+> _Caveat:_ Сильное превышение обещаний имён над формулировками: файл не импортирует ни TheoryOfSystems_Core_ERR, ни HilbertAsProcess и вообще не определяет векторных пространств, скалярных произведений или пополнений Коши — весь код сводится к hdim N := N и доказательству бесконечности nat через S D и lia.
+
+---
+
+## #1994 - `src/foundation/ERRImageFactorization.v` - score 2 (methods)
+
+**Existential Image Subsystem and Corestriction Factorization in E/R/R**
+
+- **Topic.** Defines the image subsystem fs_image of f : ERRMorphism S1 S2 (when S2 has EquivalenceConstitution) on {y | exists x, err_map f x = y}, along with the inclusion im_incl and corestriction corestrict. Proves f = corestrict ; im_incl up to err_morph_eq, projection-level surjectivity of corestrict, and computes the image {true} of fconst.
+- **Role.** Supplies image factorization over ERRTierIIResidue and ERRComposition, used downstream in ERRGrandTour.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (ERRMorphism, err_map, err_pres, err_comp, err_morph_eq, mkERRMorphism); ToS.foundation.ERRTierIIResidue (fs_subsystem, fs_incl, equiv_restriction_stable); ToS.foundation.ERRQuotient (SDisc); ToS.foundation.ERRFirstIso (fconst)
+- **E/R/R.** _Elements:_ Target elements hit by f, packaged into the sigma carrier {y : get_Elements S2 \| exists x, err_map f x = y}. _Roles:_ Restriction of get_Roles S2 to the existential image sub-carrier, preserved by corestrict and im_incl. _Rules:_ EquivalenceConstitution on target S2 restricted to fs_image via equiv_restriction_stable. _P4:_ Carves the hit sub-collection via an existential predicate; full monomorphicity of sig-inclusion is blocked by Prop proof-irrelevance.
+- **Classical counterpart.** Regular-category (epi, mono) image factorization: constructs the existential image subsystem and corestriction 0-axiom, stopping short of proving monomorphicity of the inclusion because existential witnesses in sig lack UIP/proof irrelevance.
+- **Tags.** foundation, err-category, image-factorization, subsystems, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Как и в ERREqualizer, граница конструктивной типовой теории без аксиомы Proof Irrelevance проведена абсолютно прозрачно через proj1_sig. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `im_pred` | Definition | Предикат теоретико-множественного образа морфизма f на носителе S2: существование прообраза x с err_map f x = y |
+| `fs_image` | Definition | Подсистема образа морфизма f в эквивалентностной целевой системе S2, вырезанная предикатом im_pred f |
+| `fs_image_carrier` | Lemma | Описание носителя образа fs_image как сигма-типа элементов S2, на которых достигается значение err_map f |
+| `im_incl` | Definition | Морфизм включения подсистемы образа fs_image обратно в целевую систему S2 |
+| `im_incl_proj` | Lemma | Вычислительное действие включения образа im_incl как взятия первой проекции proj1_sig |
+| `corestrict` | Definition | Коограничение морфизма f на его подсистему образа fs_image с упаковкой свидетеля прообраза ex_intro |
+| `corestrict_proj` | Lemma | Согласованность коограничения с исходным морфизмом: первая проекция образа corestrict равна err_map f x |
+| `corestrict_surjective` | Lemma | Сюръективность коограничения corestrict на носитель образа с точностью до первой проекции proj1_sig |
+| `image_factor` | Lemma | Факторизация морфизма через его образ: композиция corestrict и im_incl поточечно равна f |
+| `image_fconst_true` | Lemma | Конкретная проверка образа константы fconst на SDisc: элемент true принадлежит im_pred fconst |
+| `image_fconst_not_false` | Lemma | Конкретная проверка образа константы fconst на SDisc: элемент false не принадлежит im_pred fconst |
+| `err_image_factorization` | Theorem | Сводная теорема факторизации через образ: носитель fs_image, разложение f = corestrict ; im_incl и сюръективность |
+
+**Key lemmas (deep):**
+
+- **`image_factor`** - При посылке эквивалентностной конституции цели H2 : fs_constitution S2 = EquivalenceConstitution доказывает, что любой морфизм f : ERRMorphism S1 S2 раскладывается в композицию err_comp (corestrict H2 f) (im_incl H2 f) с точностью до err_morph_eq. _(image-factorization, category-theory, 0-axioms)_
+- **`corestrict_surjective`** - При посылке H2 : fs_constitution S2 = EquivalenceConstitution доказывает для каждого элемента y : get_Elements (fs_image H2 f) существование прообраза x : get_Elements S1 с равенством первых проекций proj1_sig (err_map (corestrict H2 f) x) = proj1_sig y. _(surjectivity, corestriction, uip-boundary, 0-axioms)_
+- **`err_image_factorization`** - Сводная безоксиомная теорема при H2 : fs_constitution S2 = EquivalenceConstitution, объединяющая формулу носителя fs_image, разложение image_factor и проекционную сюръективность corestrict_surjective. _(capstone, image-factorization, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратная безоксиомная реализация разложения морфизма через подсистему образа в FunctionalSystem с честным удержанием проекционных формулировок там, где полное равенство сигма-пар потребовало бы Proof Irrelevance.
+> _Caveat:_ Мономорфность включения im_incl и сюръективность corestrict на самом сигма-типе (без proj1_sig) не доказаны из-за отсутствия Proof Irrelevance для экзистенциального свидетеля exists x, f x = y; кроме того, конструкция требует EquivalenceConstitution на целевой системе S2.
+
+---
+
+## #1995 - `src/foundation/ERRIrreducible.v` - score 1 (exposition)
+
+**Pairwise Independence Witnesses for the E/R/R Triad Components**
+
+- **Topic.** Constructs two toy systems S_full (bool with full relation) and S_unit (unit with equality) alongside BoolEqTrivial and BoolEqEquiv from ERRRankAsymmetry to exhibit concrete pairs showing independent variation of Rules, Roles, and Elements in FunctionalSystem L2.
+- **Role.** Small companion witness file to ERRRankAsymmetry formalizing three-parameter independence of the FunctionalSystem record.
+- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRRankAsymmetry (BoolEqTrivial, BoolEqEquiv, same_elements, same_roles, different_rules)
+- **E/R/R.** _Elements:_ Concrete finite carrier types bool (two elements) and unit (singleton) at level L2. _Roles:_ Discrete equality @eq bool, @eq unit, and the indiscrete full relation fun _ _ => True on bool. _Rules:_ TrivialConstitution versus EquivalenceConstitution on FunctionalSystem L2. _P4:_ Uses finite concrete witness types bool and unit to distinguish the three record axes constructively.
+- **Classical counterpart.** Independence of signature components in multi-sorted algebraic structures (model-theoretic independence witnesses): demonstrated on 1- and 2-element toy FunctionalSystem instances.
+- **Tags.** foundation, exposition, err-triad, independence-witnesses, 0-axioms
+- **Notes.** Фактический счёт: 4 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 6 объявлений Closed under the global context. В elements_independent (и в заголовке «each aspect varies while the other two are fixed») при варьировании Elements фактически фиксируется только поле Rules (TrivialConstitution), поскольку тип поля Roles зависит от типа Elements (автор оговаривает эту зависимость типов в Honesty wall). Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `S_full` | Definition | Тестовая система уровня L2 на носителе bool с тривиальной конституцией и полным отношением ролей True |
+| `S_unit` | Definition | Тестовая система уровня L2 на одноэлементном носителе unit с тривиальной конституцией и отношением равенства |
+| `rules_independent` | Lemma | Независимость правил: у BoolEqTrivial и BoolEqEquiv совпадают носители и роли, но различаются конституции |
+| `roles_independent` | Lemma | Независимость ролей: у BoolEqTrivial и S_full совпадают носители и конституции, но различаются отношения ролей |
+| `elements_independent` | Lemma | Независимость элементов: у S_unit и BoolEqTrivial совпадают конституции, но носители unit и bool неравны как типы |
+| `err_triad_irreducible` | Theorem | Сводная конъюнкция трёх лемм о независимом варьировании правил, ролей и носителей в записи FunctionalSystem |
+
+**Key lemmas (deep):**
+
+- **`roles_independent`** - Без дополнительных посылок доказывает совпадение get_Elements и fs_constitution для систем BoolEqTrivial и S_full на bool при неравенстве get_Roles BoolEqTrivial <> get_Roles S_full (опровергаемом подстановкой пары false, true). _(independence, witness, roles, 0-axioms)_
+- **`elements_independent`** - Без дополнительных посылок доказывает совпадение конституций fs_constitution S_unit = fs_constitution BoolEqTrivial и неравенство типов-носителей unit <> bool через существование двух различных элементов в bool. _(independence, type-inequality, elements, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Короткая конструктивная проверка независимости полей записи FunctionalSystem с помощью элементарных контрпримеров на типах bool и unit.
+> _Caveat:_ Философский тезис о «несводимости и неопускаемости трёх аспектов различения» формализован лишь как элементарная независимость полей Coq-записи на игрушечных примерах (4 Qed); причём в лемме elements_independent при смене типа носителя фиксируется только конституция Rules, так как зависимый тип get_Roles нельзя напрямую сравнить между unit и bool.
+
+---
+
+## #1996 - `src/foundation/ERRIso.v` - score 2 (methods)
+
+**System Isomorphisms and the Finest-Congruence Quotient Iso in E/R/R**
+
+- **Topic.** Defines invertible morphisms (iso) and object isomorphism (SystemIso) in FunctionalSystem, proving reflexivity, symmetry, transitivity, carrier injectivity, and carrier surjectivity. Establishes that quotienting an EquivalenceConstitution system by its own Roles congruence yields an isomorphic system.
+- **Role.** Provides the isomorphism vocabulary and finest-quotient baseline over ERRComposition and ERRQuotient, imported by ERRFirstIso and ERRLevelFunctor.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (ERRMorphism, err_id, err_comp, err_map, err_morph_eq); ToS.foundation.ERRQuotient (fs_quotient, congruence, fs_quot, surjective)
+- **E/R/R.** _Elements:_ Systems at level L and underlying carrier maps err_map of invertible morphisms. _Roles:_ Invertible Roles-preserving maps (iso) and the congruence spectrum bounded below by get_Roles S. _Rules:_ Two-sided inverse laws up to err_morph_eq and EquivalenceConstitution ensuring get_Roles S is a congruence. _P4:_ Treats isomorphism as explicit two-sided invertibility and locates the zero-forgetting endpoint of Roles-coarsening quotients.
+- **Classical counterpart.** Categorical isomorphism (two-sided inverse morphisms) and trivial quotient by identity congruence: here the finest congruence is get_Roles S itself rather than equality, because fs_quotient coarsens Roles on the same carrier.
+- **Tags.** foundation, err-category, isomorphism, quotient-spectrum, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Служит словарной базой для ERRFirstIso и ERRLevelFunctor. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `iso` | Definition | Предикат обратимости морфизма m : ERRMorphism S1 S2 (существование двустороннего обратного относительно err_morph_eq) |
+| `SystemIso` | Definition | Отношение изоморфности двух систем одного уровня L: существование обратимого морфизма между ними |
+| `iso_refl` | Lemma | Рефлексивность изоморфизма систем SystemIso S S, реализуемая тождественным морфизмом err_id S |
+| `iso_sym` | Lemma | Симметричность отношения SystemIso S1 S2 -> SystemIso S2 S1 перестановкой прямого и обратного морфизмов |
+| `iso_trans` | Lemma | Транзитивность отношения SystemIso через композицию прямых морфизмов в одном порядке и обратных в противоположном |
+| `injective_map` | Definition | Определение инъективности базового отображения f : A -> B относительно пропозиционального равенства |
+| `iso_injective` | Lemma | Всякий изоморфизм m : ERRMorphism S1 S2 имеет инъективное базовое отображение err_map m |
+| `iso_surjective` | Lemma | Всякий изоморфизм m : ERRMorphism S1 S2 имеет сюръективное базовое отображение err_map m |
+| `roles_congruence` | Lemma | Собственное отношение ролей get_Roles S эквивалентностной системы S само является наименьшей конгруэнцией на S |
+| `fs_quot_inv` | Definition | Обратный морфизм из фактор-системы по собственным ролям fs_quotient S (get_Roles S) обратно в S |
+| `quotient_by_roles_iso` | Lemma | Факторизация эквивалентностной системы S по её собственному отношению ролей get_Roles S изоморфна самой S |
+| `err_iso` | Theorem | Сводная теорема об изоморфизмах: эквивалентность SystemIso, инъективность и сюръективность iso и изоморфность тривиального фактора |
+
+**Key lemmas (deep):**
+
+- **`iso_trans`** - Для любых трёх систем S1, S2, S3 уровня L при посылках SystemIso S1 S2 и SystemIso S2 S3 явно строит композицию прямых морфизмов err_comp m n и обратных err_comp ni mi, доказывая двусторонние тождества. _(isomorphism, equivalence-relation, category-theory, 0-axioms)_
+- **`quotient_by_roles_iso`** - При посылке эквивалентностной конституции H : fs_constitution S = EquivalenceConstitution доказывает SystemIso S (fs_quotient S (get_Roles S) (roles_congruence S H)), предъявляя пару взаимно обратных тождественных по носителю морфизмов fs_quot и fs_quot_inv. _(quotient-spectrum, finest-congruence, isomorphism, 0-axioms)_
+- **`err_iso`** - Сводная безоксиомная теорема, объединяющая рефлексивность, симметричность и транзитивность SystemIso, инъективность и сюръективность обратимых морфизмов и изоморфизм фактора по get_Roles. _(capstone, isomorphism, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Базовая формализация изоморфизмов в категории FunctionalSystem и доказательство того, что на нижнем конце спектра конгруэнций (при факторизации по собственному отношению get_Roles S) конструкция fs_quotient даёт точный изоморфизм.
+> _Caveat:_ Все доказательства элементарны; лемма quotient_by_roles_iso сводится к reflexivity на тождественном отображении fun x => x, так как fs_quotient по определению не меняет тип носителя и подменяет отношение ролей на переданную конгруэнцию.
+
+---
+
+## #1997 - `src/foundation/ERRLevelFunctor.v` - score 2 (methods)
+
+**Full and Faithful Level-Lift Embedding Functor on FunctionalSystem**
+
+- **Topic.** Extends the object level-lift fs_lift : FunctionalSystem L -> FunctionalSystem (LS L) to arrows via lift_morphism, proving identity and composition preservation, faithfulness, fullness, isomorphism preservation, and triad-level product preservation.
+- **Role.** Establishes the vertical functorial axis of the P1 level hierarchy over ERRActualization, ERRComposition, and ERRIso, preparing ERRLevelTower.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (ERRMorphism, err_map, err_pres, err_comp, err_id, err_morph_eq, mkERRMorphism, fs_product); ToS.foundation.ERRActualization (fs_lift, lift_elements, lift_roles, lift_rules); ToS.foundation.ERRIso (iso)
+- **E/R/R.** _Elements:_ Morphisms ERRMorphism S1 S2 at level L retyped with unchanged underlying map err_map at level LS L. _Roles:_ Functoriality, fullness, faithfulness, and preservation of iso and product triads across L -> LS L. _Rules:_ Definitional preservation of carrier and Roles by fs_lift, allowing verbatim transport of err_pres. _P4:_ Models vertical re-situation Products(L) -> Elements(L+1) as an upward-only full embedding with no total forgetful functor downward.
+- **Classical counterpart.** Cumulative universe/stage full embedding functors Cat_L -> Cat_{L+1} (Grothendieck universe inclusions): trivialized on morphisms here because fs_lift leaves both carrier type and Roles relation definitionally identical.
+- **Tags.** foundation, err-category, level-hierarchy, full-embedding, functor, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 9 объявлений Closed under the global context. Честно отмечено отличие от старого файла LevelAdjunction: для FunctionalSystem существует только полное вложение вверх без тотального забывающего функтора вниз. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `lift_morphism` | Definition | Действие функтора подъёма уровня на стрелках: перетипизация морфизма S1 -> S2 в морфизм fs_lift S1 -> fs_lift S2 на уровне LS L |
+| `lift_morphism_map` | Lemma | Вычислительное тождество: базовое отображение err_map поднятого морфизма lift_morphism m совпадает с err_map m |
+| `lift_id` | Lemma | Сохранение тождественных морфизмов функтором подъёма уровня с точностью до поточечного равенства err_morph_eq |
+| `lift_comp` | Lemma | Сохранение композиции морфизмов функтором подъёма уровня относительно err_morph_eq |
+| `lift_faithful` | Lemma | Унивалентность на стрелках (faithfulness): из поточечного равенства поднятых морфизмов следует равенство исходных |
+| `lift_full` | Lemma | Полнота функтора (fullness): всякий морфизм между поднятыми системами fs_lift S1 и fs_lift S2 индуцирован морфизмом уровня L |
+| `lift_preserves_iso` | Lemma | Сохранение обратимости морфизмов (iso) при подъёме уровня функтором lift_morphism |
+| `lift_preserves_product_triad` | Lemma | Сохранение бинарного произведения систем при подъёме уровня на уровне равенства носителей get_Elements и ролей get_Roles |
+| `err_level_functor` | Theorem | Сводная теорема о полном и строгом функторе подъёма уровня: законы функтора, полнота, строгость и сохранение изоморфизмов |
+
+**Key lemmas (deep):**
+
+- **`lift_full`** - Для любых систем S1, S2 : FunctionalSystem L и морфизма m' : ERRMorphism (fs_lift S1) (fs_lift S2) на уровне LS L строит прообраз m : ERRMorphism S1 S2 из тех же полей err_map m' и err_pres m', пользуясь дефиниционным совпадением носителей и ролей при fs_lift. _(full-functor, level-hierarchy, embedding, 0-axioms)_
+- **`lift_preserves_product_triad`** - При посылках эквивалентностных конституций H1 и H2 для S1 и S2 доказывает по рефлексивности совпадение носителей и отношений ролей для fs_lift (fs_product S1 S2 H1 H2) и fs_product (fs_lift S1) (fs_lift S2) H1 H2, обходя стену UIP для доказательственных полей записи. _(product-preservation, level-functor, uip-boundary, 0-axioms)_
+- **`err_level_functor`** - Сводная безоксиомная теорема, объединяющая сохранение единицы и композиции, строгость lift_faithful, полноту lift_full и сохранение изоморфизмов lift_preserves_iso при переходе L -> LS L. _(capstone, full-faithful-functor, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Оформление вертикального подъёма уровня fs_lift как полного и строгого функтора вложения категорий FunctionalSystem L -> FunctionalSystem (LS L), переносящего изоморфизмы и триаду произведений.
+> _Caveat:_ Поскольку fs_lift оставляет поля fs_domain и fs_relations дефиниционно неизменными, все восемь лемм доказываются в 1–3 строки переупаковкой записи и рефлексивностью; обратного забывающего функтора вниз (и сопряжения) в этой постановке нет.
+
+---
+
+## #1998 - `src/foundation/ERRLevelTower.v` - score 2 (methods)
+
+**Iterated Level-Lift Tower and Absence of a Completed Omega-Level**
+
+- **Topic.** Defines n-fold iterated level successor lvl_iter and system lift lift_iter, proving by induction that the carrier get_Elements stays invariant across all finite stages while level_depth grows as n + level_depth L. Concludes that the tower is unbounded and admits no bounding Level M.
+- **Role.** Completes the vertical P1/P4 hierarchy arc over ERRActualization and Core_ERR, feeding ERRGrandTour.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRActualization (fs_lift, lift_elements); Stdlib.micromega.Lia
+- **E/R/R.** _Elements:_ Fixed carrier get_Elements Sys preserved across every finite stage lift_iter n Sys of the ascending tower. _Roles:_ Iterated level climb lvl_iter n L measured by strictly increasing natural depth level_depth. _Rules:_ Inductive generation of Level by L1 and LS without any transfinite limit constructor. _P4:_ Makes P4 explicit vertically: every finite stage lift_iter n Sys is an actual system, whereas a completed omega-level bounding the whole tower is impossible.
+- **Classical counterpart.** Ascending omega-chains of cumulative stages without a transfinite limit stage V_omega: follows directly from the finite inductive definition of Level (L1 and successor LS only).
+- **Tags.** foundation, level-hierarchy, p4-process, omega-chain, 0-axioms
+- **Notes.** Фактический счёт: 7 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 9 объявлений Closed under the global context. Хорошо связывает функториальный подъём из ERRLevelFunctor с принципом P4 без лишних зависимостей. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `lvl_iter` | Fixpoint | Рекурсивная функция n-кратного применения конструктора следующего уровня LS к базовому уровню L |
+| `lift_iter` | Fixpoint | Рекурсивная итерация подъёма системы fs_lift на n шагов вверх вдоль цепочки уровней lvl_iter n L |
+| `lift_iter_elements` | Lemma | Инвариантность типа-носителя get_Elements (lift_iter n Sys) = get_Elements Sys на всей бесконечной башне подъёмов |
+| `tower_climbs` | Lemma | Строгий подъём на единицу глубины level_depth при каждом шаге итерации lvl_iter |
+| `lvl_iter_depth` | Lemma | Точная формула глубины итерированного уровня: level_depth (lvl_iter n L) = n + level_depth L |
+| `level_depth_pos` | Lemma | Строгая положительность глубины любого индуктивного уровня иерархии: 1 <= level_depth L |
+| `tower_unbounded` | Lemma | Неограниченность башни уровней: для любого порога m : nat найдётся шаг n с m < level_depth (lvl_iter n L) |
+| `no_completed_tower` | Lemma | Отсутствие завершающего уровня-предела: не существует уровня M : Level, ограничивающего глубину всех этапов башни |
+| `err_level_tower` | Theorem | Сводная теорема о башне уровней: сохранение носителя, единичный шаг глубины, неограниченность и отсутствие верхнего уровня |
+
+**Key lemmas (deep):**
+
+- **`lift_iter_elements`** - Для любого числа шагов n : nat, уровня L и системы Sys : FunctionalSystem L доказывает по индукции по n равенство типов get_Elements (lift_iter n Sys) = get_Elements Sys, опираясь на базовое свойство lift_elements. _(level-tower, carrier-invariance, induction, 0-axioms)_
+- **`no_completed_tower`** - Для любого стартового уровня L : Level доказывает ~ exists M : Level, forall n, level_depth (lvl_iter n L) <= level_depth M, подставляя оценку из леммы tower_unbounded на высоте level_depth M и замыкая противоречие через lia. _(p4-hierarchy, no-colimit-level, level-tower, 0-axioms)_
+- **`err_level_tower`** - Сводная безоксиомная теорема, объединяющая инвариантность носителя lift_iter_elements, шаг роста глубины tower_climbs, неограниченность tower_unbounded и отсутствие мажорирующего уровня no_completed_tower. _(capstone, level-hierarchy, p4-process, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Чистая индуктивная формализация башни подъёмов lift_iter с неизменным носителем и строго растущей глубиной уровня, фиксирующая отсутствие предельного ω-уровня в индуктивном типе Level.
+> _Caveat:_ Отсутствие завершающего уровня M в no_completed_tower является прямым арифметическим следствием того, что тип Level задан как изоморфный положительным натуральным числам (без трансфинитных конструкторов), а инвариантность get_Roles не сформулирована из-за зависимой типизации по носителю.
+
+---
+
+## #1999 - `src/foundation/ERRLink.v` - score 2 (methods)
+
+**System Interaction Canon: Cross-Boundary Links, Shared Filler, and Status Tables**
+
+- **Topic.** Formalizes four standalone motifs of system interaction: cross-summand relations (links_across) that cannot factor as disjoint sums (sum_decomposable), XOR parity on bool * bool that cannot factor as a product (prod_sep), a shared operator index across distinct board states, and a 2-point-per-game tournament table that depends only on game Result statuses while hiding interior nat data.
+- **Role.** Self-contained canonical capstone in foundation (importing only Stdlib List, Bool, Arith, Lia) encoding journal audit items TS-9/TS-10/TS-11.
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.Lists.List; Stdlib.Bool.Bool; Stdlib.Arith.Arith; Stdlib.micromega.Lia
+- **E/R/R.** _Elements:_ Disjoint-sum elements A + B, boolean pairs bool * bool, board indices k : nat with master := 7, and Game records carrying interior : nat and result : Result. _Roles:_ Cross-boundary predicate links_across, XOR parity correlation, shared board_operator role, and status-reading table aggregation. _Rules:_ Equivalence properties on whole, non-decomposability into sum_rel or prod_sep, and total point conservation fst + snd = 2 * length. _P4:_ Models system interaction via explicit finite relational constraints and status projections without importing completed infinite structures.
+- **Classical counterpart.** Coupled vs decoupled systems, relational sum/product indecomposability, shared-agent projection, and sufficient-statistic / quotient state aggregation (tournament score tables): encoded as standalone elementary Coq definitions on sum/product types, nat constants, and lists.
+- **Tags.** foundation, system-interaction, err-link, non-separability, status-aggregation, 0-axioms
+- **Notes.** Фактический счёт: 18 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Разделы 1 и 3 содержат заметный зазор между громкими названиями и тривиальными свидетелями: whole_is_system / interaction_births_system используют константу True на unit + unit, а one_element_many_boards / boards_not_merged сводятся к константной функции board_operator k := 7 и неравенству 0 <> 1. Разделы 2 (parity_not_separable) и 4 (table_reads_status_only, points_conserved) содержательнее, хотя и элементарны. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `sum_rel` | Definition | Базовое несвязанное отношение прямой суммы на A + B, связывающее элементы только внутри одного слагаемого |
+| `sum_decomposable` | Definition | Предикат разложимости отношения на A + B в прямую несвязанную сумму sum_rel R1 R2 |
+| `links_across` | Definition | Предикат наличия связи через границу систем: существование пары (inl a, inr b) или (inr b, inl a) в отношении R |
+| `sum_never_links` | Theorem | Отсутствие связей через границу у любого отношения прямой суммы sum_rel R1 R2 |
+| `linked_not_sum` | Theorem | Неразложимость связанного отношения: при наличии links_across R отношение R не представимо как sum_decomposable |
+| `whole` | Definition | Тотальное истинное отношение fun _ _ => True на типе unit + unit как минимальный пример связанного целого |
+| `whole_is_system` | Theorem | Проверка рефлексивности, симметричности и транзитивности тотального отношения whole на unit + unit |
+| `whole_links` | Theorem | Доказательство наличия связи через границу слагаемых у тотального отношения whole |
+| `interaction_births_system` | Theorem | Конъюнкция связанности whole через границу и его неразложимости в прямую сумму sum_decomposable |
+| `prod_sep` | Definition | Локальная копия предиката покомпонентной сепарабельности бинарного отношения на произведении A * B |
+| `parity` | Definition | Отношение равенства совместной XOR-чётности xorb на парах булевых значений bool * bool |
+| `parity_tf_ft` | Lemma | Конкретное равенство чётности для пар (true, false) и (false, true) |
+| `parity_tt_ff` | Lemma | Конкретное равенство чётности для пар (true, true) и (false, false) |
+| `parity_refl_tf` | Lemma | Рефлексивность отношения parity на паре (true, false) |
+| `not_parity_tf_ff` | Lemma | Различие чётности для пар (true, false) и (false, false) |
+| `parity_not_separable` | Theorem | Автономное доказательство неразложимости отношения parity на bool * bool в прямое произведение prod_sep |
+| `master` | Definition | Константа натурального числа 7, представляющая одного общего сеансёра в модели сеанса одновременной игры |
+| `board_operator` | Definition | Константная функция k ↦ master, назначающая один и тот же элемент оператором каждой доски k |
+| `one_element_many_boards` | Theorem | Тождество оператора на любых двух досках k1 и k2 (рефлексивность константы master) |
+| `board_state` | Definition | Тождественная функция состояния доски k ↦ k, различающая доски между собой |
+| `boards_not_merged` | Theorem | Существование двух различных досок 0 и 1 с разными состояниями board_state, но общим оператором board_operator |
+| `Result` | Inductive | Индуктивный тип исхода партии (статуса): победа первого WinA, победа второго WinB или ничья Draw |
+| `Game` | Record | Запись партии из внутреннего хода игры interior : nat и итогового статуса result : Result |
+| `pointsA` | Fixpoint | Рекурсивный подсчёт турнирных очков игрока A по списку результатов (2 за WinA, 1 за Draw, 0 за WinB) |
+| `pointsB` | Fixpoint | Рекурсивный подсчёт турнирных очков игрока B по списку результатов (2 за WinB, 1 за Draw, 0 за WinA) |
+| `table` | Definition | Турнирная таблица как надсистема учёта: пара сумм очков (pointsA, pointsB), вычисленная только по map result gs |
+| `table_reads_status_only` | Theorem | Зависимость таблицы исключительно от статусов партий: при равных списках map result таблицы совпадают |
+| `interiors_invisible` | Theorem | Невидимость внутреннего хода партии для таблицы: пример партий с разными interior (0 и 1) и равной таблицей |
+| `map_len` | Lemma | Вспомогательная лемма о сохранении длины списка при применении отображения map |
+| `points_sum` | Lemma | Индуктивная лемма о сумме очков обоих игроков по списку исходов: pointsA rs + pointsB rs = 2 * length rs |
+| `points_conserved` | Theorem | Закон сохранения суммы очков в турнирной таблице: сумма компонент table gs равна удвоенному числу партий |
+| `interaction_canon` | Theorem | Сводная теорема канона взаимодействия систем: неразложимость суммы и произведения, общий элемент досок и учёт статусов |
+
+**Key lemmas (deep):**
+
+- **`linked_not_sum`** - Для произвольных типов A, B и отношения R на A + B при посылке links_across R (существовании перекрёстной пары между inl и inr) доказывает ~ sum_decomposable R подстановкой перекрёстной пары в определение sum_rel. _(coproduct, cross-boundary-link, indecomposability, 0-axioms)_
+- **`parity_not_separable`** - Без дополнительных посылок автономно доказывает ~ prod_sep parity на bool * bool, комбинируя пары одинаковой чётности (true,false)~(false,true), (true,true)~(false,false) и (true,false)~(true,false) для вывода противоречия с ~ parity (true,false) (false,false). _(parity, non-separability, product-systems, 0-axioms)_
+- **`points_conserved`** - Для любого списка партий gs : list Game доказывает закон сохранения суммы очков fst (table gs) + snd (table gs) = 2 * length gs по индукции по списку статусов Result (леммы points_sum и map_len). _(status-table, conservation-law, list-induction, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Автономная формализация четырёх канонических схем взаимодействия систем (связь поверх прямой суммы, несепарабельное произведение по чётности, разделяемый элемент в разных системах и надсистема учёта по статусам с законом сохранения очков).
+> _Caveat:_ Файл полностью изолирован от ядра TheoryOfSystems_Core_ERR (не использует FunctionalSystem и реплицирует sum_rel и prod_sep вручную), а разделы 1 и 3 содержат игрушечные вырождения: «рождённая взаимодействием система» whole — это просто тотальное отношение True на unit + unit, а «один мастер на многих досках» задан константной функцией board_operator k := 7 (7 = 7).
+
+---
+
+## #2000 - `src/foundation/ERRMonoidal.v` - score 2 (methods)
+
+**Symmetric Monoidal Skeleton on E/R/R Systems and Transpose Dagger on Q-Amplitudes**
+
+- **Topic.** Upgrades the binary product of equivalence-based FunctionalSystems to a bifunctor on morphisms with a one-element unit system and involutive swap braiding, proving that every global state I_sys -> A x B factors as a pair. Separately defines matrix transposition as a dagger on 2x2 rational correlation matrices preserving the determinant entanglement measure and factorizability.
+- **Role.** Extends foundation.ERRComposition and foundation.ERREntanglementMeasure toward categorical quantum mechanics by isolating the relational product-state wall from the rational amplitude tier.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith; ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERREntanglementMeasure
+- **E/R/R.** _Elements:_ Equivalence-constitution FunctionalSystems, unit carrier I_sys, pair states, and 2x2 rational correlation matrices QCorr. _Roles:_ Componentwise tensor morphism err_tensor, involutive symmetry braid, and matrix transpose dag. _Rules:_ Bifunctoriality of err_tensor, involution of braid and dag, and invariance of q_det and factorizable under transposition. _P4:_ Relational morphisms I_sys -> A x B pick concrete pairs (no entangled relational states), locating non-separable states beyond the cartesian setoid tier.
+- **Classical counterpart.** Symmetric monoidal categories and Abramsky-Coecke dagger-compact quantum mechanics; here only a cartesian-like setoid product bifunctor on equivalence systems and a separate 2x2 Q-matrix transpose are constructed, stopping before associator coherence and dagger-compact cups/caps.
+- **Tags.** foundation, err-core, monoidal-category, dagger, entanglement, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 3 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Имя модуля ERRMonoidal и теоремы err_monoidal шире формального утверждения: ассоциатор, левый/правый униторы и диаграммы когерентности Маклейна не формализованы (в шапке это честно оговорено как skeleton), а моноидальное произведение фактически декартово (ERRProductUniversal). Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `I_sys` | Definition | Единичная система уровня L2 на носителе unit с тотальным отношением эквивалентности |
+| `err_tensor` | Definition | Тензорное произведение E/R/R-морфизмов эквивалентностных систем, действующее покомпонентно на парах |
+| `tensor_id` | Lemma | Сохранение тождественных морфизмов функториальным тензором (первый закон бифунктора с точностью до err_morph_eq) |
+| `tensor_comp` | Lemma | Сохранение композиции морфизмов тензорным произведением (второй закон бифунктора с точностью до err_morph_eq) |
+| `braid` | Definition | Морфизм симметрии (сплетения) A x B -> B x A, переставляющий компоненты пары |
+| `braid_involutive` | Lemma | Инволютивность морфизма сплетения: двойная перестановка экстенсионально равна тождественному морфизму |
+| `state_of_product_factors` | Lemma | Факторизация любого состояния I_sys -> A x B в конкретную пару элементов подсистем (отсутствие запутанных состояний на реляционном ярусе) |
+| `dag` | Definition | Операция сопряжения (транспонирования) на рациональных корреляционных матрицах 2x2 QCorr |
+| `dag_involutive` | Lemma | Поточечная инволютивность транспонирования рациональной матрицы QCorr |
+| `q_det_dag` | Lemma | Инвариантность рационального определителя q_det относительно транспонирования матрицы корреляций |
+| `factorizable_dag` | Lemma | Устойчивость факторизуемости (сепарабельности) матрицы QCorr при транспонировании с перестановкой множителей |
+| `err_monoidal` | Theorem | Сводная теорема, объединяющая законы бифунктора, инволютивность сплетения, факторизацию состояний и инвариантность меры запутанности при транспонировании |
+
+**Key lemmas (deep):**
+
+- **`tensor_comp`** - Для любых эквивалентностных систем A, A', A'', B, B', B'' уровня L и морфизмов f, f', g, g' доказывает экстенсиональное равенство (f' o f) (x) (g' o g) = (f' (x) g') o (f (x) g) через reflexivity. _(category-theory, monoidal, 0-axioms)_
+- **`state_of_product_factors`** - При условии EquivalenceConstitution на системах A и B уровня L2 доказывает через surjective_pairing, что образ tt при любом морфизме s : I_sys -> fs_product A B распадается в пару (a, b), исключая запутанные состояния в реляционном произведении. _(entanglement-wall, cartesian-product, 0-axioms)_
+- **`q_det_dag`** - Для произвольной рациональной матрицы корреляций E : bool -> bool -> Q доказывает в QArith равенство определителя транспонированной матрицы исходному q_det (dag E) == q_det E тактикой ring. _(dagger, entanglement-measure, 0-axioms)_
+- **`err_monoidal`** - Конъюнктивная сводная теорема для систем с EquivalenceConstitution и матриц QCorr, соединяющая законы бифунктора tensor_id/tensor_comp, инволютивность braid, факторизацию состояний произведения и сохранение q_det и factorizable при dag. _(capstone, monoidal, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Построена элементарная симметричная моноидальная обвязка для декартова произведения эквивалентностных E/R/R-систем в паре с транспонированием 2x2 рациональных матриц амплитуд и явной фиксацией отсутствия запутанных морфизмов-состояний I_sys -> A x B.
+> _Caveat:_ Законы бифунктора и сплетения доказываются в одну строку через reflexivity на парах (по сути декартово произведение сетоидов без доказательства когерентности ассоциатора и униторов), а операция dag определена отдельно на матрицах bool -> bool -> Q и не связана функтором с категорией ERRMorphism.
+
+---
+
+## #2001 - `src/foundation/ERROperator.v` - score 2 (methods)
+
+**Inside Endomorphism Operators vs Outside Coupling Operators on E/R/R Systems**
+
+- **Topic.** Distinguishes internal operators (endomorphisms ERRMorphism S S) from external operators (dependent pairs of a source system S' and a coupling morphism S' -> S). Proves the endomorphism monoid laws, embeds internal operators as self-sourced external ones, composes internal operators of S' along couplings, and exhibits a unit-to-bool external operator with distinct source and target carriers.
+- **Role.** Builds directly on foundation.ERRComposition to provide the structural operator vocabulary used in ERRDynamics and downstream E/R/R core modules.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition
+- **E/R/R.** _Elements:_ FunctionalSystems S, S' at level L (including concrete witness systems SysU on unit and SysB on bool) and their carrier elements. _Roles:_ InsideOperator (endomorphism S -> S), OutsideOperator (sigma pair of source S' and morphism S' -> S), embed_inside, and outside_via. _Rules:_ Endomorphism monoid laws (two-sided identity and associativity up to err_morph_eq) and composition of internal operators with external couplings. _P4:_ Internal operators are forced to preserve the carrier S, whereas external interactions freely vary the source system and carrier type (unit <> bool).
+- **Classical counterpart.** Endomorphism monoid End(S) versus slice/over-category objects (S', c : S' -> S) in category theory; framed here as internal self-transformation versus external interaction between FunctionalSystems.
+- **Tags.** foundation, err-core, endomorphism-monoid, slice-category, interaction, 0-axioms
+- **Notes.** Фактический счёт: 5 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `InsideOperator` | Definition | Тип внутреннего оператора системы S как эндоморфизма ERRMorphism S S |
+| `OutsideOperator` | Definition | Тип внешнего оператора на S как зависимой пары из системы-источника S' и морфизма связи S' -> S |
+| `oo_source` | Definition | Проекция первой компоненты внешнего оператора, возвращающая систему-источник действия |
+| `oo_action` | Definition | Проекция второй компоненты внешнего оператора, возвращающая морфизм действия на целевую систему |
+| `embed_inside` | Definition | Каноническое вложение внутреннего оператора в тип внешних операторов с источником, равным самой системе S |
+| `outside_via` | Definition | Построение внешнего оператора на S из внутреннего оператора в системе S', пропущенного через морфизм связи c : S' -> S |
+| `inside_operators_monoid` | Lemma | Законы моноида (двусторонняя единица и ассоциативность относительно err_morph_eq) для внутренних операторов системы |
+| `inside_is_self_outside` | Lemma | Тождество oo_source (embed_inside op) = S, фиксирующее внутренний оператор как самоисточниковый внешний |
+| `outside_via_action` | Lemma | Тождество oo_action (outside_via S' c g) = err_comp g c для действия оператора из другой системы через связь |
+| `SysU` | Definition | Тривиальная система уровня L2 на одноэлементном носителе unit |
+| `SysB` | Definition | Тривиальная система уровня L2 на булевом носителе bool |
+| `morUB` | Definition | Константный морфизм связи из одноэлементной системы SysU в булеву систему SysB |
+| `outside_source_can_differ` | Lemma | Существование внешнего оператора на SysB, носитель источника которого (unit) не равен носителю цели (bool) |
+| `err_operator` | Theorem | Сводная теорема о моноиде внутренних операторов, их вложении во внешние и несовпадении носителей при внешнем взаимодействии |
+
+**Key lemmas (deep):**
+
+- **`inside_operators_monoid`** - Для произвольной системы S : FunctionalSystem L и трех эндоморфизмов f, g, h : InsideOperator S выводит из лемм ERRComposition двустороннюю нейтральность err_id S и ассоциативность err_comp относительно err_morph_eq. _(monoid, endomorphism, 0-axioms)_
+- **`outside_source_can_differ`** - Без дополнительных посылок строит внешний оператор (SysU, morUB) на SysB и доказывает неравенство типов-носителей unit <> bool приведением к противоречию двух различных элементов true <> false. _(interaction, witness, 0-axioms)_
+- **`err_operator`** - Сводная конъюнкция четырех утверждений для систем уровня L: законов моноида InsideOperator, равенства источника при embed_inside, формулы композиции outside_via и свидетеля различного носителя внешнего оператора. _(capstone, operator, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Оформлено категориальное разграничение внутренних операторов системы (моноид эндоморфизмов) и внешних взаимодействий (объекты категории над S с композицией через морфизм связи) с конструктивным свидетелем различия носителей.
+> _Caveat:_ Определения представляют собой тонкие синонимы типов и сигма-обертку над ERRMorphism из ERRComposition; законы моноида напрямую переэкспортируют err_id_left/right и err_comp_assoc, а структурные тождества доказываются через reflexivity.
+
+---
+
+## #2002 - `src/foundation/ERRProcessBridge.v` - score 2 (methods)
+
+**Trajectory Bridge Between Static FunctionalSystems and Stage-Indexed Processes**
+
+- **Topic.** Locally defines stage-indexed processes (GenProcess, RealProcess) and eventual constancy (terminates), identifying ERRDynamics trajectories with processes and the halving Q-system trajectory with the geometric sequence (1/2)^n. Contrasts terminating dynamics (one-step boolean collapse) with the non-terminating level-tower depth process.
+- **Role.** Connects the categorical E/R/R foundation thread (ERRDynamics, ERRDynamicsArrow, ERRLevelTower) conceptually to the P4 process ontology.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lia; ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRDynamics, foundation.ERRDynamicsArrow, foundation.ERRLevelTower
+- **E/R/R.** _Elements:_ Carrier states along trajectories, rational powers (1/2)^n, and natural-number level depths along lvl_iter. _Roles:_ Process wrappers dyn_process, halve_real, tower_process, stage evaluation observe, and eventual-constancy predicate terminates. _Rules:_ Observation equals iterated evolution (observe = evolve), geometric recurrence for halve_real, and dichotomy between terminating and strictly climbing processes. _P4:_ Illustrates the finitization boundary via eventual constancy of finite collapse versus unbounded non-termination of the level tower.
+- **Classical counterpart.** Discrete-time dynamical orbits (nat -> X) and geometric sequences (1/2)^n versus stationary vs strictly ascending sequences; framed here as uniting static E/R/R FunctionalSystems with ToS stage-indexed processes.
+- **Tags.** foundation, err-core, process-bridge, dynamics, level-tower, 0-axioms
+- **Notes.** Фактический счёт: 7 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Заголовок и комментарий к err_process_bridge («THE STATIC CATEGORY AND THE P4 PROCESS ONTOLOGY ARE ONE») звучат сильнее формального содержания: модуль не импортирует библиотеку process/, переопределяя GenProcess := nat -> A и RealProcess := nat -> Q локально без свойства Коши. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `GenProcess` | Definition | Локальное определение обобщенного процесса со значениями в типе A как последовательности nat -> A |
+| `observe` | Definition | Функция наблюдения значения процесса на конечном шаге n |
+| `RealProcess` | Definition | Локальное определение вещественного P4-процесса как рациональной последовательности nat -> Q |
+| `terminates` | Definition | Предикат завершения процесса (стабилизации последовательности начиная с некоторого индекса N) |
+| `dyn_process` | Definition | Представление траектории внутреннего оператора системы f из начального состояния x0 как обобщенного процесса |
+| `dyn_process_observe` | Lemma | Дефиниционное равенство наблюдения процесса динамики на шаге n и n-кратной эволюции evolve f x0 n |
+| `halve_real` | Definition | Траектория оператора деления пополам halve из 1 в рациональной системе SQ как элемент RealProcess |
+| `halve_real_start` | Lemma | Начальное условие траектории деления пополам: значение на нулевом шаге равно 1#1 |
+| `halve_real_step` | Lemma | Рекуррентное соотношение геометрической прогрессии halve_real (S n) = (1#2) * halve_real n |
+| `collapse_evolve_true` | Lemma | Выход булевой динамики схлопывания collapse из false в состояние true начиная с первого шага |
+| `dyn_collapse_terminates` | Lemma | Доказательство стабилизации (terminates) процесса динамики collapse с первого шага в значении true |
+| `tower_process` | Definition | Процесс глубины иерархии уровней на шаге n, заданный через level_depth (lvl_iter n L) |
+| `tower_process_not_terminates` | Lemma | Незавершаемость процесса подъема по башне уровней для любого стартового уровня L ввиду строгого роста глубины |
+| `err_process_bridge` | Theorem | Сводная теорема, объединяющая наблюдение динамики, рекуррентность (1/2)^n, завершаемость collapse и незавершаемость башни уровней |
+
+**Key lemmas (deep):**
+
+- **`halve_real_step`** - Для любого шага n : nat проверяет по определению trajectory и оператора halve из ERRDynamicsArrow рекуррентное равенство halve_real (S n) = ((1 # 2) * halve_real n)%Q через reflexivity. _(real-process, dynamics, 0-axioms)_
+- **`dyn_collapse_terminates`** - Без дополнительных посылок предъявляет порог N = 1 и предельное состояние true, доказывая стабилизацию траектории dyn_process collapse false для всех n >= 1. _(termination, dynamics, 0-axioms)_
+- **`tower_process_not_terminates`** - Для произвольного уровня L : Level доказывает от противного ~ terminates (tower_process L), используя лемму tower_climbs о строгом возрастании глубины при шаге S N и арифметику lia. _(level-tower, non-termination, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Сопоставлены траектории эндоморфизмов FunctionalSystem и последовательностная модель процессов с явным разделением стабилизирующейся динамики (collapse) и строго растущего процесса уровней (tower_process).
+> _Caveat:_ Типы GenProcess и RealProcess переопределены локально как nat -> A и nat -> Q без реального импорта модулей из директории process/ (и без условия фундаментальности Коши на RealProcess), а dyn_process является буквальным синонимом trajectory.
+
+---
+
+## #2003 - `src/foundation/ERRProcessConstitution.v` - score 2 (methods)
+
+**Process-Level Constitutions on Stage-Indexed Relations and Monotone Settling**
+
+- **Topic.** Reformulates E/R/R Constitutions from predicates on static binary relations to predicates on stage-indexed relation processes ProcRel D := nat -> D -> D -> Prop. Proves that lifting static constitutions stagewise recovers the static notion on constant processes, preserves refinement order cstronger, and strictly misses inter-stage rules such as monotone_settling.
+- **Role.** Extends TheoryOfSystems_Core_ERR and foundation.ERRCombinationCalculus by lifting the Rules tier from static relations to discrete-time relational processes.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRCombinationCalculus
+- **E/R/R.** _Elements:_ Carrier domains D, discrete time stages n : nat, and stage-indexed binary relations Rp : ProcRel D. _Roles:_ Constant relation embedding const_rel, stagewise rule lift stagewise, and inter-stage persistence rule monotone_settling. _Rules:_ Process constitutions ProcConstitution constraining either individual stages (stagewise C) or transitions between consecutive stages. _P4:_ Treats binary relating as unfolding across finite stages rather than given all at once, with static relations recovered as constant processes.
+- **Classical counterpart.** Temporal/stage-indexed relational properties (monotone Kripke/persistence frames nat -> D -> D -> Prop) versus static first-order/higher-order relational properties (D -> D -> Prop).
+- **Tags.** foundation, err-core, process-ontology, constitution, monotone-relations, 0-axioms
+- **Notes.** Фактический счёт: 5 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `ProcRel` | Definition | Тип процессуального отношения на носителе D как пошаговой последовательности бинарных отношений nat -> D -> D -> Prop |
+| `const_rel` | Definition | Вложение статического бинарного отношения R в тип ProcRel в виде стационарного (постоянного по шагам) процесса |
+| `ProcConstitution` | Definition | Тип процессуальной конституции (правила), полиморфно задающей условие на ProcRel D для любого носителя D |
+| `stagewise` | Definition | Пошаговый подъем статической конституции C, требующий выполнения C D (Rp n) на каждом этапе n |
+| `monotone_settling` | Definition | Чисто процессуальное правило монотонного установления связи: если пара связана на шаге n, она остается связанной на шаге S n |
+| `stagewise_const` | Lemma | Эквивалентность пошагово поднятой конституции на стационарном процессе const_rel R и исходной статической конституции C D R |
+| `stagewise_preserves_refinement` | Lemma | Монотонность оператора stagewise относительно порядка усиления конституций cstronger из ERRCombinationCalculus |
+| `monotone_is_process_level` | Lemma | Отделимость monotone_settling от пошагового подъема тривиальной конституции на двух процессах над носителем unit |
+| `relating_genuinely_unfolds` | Lemma | Существование монотонно устанавливающегося процесса на unit, где пара не связана на шаге 0 и становится связанной на шаге 1 |
+| `err_process_constitution` | Theorem | Сводная теорема о восстановлении статических конституций, сохранении cstronger и несводимости монотонного установления к пошаговым правилам |
+
+**Key lemmas (deep):**
+
+- **`stagewise_const`** - Для любой статической конституции C, типа D и отношения R : D -> D -> Prop доказывает двустороннюю эквивалентность stagewise C D (const_rel R) <-> C D R оценкой в точке 0 и константным введением. _(process-constitution, conservative-extension, 0-axioms)_
+- **`monotone_is_process_level`** - Без дополнительных посылок строит на носителе unit два процесса Rp1 (всегда True) и Rp2 (True на 0, False далее), оба удовлетворяющие stagewise TrivialConstitution, но различающиеся по monotone_settling. _(separation, temporal-rule, 0-axioms)_
+- **`relating_genuinely_unfolds`** - Строит конкретный процесс на unit (False на шаге 0, True на шагах S _), доказывая конъюнкцию monotone_settling, отсутствия связи на шаге 0 и наличия связи на шаге 1. _(unfolding, witness, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Предложено обобщение конституций E/R/R на пошаговые последовательности отношений ProcRel с доказательством консервативности на константных отношениях и отделимости межшаговой монотонности monotone_settling.
+> _Caveat:_ Все доказательства элементарны (3–7 строк на одноэлементном типе unit с отношениями True/False); отделимость в monotone_is_process_level сформулирована конкретно относительно stagewise TrivialConstitution.
+
+---
+
+## #2004 - `src/foundation/ERRProductGeneral.v` - score 2 (methods)
+
+**General Categorical Product of E/R/R Systems for Any Product-Closed Constitution**
+
+- **Topic.** Generalizes fs_product from EquivalenceConstitution to any constitution C satisfying product_closed C, constructing projections, pairing morphisms, computation rules, and mediator uniqueness up to err_morph_eq. Recovers the equivalence-system product Roles and instantiates the product on TrivialConstitution boolean systems.
+- **Role.** Removes the equivalence-only restriction of foundation.ERRComposition and subsumes foundation.ERRProductUniversal.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition
+- **E/R/R.** _Elements:_ FunctionalSystems S1, S2, Z sharing level L, Cartesian pair carriers, and product-closed constitutions C. _Roles:_ Product assembly fs_product_gen, projections fs_proj1_gen/fs_proj2_gen, and universal mediator fs_pair_gen. _Rules:_ Closure hypothesis product_closed C gating composite system formation and universal cone equations. _P4:_ Shows EquivalenceConstitution is an unforced specialization for binary products: any product_closed constitution admits the universal product.
+- **Classical counterpart.** Categorical binary products in full subcategories of relational structures closed under direct products; generalizes setoid products from equivalences to any product-closed predicate on binary relations.
+- **Tags.** foundation, err-core, categorical-product, universal-property, constitution, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed + 3 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `fs_product_gen` | Definition | Конструкция прямого произведения двух систем уровня L, разделяющих произвольную замкнутую относительно произведений конституцию C |
+| `fs_product_gen_elements` | Lemma | Тождество носителя обобщенного произведения декартову произведению носителей сомножителей |
+| `fs_product_gen_roles` | Lemma | Тождество ролевого отношения обобщенного произведения покомпонентному отношению prod_rel |
+| `fs_product_gen_rules` | Lemma | Сохранение общей конституции C в качестве конституции обобщенного произведения fs_product_gen |
+| `fs_proj1_gen` | Definition | Морфизм первой проекции из обобщенного произведения fs_product_gen в первую систему S1 |
+| `fs_proj2_gen` | Definition | Морфизм второй проекции из обобщенного произведения fs_product_gen во вторую систему S2 |
+| `fs_pair_gen` | Definition | Универсальный разделяющий морфизм <g1, g2> из пробной системы Z в обобщенное произведение fs_product_gen |
+| `product_gen_proj1` | Lemma | Вычислительное правило первой проекции: композиция спаривания fs_pair_gen с fs_proj1_gen экстенсионально равна g1 |
+| `product_gen_proj2` | Lemma | Вычислительное правило второй проекции: композиция спаривания fs_pair_gen с fs_proj2_gen экстенсионально равна g2 |
+| `product_gen_mediator_unique` | Lemma | Единственность универсального морфизма в fs_product_gen с точностью до err_morph_eq через surjective_pairing |
+| `fs_product_gen_recovers_equiv` | Lemma | Совпадение ролевого отношения fs_product_gen при C = EquivalenceConstitution с исходным fs_product из ERRComposition |
+| `STriv` | Definition | Конкретная булева система уровня L2 с тривиальной конституцией TrivialConstitution |
+| `STriv_triv` | Definition | Доказательство-рефлексивность того, что конституция STriv равна TrivialConstitution |
+| `Striv_prod` | Definition | Произведение STriv x STriv, построенное через fs_product_gen для TrivialConstitution |
+| `trivial_product_general` | Lemma | Проверка того, что произведение Striv_prod несет конституцию TrivialConstitution вне класса эквивалентностей |
+| `err_product_general` | Theorem | Сводная теорема о триаде обобщенного произведения, универсальных тождествах проекций и применимости к TrivialConstitution |
+
+**Key lemmas (deep):**
+
+- **`product_gen_mediator_unique`** - При условии product_closed C и совпадения конституций S1, S2 с C доказывает для любого морфизма h : Z -> fs_product_gen, что из равенств проекций h с g1 и g2 следует err_morph_eq h (fs_pair_gen ... g1 g2) через surjective_pairing. _(universal-property, categorical-product, 0-axioms)_
+- **`fs_product_gen_recovers_equiv`** - Для любых систем S1, S2 с EquivalenceConstitution устанавливает по определению совпадение get_Roles обобщенного произведения fs_product_gen и частного fs_product. _(specialization, equivalence, 0-axioms)_
+- **`err_product_general`** - Сводная теорема, объединяющая компоненты триады fs_product_gen для любой product_closed конституции C, уравнения проекций спаривания и конкретный экземпляр Striv_prod. _(capstone, categorical-product, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Категориальное произведение систем E/R/R обобщено с эквивалентностных конституций на произвольные конституции со свойством product_closed с полным доказательством универсального свойства (существование и единственность медиатора).
+> _Caveat:_ Градуировка уровня элементов произведения fs_element_level несимметрично берется по первой координате fst p, а единственность медиатора установлена относительно поточечного равенства отображений err_morph_eq (без proof irrelevance на полях записи).
+
+---
+
+## #2005 - `src/foundation/ERRProductUniversal.v` - score 1 (exposition)
+
+**Universal Property of the Equivalence-System Binary Product**
+
+- **Topic.** Supplies the pairing mediator fs_pair for ERRComposition.fs_product on EquivalenceConstitution systems and proves the two projection beta-laws together with mediator uniqueness up to err_morph_eq.
+- **Role.** Short categorical addendum completing the binary product of foundation.ERRComposition before its full generalization in foundation.ERRProductGeneral.
+- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition
+- **E/R/R.** _Elements:_ FunctionalSystems T, S1, S2 at level L and pairs of carrier elements. _Roles:_ Componentwise pairing morphism fs_pair composed with projections fs_proj1 and fs_proj2. _Rules:_ Universal cone equations and extensional uniqueness of the mediating morphism. _P4:_ Componentwise pairing and surjective_pairing uniquely force the categorical product structure on equivalence systems.
+- **Classical counterpart.** Universal property of binary Cartesian products in the category of setoids (existence and extensional uniqueness of pairing morphisms).
+- **Tags.** foundation, err-core, categorical-product, universal-property, 0-axioms
+- **Notes.** Фактический счёт: 4 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 5 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `fs_pair` | Definition | Разделяющий морфизм спаривания <f1, f2> : T -> S1 x S2 для эквивалентностных систем |
+| `product_proj1` | Theorem | Восстановление первого морфизма f1 при композиции спаривания fs_pair с первой проекцией fs_proj1 |
+| `product_proj2` | Theorem | Восстановление второго морфизма f2 при композиции спаривания fs_pair со второй проекцией fs_proj2 |
+| `product_mediator_unique` | Theorem | Единственность морфизма в произведение S1 x S2 с заданными проекциями с точностью до err_morph_eq |
+| `err_product_universal` | Theorem | Сводная теорема об универсальном свойстве бинарного произведения эквивалентностных E/R/R-систем |
+
+**Key lemmas (deep):**
+
+- **`product_mediator_unique`** - Для любых эквивалентностных систем S1, S2, произвольной системы T и морфизма g : T -> fs_product S1 S2 при выполнении err_morph_eq (err_comp g fs_proj1) f1 и аналогично для fs_proj2 доказывает err_morph_eq g (fs_pair H1 H2 f1 f2) через surjective_pairing. _(universal-property, uniqueness, 0-axioms)_
+- **`err_product_universal`** - При посылках EquivalenceConstitution на S1 и S2 соединяет оба уравнения проекций (product_proj1, product_proj2) и единственность медиатора (product_mediator_unique) для любой пары морфизмов f1, f2. _(capstone, categorical-product, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Короткое дополнение к ERRComposition, аккуратно доказывающее универсальное свойство бинарного произведения эквивалентностных систем через покомпонентное спаривание и surjective_pairing.
+> _Caveat:_ Короткий файл из 4 стандартных лемм на парах, полностью перекрываемый более общим модулем ERRProductGeneral.
+
+---
+
+## #2006 - `src/foundation/ERRProperty.v` - score 1 (exposition)
+
+**System Properties, Observables, and Emergence as Non-Separable Composite Roles**
+
+- **Topic.** Defines Property and Observable as predicates and functions on FunctionalSystem L, projects fs_functional as system_has_essence, and aliases separable and non-separable composite relations from ERREntanglement as part_reducible and emergent, re-exporting product reducibility and parity emergence.
+- **Role.** Lightweight conceptual capstone wrapper unifying terminology across TheoryOfSystems_Core_ERR, foundation.ERRComposition, and foundation.ERREntanglement.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERREntanglement
+- **E/R/R.** _Elements:_ FunctionalSystems S at level L and composite carrier pairs (D1 * D2). _Roles:_ System-level predicates Property, value maps Observable, and composite binary relations classified as part_reducible or emergent. _Rules:_ Every FunctionalSystem satisfies get_Rules via fs_functional; prod_rel lies in the separable image while parity_roles lies outside it. _P4:_ Frames non-separable composite Roles (parity correlation) as emergent whole-level structure not reducible to component Roles.
+- **Classical counterpart.** Predicates/functionals on mathematical structures and non-factorizable (non-separable) joint relations on Cartesian products; framed philosophically as essence, observables, and part-whole emergence.
+- **Tags.** foundation, err-core, emergence, observables, separability, 0-axioms
+- **Notes.** Фактический счёт: 5 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 11 объявлений Closed under the global context. Заявленный философский вывод «EXISTENCE -> ESSENCE» в лемме system_has_essence формально является тавтологической проекцией поля записи fs_functional S, а вся секция эмерджентности представляет собой переименование separable / ~ separable из ERREntanglement с однострочными exact-реэкспортами. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (11):**
+
+| name | kind | role |
+|---|---|---|
+| `Property` | Definition | Тип свойства систем уровня L как предиката FunctionalSystem L -> Prop |
+| `Observable` | Definition | Тип наблюдаемой на системах уровня L со значениями в V как функции FunctionalSystem L -> V |
+| `system_has_essence` | Lemma | Утверждение о выполнении конституции get_Rules S в любой системе S, прямо проектирующее поле fs_functional |
+| `rules_observable` | Definition | Наблюдаемая, извлекающая конституцию fs_constitution из системы |
+| `carrier_observable` | Definition | Наблюдаемая, извлекающая тип-носитель элементов get_Elements из системы |
+| `part_reducible` | Definition | Предикат сводимости бинарного отношения на D1 * D2 к частям, определенный как синоним separable из ERREntanglement |
+| `emergent` | Definition | Предикат эмерджентности бинарного отношения на D1 * D2, определенный как отрицание ~ separable R |
+| `product_is_reducible` | Lemma | Сводимость к частям покомпонентного произведения отношений prod_rel R1 R2 (прямой реэкспорт prod_rel_separable) |
+| `parity_is_emergent` | Lemma | Эмерджентность четностной корреляции parity_roles (прямой реэкспорт parity_not_separable) |
+| `parity_system_emergent` | Lemma | Эмерджентность ролевого отношения системы parity_system (прямой реэкспорт parity_system_entangled) |
+| `err_property` | Theorem | Сводная теорема-конъюнкция, объединяющая system_has_essence, product_is_reducible и оба свидетеля эмерджентности четности |
+
+**Key lemmas (deep):**
+
+- **`system_has_essence`** - Для произвольной системы S : FunctionalSystem L возвращает доказательство get_Rules S прямой проекцией поля записи exact (fs_functional S). _(record-projection, essence, 0-axioms)_
+- **`parity_system_emergent`** - Без дополнительных посылок устанавливает emergent (get_Roles parity_system), что по определению совпадает с ~ separable и доказывается вызовом exact parity_system_entangled из ERREntanglement. _(emergence, re-export, 0-axioms)_
+- **`err_property`** - Конъюнктивно объединяет четыре факта: проекцию fs_functional для всех систем, сепарабельность prod_rel и несепарабельность parity_roles и get_Roles parity_system. _(capstone, emergence, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Терминологическая сводка, связывающая понятия свойства/наблюдаемой системы с трактовкой эмерджентности как несепарабельности составного отношения вне образа prod_rel.
+> _Caveat:_ Все пять доказанных утверждений (Qed) состоят ровно из одной тактики exact (проекция поля fs_functional либо прямой реэкспорт готовых лемм из ERREntanglement); при этом предикаты part_reducible и emergent определены на голых отношениях (D1 * D2) -> (D1 * D2) -> Prop и формально даже не используют введенные выше типы Property и Observable.
+
+---
+
+## #2007 - `src/foundation/ERRQuotient.v` - score 2 (methods)
+
+**Role-Coarsening Quotient Systems and Co-Universal Factorization in E/R/R**
+
+- **Topic.** Defines a congruence on a FunctionalSystem S as an equivalence relation containing get_Roles S, and builds fs_quotient S E HE on the unchanged carrier get_Elements S with coarsened Roles E. Proves surjectivity of the identity-carried quotient morphism, unique factorization of congruence-respecting morphisms up to err_morph_eq, and collapse of boolean inequality into relatedness.
+- **Role.** Provides the categorical dual to subsystem restriction within the 0-axiom foundation.ERRComposition hierarchy, and supplies the discrete boolean classifier object SDisc used in ERRSubobjectClassifier.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition
+- **E/R/R.** _Elements:_ Unchanged carrier elements get_Elements S (specifically bool in the discrete witness SDisc) and congruence relations E. _Roles:_ Coarsened equivalence relation E, identity-carried quotient morphism fs_quot, and induced co-mediator fs_quot_mediator. _Rules:_ Congruence condition (EquivalenceConstitution plus inclusion of get_Roles S) and co-universal factorization equations. _P4:_ Coarsening forgets distinctions at the Roles level (relating true and false in SDisc/Efull) while keeping the underlying carrier type intact and axiom-free.
+- **Classical counterpart.** Setoid coarsening (replacing an equivalence relation by a coarser congruence on the same underlying carrier, without forming a quotient type) and its co-universal factorization property.
+- **Tags.** foundation, err-core, quotient-system, setoid-coarsening, co-universal-property, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 4 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 15 объявлений Closed under the global context. Фактор-система fs_quotient огрубляет только предикат эквивалентности Roles на неизменном типе-носителе (сетоидная конструкция, как честно отмечено в шапке), поэтому леммы fs_quot_surjective и fs_quot_factor доказываются за один шаг на тождественном отображении fun x => x. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (15):**
+
+| name | kind | role |
+|---|---|---|
+| `surjective` | Definition | Стандартный предикат сюръективности отображения f : A -> B (для каждого y существует прообраз x) |
+| `congruence` | Definition | Предикат конгруэнции на системе S: отношение эквивалентности E на носителе, содержащее исходные роли get_Roles S |
+| `fs_quotient` | Definition | Фактор-система S/E с тем же носителем элементов и огрубленным отношением ролей E при конституции эквивалентности |
+| `fs_quotient_elements` | Lemma | Сохранение типа-носителя элементов при переходе к фактор-системе fs_quotient |
+| `fs_quotient_roles` | Lemma | Равенство ролевого отношения фактор-системы fs_quotient выбранной конгруэнции E |
+| `fs_quot` | Definition | Канонический фактор-морфизм S -> S/E, действующий тождественно на элементах носителя |
+| `fs_quot_surjective` | Lemma | Сюръективность отображения носителя канонического фактор-морфизма fs_quot |
+| `fs_quot_mediator` | Definition | Индуцированный ко-медиатор S/E -> T для морфизма g : S -> T, уважающего конгруэнцию E |
+| `fs_quot_factor` | Lemma | Факторизация морфизма g через фактор-морфизм fs_quot и ко-медиатор fs_quot_mediator |
+| `fs_quot_factor_unique` | Lemma | Единственность ко-медиатора с точностью до err_morph_eq при условии факторизации через fs_quot |
+| `SDisc` | Definition | Дискретная булева система уровня L2 с отношением равенства @eq bool в качестве ролей |
+| `Efull` | Definition | Тотальное бинарное отношение на носителе SDisc, отождествляющее все элементы |
+| `Efull_congruence` | Lemma | Доказательство того, что тотальное отношение Efull является конгруэнцией на дискретной системе SDisc |
+| `quotient_collapses` | Lemma | Схлопывание различия в фактор-системе: true <> false, но в SDisc/Efull они связаны отношением ролей |
+| `err_quotient` | Theorem | Сводная теорема о сюръективности fs_quot, сохранении носителя, ко-универсальной факторизации и схлопывании различий |
+
+**Key lemmas (deep):**
+
+- **`fs_quot_factor`** - Для любых систем S, T уровня L, конгруэнции E на S и морфизма g : S -> T с условием согласованности Hresp доказывает err_morph_eq (err_comp (fs_quot S E HE) (fs_quot_mediator E HE g Hresp)) g через reflexivity. _(quotient, co-universal, 0-axioms)_
+- **`fs_quot_factor_unique`** - При тех же посылках для любого морфизма h : fs_quotient S E HE -> T из условия err_morph_eq (err_comp (fs_quot S E HE) h) g выводит err_morph_eq h (fs_quot_mediator E HE g Hresp), так как fs_quot тождественен на элементах. _(uniqueness, co-universal, 0-axioms)_
+- **`quotient_collapses`** - На конкретной дискретной булевой системе SDisc и тотальной конгруэнции Efull доказывает конъюнкцию true <> false и get_Roles (fs_quotient SDisc Efull Efull_congruence) true false. _(coarsening, witness, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Без аксиом фактор-типов реализована сетоидная фактор-конструкция для FunctionalSystem путем огрубления отношения Roles до конгруэнции E с проверкой ко-универсального свойства факторизации морфизмов.
+> _Caveat:_ Поскольку носитель get_Elements в fs_quotient не факторизуется, а остается прежним, отображение fs_quot на элементах — буквальное тождество fun x => x; поэтому сюръективность fs_quot_surjective, факторизация fs_quot_factor и единственность fs_quot_factor_unique тривиально сводятся к reflexivity и exact (Hh x).
+
+---
+
+## #2008 - `src/foundation/ERRRankAsymmetry.v` - score 2 (methods)
+
+**Non-Vacuous Filtering and Tier Underdetermination in FunctionalSystem**
+
+- **Topic.** Formalizes concrete consequences of the dependent signature of FunctionalSystem: EquivalenceConstitution rejects the non-reflexive relation both_true on bool, two distinct constitutions (Trivial vs Equivalence) accept the same (bool, eq) pair, every FunctionalSystem inhabits get_Rules via fs_functional, and bool admits distinct binary relations.
+- **Role.** Serves as Brick 1 of the internal E/R/R core series on TheoryOfSystems_Core_ERR, motivating morphism composition and constitution calculus.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR
+- **E/R/R.** _Elements:_ Boolean domain bool, binary relations @eq bool and both_true, constitutions TrivialConstitution and EquivalenceConstitution, and witness systems BoolEqTrivial and BoolEqEquiv. _Roles:_ Relations over domains constrained by constitutions via the record field fs_functional. _Rules:_ Constitutions act as non-vacuous predicates on (Elements, Roles), while neither Elements alone fix Roles nor (Elements, Roles) fix Rules. _P4:_ Exhibits concrete finite boolean witnesses confirming that lower tiers leave upper-tier choices open while upper tiers reject invalid lower-tier configurations.
+- **Classical counterpart.** Dependent record/telescope stratification (carrier Type -> relation D->D->Prop -> higher-order property Constitution) and simple finite non-implication counterexamples on booleans.
+- **Tags.** foundation, err-core, rank-asymmetry, underdetermination, boolean-witness, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Теорема rules_are_the_gate буквально возвращает поле записи fs_functional S, а сводная теорема err_rank_asymmetry фиксирует элементарные булевы контрпримеры к обратимости сигнатурных зависимостей записи FunctionalSystem, не выводя философский тезис «Rules > Roles > Elements» из внешних принципов. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `both_true` | Definition | Нерефлексивное бинарное отношение на bool, истинное только когда оба аргумента равны true |
+| `rules_can_reject` | Lemma | Опровержение EquivalenceConstitution bool both_true из-за нарушения рефлексивности на элементе false |
+| `rules_filter_nonvacuous` | Theorem | Существование конституции, носителя и отношения, отвергаемых этой конституцией (нетривиальность фильтра правил) |
+| `trivial_accepts_eq` | Lemma | Выполнение тривиальной конституции TrivialConstitution для отношения равенства на bool |
+| `equiv_accepts_eq` | Lemma | Доказательство рефлексивности, симметричности и транзитивности стандартного равенства @eq bool |
+| `BoolEqTrivial` | Definition | Функциональная система уровня L2 с носителем bool, ролями @eq bool и тривиальной конституцией |
+| `BoolEqEquiv` | Definition | Функциональная система уровня L2 с носителем bool, ролями @eq bool и конституцией эквивалентности |
+| `same_elements` | Lemma | Совпадение типов-носителей систем BoolEqTrivial и BoolEqEquiv |
+| `same_roles` | Lemma | Совпадение ролевых отношений систем BoolEqTrivial и BoolEqEquiv |
+| `different_rules` | Lemma | Неравенство конституций систем BoolEqTrivial и BoolEqEquiv, различающихся на отношении both_true |
+| `rules_are_the_gate` | Theorem | Выполнение get_Rules S для любой функциональной системы S через проекцию поля fs_functional |
+| `elements_underdetermine_roles` | Theorem | Существование типа-носителя (bool) с двумя неравными бинарными отношениями (@eq bool и both_true) |
+| `err_rank_asymmetry` | Theorem | Сводная теорема-конъюнкция о нетривиальности фильтра конституций, недоопределенности правил и ролей и выполнении get_Rules |
+
+**Key lemmas (deep):**
+
+- **`rules_filter_nonvacuous`** - Без дополнительных посылок предъявляет тройку (EquivalenceConstitution, bool, both_true) и доказывает ~ EquivalenceConstitution bool both_true подстановкой элемента false в условие рефлексивности. _(counterexample, constitution-filter, 0-axioms)_
+- **`different_rules`** - Доказывает неравенство fs_constitution BoolEqTrivial <> fs_constitution BoolEqEquiv: при допущении их равенства переносит тривиальную истинность TrivialConstitution bool both_true в EquivalenceConstitution bool both_true и получает противоречие с rules_can_reject. _(underdetermination, rank-asymmetry, 0-axioms)_
+- **`elements_underdetermine_roles`** - Предъявляет носитель bool и два отношения @eq bool и both_true, доказывая их неравенство оценкой на паре (false, false) через f_equal и discriminate. _(underdetermination, relations, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** На типе FunctionalSystem формально проверены нетривиальность конституционного фильтра и взаимная недоопределенность уровней Elements -> Roles -> Rules на явных конечных булевых примерах без аксиом (включая непротиворечивое отделение от classic в контексте Core_ERR).
+> _Caveat:_ Асимметрия рангов заложена в саму зависимую сигнатуру полей записи FunctionalSystem, поэтому доказательства сводятся к элементарным двустрочным контрпримерам на bool (both_true против eq) и прямой проекции поля fs_functional в rules_are_the_gate.
+
+---
+
+## #2009 - `src/foundation/ERRRepresentation.v` - score 2 (methods)
+
+**Six-Field Record Eta Decomposition and P1-Grading Residue of FunctionalSystem**
+
+- **Topic.** States the record eta-equality reconstructing any FunctionalSystem L from its six fields (three E/R/R fields, fs_functional, and two P1 level-grading fields) along with beta-extraction identities. Constructs two boolean systems at L3 sharing the same E/R/R triple while differing in fs_element_level (L1 vs L2), refuting naive determination by the triple alone.
+- **Role.** Brick 3 of the E/R/R core series on TheoryOfSystems_Core_ERR, clarifying which record fields beyond (Elements, Roles, Rules) distinguish two FunctionalSystems.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR
+- **E/R/R.** _Elements:_ FunctionalSystems S at level L, and concrete L3 boolean systems SysA (graded at L1) and SysB (graded at L2). _Roles:_ Constructor mkFunctionalSystem, triple projections (fs_domain, fs_relations, fs_constitution), gate fs_functional, and grading fs_element_level. _Rules:_ Record eta reconstruction law and strict inequality of P1 level assignments L1 <> L2 beneath L3. _P4:_ Locates the exact structural data beyond the E/R/R triple inside FunctionalSystem as the P1 level-hierarchy witness.
+- **Classical counterpart.** Inductive record eta-expansion and non-injectivity of forgetting record fields (projection from a 6-field dependent record to 3 of its fields).
+- **Tags.** foundation, err-core, record-decomposition, level-grading, counterexample, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Название модуля ERRRepresentation и теоремы err_representation («Representation theorem») обещает существенно больше формального содержания: вместо изоморфного представления в духе Стоуна/Кэли/Йонеды доказывается стандартный эта-закон записи Coq (fs_eta) плюс двухстрочный пример различия поля fs_element_level (хотя в комментариях автор честно оговаривает тривиальность fs_eta). Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `fs_eta` | Lemma | Закон эта-реконструкции записи FunctionalSystem из ее шести проекций (триада E/R/R, гейт L4 и градуировка P1) |
+| `mk_extract_domain` | Lemma | Бета-правило извлечения носителя fs_domain после конструктора mkFunctionalSystem |
+| `mk_extract_relations` | Lemma | Бета-правило извлечения ролевого отношения fs_relations после конструктора mkFunctionalSystem |
+| `mk_extract_constitution` | Lemma | Бета-правило извлечения конституции fs_constitution после конструктора mkFunctionalSystem |
+| `SysA` | Definition | Булева тривиальная система на уровне L3 с константной градуировкой элементов на уровне L1 |
+| `SysB` | Definition | Булева тривиальная система на уровне L3 с константной градуировкой элементов на уровне L2 |
+| `triple_same` | Lemma | Совпадение всех трех компонент E/R/R-триады (Elements, Roles, Rules) у систем SysA и SysB |
+| `grading_differs` | Lemma | Неравенство функций градуировки fs_element_level у систем SysA и SysB при оценке на элементе true |
+| `triple_not_complete` | Theorem | Опровержение полноты одной E/R/R-триады: существование двух систем на уровне L3 с общей триадой, но разным уровнем элементов |
+| `err_representation` | Theorem | Сводная теорема, соединяющая эта-разложение FunctionalSystem на шесть полей и неполноту чистой E/R/R-триады без P1-градуировки |
+
+**Key lemmas (deep):**
+
+- **`fs_eta`** - Для любого уровня L и системы S : FunctionalSystem L доказывает равенство S = mkFunctionalSystem L ... деструкцией индуктивной записи destruct S и reflexivity. _(record-eta, decomposition, 0-axioms)_
+- **`triple_not_complete`** - Предъявляет на уровне L3 две системы SysA и SysB с общим носителем bool и общей конституцией TrivialConstitution, для которых уровни элементов true равны L1 и L2 соответственно и различаются через discriminate. _(counterexample, level-grading, 0-axioms)_
+- **`err_representation`** - Объединяет в конъюнкцию закон эта-разложения fs_eta для произвольной FunctionalSystem L и контрпример triple_not_complete к определяемости системы одной E/R/R-триадой. _(capstone, decomposition, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Явно зафиксировано разложение записи FunctionalSystem на E/R/R-триаду, доказательство конституции и P1-градуировку с конструктивным контрпримером (SysA против SysB на L3), опровергающим наивное отождествление системы с одной триадой.
+> _Caveat:_ Пять из восьми лемм (включая fs_eta и mk_extract_*) — стандартные однострочные эта/бета-тождества записи Coq (destruct S; reflexivity), а контрпример triple_not_complete проверяет лишь то, что три поля шестиполевой записи не фиксируют пятое поле fs_element_level (L1 <> L2).
+
+---
+
+## #2010 - `src/foundation/ERRStratification.v` - score 3 (new-framing)
+
+**Exact Audit of ERRWellFormedness and Cycle-Excluding Rank Stratification**
+
+- **Topic.** Proves the exact specification of ERRWellFormedness.is_well_formed (irreflexivity plus no Rule->Rule edge), demonstrating that it accepts a 2-cycle of Elements and rejects an acyclic Rule->Rule reference. Introduces strict rank-descending stratification (Rule=2 > Role=1 > Element=0), proves it implies well-formedness and excludes reference cycles of any length via transitive closure clos_trans, verifies concrete meta-tables, and introduces multi-category tables ERRSystemM to express Russell category mixing.
+- **Role.** Substantive audit and strengthening of foundation.ERRWellFormedness, foundation.ParadoxDiagnosis, and foundation.PrinciplesToERR.
+- **Counts.** Qed 29 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Bool, PeanoNat, Lia, List, Relations; ToS: foundation.Distinction, foundation.ERRWellFormedness, foundation.ParadoxDiagnosis, foundation.PrinciplesToERR
+- **E/R/R.** _Elements:_ Finite component indices k < errs_n_components E and boolean reference matrices in ERRSystem and ERRSystemM. _Roles:_ Component category assignments (Element/Role/Rule), numerical ranks 0/1/2 (cat_rank), and transitive reference chains clos_trans nat (ref_rel E). _Rules:_ Exact boolean characterization is_well_formed_spec, strict rank descent stratified, and category uniqueness unmixed. _P4:_ Works entirely on finite decidable component tables; strict rank descent forces acyclicity of arbitrary finite reference chains, while concrete table encodings remain hand-crafted models.
+- **Classical counterpart.** Strict rank-decreasing DAGs (well-founded 3-tier stratification preventing cycles in transitive closure) versus local edge constraints (irreflexivity + forbidden Rule->Rule edges) and functional vs relational typing of nodes.
+- **Tags.** foundation, err-core, stratification, well-formedness-audit, acyclicity, paradox-diagnosis, 0-axioms
+- **Notes.** Фактический счёт: 29 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 44 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (44):**
+
+| name | kind | role |
+|---|---|---|
+| `diag_check` | Fixpoint | Вспомогательная рекурсивная проверка отсутствия диагональных самоссылок на первых k компонентах таблицы |
+| `diag_check_spec` | Lemma | Спецификация diag_check m = true как отсутствия самоссылок errs_references E k k = false для всех k < m |
+| `refs_check` | Fixpoint | Вспомогательная рекурсивная проверка того, что компонента i не ссылается ни на одно правило среди первых j компонент |
+| `refs_check_spec` | Lemma | Эквивалентность refs_check m = true отсутствию ссылок из i на компоненты категории Cat_Rule с индексом j < m |
+| `rules_check` | Fixpoint | Вспомогательный внешний цикл проверки допустимости ссылок для всех правил с индексом меньше i |
+| `rules_check_spec` | Lemma | Спецификация rules_check m = true через выполнение refs_check i N = true для всех правил i < m |
+| `no_self_reference_unfold` | Lemma | Раскрытие определения no_self_reference E через локальную функцию diag_check |
+| `rules_above_elements_unfold` | Lemma | Раскрытие определения rules_above_elements E через локальную функцию rules_check |
+| `is_well_formed_spec` | Theorem | Точная логическая характеризация критерия is_well_formed: отсутствие петель длины 1 и отсутствие ссылок из Cat_Rule в Cat_Rule |
+| `no_references_well_formed` | Theorem | Любая таблица ERRSystem с пустой матрицей ссылок проходит критерий is_well_formed независимо от категорий |
+| `two_cycle_system` | Definition | Двухкомпонентная таблица элементов с взаимными ссылками 0 <-> 1 (цикл длины 2) |
+| `two_cycle_well_formed` | Theorem | Демонстрация того, что критерий is_well_formed пропускает цикл длины 2 в two_cycle_system |
+| `rule_refers_other_rule` | Definition | Ациклическая таблица из двух правил, в которой правило 1 ссылается на правило 0 |
+| `rule_refers_other_rule_ill_formed` | Theorem | Демонстрация того, что таблица rule_refers_other_rule не имеет самоссылок, но отвергается критерием is_well_formed |
+| `cat_rank` | Definition | Числовой ранг категории E/R/R: 0 для Element, 1 для Role и 2 для Rule |
+| `stratified` | Definition | Предикат стратификации таблицы: каждая ссылка строго понижает числовой ранг cat_rank компоненты |
+| `stratified_well_formed` | Theorem | Импликация: всякая стратифицированная таблица ERRSystem удовлетворяет булеву критерию is_well_formed |
+| `ref_rel` | Definition | Пропозициональное отношение прямой ссылки между валидными индексами компонент таблицы |
+| `stratified_chain_descends` | Lemma | Строгое убывание ранга cat_rank вдоль любой непустой цепочки ссылок в транзитивном замыкании clos_trans |
+| `stratified_no_reference_cycle` | Theorem | Отсутствие циклов ссылок произвольной длины (~ clos_trans nat (ref_rel E) k k) в любой стратифицированной таблице |
+| `self_reference_not_stratified` | Theorem | Несовместимость прямой самоссылки компоненты k < n со свойством стратификации таблицы |
+| `two_cycle_not_stratified` | Theorem | Исключение взаимного цикла длины 2 (two_cycle_system) условием строгой стратификации |
+| `no_references_stratified` | Theorem | Тривиальная стратифицированность любой таблицы без ссылок |
+| `err_meta_stratified` | Theorem | Доказательство стратифицированности мета-таблицы err_meta_system из PrinciplesToERR |
+| `distinction_meta_stratified` | Theorem | Доказательство стратифицированности мета-таблицы различения distinction_meta_system |
+| `paradox_tables_self_referential` | Theorem | Наличие прямой самоссылки в нулевой компоненте у каждой модельной таблицы парадоксов paradox_system p |
+| `paradox_tables_not_stratified` | Theorem | Ни одна из таблиц парадоксов paradox_system p не является стратифицированной |
+| `stratified_excludes_paradox_tables` | Theorem | Неравенство любой стратифицированной таблицы каждой из таблиц paradox_system p |
+| `self_application_vs_self_membership` | Theorem | Сопоставление самоприменения E/R/R (стратифицировано и ациклично) и таблицы Рассела (самоссылочна и не стратифицирована) |
+| `err_self_application_system` | Definition | Девятикомпонентная таблица самоприменения E/R/R с нетривиальными ссылками от правил к ролям и от ролей к элементам |
+| `err_self_application_stratified` | Theorem | Доказательство стратифицированности девятикомпонентной таблицы err_self_application_system |
+| `nat_system_refs` | Definition | Трехкомпонентная таблица натуральных чисел с явными ссылками правила следования на роль и элемент |
+| `nat_system_refs_stratified` | Theorem | Доказательство стратифицированности таблицы натуральных чисел со ссылками nat_system_refs |
+| `distinction_of_system` | Definition | Семикомпонентная таблица конструкции distinction_of с направленными ссылками от трех правил через две роли к двум элементам |
+| `distinction_of_system_stratified` | Theorem | Доказательство стратифицированности семикомпонентной таблицы distinction_of_system |
+| `analysed_tables_well_formed` | Theorem | Следствие о прохождении критерия is_well_formed всеми тремя проанализированными таблицами со ссылками |
+| `one_category_per_component` | Lemma | Функциональная однозначность категории каждой компоненты внутри стандартной записи ERRSystem |
+| `ERRSystemM` | Record | Расширенная запись таблицы E/R/R, допускающая одновременное исполнение одной компонентой нескольких категорий через m_plays |
+| `unmixed` | Definition | Предикат несмешанности категорий в ERRSystemM: каждая компонента играет не более одной категории |
+| `as_multi` | Definition | Каноническое вложение функциональной таблицы ERRSystem в мульти-категорийную запись ERRSystemM |
+| `err_cat_eqb_true` | Lemma | Корректность булева сравнения категорий err_cat_eqb: равенство true влечет пропозициональное равенство категорий |
+| `every_ERRSystem_unmixed` | Theorem | Невозможность выразить смешение категорий внутри ERRSystem: образ as_multi E всегда удовлетворяет unmixed |
+| `russell_mixed` | Definition | Однокомпонентная таблица в ERRSystemM, одновременно играющая категории Cat_Element и Cat_Rule («Element = Rule») |
+| `russell_mixed_is_mixed` | Theorem | Опровержение свойства unmixed для мульти-категорийной таблицы Рассела russell_mixed |
+
+**Key lemmas (deep):**
+
+- **`is_well_formed_spec`** - Для произвольной таблицы E : ERRSystem доказывает по индукции эквивалентность is_well_formed E = true конъюнкции отсутствия петель длины 1 и запрета ссылок из Cat_Rule в Cat_Rule, вскрывая пропуск циклов длины >= 2. _(specification, audit, 0-axioms)_
+- **`two_cycle_well_formed`** - Вычислением vm_compute доказывает, что двухэлементный взаимный цикл two_cycle_system проходит прежний булев фильтр is_well_formed = true, демонстрируя недостаточность старого критерия против опосредованной самореференции. _(counterexample, audit, 0-axioms)_
+- **`stratified_no_reference_cycle`** - При условии stratified E доказывает для любой компоненты k отсутствие циклов произвольной длины ~ clos_trans nat (ref_rel E) k k индукцией по транзитивному замыканию (stratified_chain_descends) и иррефлексивностью строгого неравенства рангов. _(stratification, transitive-closure, acyclicity, 0-axioms)_
+- **`every_ERRSystem_unmixed`** - Для любой таблицы E : ERRSystem доказывает unmixed (as_multi E), строго фиксируя, что функциональное поле errs_category : nat -> ERRCategory структурно не способно записать тезис «одна сущность в двух категориях». _(type-limitation, category-mixing, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Выполнен строгий внутренний аудит модуля ERRWellFormedness: точно охарактеризован булев фильтр is_well_formed (пропускающий 2-циклы и отвергающий ациклические ссылки Rule->Rule), введена ранговая стратификация с доказательством отсутствия циклов любой длины в clos_trans и выявлена невыразимость смешения категорий в записи ERRSystem с переходом к ERRSystemM.
+> _Caveat:_ Конкретные таблицы систем (err_self_application_system, nat_system_refs, distinction_of_system, russell_mixed) заданы вручную как конечные графы на индексах 0..8 после текстового разбора и не выводятся автоматически из Coq-термов соответствующих определений.
+
+---
+
+## #2011 - `src/foundation/ERRSubobjectClassifier.v` - score 2 (methods)
+
+**Subobject Classification in E/R/R Systems via Decidable Roles-Saturated Predicates**
+
+- **Topic.** Sets Omega := SDisc (boolean carrier with equality Roles) and proves that a predicate P on X : FunctionalSystem L2 admits a classifying morphism g : X -> Omega (P x <-> err_map g x = true) if and only if P is constructively decidable ({P x} + {~ P x}) and Roles-saturated, with uniqueness up to err_morph_eq. Contrasts discrete SDisc (all predicates saturated) with indiscrete SB (only constant predicates saturated).
+- **Role.** Resolves the topos subobject-classifier question on the foundation.ERRComposition category using foundation.ERRQuotient.SDisc and foundation.ERRDynamics.SB.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Bool; ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRQuotient, foundation.ERRDynamics
+- **E/R/R.** _Elements:_ Carrier elements of X : FunctionalSystem L2, truth values in Omega := SDisc, and witness decision procedures Pdec. _Roles:_ Equivalence-respecting condition roles_saturated and characteristic morphism char : X -> Omega. _Rules:_ Bidirectional equivalence between existence of a classifying ERRMorphism into Omega and (decidability * roles_saturated). _P4:_ Identifies failure of full classical topos-hood with two constructive/structural boundaries: decidability (H1 finitization) and preservation of Roles.
+- **Classical counterpart.** Subobject classifier in the category of setoids / Bishop sets vs elementary toposes: characteristic morphisms into discrete bool classify exactly decidable equivalence-saturated predicates.
+- **Tags.** foundation, err-core, subobject-classifier, topos-boundary, decidability, setoid, 0-axioms
+- **Notes.** Фактический счёт: 7 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Термин SubobjectClassifier используется в предикатно-прообразной постановке (P x <-> err_map g x = true на фиксированном уровне L2), без формализации категориальных мономорфизмов, терминального объекта с морфизмом true : 1 -> Omega и универсального свойства декартова квадрата. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `Omega` | Definition | Кандидат в классификатор подобъектов уровня L2, равный дискретной булевой системе SDisc с выделенным значением true |
+| `roles_saturated` | Definition | Предикат насыщенности свойства P относительно ролей системы X: связанные ролями элементы эквивалентны по P |
+| `char` | Definition | Характеристический E/R/R-морфизм X -> Omega для разрешимого и насыщенного относительно ролей предиката P |
+| `char_classifies` | Lemma | Корректность классификации: элемент x удовлетворяет P тогда и только тогда, когда char переводит x в true |
+| `char_unique` | Lemma | Единственность характеристического морфизма с точностью до err_morph_eq для любого классифицирующего морфизма g |
+| `classified_implies_decidable` | Lemma | Необходимое условие 1 (стена H1): всякий классифицируемый морфизмом в Omega предикат конструктивно разрешим в Type |
+| `classified_implies_saturated` | Lemma | Необходимое условие 2 (ролевой ярус): всякий классифицируемый морфизмом в Omega предикат насыщен относительно ролей X |
+| `sdisc_all_saturated` | Lemma | Автоматическая насыщенность любого предиката на дискретной системе SDisc, где роли сводятся к равенству |
+| `sb_saturated_is_constant` | Lemma | Вырожденность насыщенных предикатов на системе с полным отношением ролей SB до константных по истинности |
+| `err_subobject_classifier` | Theorem | Сводная теорема в Type (через произведение *), объединяющая классификацию, единственность и оба необходимых условия (разрешимость и насыщенность) |
+
+**Key lemmas (deep):**
+
+- **`char_unique`** - Для системы X уровня L2 и предиката P с разрешимостью Pdec и насыщенностью Psat доказывает, что любой морфизм g : ERRMorphism X Omega со свойством (forall x, P x <-> err_map g x = true) поточечно равен char X P Pdec Psat. _(subobject-classifier, uniqueness, 0-axioms)_
+- **`classified_implies_decidable`** - По данному морфизму g : ERRMorphism X Omega и эквивалентности P x <-> err_map g x = true конструктивно строит решатель forall x, {P x} + {~ P x} разбором булева равенства bool_dec (err_map g x) true. _(decidability, constructive-type, 0-axioms)_
+- **`classified_implies_saturated`** - По классифицирующему морфизму g : ERRMorphism X Omega выводит roles_saturated X P из сохранения ролей err_pres g (так как в Omega = SDisc отношение ролей есть пропозициональное равенство на bool). _(roles-saturation, setoid, 0-axioms)_
+- **`err_subobject_classifier`** - Формулирует в Type полное двустороннее решение на уровне L2: существование и единственность char для разрешимых насыщенных предикатов и обратное извлечение пары ({P x}+{~P x}) * roles_saturated X P из любого классифицирующего морфизма. _(capstone, topos-obstruction, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Получен конструктивный критерий классифицируемости предикатов булевым объектом Omega = SDisc в категории систем уровня L2: предикат имеет (единственный) характеристический морфизм тогда и только тогда, когда он разрешим в Type и инвариантен относительно get_Roles.
+> _Caveat:_ Подобъекты моделируются непосредственно предикатами P : get_Elements X -> Prop и прообразом true без категориального определения мономорфизмов и декартовых квадратов (pullbacks), а классификатор фиксирован на конкретном уровне иерархии L2.
+
+---
+
+## #2012 - `src/foundation/ERRSystemBridge.v` - score 2 (methods)
+
+**Embedding Criterion-Based Indexed Systems into E/R/R FunctionalSystems**
+
+- **Topic.** Constructs the map system_to_FS : System L -> FunctionalSystem L sending a criterion-based System L to the discrete EquivalenceConstitution system on its member sigma-type sig (crit_predicate ...), carrying crit_level_witness directly into fs_element_level. Proves five field-preservation lemmas and packages them in err_system_bridge.
+- **Role.** Bridges the two previously separate "System" records inside TheoryOfSystems_Core_ERR (Part III indexed System L and Section XVII FunctionalSystem L).
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR
+- **E/R/R.** _Elements:_ Indexed criterion-systems S : System L and member subtypes {x : crit_domain \| crit_predicate x}. _Roles:_ Canonical discrete equality @eq on the member subtype and embedding map system_to_FS. _Rules:_ EquivalenceConstitution on propositional equality and transfer of P2 level validity (crit_level_valid) to P1 element grading. _P4:_ Clarifies that Criterion-based systems specify membership and level bounds without native relational structure, embedding canonically as discrete E/R/R systems.
+- **Classical counterpart.** Canonical discrete-setoid functor embedding subtypes {x : D \| P x} with equality into relational structures.
+- **Tags.** foundation, err-core, system-bridge, subtype-embedding, level-hierarchy, 0-axioms
+- **Notes.** Фактический счёт: 6 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 7 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `system_to_FS` | Definition | Отображение-мост, переводящее критериальную систему System L в дискретную эквивалентностную FunctionalSystem L на подтипе ее элементов |
+| `bridge_elements` | Lemma | Тождество носителя образа system_to_FS сигма-типу элементов, удовлетворяющих предикату критерия |
+| `bridge_roles` | Lemma | Тождество ролевого отношения образа system_to_FS пропозициональному равенству на подтипе элементов |
+| `bridge_rules` | Lemma | Равенство конституции образа system_to_FS конституции эквивалентности EquivalenceConstitution |
+| `bridge_grading` | Lemma | Переход свидетеля уровня критерия crit_level_witness в функцию градуировки элементов fs_element_level |
+| `bridge_grading_valid` | Lemma | Перенос свойства валидности уровня критерия (P2: witness << L) в валидность P1-градуировки каждого элемента образа |
+| `err_system_bridge` | Theorem | Сводная теорема о компонентах триады и сохранении строгой иерархии уровней при вложении system_to_FS |
+
+**Key lemmas (deep):**
+
+- **`bridge_grading_valid`** - Для любого уровня L, критериальной системы S : System L и элемента e образа system_to_FS S доказывает строгую оценку уровня fs_element_level (system_to_FS S) e << L прямым обращением к полю crit_level_valid. _(level-hierarchy, bridge, 0-axioms)_
+- **`err_system_bridge`** - Для произвольной S : System L объединяет в конъюнкцию три проекционных равенства (носитель sig, дискретные роли @eq, конституция EquivalenceConstitution) и оценку уровня элементов << L. _(capstone, system-bridge, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Построен явный мост system_to_FS : System L -> FunctionalSystem L между двумя исторически раздельными определениями системы в TheoryOfSystems_Core_ERR с переносом свидетеля уровня критерия в P1-градуировку элементов.
+> _Caveat:_ Конструкция неинъективна (забываются поля sys_pos_bound и единственности позиции из System L, а роли назначаются тривиально как @eq), причем все шесть доказанных утверждений (Qed) — однострочные проекции полей (reflexivity / exact crit_level_valid) и их конъюнкция.
+
+---
+
+## #2013 - `src/foundation/ERRTerminalInitial.v` - score 2 (methods)
+
+**Terminal and Initial FunctionalSystems and Absence of a Zero Object**
+
+- **Topic.** Constructs the one-element terminal system fs_terminal (carrier unit) and empty initial system fs_initial (carrier Empty_set) in FunctionalSystem L2, proves unique universal morphisms up to pointwise equality err_morph_eq, and refutes SystemIso fs_initial fs_terminal.
+- **Role.** Closes the nullary limit/colimit inventory of the ERRMorphism category alongside ERRComposition, ERRCoproduct, ERRQuotient, and ERRIso.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (ERRMorphism, mkERRMorphism, err_map, err_morph_eq); ToS.foundation.ERRIso (SystemIso, iso)
+- **E/R/R.** _Elements:_ Single actual element tt : unit in fs_terminal and empty carrier Empty_set in fs_initial. _Roles:_ Terminal/initial objects fs_terminal and fs_initial, canonical collapse/vacuous morphisms fs_to_terminal and fs_from_initial, and Set-like separation no_zero_object. _Rules:_ Every L2 system admits a unique ERRMorphism into fs_terminal and out of fs_initial; 1 ≠ 0 blocks any isomorphism between them. _P4:_ Both universal objects have strictly finite carriers (cardinalities 1 and 0) at concrete level L2.
+- **Classical counterpart.** Terminal object 1 and initial object 0 in Set / Rel with 0 ≇ 1 (no zero object, unlike Ab); instantiated here for level-L2 FunctionalSystems and Roles-preserving ERRMorphisms.
+- **Tags.** foundation, err-category, terminal-initial, no-zero-object, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Объекты fs_terminal и fs_initial живут в категории ERRMorphism на уровне L2 и независимы от empty_system/unit_system из SystemCategory.v. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `fs_terminal` | Definition | Одноэлементная функциональная система уровня L2 с носителем unit, тотальным отношением True и эквивалентностной конституцией |
+| `fs_terminal_carrier` | Lemma | Тождество носителя get_Elements fs_terminal типу unit |
+| `fs_to_terminal` | Definition | Канонический морфизм из произвольной системы уровня L2 в fs_terminal, стягивающий все элементы в tt |
+| `fs_terminal_unique` | Lemma | Поточечное равенство err_morph_eq любых двух морфизмов в терминальную систему fs_terminal |
+| `terminal_universal` | Lemma | Универсальное свойство терминального объекта: существование и единственность морфизма из любой системы L2 в fs_terminal |
+| `fs_initial` | Definition | Пустая функциональная система уровня L2 с носителем Empty_set, пустым отношением False и вакуумной эквивалентностной конституцией |
+| `fs_initial_carrier` | Lemma | Тождество носителя get_Elements fs_initial пустому типу Empty_set |
+| `fs_from_initial` | Definition | Канонический пустой морфизм из начальной системы fs_initial в произвольную систему уровня L2 |
+| `fs_initial_unique` | Lemma | Поточечное равенство err_morph_eq любых двух морфизмов из начальной системы fs_initial |
+| `initial_universal` | Lemma | Универсальное свойство начального объекта: существование и единственность морфизма из fs_initial в любую систему L2 |
+| `no_zero_object` | Lemma | Неизоморфность начальной и терминальной систем (~ SystemIso fs_initial fs_terminal), исключающая нулевой объект |
+| `err_terminal_initial` | Theorem | Итоговая конъюнкция универсальных свойств терминального и начального объектов и отсутствия изоморфизма между ними |
+
+**Key lemmas (deep):**
+
+- **`terminal_universal`** - Для любой функциональной системы S : FunctionalSystem L2 без дополнительных посылок доказывает существование морфизма m : ERRMorphism S fs_terminal, единственного с точностью до поточечного равенства err_morph_eq. _(category-theory, terminal-object, 0-axioms)_
+- **`initial_universal`** - Для любой системы S : FunctionalSystem L2 без дополнительных посылок устанавливает существование вакуумного морфизма m : ERRMorphism fs_initial S и его единственность относительно err_morph_eq разбором пустого носителя. _(category-theory, initial-object, 0-axioms)_
+- **`no_zero_object`** - Безусловно опровергает существование изоморфизма SystemIso fs_initial fs_terminal: обратный морфизм отобразил бы tt : unit в элемент пустого типа Empty_set. _(no-zero-object, set-like-category, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Замыкает инвентарь нульарных пределов и копределов категории FunctionalSystem L2 с морфизмами ERRMorphism, фиксируя её Set-подобный характер (отсутствие нулевого объекта).
+> _Caveat:_ Конструкция жёстко привязана к уровню L2 (из-за требования fs_level_valid с элементом уровня L1 < L2), а все доказательства сводятся к однострочному разбору конструкторов unit и Empty_set.
+
+---
+
+## #2014 - `src/foundation/ERRTierIIResidue.v` - score 2 (methods)
+
+**Resolving Three Residual Simplifications in E/R/R Dynamics and Subsystems**
+
+- **Topic.** Strengthens dynamical conjugacy to Roles-preserving ERRMorphism isomorphisms (IsoConjugate), characterizes the return-time submonoid of flip at true as exactly Nat.Even, and constructs constituted sigma-subsystems fs_subsystem for restriction-stable constitutions.
+- **Role.** Refines ERRDynamicsConjugacy, ERRDynamicsAction, and ERRDynamicsInvariant by replacing three earlier deliberate simplifications with exact 0-axiom formulations.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** ToS.TheoryOfSystems_Core_ERR; ToS.foundation.ERRComposition (ERRMorphism, mkERRMorphism, err_map, err_id); ToS.foundation.ERRDynamics (InsideOperator, evolve, SB); ToS.foundation.ERRDynamicsArrow (flip); ToS.foundation.ERRDynamicsAction (return_times); ToS.foundation.ERRDynamicsConjugacy (Conjugate); ToS.foundation.ERRIso (iso); Stdlib.PeanoNat, Stdlib.Bool
+- **E/R/R.** _Elements:_ System carriers, sigma-subtypes {x \| A x}, inside dynamical operators, and parity orbits on bool. _Roles:_ IsoConjugate (Roles-preserving intertwining iso), return_times / Nat.Even, and restriction_stable / fs_subsystem / fs_incl. _Rules:_ Morphism-iso conjugacy entails set-conjugacy; flip returns to true iff step count is even; restriction-stable constitutions lift subsets to genuine FunctionalSystems. _P4:_ Distinguishes unforced technical simplifications (dissolved constructively in 0 axioms) from genuine H1 finitization limits.
+- **Classical counterpart.** Topological/algebraic isomorphism-conjugacy of dynamical systems, exact return-time submonoid 2N of Z/2Z-flip, and full relational substructures on sigma-subtypes.
+- **Tags.** foundation, err-dynamics, conjugacy, subsystem, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `IsoConjugate` | Definition | Предикат изоморфной сопряжённости двух внутренних операторов через изоморфизм ERRMorphism, сплетающий шаги динамики |
+| `iso_conjugate_is_conjugate` | Lemma | Импликация от сохраняющей роли изо-сопряжённости IsoConjugate к теоретико-множественной сопряжённости Conjugate |
+| `flip_iso_conjugate_self` | Lemma | Свидетельство обитаемости IsoConjugate: самосопряжённость оператора flip через тождественный морфизм err_id SB |
+| `even_S` | Lemma | Вспомогательная лемма о чётности следующего числа: Nat.even (S k) = negb (Nat.even k) |
+| `flip_true_eval` | Lemma | Явная формула орбиты переключения из true: evolve flip true n = Nat.even n |
+| `flip_return_iff_even` | Lemma | Точная характеризация времён возврата оператора flip в точку true как чётных чисел Nat.Even n |
+| `restriction_stable` | Definition | Свойство устойчивости конституции C при сужении носителя D и отношения R на сигма-подтип {x : D \| P x} |
+| `equiv_restriction_stable` | Lemma | Устойчивость эквивалентностной конституции EquivalenceConstitution относительно сужения на любое подмножество |
+| `trivial_restriction_stable` | Lemma | Устойчивость тривиальной конституции TrivialConstitution относительно сужения на подмножество |
+| `fs_subsystem` | Definition | Конструкция полноценной подсистемы FunctionalSystem L на подтипе {x \| A x} при условии restriction_stable конституции |
+| `fs_incl` | Definition | Морфизм включения ERRMorphism из подсистемы fs_subsystem в объемлющую систему через проекцию proj1_sig |
+| `fs_subsystem_triad` | Lemma | Равенства для триады подсистемы fs_subsystem: носитель-подтип, индуцированные роли и исходная конституция C |
+| `err_tier2_residue` | Theorem | Сводная теорема, объединяющая снятие всех трёх технических ослаблений динамики и подсистем E/R/R |
+
+**Key lemmas (deep):**
+
+- **`iso_conjugate_is_conjugate`** - Для любых систем S, S' уровня L и операторов f, f' из посылки IsoConjugate f f' (существование обратимого ERRMorphism phi, коммутирующего с динамикой) выводит теоретико-множественную сопряжённость Conjugate f f'. _(err-dynamics, conjugacy, 0-axioms)_
+- **`flip_return_iff_even`** - Для любого шага n : nat без дополнительных гипотез доказывает эквивалентность return_times flip true n <-> Nat.Even n через индуктивное вычисление орбиты evolve flip true n = Nat.even n и Nat.even_spec. _(err-dynamics, return-times, parity, 0-axioms)_
+- **`fs_subsystem_triad`** - При посылках restriction_stable C и fs_constitution S = C проверяет, что fs_subsystem C HC S H A образует корректную FunctionalSystem L с носителем {x \| A x}, ограниченными через proj1_sig ролями и конституцией C. _(subsystem, sigma-types, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратно усиливает три промежуточных определения ветки E/R/R-динамики до структурно точных версий (морфизм-сопряжённость, точный подмоноид возвратов 2N и конституированная подсистема).
+> _Caveat:_ Мономорфность морфизма включения fs_incl на общем типе Prop здесь не доказывается (требует иррелевантности доказательств для P x и разобрана отдельно в конечном случае в ERRFiniteQuotient); нетривиальный пример IsoConjugate ограничен рефлексивным flip.
+
+---
+
+## #2015 - `src/foundation/FourPathsOneSeries.v` - score 2 (methods)
+
+**Four Paths, One Series: Unifying Distinction Count, Level, Bit Length, and Position**
+
+- **Topic.** Proves that performed-distinction list length, Level depth, non-empty BitString length, and shifted Position number share base 1, step S, and range {n : nat | 1 <= n}, and links them directly via level_of_count and position_of_level.
+- **Role.** Closing audit synthesis for Part II (chapters II.2–II.5) of the Mathematics volume, tying CountingPresence, LevelAscent, BitStringCount, StructuralPath, and LevelNatIso together.
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.List, Stdlib.PeanoNat, Stdlib.Lia; ToS.TheoryOfSystems_Core_ERR; ToS.foundation.Distinction, PrimalityOfOne, CountingPresence, DistinctionSideRole; ToS.foundation.Binarity, BitString, BitStringCount, LevelAscent, StructuralPath; ToS.foundation.LevelNatIso (Require)
+- **E/R/R.** _Elements:_ Lists of performed distinctions Ds, hierarchy levels l : Level, binary records bs : BitString, and structural positions p : Position. _Roles:_ Four numeric readings — length Ds, level_depth l, bit_length bs, and pos_number p — plus direct bridges level_of_count and position_of_level. _Rules:_ Each path starts at 1 and advances by successor S; one additional distinction act advances count, level, bit record, and position simultaneously. _P4:_ Operates strictly on finite non-empty distinction lists and finite levels, explicitly noting that Coq nat is used as the pre-existing target.
+- **Classical counterpart.** Categorical uniqueness of the positive natural numbers N+ up to isomorphism (unary lists, inductive levels, binary bit-strings, 0-indexed positions shifted by +1); here mediated through Coq standard nat.
+- **Tags.** foundation, arithmetic-origins, distinction, levels, bitstring, 0-axioms
+- **Notes.** Фактический счёт: 14 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `pos_number_step` | Lemma | Перестановочность номера позиции pos_number со взятием следующей позиции S |
+| `four_bases_are_one` | Theorem | Равенство единице базовых значений всех четырёх путей: length [D], level_depth L1, bit_length one_bit и pos_number 0 |
+| `four_steps_are_S` | Theorem | Совпадение шага каждого из четырёх путей (добавление различения, LS, add_bit, S позиции) со взятием последователя S в nat |
+| `four_ranges_coincide` | Theorem | Характеризация области значений каждого из четырёх путей точным условием положительности 1 <= n |
+| `four_paths_reach_the_same_numbers` | Corollary | Следствие о взаимной эквивалентности достижимости числа n по счёту различений, глубине уровня, длине непустой битовой записи и номеру позиции |
+| `level_of_count` | Definition | Прямое отображение списка различений Ds в уровень иерархии через level_of_depth (length Ds) |
+| `level_of_count_one` | Lemma | Базовое равенство level_of_count [D] = L1 для одноэлементного списка различений |
+| `level_of_count_step` | Lemma | Переход к следующему уровню LS (level_of_count Ds) при добавлении различения к непустому списку presented Ds |
+| `depth_of_level_of_count` | Lemma | Восстановление длины непустого списка различений как глубины сопоставленного ему уровня |
+| `every_level_is_level_of_count` | Lemma | Сюръективность level_of_count: каждый уровень l реализуется некоторым непустым списком различений presented Ds |
+| `position_of_level` | Definition | Сопоставление уровню l его структурной позиции через изоморфизм LevelNatIso.level_to_nat |
+| `position_of_level_base` | Lemma | Равенство нулю технического индекса позиции базового уровня L1 |
+| `position_of_level_step` | Lemma | Сдвиг позиции уровня на S при переходе от l к следующему уровню LS l |
+| `pos_number_of_level` | Lemma | Совпадение порядкового номера позиции уровня pos_number (position_of_level l) с глубиной level_depth l |
+| `four_paths_one_series` | Theorem | Прямое совпадение глубины уровня, длины битовой записи и номера позиции с длиной списка различений при presented Ds и binary_record Ds bs |
+| `one_more_act_moves_all_four` | Theorem | Синхронный сдвиг счёта, уровня, битовой записи и позиции при добавлении ещё одного акта различения с выбранной стороной side_holds D s |
+
+**Key lemmas (deep):**
+
+- **`four_ranges_coincide`** - Для любого n : nat доказывает четвёрку эквивалентностей: принадлежность n области счёта от единицы, глубинам Level, длинам непустых BitString и номерам Position равносильна условию 1 <= n. _(number-foundations, range-equivalence, 0-axioms)_
+- **`four_paths_one_series`** - При посылках presented Ds (непустота списка актов) и binary_record Ds bs доказывает одновременное равенство level_depth (level_of_count Ds), bit_length bs и pos_number (position_of_level (level_of_count Ds)) величине length Ds. _(synthesis, distinction-series, 0-axioms)_
+- **`one_more_act_moves_all_four`** - При посылках presented Ds, binary_record Ds bs и side_holds D s устанавливает, что операция add_distinction Ds D одновременно увеличивает длину на S, поднимает уровень на LS, дописывает бит s в запись и сдвигает позицию на S. _(step-synchronization, distinction, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Сводит воедино четыре разработанных в корпусе пути порождения натурального ряда от единицы (счёт актов различения, иерархия уровней, битовая запись и позиционный путь), связывая их прямыми отображениями помимо общей проекции в nat.
+> _Caveat:_ Ряд натуральных чисел не конструируется заново: все четыре меры принимают значения в стандартном индуктивном типе nat из Coq, а леммы файла служат связующими редукциями между уже доказанными изоморфизмами.
+
+---
+
+## #2016 - `src/foundation/GraphTransitionN2.v` - score 3 (new-framing)
+
+**Rational Cayley Transform and Indivisible Unistochastic Transition for N = 2**
+
+- **Topic.** Verifies over Q that GraphUnitary.cayley_2 theta is the exact Cayley transform of the 2x2 antisymmetric graph matrix M_2 theta and is orthogonal for every rational theta, making Gamma_graph theta unistochastic and doubly stochastic, while at theta = 1 the two-step transition violates Chapman-Kolmogorov divisibility (49/625 vs 337/625).
+- **Role.** Completes the N = 2 deductive chain in Part I (chapter I.7) from antisymmetric distinction-graph weights in GraphUnitary to indivisible stochastic transitions in UnistochasticFromGraph.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.QArith, Stdlib.Qabs, Stdlib.Lia, Stdlib.ZArith, Stdlib.List, Stdlib.Lqa; ToS.foundation.UnistochasticFromGraph; ToS.foundation.GraphUnitary (Require)
+- **E/R/R.** _Elements:_ Two nodes of the minimal distinction graph and rational link weight theta : Q. _Roles:_ Antisymmetric generator M_2 theta, orthogonal rational Cayley matrix cayley_2 theta, and entrywise-squared transition matrix Gamma_graph theta. _Rules:_ Graph generator -> Cayley transform -> orthogonal amplitude matrix -> unistochastic transition matrix whose two-step amplitude square differs from the product of one-step probability matrices. _P4:_ All amplitudes and probabilities are exact 2x2 matrices over Q with no complex numbers or infinite limits.
+- **Classical counterpart.** Cayley transform U = (I + M/2)(I - M/2)^(-1) mapping skew-symmetric matrices so(2, Q) to SO(2, Q), unistochastic matrices \|U_ij\|^2, and Barandes-style indivisible (non-Markovian) stochastic transitions.
+- **Tags.** foundation, graph-unitary, cayley-transform, unistochastic, indivisibility, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `Id2` | Definition | Единичная матрица 2x2 над рациональными числами Q |
+| `I_minus_half` | Definition | Матрица I - M_2(theta)/2 для уравнения преобразования Кэли размера 2x2 |
+| `I_plus_half` | Definition | Матрица I + M_2(theta)/2 для правой части тождества преобразования Кэли размера 2x2 |
+| `cayley_2_is_cayley_transform` | Theorem | Тождество Кэли cayley_2(theta) * (I - M_2(theta)/2) == I + M_2(theta)/2 для всех индексов i, j < 2 и любого рационального theta |
+| `cayley_2_orthogonal` | Theorem | Прямая ортогональность U * U^T = I матрицы Кэли cayley_2 theta размера 2x2 при любом theta : Q |
+| `cayley_2_transpose_orthogonal` | Theorem | Транспонированная ортогональность U^T * U = I матрицы Кэли cayley_2 theta размера 2x2 при любом theta : Q |
+| `Gamma_graph` | Definition | Матрица переходных вероятностей графа, определённая покомпонентным квадратом gamma_of (cayley_2 theta) |
+| `graph_transition_unistochastic` | Theorem | Унистохастичность матрицы переходов Gamma_graph theta при любом рациональном весе theta |
+| `graph_transition_doubly_stochastic` | Corollary | Дважды стохастичность матрицы Gamma_graph theta как следствие её унистохастичности |
+| `cayley_2_at_1_is_U2` | Lemma | Покомпонентное совпадение параметрической матрицы cayley_2 1 с конкретной пифагоровой матрицей U2 из UnistochasticFromGraph |
+| `two_step` | Definition | Двухшаговая матрица амплитуд U * U размера 2x2 |
+| `two_step_U2_orthogonal` | Lemma | Прямая ортогональность квадрата матрицы амплитуд two_step U2 при theta = 1 |
+| `two_step_U2_transpose_orthogonal` | Lemma | Транспонированная ортогональность квадрата матрицы амплитуд two_step U2 при theta = 1 |
+| `two_step_transition_unistochastic` | Theorem | Унистохастичность двухшаговой матрицы переходов gamma_of (two_step U2) |
+| `two_step_transition_indivisible` | Theorem | Неделимость стохастического процесса при theta = 1: неравенство gamma_of (two_step U2) и произведения одношаговых матриц Gamma2 * Gamma2 |
+| `two_step_values` | Lemma | Точное рациональное вычисление компоненты (0,0): 49/625 для двухшагового перехода против 337/625 для марковского квадрата Gamma2^2 |
+
+**Key lemmas (deep):**
+
+- **`cayley_2_is_cayley_transform`** - Для любого рационального theta : Q и индексов i, j < 2 доказывает матричное тождество Кэли mat_prod (cayley_2 theta) (I_minus_half theta) 2 i j == I_plus_half theta i j с использованием необращения 4 + theta^2 в нуль. _(cayley-transform, rational-matrices, 0-axioms)_
+- **`graph_transition_unistochastic`** - Для произвольного рационального веса theta : Q без дополнительных условий доказывает унистохастичность матрицы Gamma_graph theta размера 2x2, предъявляя ортогональную с обеих сторон матрицу cayley_2 theta. _(unistochastic, doubly-stochastic, 0-axioms)_
+- **`two_step_transition_indivisible`** - Опровергает марковскую делимость gamma_of (two_step U2) == Gamma2 * Gamma2 на индексах < 2 при theta = 1, вычисляя несовпадение диагонального элемента (0,0): 49/625 против 337/625. _(stochastic-indivisibility, non-markovian, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Проводит чисто рациональную (над Q, без комплексных чисел) цепочку от антисимметричного генератора минимального графа различения через преобразование Кэли к унистохастической и марковски неделимой матрице переходов (в духе стохастически-квантового соответствия Барандеса, по памяти).
+> _Caveat:_ Все результаты доказаны строго для размерности N = 2 (матрицы 2x2 путём конечного перебора индексов 0 и 1 и тактики field), а неделимость проверена вычислением vm_compute в конкретной точке theta = 1.
+
+---
+
+## #2017 - `src/foundation/GroundedOrderedStructure.v` - score 2 (methods)
+
+**Well-Founded Grounding Orders and Structural Demands of Identity and Non-Contradiction**
+
+- **Topic.** Proves from well_founded dep on an abstract carrier U that dependency is irreflexive, asymmetric, acyclic under transitive closure, incompatible with any left-congruent equivalence across edges, and free of infinite descending nat-chains, instantiated on (nat, lt).
+- **Role.** Standalone foundational module using only Stdlib well-foundedness to formalize the philosophical claim that L4 (Sufficient Ground) + L5 (Order) impose N-shaped and T-shaped structural invariants on their domain.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.Relations; Stdlib.Wellfounded; Stdlib.Arith; Stdlib.Wf_nat
+- **E/R/R.** _Elements:_ Abstract subject carrier U, binary grounding-and-order relation dep : U -> U -> Prop, candidate congruences ident, and nat descent sequences. _Roles:_ Single relation dep carrying both grounding (L4) and strict hierarchy (L5) roles under well_founded dep; derived irreflexivity and edge-separation invariants. _Rules:_ Well-founded induction on dep (and wf_clos_trans) forbids self-grounding, 2-cycles, arbitrary finite cycles, cross-edge congruent identification, and infinite descent. _P4:_ Explicitly acknowledges that well_founded is stronger than bare strict partial order (buying finite descent) and that Leibniz equality pre-exists in Coq meta-logic.
+- **Classical counterpart.** Standard consequences of well-founded relations in constructive type theory (irreflexivity, asymmetry, acyclicity of transitive closure via wf_clos_trans, and no infinite descending chains).
+- **Tags.** foundation, well-founded, grounding-order, meta-pair, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 11 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (11):**
+
+| name | kind | role |
+|---|---|---|
+| `no_self_ground` | Theorem | Иррефлексивность фундированного отношения зависимости (~ dep x x), исключающая самообоснование |
+| `ground_asym` | Theorem | Асимметричность фундированного отношения зависимости (dep x y -> ~ dep y x) |
+| `no_mediated_cycle` | Theorem | Отсутствие опосредованных циклов произвольной длины: иррефлексивность транзитивного замыкания ~ clos_trans U dep x x |
+| `identity_cannot_cross_edges` | Theorem | Несовместимость любого сохраняющего структуру отношения тождества ident с ребром зависимости dep x y |
+| `ground_neq` | Theorem | Неравенство Лейбница концов любого ребра фундированной зависимости (dep x y -> x <> y) |
+| `no_infinite_descent` | Theorem | Отсутствие бесконечных убывающих цепей f : nat -> U вдоль фундированного отношения dep |
+| `meta_pair_demands` | Theorem | Сводная теорема из пяти инвариантов, налагаемых условием well_founded dep на носитель U |
+| `cycle_breaks_foundedness` | Theorem | Контрапозиция: наличие хотя бы одной петли dep x x разрушает фундированность отношения dep |
+| `levels_no_self` | Theorem | Инстанциация иррефлексивности на канонической модели уровней (nat, lt) |
+| `levels_asym` | Theorem | Инстанциация асимметричности на канонической модели уровней (nat, lt) |
+| `levels_finite_descent` | Theorem | Отсутствие бесконечно убывающих последовательностей натуральных чисел как инстанциация no_infinite_descent через lt_wf |
+
+**Key lemmas (deep):**
+
+- **`no_mediated_cycle`** - При единственной посылке WF : well_founded dep на типе U доказывает для каждого x : U отрицание ~ clos_trans U dep x x применением well_founded_ind к wf_clos_trans U dep WF. _(well-founded, acyclicity, 0-axioms)_
+- **`identity_cannot_cross_edges`** - При посылках WF : well_founded dep и совместимости ident_compat (ident x x' -> dep x y -> dep x' y) доказывает, что dep x y влечёт ~ ident x y, иначе y оказалось бы собственным основанием. _(well-founded, congruence, identity-demand, 0-axioms)_
+- **`no_infinite_descent`** - При посылке WF : well_founded dep конструктивно опровергает существование последовательности f : nat -> U со свойством forall n, dep (f (S n)) (f n) индукцией по фундированности. _(well-founded, finite-descent, 0-axioms)_
+- **`meta_pair_demands`** - Для любых U и dep : U -> U -> Prop из посылки well_founded dep выводит конъюнкцию иррефлексивности, асимметрии, различия концов ребра, ацикличности clos_trans и конечности спуска. _(synthesis, well-founded, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Даёт аккуратную аксиоматически чистую формализацию философского тезиса о том, что фундированный порядок обоснования (связка L4+L5) структурно запрещает самообоснование, циклы и отождествление основания с обоснованным.
+> _Caveat:_ Математическое содержание целиком состоит из классических элементарных свойств well_founded в стандартной библиотеке Coq; сам закон тождества и логическое отрицание уже встроены в метаязык Coq и из аксиом не выводятся (что честно оговорено в преамбуле файла).
+
+---
+
+## #2018 - `src/foundation/KnowledgeAnswerExists.v` - score 1 (exposition)
+
+**Ontological Existence of Answers via Excluded Middle vs Processual Reachability**
+
+- **Topic.** Defines has_answer t as content t \/ ~ content t, proves answer_exists and valid_question_has_answer from classic (L3), and combines them with KnowledgeProcess lemmas showing every stage is witnessed at budget S m while the completed totality fails.
+- **Role.** Short epistemic corollary module complementing KnowledgeInquiry and KnowledgeProcess with the ontological L3 reading of determinate targets.
+- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Imports.** ToS.foundation.Distinction (classic); ToS.foundation.KnowledgeInquiry (well_founded_question); ToS.foundation.KnowledgeProcess (process_not_wall_epistemic, every_stage_knowable, known_along_the_way, known_as_object, GenProcess, witnessed)
+- **E/R/R.** _Elements:_ Target type T, sharp propositional content : T -> Prop, process p : GenProcess A, and finite observation budget S m. _Roles:_ Determinate answer (has_answer), reachability road along the way (witnessed p (S m) m), and unobjectifiable totality (~ known_as_object p). _Rules:_ L3 (classic) guarantees content t \/ ~ content t; R1 guarantees concrete stage reachability at budget S m; ~exists-forall bars completed totality. _P4:_ Models sharp distinctions via Prop + classic while keeping epistemic traversal strictly processual and step-bounded.
+- **Classical counterpart.** Law of Excluded Middle (P \/ ~P) for propositional determinacy paired with constructive prefix reachability (forall m exists N) vs non-compactness (~ exists N forall m) on streams.
+- **Tags.** foundation, knowledge, excluded-middle, classic, process
+- **Notes.** Фактический счёт: 4 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 5 объявлений 2 Closed under the global context; опираются на аксиомы (3): answer_exists, valid_question_has_answer, answer_road_but_not_totality. Заметное превышение имени над формулировкой: answer_exists буквально применяет classic к произвольному предикату content t, а valid_question_has_answer игнорирует посылку well_founded_question resolved delineable t (доказательство: intros t _. apply answer_exists). Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `has_answer` | Definition | Предикат наличия определённого ответа о предмете t, заданный дизъюнкцией content t \/ ~ content t |
+| `answer_exists` | Theorem | Утверждение о наличии ответа has_answer t для любого t путём прямого применения аксиомы classic (L3) |
+| `valid_question_has_answer` | Corollary | Следствие о наличии ответа у каждого корректно поставленного вопроса well_founded_question (посылка корректности в доказательстве опускается) |
+| `answer_road_but_not_totality` | Theorem | Конъюнкция существования ответа (через classic) с достижимостью каждого этапа вдоль процесса и невозможностью завершённого свода из KnowledgeProcess |
+| `road_is_concrete` | Theorem | Конструктивная переформулировка every_stage_knowable: этап m любого процесса p засвидетельствован при бюджете S m |
+
+**Key lemmas (deep):**
+
+- **`valid_question_has_answer`** - При формальной посылке well_founded_question resolved delineable t выводит has_answer t (то есть content t \/ ~ content t); фактически посылка отбрасывается (intros t _) и применяется аксиома classic. _(epistemology, excluded-middle, classic)_
+- **`answer_road_but_not_totality`** - Объединяет в одну конъюнкцию valid_question_has_answer (опирающуюся на classic) и импортированную теорему process_not_wall_epistemic (known_along_the_way p /\ ~ known_as_object p) для любого GenProcess A. _(epistemology, forall-exists, classic)_
+- **`road_is_concrete`** - Для любого типа A, процесса p : GenProcess A и номера этапа m : nat без аксиом доказывает witnessed p (S m) m прямым вызовом KnowledgeProcess.every_stage_knowable. _(process, reachability, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Сопоставляет в одном коротком файле классическую онтологическую определённость ответа на чёткий вопрос и конструктивную асимметрию «по пути достижимо / как целое незавершимо» из KnowledgeProcess.
+> _Caveat:_ Три декларации (answer_exists, valid_question_has_answer, answer_road_but_not_totality) напрямую зависят от аксиомы Classical_Prop.classic; при этом has_answer t есть просто content t \/ ~ content t, в valid_question_has_answer условие well_founded_question вообще не используется в доказательстве, а road_is_concrete — однострочный псевдоним every_stage_knowable.
+
+---
+
+## #2019 - `src/foundation/KnowledgeBelief.v` - score 2 (methods)
+
+**Immutable Past Records, the Belief-as-Hypothesis Ground Ladder, and Overclaim Error**
+
+- **Topic.** Wraps KnowledgeProcess prefixes to show past holdings are never edited as actual holdings advance, classifies held structures by nat ground thresholds into groundless, belief (= hypothesis), and knowledge, and defines epistemic error as claiming CKnowledge when verification yields CBelief.
+- **Role.** Develops Direction (2) of the Theory of Knowledge branch on top of KnowledgeProcess, formalizing append-only history and graded sufficient-ground verification.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.List, Stdlib.PeanoNat, Stdlib.Lia; ToS.foundation.KnowledgeProcess (knowledge_how, knowledge_grows, stage_in_record, observe, GenProcess)
+- **E/R/R.** _Elements:_ Held structures h : H, ground measure ground : H -> nat, ordered thresholds hyp_threshold <= know_threshold, process holdings : GenProcess H, and three-valued Class. _Roles:_ Current state actual, append-only history record, middle class is_belief (= is_hypothesis), threshold checker verify, and misclassification predicate overclaim. _Rules:_ R5 appends actual n without mutating earlier entries; thresholds partition H into three classes; claiming CKnowledge for CBelief is a dishonest overclaim. _P4:_ Treats nat ground as a structural ordinal proxy for graded sufficient reason and forbids retroactive editing of finite prefix records.
+- **Classical counterpart.** Append-only event logs (immutable prefix history) combined with three-level ordinal threshold classification on natural numbers (ground < hyp_threshold <= know_threshold).
+- **Tags.** foundation, knowledge, belief, append-only, overclaim, 0-axioms
+- **Notes.** Фактический счёт: 13 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. Теорема belief_equals_hypothesis доказывается раскрытием синонима Definition is_belief (h : H) := is_hypothesis h (tauto), а verify определён как синоним actual_class. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (24):**
+
+| name | kind | role |
+|---|---|---|
+| `actual` | Definition | Актуальное удерживаемое содержание на шаге n как наблюдение observe holdings n |
+| `record` | Definition | Необратимая запись прошлых удержаний длины n, заданная через knowledge_how holdings n |
+| `record_appends_actual` | Lemma | Закон дописывания R5: запись на шаге S n получается конкатенацией record n с одноэлементным списком [actual n] |
+| `past_holding_preserved` | Theorem | Точное сохранение прошлого: k-й элемент записи record n при k < n совпадает с actual k |
+| `no_correction_of_past` | Theorem | Неизменность прошлого удержания: при k < n <= m элемент на позиции k в record m равен элементу в record n независимо от новых данных |
+| `groundless` | Definition | Предикат безосновательности структуры h: уровень основания строго ниже порога гипотезы (ground h < hyp_threshold) |
+| `is_hypothesis` | Definition | Предикат гипотезы: уровень основания лежит в полуинтервале hyp_threshold <= ground h < know_threshold |
+| `is_knowledge` | Definition | Предикат знания: уровень основания достигает или превосходит порог знания (know_threshold <= ground h) |
+| `is_belief` | Definition | Определение веры (убеждения) как точного синонима предиката гипотезы is_hypothesis |
+| `belief_equals_hypothesis` | Theorem | Дефиниционная эквивалентность is_belief h <-> is_hypothesis h |
+| `three_ground_classes` | Theorem | Трихотомия по уровню основания: каждая структура либо безосновательна, либо вера/гипотеза, либо знание |
+| `belief_not_knowledge` | Theorem | Несовместность классов веры и знания: is_belief h влечёт ~ is_knowledge h |
+| `knowledge_clears_hypothesis_floor` | Theorem | Следствие упорядоченности порогов hyp_threshold <= know_threshold: всякое знание преодолевает порог гипотезы |
+| `belief_is_grounded` | Theorem | Законность класса веры: всякое убеждение обладает достаточным основанием уровня не ниже hyp_threshold |
+| `Class` | Inductive | Индуктивный тип из трёх меток эпистемического класса: CGroundless, CBelief и CKnowledge |
+| `actual_class` | Definition | Вычислимая булева классификация структуры h по двум порогам know_threshold и hyp_threshold |
+| `verify` | Definition | Операция верификации эпистемического статуса, тождественная вычислению actual_class |
+| `honest_claim` | Definition | Предикат честной классификации: заявленный класс совпадает с результатом verify h |
+| `overclaim` | Definition | Предикат ошибки-превышения (overclaim): заявление класса CKnowledge при результате верификации CBelief |
+| `actual_class_knowledge` | Theorem | Корректность решающей процедуры для знания: actual_class h = CKnowledge <-> is_knowledge h |
+| `actual_class_belief` | Theorem | Корректность решающей процедуры для веры: actual_class h = CBelief <-> is_belief h |
+| `belief_claimed_as_knowledge_is_error` | Theorem | Теорема о том, что выдача убеждения is_belief h за CKnowledge образует overclaim и нарушает honest_claim |
+| `honest_belief_classification` | Theorem | Честность классификации убеждения своим собственным классом CBelief |
+| `belief_knowledge_capstone` | Theorem | Сводная теорема, объединяющая тождество веры и гипотезы, трихотомию, дизъюнктность и критерий overclaim |
+
+**Key lemmas (deep):**
+
+- **`no_correction_of_past`** - Для любого процесса holdings : GenProcess H, индексов k < n <= m и элемента по умолчанию d : H доказывает nth k (record m) d = nth k (record n) d через неизменность префикса stage_in_record. _(append-only, immutability, 0-axioms)_
+- **`three_ground_classes`** - Для произвольной функции ground : H -> nat и любых порогов hyp_threshold, know_threshold доказывает разбором Nat.lt_ge_cases полную трихотомию groundless h \/ is_belief h \/ is_knowledge h. _(trichotomy, ground-ladder, 0-axioms)_
+- **`belief_claimed_as_knowledge_is_error`** - При посылке is_belief h (то есть hyp_threshold <= ground h < know_threshold) выводит одновременно overclaim h CKnowledge и ~ honest_claim h CKnowledge через отражение булева сравнения actual_class_belief. _(verification, overclaim, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Соединяет необратимую префиксную запись процесса познания (отсутствие ретроактивной «правки прошлого») с трёхступенчатой пороговой моделью достаточного основания и формальным определением методологической ошибки как overclaim.
+> _Caveat:_ Отождествление веры и гипотезы заложено прямо в определение (Definition is_belief := is_hypothesis), поэтому belief_equals_hypothesis — дефиниционная тавтология, а классификация оснований сведена к линейному сравнению чисел nat.
+
+---
+
+## #2020 - `src/foundation/KnowledgeCollective.v` - score 2 (methods)
+
+**Structural Mechanisms of Collective Knowledge Without Group Consciousness**
+
+- **Topic.** Illustrates three structural ways a collective holds knowledge no individual holds: proper-part union on {0,1}, transitive composition 0->1->2 vs disconnected 0->1 | 2->3 via reach_closed, and intergenerational persistence under finite individual turnover.
+- **Role.** Self-contained Stdlib module developing Direction (4) of the Theory of Knowledge branch on structural collective emergence and connectivity.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.PeanoNat, Stdlib.Relations
+- **E/R/R.** _Elements:_ Items/nodes in nat, concrete member relations ({0}, {1}, 0->1, 1->2, 2->3), and generational holding relation held_at : nat -> nat -> Prop. _Roles:_ Individual member parts, collective union and transitive closure collective_knows, connected component trap comp0, and intergenerational tradition. _Rules:_ Transitive closure across shared nodes yields emergent composed facts; disconnected edges compose nothing; inductive transmission + individual turnover separate collective persistence from individual finitude. _P4:_ Explains collective surplus strictly through finite relational connectivity and temporal transmission, explicitly rejecting acausal group-mind posits.
+- **Classical counterpart.** Proper set-union decomposition, transitive closure of edge-unions vs disconnected graph components (clos_trans invariants), and quantifier alternation (forall t exists m vs forall m ~ forall t) under finite lifetimes.
+- **Tags.** foundation, knowledge, collective-knowledge, transitive-closure, connectivity, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Теорема collective_knows_what_no_member_knows сформулирована не параметрически для произвольного графа, а для фиксированных рёбер c_holds1 (0->1) и c_holds2 (1->2); в секции Tradition лемма no_individual_holds_throughout использует только посылку turnover. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `reach_closed` | Lemma | Общая лемма о ловушке транзитивного замыкания: инвариантное относительно шага R предикатное множество S удерживает все достижимые по clos_trans вершины |
+| `K` | Definition | Двухэлементное целевое знание {0, 1} на nat для игрушечной модели мозаики (jigsaw) |
+| `part1` | Definition | Первая собственная часть знания {0}, удерживаемая первым участником |
+| `part2` | Definition | Вторая собственная часть знания {1}, удерживаемая вторым участником |
+| `union2` | Definition | Объединение знаний двух участников part1 n \/ part2 n |
+| `jigsaw_collective_holds_none_does` | Theorem | Совпадение объединения union2 со всем K при том, что ни part1, ни part2 не исчерпывают K целиком |
+| `c_holds1` | Definition | Конкретный факт-ребро 0 -> 1 первого участника в модели композиции |
+| `c_holds2` | Definition | Конкретный факт-ребро 1 -> 2 второго участника с общей промежуточной вершиной 1 |
+| `conn_union` | Definition | Объединение индивидуальных рёбер c_holds1 и c_holds2 связной пары участников |
+| `collective_knows` | Definition | Коллективное знание как транзитивное замыкание clos_trans nat conn_union фактов участников |
+| `connected_new_fact` | Theorem | Выводимость составного факта 0 -> 2 в collective_knows при его отсутствии у каждого из двух участников по отдельности |
+| `collective_knows_what_no_member_knows` | Theorem | Экзистенциальная упаковка connected_new_fact: существование пары (x, y), известной коллективу, но ни одному участнику |
+| `disc_R` | Definition | Несвязное объединение рёбер 0 -> 1 и 2 -> 3 без общего узла |
+| `comp0` | Definition | Инвариантная компонента связности {0, 1}, достижимая из вершины 0 вдоль disc_R |
+| `disconnected_no_bridge_03` | Theorem | Недостижимость моста 0 -> 3 в транзитивном замыкании несвязного отношения disc_R (доказана через reach_closed) |
+| `tradition_persists` | Theorem | Присутствие знания в коллективе в каждом поколении t по индукции из начального носителя present_at_0 и правила передачи transmits |
+| `no_individual_holds_throughout` | Theorem | Невозможность для одного индивида m удерживать знание во все моменты времени t при условии конечной сменяемости turnover |
+| `collective_capstone` | Theorem | Сводная конъюнкция существования эмерджентного составного факта при связности и отсутствия моста без общей вершины |
+
+**Key lemmas (deep):**
+
+- **`reach_closed`** - Для произвольного типа A, отношения R и предиката S из замкнутости шага (forall x y, R x y -> S x -> S y) индукцией по clos_trans A R a b доказывает сохранение S от a к b. _(relations, transitive-closure, invariant, 0-axioms)_
+- **`disconnected_no_bridge_03`** - Используя инвариант comp0 (x = 0 \/ x = 1) и лемму reach_closed, конструктивно доказывает ~ clos_trans nat disc_R 0 3 для несвязных рёбер 0 -> 1 и 2 -> 3. _(connectivity, counterexample, 0-axioms)_
+- **`tradition_persists`** - В секции Tradition при гипотезах present_at_0 (exists m, held_at 0 m) и transmits (передача существования носителя от t к S t) индукцией по t выводит forall t, exists m, held_at t m. _(tradition, induction, 0-axioms)_
+- **`no_individual_holds_throughout`** - При единственной секционной гипотезе turnover (для каждого m существует T, начиная с которого ~ held_at t m) опровергает forall t, held_at t m подстановкой t := T. _(turnover, quantifier-asymmetry, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Демонстрирует тремя элементарными конструктивными моделями (объединение частей, транзитивное замыкание со связующим узлом и эстафета поколений при конечности индивидов), как коллектив удерживает знание без гипотезы группового сознания.
+> _Caveat:_ Механизмы мозаики и композиции доказаны на конкретных конечных графах из 2–4 вершин на nat, а в секции Tradition сохранение традиции прямо постулируется пошаговой гипотезой transmits, тогда как no_individual_holds_throughout в две строки отрицает гипотезу turnover.
+
+---
+
+## #2021 - `src/foundation/KnowledgeDepth.v` - score 2 (methods)
+
+**Effective Epistemic Depth as Three-Limiter Minimum and Discrete No-Skip Order**
+
+- **Topic.** Defines effective read depth eff obj chan thr := min(obj, min(chan, thr)), proves greatest-lower-bound, bottleneck-invariance, monotonicity, refinement of 2-limiter depth, and proves tiers_mastered_in_order for unit-step threshold growth.
+- **Role.** Standalone arithmetic formalization of the «Глубина» branch (F-39), serving as the vertical companion to KnowledgeInformation.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.PeanoNat, Stdlib.Lia
+- **E/R/R.** _Elements:_ Available object tiers obj, meeting channel cut chan, witness assembly capacity thr : nat, and step-indexed threshold trajectory thr : nat -> nat. _Roles:_ Offered depth (obj), channel pass-band (chan), synthesis capacity (thr), and binding minimum eff = min(obj, chan, thr). _Rules:_ Effective depth equals the weakest of the three limiters; raising a non-binding limiter leaves eff unchanged; unit-bounded threshold growth visits every intermediate tier without skipping. _P4:_ Restricts nat strictly to tier counts along a single vertical with no predetermined bottom and no cross-vertical metric.
+- **Classical counterpart.** Meet-semilattice properties of min(a, b, c) on (nat, <=) (greatest lower bound, bottleneck absorption, monotonicity) and discrete intermediate-value theorem for unit-step sequences.
+- **Tags.** foundation, knowledge-depth, bottleneck, discrete-ivt, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. В лемме vertical_bidirectional предикаты reaches_down и reaches_up заданы одним и тем же выражением (k <= thr)%nat, поэтому двунаправленность вертикали выражена тождественным определением, а не теоремой о двух разных конструкциях. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `eff` | Definition | Эффективная глубина прочтения как минимум трёх ограничителей: Nat.min obj (Nat.min chan thr) |
+| `eff_le_obj` | Lemma | Верхняя оценка эффективной глубины доступной глубиной объекта: eff obj chan thr <= obj |
+| `eff_le_chan` | Lemma | Верхняя оценка эффективной глубины глубиной канала встречи: eff obj chan thr <= chan |
+| `eff_le_thr` | Lemma | Верхняя оценка эффективной глубины порогом сборки свидетеля: eff obj chan thr <= thr |
+| `eff_is_min` | Lemma | Свойство точной нижней грани: всякая глубина d, не превосходящая obj, chan и thr, не превосходит eff obj chan thr |
+| `eff_is_a_limiter` | Lemma | Достижимость узкого места: эффективная глубина совпадает хотя бы с одним из трёх ограничителей |
+| `raise_nonbinding_obj_useless` | Theorem | Закон узкого места: увеличение глубины объекта obj до obj' при min chan thr <= obj не меняет эффективную глубину eff |
+| `eff_mono` | Theorem | Монотонность эффективной глубины по всем трём аргументам obj, chan и thr |
+| `reaches_down` | Definition | Предикат досягаемости яруса k вниз к составу, заданный неравенством k <= thr |
+| `reaches_up` | Definition | Предикат досягаемости яруса k вверх к объемлющему, заданный тем же неравенством k <= thr |
+| `vertical_bidirectional` | Lemma | Двунаправленность порога thr: эквивалентность reaches_down и reaches_up и обрыв досягаемости на S thr в обе стороны |
+| `tiers_mastered_in_order` | Theorem | Дискретная теорема о промежуточном значении: при thr 0 = 0 и росте не более чем на 1 за шаг каждый ярус k <= thr n достигался на некотором шаге m <= n |
+| `eff_refines_two_limiter` | Lemma | Уточнение двухограничительной оценки KnowledgeInformation: eff obj chan thr <= Nat.min obj thr за счёт учёта канала |
+| `effective_depth_capstone` | Theorem | Сводная теорема о свойствах минимума трёх ограничителей, узком месте и монотонности эффективной глубины |
+
+**Key lemmas (deep):**
+
+- **`raise_nonbinding_obj_useless`** - При посылках Nat.min chan thr <= obj и obj <= obj' доказывает равенство eff obj' chan thr = eff obj chan thr: рост несвязывающего ограничителя не увеличивает глубину прочтения. _(bottleneck, min-lattice, 0-axioms)_
+- **`tiers_mastered_in_order`** - Для последовательности thr : nat -> nat с начальным условием thr 0 = 0 и ограничением шага forall n, thr (S n) <= S (thr n) индукцией по n доказывает, что для всякого k <= thr n найдётся m <= n с thr m = k. _(discrete-ivt, no-skip-order, 0-axioms)_
+- **`eff_refines_two_limiter`** - Для любых натуральных obj, chan, thr без дополнительных условий доказывает eff obj chan thr <= Nat.min obj thr, связывая трёхограничительную модель с двухограничительной из KnowledgeInformation. _(channel-bound, min-lattice, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Формализует закон узкого места вертикали познания через решёточные свойства минимума трёх ограничителей и дискретную теорему о промежуточных значениях для безостановочного освоения ярусов по порядку.
+> _Caveat:_ Арифметическое ядро опирается на стандартные свойства Nat.min и lia; при этом оба предиката reaches_down и reaches_up определены текстуально одинаково как k <= thr, так что их эквивалентность в vertical_bidirectional дефиниционна.
+
+---
+
+## #2022 - `src/foundation/KnowledgeDepthCrossVertical.v` - score 2 (methods)
+
+**Partial Cross-Vertical Depth Comparability Mediated by Shared Nodes**
+
+- **Topic.** Defines comparability enc t1 t2 \/ enc t2 t1 for an encompassing partial order enc, proves reflexivity, symmetry, and local mediation through a common encompassing node, and exhibits a 3-node poset enc_c where two branches share root 0 yet remain mutually incomparable.
+- **Role.** Refines the scope boundary of KnowledgeDepth by replacing flat cross-vertical incomparability with partial comparability mediated through shared nodes.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.PeanoNat
+- **E/R/R.** _Elements:_ Abstract tiers t : Tier under encompassing relation enc and concrete 3-node witness {0, 1, 2} on nat. _Roles:_ Encompassing partial order enc, symmetric comparability predicate comparable, shared mediating node s, and V-poset witness enc_c. _Rules:_ Shared encompassing node s makes each branch comparable to s, while distinct branches 1 and 2 above 0 remain mutually incomparable, ruling out any total numeric scale. _P4:_ Preserves partiality as a structural invariant of branching hierarchies rather than collapsing verticals into a global metric.
+- **Classical counterpart.** Comparability relation (x <= y \/ y <= x) of a partial order (reflexive and symmetric, but non-transitive and non-total on a 3-element V-shaped poset / tree).
+- **Tags.** foundation, knowledge-depth, partial-order, incomparability, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `comparable` | Definition | Предикат сравнимости двух ярусов относительно отношения охватывания: enc t1 t2 \/ enc t2 t1 |
+| `comparable_refl` | Lemma | Рефлексивность сравнимости comparable при рефлексивном отношении enc |
+| `comparable_sym` | Lemma | Симметричность отношения сравнимости comparable для любых пар ярусов |
+| `shared_node_mediates` | Theorem | Локальное посредничество общего узла: если s охватывает и t1, и t2, то каждая из ветвей сравнима с s |
+| `enc_c` | Definition | Конкретное отношение частичного порядка на nat с общим корнем 0, охватывающим две ветви 1 и 2 |
+| `enc_c_refl` | Lemma | Рефлексивность модельного отношения частичного порядка enc_c |
+| `enc_c_trans` | Lemma | Транзитивность модельного отношения частичного порядка enc_c |
+| `enc_c_antisym` | Lemma | Антисимметричность модельного отношения частичного порядка enc_c |
+| `comp_c` | Definition | Отношение сравнимости ярусов, индуцированное конкретным V-образным порядком enc_c |
+| `shared_but_incomparable` | Theorem | Частичность посредничества общего узла: ветви 1 и 2 сравнимы с общим узлом 0, но несравнимы друг с другом (~ comp_c 1 2) |
+| `cross_not_total` | Theorem | Существование пары несравнимых ярусов относительно comp_c (отсутствие тотального порядка между вертикалями) |
+| `cross_vertical_partial` | Theorem | Сводная теорема о частичной сравнимости через общий узел, нетотальности и рефлексивно-симметричной структуре comparable |
+
+**Key lemmas (deep):**
+
+- **`shared_node_mediates`** - Для произвольного отношения enc : Tier -> Tier -> Prop из посылок enc t1 s и enc t2 s выводит comparable t1 s /\ comparable t2 s левой инъекцией в дизъюнкцию. _(partial-order, comparability, 0-axioms)_
+- **`shared_but_incomparable`** - На конкретном частичном порядке enc_c (где 0 охватывает 1 и 2) безусловно доказывает конъюнкцию comp_c 1 0 /\ comp_c 2 0 /\ ~ comp_c 1 2, демонстрируя нетранзитивность сравнимости. _(poset, incomparability, counterexample, 0-axioms)_
+- **`cross_vertical_partial`** - Собирает в единую замкнутую формулировку конкретный контрпример shared_but_incomparable, экзистенциальную нетотальность cross_not_total и общие свойства рефлексивности и симметричности comparable. _(synthesis, partial-order, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Уточняет методологическую границу из KnowledgeDepth, показывая на минимальном 3-элементном частично упорядоченном множестве, что общий узел даёт лишь локальную сравнимость ветвей с собой, но не склеивает разные вертикали в единую шкалу.
+> _Caveat:_ Все доказательства элементарны: shared_node_mediates — однострочная подстановка в дизъюнкцию, а контрпример строится на трёхэлементном V-порядке {0, 1, 2}.
+
+---
+
+## #2023 - `src/foundation/KnowledgeDeterminacy.v` - score 2 (methods)
+
+**Semantic Determinacy, Lossless Transmission, and the Domain-Clarification Threshold**
+
+- **Topic.** Models witness unpacking as Reading := nat -> nat, contrasts constant readings (determined, e.g. logical v) with varying readings (indeterminate, e.g. word), relates them to image spread field r ws := map r ws, and identifies clarification sufficiency (unequivocal) with determinacy.
+- **Role.** Standalone Stdlib formalization of chapter 8 («Дистиллят») unpacking loss and the Domain 2 -> Domain 3 transition criterion in Архитектура Размышления.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.List, Stdlib.PeanoNat
+- **E/R/R.** _Elements:_ Witness states w : nat, unpacked meanings m : nat, reading maps r : nat -> nat, and finite witness samples ws : list nat. _Roles:_ Constant/variable unpacking predicates determined and indeterminate, canonical witnesses logical v and word, sense spread field r ws, and domain threshold unequivocal. _Rules:_ Constant readings agree across every sender/receiver pair and collapse finite sample fields to at most one value; indeterminate readings split some 2-witness field into distinct values. _P4:_ Uses discrete nat tags as a purely structural model of univocity vs equivocation without claiming phenomenological semantics.
+- **Classical counterpart.** Constant vs non-constant functions f : nat -> nat and singleton vs multi-element list images List.map f ws.
+- **Tags.** foundation, knowledge, determinacy, transmission, clarification, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Превышение имён над утверждениями: determined_transmits_losslessly (forall r, determined r -> forall sender receiver, r sender = r receiver) и indeterminate_can_lose лишь переименовывают переменные w1, w2 из определений determined и indeterminate в sender, receiver; предикат unequivocal определён как точный синоним determined. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `Reading` | Definition | Тип распаковки смысла свидетелем: функциональное отображение nat -> nat из состояния свидетеля в код смысла |
+| `determined` | Definition | Предикат определённости смысла: постоянство функции распаковки (forall w1 w2, r w1 = r w2) |
+| `indeterminate` | Definition | Предикат неопределённости смысла: существование двух свидетелей с различными результатами распаковки (exists w1 w2, r w1 <> r w2) |
+| `logical` | Definition | Каноническое логическое (полностью определённое) прочтение fun _ => v, не зависящее от свидетеля |
+| `logical_is_determined` | Lemma | Постоянство канонического логического прочтения: determined (logical v) для любого v |
+| `determined_transmits_losslessly` | Theorem | Передача без потерь для определённого смысла: совпадение r sender = r receiver при посылке determined r |
+| `logic_lossless` | Corollary | Следствие о безусловном совпадении распаковки logical v у любого отправителя и получателя |
+| `word` | Definition | Каноническое неоднозначное прочтение-слово fun w => w, возвращающее собственный запас свидетеля |
+| `word_is_indeterminate` | Lemma | Доказательство неопределённости тождественного прочтения word на паре свидетелей 0 и 1 |
+| `indeterminate_can_lose` | Theorem | Возможность потери при передаче неопределённого смысла: существование sender и receiver с r sender <> r receiver |
+| `determined_excludes_indeterminate` | Lemma | Конструктивная несовместность определённости и неопределённости: determined r -> ~ indeterminate r |
+| `field` | Definition | Поле потенциальных смыслов на выборке свидетелей ws как образ списка map r ws |
+| `determined_field_collapses` | Theorem | Схлопывание поля смыслов: при determined r любые два элемента из field r ws равны между собой |
+| `word_field_splits` | Theorem | Расщепление поля смыслов прочтением word на выборке [0; 1] на два различных значения 0 и 1 |
+| `indeterminate_field_ge2` | Theorem | Существование двуэлементной выборки ws, на которой любое неопределённое прочтение порождает хотя бы два различных смысла в field r ws |
+| `unequivocal` | Definition | Предикат однозначности термина (порог перехода из Домена 2 «Прояснение» в Домен 3 «Выбор рамки»), определённый как синоним determined |
+| `clarification_threshold_is_determinacy` | Theorem | Характеризация порога прояснения unequivocal через попарное согласие свидетелей, беспотерьную передачу и расщепление поля при эквивокации |
+| `determinacy_governs_transmission` | Theorem | Итоговая конъюнкция беспотерьности логического/определённого чтения и расщепления поля смыслов при неопределённости |
+
+**Key lemmas (deep):**
+
+- **`determined_field_collapses`** - Для любого прочтения r : Reading и списка свидетелей ws : list nat из посылки determined r через in_map_iff выводит, что любые m1, m2 из образа field r ws совпадают (m1 = m2). _(function-constancy, list-map, 0-axioms)_
+- **`indeterminate_field_ge2`** - При посылке indeterminate r (существование w1, w2 с r w1 <> r w2) предъявляет выборку [w1; w2] и два различных значения r w1 <> r w2 внутри списка field r [w1; w2]. _(equivocation, list-map, 0-axioms)_
+- **`clarification_threshold_is_determinacy`** - Соединяет дефиниционную характеризацию unequivocal r <-> (forall w1 w2, r w1 = r w2) с беспотерьной передачей determined_transmits_losslessly и расщеплением поля indeterminate_field_ge2. _(domain-transition, clarification, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Даёт прозрачную теоретико-множественную модель связи однозначности термина с беспотерьностью коммуникации и критерием завершения домена «Прояснение» в «Архитектуре Размышления».
+> _Caveat:_ Математически модель сведена к постоянным и непостоянным функциям nat -> nat: теоремы determined_transmits_losslessly и indeterminate_can_lose являются буквальным переименованием связанных переменных в определениях determined и indeterminate, а unequivocal введён как синоним determined.
+
+---
+
+## #2024 - `src/foundation/KnowledgeDiagonalBridge.v` - score 3 (new-framing)
+
+**Cross-Branch Bridge: Epistemic Role-Limit as Universal Lawvere Diagonal and Rate Race**
+
+- **Topic.** Connects the Theory-of-Knowledge branch to UniversalDiagonal by proving ~ omniscient_table both from KnowledgeProcess.negb_no_fixpoint and from lawvere_diagonal, equating unlearnability, undecidability, and uncountability at B = bool, g = negb alongside quantitative race divergence.
+- **Role.** Cross-branch bridge (Direction D, bridge 1) linking KnowledgeProcess and KnowledgeGap to UniversalDiagonal.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.PeanoNat, Stdlib.Bool; ToS.foundation.UniversalDiagonal (lawvere_diagonal, cantor, no_universal_decider, negb_fixed_point_free); ToS.foundation.KnowledgeProcess (GenProcess, known_as_object, as_object_fails, negb_no_fixpoint); ToS.foundation.KnowledgeGap (deficit_diverges)
+- **E/R/R.** _Elements:_ Abstract Knower carrier, candidate self-table knows : Knower -> (Knower -> bool), blind-spot predicate fun y => negb (knows y y), and growth envelopes field, known : nat -> nat. _Roles:_ Surjection candidate omniscient_table, diagonal mismatch negb, qualitative diagonal obstruction vs quantitative rate race r < g. _Rules:_ Fixed-point-free negb blocks any omniscient self-table via Lawvere diagonal; bounded acquisition r < g forces unbounded deficit growth; unbounded GenProcess has no completed object. _P4:_ Highlights that qualitative self-referential diagonalization and quantitative temporal rate-divergence are distinct logical shapes converging on the same H1 finitization boundary.
+- **Classical counterpart.** Lawvere fixed-point / diagonal theorem instantiated at B = bool, g = negb (Cantor / halting blind-spot negation) contrasted with linear rate divergence (r < g => lim (g - r)n = infinity).
+- **Tags.** foundation, knowledge, lawvere-diagonal, cantor, cross-branch-bridge, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `omniscient_table` | Definition | Эпистемическая точечная сюръективность: таблица самознания knows : Knower -> (Knower -> bool), реализующая каждый булев предикат над познающими |
+| `blind_spot_fact` | Theorem | Теорема о слепом пятне: для каждого k строка knows k расходится с самоотрицающим предикатом fun x => negb (knows x x) в точке x = k |
+| `no_omniscient_via_knowledge_seed` | Theorem | Опровержение всеведущей таблицы ~ omniscient_table knows напрямую из собственного зерна ветки знания KnowledgeProcess.negb_no_fixpoint |
+| `no_omniscient_via_universal_diagonal` | Theorem | То же опровержение ~ omniscient_table knows как однострочная инстанциация универсальной диагонали Ловера lawvere_diagonal при B = bool и g = negb |
+| `unlearnable_is_undecidable_is_uncountable` | Theorem | Тройная конъюнкция невозможности всеведущего познающего, универсального разрешателя и биекции Кантора как единого инстанса диагонали Ловера с разными носителями |
+| `self_model_never_complete` | Theorem | Переэкспорт невозможности завершённого свода неограниченного процесса (~ known_as_object p) из KnowledgeProcess.as_object_fails |
+| `epistemic_race_diverges` | Theorem | Переэкспорт количественной теоремы гонки KnowledgeGap.deficit_diverges: при скорости усвоения r < скорости роста поля g дефицит неограниченно растёт |
+| `shared_seed` | Theorem | Совпадение зерна ветки знания (negb_no_fixpoint) и зерна универсальной диагонали (negb_fixed_point_free) |
+| `concrete_blind_spot` | Example | Конкретный двуэлементный пример на bool: строка andb true не воспроизводит диагональное отрицание negb (andb x x) в точке true |
+| `knowledge_diagonal_bridge` | Theorem | Сводная мостовая теорема, соединяющая диагональный запрет, слепое пятно, количественную гонку, незавершимость тотальности и общее булево зерно |
+
+**Key lemmas (deep):**
+
+- **`no_omniscient_via_universal_diagonal`** - Для любого типа Knower и таблицы knows : Knower -> (Knower -> bool) доказывает ~ omniscient_table knows прямой подстановкой A := Knower, B := bool, g := negb в UniversalDiagonal.lawvere_diagonal. _(lawvere-diagonal, epistemology, 0-axioms)_
+- **`unlearnable_is_undecidable_is_uncountable`** - Объединяет в одну замкнутую теорему ~ omniscient_table, no_universal_decider и теорему Кантора на булевых предикатах, фиксируя их общую форму отсутствия точечной сюръекции A -> (A -> bool). _(unification, cantor, undecidability, 0-axioms)_
+- **`knowledge_diagonal_bridge`** - Сводит в пятичленную конъюнкцию диагональную невозможность всеведения, слепое пятно каждого познающего, расходимость дефицита при r < g (deficit_diverges), ~ known_as_object p и отсутствие неподвижной точки у negb. _(cross-branch-bridge, finitization, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Явно связывает независимо построенную ветку «Теории Знания» с универсальным диагональным движком UniversalDiagonal, сопоставляя качественный диагональный предел (без допущений о скоростях) и количественный предел гонки скоростей r < g.
+> _Caveat:_ Новые диагональные доказательства являются переименованием носителя A := Knower в стандартной схеме Кантора/Ловера (однострочный вызов lawvere_diagonal), а теоремы гонки и тотальности переэкспортированы напрямую из KnowledgeGap и KnowledgeProcess.
+
+---
+
+## #2025 - `src/foundation/KnowledgeDistinctionGrounding.v` - score 3 (new-framing)
+
+**Grounding Epistemic Settlement States in the Primitive Distinction Record**
+
+- **Topic.** Interprets the flat resolution carrier option bool over a Distinction D via claims, grounds exclusivity (settled_no_both) and exclusion-grounding in Distinction.exclusive, separates structural knowability (exhaustive D) from actual settlement, and builds bit_distinction constructively in 0 axioms.
+- **Role.** Root-grounding bridge (Direction D, bridge 2) connecting KnowledgeInteractionResolution and the Theory-of-Knowledge atoms back to foundation/Distinction.v.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.Bool, Stdlib.PeanoNat; ToS.foundation.Distinction (Distinction, mkDistinction, positive, negative, exclusive, exhaustive, distinction_of); ToS.foundation.KnowledgeInteractionResolution (resolution, determinate_stays)
+- **E/R/R.** _Elements:_ Primitive Distinction records D, 3-valued knowing-states s : option bool, decidable booleans b : bool, and monotone resolution streams nat -> option bool. _Roles:_ Semantic interpretation map claims, L2 exclusivity ground settled_no_both, L3 structural field knowable_in_principle, and constructive Element-side bit_distinction. _Rules:_ None claims True while Some true/false claim positive/negative D; exclusive D forbids settling both sides; decidable bool facts instantiate Distinction without classic. _P4:_ Locates the H1 boundary inside distinction-drawing itself: finite/decidable booleans build a Distinction in 0 axioms, whereas arbitrary Props require classic via distinction_of.
+- **Classical counterpart.** Three-valued Kleene/Scott flat domain option bool interpreted semantically over complementary propositions (P, Q, ~(P /\ Q), P \/ Q), contrasting decidable bool case-splits with classical LEM.
+- **Tags.** foundation, knowledge, distinction, three-valued-semantics, constructive-split, 0-axioms
+- **Notes.** Фактический счёт: 12 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. В конце файла вызывается Print Assumptions distinction_of (из Distinction.v, использующий classic) исключительно для контраста с собственными теоремами файла, все 14 деклараций которого полностью замкнуты (0 аксиом). Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `claims` | Definition | Семантическая интерпретация трёхзначного состояния знания option bool над различением D (None -> True, Some true -> positive D, Some false -> negative D) |
+| `unknown_claims_nothing` | Lemma | Безусловная истинность claims None D: неразведённое различение (неизвестность) ничего не утверждает |
+| `positive_side_claimed` | Lemma | Эквивалентность утверждения состояния Some true положительной стороне различения positive D |
+| `negative_side_claimed` | Lemma | Эквивалентность утверждения состояния Some false отрицательной стороне различения negative D |
+| `settled_no_both` | Theorem | Обоснование несовместности одновременного знания истинности и ложности через реальную аксиому исключительности L2 (exclusive D) |
+| `claim_grounds_exclusion` | Theorem | Закон достаточного основания (L4): установление положительной стороны claims (Some true) D служит основанием для отрицания claims (Some false) D |
+| `knowable_in_principle` | Theorem | Принципиальная познаваемость уже проведённого различения D (positive D \/ negative D) как проекция поля exhaustive без вызова classic |
+| `knowable_not_yet_known` | Theorem | Разведение принципиальной познаваемости (positive D \/ negative D) и актуальной неустановленности состояния None |
+| `settled_knowledge_persists` | Theorem | Необратимость установленного знания вдоль монотонного процесса разрешения (перечтение determinate_stays из KnowledgeInteractionResolution) |
+| `bit_distinction` | Definition | Конструктивное (0-аксиомное) построение записи Distinction для разрешимого булева факта b = true против b = false разбором destruct b |
+| `bit_distinction_positive` | Lemma | Вычислительное равенство положительной стороны bit_distinction b высказыванию (b = true) |
+| `bit_distinction_negative` | Lemma | Вычислительное равенство отрицательной стороны bit_distinction b высказыванию (b = false) |
+| `decidable_fact_distinguished_constructively` | Example | Конкретный пример конструктивно проведённого различения при b = true без использования аксиомы classic |
+| `knowledge_is_distinction` | Theorem | Сводная теорема моста «знание = различение», объединяющая свойства claims, L2, L4, L3, конструктивный bit_distinction и необратимость R5 |
+
+**Key lemmas (deep):**
+
+- **`settled_no_both`** - Для любого различения D : Distinction доказывает ~ (claims (Some true) D /\ claims (Some false) D) обращением к проекции exclusive D, семантически обосновывая синтаксическое отсутствие четвёртого конструктора в option bool. _(distinction, exclusivity-L2, grounding, 0-axioms)_
+- **`bit_distinction`** - Для произвольного b : bool строит замкнутый терм типа Distinction со сторонами (b = true) и (b = false), доказывая несовместность через discriminate и исчерпываемость разбором destruct b без аксиомы classic. _(constructive-decidability, distinction, 0-axioms)_
+- **`knowledge_is_distinction`** - Сводит в шестичленную 0-аксиомную конъюнкцию нейтральность None, несовместность сторон (L2), основание исключения (L4), проекцию исчерпываемости (L3), конструктивность bit_distinction и монотонную устойчивость R5. _(cross-branch-bridge, synthesis, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Укореняет трёхзначную модель разрешения знания (option bool) в базовом примитиве корпуса Distinction и наглядно проводит границу конструктивности между разрешимыми фактами (bit_distinction, 0 аксиом) и общими высказываниями Prop (distinction_of с classic).
+> _Caveat:_ Все собственные леммы файла — короткие проекции полей записи Distinction, разбор булева типа и переэкспорт determinate_stays; теорема knowable_in_principle обходит classic лишь потому, что принимает на вход уже сконструированный терм D : Distinction.
+
+---
+
+## #2026 - `src/foundation/KnowledgeDomainCycle.v` - score 2 (methods)
+
+**Six-Domain Reasoning Cycle Mapped onto Question Stages, Goal Kinds, and Closers**
+
+- **Topic.** Encodes the six domains D1..D6 of Архитектура Размышления and proves by finite case analysis that stage_of is monotone and compresses via dedup to [SBuild; SSelect; SVerify], D3 is the unique decision/will domain, and D6 is the unique last reflexive polar-verification domain.
+- **Role.** Completes the MP-35 question-anatomy trilogy alongside KnowledgeQuestion.v and KnowledgeQuestionPath.v (replicating their finite enums locally).
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.List, Stdlib.Arith, Stdlib.Lia
+- **E/R/R.** _Elements:_ Finite inductive enumerations Domain (D1..D6), Step (SBuild, SSelect, SVerify), GoalKind (CPolar, CSelective, CFilling), Closer, and Subject (SubjWorld, SubjPath). _Roles:_ Total classification maps stage_of, leading_kind, closes, and subject_of assigning each domain its phase, leading question kind, closer, and watched object. _Rules:_ Domain order monotonically realizes Build -> Select -> Verify without gaps; selective will-closure occurs uniquely at D3; reflexive witness-verification occurs uniquely at final domain D6. _P4:_ Purely finite combinatorial specification (2 to 6 constructors per type) checked by computation and exhaustive destruct.
+- **Classical counterpart.** Finite monotone map and partition invariants between small finite enumerations ({D1..D6} -> {Build, Select, Verify}, {Polar, Selective, Filling}, {World, Path}) verified by exhaustive case analysis.
+- **Tags.** foundation, knowledge, domain-cycle, question-anatomy, finite-specification, 0-axioms
+- **Notes.** Фактический счёт: 16 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 31 объявлений Closed under the global context. Типы Step, GoalKind и Closer скопированы локально из KnowledgeQuestion.v и KnowledgeQuestionPath.v (без Require Import), а отдельные теоремы вроде goals_before_choice (dom_index D2 < dom_index D3) сводятся к вычислению 2 < 3. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (31):**
+
+| name | kind | role |
+|---|---|---|
+| `Domain` | Inductive | Конечный перечислимый тип шести доменов размышления D1..D6 |
+| `dom_index` | Definition | Порядковый номер домена от 1 до 6 в цикле размышления |
+| `all_domains` | Definition | Упорядоченный список всех шести доменов [D1; D2; D3; D4; D5; D6] |
+| `Step` | Inductive | Перечислимый тип трёх макроэтапов вопросного пути: SBuild, SSelect и SVerify |
+| `step_eqb` | Definition | Булево разрешимое равенство на типе макроэтапов Step |
+| `full_path` | Definition | Эталонный трёхшаговый маршрут [SBuild; SSelect; SVerify] |
+| `stage_of` | Definition | Сопоставление каждому из шести доменов его макроэтапа (D1,D2 -> SBuild; D3..D5 -> SSelect; D6 -> SVerify) |
+| `stage_rank` | Definition | Числовой ранг макроэтапа (0, 1, 2) для проверки монотонности цикла |
+| `cycle_monotone` | Theorem | Неубывание ранга макроэтапа stage_rank при движении по индексам доменов dom_index |
+| `stages_covered` | Theorem | Сюръективность stage_of: каждый из трёх этапов пути представлен хотя бы одним доменом |
+| `dedup` | Fixpoint | Функция сжатия подряд идущих одинаковых этапов Step в списке |
+| `cycle_is_full_path` | Theorem | Точное совпадение сжатого образа шести доменов dedup (map stage_of all_domains) с полным путём full_path |
+| `build_before_select` | Theorem | Строгое предшествование любого домена фазы сборки SBuild любому домену фазы выбора SSelect |
+| `select_before_verify` | Theorem | Строгое предшествование любого домена фазы выбора SSelect домену проверки SVerify |
+| `GoalKind` | Inductive | Перечислимый тип трёх родов целевой оси вопроса: CPolar, CSelective и CFilling |
+| `leading_kind` | Definition | Назначение ведущего рода вопроса каждому домену (D3 -> CSelective, D6 -> CPolar, остальные -> CFilling) |
+| `unique_decision_domain` | Theorem | Единственность домена D3 (Выбор рамки) как носителя селективного ведущего вопроса решения |
+| `polar_only_reflection` | Theorem | Единственность домена D6 (Рефлексия) как носителя полярного проверочного ведущего вопроса |
+| `leading_kinds_covered` | Theorem | Представленность всех трёх родов вопроса среди ведущих вопросов шести доменов |
+| `Closer` | Inductive | Перечислимый тип трёх инстанций закрытия вопроса: ByWitness, ByWill и ByActualization |
+| `closes` | Definition | Отображение рода вопроса GoalKind в закрывающую его инстанцию Closer |
+| `will_closes_frame` | Theorem | Закрытие ведущего вопроса домена рамки D3 актом воли ByWill |
+| `witness_closes_reflection` | Theorem | Закрытие ведущего вопроса домена рефлексии D6 констатацией свидетеля ByWitness |
+| `unique_verifier` | Theorem | Характеризация D6 как единственного домена верификации (stage_of d = SVerify <-> d = D6) |
+| `verifier_is_last` | Theorem | Максимальность индекса домена верификации D6 среди всех доменов (dom_index d <= dom_index D6) |
+| `goals_before_choice` | Theorem | Числовое неравенство dom_index D2 < dom_index D3 (формирование целей в прояснении строго предшествует рамке) |
+| `goals_before_every_choice` | Theorem | Строгое предшествование домена D2 любому домену фазы выбора SSelect |
+| `Subject` | Inductive | Двухэлементный тип предмета рассмотрения домена: мир (SubjWorld) или сам пройденный путь (SubjPath) |
+| `subject_of` | Definition | Назначение предмета рассмотрения доменам (SubjPath только для D6, SubjWorld для D1..D5) |
+| `unique_reflexive` | Theorem | Единственность домена D6 как рефлексивного домена, направленного на сам путь SubjPath |
+| `world_before_path` | Theorem | Строгое предшествование всех предметных доменов (SubjWorld) рефлексивному домену оценки пути (SubjPath) |
+
+**Key lemmas (deep):**
+
+- **`cycle_is_full_path`** - Безусловным вычислением reflexivity проверяет равенство dedup (map stage_of all_domains) = [SBuild; SSelect; SVerify], подтверждая, что цикл D1..D6 после сжатия повторов реализует трёхшаговый маршрут без пропусков и возвратов. _(finite-automaton, domain-cycle, 0-axioms)_
+- **`unique_decision_domain`** - Конечным перебором всех шести конструкторов d : Domain доказывает эквивалентность leading_kind d = CSelective <-> d = D3: точка волевого выбора рамки входит в цикл ведущих вопросов ровно один раз. _(finite-taxonomy, decision-point, 0-axioms)_
+- **`world_before_path`** - Для любых доменов a, b : Domain при посылках subject_of a = SubjPath и subject_of b = SubjWorld конечным разбором случаев и lia выводит строгое неравенство dom_index b < dom_index a. _(reflection, domain-ordering, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Кодирует каноническую таблицу соответствия между шестью доменами «Архитектуры Размышления» и таксономией вопросов (этап пути, род цели, закрывающая инстанция, смена предмета в рефлексии) и машинно проверяет её порядковые и единственностные инварианты.
+> _Caveat:_ Все типы конечны (от 2 до 6 элементов), общие индуктивные типы Step, GoalKind и Closer продублированы локально вместо импорта из KnowledgeQuestion/KnowledgeQuestionPath, а все 16 теорем доказываются конечным перебором конструкторов и вычислением констант (например, goals_before_choice есть буквально 2 < 3).
+
+---
+
+## #2027 - `src/foundation/KnowledgeEgoZone.v` - score 2 (methods)
+
+**Ego as Self-Record Zone and 17-Entry Registry of Category-Substitution Fallacies**
+
+- **Topic.** Models the ego as a finite list of boolean-tagged self-records (EgoZone) with independent size and correspondence axes, separates the willing witness from passive records/zones, represents dis-identification and peak withdrawal as zone-preserving state updates, and encodes a 17-entry registry of impossible constructions as mismatched Category pairs.
+- **Role.** Standalone philosophical-taxonomy module in foundation (stdlib-only, no ToS imports) formalizing journal notes MP-37..MP-41 and the registry page "What Is Not, and Cannot Be".
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Bool, Arith, Lia (lists, booleans, Peano arithmetic)
+- **E/R/R.** _Elements:_ SelfRecord (bool correspondence flag), EgoZone (list SelfRecord), WitnessState, ZoneLabel, and 17 Construction pairs over 26 Category tags. _Roles:_ EWitness as sole willing entity; identification and attention as droppable boolean stances; KOrganism as sole mortal kind; category preservation as construction legality. _Rules:_ Zone size and correctness vary independently; dropping identification or attention leaves ws_zone intact; constructions with built_from <> passed_as evaluate legal to false. _P4:_ Treats impossibles (such as actual_infinity, completed_corpus, ego_death) not as existing entities but as finite category-substitution records whose source and target tags disagree.
+- **Classical counterpart.** Humean bundle theory / Buddhist anatta / Rylean category-mistake critique; here modeled as finite boolean self-record lists, finite entity/kind enums, and a 17-entry category-substitution table.
+- **Tags.** foundation, epistemology, ego-zone, category-mistake, finite-encoding, 0-axioms
+- **Notes.** Фактический счёт: 24 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 65 объявлений Closed under the global context. Имена теорем (only_witness_wills, zone_cannot_die, return_with_zone_intact, all_registry_illegal) звучат как содержательные онтологические теоремы, но формально обращают однострочные булевы таблицы на конечных индуктивных типах или проверяют неизменность нетронутого поля записи. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (65):**
+
+| name | kind | role |
+|---|---|---|
+| `SelfRecord` | Record | Запись о себе с булевым полем соответствия действительности sr_matches |
+| `EgoZone` | Definition | Тип эго-зоны как конечного списка записей о себе (list SelfRecord) |
+| `zone_size` | Definition | Размер эго-зоны как длина списка записей |
+| `all_correct` | Definition | Булева проверка истинности всех записей эго-зоны через forallb |
+| `has_illusion` | Definition | Булева проверка наличия хотя бы одной ложной записи в эго-зоне |
+| `correct_zone` | Definition | Построение эго-зоны размера n из одних корректных записей через repeat |
+| `illusory_zone` | Definition | Построение эго-зоны размера n из одних иллюзорных записей через repeat |
+| `repeat_len` | Lemma | Вспомогательное равенство длины списка repeat x n числу n по индукции |
+| `correct_zone_all` | Lemma | Доказательство, что в correct_zone n все записи корректны |
+| `illusory_zone_has` | Lemma | Доказательство, что непустая зона illusory_zone (S n) содержит иллюзию |
+| `axes_independent` | Theorem | Конъюнкция независимости размера и корректности на примерах correct_zone n и illusory_zone (S n) |
+| `Entity` | Inductive | Индуктивный тип из трёх конструкторов: свидетель EWitness, запись ERecord и зона EZone |
+| `can_will` | Definition | Булев предикат воления, возвращающий true только на конструкторе EWitness |
+| `records_do_not_will` | Theorem | Вычисление can_will (ERecord r) = false по определению |
+| `zone_does_not_will` | Theorem | Вычисление can_will (EZone z) = false по определению |
+| `only_witness_wills` | Theorem | Обращение определения can_will: если can_will e = true, то e = EWitness |
+| `WitnessState` | Record | Запись состояния свидетеля из зоны ws_zone и булевых флагов отождествления и внимания |
+| `drop_identification` | Definition | Обновление WitnessState со сбросом флага ws_identified в false при сохранении ws_zone |
+| `disidentification_keeps_zone` | Theorem | Равенство ws_zone после drop_identification исходной зоне по рефлексивности |
+| `disidentification_not_annihilation` | Theorem | Сохранение размера zone_size при операции drop_identification по рефлексивности |
+| `peak` | Definition | Обновление WitnessState со сбросом обоих флагов ws_identified и ws_attending в false |
+| `come_back` | Definition | Обновление WitnessState с включением флага внимания ws_attending в true при сохранении зоны |
+| `peak_preserves_records` | Theorem | Равенство зоны ws_zone (peak w) исходной ws_zone w по определению конструктора |
+| `return_with_zone_intact` | Theorem | Сохранение ws_zone после композиции come_back (peak w) по рефлексивности |
+| `Kind` | Inductive | Пятиэлементное перечисление родов сущностей (KOrganism, KRecord, KZone, KRole, KPointer) |
+| `can_die` | Definition | Булев предикат смертности, истинный исключительно на конструкторе KOrganism |
+| `zone_cannot_die` | Theorem | Константное равенство can_die KZone = false |
+| `death_only_for_organisms` | Theorem | Разбор случаев по Kind: из can_die k = true следует k = KOrganism |
+| `ZoneLabel` | Record | Запись ярлыка о чужой зоне с булевыми флагами факта встречи zl_met_other и оценки zl_says_inflated |
+| `label_projects` | Definition | Определение проективности ярлыка как отрицания факта встречи negb (zl_met_other l) |
+| `no_meeting_label_projects` | Theorem | Импликация: при zl_met_other l = false ярлык классифицируется как проекция |
+| `big_correct_can_be_mislabeled` | Theorem | Экзистенциальный пример корректной зоны размера 5 с проективным ярлыком «раздутого эго» |
+| `Category` | Inductive | Индуктивное перечисление из 26 онтологических категорий для реестра подмен |
+| `cat_eqb` | Definition | Разрешающее булево равенство на 26 конструкторах типа Category |
+| `cat_eqb_spec` | Lemma | Корректность и полнота булева сравнения cat_eqb относительно пропозиционального равенства |
+| `Construction` | Record | Запись конструкции как пары исходной категории built_from и выдаваемой категории passed_as |
+| `legal` | Definition | Булев критерий законности конструкции как совпадения категорий built_from и passed_as |
+| `legal_iff_same` | Theorem | Эквивалентность legal c = true и равенства built_from c = passed_as c |
+| `nothing_as_thing` | Definition | Элемент реестра: отсутствие CAbsence, выдаваемое за предмет CThing («ничто как вещь») |
+| `view_from_nowhere` | Definition | Элемент реестра: отсутствие CAbsence, выдаваемое за позицию CPosition («взгляд ниоткуда») |
+| `ego_as_agent` | Definition | Элемент реестра: элемент CElement, выдаваемый за роль CRole («эго как агент») |
+| `ego_death` | Definition | Элемент реестра: элемент CElement, выдаваемый за вещь CThing («смерть эго») |
+| `completed_corpus` | Definition | Элемент реестра: процесс CProcess, выдаваемый за объект CObject («завершённый свод») |
+| `actual_infinity` | Definition | Элемент реестра: процесс CProcess, выдаваемый за объект CObject («актуальная бесконечность») |
+| `occupied_role_limit` | Definition | Элемент реестра: процесс CProcess, выдаваемый за элемент CElement («занятый роль-предел») |
+| `unknowable_something` | Definition | Отдельный элемент реестра: несуществование CNonexistence, выдаваемое за тайну CMystery |
+| `knew_by_chance` | Definition | Отдельный элемент реестра: совпадение CCoincidence, выдаваемое за знание CKnowledge |
+| `zero_will` | Definition | Отдельный элемент реестра: смена статуса CStatusChange, выдаваемая за уничтожение CDestruction |
+| `inner_self_model` | Definition | Отдельный элемент реестра: внутренняя позиция CInnerPosition, выдаваемая за внешний вид COuterView |
+| `position_as_build` | Definition | Отдельный элемент реестра: позиция CPosition, выдаваемая за устройство CBuild |
+| `numbers_between_zero_one` | Definition | Отдельный элемент реестра: отношение CRelation, выдаваемое за счёт CCount |
+| `irrational_in_reality` | Definition | Отдельный элемент реестра: статус построения CConstructionStatus, выдаваемый за свойство мира CWorldProperty |
+| `paradox_in_reality` | Definition | Отдельный элемент реестра: дефект представления CRepresentationDefect, выдаваемый за свойство предмета CObjectProperty |
+| `essence_change` | Definition | Отдельный элемент реестра: другая система COtherSystem, выдаваемая за изменившееся то же самое CSameChanged |
+| `past_state_return` | Definition | Отдельный элемент реестра: срез CSlice, выдаваемый за состояние CState |
+| `registry` | Definition | Конечный список из 17 невозможных конструкций реестра в каноническом порядке |
+| `registry_size` | Theorem | Вычисление длины списка registry, равной 17 |
+| `all_registry_illegal` | Theorem | Вычислительная проверка, что все 17 записей списка registry имеют legal c = false |
+| `derives_from` | Definition | Булево отношение общности исходной категории built_from между двумя конструкциями |
+| `nowhere_derives_from_nothing` | Theorem | Вычисление общности исходной категории CAbsence у view_from_nowhere и nothing_as_thing |
+| `ego_death_derives_from_reification` | Theorem | Вычисление общности исходной категории CElement у ego_death и ego_as_agent |
+| `role_limit_derives_from_infinity` | Theorem | Вычисление общности исходной категории CProcess у occupied_role_limit и actual_infinity |
+| `class_size` | Definition | Подсчёт числа записей в registry с той же исходной категорией built_from |
+| `registry_structure` | Theorem | Вычисление вектора размеров классов [2;2;2;2;3;3;3;1;...;1] для всех 17 записей реестра |
+| `impossible_never_becomes_legal` | Theorem | Следствие из legal_iff_same: при built_from c <> passed_as c всегда legal c = false |
+
+**Key lemmas (deep):**
+
+- **`axes_independent`** - Для любого натурального n без дополнительных посылок доказывает, что correct_zone n имеет размер n и all_correct = true, а illusory_zone (S n) имеет размер S n и has_illusion = true (индукция по списку repeat). _(list-encoding, independence, 0-axioms)_
+- **`only_witness_wills`** - Для любого e : Entity при посылке can_will e = true разбором трёх конструкторов доказывает e = EWitness; свойство прямо заложено в определение функции can_will. _(enum-inversion, witness, 0-axioms)_
+- **`return_with_zone_intact`** - Для любого состояния свидетеля w : WitnessState без дополнительных посылок устанавливает ws_zone (come_back (peak w)) = ws_zone w по рефлексивности, так как обе операции не меняют поле ws_zone. _(record-projection, state-update, 0-axioms)_
+- **`all_registry_illegal`** - Без дополнительных посылок вычислением forallb проверяет, что для всех 17 жёстко заданных пар mkCn в списке registry исходная категория built_from отлична от passed_as. _(computational-check, category-mistake, 0-axioms)_
+- **`registry_structure`** - Без посылок вычисляет map class_size registry = [2;2;2;2;3;3;3;1;1;1;1;1;1;1;1;1;1], фиксируя разбиение 17 записей по совпадению built_from на три группы (размеров 2, 2, 3) и 10 одиночек. _(classification, computational-check, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратная конечная кодировка философской модели эго-зоны и 17-элементного реестра категориальных подмен с вычислимой разбивкой по исходным категориям.
+> _Caveat:_ Как честно указано в шапке файла, классификация моделируется, а не выводится: почти все 24 теоремы доказываются через reflexivity или конечный разбор конструкторов перечислений и проекций записей, где желаемые свойства (кто волит, кто умирает, сохранение зоны при peak) заложены непосредственно в определения.
+
+---
+
+## #2028 - `src/foundation/KnowledgeError.v` - score 2 (methods)
+
+**Taxonomy of Five Epistemic Error Origins Along a Staged Pipeline**
+
+- **Topic.** Models the knowledge pipeline as a three-stage composition ment (perc (reg source)) compared against truth : V together with a boolean ground_met flag, isolating five fault points: registration (E1), perception (E2a), mental reasoning (E2b), ungrounded confidence/overclaim (E3), and false source under faithful stages (E4).
+- **Role.** Standalone error-taxonomy leaf in foundation (stdlib Bool only) complementing KnowledgeInteraction, KnowledgeInformation, and KnowledgeBelief.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Bool (boolean type for claimed_knowledge and ground_met)
+- **E/R/R.** _Elements:_ Abstract carrier V, distinguished values truth and source : V, stage transforms reg, perc, ment : V -> V, and ground_met : bool. _Roles:_ source as upstream truth-bearer; reg, perc, ment as sequential processing stages; ground_met as epistemic justification flag. _Rules:_ Clean pipeline preserves truth when all stages satisfy faithful f (forall x, f x = x); confidence_error holds when knowledge is claimed while ground_met = false. _P4:_ Separates value corruption at four upstream/processing points from status overclaim (true_belief_is_not_knowledge), showing internal stage fidelity cannot cure a false source.
+- **Classical counterpart.** Epistemic reliabilism / Dretske-Gettier channel epistemology and GIGO (garbage-in, garbage-out) in staged pipelines; here reduced to three endofunctions on an abstract type V plus a boolean ground flag.
+- **Tags.** foundation, epistemology, error-taxonomy, pipeline, gettier, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Теорема true_belief_is_not_knowledge заявлена как формализация проблемы Геттиера, но по существу доказывает пропозициональную тавтологию P -> Q = false -> P /\ (true = true /\ Q = false). Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `faithful` | Definition | Предикат точности этапа обработки как тождественности функции (forall x, f x = x) |
+| `held_value` | Definition | Итоговое удерживаемое значение ment (perc (reg source)) после трёх этапов конвейера |
+| `value_correct` | Definition | Пропозициональное совпадение итогового значения held_value с эталоном truth |
+| `value_error` | Definition | Пропозициональное отличие итогового значения held_value от truth |
+| `value_error_iff` | Lemma | Тавтологическая эквивалентность ошибки значения value_error и отрицания ~ value_correct |
+| `clean_pipeline_correct` | Theorem | Сохранение истинности результата при истинном источнике и точности всех трёх этапов |
+| `registration_error` | Theorem | Ошибка регистрации E1: при точных perc и ment искажение reg source <> truth влечёт ~ value_correct |
+| `perception_error` | Theorem | Ошибка восприятия E2a: при точном ment условие perc (reg source) <> truth влечёт ~ value_correct |
+| `mental_error` | Theorem | Ментальная ошибка E2b: при верном входе perc (reg source) = truth сбой шага ment даёт ~ value_correct |
+| `false_input_error` | Theorem | Ошибка ложного источника E4: при точности всех трёх этапов и source <> truth итог ошибочен |
+| `faithful_pipeline_not_sufficient` | Theorem | При точности reg, perc, ment корректность результата эквивалентна истинности источника (value_correct <-> source = truth) |
+| `confidence_error` | Definition | Статусная ошибка уверенности E3: заявка на знание при невыполненном основании ground_met = false |
+| `true_belief_is_not_knowledge` | Theorem | Конъюнкция корректности значения value_correct и ошибки статуса confidence_error true при ground_met = false |
+| `error_origins_capstone` | Theorem | Сводная конъюнкция пяти утверждений об источниках ошибок E1, E2a, E2b, E4 и E3 |
+
+**Key lemmas (deep):**
+
+- **`faithful_pipeline_not_sufficient`** - В секции с параметрами source, truth : V и reg, perc, ment : V -> V при посылках faithful reg, faithful perc и faithful ment переписыванием тождественных функций доказывает эквивалентность value_correct <-> source = truth. _(pipeline-fidelity, false-source, 0-axioms)_
+- **`registration_error`** - При посылках faithful perc, faithful ment и reg source <> truth переписыванием двух внешних этапов выводит ~ value_correct, локализуя сбой на этапе регистрации. _(error-localization, function-composition, 0-axioms)_
+- **`true_belief_is_not_knowledge`** - При посылках value_correct и ground_met = false собирает конъюнкцию value_correct /\ (true = true /\ ground_met = false), формально фиксируя ортогональность истинности значения и флага обоснованности. _(gettier-analogue, status-vs-value, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Прозрачная поэтапная разметка пяти точек возникновения эпистемической ошибки на композиции трёх эндофункций и булевом флаге обоснования.
+> _Caveat:_ Математическое содержание элементарно: faithful означает буквально тождественную функцию forall x, f x = x, поэтому доказательства сводятся к трём шагам rewrite и tauto, а теорема true_belief_is_not_knowledge просто упаковывает две свои посылки в конъюнкцию.
+
+---
+
+## #2029 - `src/foundation/KnowledgeFailure.v` - score 3 (new-framing)
+
+**Five Structurally Distinct Modes of Epistemic Failure and Their Remedies**
+
+- **Topic.** Synthesizes five qualitatively distinct failure modes of knowing a system A — recoverable capacity bottleneck (eff = min), categorical mode mismatch (presence vs channels), asymptotic role-limit divergence (g > r), finite stability-window deadline (rate * W < amount), and terminal essence change (A -> not-A) — proving pairwise contrasts in recoverability, finiteness, and identity preservation.
+- **Role.** Branch-level synthesis module in foundation importing KnowledgeProcess, KnowledgeDepth, KnowledgeInformation, KnowledgeInsight, and KnowledgeMutability.
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool; ToS: foundation.KnowledgeProcess, foundation.KnowledgeDepth, foundation.KnowledgeInformation, foundation.KnowledgeInsight, foundation.KnowledgeMutability
+- **E/R/R.** _Elements:_ Depth parameters (obj, chan, thr), access modes m : Mode, growth sequences vfield/vknown, window parameters (rate, W, amount), and invariant/variant processes. _Roles:_ Bottleneck as liftable capacity cap; mismatch as unliftable type wall; role-limit as divergent chase; deadline as finite clock closure; destruction as loss of A = A. _Rules:_ Raising chan and thr >= obj restores eff = obj; no channel satisfies fulfills KPresence; g > r forces unbounded gap; rate >= 1 eventually learns any fixed amount even if rate * W < amount; essence_change breaks same_system. _P4:_ Distinguishes finite-window deadline failure (learnable given more steps) from unbounded role-limit failure (never completable as a totality) and variant change from essence loss.
+- **Classical counterpart.** Epistemic impossibility / bounded-rationality failure taxonomies (resource bottlenecks vs categorical incommensurability vs non-stationary targets); here unified across five ToS Knowledge modules.
+- **Tags.** foundation, epistemology, failure-modes, synthesis, bottleneck, deadline, 0-axioms
+- **Notes.** Фактический счёт: 14 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 15 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (15):**
+
+| name | kind | role |
+|---|---|---|
+| `mode1_bottleneck_caps` | Theorem | Переэкспорт верхней оценки eff obj chan thr <= obj как ограничения ёмкости первого режима |
+| `mode1_recoverable` | Theorem | Восстановимость первого режима: при obj <= chan и obj <= thr эффективная глубина eff равна obj |
+| `mode1_wrong_lever_useless` | Theorem | Переэкспорт леммы о бесполезности увеличения несвязывающего ограничителя obj выше min chan thr |
+| `mode2_mismatch_categorical` | Theorem | Категориальный запрет второго режима: ни один информационный канал (is_channel m = true) не исполняет KPresence |
+| `mode2_insight_not_presence` | Theorem | Свидетель второго режима: канал усмотрения Usmotrenie не исполняет присутствие KPresence |
+| `mode2_how_needs_passing` | Theorem | Свидетель второго режима: канал усмотрения Usmotrenie не исполняет знание-как KHow |
+| `mode3_role_limit` | Theorem | Третий режим (роль-предел): переэкспорт расходимости дефицита variant_diverges при r < g |
+| `learned` | Definition | Линейная функция объёма усвоенного материала за n шагов с темпом rate (rate * n) |
+| `mode4_window_meets_deadline` | Theorem | Успех в окне стабильности W при достаточном произведении amount <= rate * W |
+| `fixed_amount_eventually_learnable` | Theorem | Достижимость любого конечного объёма amount при положительном темпе 1 <= rate за N = amount шагов |
+| `mode4_deadline_is_time_not_capacity` | Theorem | Четвёртый режим (дедлайн): при 1 <= rate и rate * W < amount к концу окна W объём недобран, но достижим за большее время N |
+| `mode4_window_is_derived` | Theorem | Переэкспорт сохранения тождества same_system inv_of 0 t внутри окна стабильности t <= W |
+| `mode5_destruction_terminal` | Theorem | Пятый режим (разрушение): переэкспорт нарушения same_system inv_of t (S t) при смене сути essence_change |
+| `mode4_persists_mode5_ceases` | Theorem | Попарный контраст режимов 4 и 5: вариативное изменение сохраняет same_system, а смена сути разрушает его |
+| `five_failure_modes` | Theorem | Сводная теорема-конъюнкция пяти структурно различных режимов сбоя познания системы A |
+
+**Key lemmas (deep):**
+
+- **`mode1_recoverable`** - Для любых натуральных obj, chan, thr при посылках obj <= chan и obj <= thr через свойства Nat.min_glb и Nat.min_l доказывает eff obj chan thr = obj (устранимость узкого места). _(bottleneck, recoverability, 0-axioms)_
+- **`mode2_mismatch_categorical`** - Для любого режима m : Mode при посылке is_channel m = true разбором четырёх конструкторов Mode доказывает ~ fulfills KPresence m, отделяя типовую стену от нехватки ёмкости. _(categorical-wall, mode-mismatch, 0-axioms)_
+- **`mode4_deadline_is_time_not_capacity`** - При посылках 1 <= rate и rate * W < amount доказывает learned rate W < amount /\ (exists N, amount <= learned rate N), разделяя нехватку окна стабильности W и принципиальную непознаваемость. _(deadline, stability-window, 0-axioms)_
+- **`mode4_persists_mode5_ceases`** - Для процессов инварианта inv_of и варианта var_of в момент t объединяет сохранение same_system при variant_change и его нарушение (~ same_system) при essence_change. _(identity-persistence, mutability, 0-axioms)_
+- **`five_failure_modes`** - Сводная конъюнкция ключевых характеристик всех пяти режимов сбоя познания (восстановимость eff, недостижимость KPresence через канал, расходимость при r < g, конечный дедлайн W и смена сути). _(synthesis, taxonomy, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Сводная пятичастная типология эпистемических сбоев в ветке Theory of Knowledge, объединяющая пять модулей через попарные контрасты устранимости, конечности и сохранения тождества объекта.
+> _Caveat:_ Большинство несущих лемм переэкспортированы из KnowledgeDepth, KnowledgeInsight, KnowledgeGap и KnowledgeMutability через exact; собственная арифметическая часть файла (режим 4 с learned rate n := rate * n) элементарна и решается через nia, а полнота классификации явно не утверждается.
+
+---
+
+## #2030 - `src/foundation/KnowledgeFinitization.v` - score 2 (methods)
+
+**Epistemic Learnability Identified with the H1 Finitization Boundary**
+
+- **Topic.** Identifies bounded-field epistemic completion (element_side -> learnable) and outrunning-field divergence (role_limit_side -> unlearnable_as_totality) with the repository-wide H1 finitization boundary, proving the two regimes are disjoint and bundling them with process non-totality and irrationality of log2(3) (2^n <> 3).
+- **Role.** Cross-thread bridge in foundation connecting KnowledgeGap and KnowledgeProcess with stdlib.DyadicBits under the H1 constructivity thesis.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Lia; ToS: foundation.KnowledgeGap, foundation.KnowledgeProcess, stdlib.DyadicBits
+- **E/R/R.** _Elements:_ Sequences field, known : nat -> nat, step rates r and g, general processes p : GenProcess A, and dyadic powers 2^n vs ternary count 3. _Roles:_ element_side as finite/completable knowable; role_limit_side as unbounded outrunning process; trit (3 configurations) as off-dyadic anchor. _Rules:_ Bounded field with steady intake completes; r < g growth diverges; element_side and role_limit_side are mutually exclusive; ~ known_as_object p and ~ exists n, 2^n = 3. _P4:_ Frames completed epistemic totality of an unbounded process as an uninhabited role-limit while finite-cap domains terminate as concrete Elements.
+- **Classical counterpart.** Constructive learnability / inductive inference (finite identification in the limit vs divergent horizon) and incommensurability of log2(3); here aligned with the ToS H1 Element vs role-limit boundary.
+- **Tags.** foundation, epistemology, finitization, H1-boundary, trit, 0-axioms
+- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `element_side` | Definition | Предикат принадлежности поля познаваемого к стороне элементов: ограниченность сверху константой Fcap |
+| `role_limit_side` | Definition | Предикат стороны роль-предела: прирост знания не выше r, рост поля не ниже g при строгом r < g |
+| `learnable` | Definition | Предикат полной исчерпаемости поля знания на некотором конечном шаге N (field N <= known N) |
+| `unlearnable_as_totality` | Definition | Предикат неограниченного расхождения зазора: для любого B найдётся шаг с known n + B < field n |
+| `element_side_learnable` | Theorem | Переход от ограниченности поля element_side и линейного накопления n <= known n к полной познаваемости learnable |
+| `role_limit_unlearnable` | Theorem | Переход от режима role_limit_side при known 0 <= field 0 к расходимости unlearnable_as_totality |
+| `sides_exclusive` | Theorem | Дизъюнктность двух режимов: одновременное выполнение element_side и role_limit_side выводит False |
+| `totality_is_role_limit` | Theorem | Переэкспорт диагонального запрета завершённой тотальности процесса ~ known_as_object p |
+| `trit_is_role_limit` | Theorem | Следствие из log2_3_irrational: не существует натурального n со свойством 2^n = 3 |
+| `learnability_is_finitization` | Theorem | Сводная конъюнкция четырёх утверждений, отождествляющая границу познаваемости с границей финитизации H1 |
+
+**Key lemmas (deep):**
+
+- **`sides_exclusive`** - Для любых field, known : nat -> nat и r, g : nat при посылках element_side field (существование верхней границы Fcap) и role_limit_side field known r g (линейный рост с g >= 1) на шаге S Fcap выводит противоречие через field_ge_linear и nia. _(disjointness, finitization, 0-axioms)_
+- **`trit_is_role_limit`** - Без дополнительных посылок выводит ~ (exists n, 2 ^ n = 3), подставляя пару показателей (n, 1) в теорему DyadicBits.log2_3_irrational. _(dyadic-skeleton, trit, 0-axioms)_
+- **`learnability_is_finitization`** - Сводная конъюнкция завершимости познания ограниченного поля, расходимости опережающего поля, несуществования завершённого объекта неограниченного процесса и несоизмеримости трита с двоичной сеткой. _(H1-boundary, synthesis, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Компактная стыковка эпистемической гонки из KnowledgeGap, диагонального запрета из KnowledgeProcess и двоичной несоизмеримости трита из DyadicBits с доказательством несовместности конечного и опережающего режимов.
+> _Caveat:_ Четыре из шести теорем являются прямыми обёртками над уже доказанными результатами (knowledge_completes_when_bounded, deficit_diverges, as_object_fails, log2_3_irrational); дихотомия «либо element_side, либо role_limit_side» без классической логики не утверждается и не доказывается.
+
+---
+
+## #2031 - `src/foundation/KnowledgeGap.v` - score 3 (new-framing)
+
+**Quantitative Epistemic Gap Race, Phase Transition at g = r, and Self-Deepening**
+
+- **Topic.** Upgrades qualitative anti-omniscience to a quantitative comparison between available knowable field n and recorded knowledge known n: proves linear bounds, permanent deficit for r <= g, unbounded divergence for r < g, finite completion for bounded fields, and rate-independent non-shrinking of the gap when each new record opens at least as much knowable as it closes.
+- **Role.** Foundational quantitative engine of the Theory-of-Knowledge branch (stdlib PeanoNat/Lia only), imported by KnowledgeInformation, KnowledgeFinitization, KnowledgeMutability, and KnowledgeFailure.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Lia (natural-number arithmetic and linear/nonlinear decision procedures)
+- **E/R/R.** _Elements:_ Step-indexed functions field, known : nat -> nat, step bounds r and g : nat, finite cap Fcap : nat, and truncated difference gap field known n := field n - known n. _Roles:_ field as growing horizon of knowables; known as finite-rate accumulator; gap as epistemic deficit driving inquiry. _Rules:_ known (S n) <= known n + r (attention cap); field n + g <= field (S n) (horizon growth); self-deepening field n + (known (S n) - known n) <= field (S n) under monotone known. _P4:_ Exhibits the Species I / Species II split at g = r: bounded fields complete at finite step N = Fcap, whereas strictly outrunning or self-deepening fields never close the deficit.
+- **Classical counterpart.** Queueing / pursuit-evasion linear rate races (arrival rate g vs service rate r) and monotone difference recurrences; here interpreted epistemically as the knowledge gap (zazor) with a threshold at g = r.
+- **Tags.** foundation, epistemology, knowledge-gap, phase-transition, rate-race, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `known_le_linear` | Lemma | Линейная верхняя огибающая накопления знания: known n <= known 0 + r * n по индукции |
+| `field_ge_linear` | Lemma | Линейная нижняя огибающая роста познаваемого поля: field 0 + g * n <= field n по индукции |
+| `deficit_never_vanishes` | Theorem | Неисчезающий дефицит в критическом/сверхкритическом режиме: при r <= g и known 0 <= field 0 всегда known n <= field n |
+| `deficit_diverges` | Theorem | Неограниченная расходимость зазора в сверхкритическом режиме r < g: для любого B на шаге S B выполнено known n + B < field n |
+| `gap` | Definition | Определение эпистемического зазора на шаге n как усечённой разности field n - known n |
+| `gap_unbounded` | Corollary | Следствие для функции gap: при r < g и known 0 <= field 0 зазор превышает любую границу B |
+| `knowledge_completes_when_bounded` | Theorem | Докритический режим: ограниченное константой Fcap поле при темпе n <= known n исчерпывается к шагу N = Fcap |
+| `self_deepening_gap_nondecreasing` | Theorem | Неубывание зазора независимо от скорости: если каждый прирост known открывает не меньше нового поля, то field 0 - known 0 <= field n - known n |
+| `knowledge_race_phase_transition` | Theorem | Сводная теорема фазового перехода между сверхкритическим расхождением (r < g) и докритическим завершением (field n <= Fcap) |
+| `knowledge_gap_synthesis` | Theorem | Полная сводка §8: самоуглубление без сужения зазора, расходимость при r < g и завершение на ограниченном поле |
+
+**Key lemmas (deep):**
+
+- **`deficit_diverges`** - Для любых field, known : nat -> nat и r, g : nat при посылках known (S n) <= known n + r, field n + g <= field (S n), r < g и known 0 <= field 0 предъявляет шаг n = S B, на котором known n + B < field n. _(supercritical, divergence, phase-transition, 0-axioms)_
+- **`knowledge_completes_when_bounded`** - При посылках ограниченности поля (forall n, field n <= Fcap) и устойчивого накопления (forall n, n <= known n) предъявляет свидетель N = Fcap с неравенством field N <= known N. _(subcritical, completion, 0-axioms)_
+- **`self_deepening_gap_nondecreasing`** - При посылках known n <= field n, монотонности known n <= known (S n) и условия самоуглубления field n + (known (S n) - known n) <= field (S n) по индукции доказывает field 0 - known 0 <= field n - known n для любого темпа накопления. _(self-deepening, rate-independent, monotone-gap, 0-axioms)_
+- **`knowledge_race_phase_transition`** - Объединяет в одну конъюнкцию сверхкритический режим (r < g даёт вечное отставание и неограниченный рост разрыва) и докритический режим (ограниченное Fcap поле настигается за конечное число шагов). _(phase-transition, species-split, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Количественная постановка эпистемического зазора как гонки скоростей накопления и расширения горизонта с порогом при g = r и инвариантным к скорости режимом самоуглубления, ставшая опорой для четырёх последующих модулей.
+> _Caveat:_ Арифметический аппарат полностью элементарен (индукция по nat и тактики lia/nia над линейными разностными неравенствами с усечённым вычитанием на nat), без теории пределов или вероятностных моделей обучения.
+
+---
+
+## #2032 - `src/foundation/KnowledgeIdentityRoles.v` - score 2 (methods)
+
+**Identity Through Change via Constitutional Role Statuses and the Hobbes Ship Table**
+
+- **Topic.** Encodes a system constitution as an assignment of RoleStatus (RNecessary, RPermitted, RForbidden) to role indices and manifestations as partial fillings, maps status-filling pairs onto the four modal layers, proves altering a necessary role produces a distinct constitution (~ same_A), and verifies Hobbes's Ship of Theseus table across four boolean identity criteria.
+- **Role.** Self-contained philosophical-ontology module in foundation (stdlib-only) formalizing working journal notes TZh-1..TZh-4 on identity through change.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Bool, Arith, Lia (lists, booleans, Peano arithmetic)
+- **E/R/R.** _Elements:_ Role fillings (nat -> option nat), concrete constitutions (human_c, other_c), and 4-field Ship records (original, maintained, rebuilt, ship_at t). _Roles:_ RoleStatus (RNecessary, RPermitted, RForbidden) defining the constitution; four Ship comparison functions (material, structural, functional, conceptual); modal Layer tags. _Rules:_ well_manifested requires necessary roles filled and forbidden roles empty; same_A equates constitutions pointwise; changing RNecessary breaks same_A; Ship sameness depends on the chosen criterion. _P4:_ Models process identity (ship_at t) by keeping structural/functional fields invariant while plank lists shift at each step t, rejecting essence-mutation of the same A.
+- **Classical counterpart.** Aristotelian essentialism vs accidental properties, modal square of opposition, and Hobbes/Plutarch Ship of Theseus; here encoded via total maps nat -> RoleStatus, partial fillings, and 4-field Ship records.
+- **Tags.** foundation, ontology, identity, ship-of-theseus, modal-square, roles, 0-axioms
+- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 38 объявлений Closed under the global context. Теорема essence_layer_stable (forall fill, layer_of RNecessary fill = LNecessary) выполняется даже при fill = None, поскольку в определении layer_of образец RNecessary сопоставляется с подчёркиванием без проверки well_manifested. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (38):**
+
+| name | kind | role |
+|---|---|---|
+| `RoleStatus` | Inductive | Индуктивный тип статуса роли в конституции системы: необходимая, допустимая или запрещённая |
+| `Constitution` | Definition | Тип конституции системы как функции приписывания статуса каждой роли (nat -> RoleStatus) |
+| `Filling` | Definition | Тип проявления (формы) как частичного заполнения ролей элементами (nat -> option nat) |
+| `well_manifested` | Definition | Условие корректной проявленности: все необходимые роли заполнены, все запрещённые пусты |
+| `same_A` | Definition | Тождество систем A как поточечное совпадение их конституций на всех ролях |
+| `same_A_refl` | Lemma | Рефлексивность отношения тождества конституций same_A |
+| `essence_always_manifest` | Theorem | Проекция из well_manifested: всякая роль со статусом RNecessary заполнена некоторым элементом |
+| `human_c` | Definition | Модельная конституция с необходимой ролью 0, допустимой ролью 1 и запрещёнными остальными |
+| `f_full` | Definition | Полное заполнение модельной конституции: роль 0 получает 10, роль 1 получает 20 |
+| `f_sparse` | Definition | Разреженное заполнение модельной конституции: роль 0 получает 11, роль 1 пуста |
+| `human_full_wm` | Lemma | Доказательство корректной проявленности well_manifested для пары human_c и f_full |
+| `human_sparse_wm` | Lemma | Доказательство корректной проявленности well_manifested для пары human_c и f_sparse |
+| `permitted_may_be_empty` | Theorem | Конъюнктивный пример: допустимая роль 1 в human_c может оставаться незаполненной без потери well_manifested |
+| `permitted_may_be_filled` | Theorem | Конъюнктивный пример: та же допустимая роль 1 в human_c может быть заполнена в f_full |
+| `manifestation_varies_identity_stands` | Theorem | Пример смены элементов (10 -> 11) и опустошения допустимой роли при неизменной конституции human_c |
+| `other_c` | Definition | Изменённая конституция, где роль 0 переведена из статуса RNecessary в RPermitted |
+| `change_necessary_is_other_A` | Theorem | Различие конституций ~ same_A human_c other_c на роли 0 |
+| `critical_mutable_impossible` | Theorem | Общее утверждение: если c1 r = RNecessary и c2 r <> RNecessary, то ~ same_A c1 c2 |
+| `Layer` | Inductive | Четырёхэлементный индуктивный тип модальных слоёв (LNecessary, LActual, LPotential, LImpossible) |
+| `layer_of` | Definition | Отображение пары статуса роли и её заполнения в один из четырёх модальных слоёв |
+| `square_covered` | Theorem | Вычислительная проверка реализуемости всех четырёх модальных слоёв функцией layer_of |
+| `forbidden_never_manifest` | Theorem | Проекция из well_manifested: запрещённая роль RForbidden всегда имеет заполнение None |
+| `essence_layer_stable` | Theorem | Постоянство значения layer_of RNecessary fill = LNecessary при любом аргументе fill |
+| `list_nat_eqb` | Fixpoint | Рекурсивная булева проверка поэлементного равенства двух списков натуральных чисел |
+| `Ship` | Record | Четырёхпольная запись корабля: список досок planks, форма shape, непрерывность continuous и признание recognized |
+| `material_same` | Definition | Критерий материального тождества кораблей как совпадения списков досок planks |
+| `structural_same` | Definition | Критерий структурного тождества кораблей как равенства поля организации shape |
+| `functional_same` | Definition | Критерий функционального тождества кораблей как совпадения булева флага непрерывности continuous |
+| `conceptual_same` | Definition | Критерий концептуального тождества кораблей как совпадения флага признания recognized |
+| `original` | Definition | Исходный корабль Тесея с досками [1; 2; 3], формой 0 и истинными флагами истории и признания |
+| `maintained` | Definition | Отремонтированный в плавании корабль с заменёнными досками [4; 5; 6] при сохранении формы и истории |
+| `rebuilt` | Definition | Собранный заново из старых досок [1; 2; 3] корабль без непрерывной истории и признания |
+| `hobbes_table` | Theorem | Машинная проверка таблицы Гоббса из восьми булевых равенств по четырём критериям для трёх кораблей |
+| `verdict_depends_on_criterion` | Theorem | Несовпадение вердиктов material_same и functional_same на паре кораблей original и rebuilt |
+| `ship_at` | Definition | Параметризованное по времени t семейство кораблей с текущими досками [t+1; t+2; t+3] и неизменной формой 0 |
+| `process_identity` | Theorem | Сохранение структурного и функционального тождества ship_at t с ship_at 0 при любом t |
+| `elements_flow` | Theorem | Вычисление материального различия material_same (ship_at 1) (ship_at 0) = false при смене досок |
+| `essence_change_is_other_A` | Theorem | Конъюнкция ~ same_A human_c other_c и существования роли, на которой конституции расходятся |
+
+**Key lemmas (deep):**
+
+- **`critical_mutable_impossible`** - Для любых конституций c1, c2 : Constitution и индекса роли r : nat при посылках c1 r = RNecessary и c2 r <> RNecessary подстановкой равенства из same_A выводит противоречие ~ same_A c1 c2. _(essentialism, constitution, 0-axioms)_
+- **`hobbes_table`** - Без посылок через repeat split; reflexivity вычисляет все восемь ячеек сравнения original с maintained и rebuilt по четырём булевым проекциям записи Ship, разрешая парадокс корабля Тесея разделением критериев. _(ship-of-theseus, computational-table, 0-axioms)_
+- **`process_identity`** - Для любого момента времени t : nat доказывает совпадение structural_same и functional_same между ship_at t и ship_at 0 при изменяющемся списке досок [t+1; t+2; t+3]. _(process-identity, invariance, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Наглядная формальная развёртка ролевой модели тождества при изменениях и таблицы Гоббса для корабля Тесея по четырём явным критериям над одной записью субстрата.
+> _Caveat:_ Все 17 доказательств сводятся к рефлексивности, разбору 2-3 конечных случаев или прямой проекции из определения well_manifested; в частности, manifestation_varies_identity_stands доказывает тривиальное same_A human_c human_c, а layer_of RNecessary просто игнорирует второй аргумент.
+
+---
+
+## #2033 - `src/foundation/KnowledgeInformation.v` - score 3 (new-framing)
+
+**The Data-Information-Knowledge Ladder and Two-Bearer Watershed**
+
+- **Topic.** Defines the type-level epistemic ladder from source-borne Distinction lists (Data) through depth-bounded Witness filtering (read_content) to witness-tagged Info and Knowledge, proving the two-bearer watershed (same data and read content yield distinct Info for distinct witnesses while preserving source provenance) and instantiating KnowledgeGap's phase transition on distinction counts.
+- **Role.** Core type-theoretic base of the Theory-of-Knowledge branch importing KnowledgeGap and imported by KnowledgeInsight, KnowledgeFailure, KnowledgeIrreversible, and KnowledgeSourceOrder.
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia; ToS: foundation.KnowledgeGap (deficit_diverges, knowledge_completes_when_bounded)
+- **E/R/R.** _Elements:_ Distinction records (d_id, d_depth, d_source), Data (list Distinction), Witness (w_id, w_depth), Info (i_witness, i_content), Knowledge (list Info), and KnowType tags. _Roles:_ d_source as objective source-bearer of data; Witness as subjective bearer added at the information rung; read_content as depth-bounded filter. _Rules:_ read_content w data is a sublist of data with d_depth <= w_depth; info_bits <= length data; empty data yield 0 bits; distinction presentation vs resolution obeys the KnowledgeGap rate threshold. _P4:_ Distinguishes completable bounded-fact knowledge (finite_fact_fully_resolved) from divergent ongoing inside-process resolution (unresolved_distinctions_diverge).
+- **Classical counterpart.** DIKW (data-information-knowledge) hierarchy and semantic/epistemic information theory (Floridi / Dretske); here typed via depth-filtered Distinction lists tagged with source IDs and Witness records.
+- **Tags.** foundation, epistemology, information-ladder, watershed, distinctions, 0-axioms
+- **Notes.** Фактический счёт: 19 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `Distinction` | Record | Запись различия с идентификатором d_id, глубиной яруса d_depth и источником предъявления d_source |
+| `Data` | Definition | Тип объективных данных как конечного списка предъявленных различий (list Distinction) |
+| `Witness` | Record | Запись свидетеля с идентификатором w_id и порогом доступной глубины считывания w_depth |
+| `readable` | Definition | Булев фильтр читаемости различия свидетелем по условию d_depth d <=? w_depth w |
+| `read_content` | Definition | Считанное свидетелем содержание как отфильтрованный по глубине подсписок данных |
+| `Info` | Record | Запись информации, соединяющая носителя-свидетеля i_witness и считанный список различий i_content |
+| `inform` | Definition | Конструктор акта информирования, упаковывающий свидетеля w и read_content w data в Info |
+| `Knowledge` | Definition | Тип знания как списка удерживаемых информационных записей (list Info) |
+| `info_bits` | Definition | Информационный объём записи Info в битах как число разрешённых различий length (i_content i) |
+| `manifested_by` | Definition | Предикат порождения различия d познаваемым источником k (d_source d = k) |
+| `filter_le` | Lemma | Вспомогательная оценка длины отфильтрованного списка: length (filter f l) <= length l |
+| `read_subset_data` | Lemma | Заземлённость чтения в данных: всякое считанное различие принадлежит исходному списку data |
+| `read_within_depth` | Lemma | Ограниченность чтения глубиной: всякое считанное различие удовлетворяет d_depth d <= w_depth w |
+| `deeper_reads_more` | Lemma | Монотонность чтения по глубине свидетеля: при w_depth w1 <= w_depth w2 имеет место включение списков incl |
+| `datum_borne_by_source` | Lemma | Рефлексивное тождество: каждое различие d имеет своим источником собственный d_source d |
+| `filter_depth_ext` | Lemma | Экстенсиональность фильтра readable по равенству глубин двух свидетелей w_depth w1 = w_depth w2 |
+| `read_content_depth_only` | Lemma | Совпадение считанного содержания read_content у свидетелей с одинаковым порогом глубины |
+| `information_has_bearer` | Lemma | Проекция носителя-свидетеля: i_witness (inform w data) = w |
+| `same_data_different_information` | Lemma | Водораздел информации: разные свидетели равной глубины считывают одно содержание, но образуют неравные записи Info |
+| `manifestation_chain` | Theorem | Двойная отнесённость информации: запись inform w data принадлежит свидетелю w, а все её различия унаследованы от источника k |
+| `info_bits_read` | Lemma | Равенство информационного объёма info_bits (inform w data) длине списка read_content w data |
+| `info_le_data` | Lemma | Верхняя оценка объёма информации числом предъявленных различий: info_bits (inform w data) <= length data |
+| `no_presence_no_knowledge` | Lemma | Граничный случай пустых данных: read_content w [] = [] и info_bits (inform w []) = 0 |
+| `unresolved_distinctions_diverge` | Theorem | Инстанциация deficit_diverges для длин списков различий: при r < g неразрешённый остаток неограниченно растёт |
+| `finite_fact_fully_resolved` | Theorem | Инстанциация knowledge_completes_when_bounded: ограниченный по числу различий факт полностью разрешается |
+| `KnowType` | Inductive | Трёхэлементный индуктивный тег эпистемической триады (KPresence, KThat, KHow) |
+| `is_position` | Definition | Булев классификатор, отделяющий позиции KPresence и KHow (true) от содержания KThat (false) |
+| `that_is_content_others_positions` | Theorem | Константная проверка значений is_position на трёх конструкторах KnowType |
+| `completable` | Definition | Пропозициональный маркер завершимости на KnowType (True для KPresence и KThat, False для KHow) |
+| `types_follow_the_race` | Theorem | Сводка двух режимов гонки различий: конечная разрешимость ограниченного факта и расходимость при опережающем предъявлении |
+| `watershed` | Theorem | Сводная теорема о двух носителях: источник у данных, свидетель у информации и наследование источника через данные |
+| `knowledge_ladder` | Theorem | Сводная теорема лестницы данные -> информация -> знание (подмножество, глубина, носитель, оценка бит и база нуля) |
+
+**Key lemmas (deep):**
+
+- **`same_data_different_information`** - Для любых свидетелей w1, w2 : Witness и данных data : Data при посылках w1 <> w2 и w_depth w1 = w_depth w2 доказывает совпадение read_content w1 data = read_content w2 data при неравенстве записей inform w1 data <> inform w2 data. _(watershed, witness-bearer, extensionality, 0-axioms)_
+- **`manifestation_chain`** - Для источника k, свидетеля w и списка data при посылке (forall d, In d data -> manifested_by d k) через подсписочность фильтра доказывает i_witness (inform w data) = w и сохранение manifested_by d k для всех элементов i_content. _(double-bearer, provenance, filter, 0-axioms)_
+- **`info_le_data`** - Для любого свидетеля w и списка data без дополнительных посылок по индукции через filter_le доказывает неравенство info_bits (inform w data) <= length data. _(information-bound, list-filter, 0-axioms)_
+- **`types_follow_the_race`** - Объединяет конечное разрешение ограниченного потока различий (length (present n) <= cap) и неограниченное расхождение остатка при r < g путём прямой подстановки length в теоремы KnowledgeGap. _(distinction-race, completability, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Базовая для ветви Theory of Knowledge типовая формализация лестницы «данные — информация — знание» с явным разделением объективного носителя-источника и субъективного носителя-свидетеля и привязкой битовой меры к гонке различий.
+> _Caveat:_ Технически доказательства опираются на элементарные свойства List.filter, проекции записей и прямую подстановку length в леммы KnowledgeGap; предикаты manifested_by (равенство поля d_source) и completable (таблица True/True/False на трёх конструкторах) заданы декларативно.
+
+---
+
+## #2034 - `src/foundation/KnowledgeInquiry.v` - score 2 (methods)
+
+**Well-Founded Questions as Pointing Acts in the Known-Unknown Annulus**
+
+- **Topic.** Models the field of possible knowledge over a topic type T via boolean predicates resolved and delineable, defining a well-founded question as a pointing act at the middle zone (delineable = true /\ resolved = false) without any reachability requirement, and exhibits a 4-point model realizing all four (well-founded question x accessible road) quadrants.
+- **Role.** Self-contained inquiry-fork module in foundation (stdlib PeanoNat/Bool only) separating question formation from the acquisition/failure processes in KnowledgeGap and KnowledgeFailure.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Bool (natural numbers for the 4-topic witness model and booleans)
+- **E/R/R.** _Elements:_ Abstract topic carrier T (instantiated by 0..3 : nat), boolean predicates resolved, delineable, accessible, target equality points_at, and direction tag Dir (Deepen \| Broaden). _Roles:_ resolved = true as inner boundary; delineable = false as outer unknown-unknown boundary; in_field as middle annulus of inquiry; accessible as orthogonal acquisition overlay. _Rules:_ well_founded_question t iff delineable t = true /\ resolved t = false; every topic falls into one of three zones; pointing selects a unique target without presupposing accessibility. _P4:_ Demonstrates via concrete witness topic 2 that a well-founded question need not have an accessible road to an answer, separating pointing from solving.
+- **Classical counterpart.** Erotetic logic (Belnap-Steel / Hintikka logic of questions) and Meno's paradox ("known unknowns" between knowns and unknown unknowns); here encoded via two boolean predicates resolved and delineable.
+- **Tags.** foundation, epistemology, inquiry, erotetic-logic, known-unknown, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Теорема question_directs_one заявляет единственный фокус внимания вопроса (R3), однако предикат points_at target t определён просто как t = target, поэтому exists! t следует из рефлексивности равенства. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `in_field` | Definition | Предикат принадлежности темы полю возможного незнания: очерчиваемость delineable = true при неразрешённости resolved = false |
+| `well_founded_question` | Definition | Определение корректно поставленного вопроса как синонима попадания цели в область in_field |
+| `open_necessary` | Theorem | Проекция необходимости открытого различия: из well_founded_question t следует resolved t = false |
+| `delineable_necessary` | Theorem | Проекция необходимости очерчиваемости: из well_founded_question t следует delineable t = true |
+| `question_is_pointing_not_access` | Theorem | Тавтологическая развёртка определения well_founded_question без участия предиката достижимости |
+| `three_zones` | Theorem | Разбиение любой темы t на три зоны булевым перебором resolved t и delineable t |
+| `points_at` | Definition | Отношение точечного указания вопроса на цель, заданное как пропозициональное равенство t = target |
+| `question_directs_one` | Theorem | Единственность цели указания exists! t при условии well_founded_question target |
+| `c_resolved` | Definition | Конкретный булев предикат разрешённости на nat (истинен только в точке 0) |
+| `c_delineable` | Definition | Конкретный булев предикат очерчиваемости на nat (истинен на точках 0, 1 и 2) |
+| `c_accessible` | Definition | Конкретный булев предикат достижимости ответа на nat (истинен на точках 0 и 1) |
+| `question_without_road` | Theorem | Ключевой контрпример на точке 2: вопрос корректен (well_founded_question), но путь к ответу недоступен (c_accessible 2 = false) |
+| `question_access_independent` | Theorem | Реализация всех четырёх комбинаций (корректность вопроса x доступность пути) на точках 1, 2, 0 и 3 |
+| `gap_not_sufficient` | Theorem | Пример на точке 3: одна лишь неразрешённость c_resolved 3 = false без очерчиваемости не образует корректного вопроса |
+| `Dir` | Inductive | Двухэлементный тег направления познавательного сдвига: вглубь Deepen или вширь Broaden |
+| `c_kind` | Definition | Разметка направлений на натуральных темах (точка 1 — Deepen, остальные — Broaden) |
+| `telos_both_directions` | Theorem | Проверка на точках 1 и 2 допустимости корректных вопросов как на углубление, так и на расширение |
+| `inquiry_capstone` | Theorem | Сводная полиморфная теорема об эквивалентности критериев вопроса, необходимых условиях и трёх зонах |
+
+**Key lemmas (deep):**
+
+- **`three_zones`** - Для любого типа T, булевых функций resolved, delineable : T -> bool и элемента t : T разбором значений обоих булевых выражений доказывает дизъюнкцию трёх зон (уже известное, известное-неизвестное, неизвестное-неизвестное). _(tripartition, meno-annulus, 0-axioms)_
+- **`question_access_independent`** - На конкретной четырёхточечной модели c_resolved, c_delineable, c_accessible : nat -> bool вычислением предъявляет примеры всех четырёх квадрантов независимости корректности вопроса и наличия пути к ответу. _(independence-witness, four-quadrants, 0-axioms)_
+- **`gap_not_sufficient`** - На точке 3 конкретной модели доказывает c_resolved 3 = false /\ ~ well_founded_question c_resolved c_delineable 3, показывая недостаточность одного открытого зазора без очерчиваемости. _(unknown-unknown, counterexample, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Лаконичная булева модель трёх зон эпистемического поля и независимости корректной постановки вопроса от достижимости ответа с явной четырёхточечной реализацией всех квадрантов.
+> _Caveat:_ Абстрактная часть файла крайне проста: well_founded_question буквально определён как in_field, так что question_is_pointing_not_access доказывается через unfold и tauto, а points_at target t задан как t = target, делая единственность фокуса в question_directs_one тривиальным свойством равенства.
+
+---
+
+## #2035 - `src/foundation/KnowledgeInsight.v` - score 2 (methods)
+
+**Intuition (Usmotrenie) as Upward Whole-Channel of Knowledge-That vs Presence**
+
+- **Topic.** Encodes four epistemic modes (Meeting, Usmotrenie, Discursion, Passing), disentangles the orthogonal Position (Outside/Inside) and Method (Whole/Part) axes, contrasts unit-cost whole-grasping with part-linear discursive understanding alongside KnowledgeDepth.tiers_mastered_in_order, and models first-hand positions vs second-hand transmission as sources of KThat.
+- **Role.** Capstone module of the "Usmotrenie" unit in foundation importing KnowledgeInformation and KnowledgeDepth and imported by KnowledgeFailure.
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool; ToS: foundation.KnowledgeInformation (KnowType), foundation.KnowledgeDepth (tiers_mastered_in_order)
+- **E/R/R.** _Elements:_ Finite enums Mode, Direction, Position, Method, Source; parts : list nat for discursive cost; boolean activation flags threshold_ok, channel_ok, requested. _Roles:_ Meeting as non-channel direct presence; Usmotrenie as upward whole-method for KThat; Discursion as along-tier part-method for KThat; Passing as in-time inside position. _Rules:_ fulfills pairs KnowType with admissible Mode; Position and Method partition Mode disjointly; usmotrenie_fires requires all three boolean flags; unfold_method maps Whole to Part. _P4:_ Separates instantaneous gestalt grasp (cost 1) from sequential tier-by-tier understanding (tiers_mastered_in_order), keeping order-law constraints on discursive articulation.
+- **Classical counterpart.** Aristotelian nous vs dianoia / Medieval intellectus vs ratio / Poincare mathematical intuition; here modeled via finite enums for Mode, Direction, Position, Method, and Source plus KnowledgeDepth's tier-stepping lemma.
+- **Tags.** foundation, epistemology, insight, intuition, position-vs-method, 0-axioms
+- **Notes.** Фактический счёт: 21 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 38 объявлений Closed under the global context. В §8 функция delivers (s : Source) : KnowType определена константой KThat независимо от аргумента s, поэтому теоремы one_content_all_sources и both_positions_yield_that доказываются тривиальным reflexivity; аналогично grasp_cost жёстко положен равным 1. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (38):**
+
+| name | kind | role |
+|---|---|---|
+| `Mode` | Inductive | Четырёхэлементный тип способов исполнения основания: встреча Meeting, усмотрение Usmotrenie, дискурсия Discursion, прохождение Passing |
+| `is_channel` | Definition | Булев признак информационного канала, ложный на Meeting и истинный на трёх остальных режимах |
+| `fulfills` | Definition | Пропозициональная таблица соответствия между типом знания KnowType и режимом доступа Mode |
+| `usmotrenie_is_a_that_channel` | Theorem | Теорема-коррекция: Usmotrenie исполняет знание-о KThat и не исполняет присутствие KPresence |
+| `presence_is_the_meeting_not_a_channel` | Theorem | Характеризация присутствия: KPresence исполняется встречей Meeting, и ни один его исполнитель не является каналом |
+| `that_has_two_channels` | Theorem | Наличие у KThat двух различных истинных каналов — целостного Usmotrenie и детального Discursion |
+| `each_type_fulfilled` | Theorem | Тотальность доступа: для каждого из трёх конструкторов KnowType существует исполняющий его режим Mode |
+| `Direction` | Inductive | Трёхэлементное перечисление направлений работы каналов: вверх Up, вдоль яруса Along, во времени InTime |
+| `channel_direction` | Definition | Частичное сопоставление режиму Mode направления канала (None для неканальной встречи Meeting) |
+| `usmotrenie_reads_up` | Theorem | Константное равенство channel_direction Usmotrenie = Some Up |
+| `usmotrenie_unique_up` | Theorem | Единственность восходящего канала: из channel_direction m = Some Up следует m = Usmotrenie |
+| `grasp_cost` | Definition | Константа стоимости целостного схватывания в один акт (grasp_cost := 1) |
+| `understand_cost` | Definition | Стоимость дискурсивного понимания по частям как длина списка частей length parts |
+| `grasp_cheaper_than_understanding` | Theorem | Арифметическое неравенство: при 2 <= length parts один акт схватывания меньше стоимости разбора по частям |
+| `usmotrenie_resolves_riddle` | Theorem | Конъюнкция grasp_cheaper_than_understanding и леммы пошагового прохождения ярусов tiers_mastered_in_order из KnowledgeDepth |
+| `usmotrenie_fires` | Definition | Булева конъюнкция трёх условий срабатывания интуиции: порога, открытого канала и активного запроса |
+| `usmotrenie_needs_all_three` | Theorem | Эквивалентность usmotrenie_fires t c r = true одновременной истинности всех трёх булевых аргументов |
+| `request_is_the_extra` | Theorem | Вычисление usmotrenie_fires true true false = false: без запроса порога и канала недостаточно |
+| `articulation_changes_channel` | Theorem | Различие каналов целостного схватывания Usmotrenie и артикуляции Discursion внутри одного типа KThat |
+| `Position` | Inductive | Двухэлементная ось позиции свидетеля относительно познаваемого: снаружи Outside или изнутри Inside |
+| `mode_position` | Definition | Частичная проекция режима Mode на ось позиции (определена на Meeting и Passing) |
+| `Method` | Inductive | Двухэлементная ось метода мысленного охвата информации: целиком Whole или по частям Part |
+| `mode_method` | Definition | Частичная проекция режима Mode на ось метода (определена на Usmotrenie и Discursion) |
+| `position_xor_method` | Theorem | Дизъюнктное разбиение Mode: каждый режим несёт ровно одну из двух осей — либо позицию, либо метод |
+| `position_grounds_firsthand` | Theorem | Связь оси позиции с первичными типами: Outside даёт KPresence, а Inside даёт KHow |
+| `method_serves_that` | Theorem | Всякий режим, обладающий методом mode_method m = Some mt, исполняет знание-о KThat |
+| `unfold_method` | Definition | Идемпотентная операция артикуляции на методах, переводящая Whole в Part и оставляющая Part на месте |
+| `whole_unfolds_to_part` | Theorem | Проверка равенств unfold_method Whole = Part и unfold_method Part = Part |
+| `position_method_disentangled` | Theorem | Сводная конъюнкция ортогональности осей позиции и метода, их значений на конструкторах и развёртки Whole -> Part |
+| `Source` | Inductive | Индуктивный тип источника содержания: прямой контакт Presence в позиции pos либо передача вторых рук Transmission |
+| `source_position` | Definition | Извлечение позиции наблюдателя из источника Source (Some p для Presence p и None для Transmission) |
+| `is_firsthand` | Definition | Булев признак первичного источника (true для Presence _, false для Transmission) |
+| `delivers` | Definition | Константная функция delivers (s : Source) : KnowType := KThat, сопоставляющая любому источнику содержание KThat |
+| `one_content_all_sources` | Theorem | Тождество delivers s = KThat для любого источника s по рефлексивности константной функции |
+| `both_positions_yield_that` | Theorem | Тождество delivers на Presence Outside и Presence Inside значению KThat по рефлексивности |
+| `presence_spans_both_positions` | Theorem | Проверка первичности и сохранения позиции для любого Presence p в отличие от вторичной Transmission |
+| `position_is_whence_not_kind` | Theorem | Совпадение доставляемого типа delivers при различии позиций source_position у Outside и Inside |
+| `insight_capstone` | Theorem | Итоговая конъюнкция четырёх тезисов об усмотрении, встрече, восходящем канале и опережающем схватывании целого |
+
+**Key lemmas (deep):**
+
+- **`presence_is_the_meeting_not_a_channel`** - Без дополнительных посылок разбором четырёх конструкторов Mode доказывает fulfills KPresence Meeting, is_channel Meeting = false и импликацию fulfills KPresence m -> is_channel m = false. _(presence, mode-classification, 0-axioms)_
+- **`position_xor_method`** - Для любого режима m : Mode конечным перебором четырёх конструкторов доказывает исключающую дизъюнкцию: либо определена только позиция mode_position m, либо определён только метод mode_method m. _(orthogonal-axes, position-vs-method, 0-axioms)_
+- **`usmotrenie_resolves_riddle`** - Соединяет неравенство 1 < length parts при 2 <= length parts с импортированной теоремой KnowledgeDepth.tiers_mastered_in_order о непрерывном прохождении промежуточных порогов понимания без пропусков. _(grasp-vs-understanding, depth-ladder, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Чёткая комбинаторная разметка различия между позицией наблюдателя (встреча снаружи / прохождение изнутри) и методом охвата знания-о (целиком / по частям) со стыковкой к лестнице глубин из KnowledgeDepth.
+> _Caveat:_ Почти все собственные конструкции файла — конечные таблицы на 2–4 конструкторах, константные функции и булева конъюнкция трёх флагов: например, delivers определена константно как KThat, а grasp_cheaper_than_understanding сводится к неравенству 1 < length parts при 2 <= length parts.
+
+---
+
+## #2036 - `src/foundation/KnowledgeInteraction.v` - score 2 (methods)
+
+**Append-Only Interaction Traces, Presentation Boundary, and Tiered Rules**
+
+- **Topic.** Models objective witness-free traces as step-indexed functions status : nat -> D -> option bool under an append-only hypothesis, proving stability of presented values, irreversibility of the potential-to-presented (None -> Some) boundary, universal non-contradiction, linkage to L5_Arrow.cannot_unmake_distinction, and compatibility of universal determinacy with distinct tiered rules.
+- **Role.** Structural interaction module in foundation importing L5_Arrow and deepening the source-trace hook of KnowledgeInformation without claiming a derivation of quantum mechanics.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia; ToS: foundation.L5_Arrow (DistSet', L5_pres, has_dist', cannot_unmake_distinction)
+- **E/R/R.** _Elements:_ Distinction domain D, trace history status : nat -> D -> option bool, finite trace sets traced : nat -> DistSet', and abstract Tier carrier with rules and determinate predicates. _Roles:_ Some b as determinate classical trace; None as un-presented quantum potential; presents as one-way tier boundary; L5_Arrow as irreversibility anchor. _Rules:_ Hypothesis trace_append_only preserves status n d = Some b at S n; status is single-valued (never Some true and Some false); universal determinacy coexists with distinct tier rules. _P4:_ Reads un-presented potentiality as None ("neither yet") rather than contradictory "both true and false", keeping logic invariant while rules vary by tier.
+- **Classical counterpart.** Decoherence / irreversible measurement-record models (pointer states vs pre-measurement indefiniteness) and non-reductive physicalism (supervenience/emergence); here abstracted to append-only option bool histories and section hypotheses.
+- **Tags.** foundation, epistemology, interaction, trace, irreversibility, emergence, 0-axioms
+- **Notes.** Фактический счёт: 13 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. В части III теоремы laws_universal, rules_tiered и determinacy_underdetermines_rules не выводят универсальность законов или эмерджентность из структуры ярусов, а принимают (forall t, determinate t) и (exists t1 t2, rules t1 <> rules t2) в качестве секционных гипотез. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `presented` | Definition | Предикат предъявленности различия d на шаге n (классический след): существование булева b со статусом Some b |
+| `potential` | Definition | Предикат потенциальности различия d на шаге n (до предъявления): равенство status n d = None |
+| `presented_or_potential` | Lemma | Разбор значения option bool: на каждом шаге различие либо уже предъявлено, либо потенциально |
+| `trace_value_stable` | Theorem | Устойчивость записанного следа по индукции: при n <= m из status n d = Some b и trace_append_only следует status m d = Some b |
+| `presentation_irreversible` | Theorem | Необратимость предъявления: при n <= m свойство presented n d сохраняется на всех последующих шагах m |
+| `trace_awaits_witness` | Corollary | Следствие «динозавра»: оставленный на шаге n след Some b неизменно сохраняется до любого более позднего момента later |
+| `classical_value_determinate` | Theorem | Определённость классического яруса следов: предъявленное различие имеет статус либо Some true, либо Some false |
+| `non_contradiction` | Theorem | Непротиворечивость на любом шаге: функциональность status исключает одновременное равенство Some true и Some false |
+| `potential_not_both` | Theorem | Характеризация потенциального статуса None как «ни то ни другое»: неравенство и Some true, и Some false |
+| `presents` | Definition | Предикат пересечения границы ярусов на шаге n: переход различия из potential n d в presented (S n) d |
+| `boundary_one_way` | Theorem | Однонаправленность границы предъявления: после события presents n d различие остаётся presented на всех шагах m >= S n |
+| `trace_net_irreversible` | Theorem | Мост к L5_Arrow: при условии L5_pres traced всякое записанное в traced K различие сохраняется при K <= K' |
+| `laws_universal` | Theorem | Прямой повтор секционной гипотезы determinacy_universal: условие determinate выполняется на каждом ярусе t |
+| `rules_tiered` | Theorem | Прямой повтор секционной гипотезы emergence: существуют два яруса с различными правилами взаимодействия |
+| `determinacy_underdetermines_rules` | Theorem | Конъюнкция двух секционных гипотез: существуют два яруса, оба determinate, но с неравными правилами rules t1 <> rules t2 |
+| `interaction_capstone` | Theorem | Сводная замкнутая теорема о необратимости следа, функциональной непротиворечивости и недоопределённости правил детерминированностью |
+
+**Key lemmas (deep):**
+
+- **`trace_value_stable`** - В секции с функцией status : nat -> D -> option bool и гипотезой trace_append_only (сохранение Some b при переходе n -> S n) по индукции по неравенству n <= m доказывает status m d = Some b. _(append-only, trace-stability, 0-axioms)_
+- **`boundary_one_way`** - При гипотезе trace_append_only из условия перехода presents n d (potential n d /\ presented (S n) d) и неравенства S n <= m выводит presented m d на всех последующих шагах. _(irreversibility, tier-boundary, 0-axioms)_
+- **`trace_net_irreversible`** - Для последовательности конечных множеств следов traced : nat -> DistSet' при секционной гипотезе монотонности L5_pres traced сводит сохранение has_dist' при K <= K' напрямую к L5_Arrow.cannot_unmake_distinction. _(L5-arrow, bridge, 0-axioms)_
+- **`determinacy_underdetermines_rules`** - В секции UniversalVsTiered при двух явных гипотезах (forall t, determinate t) и (exists t1 t2, rules t1 <> rules t2) комбинирует их в exists t1 t2, determinate t1 /\ determinate t2 /\ rules t1 <> rules t2. _(emergence, first-order-logic, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Честная структурная кодировка объективного следа без свидетеля через монотонные истории со значениями в option bool и прямой привязкой к стреле необратимости L5_Arrow.
+> _Caveat:_ Автор прямо оговаривает в шапке, что квантовая механика здесь не выводится; кроме того, в секции UniversalVsTiered теоремы laws_universal и rules_tiered буквально возвращают одноимённые секционные гипотезы через exact, а determinacy_underdetermines_rules соединяет эти две посылки элементарным шагом логики первого порядка.
+
+---
+
+## #2037 - `src/foundation/KnowledgeInteractionResolution.v` - score 2 (methods)
+
+**Flat-Domain Information Order for Potentiality-to-Determinacy Resolution**
+
+- **Topic.** Sharpens KnowledgeInteraction by equipping option bool with the flat-domain partial order leq, proving None is bottom, Some b is maximal, monotone resolution processes commit to at most one boolean value forever, Some true and Some false have no common upper bound (no "both"), and multiple distinct monotone resolution rules exist on the same frame.
+- **Role.** Standalone domain-theoretic refinement leaf in foundation (stdlib PeanoNat/Bool only) clarifying the structural skeleton behind KnowledgeInteraction.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Bool (natural-number step ordering and booleans)
+- **E/R/R.** _Elements:_ Carrier option bool, information order leq, step-indexed sequences s : nat -> option bool, and monotone endomaps r1, r2 : option bool -> option bool. _Roles:_ None as bottom potential element; Some b as maximal committed trace value; resolution as leq-monotone trajectory; concrete resolution maps r1, r2 as distinct physical rules. _Rules:_ leq is reflexive, transitive, and antisymmetric; resolution s preserves Some b for all m >= n and forbids conflicting commitments; Some true and Some false lack an upper bound. _P4:_ Separates the forced structural frame (flat-domain monotonicity and uniqueness of committed bit) from the free choice of resolution dynamics sending None to Some true vs Some false.
+- **Classical counterpart.** Scott flat domain B_perp (option bool with information order None <= x and discrete maximal elements Some true, Some false) in denotational semantics.
+- **Tags.** foundation, epistemology, flat-domain, scott-order, resolution, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `leq` | Definition | Информационный порядок плоской области Скотта на option bool: None ниже любого элемента, Some b равен только себе |
+| `leq_refl` | Lemma | Рефлексивность информационного порядка leq на option bool |
+| `leq_trans` | Lemma | Транзитивность информационного порядка leq на option bool |
+| `leq_antisym` | Lemma | Антисимметричность информационного порядка leq (частичный порядок) |
+| `none_bottom` | Lemma | Потенциальный статус None является наименьшим элементом относительно порядка leq |
+| `some_maximal` | Lemma | Определённый статус Some b максимален и неподвижен при любом шаге вверх по leq |
+| `resolution` | Definition | Предикат монотонности процесса разрешения во времени: forall n, leq (s n) (s (S n)) |
+| `determinate_stays` | Theorem | Сохранение зафиксированного значения Some b вдоль монотонного процесса resolution на всех шагах m >= n |
+| `at_most_one_value` | Theorem | Единственность зафиксированного бита: монотонный процесс resolution не может принять два разных значения Some b и Some c |
+| `no_both` | Theorem | Отсутствие общей верхней грани у Some true и Some false в порядке leq (невозможность статуса «оба сразу») |
+| `potential_can_resolve` | Theorem | Совместимость элемента None с обоими исходами: leq None (Some true) и leq None (Some false) |
+| `frame_underdetermines_rule` | Theorem | Существование двух различных монотонных правил на option bool, переводящих None в противоположные булевы исходы |
+| `determinacy_potentiality_capstone` | Theorem | Сводная теорема о структуре плоской области: минимум None, максимальность Some b, единственность исхода, отсутствие верхней грани и неединственность правила |
+
+**Key lemmas (deep):**
+
+- **`at_most_one_value`** - Для процесса s : nat -> option bool при посылке монотонности resolution s и двух фиксациях s n = Some b и s m = Some c линейным сравнением шагов Nat.le_ge_cases и леммой determinate_stays доказывает b = c. _(flat-domain, unique-commitment, monotonicity, 0-axioms)_
+- **`no_both`** - Без дополнительных посылок доказывает ~ exists x, leq (Some true) x /\ leq (Some false) x, так как в порядке плоской области верхняя грань должна одновременно равняться Some true и Some false. _(flat-domain, no-upper-bound, non-contradiction, 0-axioms)_
+- **`frame_underdetermines_rule`** - Конструктивно предъявляет два монотонных отображения r1, r2 : option bool -> option bool (переводящих None в Some true и Some false соответственно), доказывая, что порядок leq не фиксирует выбор исхода. _(underdetermination, monotone-maps, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Точная и самодостаточная идентификация структурной границы «потенциальное / предъявленное» с классической трёхэлементной плоской областью Скотта option bool и монотонными траекториями в ней.
+> _Caveat:_ Математически файл воспроизводит стандартные элементарные свойства плоского частичного порядка на трёх элементах (None, Some true, Some false) без вероятностных мер, гильбертовых пространств или нетривиальной теории областей.
+
+---
+
+## #2038 - `src/foundation/KnowledgeIrreversible.v` - score 1 (exposition)
+
+**Irreversibility and Non-Section of the Epistemic Distillation Map**
+
+- **Topic.** Proves the companion to KnowledgeSourceOrder: depth-bounded reading read_content is non-injective in the encounter Data and therefore admits no left-inverse section reconstituting Data from its distillate, while distinct Witness depth operations can agree at one encounter and diverge at another (formal shadow of Ryle's knowing-how vs knowing-that gap).
+- **Role.** Short 4-lemma companion corollary module in foundation building on KnowledgeInformation and KnowledgeSourceOrder.
+- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat; ToS: foundation.KnowledgeInformation (Distinction, Data, Witness, read_content), foundation.KnowledgeSourceOrder (that_is_distillate)
+- **E/R/R.** _Elements:_ Concrete Distinction lists ([] vs [mkDist 0 1 0] and [mkDist 0 2 0]), shallow/deeper Witness instances (mkWit 0 0, mkWit 0 1, mkWit 1 2), and hypothetical section s. _Roles:_ read_content w as knowing-how operation on Data; read_content w data as knowing-that distillate value; s as impossible inverse reconstruction map. _Rules:_ Colliding encounters under mkWit 0 0 refute forall data, s (read_content (mkWit 0 0) data) = data; equality of two functions at [] does not force equality at [mkDist 0 2 0]. _P4:_ Treats propositional distillation as a strictly one-way lossy projection from finite encounters and depth-bounded operations.
+- **Classical counterpart.** Non-injective quotient maps lacking a right-inverse section and Gilbert Ryle's knowing-how vs knowing-that anti-reductionism (function vs point value).
+- **Tags.** foundation, epistemology, distillation, no-section, ryle, 0-axioms
+- **Notes.** Фактический счёт: 4 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 4 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `presence_underdetermined_by_that` | Lemma | Неинъективность чтения по встрече: пустые данные [] и список [mkDist 0 1 0] дают одинаковый результат у свидетеля глубины 0 |
+| `no_section_for_distillation` | Lemma | Отсутствие левого обратного отображения (сечения) s, восстанавливающего исходные данные data по read_content (mkWit 0 0) data |
+| `how_underdetermined_by_that` | Lemma | Неопределяемость операции значением в одной точке: свидетели глубин 1 и 2 совпадают на [], но расходятся на [mkDist 0 2 0] |
+| `distillation_is_irreversible` | Theorem | Сводная конъюнкция неинъективности по данным, отсутствия сечения, несовпадения операций на других входах и потери длины из KnowledgeSourceOrder |
+
+**Key lemmas (deep):**
+
+- **`no_section_for_distillation`** - Без дополнительных посылок от противного доказывает ~ exists s : list Distinction -> Data, forall data, s (read_content (mkWit 0 0) data) = data, подставляя в гипотетическое сечение s коллизию на входах [] и [mkDist 0 1 0]. _(no-section, non-injectivity, irreversibility, 0-axioms)_
+- **`how_underdetermined_by_that`** - Без дополнительных посылок предъявляет двух свидетелей mkWit 0 1 и mkWit 1 2, чьи функции read_content совпадают на пустой встрече [], но дают различные списки на входе [mkDist 0 2 0]. _(ryle-regress, function-vs-value, counterexample, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Короткий и прозрачный четырёхлеммный модуль-спутник к KnowledgeSourceOrder, иллюстрирующий отсутствие сечения у фильтрации по глубине и несводимость функции чтения к её значению в одной точке.
+> _Caveat:_ Все доказательства строятся на одноэлементных конкретных контрпримерах ([] против [mkDist 0 1 0] и [mkDist 0 2 0]) за несколько строк вычислений simpl и discriminate.
+
+---
+
+## #2039 - `src/foundation/KnowledgeMentalField.v` - score 2 (methods)
+
+**Modal Layers of the Field, Channel-Gated Perception Seam, and Will-Potential**
+
+- **Topic.** Formalizes the four modal layers (MNecessary, MActual, MPotential, MImpossible) with involutive non_being, a three-rung epistemic automaton (RData -> RInfo -> RRecord) where crossing the objective-to-subjective seam requires a witness channel while inner designation does not, and a step-indexed will-potential counter that never drops below its positive initial value when opened >= closed.
+- **Role.** Self-contained mental-field formalization in foundation (stdlib Arith/Lia only), sibling to KnowledgeQuestion and KnowledgeGap, encoding working notes MP-4/5/11/12/14/15.
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia (natural-number arithmetic and linear decision procedures)
+- **E/R/R.** _Elements:_ Modality (4 constructors), Rung (RData, RInfo, RRecord), Location (LObjective, LSubjective), Witness (channels : nat), and Fixpoint potential p0 n. _Roles:_ RData as objective rung; RInfo and RRecord as subjective rungs; channels as perception-seam gate; potential as cognitive pull driving patch selection. _Rules:_ MImpossible is outside the witnessable field; ladder_step requires channels > 0 on RData -> RInfo, needs no channel on RInfo -> RRecord, and stops at RRecord; closed k <= opened k keeps potential monotone. _P4:_ Expresses cognitive inexhaustibility finitistically as step-by-step positivity (0 < p0 -> 0 < potential p0 n) without postulating an actual infinite totality.
+- **Classical counterpart.** Aristotelian/Scholastic modal square of opposition and potential-driven state transitions across an objective/subjective boundary; here encoded via 4-constructor Modality, 3-rung Rung automaton, and a nat recurrence.
+- **Tags.** foundation, epistemology, mental-field, modality, will-potential, channels, 0-axioms
+- **Notes.** Фактический счёт: 27 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 43 объявлений Closed under the global context. Предикаты in_time и has_generating_step заданы одним и тем же выражением match m with MActual => true | _ => false end, поэтому теоремы necessary_timeless и timed_iff_generated отражают соглашение в определениях, а не нетривиальный вывод времени из порождения. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (43):**
+
+| name | kind | role |
+|---|---|---|
+| `Modality` | Inductive | Четырёхэлементный тип модальных статусов бытия: необходимое, актуальное, потенциальное и невозможное |
+| `in_field` | Definition | Булев признак принадлежности модальности полю бытия (истинен везде, кроме MImpossible) |
+| `witnessable` | Definition | Предикат доступности для свидетельствования, отождествлённый с нахождением в поле in_field |
+| `impossible_not_witnessable` | Theorem | Константное равенство witnessable MImpossible = false |
+| `witnessable_three_layers` | Theorem | Исчерпание свидетельствуемого тремя модальными слоями: MNecessary, MActual или MPotential |
+| `has_generating_step` | Definition | Булев признак наличия порождающего шага актуализации (истинен только для MActual) |
+| `necessary_in_field` | Theorem | Константное равенство нахождения необходимого в поле: in_field MNecessary = true |
+| `necessary_no_generating_step` | Theorem | Отсутствие порождающего шага у необходимого слоя: has_generating_step MNecessary = false |
+| `generated_iff_actual` | Theorem | Эквивалентность наличия порождающего шага has_generating_step m = true равенству m = MActual |
+| `is_present` | Definition | Булев признак наличного присутствия в бытии (истинен для MNecessary и MActual) |
+| `present_dichotomy` | Theorem | Разбор случаев: наличное в бытии (is_present m = true) есть либо MNecessary, либо MActual |
+| `non_being` | Definition | Операция отрицания бытия на модальном квадрате, меняющая местами углы MNecessary <-> MImpossible и MActual <-> MPotential |
+| `non_being_involutive` | Theorem | Инволютивность модального отрицания: non_being (non_being m) = m для всех четырёх модальностей |
+| `square_extremes` | Theorem | Константная проверка перестановки крайних углов квадрата: non_being MNecessary = MImpossible |
+| `in_time` | Definition | Булев признак включённости во время, заданный истинным только на конструкторе MActual |
+| `necessary_timeless` | Theorem | Вневременность необходимого слоя по определению: in_time MNecessary = false |
+| `timed_iff_generated` | Theorem | Поточечное совпадение булевых функций in_time и has_generating_step на всех конструкторах Modality |
+| `Rung` | Inductive | Трёхэлементный тип ступеней эпистемической лестницы: данные RData, информация RInfo, запись RRecord |
+| `Location` | Inductive | Двухэлементный тип локализации ступени: объективное поле LObjective или субъективное поле LSubjective |
+| `rung_field` | Definition | Привязка ступеней к полям: RData в объективном поле, RInfo и RRecord в субъективном |
+| `data_is_objective` | Theorem | Константное равенство rung_field RData = LObjective |
+| `info_is_subjective` | Theorem | Константное равенство rung_field RInfo = LSubjective |
+| `record_is_subjective` | Theorem | Константное равенство rung_field RRecord = LSubjective |
+| `Witness` | Record | Запись свидетеля, параметризованная числом открытых каналов восприятия channels : nat |
+| `has_channel` | Definition | Булева проверка наличия хотя бы одного канала восприятия у свидетеля (channels w <> 0) |
+| `ladder_step` | Definition | Функция одного шага по лестнице Rung: переход RData -> RInfo требует канала, RInfo -> RRecord безусловен, на RRecord стоп |
+| `no_channel_no_transition` | Theorem | Невозможность перехода от данных к информации при нулевом числе каналов channels w = 0 |
+| `channel_enables_transition` | Theorem | Успешный переход ladder_step w RData = Some RInfo при наличии канала channels w <> 0 |
+| `designation_needs_no_channel` | Theorem | Внутренний переход обозначения RInfo -> RRecord выполняется при любом свидетеле w без проверки каналов |
+| `ladder_no_skip` | Theorem | Отсутствие прыжков через ступень: любой шаг ladder_step имеет вид либо RData -> RInfo, либо RInfo -> RRecord |
+| `ladder_ends_at_record` | Theorem | Остановка лестницы на верхней ступени записи: ladder_step w RRecord = None |
+| `seam_crossing_unique` | Theorem | Переход по лестнице либо пересекает шов LObjective -> LSubjective, либо остаётся внутри LSubjective |
+| `potential` | Fixpoint | Рекурсивный счётчик волевого потенциала: на шаге S k прибавляет opened k и вычитает closed k |
+| `potential_monotone` | Lemma | Пошаговое неубывание потенциала potential p0 n <= potential p0 (S n) при гипотезе closed k <= opened k |
+| `potential_never_below_start` | Theorem | Нижняя оценка по индукции: потенциал на любом шаге n не опускается ниже стартового p0 |
+| `will_inexhaustible` | Theorem | Сохранение строгой положительности потенциала 0 < potential p0 n при положительном старте 0 < p0 |
+| `can_select` | Definition | Булев признак возможности выбора нового участка познаваемого (положительность потенциала p) |
+| `selection_always_possible` | Theorem | Возможность выбора на каждом шаге n (can_select (potential p0 n) = true) при стартовом зазоре 0 < p0 |
+| `no_gap_no_pull` | Theorem | Граничное равенство can_select 0 = false при нулевом потенциале |
+| `perception_fires` | Definition | Булева конъюнкция двух условий срабатывания восприятия: наличия канала и положительного притяжения |
+| `perception_needs_channel` | Theorem | Невозможность срабатывания perception_fires при отсутствии каналов у свидетеля |
+| `perception_needs_pull` | Theorem | Невозможность срабатывания perception_fires при нулевом потенциале p = 0 |
+| `perception_fires_iff` | Theorem | Эквивалентность perception_fires w p = true одновременной истинности has_channel w и can_select p |
+
+**Key lemmas (deep):**
+
+- **`non_being_involutive`** - Для любой модальности m : Modality конечным перебором четырёх конструкторов доказывает non_being (non_being m) = m, фиксируя симметрию углов модального квадрата. _(modal-square, involution, 0-axioms)_
+- **`seam_crossing_unique`** - Для любых w : Witness и ступеней r, r' : Rung при посылке ladder_step w r = Some r' через лемму ladder_no_skip доказывает, что шаг либо переводит из LObjective в LSubjective, либо остаётся внутри LSubjective. _(perception-seam, state-machine, 0-axioms)_
+- **`will_inexhaustible`** - В секции WillPotential при гипотезе opens_no_less (forall k, closed k <= opened k) и условии положительного старта 0 < p0 по индукции выводит 0 < potential p0 n на каждом шаге n. _(will-potential, monotonicity, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Самодостаточная конечная модель модального квадрата, трёхступенчатого автомата восприятия с канальным швом и монотонного счётчика волевого потенциала.
+> _Caveat:_ Большинство из 27 теорем проверяют таблицы истинности на 2–4 конструкторах или элементарную индукцию с lia: в частности, функции in_time и has_generating_step текстуально идентичны (истинны только на MActual), поэтому теорема timed_iff_generated просто сравнивает два одинаковых сопоставления с образцом, а неисчерпаемость воли прямо опирается на секционную гипотезу closed k <= opened k.
+
+---
+
+## #2040 - `src/foundation/KnowledgeMutability.v` - score 2 (methods)
+
+**System Mutability as Invariant-Variant Split and Learnability Dichotomy**
+
+- **Topic.** Decomposes an observed system into an invariant essence process and a mutable variant process, linking system identity (A=A) to knowledge-that (completed value, bounded completion) and mutability to knowledge-how (diagonal underdetermination, unbounded divergence). Derives finite stability windows and proves that isolated systems freeze into fully learnable objects while external interaction opens variant branching.
+- **Role.** Closes fork 3b of the Theory-of-Knowledge branch by bridging KnowledgeProcess (transfer vs diagonal underdetermination) and KnowledgeGap (Species I completion vs Species II divergence) onto system persistence.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool; ToS: foundation.KnowledgeProcess, foundation.KnowledgeGap
+- **E/R/R.** _Elements:_ Two stage-indexed processes inv_of : GenProcess Inv and var_of : GenProcess Var, external interaction signal iota : nat -> bool, and discrete time stages t : nat. _Roles:_ Invariant core as essence-bearer (knowledge-that, completed object), variant component as mutable manifestation (knowledge-how, open process), interaction iota as change driver, and window W as identity span. _Rules:_ System identity same_system holds iff inv_of agrees across stages; variant_change preserves inv_of while altering var_of; essence_change alters inv_of; variant_driven freezes var_of whenever iota t = false. _P4:_ Treats mutability finitistically over stage prefixes: fixed essence collapses to a single witnessing value, whereas an interaction-driven moving variant admits no completed single-value object or pinning prefix.
+- **Classical counterpart.** Aristotelian essentialism (substance vs accidents) and Kripkean persistence through change; here decomposed constructively into two discrete-time GenProcess components (inv_of, var_of) with an explicit Boolean interaction trigger iota.
+- **Tags.** foundation, knowledge, mutability, identity, process, 0-axioms
+- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. В constant_essence_completes имя обещает свойство сущности системы, но формулировка (forall c eknown, (forall n, n <= eknown n) -> exists N, c <= eknown N) не упоминает inv_of и сводится к тривиальной оценке на константной функции; variant_diverges буквально переэкспортирует KnowledgeGap.deficit_diverges. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (24):**
+
+| name | kind | role |
+|---|---|---|
+| `invariant_fixed` | Definition | Предикат постоянства инвариантной компоненты системы на всех этапах относительно нулевого шага |
+| `same_system` | Definition | Отношение тождества системы между двумя этапами по совпадению наблюдений инварианта |
+| `same_system_refl` | Lemma | Рефлексивность отношения тождества системы на любом этапе |
+| `invariant_fixed_is_one_system` | Theorem | Постоянство инварианта влечет тождество системы между любыми двумя этапами |
+| `variant_change` | Definition | Предикат вариантного изменения на шаге t: инвариант сохраняется, а вариант меняется |
+| `essence_change` | Definition | Предикат сущностного изменения на шаге t: значение инварианта на шаге S t отличается от шага t |
+| `variant_change_keeps_identity` | Theorem | Вариантное изменение сохраняет тождество системы между шагами t и S t |
+| `essence_change_breaks_identity` | Theorem | Сущностное изменение нарушает тождество системы между шагами t и S t |
+| `change_kinds_exclusive` | Theorem | Взаимоисключаемость вариантного и сущностного изменений на одном и том же шаге |
+| `essence_known_as_object` | Theorem | Фиксированный инвариант задает единое значение v, наблюдаемое на всех этапах |
+| `variant_not_an_object` | Theorem | Наличие хотя бы одного сдвига варианта исключает существование единого значения для всех этапов |
+| `essence_transfers` | Theorem | Локальное сохранение инварианта на каждом шаге переносит начальное значение на все этапы |
+| `variant_underdetermined` | Theorem | Любой конечный префикс булева варианта длины N недоопределяет его наблюдение на шаге N |
+| `essence_variant_is_that_how` | Theorem | Конъюнкция объектной фиксируемости инварианта и диагональной недоопределенности булева варианта |
+| `constant_essence_completes` | Theorem | Монотонно растущее накопление знания достигает любой константной границы c за конечное число шагов |
+| `variant_diverges` | Theorem | Неограниченное расхождение дефицита знания, когда рост вариантного поля g строго обгоняет темп усвоения r |
+| `stable_window` | Definition | Предикат окна стабильности длины W, внутри которого инвариант не меняется от шага к шагу |
+| `stable_window_keeps_identity` | Theorem | Внутри окна стабильности [0, W] система остается тождественной своему начальному состоянию |
+| `variant_driven` | Definition | Условие управляемости варианта: отсутствие сигнала взаимодействия (iota t = false) замораживает шаг |
+| `isolated` | Definition | Предикат полной изолированности системы (сигнал взаимодействия тождественно равен false) |
+| `isolated_keeps_variant_fixed` | Theorem | Управляемый взаимодействием вариант в изолированной системе остается равным начальному значению |
+| `isolated_system_fully_learnable` | Theorem | В изолированной системе с фиксированным инвариантом обе компоненты сводятся к константным объектам |
+| `interaction_opens_the_variant` | Theorem | Если управляемый вариант сдвинулся хотя бы на одном шаге, то в некоторый момент сработало взаимодействие |
+| `knowledge_mutability_capstone` | Theorem | Итоговая сводка из пяти утверждений о тождестве инварианта, дихотомии познания и роли взаимодействия |
+
+**Key lemmas (deep):**
+
+- **`essence_variant_is_that_how`** - При посылке invariant_fixed inv_of доказывает существование единого значения v для всех этапов инварианта, а для произвольного булева варианта var_of и бюджета N предъявляет процесс var' с тем же префиксом knowledge_how длины N, но противоположным наблюдением на шаге N. _(epistemology, identity, diagonal, 0-axioms)_
+- **`stable_window_keeps_identity`** - По индукции по шагу t <= W при посылке stable_window inv_of W (отсутствие изменений инварианта на всех шагах строго меньше W) устанавливает сохранение тождества системы same_system inv_of 0 t на всем отрезке [0, W]. _(stability-window, induction, 0-axioms)_
+- **`isolated_system_fully_learnable`** - При посылках invariant_fixed inv_of, управляемости варианта variant_driven iota var_of и полной изоляции isolated iota доказывает константность обеих компонент (существование глобальных значений vi и vv на всех этапах t). _(isolation, learnability, 0-axioms)_
+- **`interaction_opens_the_variant`** - При условии variant_driven iota var_of и существовании шага t с observe var_of (S t) <> observe var_of t конструктивным разбором булева значения iota t доказывает существование момента t, где сигнал взаимодействия истинен. _(interaction, mutability, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Компактная формализация разложения познаваемой системы на неизменное ядро (знание-что) и управляемый взаимодействием вариант (знание-как), связывающая результаты KnowledgeProcess и KnowledgeGap с окном стабильности и режимом изоляции.
+> _Caveat:_ 0 аксиом; доказательства элементарны (1–5 строк индукции по nat, переписывания равенств и прямые вызовы лемм из KnowledgeProcess.v и KnowledgeGap.v), а теорема constant_essence_completes чисто арифметическая и не содержит ссылки на процесс инварианта.
+
+---
+
+## #2041 - `src/foundation/KnowledgeProbability.v` - score 2 (methods)
+
+**Boundary Unclampedness Model of Probability and Underdetermined Weight Form**
+
+- **Topic.** Models probability structurally on a presentation boundary via finite lists of admissible outcomes: impossible ([]), determined ([o], unclampedness 0), and free (length >= 2, unclampedness > 0). Proves that total ground sum concentrates on singleton outcomes, that weight distributions on free boundaries are structurally non-unique, and that actualizing a single outcome resets unclampedness to zero.
+- **Role.** Provides the base structural layer of the F-39 probability sub-branch, imported by KnowledgeProbabilityKolmogorov.v and paired with KnowledgeProbabilityEpistemic.v.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia
+- **E/R/R.** _Elements:_ Finite lists of admissible outcomes adm : list O, natural-number ground weights w : O -> nat, and actualized singleton traces [o]. _Roles:_ Unclampedness (length adm - 1) as residual boundary freedom, gsum as distributed ground total, determined as full-clamp certainty, and actualize as trace collapse. _Rules:_ Every boundary list satisfies impossible \/ determined \/ free; free transitions have positive unclampedness; singleton actualization sets unclampedness to 0; equal total ground does not fix individual weights. _P4:_ Draws an explicit finitistic honesty wall: discrete cardinality and ground-sum conservation are structural, while numerical probability laws such as \|psi\|^2 remain underdetermined physics-tier content.
+- **Classical counterpart.** Modal/propensity interpretations of probability vs Born-rule physical weights; here reduced structurally to finite outcome-list cardinality (unclampedness = \|adm\| - 1) and additive nat weights without Hilbert-space structure.
+- **Tags.** foundation, knowledge, probability, boundary, determinism, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. Имена born_two_part и collapse_extinguishes_probability звучат физически, но formal-утверждения проверяют лишь неравенство 2 <= length adm -> 0 < length adm - 1, равенство length [o] - 1 = 0 (так как actualize o := [o]) и пару распределений (1,2) vs (2,1) на [true; false] (сам заголовок файла честно отмечает это как структурную границу перед физикой). Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `gsum` | Definition | Сумма натуральных весов исходов по конечному списку допустимых альтернатив |
+| `determined` | Definition | Предикат полной зажатости границы: список допустимых исходов состоит ровно из одного элемента |
+| `free` | Definition | Предикат свободной границы: список допустимых исходов содержит не менее двух элементов |
+| `impossible` | Definition | Предикат невозможного перехода: пустой список допустимых исходов |
+| `unclampedness` | Definition | Мера незажатости границы, равная числу допустимых исходов минус один |
+| `clamp_trichotomy` | Theorem | Трихотомия списка допустимых исходов на невозможный, детерминированный и свободный случаи |
+| `full_clamp_is_determinism` | Theorem | Для детерминированного (одноэлементного) списка исходов мера незажатости равна нулю |
+| `probability_needs_freedom` | Theorem | На свободной границе (не менее двух исходов) мера незажатости строго положительна |
+| `unclampedness_scale` | Theorem | Дефиниционное равенство меры незажатости величине length adm - 1 |
+| `determined_concentrates_ground` | Theorem | Сумма весов на одноэлементном списке исходов совпадает с весом единственного исхода |
+| `weight_form_underdetermined` | Theorem | Существование двух различных весовых функций на паре исходов с одинаковой суммарной массой |
+| `actualize` | Definition | Операция актуализации исхода, переводящая выбранный элемент o в одноэлементный список [o] |
+| `collapse_extinguishes_probability` | Theorem | Актуализация любого исхода дает детерминированный список с нулевой незажатостью |
+| `determinism_and_probability_coexist` | Theorem | Совместность нулевой незажатости актуализированного следа и положительной незажатости свободной границы |
+| `born_two_part` | Theorem | Двухчастный статус вероятности: положительность незажатости на свободной границе и неединственность весов |
+| `probability_capstone` | Theorem | Итоговая конъюнкция свойств свободной и зажатой границ, недоопределенности весов и гашения при актуализации |
+
+**Key lemmas (deep):**
+
+- **`clamp_trichotomy`** - Для произвольного типа исходов O и конечного списка adm : list O разбором первых двух элементов доказывает дизъюнкцию impossible adm \/ determined adm \/ free adm. _(trichotomy, boundary, 0-axioms)_
+- **`weight_form_underdetermined`** - Предъявляет на типе bool и списке [true; false] две явные весовые функции (1, 2) и (2, 1) с равной суммой gsum = 3, но различными значениями на исходе true, фиксируя структурную недоопределенность формы весов. _(underdetermination, counterexample, 0-axioms)_
+- **`determinism_and_probability_coexist`** - При посылке free adm (2 <= length adm) доказывает одновременное выполнение unclampedness (actualize o) = 0 на уровне актуализированного следа и 0 < unclampedness adm на уровне свободной границы. _(determinism, probability, 0-axioms)_
+- **`born_two_part`** - Объединяет в одну конъюнкцию импликацию free adm -> 0 < unclampedness adm и экзистенциальную теорему weight_form_underdetermined о неединственности распределения с фиксированной суммой. _(born-status, synthesis, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Минимальная комбинаторная модель вероятности как меры незажатости конечного списка допустимых исходов с явной демонстрацией неединственности весового распределения при сохранении суммарного основания.
+> _Caveat:_ 0 аксиом; все доказательства сводятся к элементарной арифметике длины списка и свертки fold_right над nat без меры, амплитуд и квантовой динамики.
+
+---
+
+## #2042 - `src/foundation/KnowledgeProbabilityEpistemic.v` - score 2 (methods)
+
+**Epistemic Witness-Relativity, De-Reification, and Hidden-Criterion Opacity**
+
+- **Topic.** Reframes probability epistemically as a witness-indexed uncertainty spread (length adm_w - 1) rather than an intrinsic unary property of outcomes. Proves witness-relativity, non-existence of a unary outcome-to-spread map over bool, selector indifference to role-free attributes, and unpredictability of deterministic hidden-criterion selection from observable projections alone.
+- **Role.** Standalone epistemic companion to KnowledgeProbability.v in the F-39 Theory-of-Knowledge branch, diagnosing unary single-case probability as role-to-element reification.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia
+- **E/R/R.** _Elements:_ Witness admissible sets adm_w : list O, candidate pairs Elt := nat * bool (role-relevant vs role-free), and E2 := bool * nat (observable vs hidden criterion). _Roles:_ Confidence spread as binary witness-outcome relation, wins_first as role-relevant comparator, and winner/outcome as deterministic hidden-criterion selector projected onto observables. _Rules:_ Singleton access yields spread 0 and >=2 yields spread > 0; no f : bool -> nat satisfies spread adm = f o for all In o adm; selection depends only on erel/ecrit, never on colour. _P4:_ Blocks reification of epistemic uncertainty into an intrinsic unary event property and reduces apparent single-trial randomness in deterministic selection to channel opacity.
+- **Classical counterpart.** Subjective/epistemic probability (Laplace, de Finetti, Jaynes) and hidden-variable determinism; here encoded combinatorially via finite witness candidate lists and 2-tuple product projections without real-valued credence measures.
+- **Tags.** foundation, knowledge, probability, epistemic, de-reification, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `spread` | Definition | Мера эпистемического разброса свидетеля на списке допустимых для него исходов (length adm_w - 1) |
+| `full_access_certainty` | Theorem | Полный доступ свидетеля (одноэлементный список [o]) дает нулевой разброс |
+| `partial_access_uncertain` | Theorem | Неполный доступ (не менее двух допустимых исходов) порождает строго положительный разброс |
+| `probability_witness_relative` | Theorem | Существование исхода, входящего в два допустимых списка с различными значениями разброса |
+| `probability_not_unary` | Theorem | Несуществование унарной функции от булева исхода, совпадающей с разбросом каждого содержащего его списка |
+| `Elt` | Definition | Тип элемента пула как пары из роль-релевантного натурального признака и роль-свободного булева цвета |
+| `erel` | Definition | Первая проекция элемента Elt — роль-релевантное числовое свойство для отбора |
+| `ecol3` | Definition | Вторая проекция элемента Elt — роль-свободный булев признак (цвет) |
+| `wins_first` | Definition | Булев предикат победы первого кандидата над вторым по условию erel a >= erel b |
+| `selection_indifferent_to_col` | Theorem | Инвариантность результата отбора wins_first при совпадении роль-релевантных признаков независимо от цвета |
+| `col_outcome_is_pool_fact` | Theorem | Существование двух пар кандидатов с одинаковыми роль-релевантными признаками, но разным цветом победителя |
+| `E2` | Definition | Тип элемента со зримым булевым признаком для свидетеля и скрытым натуральным критерием отбора |
+| `ecol` | Definition | Наблюдаемая булева проекция элемента E2 |
+| `ecrit` | Definition | Скрытый натуральный критерий элемента E2, определяющий реальный исход |
+| `winner` | Definition | Детерминированный выбор победителя из двух элементов E2 по строгому превосходству скрытого критерия |
+| `outcome` | Definition | Наблюдаемый булев признак победителя детерминированного отбора между двумя элементами E2 |
+| `hidden_crit_opacity` | Theorem | Существование двух пар с одинаковыми наблюдаемыми признаками, но противоположными исходами из-за скрытого критерия |
+| `probability_epistemic_capstone` | Theorem | Итоговая сводка относительности разброса, неунарности вероятности, индифферентности отбора и опаковости |
+
+**Key lemmas (deep):**
+
+- **`probability_not_unary`** - Без внешних посылок опровергает существование унарной функции f : bool -> nat со свойством forall o adm, In o adm -> spread adm = f o, подставляя исход true в списки [true] (разброс 0) и [true; false] (разброс 1). _(de-reification, epistemic-probability, 0-axioms)_
+- **`col_outcome_is_pool_fact`** - Конструктивно предъявляет две пары элементов Elt = nat * bool с попарно равными роль-релевантными координатами erel (и тем же решением wins_first), но противоположными цветами ecol3 выбранного элемента. _(indifference, pool-property, 0-axioms)_
+- **`hidden_crit_opacity`** - Конструктивно предъявляет две пары элементов E2 = bool * nat с идентичными наблюдаемыми проекциями ecol, на которых детерминированный по скрытому полю ecrit оператор outcome дает противоположные булевы исходы. _(hidden-variables, opacity, determinism, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Прозрачная конструктивная кодировка эпистемической де-реификации вероятности: запрет унарной функции от исхода, отделение свойств пула от селектора и моделирование кажущейся случайности через скрытый критерий.
+> _Caveat:_ 0 аксиом; все восемь теорем доказываются конечными двухэлементными контрпримерами на парах (nat * bool) и списках длины 1–2 без числовой теории вероятностей.
+
+---
+
+## #2043 - `src/foundation/KnowledgeProbabilityKolmogorov.v` - score 2 (methods)
+
+**Finite Rational Kolmogorov Skeleton Over Admissible Boundary Outcomes**
+
+- **Topic.** Sharpens KnowledgeProbability.v by assigning rational weights p : O -> Q to finite outcome lists and deriving finite additivity over concatenation, non-negativity, [0,1] bounds, and the complement rule under normalization. Connects determined singletons to unit point masses, constructs uniform distributions on binary free boundaries, and proves normalized weight non-uniqueness.
+- **Role.** Direction-C deepening of KnowledgeProbability.v that separates the structurally forced finite Kolmogorov axioms from the physically contingent Born weight formula.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lqa, List, Lia; ToS: foundation.KnowledgeProbability
+- **E/R/R.** _Elements:_ Admissible outcome lists adm : list O, rational weight assignments p : O -> Q, and event/complement list partitions ev ++ co. _Roles:_ qsum as rational event probability functional, normalization qsum p adm == 1 as total-ground conservation, and concrete rational weights as witnesses of form freedom. _Rules:_ qsum is additive over list append and non-negative for non-negative pointwise weights; normalized partitions bound event sums in [0,1]; singleton normalization forces p o == 1. _P4:_ Uses exact rational arithmetic Q over finite outcome lists (avoiding measure-theoretic sigma-algebras over R) and proves that (1/2, 1/2) and (1/3, 2/3) both satisfy the full skeleton.
+- **Classical counterpart.** Finite Kolmogorov probability spaces (non-negativity, unit normalization, finite additivity); here modeled over Q-weighted outcome lists with disjoint union represented as list concatenation and bridged to boundary unclampedness.
+- **Tags.** foundation, knowledge, probability, kolmogorov, rational, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 9 объявлений Closed under the global context. Сложение несовместных событий моделируется конкатенацией списков l1 ++ l2 (мультимножественная сумма весов без гипотезы NoDup). Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `qsum` | Definition | Сумма рациональных весов p : O -> Q по конечному списку исходов |
+| `qsum_app` | Lemma | Аддитивность рациональной суммы весов при конкатенации двух списков исходов |
+| `qsum_nonneg` | Lemma | Неотрицательность суммы весов по списку при поточечной неотрицательности весов его элементов |
+| `event_in_unit` | Theorem | Принадлежность вероятности события отрезку [0, 1] при неотрицательности весов и нормировке ev ++ co к 1 |
+| `complement_rule` | Theorem | Правило дополнения P(ev) + P(co) == 1 для разбиения нормированного списка на две части |
+| `determined_is_certainty` | Theorem | Нормированное распределение на детерминированной границе приписывает единственному исходу вес 1 |
+| `free_admits_distribution` | Theorem | Существование неотрицательного нормированного распределения (1/2, 1/2) на паре различных исходов |
+| `form_underdetermined_normalized` | Theorem | Существование двух различных неотрицательных нормированных распределений (1/2, 1/2) и (1/3, 2/3) на [true; false] |
+| `kolmogorov_skeleton_capstone` | Theorem | Итоговая конъюнкция аддитивности, неотрицательности, оценок [0, 1] и неединственности нормированных весов |
+
+**Key lemmas (deep):**
+
+- **`event_in_unit`** - При поточечной неотрицательности рациональных весов forall o, In o (ev ++ co) -> 0 <= p o и нормировке qsum p (ev ++ co) == 1 выводит двустороннюю оценку 0 <= qsum p ev /\ qsum p ev <= 1. _(kolmogorov, rational-probability, 0-axioms)_
+- **`determined_is_certainty`** - При посылках determined adm (из KnowledgeProbability) и нормировке qsum p adm == 1 доказывает существование исхода o с adm = [o] и точным рациональным равенством p o == 1. _(determinism, point-mass, 0-axioms)_
+- **`form_underdetermined_normalized`** - Предъявляет на списке [true; false] два неотрицательных нормированных к 1 рациональных распределения (1/2, 1/2) и (1/3, 2/3), различающихся на исходе true (~ p1 true == p2 true). _(underdetermination, kolmogorov, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратное уточнение честной границы из KnowledgeProbability.v на языке рациональных весов Q: конечный колмогоровский каркас выводится из неотрицательной нормированной раздачи весов, тогда как численная форма весов остается свободной.
+> _Caveat:_ 0 аксиом; непересекаемость событий моделируется конкатенацией списков ev ++ co без явного условия NoDup (сумма по мультимножеству), а доказательства сводятся к индукции по списку и линейной рациональной арифметике lra/ring.
+
+---
+
+## #2044 - `src/foundation/KnowledgeProcess.v` - score 3 (new-framing)
+
+**Knowledge-How as Process Prefix Witnessing, Anti-Omniscience, and Transfer**
+
+- **Topic.** Formalizes knowledge-how of a discrete process p : GenProcess A at budget n as its ordered observation prefix of length n. Proves append-only growth, stage-wise knowability along the way (forall m, exists N) alongside failure of completed-object omniscience (~ exists N, forall m), routes irrevocability through L5_Arrow.cannot_unmake_distinction, and contrasts founded-chain transfer of constant values (knowledge-that) with diagonal underdetermination of finite prefixes (knowledge-how).
+- **Role.** Core F-39 spine of the Theory-of-Knowledge branch, bridging L5_Arrow and GroundedOrderedStructure and imported across KnowledgeMutability, KnowledgeReflection, and KnowledgeSynthesis.
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool, Setoid, Relations; ToS: foundation.L5_Arrow, foundation.GroundedOrderedStructure
+- **E/R/R.** _Elements:_ Discrete processes p : GenProcess A (nat -> A), stage observations observe p n, finite prefixes knowledge_how p n : list A, and index sets known_indices p n := seq 0 n. _Roles:_ Budget n as finite attention bound, known_along_the_way (forall-exists) vs known_as_object (exists-forall) as epistemic quantifier modes, and founded testimony relation as transfer carrier. _Rules:_ Prefix records grow strictly by right-appending observe p n; stage m is witnessed iff m < n; known_indices satisfies L5_pres; any finite prefix leaves stage N underdetermined via negb. _P4:_ Enforces epistemic finitism ("process, not wall"): every stage is reachable at budget S m, yet reifying total process knowledge into a single finite budget N is refuted.
+- **Classical counterpart.** Epistemology of know-how vs know-that (Ryle) and potential vs actual infinity (Aristotle, Brouwerian choice sequences); here formalized via finite prefixes of nat -> A processes, quantifier-order asymmetry, L5 distinction monotonicity, and well-founded testimony.
+- **Tags.** foundation, knowledge, process, anti-omniscience, l5-arrow, testimony, 0-axioms
+- **Notes.** Фактический счёт: 24 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `GenProcess` | Definition | Тип дискретного процесса со значениями в A, индексированного натуральными шагами |
+| `observe` | Definition | Наблюдение значения процесса p на заданном шаге n |
+| `prefix` | Fixpoint | Рекурсивная сборка списка первых n наблюдений процесса в порядке возрастания шагов |
+| `prefix_length` | Lemma | Длина префикса процесса на бюджете n в точности равна n |
+| `prefix_nth` | Lemma | На позиции k < n префикса длины n записано наблюдение p k |
+| `prefix_ext` | Lemma | Экстенсиональность префикса длины n при поточечном совпадении двух процессов на всех k < n |
+| `knowledge_how` | Definition | Знание-как о процессе p при бюджете n, определяемое как упорядоченный префикс наблюдений |
+| `knowledge_grows` | Lemma | Наращивание знания-как на шаге S n путем дописывания наблюдения observe p n в конец списка |
+| `knowledge_length` | Lemma | Длина накопленной записи знания-как при бюджете n равна n |
+| `record_is_prefix` | Lemma | При n <= m запись знания-как на бюджете m продолжает запись на бюджете n некоторым хвостом |
+| `stage_in_record` | Lemma | При m < n элемент на позиции m в записи знания-как совпадает с наблюдением observe p m |
+| `witnessed` | Definition | Предикат засвидетельствованности этапа m при бюджете n (m строго меньше длины записи) |
+| `witnessed_iff` | Lemma | Эквивалентность засвидетельствованности этапа m при бюджете n арифметическому неравенству m < n |
+| `every_stage_knowable` | Lemma | Каждый этап m процесса засвидетельствован уже при бюджете S m |
+| `witnessing_monotone` | Lemma | Монотонность засвидетельствованности этапа при переходе к любому большему бюджету n' >= n |
+| `budget_incomplete` | Lemma | Для любого конечного бюджета n существует незасвидетельствованный им этап (а именно сам шаг n) |
+| `known_along_the_way` | Definition | Познаваемость процесса в пути: для каждого этапа m найдется бюджет N, на котором он засвидетельствован |
+| `known_as_object` | Definition | Познанность процесса как завершенного объекта: существование единого бюджета N для всех этапов m |
+| `along_the_way_holds` | Lemma | Всякий процесс познаваем в пути (выполняется forall m, exists N) |
+| `as_object_fails` | Theorem | Анти-всеведение: ни один неограниченный процесс не познаваем как завершенный объект за конечный бюджет |
+| `process_not_wall_epistemic` | Theorem | Эпистемическая асимметрия кванторов: познаваемость в пути верна, а завершенная тотальность невозможна |
+| `known_indices` | Definition | Множество засвидетельствованных индексов seq 0 n как структура различений DistSet' из L5_Arrow |
+| `has_dist_known` | Lemma | Принадлежность индекса m множеству различений known_indices p n равносильна неравенству m < n |
+| `known_is_L5_pres` | Lemma | Семейство множеств засвидетельствованных индексов удовлетворяет инварианту сохранения различений L5_pres |
+| `knowledge_irrevocable` | Theorem | Необратимость засвидетельствованности этапа, выведенная через общую теорему L5_Arrow.cannot_unmake_distinction |
+| `finite_record_underdetermines` | Theorem | Всякий отличный от observe p N элемент порождает конкурирующий процесс с тем же префиксом длины N |
+| `negb_no_fixpoint` | Lemma | Отсутствие неподвижной точки у булева отрицания negb (диагональное ядро корпуса) |
+| `record_underdetermines_bool` | Corollary | Безусловная недоопределенность булева процесса на шаге N любым конечным префиксом длины N |
+| `founded_testimony_chain` | Theorem | Для фундированного отношения свидетельствования отсутствуют самообоснование, циклы и бесконечный регресс |
+| `knowledge_that_transfers` | Theorem | Постоянное вдоль ребер копирования значение сохраняется от корня цепочки на произвольной глубине n |
+| `transfer_asymmetry` | Theorem | Асимметрия передачи: завершенное значение копируется по фундированной цепи, а конечная запись процесса недоопределена |
+| `knowledge_process_capstone` | Theorem | Четырехчастная сводка познания процесса: достижимость этапов, монотонность, незавершенность бюджета и анти-всеведение |
+
+**Key lemmas (deep):**
+
+- **`process_not_wall_epistemic`** - Для любого типа A и процесса p : GenProcess A одновременно доказывает known_along_the_way p (forall m, exists N, witnessed p N m) и ~ known_as_object p (~ exists N, forall m, witnessed p N m). _(anti-omniscience, quantifier-swap, p4-finitism, 0-axioms)_
+- **`knowledge_irrevocable`** - При посылках witnessed p K m и K <= K' выводит witnessed p K' m, вкладывая индексы seq 0 K в систему различений DistSet' и применяя L5_Arrow.cannot_unmake_distinction через лемму known_is_L5_pres. _(l5-arrow, irrevocability, bridge, 0-axioms)_
+- **`finite_record_underdetermines`** - Для процесса p : GenProcess A, бюджета N и любого значения a <> observe p N строит процесс q (совпадающий с p при m <> N и равный a при m = N), имеющий идентичный префикс knowledge_how длины N, но отличный исход на шаге N. _(underdetermination, know-how, diagonal, 0-axioms)_
+- **`founded_testimony_chain`** - При посылке фундированности well_founded testifies выводит через GroundedOrderedStructure.meta_pair_demands иррефлексивность, ацикличность транзитивного замыкания clos_trans и отсутствие бесконечных убывающих цепей свидетельств. _(well-founded, testimony, bridge, 0-axioms)_
+- **`transfer_asymmetry`** - Соединяет перенос константного значения вдоль шагов копирования (knowledge_that_transfers), диагональную недоопределенность конечного префикса булева процесса (record_underdetermines_bool) и ацикличность фундированной цепи. _(transfer, that-vs-how, synthesis, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Несущий модуль ветви F-39 («Теория Знания»), задающий единую процессуальную рамку для знания-как (растущий префикс наблюдений), эпистемического анти-всеведения и асимметрии передачи со строгими мостами к L5_Arrow и GroundedOrderedStructure.
+> _Caveat:_ 0 аксиом; предикат witnessed p n m эквивалентен m < n (не зависит от значений p), поэтому скелет анти-всеведения сводится к неограниченности nat, тогда как содержательная нагрузка лежит в префиксной экстенсиональности, диагональной подмене на шаге N и фундированных цепях.
+
+---
+
+## #2045 - `src/foundation/KnowledgeQuestion.v` - score 2 (methods)
+
+**The Question as a System: Ground, Direction, Goal, Defects, and Answer Path**
+
+- **Topic.** Encodes a question as a finite record of ground state, direction state, goal kind (polar, selective, filling), target zone (known, ring, outer), and goal integrity. Proves exhaustive classification of ill-formed questions via five 1.A defects (including the impossible "completed svod" goal), maps givenness modes to front-truncated answer paths ending in polar verification, and establishes independence of compositional well-formedness from motivational act-firing.
+- **Role.** Formalizes MP-6/7/8/17/18 in the erotetic/mental-field sub-branch alongside KnowledgeInquiry.v, KnowledgeAnswerExists.v, and KnowledgeQuestionPath.v.
+- **Counts.** Qed 37 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List
+- **E/R/R.** _Elements:_ Finite inductive types Zone, GoalKind, GroundState, DirectionState, GoalState, Modality, Givenness, Step, Stage, plus Question and Motivation records. _Roles:_ Ground as whence-element, direction as whither-role (in ZKnown for polar/selective, ZRing for filling), goal as closing rule, and Motivation as L4 act-trigger. _Rules:_ Well-formedness requires GrReal, DirOne, GlWhole, and target_ok; constitutive assembly proceeds StNone -> StGoal -> StDirection -> StComplete; every answer path ends with SVerify. _P4:_ All predicates are Boolean decidable over finite state spaces, and asking for a completed totality ("completed_svod_goal") is typed directly as the impossible-goal defect GlImpossible.
+- **Classical counterpart.** Erotetic logic (Belnap & Steel, Hintikka) and fallacy theory (complex/loaded questions); here modeled as a finite decidable system over three structural parts (ground, direction, goal), field zones, and a two-faced motivation record.
+- **Tags.** foundation, knowledge, question, erotetic, defects, motivation, 0-axioms
+- **Notes.** Фактический счёт: 37 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 68 объявлений Closed under the global context. В svod_question_defective константа completed_svod_goal определена как синоним GlImpossible, поэтому теорема проверяет лишь совпадение ветки GlImpossible => true в функции strikes. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (68):**
+
+| name | kind | role |
+|---|---|---|
+| `Zone` | Inductive | Индуктивный тип трех зон эпистемического поля: известное, пограничное кольцо и внешнее неизвестное |
+| `reachable` | Definition | Булев предикат достижимости зоны для направления вопроса (истинен только для ZKnown и ZRing) |
+| `outer_not_reachable` | Theorem | Внешняя зона неизвестного-неизвестного ZOuter недостижима для постановки вопроса |
+| `reachable_two` | Theorem | Всякая достижимая для вопроса зона совпадает либо с полем известного, либо с кольцом |
+| `GoalKind` | Inductive | Три категории цели вопроса: полярная (статус), селективная (выбор из пула) и восполняющая (содержание) |
+| `target_ok` | Definition | Согласованность категории цели и целевой зоны: полярная и селективная в ZKnown, восполняющая на ZRing |
+| `filling_targets_ring` | Theorem | Восполняющая цель согласована с зоной тогда и только тогда, когда это пограничное кольцо ZRing |
+| `fact_and_choice_in_known` | Theorem | Полярные и селективные вопросы направлены внутрь поля уже известного материала ZKnown |
+| `no_goal_targets_outer` | Theorem | Ни одна категория цели вопроса не допускает направления во внешнюю зону ZOuter |
+| `target_ok_reachable` | Theorem | Согласованность цели и целевой зоны влечет достижимость этой зоны |
+| `GroundState` | Inductive | Состояние содержательного основания вопроса: реальное знание или ложная встроенная посылка |
+| `DirectionState` | Inductive | Состояние направления вопроса: единичное, слитное из нескольких или отсутствующее (риторическая оболочка) |
+| `GoalState` | Inductive | Состояние целостности цели: целая, урезанная по темам, урезанная контекстом или невозможная |
+| `Question` | Record | Запись структуры вопроса из пяти полей: основание, направление, вид цели, целевая зона и состояние цели |
+| `is_question` | Definition | Булев признак подлинного вопроса (направление отлично от отсутствующего DirNone) |
+| `well_formed` | Definition | Булев критерий корректности вопроса: реальное основание, одно направление, целая цель и согласованная зона |
+| `wf_target_fits_goal` | Theorem | У всякого корректно построенного вопроса целевая зона согласована с видом цели |
+| `wf_filling_on_ring` | Theorem | Корректный восполняющий вопрос обязательно направлен на пограничное кольцо ZRing |
+| `wf_polar_in_known` | Theorem | Корректный полярный вопрос направлен в зону известного ZKnown |
+| `wf_selective_in_known` | Theorem | Корректный селективный вопрос направлен в зону известного ZKnown |
+| `wf_never_outer` | Theorem | Целевая зона корректно построенного вопроса никогда не является внешней зоной ZOuter |
+| `Part` | Inductive | Индуктивное перечисление трех структурных частей вопроса: основание, направление и цель |
+| `Defect` | Inductive | Пять дефектов группы 1.A: встроенная посылка, слияние вопросов, два усечения цели и невозможная цель |
+| `damaged_part` | Definition | Отображение каждого дефекта вопроса в повреждаемую им структурную часть |
+| `strikes` | Definition | Булева проверка пораженности вопроса конкретным дефектом из пяти возможных |
+| `wf_no_defect` | Theorem | Корректно построенный вопрос не поражен ни одним из пяти структурных дефектов |
+| `defect_not_wf` | Theorem | Наличие любого сработавшего дефекта обращает признак корректности вопроса в false |
+| `ill_formed_classified` | Theorem | Полнота классификации: некорректный подлинный вопрос либо поражен дефектом, либо промахивается мимо зоны цели |
+| `every_part_damageable` | Theorem | Сюръективность карты повреждений: для каждой из трех частей вопроса существует поражающий ее дефект |
+| `goal_carries_three` | Theorem | Три из пяти дефектов (тематическое и контекстное исключения и невозможная цель) приходятся на цель |
+| `Modality` | Inductive | Четыре модальных слоя объективного поля: необходимое, действительное, возможное и невозможное |
+| `in_field` | Definition | Булев признак принадлежности модального слоя полю бытия (истинен для всех, кроме MImpossible) |
+| `impossible_outside_field` | Theorem | Модальный слой невозможного MImpossible лежит вне объективного поля |
+| `field_three_layers` | Theorem | Принадлежность полю исчерпывается тремя слоями: необходимым, действительным и потенциальным |
+| `no_answer_in_impossible` | Theorem | Ни один элемент внутри объективного поля не может иметь модальность невозможного |
+| `completed_svod_goal` | Definition | Синоним состояния невозможной цели GlImpossible для запроса на завершенный свод |
+| `svod_question_defective` | Theorem | Вопрос с целью завершенного свода поражается дефектом невозможной цели D_ImpossibleGoal |
+| `Givenness` | Inductive | Мера данности материала в вопросе: полная пара, конечный пул кандидатов или только категория |
+| `kind_of` | Definition | Отображение меры данности материала в соответствующий вид цели вопроса |
+| `kinds_exhaustive` | Theorem | Исчерпание видов цели тремя значениями: полярным, селективным и восполняющим |
+| `Missing` | Inductive | Тип недостающего звена в вопросе: статус истинности, волевой выбор или само содержание |
+| `missing_of` | Definition | Сопоставление каждому виду цели вопроса того звена, которого в нем недостает |
+| `missing_injective` | Theorem | Инъективность сопоставления недостающего звена виду цели вопроса |
+| `choice_is_not_content` | Theorem | Различие между недостающим решением (MChoice) и недостающим содержанием (MContent) |
+| `Closer` | Inductive | Три способа закрытия вопроса: засвидетельствованием, актом воли или актуализацией |
+| `closes` | Definition | Биективное сопоставление вида цели вопроса закрывающему его акту |
+| `closers_injective` | Theorem | Инъективность отображения видов цели в способы закрытия вопроса |
+| `closers_covered` | Theorem | Сюръективность отображения закрытия: каждый способ закрытия отвечает некоторому виду цели |
+| `Step` | Inductive | Три элементарных шага пути к ответу: построение (восполнение), отбор и полярная проверка |
+| `path` | Definition | Маршрут шагов к ответу в зависимости от меры исходной данности материала |
+| `path_closes_polar` | Theorem | Инвариант полярного замыкания: любой маршрут к ответу завершается шагом проверки SVerify |
+| `full_path` | Definition | Полный трехшаговый маршрут от восполнения через отбор к полярной проверке |
+| `path_is_suffix` | Theorem | Всякий маршрут к ответу является суффиксом полного трехшагового пути (усечение только слева) |
+| `singleton_pool_selects` | Theorem | Даже вырожденный пул из одного кандидата (GPool 0) сохраняет шаг отбора SSelect в маршруте |
+| `path_nonempty` | Theorem | Непустота маршрута для любой меры данности: вопрос не закрывается без хотя бы одного шага |
+| `Stage` | Inductive | Четыре стадии конститутивной сборки вопроса: ничто, цель, направление и полный состав |
+| `Assembles` | Inductive | Индуктивный предикат последовательной конститутивной сборки вопроса от цели к основанию |
+| `direction_needs_goal` | Theorem | Инверсия сборки: стадия определенного направления предполагает уже заданную цель |
+| `ground_needs_direction` | Theorem | Инверсия сборки: завершенный состав вопроса предполагает пройденную стадию направления |
+| `complete_passed_goal` | Theorem | Транзитивность конститутивного порядка: всякий собранный вопрос прошел через задание цели |
+| `Motivation` | Record | Запись мотивационного основания акта вопрошания из флагов привлеченного внимания и удерживаемого интереса |
+| `act_ground` | Definition | Булева конъюнкция внимания и интереса как достаточное основание акта вопрошания |
+| `act_fires` | Definition | Предикат запуска акта вопрошания, совпадающий с наличием мотивационного основания |
+| `no_act_ground_no_act` | Theorem | При отсутствии мотивационного основания акт вопрошания не запускается |
+| `attention_alone_insufficient` | Theorem | Одного привлеченного внимания без удерживаемого волей интереса недостаточно для запуска вопроса |
+| `interest_alone_insufficient` | Theorem | Удержания интереса без привлеченного внимания недостаточно для запуска акта вопрошания |
+| `act_ground_needs_both` | Theorem | Запуск акта вопрошания требует одновременной истинности и внимания, и интереса |
+| `grounds_two_faces` | Theorem | Независимость содержательного и актового оснований: корректный состав бывает незапущенным, а дефектный — запущенным |
+
+**Key lemmas (deep):**
+
+- **`ill_formed_classified`** - При посылках is_question q = true и well_formed q = false исчерпывающим перебором конструкторов полей записи Question доказывает, что либо срабатывает один из пяти дефектов strikes d q = true, либо нарушено условие target_ok. _(erotetic, classification, defects, 0-axioms)_
+- **`path_closes_polar`** - Для любой меры исходной данности g : Givenness (полной, пула или категории) предъявляет начальный префикс pre со свойством path g = pre ++ [SVerify], подтверждая универсальное полярное завершение пути. _(answer-path, polar-closure, 0-axioms)_
+- **`complete_passed_goal`** - По индуктивному предикату сборки Assembles StComplete через две последовательные инверсии (ground_needs_direction и direction_needs_goal) выводит Assembles StGoal. _(constitutive-order, inversion, 0-axioms)_
+- **`grounds_two_faces`** - Конструктивно предъявляет две пары (q, m : Question * Motivation), демонстрирующие ортогональность корректности состава well_formed q и запуска акта act_fires m (true/false и false/true). _(motivation, independence, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Детализированная конечная таксономия эротетической структуры вопроса (основание, направление, цель, дефекты группы 1.A, пути закрытия и двуликое основание акта) с машинной проверкой полноты разбиения.
+> _Caveat:_ 0 аксиом; все 37 теорем представляют собой конечный перебор конструкторов малых индуктивных типов (2–5 элементов) и булевых таблиц истинности без связей с остальными модулями ToS.
+
+---
+
+## #2046 - `src/foundation/KnowledgeQuestionPath.v` - score 2 (methods)
+
+**Question Hierarchy, Self-Grounded Logic Root, No-Svod Bound, and Entrance Ethics**
+
+- **Topic.** Models multi-tier questioning over a vertical hierarchy of systems topped by self-grounded SLogic with an open inward chain SNest n. Proves unique self-grounding of SLogic, finite upward convergence of any two systems to a common meta-system, impossibility of a finite list containing all nested systems (no_svod_of_systems), root-question duality vs sophistic concealment, skip-free rung walks, and transitive interval containment.
+- **Role.** Formalizes MP-20..MP-29 adjudications on multi-step inquiry, extending KnowledgeQuestion.v with vertical hierarchy connectivity and entrance-defect ethics.
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool
+- **E/R/R.** _Elements:_ Questioning tiers Tier, process moves ProcessMove, hierarchy nodes Sys (with open chain SNest n), utterance provenances Provenance, Defect1A tags, rung walks, and QField intervals. _Roles:_ SLogic as unique self-grounded apex, MRoot/MContext as legal inquiry moves, ShownRoot vs HiddenRoot as honest vs sophistic answer provenance, and QField as bounded question scope. _Rules:_ Every s : Sys reaches SLogic in depth s upward steps; inward nesting SNest n -> SNest (S n) never terminates; walk n visits every rung k <= n without skipping; within is reflexive and transitive. _P4:_ Exhibits the "impossible svod" defect constructively via no_svod_of_systems (~ In (SNest (S (maxidx l))) l): upward paths are pointwise finite, while inward system generation remains open.
+- **Classical counterpart.** Aristotelian regress of "why"-questions (Posterior Analytics), foundationalist tree hierarchies, and Socratic vs sophistic dialectic; here modeled with an explicit inductive system spine (SLogic -> SSource -> SLight -> SNest n) and finite provenance/intent tags.
+- **Tags.** foundation, knowledge, question-path, hierarchy, no-svod, sophistry, 0-axioms
+- **Notes.** Фактический счёт: 26 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 51 объявлений Closed under the global context. В разделе этики входа функция intent_of (d : Defect1A) : Intent определена константой ToOther (игнорируя d), поэтому all_defects_distort и defect_leaves_root являются дефиниционными тавтологиями; cycle_opens_with_ask и cycle_closes просто раскладывают константный трехэлементный список [CAsk; CWork; CClose]. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (51):**
+
+| name | kind | role |
+|---|---|---|
+| `Tier` | Inductive | Три яруса вопрошания: целевой вопрос всего действия, вопросы процесса и ведущие вопросы доменов |
+| `ProcessMove` | Inductive | Три вида шага в процессе исследования: корневой вглубь, контекстный вширь и побочный увод в сторону |
+| `legal_move` | Definition | Булев фильтр допустимого исследовательского хода (отсекает побочный ход MAside) |
+| `aside_illegal` | Theorem | Побочный ход в сторону MAside признается недопустимым в процессе исследования |
+| `legal_two` | Theorem | Всякий допустимый ход процесса является либо корневым шагом MRoot, либо контекстным MContext |
+| `Sys` | Inductive | Индуктивная иерархия систем: вершина SLogic, источник SSource, свет SLight и открытая цепь SNest n |
+| `parent` | Definition | Функция перехода к непосредственно объемлющей мета-системе с неподвижной точкой в SLogic |
+| `up` | Fixpoint | Итерированный подъем на k ярусов вверх по функции parent |
+| `depth` | Definition | Глубина системы в иерархии относительно вершины SLogic |
+| `source_inside_logic` | Theorem | Система источника SSource непосредственно вложена в систему правил SLogic |
+| `logic_self_grounded` | Theorem | Вершина иерархии SLogic самообоснована (совпадает со своим родителем) |
+| `self_grounded_unique` | Theorem | Единственность самообоснованной вершины: равенство parent s = s выполняется только для SLogic |
+| `chain_to_root` | Theorem | Подъем из любой системы s на число шагов depth s приводит точно в вершину SLogic |
+| `inside_logic` | Theorem | Для каждой системы иерархии существует конечное число шагов подъема до SLogic |
+| `path_via_common_meta` | Theorem | Связность иерархии: любые две системы сходятся в общей мета-системе за конечное число шагов вверх |
+| `child_of` | Definition | Отношение непосредственной вложенности дочерней системы t в родительскую систему s |
+| `inward_open` | Theorem | Открытость иерархии вглубь: за каждой вложенной системой SNest n следует дочерняя SNest (S n) |
+| `idx` | Definition | Числовой индекс вложенности элемента Sys (равен n на ветви SNest n и 0 иначе) |
+| `maxidx` | Fixpoint | Максимум числовых индексов вложенности по конечному списку систем |
+| `in_le_maxidx` | Lemma | Индекс любого элемента конечного списка систем не превосходит максимума maxidx по этому списку |
+| `no_svod_of_systems` | Theorem | Невозможность полного конечного свода систем: элемент SNest (S (maxidx l)) не принадлежит списку l |
+| `Provenance` | Inductive | Три статуса происхождения высказывания: предъявленный корень, скрытый корень (софистика) и бескорневая фраза |
+| `is_answer` | Definition | Булев признак ответа: высказывание является ответом, только если за ним стоит корневой вопрос |
+| `root_shown` | Definition | Булев признак явной предъявленности корневого вопроса в ответе |
+| `answer_has_root` | Theorem | Всякое высказывание, являющееся ответом, имеет либо открыто предъявленный, либо скрытый корень |
+| `rootless_not_answer` | Theorem | Высказывание без корневого вопроса NoRoot не имеет статуса ответа |
+| `sophistry_conceals` | Theorem | Характеризация софистики: статус ответа сохраняется, но корневой вопрос скрыт |
+| `verifiable_shows_root` | Theorem | Предъявленность корня влечет подлинность ответа и точное совпадение со статусом ShownRoot |
+| `Intent` | Inductive | Две направленности намерения при выборе вопроса: к истине или к посторонней цели |
+| `Target` | Inductive | Два адресата искажения при дефекте входа: против другого или против самого себя |
+| `Defect1A` | Inductive | Шесть вариантов дефектов входа группы 1.A с разделением навязанного и внутреннего табу |
+| `intent_of` | Definition | Константное приписывание каждому дефекту входа искаженного намерения ToOther |
+| `all_defects_distort` | Theorem | Тавтологическое следствие определения intent_of: всякий дефект имеет намерение ToOther |
+| `target_of` | Definition | Разбиение шести дефектов входа на направленные против собеседника и направленные против себя |
+| `targets_covered` | Theorem | Оба адресата искажения (против другого и против себя) реализуются дефектами группы 1.A |
+| `Motion` | Inductive | Два режима движения мысли: по корню логики OnRoot или мимо корня OffRoot |
+| `motion_of` | Definition | Сопоставление намерения режиму движения: стремление к истине идет по корню, постороннее — мимо |
+| `truth_moves_on_root` | Theorem | Намерение к истине ToTruth переводится отображением motion_of в движение по корню OnRoot |
+| `defect_leaves_root` | Theorem | Всякий дефект входа уводит движение с корня в режим OffRoot (по определению intent_of) |
+| `walk` | Fixpoint | Пошаговое построение списка пройденных ступеней [0; ...; n] вдоль корня |
+| `walk_length` | Theorem | Длина маршрута walk n до глубины n равна S n |
+| `no_skip` | Theorem | Отсутствие пропусков при движении по корню: каждая ступень k <= n входит в список walk n |
+| `deep_beyond_slice` | Theorem | Неограниченность глубины вопрошания поверх любого текущего среза с сохранением пошаговой длины |
+| `QField` | Record | Запись числовых границ [f_lo, f_hi] локального поля вопроса |
+| `within` | Definition | Булева проверка вложенности отрезка поля одного вопроса внутрь поля другого |
+| `within_refl` | Theorem | Рефлексивность вложенности поля вопроса в само себя |
+| `within_trans` | Theorem | Транзитивность вложенности полей подвопросов по арифметике границ отрезков |
+| `CyclePhase` | Inductive | Три фазы рабочего цикла каждого вопроса: постановка, проработка и закрытие |
+| `cycle` | Definition | Канонический трехфазный список цикла вопроса [CAsk; CWork; CClose] |
+| `cycle_opens_with_ask` | Theorem | Рабочий цикл вопроса начинается с фазы постановки CAsk |
+| `cycle_closes` | Theorem | Рабочий цикл вопроса завершается фазой закрытия CClose |
+
+**Key lemmas (deep):**
+
+- **`self_grounded_unique`** - При посылке parent s = s разбором конструкторов типа Sys и применением Nat.neq_succ_diag_l на ветви SNest (S m) доказывает единственность неподвижной точки s = SLogic. _(hierarchy, self-grounding, 0-axioms)_
+- **`path_via_common_meta`** - Для любых двух систем a, b : Sys предъявляет общую вершину SLogic и числа шагов depth a, depth b со свойством up (depth a) a = SLogic /\ up (depth b) b = SLogic (по индуктивной лемме chain_to_root). _(connectivity, hierarchy, 0-axioms)_
+- **`no_svod_of_systems`** - Для произвольного конечного списка систем l : list Sys опровергает принадлежность элемента SNest (S (maxidx l)) списку l через оценку in_le_maxidx и строгую иррефлексивность n < S n. _(p4-finitism, no-svod, unbounded-nesting, 0-axioms)_
+- **`within_trans`** - Для трех отрезков полей a, b, c : QField при булевых условиях within a b = true и within b c = true доказывает within a c = true по транзитивности Nat.le на нижних и верхних границах. _(intervals, nesting, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Сочетает открытую вглубь индуктивную иерархию систем (с конечным подъемом к единственной самообоснованной вершине SLogic и теоремой о невозможности конечного свода) с конечными моделями происхождения ответа и пошагового маршрута.
+> _Caveat:_ 0 аксиом; иерархия Sys линейна (одна цепь SNest n под SLight), а блок этики входа опирается на константное определение intent_of d := ToOther, превращающее теоремы об искажении намерения в тавтологии.
+
+---
+
+## #2047 - `src/foundation/KnowledgeReasoning.v` - score 2 (methods)
+
+**Six Reasoning Operations as Edge-Split Strata of a Growing Knowledge Network**
+
+- **Topic.** Maps six reasoning operations (Register, Interpret, Frame, Relate, Synthesize, Reflect) onto five structural places of a growing record-network, proving that EdgeRelation is the unique two-element fiber (Frame, Relate) while all other fibers are singletons. Establishes a bijection with six reasoning domains, a strict total dependency order via rank 0..5, two distinct node-adding sources (External vs Derived), and monotonicity of network size across operation sequences.
+- **Role.** Layer-1 structural foundation of the "Размышление" sub-branch, directly imported by KnowledgeReasoningLaws.v.
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia
+- **E/R/R.** _Elements:_ Finite enumerations Place (5 constructors), Op (6 constructors), Domain (6 constructors), Source (External \| Derived), and natural network sizes n : nat. _Roles:_ place : Op -> Place as structural locus map, dom_of/op_of as domain-operation isomorphism, rank as consumption order, and step_size/run as monotonic node counters. _Rules:_ place is surjective with EdgeRelation splitting into Frame and Relate; depends_before is a strict total order 0 < 1 < 2 < 3 < 4 < 5; only Register and Synthesize increment node count. _P4:_ Models discursive reasoning over finite append-only operation traces (run_mono: n <= run os n) with no deletion operator and finite decidable strata.
+- **Classical counterpart.** Classical faculties of discursive thought (apprehension, judgment, inference) and Bloom-like cognitive taxonomies; here organized as a 6-to-5 surjection onto structural network places with a strict linear dependency rank.
+- **Tags.** foundation, knowledge, reasoning, domains, total-order, 0-axioms
+- **Notes.** Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 37 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (37):**
+
+| name | kind | role |
+|---|---|---|
+| `Place` | Inductive | Пять структурных мест сети-среза: вход извне, смысл узла, ребро-отношение, выводной узел и целое |
+| `Op` | Inductive | Шесть элементарных операций размышления от регистрации данных до рефлексии целого |
+| `Domain` | Inductive | Шесть доменов архитектуры размышления (узнавание, прояснение, выбор рамки, сравнение, вывод, рефлексия) |
+| `place` | Definition | Отображение каждой из шести операций размышления в затрагиваемое ею структурное место сети |
+| `edge_split` | Lemma | Единственное расщепление слоя: в место ребра EdgeRelation попадают ровно операции Frame и Relate |
+| `fiber_MembershipIn` | Lemma | Прообраз места входа извне MembershipIn состоит только из операции Register |
+| `fiber_NodeMeaning` | Lemma | Прообраз места смысла узла NodeMeaning состоит только из операции Interpret |
+| `fiber_DerivedNode` | Lemma | Прообраз места производного узла DerivedNode состоит только из операции Synthesize |
+| `fiber_Whole` | Lemma | Прообраз места охвата целого Whole состоит только из операции Reflect |
+| `place_surjective` | Lemma | Сюръективность отображения place: каждое из пяти структурных мест обслуживается некоторой операцией |
+| `all_ops` | Definition | Полный перечень всех шести операций размышления в виде конечного списка |
+| `all_places` | Definition | Полный перечень всех пяти структурных мест сети-среза в виде конечного списка |
+| `ops_complete` | Lemma | Полнота списка all_ops: всякое значение типа Op входит в него |
+| `places_complete` | Lemma | Полнота списка all_places: всякое значение типа Place входит в него |
+| `count_places` | Lemma | Число структурных мест в списке all_places равно пяти |
+| `count_ops` | Lemma | Число операций размышления в списке all_ops равно шести |
+| `op_of` | Definition | Перевод каждого из шести доменов размышления в соответствующую ему операцию |
+| `dom_of` | Definition | Обратный перевод операции размышления в отвечающий ей домен |
+| `dom_op_left` | Lemma | Левая обратимость биекции между доменами и операциями: dom_of (op_of d) = d |
+| `dom_op_right` | Lemma | Правая обратимость биекции между доменами и операциями: op_of (dom_of o) = o |
+| `rank` | Definition | Порядковый ранг операции от 0 (Register) до 5 (Reflect) вдоль цепочки зависимости входов |
+| `depends_before` | Definition | Отношение строгого предшествования операций по возрастанию их числового ранга |
+| `rank_inj` | Lemma | Инъективность функции ранга на шести операциях размышления |
+| `dep_irrefl` | Lemma | Иррефлексивность отношения зависимости операций depends_before |
+| `dep_trans` | Lemma | Транзитивность отношения зависимости операций depends_before |
+| `dep_total` | Lemma | Линейность (трихотомия) отношения зависимости на любых двух операциях |
+| `chain_order` | Lemma | Явная пятишаговая цепь строгого предшествования от Register до Reflect |
+| `Source` | Inductive | Два источника добавления нового узла в сеть: внешний (данные) и производный (вывод) |
+| `adds_node` | Definition | Булев признак операции, добавляющей новый узел в срез (истинен для Register и Synthesize) |
+| `node_source` | Definition | Частичное отображение операции в источник добавляемого ею узла (option Source) |
+| `node_adders` | Lemma | Характеризация операций добавления узла: adds_node o = true равносильно Register или Synthesize |
+| `two_sources` | Lemma | Различение двух операций добавления узла по источнику: внешний у Register и производный у Synthesize |
+| `step_size` | Definition | Изменение числа узлов среза за один шаг операции (+1 для добавляющих узел, +0 для остальных) |
+| `size_mono` | Lemma | Неубывание размера среза за один шаг произвольной операции |
+| `run` | Definition | Итоговый размер среза после последовательного выполнения списка операций os поверх начального n0 |
+| `run_mono` | Lemma | Монотонность размера среза при выполнении произвольной конечной последовательности операций |
+| `reasoning_capstone` | Theorem | Сводная теорема первого слоя: счет 5/6, расщепление ребра, биекция доменов, линейный порядок и монотонность |
+
+**Key lemmas (deep):**
+
+- **`edge_split`** - Для произвольной операции o : Op исчерпывающим разбором шести конструкторов доказывает эквивалентность place o = EdgeRelation <-> (o = Frame \/ o = Relate). _(edge-split, fiber, 0-axioms)_
+- **`dep_total`** - Для любых двух операций o1, o2 : Op через арифметическую трихотомию Nat.lt_trichotomy по рангам и лемму инъективности rank_inj устанавливает строгую линейность порядка depends_before. _(total-order, dependency, 0-axioms)_
+- **`run_mono`** - Индукцией по произвольному конечному списку операций os : list Op и транзитивности Nat.le_trans поверх size_mono доказывает неубывание размера сети n <= run os n. _(monotonicity, network-growth, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конечная структурная верификация первого слоя теории размышления: отображение шести операций на пять мест сети с расщеплением ребра, биекция с шестью доменами, строгий линейный порядок рангов и монотонность числа узлов.
+> _Caveat:_ 0 аксиом; сама сеть-срез не моделируется графом, а представлена конечными индуктивными перечислениями (5 и 6 конструкторов) и натуральным счетчиком размера с проверками через destruct и lia.
+
+---
+
+## #2048 - `src/foundation/KnowledgeReasoningLaws.v` - score 2 (methods)
+
+**Governing Logical Laws Mapped Across the Six Discursive Reasoning Operations**
+
+- **Topic.** Builds a second layer over KnowledgeReasoning.v by partitioning five logical laws into LoadBearing (Identity, NonContradiction), Derived (ExcludedMiddle), and Meta (SufficientReason, Order) classes and defining the explicit relation governs : Op -> list Law. Verifies exact law fibers, outward/inward Identity bracketing at ranks 0 and 5, exclusivity of ExcludedMiddle to Synthesize, recurrence of SufficientReason on positing operations, and maximal four-law convergence at Relate.
+- **Role.** Second-layer companion to KnowledgeReasoning.v connecting the six reasoning domains to the five foundational laws of ToS.
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia; ToS: foundation.KnowledgeReasoning
+- **E/R/R.** _Elements:_ Five-constructor enum Law, three-constructor enum LawClass, and imported operations Op and domains Domain from KnowledgeReasoning.v. _Roles:_ Load-bearing laws as fidelity/choice anchors, meta laws as positing ground and traversal order, ExcludedMiddle as derived inference rule, and Relate as nodal four-law join. _Rules:_ governs assigns fixed law lists to each Op; Identity brackets rank 0 and rank 5; ExcludedMiddle governs only Synthesize; length (governs o) <= length (governs Relate) = 4. _P4:_ Encodes law-to-operation governance as a finite decidable table verified by exhaustive case analysis, explicitly separating structural verification from philosophical necessity.
+- **Classical counterpart.** Traditional laws of thought (Identity, Non-Contradiction, Excluded Middle, Sufficient Reason) in classical logic/epistemology; here partitioned into 2+1+2 classes and assigned via an explicit finite lookup table to six reasoning operations.
+- **Tags.** foundation, knowledge, reasoning, laws-of-thought, domains, 0-axioms
+- **Notes.** Фактический счёт: 18 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (24):**
+
+| name | kind | role |
+|---|---|---|
+| `Law` | Inductive | Индуктивный перечень пяти законов логики: тождество, непротиворечие, исключенное третье, достаточное основание, порядок |
+| `LawClass` | Inductive | Три архитектурных класса законов: несущие (LoadBearing), выводной (Derived) и мета-законы (Meta) |
+| `law_class` | Definition | Разбиение пяти законов по классам 2+1+2 (два несущих, один выводной и два мета-закона) |
+| `law_classes_2_1_2` | Lemma | Проверка точного распределения пяти законов по трем архитектурным классам 2+1+2 |
+| `governs` | Definition | Явная таблица управляющих законов (список Law) для каждой из шести операций размышления |
+| `law_governs` | Definition | Предикат принадлежности закона l списку управляющих законов операции o |
+| `fiber_Identity` | Lemma | Точный слой закона тождества: он управляет операциями Register, Relate и Reflect |
+| `fiber_NonContradiction` | Lemma | Точный слой закона непротиворечия: он управляет выбором оси Frame и соотнесением Relate |
+| `fiber_SufficientReason` | Lemma | Точный слой закона достаточного основания: он охватывает Interpret, Frame, Synthesize и Relate |
+| `fiber_ExcludedMiddle` | Lemma | Единственность слоя выводного закона исключенного третьего: он управляет только выводом Synthesize |
+| `fiber_Order` | Lemma | Точный слой закона порядка внутри таблицы governs: операции Synthesize и Relate |
+| `identity_brackets` | Lemma | Обрамление процесса законом тождества на входе (Register, ранг 0) и на выходе (Reflect, ранг 5) |
+| `sr_grounds_positing` | Lemma | Присутствие закона достаточного основания во всех трех содержательно полагающих операциях |
+| `order_throughgoing` | Lemma | Сквозная роль порядка: вхождение Order в вывод Synthesize и предшествование Register перед Reflect |
+| `relate_nodal` | Lemma | Узловой характер операции Relate, подчиненной сразу четырем первичным законам (несущим и мета) |
+| `relate_max` | Lemma | Максимальность числа управляющих законов у узловой операции Relate среди всех шести операций |
+| `dom_law` | Definition | Перенос списка управляющих законов с операции на соответствующий домен размышления |
+| `principle_Recognition` | Lemma | Управляющий принцип домена узнавания Recognition сводится к закону тождества |
+| `principle_Clarification` | Lemma | Управляющий принцип домена прояснения Clarification сводится к закону достаточного основания |
+| `principle_FrameChoice` | Lemma | Домен выбора рамки FrameChoice управляется законами непротиворечия и достаточного основания |
+| `principle_Comparison` | Lemma | Домен сравнения Comparison управляется четверкой первичных законов (узловое схождение) |
+| `principle_Inference` | Lemma | Домен вывода Inference управляется достаточным основанием, исключенным третьим и порядком |
+| `principle_Reflection` | Lemma | Домен рефлексии Reflection управляется законом тождества |
+| `laws_capstone` | Theorem | Итоговая сводка соответствия 2+1+2: исключительность исключенного третьего, скобки тождества и узловой максимум |
+
+**Key lemmas (deep):**
+
+- **`fiber_ExcludedMiddle`** - Исчерпывающим разбором шести значений o : Op доказывает, что выводной закон ExcludedMiddle принадлежит списку governs o тогда и только тогда, когда операция есть композитный вывод Synthesize. _(excluded-middle, fiber, 0-axioms)_
+- **`identity_brackets`** - Проверяет по определению таблиц governs и rank, что закон тождества Identity управляет как входной операцией Register (ранг 0), так и замыкающей операцией Reflect (ранг 5). _(identity-law, bracketing, 0-axioms)_
+- **`relate_max`** - Для любой операции o : Op шестислучайным перебором и арифметикой lia устанавливает оценку length (governs o) <= length (governs Relate), подтверждая максимальную (четырехзаконную) нагрузку узла соотнесения. _(nodal-operation, cardinality, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Табличная верификация второго слоя архитектуры размышления, связывающая разбиение пяти законов (2+1+2) с шестью операциями и доменами из KnowledgeReasoning.v.
+> _Caveat:_ 0 аксиом; функция governs задана явной шестистрочной таблицей сопоставления Op -> list Law, поэтому все 18 доказательств выполняются конечной инспекцией конструкторов (destruct, reflexivity, lia).
+
+---
+
+## #2049 - `src/foundation/KnowledgeReflection.v` - score 1 (exposition)
+
+**Reflective Self-Knowledge Tower as Stratified Ascent Without Total Self-Model**
+
+- **Topic.** Instantiates KnowledgeProcess.v on an iterated reflection operator reflect : KS -> KS forming a stratified tower of knowing-states. Re-exports stage-wise reachability, unboundedness, irrevocability, failure of a completed self-model, diagonal underdetermination of boolean self-reports, and dissolution of infinite reflective preconditions under well-founded dependency.
+- **Role.** Fork (b) corollary module of the F-39 Theory-of-Knowledge branch, specializing KnowledgeProcess.v to reflexive iterated self-application.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool, Relations; ToS: foundation.KnowledgeProcess
+- **E/R/R.** _Elements:_ Abstract knowing-state type KS, reflective operator reflect : KS -> KS, iterated tower refl_process base : GenProcess KS, and boolean self-report processes. _Roles:_ Base state as tier-0 object-knowing, reflect as tier-raising meta-act, refl_process as unbounded reflective ladder, and well-founded depends as regress-free ground. _Rules:_ Each tier S n applies reflect to tier n; every tier is witnessed at budget S m while no finite budget captures all tiers; well-founded depends excludes self-loops and infinite descent. _P4:_ Treats self-knowledge as an open stratified process ("process, not wall" applied reflexively): climbing any finite number of meta-tiers is valid, while a completed total self-model is impossible.
+- **Classical counterpart.** Epistemic logic KK-regress, Tarskian hierarchy of metalanguages, and Gödel/Lawvere limits on self-representation; here instantiated directly by applying KnowledgeProcess lemmas to an iterated endomap tower : KS -> nat -> KS.
+- **Tags.** foundation, knowledge, reflection, self-reference, regress, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Лемма reflection_raises_tier имеет формулировку forall n, (n < S n)%nat и вообще не упоминает ни состояния знания KS, ни оператор reflect (чистая арифметика lia); no_self_negating_verdict буквально равен negb_no_fixpoint. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `tower` | Fixpoint | Рекурсивная башня рефлексии: нулевой ярус — базовое состояние, ярус S n — применение reflect к предыдущему |
+| `refl_process` | Definition | Представление рефлексивной башни над базовым состоянием base как дискретного процесса GenProcess KS |
+| `tower_step` | Lemma | Наблюдение рефлексивного процесса на шаге S n равно применению reflect к наблюдению на шаге n |
+| `reflection_raises_tier` | Lemma | Элементарное арифметическое неравенство n < S n, интерпретируемое как подъем яруса рефлексии |
+| `every_tier_reachable` | Theorem | Достижимость любого яруса рефлексии m при некотором конечном бюджете N (специализация along_the_way_holds) |
+| `no_maximal_tier` | Theorem | Неисчерпаемость рефлексивной башни: для каждого бюджета n найдется еще не засвидетельствованный ярус |
+| `no_complete_self_model` | Theorem | Невозможность завершенной полной самомодели рефлексивного процесса за конечный бюджет |
+| `reflection_irrevocable` | Theorem | Монотонность (необратимость) засвидетельствованных ярусов рефлексии при росте бюджета |
+| `reflection_capstone` | Theorem | Конъюнкция достижимости ярусов в пути, отсутствия верхнего яруса и невозможности полной самомодели |
+| `self_report_underdetermined` | Theorem | Диагональная недоопределенность булева самоотчета длины N относительно следующего рефлексивного ответа |
+| `no_self_negating_verdict` | Theorem | Отсутствие булева значения, совпадающего со своим отрицанием (переэкспорт negb_no_fixpoint) |
+| `reflection_founded` | Theorem | Отсутствие рефлексивных петель и бесконечного регресса предусловий для фундированного отношения depends |
+
+**Key lemmas (deep):**
+
+- **`tower_step`** - Для базового состояния знания base : KS и глубины n рефлексивностью после раскрытия определений устанавливает observe (refl_process base) (S n) = reflect (observe (refl_process base) n). _(reflection-tower, stratification, 0-axioms)_
+- **`reflection_capstone`** - Для любого базового состояния base : KS специализирует три теоремы из KnowledgeProcess на процесс refl_process base: достижимость каждого яруса m, незавершенность любого бюджета n и ~ known_as_object (refl_process base). _(self-knowledge, anti-omniscience, 0-axioms)_
+- **`reflection_founded`** - При посылке фундированности well_founded depends на типе состояний KS выводит через founded_testimony_chain отсутствие самозависимости (~ depends r r) и бесконечных убывающих цепей предусловий рефлексии. _(regress-dissolution, well-founded, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Наглядная специализация общего аппарата KnowledgeProcess.v на итерированную башню рефлексивных актов reflect : KS -> KS со снятием бесконечного регресса предусловий через фундированность.
+> _Caveat:_ 0 аксиом; короткий файл-следствие (10 Qed), в котором восемь теорем являются однострочными подстановками (exact/apply) лемм из KnowledgeProcess.v, одна доказывается reflexivity, а reflection_raises_tier сводится к n < S n.
+
+---
+
+## #2050 - `src/foundation/KnowledgeShannon.v` - score 2 (methods)
+
+**Bridge Identifying Resolved-Distinction Count with Dyadic Shannon Measure**
+
+- **Topic.** Connects the structural distinction count info_bits from KnowledgeInformation.v to any additive normalized rational Shannon measure f from ShannonUniqueness.v, proving f(2^(info_bits i)) == info_bits i. Shows that list concatenation of distinction records corresponds via 2^(a+b) = 2^a * 2^b to Shannon additivity, and proves via DyadicBits.log2_3_irrational that a 3-state trit lies strictly off the dyadic configuration lattice.
+- **Role.** Cross-module bridge linking foundation.KnowledgeInformation, information.ShannonUniqueness, and stdlib.DyadicBits.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat; ToS: foundation.KnowledgeInformation, information.ShannonUniqueness, stdlib.DyadicBits
+- **E/R/R.** _Elements:_ Information records i : Info (resolved distinction lists), state-space counts configs n := 2^n, and rational measures f : nat -> Q. _Roles:_ info_bits as combinatorial Element-level distinction count, configs as spanned dyadic state space, f as axiomatic Shannon measure, and 3-state trit as role-limit witness. _Rules:_ Concatenating distinction lists adds info_bits and multiplies configs; additive normalized f satisfies f(2^n) == n; no n : nat satisfies 2^n = 3. _P4:_ Identifies discrete distinction counting with rational Shannon information exactly on powers of two while marking non-dyadic state counts (such as 3) as irrational role-limits outside Q.
+- **Classical counterpart.** Hartley-Shannon logarithmic information H(N) = log2 N on equiprobable state spaces; here proved over exact rational measures f : nat -> Q on the dyadic lattice 2^n with base-3 excluded via irrationality of log2 3.
+- **Tags.** foundation, knowledge, shannon, information-theory, dyadic, bridge, 0-axioms
+- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 7 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `configs` | Definition | Число равновероятных конфигураций 2^n, порождаемых n независимыми бинарными различениями |
+| `info_bits_is_shannon_measure` | Theorem | Совпадение любой аддитивной нормированной меры Шеннона f на пространстве 2^(info_bits i) с числом различений info_bits i |
+| `configs_combine` | Lemma | Мультипликативность числа конфигураций при сложении счетчиков различений: 2^(a + b) = 2^a * 2^b |
+| `info_bits_concat` | Lemma | Аддитивность счетчика различений info_bits при конкатенации двух списков различений одного свидетеля |
+| `count_additivity_is_shannon_additivity` | Theorem | Перевод сложения числа различений в сумму значений аддитивной меры Шеннона f на пространствах конфигураций |
+| `trit_off_dyadic_skeleton` | Theorem | Несуществование натурального числа бинарных различений n с 2^n = 3 (вывод из иррациональности log2 3) |
+| `knowledge_shannon_bridge` | Theorem | Сводная теорема моста: совпадение info_bits с мерой Шеннона на степенях двойки, гомоморфизм сложения и недостижимость трита |
+
+**Key lemmas (deep):**
+
+- **`info_bits_is_shannon_measure`** - При аксиоматических условиях Шеннона additive f и normalized f для любой функции f : nat -> Q и записи i : Info выводит через ShannonUniqueness.f_two_pow равенство f (configs (info_bits i)) == inject_Z (Z.of_nat (info_bits i)). _(shannon-information, bridge, dyadic, 0-axioms)_
+- **`count_additivity_is_shannon_additivity`** - При условии additive f на положительных аргументах преобразует configs (a + b) в произведение configs a * configs b и доказывает гомоморфизм f (configs (a + b)) == f (configs a) + f (configs b). _(additivity, homomorphism, 0-axioms)_
+- **`trit_off_dyadic_skeleton`** - Опровергает существование n : nat со свойством 2^n = 3, сводя гипотезу (n, 1) к противоречию с теоремой об иррациональности DyadicBits.log2_3_irrational. _(trit, irrationality, role-limit, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Короткий межмодульный мост, отождествляющий комбинаторный счетчик разрешенных различений info_bits с аксиоматической рациональной мерой Шеннона на диадической решетке 2^n и отделяющий троичное состояние через log2_3_irrational.
+> _Caveat:_ 0 аксиом; содержательные арифметические теоремы (f_two_pow и log2_3_irrational) импортируются готовыми из ShannonUniqueness.v и DyadicBits.v, а собственные доказательства файла занимают 1–4 строки.
+
+---
+
+## #2051 - `src/foundation/KnowledgeSourceOrder.v` - score 2 (methods)
+
+**Source-Grounding Order of Propositional Knowledge as a Lossy Distillate**
+
+- **Topic.** Defines a source-grounding relation grounds on KnowType where coordinate roots KPresence (direct outside observation) and KHow (inside process resolution) both ground the terminal sink KThat (propositional content). Realizes this dependency via KnowledgeInformation.read_content: propositional content is a subset of encountered data monotonic in witness depth, vanishes without an encounter, can be strictly thinner than the encounter, and separates channel-mediated access from direct-meeting source.
+- **Role.** Integrates KnowledgeInformation.v and KnowledgeInsight.v to formalize the source-vs-access distinction and lossy distillation of propositional knowledge.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia; ToS: foundation.KnowledgeInformation, foundation.KnowledgeInsight
+- **E/R/R.** _Elements:_ Three knowledge tags KnowType (KPresence, KHow, KThat), encountered distinction lists data : Data, depth-bounded witnesses w : Witness, and access modes Mode. _Roles:_ KPresence and KHow as coordinate first-hand roots, KThat as terminal distilled sink, read_content as depth-filtering distillation map, and Meeting vs Usmotrenie as source vs channel. _Rules:_ grounds holds only for (KPresence, KThat) and (KHow, KThat); read_content w data is a sublist of data monotonic in w_depth; empty data yields empty read_content. _P4:_ Models propositional content finitistically as a depth-bounded sublist filter over finite encountered distinctions, proving strict information loss when distinction depth exceeds witness capacity.
+- **Classical counterpart.** Russell's knowledge by acquaintance vs knowledge by description and empiricist source-grounding; here formalized over a 3-element KnowType DAG and depth-filtered list subsets read_content w data.
+- **Tags.** foundation, knowledge, source-order, acquaintance, distillation, 0-axioms
+- **Notes.** Фактический счёт: 13 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. В части I отношение grounds задано явным pattern-matching на трех конструкторах KnowType, поэтому леммы о корнях и стоке проверяются прямым разбором трех случаев, а содержательная реализация дается в части II через фильтрацию списка read_content. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `grounds` | Definition | Бинарное отношение истокового фундирования на KnowType, ведущее из корней KPresence и KHow в сток KThat |
+| `that_grounded_in_both` | Lemma | Знание-о (KThat) фундировано в обоих первичных положениях — присутствии извне и знании-как |
+| `presence_is_root` | Lemma | Присутствие KPresence является корнем: ни один тип знания не служит для него истоком |
+| `that_is_sink` | Lemma | Знание-о KThat является терминальным стоком и не фундирует другие типы знания |
+| `grounds_irrefl` | Lemma | Иррефлексивность отношения истокового фундирования grounds на всех трех типах знания |
+| `positions_coordinate` | Lemma | Равноправность KPresence и KHow: они не фундируют друг друга, и ничто не фундирует KHow |
+| `that_drawn_from_presence` | Lemma | Включение извлеченного содержания read_content w data в исходный список данных встречи data |
+| `that_via_how` | Lemma | Монотонность дистилляции содержания по глубине разрешения свидетеля w_depth |
+| `no_meeting_no_that` | Lemma | На пустом списке данных встречи дистиллированное содержание read_content всегда пусто |
+| `that_needs_meeting` | Lemma | Непустота знания-о влечет непустоту исходных данных прямой встречи |
+| `that_is_distillate` | Lemma | Существование данных и свидетеля (глубины 0 против глубины 1), при которых дистиллят строго короче данных встречи |
+| `presence_is_direct_meeting` | Lemma | Присутствие реализуется прямой встречей Meeting, которая не является опосредующим каналом |
+| `that_accessed_by_channel` | Lemma | Знание-о достигается через канал усмотрения Usmotrenie при сохранении истока в прямой встрече |
+| `knowledge_that_is_distilled` | Theorem | Сводная теорема: порядок корней и стока, вложенность и необходимость встречи, потеря полноты и различие доступа и истока |
+
+**Key lemmas (deep):**
+
+- **`positions_coordinate`** - Разбором конструкторов трехэлементного типа KnowType по определению grounds доказывает взаимную независимость KPresence и KHow и отсутствие какого-либо внешнего истока у KHow. _(source-order, dag, 0-axioms)_
+- **`that_needs_meeting`** - При посылке непустоты пропозиционального дистиллята read_content w data <> [] контрапозицией через вычислительное равенство read_content w [] = [] доказывает непустоту данных встречи data <> []. _(acquaintance, necessity, 0-axioms)_
+- **`that_is_distillate`** - Предъявляет одноэлементный список различений глубины 1 [mkDist 0 1 0] и свидетеля глубины 0 (mkWit 0 0), для которых length (read_content w data) = 0 < 1 = length data, демонстрируя потерю информации при дистилляции. _(lossy-distillation, witness-depth, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Связывает типовую трехвершинную схему фундирования (присутствие и знание-как -> знание-о) с конкретной фильтрацией списков различений по глубине из KnowledgeInformation и режимами доступа из KnowledgeInsight.
+> _Caveat:_ 0 аксиом; отношение grounds в первой части задано прямой таблицей сопоставления из двух ребер на трех конструкторах, а содержательная часть во второй секции опирается на свойства фильтра списка read_content.
+
+---
+
+## #2052 - `src/foundation/KnowledgeSubject.v` - score 2 (methods)
+
+**The Knowing Subject as Positional Witness Role and Inside Self-View Limit**
+
+- **Topic.** Defines subjecthood structurally via three necessary capacities (resolves, 1 <= channels, 1 <= threshold) and characterizes knower/known as relational positions that a single system can co-occupy in self-knowing. Defines external_view S O := knows S O /\ S <> O to record that self-knowing lacks an outside view, and builds a two-point nat model separating minimal subjecthood from reflection and knowability from actual being-known.
+- **Role.** Standalone structural module for Direction (3) of the Theory-of-Knowledge branch, defining the witness pole and its inside-view boundary.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Lia
+- **E/R/R.** _Elements:_ Abstract carrier Sys with predicates knows, resolves and nat capacities channels, threshold, plus concrete 2-element nat model {0, 1}. _Roles:_ is_subject as constitutive capacity bundle, is_knower and is_known as relational poles, and external_view as distinct-system observation. _Rules:_ is_subject requires resolution, >=1 channel, and >=1 threshold; knows S S yields both is_knower S and is_known S; ~ external_view S S holds unconditionally; concrete point 1 is knowable without being known. _P4:_ Keeps subjecthood finite and structural (nat capacities, 2-point concrete countermodel), excluding phenomenal qualia and separating standing possibility (c_knowable) from witnessed actuality (c_knows).
+- **Classical counterpart.** Cartesian/Kantian transcendental subject vs relational epistemology; here formalized abstractly over an arbitrary binary relation knows : Sys -> Sys -> Prop with minimal capacity predicates and a 2-point nat model.
+- **Tags.** foundation, knowledge, subject, relational-epistemology, self-knowing, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 22 объявлений Closed under the global context. В no_external_self_view условие S <> O встроено непосредственно в определение external_view S O := knows S O /\ S <> O, поэтому теорема сводится к иррефлексивности неравенства; в minimal_subject_without_reflection предикат c_reflects задан константой False. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (22):**
+
+| name | kind | role |
+|---|---|---|
+| `is_subject` | Definition | Конститутивное ядро субъекта: конъюнкция разрешения различений, наличия хотя бы одного канала и порога удержания >= 1 |
+| `is_knower` | Definition | Позиционный предикат познающего полюса: существование объекта O с отношением knows S O |
+| `is_known` | Definition | Позиционный предикат познаваемого полюса: существование субъекта S с отношением knows S O |
+| `subject_needs_resolution` | Theorem | Проекция ядра субъекта: всякий субъект обладает способностью разрешать различения |
+| `subject_needs_channel` | Theorem | Проекция ядра субъекта: всякий субъект располагает не менее чем одним каналом встречи |
+| `subject_needs_threshold` | Theorem | Проекция ядра субъекта: порог удержания прочитанного у субъекта не меньше единицы |
+| `subject_is_positional` | Theorem | Тавтологическая эквивалентность позиции познающего существованию некоторого познаваемого объекта |
+| `same_system_both_positions` | Theorem | При самопознании knows S S одна и та же система занимает одновременно позиции познающего и познаваемого |
+| `external_view` | Definition | Определение внешнего взгляда системы S на систему O как конъюнкции knows S O и неравенства S <> O |
+| `no_external_self_view` | Theorem | Невозможность внешнего взгляда системы на саму себя (~ external_view S S в силу встроенного S <> S) |
+| `external_view_needs_other` | Theorem | Наличие внешнего взгляда системы O на систему S требует несовпадения систем O <> S |
+| `subject_capstone` | Theorem | Абстрактная сводка: необходимость трех способностей субъекта, совмещение полюсов при самопознании и запрет внешнего самообзора |
+| `c_resolves` | Definition | Конкретный предикат разрешения на nat, истинный только для минимального субъекта 0 |
+| `c_channels` | Definition | Конкретное число каналов на nat: 1 у системы 0 и 0 у остальных |
+| `c_threshold` | Definition | Конкретный порог удержания на nat: 1 у системы 0 и 0 у остальных |
+| `c_reflects` | Definition | Конкретный предикат рефлексии на nat, тождественно равный False для всех элементов |
+| `c_existing` | Definition | Двухточечная область существующих систем конкретной модели (n = 0 или n = 1) |
+| `c_knowable` | Definition | Предикат принципиальной познаваемости в конкретной модели, совпадающий с существованием c_existing |
+| `c_knows` | Definition | Конкретное отношение знания на nat, в котором только система 0 знает саму себя (0, 0) |
+| `minimal_subject_without_reflection` | Theorem | Система 0 удовлетворяет конститутивному ядру субъекта, но не обладает рефлексией |
+| `self_knowing_witness` | Theorem | Конкретный пример рефлексивной пары самопознания c_knows 0 0 |
+| `knowable_not_known_witness` | Theorem | Разделение возможности и актуальности: система 1 существует и познаваема, но ни одна система ее не знает |
+
+**Key lemmas (deep):**
+
+- **`same_system_both_positions`** - В параметризованной секции Subject при посылке рефлексивного отношения knows S S предъявляет саму систему S как свидетеля для обоих экзистенциальных предикатов is_knower S и is_known S. _(subject-role, self-knowing, 0-axioms)_
+- **`minimal_subject_without_reflection`** - На конкретной модели над nat проверяет, что элемент 0 удовлетворяет тройной конъюнкции is_subject c_resolves c_channels c_threshold 0 при одновременном выполнении ~ c_reflects 0. _(minimal-subject, contingency, 0-axioms)_
+- **`knowable_not_known_witness`** - В двухточечной модели {0, 1} доказывает конъюнкцию c_existing 1 /\ c_knowable 1 /\ ~ (exists S, c_knows S 1), разделяя потенциальную познаваемость и актуальную познанность. _(knowability, countermodel, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Легковесная реляционная спецификация субъекта как свидетельской позиции с трехкомпонентным конститутивным ядром и двухточечной конечной моделью, отделяющей познаваемость от актуальной познанности и субъектность от рефлексии.
+> _Caveat:_ 0 аксиом; все доказательства — однострочные проекции конъюнкций и проверки на двух точках {0, 1}, причем запрет внешнего взгляда на себя заложен прямо в определение external_view через конъюнкт S <> O.
+
+---
+
+## #2053 - `src/foundation/KnowledgeSynthesis.v` - score 1 (exposition)
+
+**Machine-Checked Synthesis Map of the Four-Pillar Theory-of-Knowledge Arc**
+
+- **Topic.** Bundles the four organizing pillars of the 22-file Theory-of-Knowledge branch into a single machine-checked map: the process-not-wall spine (KnowledgeProcess), the Species I/II finitization boundary H1 (KnowledgeFinitization), the Lawvere cross-branch diagonal equating unlearnability, undecidability, and uncountability (KnowledgeDiagonalBridge), and L2 distinction settlement (KnowledgeDistinctionGrounding), plus a non-vacuity witness on the identity process.
+- **Role.** Top-level Direction-B capstone/map module aggregating KnowledgeProcess, KnowledgeFinitization, KnowledgeDiagonalBridge, and KnowledgeDistinctionGrounding.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Bool; ToS: foundation.KnowledgeProcess, foundation.KnowledgeFinitization, foundation.KnowledgeDiagonalBridge, foundation.KnowledgeDistinctionGrounding
+- **E/R/R.** _Elements:_ Imported processes p : GenProcess A, concrete identity process fun n : nat => n, growth envelopes field/known, knower tables, and settled distinctions. _Roles:_ Process-not-wall as central spine, H1 as learnability boundary, Lawvere diagonal as CS/set-theory bridge, and Distinction settlement as ontological ground. _Rules:_ Every conjunct is discharged directly via exact of an upstream theorem; concrete_process_not_wall instantiates the quantifier asymmetry on nat -> nat. _P4:_ Exhibits the entire epistemic branch around the P4 finitization boundary (reachability along the way vs impossibility of completed totality) without introducing new axioms or definitions.
+- **Classical counterpart.** Survey/handbook metatheorem sheets summarizing epistemic, recursion-theoretic, and foundational results; here assembled in Coq by re-exporting proven theorems from four branch modules into unified conjunctions.
+- **Tags.** foundation, knowledge, synthesis, capstone, finitization, diagonal, 0-axioms
+- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). В 26-файлы-без-карточки.tsv было указано 7 Qed (из-за строки Qed. внутри комментария); вне комментариев ровно 6 Qed. Упоминания Qed в тексте/шапке: 253 Qed.; 6 Qed, 0 Admitted, 0 axioms; 6 Qed, 0 Admitted, 0 axioms.. По pa-all.tsv все 6 объявлений Closed under the global context. В файле ровно 6 доказательств Qed (соответствует STATUS: 6 Qed), тогда как счетчик TSV показывает 7 из-за упоминания «253 Qed.» во вводном комментарии об объеме всей 22-файловой ветви. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `process_not_wall` | Theorem | Четырехчленная сводка хребта ветви из KnowledgeProcess: достижимость, незавершенность бюджета, необратимость и анти-всеведение |
+| `concrete_process_not_wall` | Example | Непустой конкретный пример процесса-не-стены на тождественной функции натурального ряда |
+| `epistemic_h1_boundary` | Theorem | Переэкспорт границы финитизации H1 из KnowledgeFinitization: завершаемость ограниченного поля и расходимость обгоняющего |
+| `cross_branch_one_diagonal` | Theorem | Переэкспорт единой диагонали Лавера: отсутствие всеведущего субъекта, универсального разрешителя и сюръекции Кантора |
+| `grounded_in_distinction` | Theorem | Переэкспорт укорененности знания в различении: нейтральность незнания, запрет обеих сторон (L2) и исключение |
+| `knowledge_branch_synthesis` | Theorem | Главная сводная конъюнкция четырех столпов ветви «Теория Знания» из импортированных теорем |
+
+**Key lemmas (deep):**
+
+- **`concrete_process_not_wall`** - Инстанциирует общие теоремы along_the_way_holds и as_object_fails конкретным процессом (fun n : nat => n), подтверждая непустоту (невакуумность) эпистемической асимметрии кванторов. _(non-vacuity, example, 0-axioms)_
+- **`knowledge_branch_synthesis`** - Собирает в единую проверенную конъюнкцию четыре опорных результата ветви (асимметрию процесса из KnowledgeProcess, два режима H1 из KnowledgeFinitization, запрет всеведущей таблицы из KnowledgeDiagonalBridge и запрет совместного утверждения сторон различения из KnowledgeDistinctionGrounding). _(capstone, synthesis-map, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Сводная архитектурная карта из шести утверждений, собирающая четыре центральные линии ветви «Теория Знания» в одном машинно проверяемом файле вместе со свидетелем невакуумности.
+> _Caveat:_ 0 аксиом; обзорный файл-карта без новых определений и лемм — каждый конъюнкт закрывается прямой ссылкой exact на уже доказанные теоремы четырех импортируемых модулей.
+
+---
+
+## #2054 - `src/foundation/KnowledgeTierLink.v` - score 1 (exposition)
+
+**Inter-Tier Relations via Level Adjunction and Lawful Selection**
+
+- **Topic.** Bridges the epistemological derivation of inter-tier relations ("Связь ярусов") to existing well-foundedness and level-functor theorems (embed_obj, forget_obj), alongside a propositional model of downward contextual selection.
+- **Role.** Expository bridge connecting the F-39 knowledge-theory hierarchy to Core LevelFunctors, UniversePolymorphism, and GroundedOrderedStructure.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Relations; ToS: TheoryOfSystems_Core_ERR, UniversePolymorphism, LevelFunctors, foundation.GroundedOrderedStructure
+- **E/R/R.** _Elements:_ Hierarchy tiers, grounding edges, level embeddings (embed_obj), partial forgetful projections (forget_obj), and lower-tier states. _Roles:_ Lower tier as lossless carrier (ascent) and upper tier as contextual selector within allowed states (descent). _Rules:_ Grounding is well-founded; ascent embeds losslessly (forget ∘ embed = id); descent is partial due to P1 and selects only from lower-allowed states. _P4:_ Downward constraint is modeled as finite logical conjunction (allowed /\ context) rather than violation of lower-level rules; physical tiers remain interpretive.
+- **Classical counterpart.** Emergentism vs reductionism and Galois/adjoint level functors (forget ⊣ embed); here inter-tier causation is framed via partial level forgetting and conjunction-based contextual selection.
+- **Tags.** foundation, epistemology, level-functors, hierarchy, downward-causation, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Теоремы descent_no_violation, no_magic_holism и downward_real_but_lawful носят философские имена о нисходящей причинности и запрете «магического холизма», но формально доказывают элементарные тавтологии над конъюнкцией allowed s /\ context s. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `tier_binding_founded` | Theorem | Свойства фундированного отношения обоснования ярусов: иррефлексивность, отсутствие транзитивных циклов и бесконечного регресса |
+| `ascent_carries_losslessly` | Theorem | Переэкспорт forget_embed_roundtrip: подъём системы на уровень выше через embed_obj обратим без потерь при forget_obj |
+| `ascent_goes_up` | Theorem | Переэкспорт level_lt_LS: конструктор следующего уровня LS строго повышает иерархический ярус (L << LS L) |
+| `descent_partial` | Theorem | Переэкспорт P1_obstructs_total_forget: на уровне LS L существует не забываемая вниз система (частичность спуска) |
+| `descent_eligibility_decidable` | Theorem | Переэкспорт is_forgettable_dec: разрешимость предиката спускаемости системы верхнего уровня вниз |
+| `actualized` | Definition | Предикат актуализированного состояния как конъюнкция допустимости нижним ярусом (allowed) и отбора контекстом верхнего (context) |
+| `descent_no_violation` | Theorem | Всякое актуализированное состояние удовлетворяет правилам нижнего яруса (проекция конъюнкции actualized -> allowed) |
+| `no_magic_holism` | Theorem | Запрещённое нижним ярусом состояние (~ allowed s) не может стать актуализированным (~ actualized s) |
+| `downward_real_but_lawful` | Theorem | Двусторонняя проекция отбора: актуализированное состояние одновременно удовлетворяет верхнему контексту и нижнему допуску |
+| `tier_link_double_honesty` | Theorem | Сводная конъюнкция обратимости вложения forget ∘ embed = id, частичности спуска и сохранения нижнего допуска при отборе |
+
+**Key lemmas (deep):**
+
+- **`tier_binding_founded`** - При посылке фундированности well_founded grounds выводит из meta_pair_demands три свойства связи ярусов: отсутствие самообоснования (~ grounds t t), отсутствие опосредованных циклов (~ clos_trans T grounds t t) и отсутствие бесконечной убывающей цепи. _(well-founded, hierarchy, 0-axioms)_
+- **`descent_partial`** - Для любого уровня L : Level предъявляет систему S : System (LS L), не удовлетворяющую is_forgettable L S; доказательство является прямой ссылкой на P1_obstructs_total_forget из LevelFunctors. _(level-functors, irreducibility, 0-axioms)_
+- **`tier_link_double_honesty`** - Объединяет в одну трёхчленную конъюнкцию равенство forget_obj L (embed_obj L S) _ = S, существование неспускаемой системы на уровне LS L и пропозициональную проекцию (allowed s /\ context s) -> allowed s для произвольных предикатов на State. _(synthesis, level-adjunction, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Экспозиционная сводка межъярусных связей в корпусе ToS, сопоставляющая философские тезисы «Связи ярусов» с уже доказанными свойствами функторов embed_obj и forget_obj.
+> _Caveat:_ Пять из девяти теорем являются прямыми псевдонимами (exact) результатов из LevelFunctors, UniversePolymorphism и GroundedOrderedStructure, а модель нисходящего отбора сводится к пропозициональной проекции конъюнкции allowed s /\ context s.
+
+---
+
+## #2055 - `src/foundation/KnowledgeTruthLadder.v` - score 2 (methods)
+
+**Ladder of Representation and the Two Paths of Untruth**
+
+- **Topic.** Models representations by link depth (opinion, know-that, understanding) and boolean correspondence, defines earned epistemic titles and projection on un-met potential claims, and contrasts distortion versus substitution across finite time horizons.
+- **Role.** Self-contained foundation module formalizing Chapter 1 of the ToS Epistemology volume without external ToS dependencies.
+- **Counts.** Qed 29 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Bool, Arith, Lia
+- **E/R/R.** _Elements:_ Representations (LinkKind × bool), epistemic titles, act tunings, potential-layer claims, witnesses, untruth paths, and time-indexed encounter traces. _Roles:_ Correspondence as binary correctness status, knowledge titles as earned success roles, and distortion/substitution as distinct creation roles of untruth. _Rules:_ Knowledge requires both a non-empty link and correspondence; filling claims without an encounter remain projections; distortion requires coverage at every step while substitution falls at the first own meeting. _P4:_ All classifications are finite decidable types and maintenance burdens are evaluated over finite prefixes seq 0 (S t).
+- **Classical counterpart.** Plato’s Meno (98a, tethered true opinion vs episteme) and Gettier/correspondence epistemology; encoded here as finite inductive classifications and boolean traces.
+- **Tags.** foundation, epistemology, representation, meno, untruth, finite-traces, 0-axioms
+- **Notes.** Фактический счёт: 29 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 51 объявлений Closed under the global context. Несколько теорем имеют имена шире их формального содержания: gettier_dissolved проверяет только случай r_link = LNone (верное мнение без цепи по «Менону», а не классические контрпримеры Геттиера с ошибочной цепью обоснования); one_meaning сравнивает значения в одноэлементном типе Result := ROverlay; truth_stands_free разворачивает константу truth_stands _ := true; distortion_burden_grows доказывает S t < S (S t). Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (51):**
+
+| name | kind | role |
+|---|---|---|
+| `LinkKind` | Inductive | Индуктивный тип глубины эпистемической связи: отсутствие цепи (LNone), информированность (LInfo) и понимание структуры (LStructure) |
+| `Representation` | Record | Запись представления свидетеля, объединяющая вид связи r_link и булев статус соответствия r_matches |
+| `matches_binary` | Lemma | Двузначность статуса соответствия представления: r_matches r равно true либо false |
+| `Title` | Inductive | Индуктивный тип эпистемических титулов: мнение (TOpinion), знание-что (TKnowThat) и понимание (TUnderstanding) |
+| `earns` | Definition | Булева функция заслуженности титула: мнение при LNone, а титулы знания только при соответствующей связи и r_matches = true |
+| `illusion_of_knowledge` | Definition | Булев признак иллюзии знания: наличие информационной или структурной связи при ложном соответствии (r_matches = false) |
+| `know_that_never_wrong` | Theorem | Заслуженный титул знания-что (earns r TKnowThat = true) гарантирует истинность соответствия r_matches r = true |
+| `understanding_never_wrong` | Theorem | Заслуженный титул понимания (earns r TUnderstanding = true) гарантирует истинность соответствия r_matches r = true |
+| `opinion_right_exists` | Theorem | Существование верного мнения: представление с LNone и r_matches = true получает титул TOpinion |
+| `opinion_wrong_exists` | Theorem | Существование ошибочного мнения: представление с LNone и r_matches = false также получает титул TOpinion |
+| `wrong_link_is_illusion` | Theorem | Связь LInfo или LStructure без соответствия даёт иллюзию знания и лишает обоих титулов знания |
+| `is_knowledge` | Definition | Булев предикат знания: истинен тогда и только тогда, когда связь отлична от LNone и r_matches = true |
+| `gettier_dissolved` | Theorem | Верное представление без собственной цепи обоснования (r_link = LNone, r_matches = true) не признаётся знанием |
+| `meno_binding` | Theorem | Всякое знание (is_knowledge r = true) требует непустой связи r_link <> LNone и соответствия r_matches = true |
+| `link_depth` | Definition | Числовая глубина связи: 0 для LNone, 1 для LInfo и 2 для LStructure |
+| `understanding_deepest` | Theorem | Понимание структуры LStructure имеет наибольшую глубину связи среди всех значений LinkKind |
+| `true_knowledge_is_understanding` | Theorem | Заслуженный титул TUnderstanding влечёт статус знания is_knowledge = true и максимальную глубину связи 2 |
+| `Tuning` | Inductive | Индуктивный тип настройки акта внимания: на истину (TuTruth) или на иной интерес (TuOther) |
+| `tuning_no_third` | Theorem | Полнота дихотомии настройки внимания: всякое значение Tuning равно TuTruth или TuOther |
+| `tuning_decidable` | Theorem | Отсутствие настройки на истину (t <> TuTruth) однозначно означает настройку TuOther |
+| `Face` | Inductive | Две грани утверждений о потенциальном слое: структура (FStructure) и наполнение (FFilling) |
+| `Claim` | Record | Запись утверждения о потенциальном слое из грани c_face и булева флага состоявшейся встречи c_met |
+| `truth_open` | Definition | Открытость истины утверждения: для структуры всегда true, для наполнения равна флагу встречи c_met |
+| `structure_always_open` | Theorem | Истина о структуре потенциального слоя открыта рассуждению независимо от флага встречи |
+| `is_projection` | Definition | Предикат проекции как отрицание открытости истины negb (truth_open c) |
+| `no_meeting_only_projection` | Theorem | Утверждение о наполнении (FFilling) в отсутствие встречи (c_met = false) является проекцией |
+| `meeting_ends_projection` | Theorem | Состоявшаяся встреча с реальностью (c_met = true) снимает статус проекции для любой грани утверждения |
+| `Construction` | Record | Запись мысленной конструкции с булевыми полями соблюдения правил системы obeys_rules и соответствия реальности corresponds |
+| `consistency_not_truth` | Theorem | Существование внутренне непротиворечивой конструкции (obeys_rules = true), не соответствующей реальности (corresponds = false) |
+| `possibility_not_guarantee` | Theorem | Соблюдение правил системы допускает как соответствующие реальности, так и не соответствующие ей конструкции |
+| `Witness` | Record | Запись состояния свидетеля: знает ли он истину (knows_truth) и намерен ли её узнать (intends_to_know) |
+| `UntruthPath` | Inductive | Два пути порождения неправды: искажение известной истины (PDistort) и подмена собственной проекцией (PSubstitute) |
+| `available` | Definition | Доступность пути неправды для свидетеля: искажение требует knows_truth w, подмена доступна всегда |
+| `substitution_always_available` | Theorem | Путь подмены (PSubstitute) доступен любому свидетелю независимо от знания истины |
+| `distortion_needs_knowledge` | Theorem | Доступность пути искажения (available w PDistort = true) влечёт предварительное знание истины свидетелем |
+| `ignorant_only_substitutes` | Theorem | Не знающий истины свидетель (knows_truth w = false) из доступных путей неправды располагает только подменой |
+| `creation_steps` | Definition | Число шагов создания неправды: S learn_path для искажения и 1 для подмены |
+| `substitution_no_dearer` | Theorem | Затраты шагов на создание подмены не превосходят затрат на создание искажения при любой длине пути познания |
+| `Result` | Inductive | Одноэлементный индуктивный тип итога неправды: наложенная поверх истины конструкция (ROverlay) |
+| `result_of` | Definition | Отображение любого пути неправды в единый результирующий статус ROverlay |
+| `one_meaning` | Theorem | Оба пути неправды приводят к тождественному результирующему типу ROverlay |
+| `distortion_stands` | Definition | Устойчивость искажения до момента t: все моменты 0..t покрыты заплатами (forallb covered (seq 0 (S t))) |
+| `substitution_stands` | Definition | Устойчивость подмены до момента t: ни в один момент 0..t не произошла собственная встреча (forallb negb met) |
+| `distortion_needs_every_moment` | Theorem | Удержание искажения до момента t требует истинности покрытия covered k = true в каждый момент k <= t |
+| `distortion_falls_at_first_gap` | Theorem | Первый непокрытый момент k <= t (covered k = false) обрушивает устойчивость искажения distortion_stands до false |
+| `substitution_falls_at_own_meeting` | Theorem | Первая собственная встреча с реальностью в момент k <= t (met k = true) разрушает подмену substitution_stands |
+| `substitution_stands_unasked` | Theorem | При полном отсутствии встреч (forall i, met i = false) подмена сохраняется сколь угодно долго для любого t |
+| `seq_len` | Lemma | Вспомогательная лемма о длине стандартного числового отрезка: length (seq start len) = len |
+| `distortion_burden_grows` | Theorem | Строгий рост длины контролируемого отрезка моментов от S t к S (S t) |
+| `truth_stands` | Definition | Константная булева функция устойчивости истины во времени (всегда true) |
+| `truth_stands_free` | Theorem | Безусловная устойчивость истины в любой момент времени t по определению truth_stands |
+
+**Key lemmas (deep):**
+
+- **`wrong_link_is_illusion`** - При посылках (r_link r = LInfo \/ r_link r = LStructure) и r_matches r = false доказывает разбором конечных конструкторов, что illusion_of_knowledge r = true и оба титула знания TKnowThat, TUnderstanding равны false. _(epistemology, finite-model, 0-axioms)_
+- **`ignorant_only_substitutes`** - Для любого свидетеля w и пути p : UntruthPath из отсутствия знания истины (knows_truth w = false) и доступности пути (available w p = true) выводит p = PSubstitute, формализуя асимметрию между искажением и подменой. _(untruth-paths, asymmetry, 0-axioms)_
+- **`distortion_falls_at_first_gap`** - При условиях k <= t и covered k = false доказывает через forallb_forall и in_seq, что булев предикат удержания искажения distortion_stands covered t на отрезке seq 0 (S t) обращается в false. _(trace-invariant, maintenance-cost, 0-axioms)_
+- **`substitution_falls_at_own_meeting`** - При условиях k <= t и met k = true устанавливает, что устойчивость подмены substitution_stands met t равна false, тогда как по substitution_stands_unasked при met i = false она остаётся true для всех t. _(trace-invariant, epistemology, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Компактная булева и трассовая кодировка эпистемологической лестницы представлений и асимметрии двух путей неправды (искажение против подмены) на конечных префиксах времени.
+> _Caveat:_ Большинство теорем о титулах знания, проекции и настройке доказываются конечным перебором конструкторов, а некоторые громкие имена (gettier_dissolved, one_meaning, truth_stands_free, distortion_burden_grows) выражают прямые следствия выбранных определений или арифметику S t < S (S t).
+
+---
+
+## #2056 - `src/foundation/KnowledgeTruthLie.v` - score 2 (methods)
+
+**Untruth vs Lie, Double Root, and Modal Substitution**
+
+- **Topic.** Separates content untruth from intentional lying, models the dual roots of act versus content, defines sophistry as double concealment and modal substitution of potential for actual, and tracks active maintenance of overlays.
+- **Role.** Self-contained foundation module bridging the epistemology question-branch and the ethics/will formalizations.
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia
+- **E/R/R.** _Elements:_ Content statuses, assertion intents, act/content roots, motive/gap presentations, actual/potential modal declarations, and effort traces. _Roles:_ Untruth as a content status, lying as an intentional act status directed at another witness, and sophistry as double concealment. _Rules:_ Every act has a motivating act-root while only true content has a content-root; declaring potential as actual is dishonest; overlays collapse at the first effort gap. _P4:_ Modeled strictly with finite decidable inductive types and bounded boolean effort checks over seq 0 (S t).
+- **Classical counterpart.** Augustinian/Kantian distinction between error (falsiloquium) and lie (mendacium, intent to deceive); formalized here via finite enums and effort-indexed boolean traces.
+- **Tags.** foundation, epistemology, ethics, lie, sophistry, modality, 0-axioms
+- **Notes.** Фактический счёт: 21 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 45 объявлений Closed under the global context. Ряд теорем кодирует философские тезисы прямо в определениях констант и таблиц: every_act_rooted, objective_field_undamaged, lie_damages_the_other_record, constatation_not_wills, refusal_turns_away_not_erases и truth_needs_no_effort доказываются через reflexivity/discriminate, а maintenance_grows равна n < S n для тождественной функции maintenance lies := lies. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (45):**
+
+| name | kind | role |
+|---|---|---|
+| `ContentStatus` | Inductive | Двухэлементный тип статуса содержания высказывания: истинное (CsTrue) или неистинное (CsUntrue) |
+| `AssertIntent` | Inductive | Двухэлементный тип намерения акта утверждения: направленность к истине (IntToTruth) или к неправде (IntToUntruth) |
+| `Assertion` | Record | Запись акта утверждения, соединяющая статус содержания asserted_status и намерение assert_intent |
+| `is_lie` | Definition | Булев признак лжи, определяемый исключительно намерением IntToUntruth в акте утверждения |
+| `is_honest_error` | Definition | Булев признак добросовестного заблуждения: неистинное содержание CsUntrue при намерении к истине IntToTruth |
+| `untruth_without_intent_not_lie` | Theorem | Добросовестное заблуждение (is_honest_error a = true) не является ложью (is_lie a = false) |
+| `same_content_two_acts` | Theorem | Существование двух актов с одинаковым содержанием CsUntrue, один из которых является ложью, а другой — нет |
+| `lie_by_intent` | Theorem | Критерий лжи: is_lie a = true равносильно направленности намерения assert_intent a = IntToUntruth |
+| `RootKind` | Inductive | Два рода корня (основания): корень самого акта (RAct) и корень утверждаемого содержания (RContent) |
+| `has_root` | Definition | Функция наличия корня: корень акта RAct всегда равен true, а корень содержания RContent истинен только при CsTrue |
+| `every_act_rooted` | Theorem | Всякий совершённый акт утверждения имеет корень акта has_root a RAct = true по определению |
+| `truth_double_rooted` | Theorem | Истинное утверждение (asserted_status a = CsTrue) обладает обоими корнями — и акта, и содержания |
+| `untruth_no_content_root` | Theorem | Неистинное содержание (CsUntrue) не имеет корня содержания (has_root a RContent = false) |
+| `lie_rooted_only_as_act` | Theorem | Ложь с неистинным содержанием укоренена как акт (RAct = true), но лишена корня содержания (RContent = false) |
+| `roots_independent` | Theorem | Существование утверждения, имеющего корень акта и не имеющего корня содержания |
+| `Showing` | Inductive | Статус предъявленности элемента в подаче: открыто показан (Shown) или скрыт (Hidden) |
+| `Presentation` | Record | Запись подачи утверждения: показан ли мотив акта (motive_shown) и показан ли разрыв в основании содержания (content_gap_shown) |
+| `verifiable_pres` | Definition | Проверяемость подачи: истинна только тогда, когда открыты и мотив акта, и отсутствие корня содержания |
+| `sophistic` | Definition | Признак софистической подачи: одновременное сокрытие мотива акта и отсутствия корня содержания |
+| `sophistry_double_concealment` | Theorem | Софистическая подача (sophistic p = true) влечёт Hidden для обоих полей motive_shown и content_gap_shown |
+| `sophistic_never_verifiable` | Theorem | Никакая софистическая подача не является проверяемой (verifiable_pres p = false) |
+| `Layer` | Inductive | Модальный слой конструкции: действительное (LActual) или возможное/потенциальное (LPotential) |
+| `Declaration` | Record | Запись модальной декларации: слой построения built_in и слой объявления другому свидетелю declared_as |
+| `honest_declaration` | Definition | Честность декларации: совпадение реального модального слоя built_in с объявленным слоем declared_as |
+| `modal_substitution` | Definition | Модальная подмена: выдача конструкции из потенциального слоя LPotential за действительное LActual |
+| `projection_itself_legal` | Theorem | Проекция, честно объявленная как возможное (mkD LPotential LPotential), является честной декларацией |
+| `substitution_dishonest` | Theorem | Всякая модальная подмена возможного под вид действительного нарушает честность декларации |
+| `honest_iff_status_matches` | Theorem | Декларация честна тогда и только тогда, когда built_in d = declared_as d |
+| `LieTarget` | Inductive | Два возможных адресата воздействия лжи: объективное поле (TObjectiveField) и запись другого свидетеля (TOtherRecord) |
+| `damaged` | Definition | Булева функция повреждения от лжи: false для объективного поля и true для записи другого свидетеля |
+| `objective_field_undamaged` | Theorem | Объективное поле не повреждается ложью (damaged TObjectiveField = false по определению) |
+| `lie_damages_the_other_record` | Theorem | Ложь повреждает запись статуса у другого свидетеля (damaged TOtherRecord = true по определению) |
+| `CloserActor` | Inductive | Два субъекта акта: сам свидетель (ByWitnessActor) или воля (ByWillActor) |
+| `closes_constatation` | Definition | Констатация закреплена за свидетелем (константа ByWitnessActor) |
+| `constatation_not_wills` | Theorem | Акт констатации принадлежит свидетелю, а не воле (closes_constatation <> ByWillActor) |
+| `RefusalChange` | Inductive | Два рода изменения при отказе от истины: поворот вектора внимания (ChangesVector) или стирание записи (ChangesRecord) |
+| `refusal` | Definition | Отказ от истины определён как константа поворота вектора внимания ChangesVector |
+| `refusal_turns_away_not_erases` | Theorem | Отказ равен ChangesVector и отличен от стирания записи ChangesRecord |
+| `overlay_stands` | Definition | Удержание наложенной конструкции до момента t как forallb effort (seq 0 (S t)) |
+| `overlay_needs_every_moment` | Theorem | Устойчивость наложения до момента t требует активного усилия eff k = true в каждый момент k <= t |
+| `overlay_falls_at_first_gap` | Theorem | Отсутствие усилия в любой момент k <= t (eff k = false) обрушивает наложение overlay_stands до false |
+| `truth_stands` | Definition | Константная функция самоподдержания истины во времени (всегда true) |
+| `truth_needs_no_effort` | Theorem | Истина не требует удерживающего усилия ни в один момент времени t (truth_stands t = true) |
+| `maintenance` | Definition | Тождественная числовая функция объёма удержания по числу накопленных лжей |
+| `maintenance_grows` | Theorem | Строгий рост объёма удержания при добавлении новой лжи (maintenance n < maintenance (S n)) |
+
+**Key lemmas (deep):**
+
+- **`untruth_without_intent_not_lie`** - Для любой записи a : Assertion из условия добросовестного заблуждения is_honest_error a = true (содержание CsUntrue при намерении IntToTruth) выводит is_lie a = false. _(ethics, epistemology, 0-axioms)_
+- **`honest_iff_status_matches`** - Доказывает двустороннюю эквивалентность honest_declaration d = true <-> built_in d = declared_as d для модальной декларации d : Declaration, отделяя легальную проекцию от модальной подмены. _(modality, honesty, 0-axioms)_
+- **`overlay_falls_at_first_gap`** - При посылках k <= t и eff k = false доказывает через forallb на конечном префиксе seq 0 (S t), что булева функция удержания проекции overlay_stands eff t принимает значение false. _(trace-invariant, overlay, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Структурная таксономия различия между неправдой содержания и актом лжи, двойного сокрытия софиста и модальной подмены в виде конечных разрешимых типов и булевых трасс.
+> _Caveat:_ Почти все утверждения доказываются конечным разбором двухэлементных индуктивных типов или рефлексивностью кодирующих таблиц (damaged, closes_constatation, refusal, truth_stands, maintenance).
+
+---
+
+## #2057 - `src/foundation/KnowledgeWillStatus.v` - score 2 (methods)
+
+**Quantized Will Scale, Witness Coordinates, and Consciousness Count**
+
+- **Topic.** Encodes the two-valued will scale {1, 2} on contingent witness statuses, enumerates the 6-state product of status by experiential position, and verifies the arithmetic invariant consciousnesses = perceived_count + 1 where Logic remains unperceived.
+- **Role.** Self-contained foundation sibling of KnowledgeMentalField and PerceptionTriad formalizing Volya/Mental-Field adjudications V42–V46.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia
+- **E/R/R.** _Elements:_ Two contingent statuses (StUnmanifest, StManifest), three witness positions, two experience modes (darkness, visible), and three base consciousnesses (Logic, Source, Light). _Roles:_ Will as quantized status scale {1, 2}, position as independent experiential coordinate, and Logic as unperceived condition of experience. _Rules:_ Will never reaches zero (minimum 1 guarantees return); Status × Position has 6 states; consciousness count equals perceived differences plus one (Logic). _P4:_ Quantization excludes continuous descent to zero; every domain is a finite decidable enumeration.
+- **Classical counterpart.** Modal actuality/potentiality pair and phenomenological states of consciousness (samadhi / Suhrawardi’s Illuminationism); encoded as finite product and filter enumerations.
+- **Tags.** foundation, will, consciousness, samadhi, finite-enumeration, 0-axioms
+- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 33 объявлений Closed under the global context. Теоремы return_from_seedless и no_extinction обещают «гарантированный возврат из самадхи и невозможность угасания», но формально проверяют 1 <=? 1 = true и 1 <=? 2 = true для константной таблицы will; аналогично consc_eq_diff_plus_one и logic_never_perceived проверяют двухстрочные конечные таблицы. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (33):**
+
+| name | kind | role |
+|---|---|---|
+| `Status` | Inductive | Два достижимых контингентных статуса порождённого свидетеля: непроявленный (StUnmanifest) и проявленный (StManifest) |
+| `will` | Definition | Квантованная шкала воли на статусах: 1 для непроявленного потенциала и 2 для проявленного статуса |
+| `will_never_zero` | Theorem | Нижняя оценка шкалы воли: для любого статуса s выполняется 1 <= will s |
+| `will_two_values` | Theorem | Исчерпание значений шкалы воли множеством {1, 2} |
+| `will_injective` | Theorem | Инъективность шкалы воли: совпадение числовых значений will влечёт совпадение статусов |
+| `statuses_two` | Theorem | Полнота дихотомии статусов: всякий статус равен StUnmanifest или StManifest |
+| `manifest` | Definition | Булев признак проявленности статуса (true только на StManifest) |
+| `manifest_iff_will2` | Theorem | Эквивалентность проявленности статуса и значения воли, равного 2 |
+| `seedless_minimum` | Theorem | Непроявленный статус (бессемянное самадхи) реализует минимум шкалы воли will StUnmanifest <= will s |
+| `pull_of` | Definition | Потенциал притяжения к возврату, полагаемый равным значению воли will s |
+| `awakens` | Definition | Булев предикат гарантированного пробуждения при ненулевом потенциале (1 <=? p) |
+| `return_from_seedless` | Theorem | Гарантия пробуждения из непроявленного состояния: awakens (pull_of StUnmanifest) = true |
+| `no_extinction` | Theorem | Отсутствие угасания в ничто: для любого статуса s выполняется awakens (pull_of s) = true |
+| `Position` | Inductive | Три позиции проживания свидетеля: Источник (PosSource), Свет (PosLight) и режим Логики (PosLogicMode) |
+| `WitnessState` | Definition | Тип полного состояния свидетеля как декартово произведение Status * Position |
+| `all_states` | Definition | Явный список всех шести пар (Status, Position) |
+| `states_complete` | Theorem | Полнота перечисления: всякое состояние WitnessState входит в список all_states |
+| `states_count` | Theorem | Мощность пространства состояний свидетеля равна 6 (length all_states = 6) |
+| `Exper` | Inductive | Два базовых режима опыта: полная тьма (ExpDarkness) и наличие видимого (ExpVisible) |
+| `differences` | Definition | Число различаемых в опыте моментов: 1 во тьме и 2 при наличии видимого |
+| `consciousnesses` | Definition | Число задействованных базовых сознаний: 2 во тьме и 3 при наличии видимого |
+| `minimal_consciousnesses` | Theorem | Во всяком опыте задействовано не менее двух базовых сознаний (2 <= consciousnesses e) |
+| `light_present` | Definition | Булев признак присутствия Света в опыте (истинен для ExpVisible) |
+| `visible_implies_light` | Theorem | Наличие видимого в опыте означает присутствие Света (light_present ExpVisible = true) |
+| `darkness_counts_two` | Theorem | В опыте полной тьмы насчитывается ровно два сознания |
+| `consc_eq_diff_plus_one` | Theorem | Инвариант счёта: число сознаний равно числу опытных различий плюс один (consciousnesses e = differences e + 1) |
+| `BaseConsc` | Inductive | Три базовых сознания: Логика (CLogic), Источник (CSource) и Свет (CLight) |
+| `perceived` | Definition | Таблица воспринимаемости базовых сознаний в опыте (Источник во тьме; Источник и Свет в видимом; Логика нигде) |
+| `logic_never_perceived` | Theorem | Логика никогда не входит в непосредственное содержание опыта (perceived e CLogic = false) |
+| `base_all` | Definition | Полный список трёх базовых сознаний [CLogic; CSource; CLight] |
+| `perceived_count` | Definition | Число непосредственно воспринимаемых базовых сознаний через фильтрацию списка base_all |
+| `differences_are_perceived` | Theorem | Число опытных различий совпадает с числом воспринимаемых базовых сознаний (differences e = perceived_count e) |
+| `consc_eq_perceived_plus_logic` | Theorem | Число задействованных сознаний равно числу воспринимаемых сознаний плюс единица (невоспринимаемая Логика) |
+
+**Key lemmas (deep):**
+
+- **`will_injective`** - Для любых статусов a, b : Status из равенства числовых оценок will a = will b выводит a = b разбором четырёх пар конструкторов, устанавливая биекцию между достижимыми статусами и шкалой {1, 2}. _(will-scale, bijection, 0-axioms)_
+- **`states_complete`** - Доказывает полноту декартовой классификации forall w : WitnessState, In w all_states для произведения Status * Position (6 состояний, подтверждаемых вместе со states_count). _(enumeration, product-state, 0-axioms)_
+- **`consc_eq_perceived_plus_logic`** - Для обоих режимов опыта e : Exper доказывает равенство consciousnesses e = perceived_count e + 1, связывающее табличный счёт сознаний с фильтрацией списка base_all при условии logic_never_perceived. _(consciousness-count, finite-invariant, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конечная комбинаторная модель квантованной шкалы воли {1, 2}, шести координатных состояний свидетеля и инварианта счёта базовых сознаний с выделением невоспринимаемой Логики.
+> _Caveat:_ Все 17 теорем доказываются исчерпывающим перебором двух- и трёхэлементных индуктивных типов (destruct + reflexivity/lia/tauto) над жёстко заданными табличными функциями.
+
+---
+
+## #2058 - `src/foundation/LevelAscent.v` - score 2 (methods)
+
+**One-Based Level Depth, Discrete Successor Ascent, and Hierarchy Categoricity**
+
+- **Topic.** Establishes the order-preserving bijection between Core.Level and positive naturals via level_depth, proves discrete immediate-successor and finite-descent properties, and shows that any Peano-like hierarchy (X, base, step) is uniquely numbered by Level.
+- **Role.** Foundational audit module for Mathematics volume Chapter II.3 uniting Core.Level, LevelNatIso, MetaPairStrength, and TransfiniteInductionLevel.
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia; ToS: TheoryOfSystems_Core_ERR, UniversePolymorphism, foundation.LevelNatIso, foundation.MetaPairStrength, foundation.TransfiniteInductionLevel
+- **E/R/R.** _Elements:_ Core levels (L1, LS l) and elements of any abstract inductive base-and-step hierarchy (X, base, step). _Roles:_ L1 as first level (depth 1), LS l as unique immediate next level, and level_depth as 1-based canonical numbering. _Rules:_ LS increments depth by 1; l1 << l2 iff depth l1 < depth l2; nothing lies strictly between l and LS l; every inductive base-step structure is isomorphic to Level. _P4:_ All levels are finite iterations of LS over L1 with no infinite descending chain and no completed top level.
+- **Classical counterpart.** Dedekind-Peano categoricity / initiality of (N+, 1, S) and discrete well-ordered successor hierarchies; instantiated on Core.Level with 1-based depth.
+- **Tags.** foundation, levels, peano-categoricity, discrete-order, induction, 0-axioms
+- **Notes.** Фактический счёт: 26 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 28 объявлений Closed under the global context. Шапка файла содержит образцовую P4-диагностику: явно оговорено, что Level задан индуктивно (не выведен из L5), выбор отсчёта от 1 вместо 0 конвенционален, а перенос индукции между Level и nat не устраняет базовый элиминатор Level_ind. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (28):**
+
+| name | kind | role |
+|---|---|---|
+| `level_depth_LS` | Lemma | Лемма шага глубины: глубина следующего уровня LS l равна S (level_depth l) |
+| `level_depth_ge_one` | Lemma | Всякий уровень иерархии имеет положительную глубину 1 <= level_depth l |
+| `level_of_depth` | Definition | Обратное отображение из положительных натуральных чисел в Level через nat_to_level (pred n) |
+| `level_of_depth_depth` | Lemma | Левая обратимость: level_of_depth (level_depth l) возвращает исходный уровень l |
+| `depth_level_of_depth` | Lemma | Правая обратимость на положительных числах: при 1 <= n глубина level_of_depth n равна n |
+| `level_of_depth_one` | Lemma | Единичной глубине соответствует базовый уровень L1 (level_of_depth 1 = L1) |
+| `level_of_depth_succ` | Lemma | Для положительного n переход к S n переводится функцией level_of_depth в конструктор LS |
+| `level_lt_iff_depth_lt` | Lemma | Двусторонняя эквивалентность порядка уровней l1 << l2 и строгого неравенства их глубин |
+| `level_depth_counts_from_one` | Theorem | Сводная теорема о биекции между Level и положительными числами с сохранением базы, шага и порядка |
+| `positive_number_is_depth_of_one_level` | Theorem | Каждое число n >= 1 является глубиной ровно одного уровня иерархии |
+| `zero_is_not_a_depth` | Theorem | Ноль не является глубиной никакого уровня (level_depth l <> 0) |
+| `base_below_every_other_level` | Lemma | Всякий уровень либо совпадает с базой L1, либо лежит строго выше L1 |
+| `level_is_iterated_LS` | Lemma | Представление любого уровня l как конечной итерации Nat.iter (pred (level_depth l)) LS L1 |
+| `no_descending_sequence_of_levels` | Theorem | Отсутствие бесконечной строго убывающей последовательности уровней f (S n) << f n |
+| `hierarchy_is_finite_from_below` | Theorem | Сводка конечности снизу: минимальность L1, достижимость итерацией LS и отсутствие бесконечного спуска |
+| `LS_is_next_level` | Theorem | Характеризация непосредственного следования: l << m равносильно m = LS l или LS l << m |
+| `no_level_between` | Theorem | Дискретность шага: между уровнем l и следующим уровнем LS l нет промежуточных уровней |
+| `every_level_has_next` | Theorem | Над каждым уровнем l существует единственный непосредственный следующий уровень (LS l) |
+| `ascent_has_no_top` | Theorem | Неограниченность восхождения вверх: l << LS l и отсутствие наибольшего или универсального уровня |
+| `of_level` | Fixpoint | Рекурсивная нумерация произвольной структуры (X, base, step) элементами типа Level |
+| `of_level_injective` | Lemma | Инъективность отображения of_level при инъективности шага step и отделимости base от образа step |
+| `of_level_surjective` | Lemma | Сюръективность отображения of_level при выполнении принципа индукции X_induction на структуре X |
+| `every_hierarchy_is_the_level_series` | Theorem | Изоморфизм любой индуктивной структуры «база и инъективный шаг» ряду уровней Level |
+| `every_hierarchy_is_numbered_from_one` | Theorem | Существование и единственность положительного номера глубины для каждого элемента структуры X |
+| `nat_is_numbered_by_levels` | Theorem | Частный случай категоричности: биективная нумерация стандартного ряда nat (0, S) уровнями Level |
+| `level_induction_from_nat_ind` | Lemma | Перенос принципа индукции с nat_ind на Level через взаимно обратные отображения LevelNatIso |
+| `nat_induction_from_Level_ind` | Lemma | Обратный перенос принципа индукции с Level_ind на натуральные числа nat |
+| `depth_induction_from_one` | Theorem | Принцип индукции по положительным глубинам уровней начиная с P 1 |
+
+**Key lemmas (deep):**
+
+- **`LS_is_next_level`** - Для любых уровней l, m : Level доказывает эквивалентность l << m <-> (m = LS l \/ LS l << m) через изоморфизм глубин level_lt_iff_depth_lt и инъективность level_depth, устанавливая дискретность иерархического шага. _(discrete-order, hierarchy, 0-axioms)_
+- **`every_hierarchy_is_the_level_series`** - При посылках инъективности step_injective, несовпадения базы с шагом base_not_step и принципа индукции X_induction на типе X доказывает, что рекурсор of_level задаёт биекцию Level <-> X, переводящую L1 в base и LS в step. _(categoricity, peano-axioms, 0-axioms)_
+- **`every_hierarchy_is_numbered_from_one`** - При тех же аксиомах Пеано для (X, base, step) доказывает, что каждому элементу x : X однозначно сопоставляется положительное число n >= 1 и уровень l : Level с of_level l = x и level_depth l = n. _(numbering, initial-algebra, 0-axioms)_
+- **`hierarchy_is_finite_from_below`** - Сводит воедино четыре свойства конечности иерархии снизу: минимальность L1, дихотомию l = L1 \/ L1 << l, конечную достижимость l = Nat.iter (pred (level_depth l)) LS L1 и отсутствие бесконечного спуска. _(well-founded, finite-descent, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратная формализация свойств 1-основной глубины на Core.Level, дискретности непосредственного преемника LS и категоричности любой индуктивной иерархии «база + шаг».
+> _Caveat:_ Математически результаты представляют собой стандартную теорию начальной алгебры унарного преемника (изоморфизм Пеано), а перенос индукции level_induction_from_nat_ind опирается на лемму level_nat_level, сама доказанная по Level_ind (что честно отмечено в шапке файла).
+
+---
+
+## #2059 - `src/foundation/LevelNatIso.v` - score 2 (methods)
+
+**Peano and Order Isomorphism for Core Level Hierarchy**
+
+- **Topic.** Constructs the 0-based bijection between Core.Level and nat, proves two-way preservation of strict order (level_lt <-> Nat.lt) and the shift identity level_depth l = S (level_to_nat l), and establishes an explicit type isomorphism with L5_NatFromHierarchy.Level.
+- **Role.** Core infrastructure module closing backlog item F-12 and supplying arithmetic/order transport to LevelAscent and downstream hierarchy proofs.
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia; ToS: TheoryOfSystems_Core_ERR, foundation.L5_NatFromHierarchy
+- **E/R/R.** _Elements:_ Core levels (L1, LS), standard natural numbers (O, S), and standalone L5_NatFromHierarchy.Level values. _Roles:_ level_to_nat as 0-based position counter, nat_to_level as inverse constructor map, and core_to_hier / hier_to_core as cross-module type synchronizers. _Rules:_ Round-trips compose to identity; level_lt l1 l2 holds iff level_to_nat l1 < level_to_nat l2; Core level_depth equals S (level_to_nat l). _P4:_ Eliminates formal duplication between two inductive copies of finite levels by machine-checked isomorphism.
+- **Classical counterpart.** Initial algebra isomorphism between two unary Peano types and order-isomorphism with (N, <); here synchronizing Core.Level with nat and standalone L5_NatFromHierarchy.Level.
+- **Tags.** foundation, levels, peano, order-isomorphism, infrastructure-bridge, 0-axioms
+- **Notes.** Фактический счёт: 15 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 19 объявлений Closed under the global context. Закрывает технический разрыв F-12 между автономным файлом L5_NatFromHierarchy.v и основным типом Core.Level, активно переиспользуется в LevelAscent.v. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (19):**
+
+| name | kind | role |
+|---|---|---|
+| `level_to_nat` | Fixpoint | Рекурсивный перевод уровня Core.Level в 0-основную позицию nat (L1 -> 0, LS -> S) |
+| `nat_to_level` | Fixpoint | Обратный рекурсивный перевод натурального числа nat в уровень Core.Level |
+| `level_nat_level` | Lemma | Левое тождество обратимости: nat_to_level (level_to_nat l) = l для любого уровня l |
+| `nat_level_nat` | Lemma | Правое тождество обратимости: level_to_nat (nat_to_level n) = n для любого числа n |
+| `level_to_nat_LS` | Lemma | Сохранение конструктора следования: level_to_nat (LS l) = S (level_to_nat l) |
+| `LS_injective` | Lemma | Инъективность конструктора следующего уровня LS |
+| `L1_not_LS` | Lemma | Отделимость базового уровня L1 от любого следующего уровня LS l |
+| `level_to_nat_injective` | Lemma | Инъективность отображения level_to_nat, выведенная через левую обратимость level_nat_level |
+| `level_lt_to_nat` | Lemma | Прямая монотонность: порядок уровней level_lt l1 l2 влечёт строгое неравенство level_to_nat l1 < level_to_nat l2 |
+| `nat_lt_to_level_lt` | Lemma | Обратная монотонность: строгое неравенство номеров level_to_nat l1 < level_to_nat l2 влечёт level_lt l1 l2 |
+| `level_lt_iff_nat_lt` | Theorem | Полный изоморфизм строгих порядков level_lt на Core.Level и < на nat |
+| `hierarchy_irrefl` | Lemma | Иррефлексивность порядка уровней ~ level_lt l l (принцип P1), выведенная через арифметику nat |
+| `level_lt_trans_via_nat` | Lemma | Транзитивность порядка level_lt, полученная переносом транзитивности < на nat |
+| `level_depth_eq` | Lemma | Связь двух соглашений о нумерации: 1-основная глубина level_depth l равна S (level_to_nat l) |
+| `core_to_hier` | Definition | Перевод уровня Core.Level в автономный тип L5_NatFromHierarchy.Level через nat |
+| `hier_to_core` | Definition | Обратный перевод из L5_NatFromHierarchy.Level в базовый тип Core.Level |
+| `core_hier_core` | Lemma | Круговое тождество синхронизации типов на стороне Core.Level |
+| `hier_core_hier` | Lemma | Круговое тождество синхронизации типов на стороне L5_NatFromHierarchy.Level |
+| `core_level_is_peano` | Theorem | Итоговая конъюнкция биекции с nat, изоморфизма порядков, иррефлексивности P1 и синхронизации с L5_NatFromHierarchy |
+
+**Key lemmas (deep):**
+
+- **`level_lt_iff_nat_lt`** - Для любых l1, l2 : Level доказывает двустороннюю эквивалентность level_lt l1 l2 <-> (level_to_nat l1 < level_to_nat l2)%nat индукцией по верхнему уровню l2 с использованием инъективности level_to_nat_injective. _(order-isomorphism, levels, 0-axioms)_
+- **`level_depth_eq`** - Индукцией по l : Level устанавливает точное соотношение level_depth l = S (level_to_nat l) между 1-основной глубиной ядра ToS и 0-основной позицией Пеано. _(levels, peano, 0-axioms)_
+- **`core_level_is_peano`** - Сводит в единую семичленную теорему взаимную обратимость level_to_nat и nat_to_level, сохранение шага LS, изоморфизм порядка level_lt <-> <, иррефлексивность ~ level_lt l l и изоморфизм Core.Level с L5_NatFromHierarchy.Level. _(synthesis, type-isomorphism, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Инфраструктурное отождествление рабочего типа иерархии Core.Level с арифметикой Пеано nat (включая двусторонний изоморфизм порядка) и с изолированной копией L5_NatFromHierarchy.Level.
+> _Caveat:_ Поскольку Level определён как унарный индуктивный тип с конструкторами L1 и LS, биекция с nat и сохранение рекурсивного порядка являются элементарными структурными индукциями.
+
+---
+
+## #2060 - `src/foundation/MetaPairStrength.v` - score 3 (new-framing)
+
+**Disentangling Strict Order (L5) from Well-Founded Anti-Regress (L4)**
+
+- **Topic.** Proves that strict order (irreflexivity + transitivity) suffices for asymmetry and absence of mediated cycles, exhibits (Z, <) as a strict order with infinite descent separating L5 from L4, and proves well-foundedness of Core level_lt.
+- **Role.** Foundational bridge extending GroundedOrderedStructure to Core.Level and supplying level_lt_wf and no_infinite_level_regress to downstream modules.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Relations, Wellfounded, Arith, Wf_nat, ZArith, Lia; ToS: foundation.GroundedOrderedStructure, TheoryOfSystems_Core_ERR
+- **E/R/R.** _Elements:_ Binary dependency relations R, infinite descending chains f : nat -> U, integer countermodel (Z, Z.lt), and Core.Level. _Roles:_ strict_order as the L5/Order role (cycle-freedom) and well_founded as the L4/Sufficient-Ground role (termination / anti-regress). _Rules:_ Strict order alone forbids cycles of any finite length; well-foundedness forbids infinite descent; (Z, <) separates the two; Core level_lt satisfies both. _P4:_ Identifies well-founded termination with the P4 finitization boundary H1 separating (nat, <) from unending descent in (Z, <).
+- **Classical counterpart.** Strict partial/total orders vs well-founded relations (Noetherian/artinian termination, e.g. (N, <) vs (Z, <)); mapped onto the ToS meta-pair L5 (Order) and L4 (Sufficient Ground).
+- **Tags.** foundation, order-theory, well-foundedness, meta-pair, countermodel, levels, 0-axioms
+- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 20 объявлений Closed under the global context. Леммы level_lt_wf и no_infinite_level_regress из этого файла служат опорными зависимостями для LevelAscent.v и KnowledgeTierLink.v. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (20):**
+
+| name | kind | role |
+|---|---|---|
+| `strict_order` | Definition | Предикат строгого порядка на типе U: конъюнкция иррефлексивности и транзитивности отношения R |
+| `has_infinite_descent` | Definition | Предикат наличия бесконечной убывающей цепи f : nat -> U с условием R (f (S n)) (f n) |
+| `so_irr` | Lemma | Проекция иррефлексивности из гипотезы строгого порядка strict_order R |
+| `so_trans` | Lemma | Проекция транзитивности из гипотезы строгого порядка strict_order R |
+| `order_asym` | Theorem | Асимметрия строгого порядка (R x y -> ~ R y x) без предположения фундированности |
+| `clos_trans_collapses` | Lemma | Транзитивное отношение поглощает своё транзитивное замыкание (clos_trans U R x y -> R x y) |
+| `order_no_mediated_cycle` | Theorem | Отсутствие опосредованных циклов любой конечной длины (~ clos_trans U R x x) из одного лишь строгого порядка |
+| `Zdesc` | Definition | Явная бесконечно убывающая последовательность целых чисел Zdesc n = - Z.of_nat n |
+| `Zdesc_step` | Lemma | Строгое убывание последовательности Zdesc на каждом шаге: Zdesc (S n) < Zdesc n в Z |
+| `Zlt_strict_order` | Theorem | Доказательство того, что стандартный порядок Z.lt на целых числах является строгим порядком |
+| `Zlt_has_infinite_descent` | Theorem | Существование бесконечного спуска для строгого линейного порядка Z.lt (свидетель Zdesc) |
+| `order_does_not_give_anti_regress` | Theorem | Теорема отделимости L4 от L5: существует строгий порядок, допускающий бесконечный спуск |
+| `wf_no_infinite_descent` | Theorem | Фундированность отношения well_founded R исключает бесконечный спуск (~ has_infinite_descent R) |
+| `nat_lt_terminates` | Theorem | Отсутствие бесконечного спуска у стандартного порядка lt на натуральных числах |
+| `finitization_boundary_on_order` | Theorem | Контраст границы финитизации H1: порядок на nat обрывается, тогда как порядок на Z убывает бесконечно |
+| `level_lt_wf` | Theorem | Фундированность иерархического порядка level_lt на Core.Level через меру глубины level_depth |
+| `P1_from_meta_pair` | Theorem | Вывод запрета самопринадлежности уровней ~ (L << L) как частного случая no_self_ground для level_lt_wf |
+| `no_infinite_level_regress` | Theorem | Отсутствие бесконечного регресса уровней в рабочей иерархии Core.Level |
+| `tos_hierarchy_models_meta_pair` | Theorem | Полная инстанциация пяти требований мета-пары (meta_pair_demands) на иерархии Core.Level |
+| `meta_pair_strength_capstone` | Theorem | Итоговая теорема расщепления ролей: L5 даёт ацикличность, но не анти-регресс, L4 даёт анти-регресс, а level_lt реализует оба свойства |
+
+**Key lemmas (deep):**
+
+- **`order_no_mediated_cycle`** - При единственной посылке strict_order R (иррефлексивность и транзитивность без well_founded) доказывает ~ clos_trans U R x x для любого x за счёт свёртки транзитивного замыкания clos_trans_collapses. _(strict-order, cycle-freedom, 0-axioms)_
+- **`order_does_not_give_anti_regress`** - Предъявляет конкретную контрмодель (Z, Z.lt) с цепью Zdesc n = - Z.of_nat n, доказывая exists V R, strict_order R /\ has_infinite_descent R — невозможность вывести запрет регресса (L4) из одного лишь строгого порядка (L5). _(countermodel, separation, 0-axioms)_
+- **`level_lt_wf`** - Доказывает фундированность well_founded level_lt основного порядка уровней ToS сведением к арифметической мере level_depth через well_founded_lt_compat и лемму ядра level_lt_depth. _(well-founded, levels, 0-axioms)_
+- **`meta_pair_strength_capstone`** - Объединяет в четырёхчленную теорему вывод ацикличности из strict_order, отделимость анти-регресса контрпримером (Z, Z.lt), вывод отсутствия бесконечного спуска из well_founded и фундированность level_lt. _(synthesis, meta-pair, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Точное концептуальное и формальное расщепление ролей L5 (строгий порядок -> отсутствие циклов) и L4 (фундированность -> запрет бесконечного регресса) с разделяющей контрмоделью (Z, <) и инстанциацией на Core.Level.
+> _Caveat:_ Все используемые теоретико-порядковые факты (схлопывание clos_trans для транзитивного отношения, нефундированность Z.lt, фундированность по числовой мере) классически элементарны, что прямо зафиксировано автором в разделе Honest scope.
+
+---
+
+## #2061 - `src/foundation/OrdinalOrders.v` - score 3 (new-framing)
+
+**Diagnosis of ord_lt and Well-Founded Construction and Brouwer Orders on Ord**
+
+- **Topic.** Proves that Ordinal.ord_lt admits only finite numerals on the left (so omega is not ord_lt-below epsilon_0), and constructs two genuinely transfinite well-founded orders on Ord: the structural construction order ord_below (with Fix recursion) and Brouwer’s lub comparison order ole/olt.
+- **Role.** Critical corrective and foundational extension to Ordinal.v and TransfiniteInduction.v providing working transfinite induction and recursion up to and beyond epsilon_0.
+- **Counts.** Qed 40 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Lia, PeanoNat, Wellfounded, Relation_Operators; ToS: foundation.Ordinal, foundation.TransfiniteInduction
+- **E/R/R.** _Elements:_ Ordinal tree notations Ord (OZero, OSucc a, OLim f), finite numerals nat_to_ord n, omega, omega_tower n, and epsilon_0. _Roles:_ ord_below as the immediate/transitive construction-stage role and ole/olt as Brouwer’s least-upper-bound comparison role. _Rules:_ Both ord_below and olt are transitive and well-founded; every construction stage is ole-bounded (ord_below a b -> ole a b); omega < epsilon_0 holds in both. _P4:_ Transfinite induction and recursion operate strictly on finite inductive constructor trees with countable sequence stages f : nat -> Ord, without completed set-theoretic ordinals.
+- **Classical counterpart.** Brouwer ordinal trees (OZero, OSucc, OLim) with structural subtree order vs Brouwer’s inductively defined lub order (ole/olt) in constructive proof theory.
+- **Tags.** foundation, ordinals, brouwer-trees, transfinite-induction, well-founded-recursion, epsilon-0, 0-axioms
+- **Notes.** Фактический счёт: 40 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 45 объявлений Closed under the global context. Раздел A этого файла формально вскрывает скрытое ограничение предшествующих модулей Ordinal.v и TransfiniteInduction.v: отношение ord_lt пропускает слева только конечные нумералы, из-за чего прежняя трансфинитная индукция вдоль ord_lt на предельном шаге ничего не знала о трансфинитных стадиях предела. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (45):**
+
+| name | kind | role |
+|---|---|---|
+| `ord_lt_left_numeral` | Lemma | Диагностическая лемма: левый аргумент отношения Ordinal.ord_lt всегда является конечным нумералом nat_to_ord n |
+| `lim_not_lt` | Theorem | Никакая предельная нотация OLim f не лежит ниже другой нотации по отношению ord_lt |
+| `omega_not_lt_succ_omega` | Corollary | Следствие дефекта ord_lt: omega не меньше OSucc omega относительно ord_lt |
+| `omega_not_lt_epsilon_0` | Corollary | Следствие дефекта ord_lt: omega не меньше epsilon_0 относительно ord_lt |
+| `tower_stage_is_limit` | Lemma | Каждая ступень башни omega_tower n имеет вид предельной нотации OLim g |
+| `tower_stage_not_lt_epsilon_0` | Corollary | Ни одна ступень башни omega_tower n не лежит ниже epsilon_0 относительно ord_lt |
+| `below_omega_iff` | Lemma | Ниже omega по ord_lt лежат в точности конечные нумералы nat_to_ord n |
+| `below_epsilon_0_iff_below_omega` | Theorem | Ниже epsilon_0 по ord_lt лежит в точности то же самое множество конечных нумералов, что и ниже omega |
+| `one_lt_lim_const_one` | Lemma | Демонстрация того, что ord_lt не трактует OLim как точную верхнюю грань: 1 < OLim (fun _ => 1) по ord_lt |
+| `ord_sub` | Inductive | Одношаговое отношение непосредственной стадии построения ординальной нотации (предшественник OSucc и стадия f n у OLim f) |
+| `wf_ord_sub` | Lemma | Фундированность одношагового отношения построения ord_sub по структурной индукции на Ord |
+| `ord_below` | Definition | Строгий порядок построения нотаций как транзитивное замыкание clos_trans Ord ord_sub |
+| `wf_ord_below` | Theorem | Фундированность порядка построения ord_below через теорему wf_clos_trans |
+| `ord_below_trans` | Lemma | Транзитивность порядка построения ord_below |
+| `below_succ` | Lemma | Предшественник a лежит ниже OSucc a в порядке построения ord_below |
+| `stage_below_lim` | Lemma | Каждая стадия f n лежит ниже предела OLim f в порядке построения ord_below |
+| `structural_transfinite_ind` | Theorem | Принцип трансфинитной индукции вдоль фундированного порядка построения ord_below на всём типе Ord |
+| `nat_below_omega` | Lemma | Все конечные нумералы nat_to_ord n лежат ниже omega в порядке построения ord_below |
+| `tower_below_epsilon_0` | Lemma | Все ступени башни omega_tower n лежат ниже epsilon_0 в порядке построения ord_below |
+| `omega_below_epsilon_0` | Lemma | Ординал omega лежит ниже epsilon_0 в порядке построения ord_below |
+| `omega_below_succ_omega` | Lemma | Ординал omega лежит ниже OSucc omega в порядке построения ord_below |
+| `induction_below_epsilon_0` | Theorem | Ограниченный принцип трансфинитной индукции для всех нотаций, лежащих ниже epsilon_0 по ord_below |
+| `tower_induction` | Theorem | Индукция по ступеням показательной башни omega_tower n от базы P omega |
+| `ord_rec` | Definition | Оператор фундированной трансфинитной рекурсии вдоль ord_below на основе стандартного комбинатора Fix |
+| `ord_rec_eq` | Theorem | Уравнение неподвижной точки для трансфинитной рекурсии ord_rec при экстенсиональности шага step |
+| `ole` | Inductive | Индуктивный нестрогий порядок Брауэра на Ord, трактующий OLim f как точную верхнюю грань своих стадий |
+| `olt` | Definition | Строгий порядок Брауэра на ординальных нотациях, определённый как ole (OSucc a) b |
+| `ole_refl` | Lemma | Рефлексивность нестрогого порядка Брауэра ole на всех нотациях Ord |
+| `ole_lim_inv` | Lemma | Лемма обращения для предела слева: из ole (OLim f) c следует ole (f n) c для каждого n |
+| `ole_succ_trans_aux` | Lemma | Вспомогательная лемма переноса монотонности под OSucc для доказательства транзитивности ole |
+| `ole_trans` | Theorem | Транзитивность нестрогого порядка Брауэра ole на всём типе Ord |
+| `acc_olt_down` | Lemma | Замкнутость достижимости Acc olt вниз относительно нестрогого порядка Брауэра ole |
+| `wf_olt` | Theorem | Фундированность строгого порядка Брауэра olt на ординальных нотациях Ord |
+| `brouwer_transfinite_ind` | Theorem | Принцип трансфинитной индукции вдоль строгого порядка Брауэра olt |
+| `olt_succ` | Lemma | Всякая нотация строго меньше своего последователя в порядке Брауэра (olt a (OSucc a)) |
+| `ole_stage_lim` | Lemma | Каждая стадия f n не превосходит предела OLim f в порядке Брауэра ole |
+| `ole_self_succ` | Lemma | Всякая нотация b не превосходит своего последователя OSucc b в порядке Брауэра |
+| `olt_trans` | Lemma | Транзитивность строгого порядка Брауэра olt |
+| `ord_below_ole` | Lemma | Согласованность двух порядков: стадия построения никогда не больше самой нотации (ord_below a b -> ole a b) |
+| `olt_nat_omega` | Lemma | Все конечные нумералы nat_to_ord n строго меньше omega в порядке Брауэра olt |
+| `olt_omega_succ_omega` | Lemma | Ординал omega строго меньше OSucc omega в порядке Брауэра olt |
+| `mul_one_numeral` | Lemma | Вспомогательное тождество ординальной арифметики: умножение единицы слева на конечный нумерал равно ему самому |
+| `add_zero_numeral` | Lemma | Вспомогательное тождество ординальной арифметики: сложение нуля слева с конечным нумералом равно ему самому |
+| `olt_omega_epsilon_0` | Theorem | Строгое неравенство omega < epsilon_0 в порядке Брауэра olt через явный разбор ступеней башни |
+| `olt_differs_from_ord_lt` | Lemma | Отличие порядка Брауэра от ord_lt: ложность неравенства olt 1 (OLim (fun _ => 1)) |
+
+**Key lemmas (deep):**
+
+- **`below_epsilon_0_iff_below_omega`** - Без дополнительных посылок доказывает forall x, ord_lt x epsilon_0 <-> ord_lt x omega на основе леммы ord_lt_left_numeral, строго выявляя вырожденность отношения ord_lt из Ordinal.v на предельных ординалах. _(ordinal-audit, limitation-diagnosis, 0-axioms)_
+- **`ord_rec_eq`** - При условии экстенсиональности функции шага step по доказательствам и аргументам ниже a доказывает уравнение неподвижной точки ord_rec T step a = step a (fun b _ => ord_rec T step b) вдоль фундированного порядка ord_below. _(well-founded-recursion, ordinals, 0-axioms)_
+- **`ole_trans`** - Нетривиальной структурной индукцией по выводу ole a b с применением лемм обращения ole_lim_inv и ole_succ_trans_aux доказывает транзитивность порядка Брауэра ole a b -> ole b c -> ole a c без аксиом. _(brouwer-trees, transitivity, 0-axioms)_
+- **`wf_olt`** - Индукцией по ординальному дереву b : Ord с использованием леммы спуска достижимости acc_olt_down и транзитивности ole_trans доказывает фундированность well_founded olt строгого порядка Брауэра. _(well-founded, transfinite-induction, 0-axioms)_
+- **`olt_omega_epsilon_0`** - Доказывает строгое неравенство olt omega epsilon_0 в порядке Брауэра явным прохождением по индексам ступеней omega^omega, omega^2 и omega*2 с использованием арифметических лемм mul_one_numeral и add_zero_numeral. _(epsilon-0, brouwer-order, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Конструктивная ревизия ординального блока корпуса ToS: формальное доказательство вырожденности старого отношения Ordinal.ord_lt на трансфинитных ступенях и полное 0-аксиомное построение как структурного порядка ord_below с рекурсией Fix, так и порядка Брауэра ole/olt.
+> _Caveat:_ Деревья Брауэра и индуктивный порядок ole/olt хорошо известны в конструктивной теории доказательств (по памяти: Brouwer, Coquand, Hancock); кроме того, оба порядка заданы на интенсиональных деревьях нотаций Ord без факторизации по экстенсиональному равенству пределов.
+
+---
+
+## #2062 - `src/foundation/PerceptionTriad.v` - score 2 (methods)
+
+**Three Constitutive Moments of Perception and Separability of Attention**
+
+- **Topic.** Defines the three exhaustive moments of perception (Potency, Actuality, Medium), models a perceptual act as a 4-field record whose validity depends iff all three moments hold, and proves invariance under changes of the fourth field (aim/attention, including aim = 0).
+- **Role.** Self-contained foundation formalization of Metaphysics §IX/§XII paired with KnowledgeWillStatus and KnowledgeMentalField.
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia
+- **E/R/R.** _Elements:_ Three constitutive moments (Potency, Actuality, Medium) and perceptual act records PerceptAct (potency, acting, medium, aim). _Roles:_ Consciousness as graded potency (nat), Intellect/Reason as actuality (bool), Mental as medium (bool), and Will/attention as independent aim (nat). _Rules:_ Perception occurs iff potency > 0, acting = true, and medium = true; removing any moment abolishes perception; aim is logically posterior to constitution. _P4:_ Gradual scales (potency, aim) are discrete natural numbers with minimum active potency = 1 and zero-aim samadhi witness.
+- **Classical counterpart.** Aristotelian potency/act/medium triad of sensation (De Anima II) combined with Advaita/Yogic witness-samadhi separation of bare awareness from directed attention.
+- **Tags.** foundation, metaphysics, perception, attention, samadhi, record-model, 0-axioms
+- **Notes.** Фактический счёт: 15 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 22 объявлений Closed under the global context. Теоремы samadhi_perception_without_aim и perception_independent_of_aim звучат как содержательные феноменологические результаты о самадхи, однако формально следуют напрямую из того, что поле aim опущено в формуле Definition perceives. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (22):**
+
+| name | kind | role |
+|---|---|---|
+| `Moment` | Inductive | Индуктивный тип трёх конституирующих моментов восприятия: Потенция (Potency), Актуализация (Actuality) и Среда (Medium) |
+| `all_moments` | Definition | Полный список трёх конституирующих моментов [Potency; Actuality; Medium] |
+| `moments_exhaustive` | Theorem | Исчерпываемость перечисления: всякий момент m : Moment принадлежит списку all_moments |
+| `moments_count_three` | Theorem | Длина списка конституирующих моментов восприятия равна ровно трём |
+| `moments_nodup` | Theorem | Отсутствие повторений в списке трёх моментов all_moments (NoDup all_moments) |
+| `PerceptAct` | Record | Запись акта восприятия из четырёх полей: потенции (nat), акта (bool), среды (bool) и направленности внимания aim (nat) |
+| `perceives` | Definition | Пропозициональный предикат свершения восприятия: potency a > 0 /\ acting a = true /\ medium a = true (без участия aim) |
+| `moment_present` | Definition | Предикат присутствия выбранного момента m : Moment в записи акта восприятия PerceptAct |
+| `perceives_iff_all_moments` | Theorem | Эквивалентность свершения восприятия perceives a и присутствия всех трёх моментов moment_present a m |
+| `act_requires_potency` | Theorem | Необходимость потенции: свершение восприятия влечёт potency a > 0 |
+| `perception_requires_act` | Theorem | Необходимость актуализации: свершение восприятия влечёт acting a = true |
+| `perception_requires_medium` | Theorem | Необходимость среды: свершение восприятия влечёт medium a = true |
+| `no_potency_no_perception` | Theorem | При нулевой потенции (potency a = 0) восприятие невозможно (~ perceives a) |
+| `no_act_no_perception` | Theorem | При отсутствии актуализации (acting a = false) восприятие невозможно (~ perceives a) |
+| `no_medium_no_perception` | Theorem | При отсутствии среды (medium a = false) восприятие невозможно (~ perceives a) |
+| `set_aim` | Definition | Операция перенастройки уровня направленности внимания aim при неизменных трёх конституирующих полях |
+| `perception_independent_of_aim` | Theorem | Инвариантность восприятия относительно перенастройки внимания: perceives a <-> perceives (set_aim a n) |
+| `samadhi_perception_without_aim` | Theorem | Существование акта восприятия с нулевой направленностью внимания (perceives a /\ aim a = 0, модель самадхи) |
+| `samadhi_minimum` | Theorem | Существование акта восприятия на минимальной ненулевой ступени потенции сознания potency a = 1 |
+| `focused` | Definition | Предикат сфокусированного восприятия как конъюнкция perceives a и положительной направленности aim a > 0 |
+| `focus_presupposes_perception` | Theorem | Логическое предшествование восприятия фокусу: сфокусированность focused a влечёт базовое восприятие perceives a |
+| `unfocused_perception_exists` | Theorem | Существование несфокусированного восприятия (perceives a /\ ~ focused a), подтверждающее добавочный характер фокуса |
+
+**Key lemmas (deep):**
+
+- **`perceives_iff_all_moments`** - Для любой записи a : PerceptAct доказывает эквивалентность perceives a <-> (forall m : Moment, moment_present a m) разбором трёх конструкторов типа Moment. _(perception, triad, 0-axioms)_
+- **`perception_independent_of_aim`** - Для любого акта a : PerceptAct и значения n : nat доказывает perceives a <-> perceives (set_aim a n), так как предикат perceives зависит только от полей potency, acting и medium. _(attention-independence, record-invariance, 0-axioms)_
+- **`unfocused_perception_exists`** - Предъявляет конкретный экземпляр {\| potency := 1; acting := true; medium := true; aim := 0 \|}, доказывая совместимость свершённого восприятия perceives a с отсутствием фокуса ~ focused a. _(samadhi, witness-construction, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Чистая запись-модель (Record PerceptAct), отделяющая три конституирующих условия акта восприятия от четвёртой ортогональной координаты направленности внимания (aim).
+> _Caveat:_ Независимость восприятия от внимания (perception_independent_of_aim, samadhi_perception_without_aim) заложена напрямую в определение предиката perceives, не упоминающего поле aim, поэтому все доказательства сводятся к элементарным проекциям и конечным разборам.
+
+---
+
+## #2063 - `src/foundation/PrinciplesFromLawsDerived.v` - score 3 (new-framing)
+
+**Deriving P1 from L1+L5 Premises, Stratified Russell Comprehension, and Core Audit**
+
+- **Topic.** Derives no-self-membership (P1) from explicit L1 and L5 hypotheses with independence countermodels, formalizes harmless lower-level Russell comprehension, and audits Core/Judgments/FormationRules definitions (showing Criterion level labels are free, intensional equality is Leibniz equality, and HasType ignores the system).
+- **Role.** Methodological audit module for Mathematics volume Chapter I.4 inspecting Distinction, ERRFromDistinction, TheoryOfSystems_Core_ERR, Judgments, and FormationRules.
+- **Counts.** Qed 28 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List; ToS: foundation.Distinction, foundation.DistinctionCoDefinition, foundation.ERRFromDistinction, TheoryOfSystems_Core_ERR, Judgments, FormationRules
+- **E/R/R.** _Elements:_ Abstract systems and levels with membership mem, Core Criterion and System records, Distinction records, and typing contexts. _Roles:_ L1 (unique level per system) and L5 (irreflexive level-lowering organization) as explicit deductive premises; Distinguished vs Background as distinct positions. _Rules:_ L1 + L5 entail ~ mem x x (neither suffices alone); global Russell collectors fail while lower-level collectors succeed; Distinction forces 2 distinct elements and >= 2 positions. _P4:_ Separates genuinely forced finite consequences (P1 from L1+L5, cardinality 2 of a distinction) from modeling choices baked into Coq record definitions (P2, P3, HasType).
+- **Classical counterpart.** Axiomatic independence via finite countermodels, Russell’s paradox vs stratified Ramified/Zermelo comprehension, and meta-audit of type-theoretic judgments.
+- **Tags.** foundation, meta-audit, russell-paradox, distinction, independence-proofs, typing-judgments, classic
+- **Notes.** Фактический счёт: 28 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 33 объявлений 32 Closed under the global context; опираются на аксиомы (1): complete_foundation_with_sides. Ценнейший самокритический файл для аудита корпуса: он сам формально доказывает сверхобещания ранних модулей — константность err_role_count в ERRFromDistinction.v, свободу метки уровня в Core.Criterion, фиктивность зависимости HasType от системы S в Judgments.v и тавтологичность p1_check / l4_role_principle / wf4_check в FormationRules.v. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (33):**
+
+| name | kind | role |
+|---|---|---|
+| `L1_determinate_level` | Definition | Формулировка L1 как посылки: каждая система находится не более чем на одном уровне (функциональность at_level) |
+| `L5_irreflexive` | Definition | Первая посылка L5: отношение порядка уровней lt иррефлексивно |
+| `L5_organized_below` | Definition | Вторая посылка L5: отношение организации mem всегда связывает систему меньшего уровня с организатором большего уровня |
+| `P1_from_L1_and_L5` | Theorem | Дедуктивный вывод запрета самопринадлежности (~ mem x x) из явных посылок L1_determinate_level, L5_irreflexive и L5_organized_below |
+| `P1_needs_L1` | Theorem | Контрмодель независимости L1: при выполнении обеих посылок L5 без однозначности уровня возможна самопринадлежность mem x x |
+| `P1_needs_L5` | Theorem | Контрмодель независимости иррефлексивности L5: при выполнении L1 и L5_organized_below с рефлексивным lt возможна mem x x |
+| `no_self_membership_Level` | Corollary | Следствие для Core.Level: любое понижающее уровень отношение членства (lev x << lev y) исключает самопринадлежность |
+| `russell_condition_holds_everywhere` | Theorem | При понижающем уровень членстве условие Рассела (~ mem x x) истинно для каждого объекта универсума |
+| `no_russell_collector` | Theorem | Несуществование глобального коллектора Рассела по всему универсуму при понижающем уровень членстве |
+| `levelled_collector_is_harmless` | Theorem | Безопасность стратифицированного коллектора Рассела по нижним уровням: он не содержит себя и содержит все объекты уровней ниже своего |
+| `level_label_is_free` | Theorem | Диагностика Core.Criterion: метка уровня свидетеля crit_level_witness l << L никак не ограничивает носитель D и предикат p |
+| `LevelledCriterion` | Record | Усиленная запись критерия уровня L, требующая, чтобы всякий удовлетворяющий предикату объект имел уровень строго ниже L |
+| `criterion_excludes_own_level` | Theorem | Объект уровня L никогда не удовлетворяет критерию LevelledCriterion того же уровня L |
+| `levelled_membership_no_self` | Theorem | Исключение самоприменимости «система s удовлетворяет собственному критерию crit s» для LevelledCriterion |
+| `levelled_membership_lowers` | Theorem | Членство, заданное семейством LevelledCriterion, строго понижает уровень (lev x << lev s) |
+| `intensional_iff_eq` | Theorem | Диагностика P3: предикат systems_intensionally_equal эквивалентен обычному равенству записей S1 = S2 |
+| `same_criterion_not_enough` | Theorem | Контрпример на уровне L2: совпадения поля sys_criterion недостаточно для интенсионального равенства систем |
+| `elements_nodup` | Theorem | Список сторон различения err_elements D не содержит повторов благодаря обеим аксиомам записи Distinction |
+| `two_distinct_elements` | Theorem | Всякое различение D порождает список err_elements D длины 2 без дубликатов |
+| `two_positions_needed` | Theorem | Любая разметка положительной и отрицательной сторон различения позициями типа I назначает им различные индексы i <> j |
+| `one_position_insufficient` | Corollary | Одноэлементного множества позиций unit недостаточно для разметки обеих сторон различения D |
+| `side_of` | Definition | Двухпозиционная булева разметка сторон различения (true -> positive D, false -> negative D) |
+| `side_of_injective` | Theorem | Инъективность булевой разметки side_of D: двух позиций достаточно и они не склеиваются |
+| `without_exclusive_sides_may_coincide` | Theorem | Независимость правила исключительности: при одной лишь исчерпываемости (P \/ N) стороны могут совпадать (True = True) |
+| `without_exhaustive_sides_may_coincide` | Theorem | Независимость правила исчерпываемости: при одной лишь несовместности ~(P /\ N) стороны могут совпадать (False = False) |
+| `err_role_count_constant` | Lemma | Диагностическая лемма: счётчик err_role_count из ERRFromDistinction является константой и не зависит от различения D |
+| `foundation_core_closed` | Theorem | Безаксиомное ядро фундаментальной сводки: законы различения, различие двух его сторон и иррефлексивность уровней |
+| `complete_foundation_with_sides` | Theorem | Полная сводка с построением различения для каждого высказывания P (опирается на Classical_Prop.classic) |
+| `HasType_iff_ctx` | Theorem | Диагностика Judgments.HasType: типизируемость системы S в контексте G равносильна одной лишь корректности контекста ctx_well_formed G |
+| `HasType_any_system` | Corollary | Следствие независимости HasType от системы: из HasType L G S следует HasType L G T для любой системы T того же уровня |
+| `p1_check_without_premise` | Theorem | Диагностика FormationRules.p1_check: заключение crit_level_witness << L верно для любой системы без всяких посылок |
+| `l4_role_principle_is_p1_check` | Theorem | Диагностика FormationRules: заключения l4_role_principle и p1_check совпадают по определению P2_valid |
+| `wf4_check_is_identity` | Theorem | Диагностика FormationRules.wf4_check: определение HasType текстуально совпадает с конъюнкцией своих посылок |
+
+**Key lemmas (deep):**
+
+- **`P1_from_L1_and_L5`** - При трёх явных посылках L1_determinate_level (единственность уровня системы), L5_irreflexive (~ lt l l) и L5_organized_below (организуемое лежит строго ниже организатора) доказывает forall x, ~ mem x x; необходимость L1 и L5 подтверждается контрмоделями P1_needs_L1 и P1_needs_L5. _(P1, independence-countermodels, 0-axioms)_
+- **`levelled_collector_is_harmless`** - При гипотезе mem_lowers (mem x y -> lev x << lev y) и условии локальной аксиомы выделения Рассела ниже уровня lev r доказывает ~ mem r r /\ (forall x, lev x << lev r -> mem x r), разрешая парадокс Рассела стратификацией. _(russell-paradox, stratification, 0-axioms)_
+- **`HasType_iff_ctx`** - Для любых L : Level, G : Context и S : System L доказывает эквивалентность HasType L G S <-> ctx_well_formed G, выявляя, что второй конъюнкт HasType автоматически выполнен по полю записи crit_level_valid и не зависит от S. _(meta-audit, typing-judgment, 0-axioms)_
+- **`foundation_core_closed`** - Безаксиомно объединяет несовместность и исчерпываемость сторон любого данного различения D, неравенство positive D <> negative D со списком длины 2 без повторов и иррефлексивность ~ (l << l), отделяя конструктивное ядро от классического конъюнкта. _(distinction, constructive-core, 0-axioms)_
+- **`complete_foundation_with_sides`** - Добавляет к foundation_core_closed универсальное порождение различения forall P : Prop, exists D : Distinction, positive D = P через distinction_of P, что вносит единственную в файле зависимость от аксиомы Classical_Prop.classic. _(distinction, foundation-synthesis, classic)_
+
+**Uniqueness - score 3 (new-framing).** Критическая мета-ревизия ранних базовых модулей корпуса ToS: строгий вывод P1 из явных посылок L1+L5 с конечными контрмоделями независимости, стратификация коллектора Рассела и формальное вскрытие вырожденных определений в Criterion, ERRFromDistinction, Judgments и FormationRules.
+> _Caveat:_ 27 из 28 теорем полностью замкнуты (0 аксиом), однако теорема complete_foundation_with_sides опирается на классическую аксиому Classical_Prop.classic (через distinction_of P в первом конъюнкте); её конструктивный аналог выделен рядом как foundation_core_closed.
+
+---
+
+## #2064 - `src/foundation/ReflectionRecursion.v` - score 2 (methods)
+
+**Reflection as Pipeline Instantiation on Self-Growing Finite Mental Traces**
+
+- **Topic.** Models experience as a closed finite trace versus an open object source, shows that reflecting appends a new step outside the analyzed slice (precluding full self-view), defines reflection as instantiation of the 5-stage reasoning pipeline on Trace, and proves defect inheritance up a reasoning ladder.
+- **Role.** Self-contained foundation module formalizing Domain 6 (Reflection) and Domain 5 verdict/ladder checks without external ToS imports.
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Bool, Arith, Lia
+- **E/R/R.** _Elements:_ Step records (nat), finite experience traces (list Step), open sources (nat -> Step), canonical prefixes field n = seq 0 n, and 5-stage pipelines. _Roles:_ Open source vs closed trace, current observing step positioned strictly above slice field n, passive signal watcher, and two-gate conclusion verdict. _Rules:_ Filtering a trace yields no new units; reflection appends step n to field n so ~ In n (field n); conclusion requires both grounds and strength; any rung defect invalidates higher rungs. _P4:_ Every observation acts on a finite prefix seq 0 n; thinking remains an open-ended step-by-step extension rather than a completed totality.
+- **Classical counterpart.** Reflective tower / meta-reasoning over finite execution traces (partial self-observation via strict prefix extension) and Kleene-like abstention gates.
+- **Tags.** foundation, reflection, reasoning-pipeline, finite-traces, self-observation, 0-axioms
+- **Notes.** Фактический счёт: 23 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 39 объявлений Closed under the global context. Теоремы reflection_no_seventh и reflection_is_instantiation заявляют нетривиальный тезис «рефлексия — не седьмая операция, а инстанциация конвейера рассуждения», но в Coq доказываются через reflexivity, так как reflection_stages := reasoning_stages и reflection_run := run Trace по определению. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (39):**
+
+| name | kind | role |
+|---|---|---|
+| `Step` | Definition | Тип элементарной записи шага в ментальном поле, представленный натуральным числом nat |
+| `Trace` | Definition | Тип фиксированного конечного следа опыта как списка записей list Step |
+| `Source` | Definition | Тип открытого объектного источника данных как функции nat -> Step |
+| `collect` | Definition | Сбор первых k единиц из открытого источника Source посредством map src (seq 0 k) |
+| `source_query_open` | Theorem | Открытость запроса к объекту: n-я единица src n всегда присутствует в префиксе collect src (S n) |
+| `trace_query_closed` | Theorem | Замкнутость конечного следа опыта: за пределами длины length t обращение nth_error возвращает None |
+| `analysis_no_new_units` | Theorem | Фильтрация фиксированного следа filter p t не увеличивает числа собранных записей |
+| `reflect_act` | Definition | Акт рефлексии над мышлением, дописывающий собственный шаг s в конец следа t ++ [s] |
+| `reflect_act_grows` | Theorem | Акт рефлексии увеличивает длину следа ровно на единицу |
+| `reflect_act_nonempty` | Theorem | После любого акта рефлексии результирующий след непуст |
+| `subject_self_generated` | Theorem | Порождённый рефлексией шаг s входит в обновлённый след reflect_act t s как предмет следующего наблюдения |
+| `field` | Definition | Канонический срез ментального поля после n шагов, заданный списком seq 0 n |
+| `field_length` | Lemma | Длина канонического среза field n равна ровно n |
+| `field_growth_is_reflection` | Theorem | Переход к следующему срезу field (S n) совпадает с актом рефлексии reflect_act (field n) n |
+| `current_not_in_slice` | Theorem | Текущий наблюдающий шаг n не принадлежит анализируемому им срезу field n (~ In n (field n)) |
+| `slice_part_of_whole` | Theorem | Анализируемый срез field n вложен как подмножество элементов в расширенное поле field (S n) |
+| `whole_strictly_more` | Theorem | Строгое возрастание длины поля при переходе от среза field n к целому field (S n) |
+| `no_full_self_view` | Theorem | Невозможность полного самообзора: расширенное поле field (S n) не помещается обратно в срез field n |
+| `Stage` | Inductive | Пятиэлементный индуктивный тип стадий рассуждения D1..D5 |
+| `reasoning_stages` | Definition | Канонический список пяти стадий рассуждения [D1; D2; D3; D4; D5] |
+| `reflection_stages` | Definition | Список стадий рефлексии, определённый тождественно списку reasoning_stages |
+| `reflection_no_seventh` | Theorem | Отсутствие особой седьмой операции: список стадий рефлексии совпадает со стадиями рассуждения по определению |
+| `stage_count_five` | Theorem | Число стадий рефлексии равно пяти |
+| `run` | Definition | Полиморфная композиция пяти последовательных стадий обработки d5 (d4 (d3 (d2 (d1 a)))) |
+| `reflection_run` | Definition | Конвейер рефлексии как специализация общего конвейера run на входном типе следа Trace |
+| `reflection_is_instantiation` | Theorem | Поточечное совпадение запуска рефлексии reflection_run с общим конвейером run на типе Trace |
+| `passive` | Definition | Пассивный режим наблюдения за следом: возвращает пару из неизменённого следа t и сигнала existsb p t |
+| `passive_no_mutation` | Theorem | Пассивный режим наблюдения не изменяет сам след (fst (passive p t) = t) |
+| `trigger_sound` | Theorem | Корректность триггера пассивного режима: сигнал срабатывает тогда и только тогда, когда в следе есть шаг с p s = true |
+| `Reaction` | Inductive | Двухэлементный тип реакции на срабатывание триггера: стандартный ход (RStandard) или пауза (RPause) |
+| `reaction_choice_total` | Theorem | Полнота дихотомии реакции на триггер: RStandard либо RPause |
+| `Outcome` | Inductive | Исход попытки вывода на пятой стадии: заключение (OConclude) или воздержание от суждения (OAbstain) |
+| `verdict` | Definition | Функция вердикта по двум булевым проверкам: достаточности оснований grounds и достаточности силы strength |
+| `conclude_needs_both` | Theorem | Вынесение заключения OConclude равносильно одновременной истинности оснований и силы (g = true /\ s = true) |
+| `abstain_iff_missing` | Theorem | Воздержание OAbstain наступает тогда и только тогда, когда отсутствует хотя бы одно из двух условий |
+| `ladder_sound` | Fixpoint | Рекурсивный булев предикат доброкачественности лестницы выводов до ступени n (отсутствие дефектов на 0..n) |
+| `defect_inherits` | Theorem | Наследование дефекта вверх: дефект на любой ступени m <= n делает недоброкачественной всю лестницу до n |
+| `sound_no_defect` | Theorem | Обратное свойство: доброкачественная до ступени n лестница не содержит дефектов ни на одной ступени m <= n |
+| `reflection_canon` | Theorem | Итоговая четырёхчленная сводка: совпадение стадий, неполнота самообзора, рост поля через акт рефлексии и неизменность следа в пассивном режиме |
+
+**Key lemmas (deep):**
+
+- **`no_full_self_view`** - Для любого шага n : nat доказывает ~ incl (field (S n)) (field n) сведением к лемме current_not_in_slice (~ In n (seq 0 n)), формализуя невозможность включить текущий акт рефлексии в наблюдаемый им конечный срез. _(self-reference, finite-slice, 0-axioms)_
+- **`trigger_sound`** - Для любого булева предиката сигнала p : Step -> bool и конечного следа t : Trace доказывает эквивалентность snd (passive p t) = true <-> exists s, In s t /\ p s = true через стандартную лемму existsb_exists. _(passive-watch, trace-search, 0-axioms)_
+- **`defect_inherits`** - Индукцией по высоте лестницы n : nat при условиях m <= n и d m = true доказывает ladder_sound d n = false, устанавливая монотонное распространение дефекта с любой нижней ступени на все надстроенные выводы. _(soundness-ladder, defect-propagation, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Наглядная списочно-конвейерная модель рефлексии над конечными следами seq 0 n, объединяющая анти-самообзор текущего шага, пассивный триггер и наследование дефектов в лестнице выводов.
+> _Caveat:_ Теоремы о тождестве механизмов рефлексии и рассуждения (reflection_no_seventh, reflection_is_instantiation) доказываются по reflexivity за счёт прямого определения-псевдонима, а свойства отсутствия полного самообзора сводятся к арифметике интервала 0..n-1 в seq 0 n.
+
+---
+
+## #2065 - `src/foundation/StatusMechanism.v` - score 2 (methods)
+
+**Streaming Running-Maximum Status Automaton and Process Non-Completion**
+
+- **Topic.** Formalizes the Chapter I.6 status mechanism as a one-pass automaton tracking the first position attaining the running maximum and all subsequent ties, proves its full 5-part inductive invariant and role uniqueness, computes a 9-stage example, and proves no finite list exhausts a GenProcess.
+- **Role.** Audit formalization for Mathematics volume Chapter I.6 building on ProcessP4Synthesis.
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, PeanoNat; ToS: foundation.ProcessP4Synthesis
+- **E/R/R.** _Elements:_ Observed process values p k : nat, automaton stage records StatusState (max position, max value, tie list), and GenProcess prefixes. _Roles:_ Transient stage-dependent position roles: RoleMaximum (first holder of current max), RoleRepeatMaximum (subsequent ties), and RoleBaseOnly. _Rules:_ Strict excess transfers RoleMaximum and clears repeats; equality appends to repeats; lesser values leave state unchanged; step 0 is None. _P4:_ Each stage depends only on finite past observations without requiring a completed sequence; every finite list is exceeded by a longer GenProcess prefix.
+- **Classical counterpart.** Online streaming argmax / running-maximum finite-state machine with tie tracking, paired with potential-infinity prefix non-exhaustion.
+- **Tags.** foundation, automaton, running-maximum, status-roles, potential-infinity, P4, 0-axioms
+- **Notes.** Фактический счёт: 20 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 27 объявлений Closed under the global context. Почти половина счётчика Qed (9 из 20: example_stage_0..8) приходится на пошаговую табуляцию учебного примера [1; 3; 2; 5; 4; 5; 7; 7] по reflexivity, однако ядро файла содержит полноценное индуктивное доказательство инварианта status_run_inv. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (27):**
+
+| name | kind | role |
+|---|---|---|
+| `StatusState` | Record | Запись состояния этапа автомата: позиция первого максимума st_max_pos, его значение st_max_val и список позиций повторов st_repeats |
+| `status_step` | Definition | Функция одного шага автомата статусов: передача максимума со сбросом повторов при строгом превышении и накопление повторов при равенстве |
+| `status_run` | Fixpoint | Рекурсивный запуск автомата статусов на первых n элементах процесса p : nat -> nat (None на нулевом шаге) |
+| `status_step_some` | Lemma | Всякий шаг status_step переводит любое входное состояние в определённое состояние Some st |
+| `status_run_none_iff` | Theorem | Система не развёрнута (status_run p n = None) тогда и только тогда, когда число пройденных шагов n = 0 |
+| `status_inv` | Definition | Полный пятичленный инвариант этапа n: границы носителя, равенство значения, мажорирование всех прошлых, первенство позиции и точность списка повторов |
+| `status_run_inv` | Theorem | Основная теорема корректности автомата: всякое достижимое состояние status_run p n = Some st удовлетворяет инварианту status_inv |
+| `status_max_is_maximum` | Corollary | Следствие инварианта: st_max_val является наибольшим среди первых n значений и первым достигается на позиции st_max_pos |
+| `status_repeats_exact` | Corollary | Следствие инварианта: список st_repeats содержит в точности позиции j > st_max_pos до n с тем же максимальным значением |
+| `status_reset_on_new_max` | Theorem | При строгом превышении текущего максимума статус переходит к новой позиции S n, а список повторов сбрасывается в [] |
+| `status_holder_changes_only_on_strict_excess` | Theorem | Смена позиции носителя максимума между шагами n и S n возможна только при строгом превышении st_max_val st < p n |
+| `StatusRole` | Inductive | Индуктивный тип ролевого статуса позиции на этапе: RoleMaximum, RoleRepeatMaximum и RoleBaseOnly |
+| `status_of` | Definition | Функция вычисления ролевого статуса произвольной позиции j в состоянии этапа st |
+| `status_maximum_unique` | Theorem | Единственность носителя статуса максимума: status_of st j = RoleMaximum равносильно j = st_max_pos st |
+| `chapter_example` | Definition | Конкретная последовательность из главы I.6 [1; 3; 2; 5; 4; 5; 7; 7], продолженная нулями |
+| `example_stage_0` | Lemma | Вычислительная проверка шага 0 примера главы: неразвёрнутое состояние None |
+| `example_stage_1` | Lemma | Вычислительная проверка шага 1 примера главы: максимум 1 на позиции 1 без повторов |
+| `example_stage_2` | Lemma | Вычислительная проверка шага 2 примера главы: смена максимума на 3 в позиции 2 |
+| `example_stage_3` | Lemma | Вычислительная проверка шага 3 примера главы: сохранение состояния (2, 3, []) на меньшем элементе 2 |
+| `example_stage_4` | Lemma | Вычислительная проверка шага 4 примера главы: смена максимума на 5 в позиции 4 |
+| `example_stage_5` | Lemma | Вычислительная проверка шага 5 примера главы: сохранение состояния (4, 5, []) на меньшем элементе 4 |
+| `example_stage_6` | Lemma | Вычислительная проверка шага 6 примера главы: фиксация повторного максимума 5 в списке [6] |
+| `example_stage_7` | Lemma | Вычислительная проверка шага 7 примера главы: смена максимума на 7 в позиции 7 со сбросом повторов |
+| `example_stage_8` | Lemma | Вычислительная проверка шага 8 примера главы: фиксация повторного максимума 7 в списке [8] |
+| `example_sixth_gains_and_loses` | Lemma | Демонстрация преходящего характера роли: шестая позиция имеет RoleRepeatMaximum на шаге 6 и теряет его до RoleBaseOnly на шаге 7 |
+| `gen_process_stage_extends` | Theorem | Каждый следующий префикс обобщённого процесса gp_prefix p (S n) расширяет предыдущий одним наблюдением gp_observe p n |
+| `gen_process_never_completed` | Theorem | Незавершаемость процесса: для любого конечного списка l существует этап n с более длинным префиксом gp_prefix p n |
+
+**Key lemmas (deep):**
+
+- **`status_run_inv`** - Полной индукцией по числу шагов n с разбором трёх ветвей автомата (строгое превышение, равенство и меньшее значение) доказывает пятичленный инвариант status_inv p n st для любого запуска status_run p n = Some st. _(automaton-invariant, running-maximum, 0-axioms)_
+- **`status_holder_changes_only_on_strict_excess`** - При посылках status_run p n = Some st, status_run p (S n) = Some st' и смене позиции st_max_pos st' <> st_max_pos st доказывает строгое неравенство st_max_val st < p n. _(state-transition, role-transfer, 0-axioms)_
+- **`status_maximum_unique`** - Для любого состояния st : StatusState и позиции j : nat доказывает эквивалентность status_of st j = RoleMaximum <-> j = st_max_pos st, гарантируя единственность держателя главной роли на каждом этапе. _(uniqueness, status-role, 0-axioms)_
+- **`gen_process_never_completed`** - Для любого типа A, обобщённого процесса p : GenProcess A и конечного списка l : list A предъявляет этап n = S (length l), на котором length l < length (gp_prefix p n) по лемме gp_prefix_length. _(P4, potential-infinity, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Полная верификация потокового конечного автомата ролевых статусов максимума и повторных максимумов с пятичленным индуктивным инвариантом в сочетании с леммой о неисчерпаемости GenProcess конечными списками.
+> _Caveat:_ Девять из двадцати доказанных утверждений (example_stage_0..example_stage_8) являются вычислительными проверками по reflexivity на конкретном списке из восьми чисел, а носитель значений зафиксирован как nat вместо произвольного разрешимого линейного порядка.
+
+---
+
+## #2066 - `src/foundation/StructuralPath.v` - score 2 (methods)
+
+**First Position, Role Candidate Resolution, and Gate-Weight Selection Audit**
+
+- **Topic.** Proves constructive existence and uniqueness of the first occupied position in any non-empty StructuredSystem (comparing normalized 1-based initial segments against sparse assignments), diagnoses default-value misses in L5_resolve/resolve_role while introducing default-free resolve_role_opt and threshold-based measured roles, and establishes exact gate-admission and lexicographic max-weight specifications for ERRProcess.process_entity and StatusFromERR.find_primary.
+- **Role.** Audit and specification bridge across TheoryOfSystems_Core_ERR, Roles, L5Resolution, ERRProcess, and StatusFromERR that closes edge-case gaps (default misses, zero-domain zero-weight candidates, and redundant uniqueness premises) without axioms.
+- **Counts.** Qed 43 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool; ToS: TheoryOfSystems_Core_ERR, Roles, L5Resolution; ToS.foundation: ERRProcess, StatusFromERR
+- **E/R/R.** _Elements:_ Positions (Position := nat) with optional element assignments in a StructuredSystem L, plus ERREntity records carrying gate signals, domain/score triples, weights, and legacy indices. _Roles:_ First occupied position, 1-based position number (pos_number), role candidates passing a boolean or numeric-threshold check, gate-admitted Candidate entities, and the PrimaryMax entity. _Rules:_ Constructive least-position search on occupied indices, L5 minimum-position resolution (with explicit default precondition or option-valued l5_resolve_gen), gate-determined Candidate/Invalid status, and lexicographic max-weight / min-legacy-index selection in find_primary. _P4:_ Strictly finite/discrete constructive treatment over finite lists and nat indices; explicitly notes in header diagnostics that Position := nat is technical rather than derived and that positional resolution (Roles.v) and weight selection (StatusFromERR.v) remain two separate mechanisms.
+- **Classical counterpart.** Well-ordering principle (least element search) on natural numbers, list minimum/argmax specifications with lexicographic tie-breaking, and partial vs default-valued selection functions; here cast as an audit of L5 positional role resolution and E/R/R gate-and-weight entity selection.
+- **Tags.** foundation, structured-system, L5-resolution, ERRProcess, StatusFromERR, specification-audit, 0-axioms
+- **Notes.** Фактический счёт: 43 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 52 объявлений Closed under the global context. Образцовая внутренняя гигиена в самом исходнике: раздел P4 diagnostic в шапке явно перечисляет, что именно НЕ доказано (Position := nat не выводится из первых принципов, process_entity не принимает роль, HistoricalMax нигде не назначается), а теоремы сопровождаются точными контрпримерами на отбрасывание посылок. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (52):**
+
+| name | kind | role |
+|---|---|---|
+| `empty_ss` | Definition | Пустая структурированная система уровня L2 с всюду пустым назначением fun _ => None |
+| `empty_ss_no_position` | Lemma | Отсутствие занятых позиций в пустой структурированной системе empty_ss |
+| `sparse_ss` | Definition | Разреженная структурированная система уровня L2 с единственным элементом 7 в позиции 5 |
+| `sparse_ss_only_5` | Lemma | Критерий занятости позиции в sparse_ss: позиция p занята тогда и только тогда, когда p = 5 |
+| `one_position_one_element` | Lemma | Функциональная однозначность назначения ss_assignment: в одной позиции находится не более одного элемента |
+| `nonempty_structured` | Definition | Предикат непустоты структурированной системы (существование хотя бы одной занятой позиции) |
+| `first_occupied_position` | Definition | Предикат первой (наименьшей относительно <=) занятой позиции структурированной системы |
+| `position_occupied_dec` | Lemma | Конструктивная разрешимость (sumbool) занятости произвольной позиции p в системе S |
+| `first_occupied_search` | Lemma | Ограниченный индуктивный поиск до n: либо все позиции меньше n свободны, либо найдена первая занятая позиция |
+| `nonempty_has_first_position` | Theorem | Конструктивное существование первой занятой позиции в любой непустой структурированной системе |
+| `first_occupied_position_unique` | Theorem | Единственность первой занятой позиции структурированной системы по антисимметрии порядка на nat |
+| `empty_has_no_first` | Theorem | Отсутствие первой занятой позиции в пустой системе empty_ss |
+| `first_position_iff_nonempty` | Theorem | Эквивалентность непустоты структурированной системы и существования в ней первой занятой позиции |
+| `normalized` | Definition | Предикат нормализованности системы, при котором занятые позиции образуют замкнутый вниз начальный отрезок |
+| `pos_number` | Definition | Порядковый номер позиции при счёте с единицы (pos_number p := S p) |
+| `normalized_first_is_zero` | Theorem | Равенство нулю индекса первой занятой позиции в любой нормализованной непустой системе |
+| `normalized_first_number_one` | Theorem | Равенство единице порядкового номера первой занятой позиции в нормализованной непустой системе |
+| `sparse_first_is_5` | Lemma | Пример ненормализованной системы sparse_ss, где первая занятая позиция 5 имеет порядковый номер 6 |
+| `sparse_not_normalized` | Lemma | Опровержение нормализованности для разреженной системы sparse_ss |
+| `pos_number_examples` | Lemma | Вычислительная проверка номеров первых двух позиций (pos_number 0 = 1 и pos_number 1 = 2) |
+| `pos_number_positive` | Lemma | Положительность порядкового номера любой позиции (1 <= pos_number p) |
+| `pos_number_onto_positive` | Lemma | Сюръективность нумерации pos_number на множество натуральных чисел n >= 1 |
+| `pos_number_injective` | Lemma | Инъективность отображения нумерации позиций pos_number |
+| `position_ind` | Definition | Принцип индукции по типу позиций Position, отождествлённый со стандартным nat_ind |
+| `number_ind_from_one` | Lemma | Принцип математической индукции с базой 1 для положительных номеров позиций n >= 1 |
+| `L5_resolve_may_miss` | Lemma | Контрпример промаха L5_resolve [5; 7] 0 = 0, когда значение по умолчанию меньше всех кандидатов |
+| `resolve_role_may_miss` | Lemma | Контрпример промаха resolve_role на sparse_ss при default = 0 мимо единственного кандидата 5 |
+| `L5_resolve_in_or_default` | Lemma | Дихотомия результата L5_resolve cs d: принадлежность списку кандидатов cs либо равенство d |
+| `L5_resolve_in` | Lemma | Принадлежность L5_resolve cs d списку cs при наличии в cs кандидата p <= d |
+| `resolve_role_first_candidate` | Theorem | Спецификация resolve_role: при наличии кандидата p <= default выбирается наименьшая подходящая занятая позиция из списка |
+| `resolve_role_default_candidate` | Corollary | Гарантия принадлежности результата resolve_role списку кандидатов, если default сам выбран из кандидатов |
+| `process_entity_status_by_gate` | Lemma | Выражение статуса process_entity через условный переход по gate_valid (compute_gate sig) без участия веса |
+| `process_entity_two_statuses` | Lemma | Исчерпание возможных статусов результата process_entity значениями Candidate и Invalid |
+| `process_entity_invalid_weight_zero` | Lemma | Обращение веса process_entity в нуль при статусе Invalid |
+| `process_entity_positive_weight_candidate` | Lemma | Следование статуса Candidate из строгой положительности веса результата process_entity |
+| `candidate_with_zero_weight` | Lemma | Контрпример сущности со статусом Candidate и нулевым весом при нулевых компонентах счёта mkRS 0 0 0 |
+| `status_not_determined_by_weight` | Lemma | Доказательство невыразимости статуса как функции веса на паре сущностей с одинаковым нулевым весом и разными статусами |
+| `weight_formula` | Lemma | Линейная формула веса s + k * 10 + d при истинном допуске гейта gate_valid g = true |
+| `candidate_iff_positive_weight` | Theorem | Эквивалентность статуса Candidate и положительности веса в process_entity при условии 1 <= rs_current_domain sc |
+| `fits` | Definition | Булев предикат достижения элементом числового порога (threshold <=? measure e) для измеримой роли |
+| `measured_role_first` | Theorem | Спецификация измеримой роли: resolve_role с предикатом fits выбирает первую по позиции сущность с мерой не ниже threshold |
+| `compare_entities_true` | Lemma | Характеризация compare_entities e b = true как строго большего веса e либо равного веса при ent_legacy_idx e <= ent_legacy_idx b |
+| `compare_entities_false` | Lemma | Характеризация compare_entities e b = false как строго меньшего веса e либо равного веса при ent_legacy_idx b < ent_legacy_idx e |
+| `find_primary_spec` | Theorem | Полная спецификация find_primary: выбор допущенной гейтом сущности списка с наибольшим весом и наименьшим ent_legacy_idx при равенстве |
+| `find_primary_max_weight` | Corollary | Следствие о нестрогой максимальности веса результата find_primary среди всех допущенных гейтом элементов списка |
+| `find_primary_none` | Lemma | Критерий пустого результата find_primary es = None: все элементы списка es имеют gate_valid = false |
+| `find_primary_exists` | Theorem | Существование выбранного лидера find_primary es = Some p при наличии хотя бы одной допущенной гейтом сущности в es |
+| `uniqueness_without_premises` | Lemma | Усиление леммы единственности из StatusFromERR без двух лишних посылок: при ent_id e <> ent_id p статус отличен от PrimaryMax |
+| `resolve_role_opt` | Definition | Вариант разрешения роли без значения по умолчанию через l5_resolve_gen со значением в option Position |
+| `resolve_role_opt_first` | Theorem | Полная корректность resolve_role_opt: при Some r позиция r является наименьшим кандидатом и занята подходящим элементом |
+| `resolve_role_opt_none_iff` | Theorem | Эквивалентность resolve_role_opt L S decide positions = None и пустоты списка role_candidates |
+| `resolve_role_opt_agrees` | Theorem | Согласованность вариантов разрешения: если resolve_role_opt возвращает Some r, то resolve_role с default = r также даёт r |
+
+**Key lemmas (deep):**
+
+- **`nonempty_has_first_position`** - Для произвольного уровня L и структурированной системы S : StructuredSystem L из посылки непустоты nonempty_structured S (существования занятой позиции p0) конструктивно, через ограниченный поиск first_occupied_search до S p0 и разрешимость position_occupied_dec, выводится существование наименьшей занятой позиции first_occupied_position S p. _(well-ordering, constructive-search, structured-system, 0-axioms)_
+- **`resolve_role_first_candidate`** - Для любых L, S, булева предиката decide, списка positions и порога default при явной посылке (exists p, In p (role_candidates L S decide positions) /\ p <= default) доказывает, что resolve_role возвращает элемент из positions, реально занятый элементом с decide e = true и не превосходящий никакого другого кандидата; контрпример resolve_role_may_miss показывает необходимость этой посылки. _(role-resolution, L5, specification, 0-axioms)_
+- **`candidate_iff_positive_weight`** - Для любых идентификаторов id, lg, сигналов sig и счёта sc при арифметическом условии на номер домена 1 <= rs_current_domain sc устанавливает точную эквивалентность ent_status (process_entity id lg sig sc) = Candidate <-> 0 < ent_weight (process_entity id lg sig sc), тогда как без условия на домен лемма candidate_with_zero_weight предъявляет кандидата с нулевым весом. _(gate-vs-weight, ERRProcess, necessary-and-sufficient, 0-axioms)_
+- **`find_primary_spec`** - Индукцией по списку es : list ERREntity без дополнительных посылок уникальности доказывает, что из find_primary es = Some p следуют принадлежность In p es, прохождение гейта gate_valid (ent_gate p) = true и строгий лексикографический максимум: для каждого допущенного элемента e списка либо ent_weight e < ent_weight p, либо веса равны и ent_legacy_idx p <= ent_legacy_idx e. _(argmax, lexicographic-tiebreak, StatusFromERR, 0-axioms)_
+- **`resolve_role_opt_first`** - Для обёртки resolve_role_opt (поверх l5_resolve_gen) без искусственного параметра default доказывает, что равенство resolve_role_opt L S decide positions = Some r безусловно гарантирует принадлежность r списку кандидатов, наличие в позиции r элемента с decide e = true и минимальность r <= q относительно всех кандидатов q. _(option-specification, L5-resolution, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратный верификационный аудит связки Roles, L5Resolution, ERRProcess и StatusFromERR: выявлены и закрыты тонкими спецификациями промах L5_resolve/resolve_role при малом default, вырождение веса кандидата при нулевом домене, избыточные посылки в StatusFromERR.uniqueness и полная лексикографическая спецификация find_primary.
+> _Caveat:_ Математический аппарат элементарен и сводится к конструктивному ограниченному поиску минимума в nat, индукции по конечным спискам и линейной арифметике lia; сам заголовок файла честно фиксирует, что Position := nat — техническое представление, а выбор по позиции и выбор по весу остаются двумя отдельными механизмами.
+
+---
+
+## #2067 - `src/foundation/TotalityNow.v` - score 1 (exposition)
+
+**Two-Boolean Step Model of Expiring Potential and Branching Futures**
+
+- **Topic.** Encodes a 4-state boolean step system (State := { apples : bool; juice : bool }) separating logical permission ('permitted' := apples) from ontological realization ('realized' := juice) under a 3-rule transition relation Step (make, rot, stay). Exhibits independence of the two axes, non-deterministic branching from s0, expiry of unrealized potential along rot_run, and refutation of the universal 'eternalism' liveness property.
+- **Role.** Self-contained philosophical illustration module in foundation (depending only on Stdlib.Bool and paired conceptually with BinarityVsTotality.v) providing a minimal concrete witness model for the canon thesis that totality applies to the present slice rather than the future.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Bool
+- **E/R/R.** _Elements:_ Concrete two-field boolean states State := mkState { apples : bool; juice : bool }, specifically s0 (true, false), s_juice (false, true), and s_rot (false, false). _Roles:_ Logical permission axis permitted (apples s) representing carrier-borne potential, and current ontological status realized (juice s) representing actualized product. _Rules:_ Inductive transition relation Step with three grounded constructors: step_make (apples = true -> s_juice), step_rot (apples = true -> apples := false), and step_stay (apples = false -> stutter). _P4:_ Treats potential as a finite-lifetime property carried by present actuals that vanishes when carriers rot, modeling the future as branching step-events rather than a pre-populated eternalist sequence.
+- **Classical counterpart.** Branching-time Kripke / transition-system countermodels to Diodorean master-argument determinism ('what is possible will be realized') and Aristotelian expiring potentialities; here miniaturized into a concrete 4-state boolean transition system.
+- **Tags.** foundation, totality, potentiality, branching-time, toy-model, exposition, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 21 объявлений Closed under the global context. Имена теорем (freedom_two_continuations, future_not_readable, eternalism_refuted, totality_now, totality_is_about_now) звучат как общие модально-онтологические результаты о свободе воли, этернализме и тотальности настоящего, тогда как их Coq-формулировки относятся исключительно к захардкоженной 4-элементной модели { apples : bool; juice : bool } (при этом в конце файла присутствует явная авторская оговорка HONESTY NOTE об иллюстративном статусе модели). Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (21):**
+
+| name | kind | role |
+|---|---|---|
+| `State` | Record | Запись состояния текущего шага из двух булевых полей носителя (apples) и продукта (juice) |
+| `permitted` | Definition | Логическая ось «может быть», отождествлённая с булевым проектором наличия носителя apples s |
+| `realized` | Definition | Онтологическая ось «и есть / но нет», отождествлённая с булевым проектором наличия продукта juice s |
+| `s0` | Definition | Начальное состояние (true, false): яблоки наличны (потенциал разрешён), сок не сделан |
+| `s_juice` | Definition | Состояние (false, true): сок изготовлен и реализован, исходные яблоки исчерпаны |
+| `s_rot` | Definition | Состояние (false, false): яблоки сгнили, носитель и нереализованный потенциал утрачены |
+| `permitted_without_realized` | Theorem | Проверка на состоянии s0 совместности истинного разрешения permitted и ложной реализации realized |
+| `realized_without_permission_left` | Theorem | Проверка на состоянии s_juice совместности истинной реализации realized и исчерпанного разрешения permitted |
+| `Step` | Inductive | Индуктивное отношение шага перехода с конструкторами изготовления сока (step_make), гниения (step_rot) и покоя (step_stay) |
+| `freedom_two_continuations` | Theorem | Демонстрация двух допустимых переходов из s0 в различные состояния s_juice и s_rot |
+| `future_not_readable` | Theorem | Существование состояния с двумя различными допустимыми продолжениями по отношению Step |
+| `make_run` | Definition | Бесконечная траектория nat -> State, переходящая из s0 на шаге 0 в стационарное состояние s_juice |
+| `rot_run` | Definition | Бесконечная траектория nat -> State, переходящая из s0 на шаге 0 в стационарное состояние s_rot |
+| `make_run_traj` | Lemma | Доказательство допустимости каждого шага траектории make_run относительно отношения Step |
+| `rot_run_traj` | Lemma | Доказательство допустимости каждого шага траектории rot_run относительно отношения Step |
+| `realization_happens_on_make` | Theorem | Существование шага (n = 1), на котором вдоль траектории make_run достигается realized = true |
+| `potential_expires` | Theorem | Угасание потенциала вдоль rot_run: разрешение есть на шаге 0, но реализация всегда false и разрешение исчезает с шага 1 |
+| `eternalism` | Definition | Формулировка этерналистского утверждения: всякая траектория Step с permitted (run 0) = true достигает realized = true |
+| `eternalism_refuted` | Theorem | Опровержение определения eternalism подстановкой бесконечной траектории гниения rot_run |
+| `totality_now` | Theorem | Булева дихотомия значений realized s и permitted s для любого состояния s : State |
+| `totality_is_about_now` | Theorem | Итоговая конъюнкция булевой дихотомии realized, недетерминированности Step и отрицания eternalism |
+
+**Key lemmas (deep):**
+
+- **`potential_expires`** - Безусловная проверка для конкретной последовательности rot_run (0 => s0, S _ => s_rot): доказывает конъюнкцию permitted (rot_run 0) = true, forall n, realized (rot_run n) = false и forall n, permitted (rot_run (S n)) = false разбором n = 0 / S n и рефлексивностью. _(toy-model, counterexample-trace, expiring-potential, 0-axioms)_
+- **`eternalism_refuted`** - Опровергает универсальную гипотезу eternalism (требующую для любой Step-траектории с permitted (run 0) = true существования шага n с realized (run n) = true), инстанциируя её конкретной траекторией rot_run и леммой rot_run_traj с последующим discriminate по n. _(branching-time, counterexample, 0-axioms)_
+- **`totality_is_about_now`** - Сводная теорема без посылок над двухбитовым типом State, объединяющая три утверждения: тривиальную булеву дихотомию forall s : State, realized s = true \/ realized s = false, недетерминированное ветвление future_not_readable из s0 и опровержение ~ eternalism. _(capstone, boolean-dichotomy, toy-transition-system, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Наглядная минимальная 4-состоянийная иллюстрация философского различения логического разрешения («может быть») и актуальной реализации («и есть / но нет»), показывающая на игрушечной системе переходов независимость двух осей и угасание нереализованного потенциала.
+> _Caveat:_ Все определения зашиты на конкретную двухбулеву запись State := { apples : bool; juice : bool }, а все 11 доказательств сводятся к одношаговому разбору булевых значений и n = 0 / S _ (автор сам фиксирует в HONESTY NOTE, что модель служит лишь носителем формулировки, а дихотомия totality_now заложена типом bool).
 

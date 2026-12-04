@@ -1204,5 +1204,689 @@
                  "P4",
                  "synthesis"
              ]
-}
+},
+  {
+    "num": 2136,
+    "path": "src/cs/BoundedHalting.v",
+    "cluster": "cs",
+    "classical_counterpart": "Kleene's bounded T-predicate / step-indexed halting decidability vs Turing's unbounded halting predicate.",
+    "title": "Step-Bounded Halting Decidability and Minimal Halt-Step Extraction via Mu-Recursion",
+    "topic": "Formalizes an abstract deterministic transition system step : State -> option State over an arbitrary State type, proves boolean decidability of halting within N steps (halts_within) and canonical extraction of the smallest halting step via mu_le (first_halt_step), with stability across larger bounds. Relates unbounded halting (eventually_halts) to the N-indexed process of bounded halting queries.",
+    "role": "Foundational computability boundary module in src/cs built on cs/MuRecursion.v.",
+    "qed": 17,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Init.Nat, Arith.PeanoNat, micromega.Lia",
+      "ToS: cs.MuRecursion"
+    ],
+    "err": {
+      "elements": "Arbitrary configuration type State, initial state q, and step-count bounds N : nat.",
+      "roles": "Running configuration (Some q') versus halted configuration (None) and minimal halt step k <= N.",
+      "rules": "Deterministic transition step : State -> option State with forward propagation of None and bounded mu_le search.",
+      "p4": "Unbounded halting is represented as existence of a stage N in the decidable bounded family first_halt_step rather than a single decision over completed N."
+    },
+    "lemmas": [
+      {
+        "name": "state_at",
+        "kind": "Fixpoint",
+        "role": "состояние абстрактной детерминированной машины после k шагов с распространением остановки None"
+      },
+      {
+        "name": "state_at_halted_monotone",
+        "kind": "Lemma",
+        "role": "сохранение остановившегося состояния None на всех последующих шагах k' >= k"
+      },
+      {
+        "name": "state_at_running_backward",
+        "kind": "Lemma",
+        "role": "активность машины на всех предшествующих шагах k <= k', если на шаге k' она ещё работает"
+      },
+      {
+        "name": "halts_within",
+        "kind": "Definition",
+        "role": "булев предикат остановки машины не позднее шага N"
+      },
+      {
+        "name": "halts_within_monotone",
+        "kind": "Lemma",
+        "role": "монотонность булева предиката остановки halts_within при увеличении границы шагов N"
+      },
+      {
+        "name": "halts_within_decidable",
+        "kind": "Theorem",
+        "role": "конструктивная разрешимость sumbool остановки машины за N шагов"
+      },
+      {
+        "name": "is_halted_opt",
+        "kind": "Definition",
+        "role": "булев индикатор остановленного опционального состояния None"
+      },
+      {
+        "name": "first_halt_step",
+        "kind": "Definition",
+        "role": "нахождение наименьшего номера шага остановки k <= N через оператор минимизации mu_le"
+      },
+      {
+        "name": "first_halt_step_some_iff",
+        "kind": "Theorem",
+        "role": "полная характеризация результата Some k как первого шага остановки не позднее N"
+      },
+      {
+        "name": "first_halt_step_none_iff",
+        "kind": "Theorem",
+        "role": "характеризация результата None как безостановочной работы машины на всех шагах до N включительно"
+      },
+      {
+        "name": "first_halt_step_monotone",
+        "kind": "Theorem",
+        "role": "стабильность найденного первого шага остановки Some k при увеличении верхней границы N' >= N"
+      },
+      {
+        "name": "halts_within_iff_first_halt_some",
+        "kind": "Theorem",
+        "role": "эквивалентность истинности halts_within существованию наименьшего шага остановки в first_halt_step"
+      },
+      {
+        "name": "halts_within_false_iff_first_halt_none",
+        "kind": "Theorem",
+        "role": "эквивалентность ложности halts_within отсутствию остановки first_halt_step = None"
+      },
+      {
+        "name": "eventually_halts",
+        "kind": "Definition",
+        "role": "пропозициональный предикат конечной остановки при некоторой границе числа шагов N"
+      },
+      {
+        "name": "eventually_halts_iff_some_halt_step",
+        "kind": "Theorem",
+        "role": "эквивалентность предиката eventually_halts существованию шага k с состоянием state_at = None"
+      },
+      {
+        "name": "bounded_halting_observable",
+        "kind": "Theorem",
+        "role": "эквивалентность конечной остановки наблюдаемости свидетеля Some k в процессе first_halt_step"
+      },
+      {
+        "name": "immediate_halt_step",
+        "kind": "Definition",
+        "role": "тестовая функция перехода, останавливающаяся сразу на первом шаге"
+      },
+      {
+        "name": "immediate_halt_witness",
+        "kind": "Example",
+        "role": "вычислительный пример остановки immediate_halt_step на шаге 1 при границе 5"
+      },
+      {
+        "name": "never_halt_step",
+        "kind": "Definition",
+        "role": "тестовая безостановочная функция перехода q |-> Some (S q)"
+      },
+      {
+        "name": "never_halt_no_witness",
+        "kind": "Example",
+        "role": "вычислительный пример отсутствия остановки у never_halt_step за 5 шагов"
+      },
+      {
+        "name": "countdown_step",
+        "kind": "Definition",
+        "role": "тестовая функция обратного отсчёта на nat с остановкой в нуле"
+      },
+      {
+        "name": "countdown_halt_at_3",
+        "kind": "Example",
+        "role": "вычислительный пример остановки обратного отсчёта из 2 на шаге 3 при границе 5"
+      },
+      {
+        "name": "countdown_no_witness_low_bound",
+        "kind": "Example",
+        "role": "отсутствие остановки обратного отсчёта из 2 при недостаточной границе 2"
+      },
+      {
+        "name": "countdown_witness_high_bound",
+        "kind": "Example",
+        "role": "сохранение ответа Some 3 для обратного отсчёта из 2 при увеличенной границе 10"
+      },
+      {
+        "name": "countdown_stable",
+        "kind": "Example",
+        "role": "стабильность ответа Some 3 для обратного отсчёта из 2 при любой границе N >= 3"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "first_halt_step_some_iff",
+        "analysis": "Для любого типа состояний State, функции перехода step : State -> option State, начального состояния q и границ N, k доказывает first_halt_step step q N = Some k <-> k <= N /\\ state_at step q k = None /\\ (forall j < k, exists q', state_at step q j = Some q').",
+        "tags": [
+          "bounded-halting",
+          "mu-recursion",
+          "minimal-witness",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "first_halt_step_monotone",
+        "analysis": "При посылках N <= N' и first_halt_step step q N = Some k доказывает first_halt_step step q N' = Some k: как только минимальный шаг остановки обнаружен на горизонте N, все более далёкие горизонты N' возвращают тот же самый шаг k.",
+        "tags": [
+          "bounded-halting",
+          "stability",
+          "P4-process",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "bounded_halting_observable",
+        "analysis": "Для произвольной детерминированной машины (step, q) доказывает эквивалентность eventually_halts step q <-> exists N k, first_halt_step step q N = Some k, выражая неограниченную остановку через семейство конечных разрешимых запросов.",
+        "tags": [
+          "halting-problem",
+          "observability",
+          "P4-process",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Полиморфная по пространству состояний State формализация ограниченной проблемы остановки и стабилизации минимального шага остановки через mu_le как точной границы конструктивной разрешимости.",
+      "caveat": "Функция шага step : State -> option State задана как уже готовая тотальная функция Coq (поэтому halts_within_decidable — однострочный разбор булева значения без кодирования машин Тьюринга или гёделевой нумерации), а неразрешимость неограниченной остановки упоминается лишь в философском комментарии со ссылкой на внешний файл."
+    },
+    "tags": [
+      "cs",
+      "computability",
+      "bounded-halting",
+      "mu-recursion",
+      "transition-systems",
+      "0-axioms"
+    ],
+    "notes": "Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 25 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2137,
+    "path": "src/cs/KleeneNF.v",
+    "cluster": "cs",
+    "classical_counterpart": "Kleene Normal Form f(x) = U(mu y. T(e,x,y)); here over abstract Step := nat -> nat * bool without Godel numbering, using bounded mu_le.",
+    "title": "Abstract Kleene Normal Form via Bounded Minimization over Sticky Machine Traces",
+    "topic": "Defines an abstract deterministic transition Step := nat -> nat * bool with sticky halting iter_step, trace predicate T_pred, output extractor U_fn, and N-bounded evaluator compute via mu_le. Proves monotonicity, output uniqueness across bounds (kleene_NF, compute_unique), equivalence with finite-step halting, and basic machine examples.",
+    "role": "Builds on cs.MuRecursion to supply an abstract single-minimization computation model and trace-uniqueness lemmas in cs.",
+    "qed": 22,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Init.Nat, Arith.PeanoNat, micromega.Lia",
+      "ToS: cs.MuRecursion"
+    ],
+    "err": {
+      "elements": "Natural-number configurations q : nat and finite step bounds N, y : nat.",
+      "roles": "Sticky boolean halt flag halted_at / T_pred separating active steps from frozen outputs U_fn.",
+      "rules": "Deterministic transition M : Step iterated with sticky halting and queried via smallest-witness mu_le.",
+      "p4": "Unbounded search is modeled by the N-indexed family compute M q N stabilizing once halting occurs."
+    },
+    "lemmas": [
+      {
+        "name": "Step",
+        "kind": "Definition",
+        "role": "тип детерминированного шага из конфигурации в пару конфигурации и флага остановки"
+      },
+      {
+        "name": "iter_step",
+        "kind": "Fixpoint",
+        "role": "итерация шага с залипающим флагом остановки и заморозкой конфигурации"
+      },
+      {
+        "name": "config_at",
+        "kind": "Definition",
+        "role": "конфигурация машины после y шагов"
+      },
+      {
+        "name": "halted_at",
+        "kind": "Definition",
+        "role": "булев флаг остановки после y шагов"
+      },
+      {
+        "name": "halted_at_monotone",
+        "kind": "Lemma",
+        "role": "сохранение флага остановки при росте числа шагов"
+      },
+      {
+        "name": "config_at_halted_stable",
+        "kind": "Lemma",
+        "role": "неизменность конфигурации после достижения остановки"
+      },
+      {
+        "name": "T_pred",
+        "kind": "Definition",
+        "role": "разрешимый предикат остановки машины к шагу y"
+      },
+      {
+        "name": "U_fn",
+        "kind": "Definition",
+        "role": "извлечение выходной конфигурации на шаге y"
+      },
+      {
+        "name": "T_pred_monotone",
+        "kind": "Lemma",
+        "role": "монотонность предиката T_pred по номеру шага"
+      },
+      {
+        "name": "U_fn_stable",
+        "kind": "Lemma",
+        "role": "стабильность U_fn после наступления T_pred"
+      },
+      {
+        "name": "compute",
+        "kind": "Definition",
+        "role": "ограниченное по N вычисление выхода через mu_le"
+      },
+      {
+        "name": "compute_monotone",
+        "kind": "Theorem",
+        "role": "сохранение результата compute при увеличении границы N"
+      },
+      {
+        "name": "kleene_NF",
+        "kind": "Theorem",
+        "role": "совпадение выходов U_fn на любых двух минимальных свидетелях остановки"
+      },
+      {
+        "name": "compute_unique",
+        "kind": "Theorem",
+        "role": "единственность значения compute независимо от границ N1 и N2"
+      },
+      {
+        "name": "computes_to",
+        "kind": "Definition",
+        "role": "достижимость выхода v при некоторой конечной границе N"
+      },
+      {
+        "name": "computes_to_unique",
+        "kind": "Theorem",
+        "role": "однозначность вычисляемого отношения computes_to"
+      },
+      {
+        "name": "computation_observable",
+        "kind": "Theorem",
+        "role": "тавтологическая развёртка computes_to через существование границы N"
+      },
+      {
+        "name": "computes_to_iff_halts",
+        "kind": "Theorem",
+        "role": "равносильность computes_to конечной остановке с тем же выходом"
+      },
+      {
+        "name": "total_at",
+        "kind": "Definition",
+        "role": "остановка машины на конкретном входе q при некоторой границе"
+      },
+      {
+        "name": "total_on",
+        "kind": "Definition",
+        "role": "тотальность машины на всех входах из области Dom"
+      },
+      {
+        "name": "partial_at",
+        "kind": "Definition",
+        "role": "существование вычисляемого значения на входе q"
+      },
+      {
+        "name": "total_iff_partial",
+        "kind": "Theorem",
+        "role": "эквивалентность total_at и partial_at в точке q"
+      },
+      {
+        "name": "recursion_theorem_identity",
+        "kind": "Theorem",
+        "role": "тривиальная инвариантность computes_to при эта-развёртке M"
+      },
+      {
+        "name": "computes_to_equiv",
+        "kind": "Theorem",
+        "role": "перенос вычисления между машинами с равными трассами iter_step"
+      },
+      {
+        "name": "computes_to_equiv_iff",
+        "kind": "Theorem",
+        "role": "двусторонняя эквивалентность computes_to при совпадении трасс"
+      },
+      {
+        "name": "id_machine",
+        "kind": "Definition",
+        "role": "тождественная машина с мгновенной остановкой"
+      },
+      {
+        "name": "id_computes_5",
+        "kind": "Example",
+        "role": "возврат пятёрки тождественной машиной при границе 10"
+      },
+      {
+        "name": "id_computes_to",
+        "kind": "Example",
+        "role": "вычисление числа 42 тождественной машиной за шаг"
+      },
+      {
+        "name": "succ_machine",
+        "kind": "Definition",
+        "role": "машина следования с мгновенным возвратом S q"
+      },
+      {
+        "name": "succ_computes_3",
+        "kind": "Example",
+        "role": "вычисление четвёрки из тройки машиной следования"
+      },
+      {
+        "name": "dec_until_zero",
+        "kind": "Definition",
+        "role": "машина пошагового декремента до нуля"
+      },
+      {
+        "name": "dec_zero_immediate",
+        "kind": "Example",
+        "role": "мгновенная остановка декремента на нуле"
+      },
+      {
+        "name": "dec_three_steps",
+        "kind": "Example",
+        "role": "спуск машины декремента с 3 до 0 при границе 10"
+      },
+      {
+        "name": "dec_low_bound_none",
+        "kind": "Example",
+        "role": "возврат None машиной декремента на входе 5 при границе 3"
+      },
+      {
+        "name": "dec_high_bound_same",
+        "kind": "Example",
+        "role": "возврат нуля машиной декремента на входе 5 при N >= 6"
+      },
+      {
+        "name": "loop_machine",
+        "kind": "Definition",
+        "role": "бесконечно шагающая машина без остановки"
+      },
+      {
+        "name": "loop_never_computes",
+        "kind": "Example",
+        "role": "равенство None вычисления loop_machine при любой границе N"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "config_at_halted_stable",
+        "analysis": "Для любых M : Step, входа q и шагов y <= y' при условии halted_at M q y = true доказывает config_at M q y' = config_at M q y индукцией по y <= y'.",
+        "tags": [
+          "abstract-machine",
+          "sticky-halt",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "kleene_NF",
+        "analysis": "При посылках mu_le (T_pred M q) N1 = Some y1 и mu_le (T_pred M q) N2 = Some y2 выводит равенство U_fn M q y1 = U_fn M q y2 из единственности наименьшего свидетеля y1 = y2.",
+        "tags": [
+          "kleene-normal-form",
+          "bounded-mu",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "computes_to_iff_halts",
+        "analysis": "Для любых M, q, v без внешних посылок доказывает computes_to M q v <-> exists y, T_pred M q y = true /\\ U_fn M q y = v через mu_process_finds_smallest и U_fn_stable.",
+        "tags": [
+          "halting-equivalence",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Конструктивная упаковка ограниченного поиска наименьшего шага остановки с залипающим состоянием над абстрактной функцией перехода без аксиом.",
+      "caveat": "Гёделева нумерация программ и универсальный интерпретатор отсутствуют (машина задана Coq-функцией Step); computation_observable — буквальная развёртка computes_to, а recursion_theorem_identity доказывается через reflexivity (эта-развёртка M)."
+    },
+    "tags": [
+      "cs",
+      "computability",
+      "kleene-normal-form",
+      "bounded-minimization",
+      "0-axioms"
+    ],
+    "notes": "Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 37 объявлений Closed under the global context. В шапке (строки 33–42) упомянуты имена [iter_step_halted_stable], [T_predicate_monotone], [compute_correct], [recursion_theorem_abstract], которым в коде отвечают config_at_halted_stable, T_pred_monotone, compute_unique и эта-тождество recursion_theorem_identity. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2138,
+    "path": "src/cs/MuRecursion.v",
+    "cluster": "cs",
+    "classical_counterpart": "Kleene unbounded minimization mu k. P(k) and finite argmax; here total bounded operators mu_le and mu_le_max on nat -> bool without LEM or AC.",
+    "title": "Bounded Minimization and Maximization Operators as Constructive L5 Selection",
+    "topic": "Defines total bounded search operators mu_le (smallest witness in [0, N]) and mu_le_max (largest witness in [0, N]) on nat -> bool, proving exact iff specifications, informative decidability, bound monotonicity, and stabilization equivalence with existential witnesses on nat. Applies mu_le to smallest divisors, first list indices, and function disagreements.",
+    "role": "Foundational constructive search module in cs imported by KleeneNF.v, numbertheory/FTA.v, and numbertheory/Bezout.v.",
+    "qed": 25,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Init.Nat, Arith.PeanoNat, Lists.List, micromega.Lia"
+    ],
+    "err": {
+      "elements": "Natural numbers k <= N and finite lists l : list A over bounded ranges.",
+      "roles": "Boolean predicate P : nat -> bool classifying each index as witness or non-witness.",
+      "rules": "Forward scan mu_le picks the smallest witness k <= N; backward scan mu_le_max picks the largest.",
+      "p4": "Unbounded search is the monotone N-indexed process {mu_le P N}, avoiding completed infinite search."
+    },
+    "lemmas": [
+      {
+        "name": "mu_le_aux",
+        "kind": "Fixpoint",
+        "role": "прямой поиск наименьшего свидетеля P на отрезке [cur, cur + steps]"
+      },
+      {
+        "name": "mu_le",
+        "kind": "Definition",
+        "role": "наименьший свидетель P k = true на отрезке [0, N]"
+      },
+      {
+        "name": "mu_le_first_even",
+        "kind": "Example",
+        "role": "нахождение нуля как первого чётного числа до 10"
+      },
+      {
+        "name": "mu_le_first_five",
+        "kind": "Example",
+        "role": "нахождение пятёрки при поиске k = 5 до 10"
+      },
+      {
+        "name": "mu_le_no_witness",
+        "kind": "Example",
+        "role": "возврат None при поиске k = 100 до 10"
+      },
+      {
+        "name": "mu_le_first_odd",
+        "kind": "Example",
+        "role": "нахождение единицы как первого нечётного числа до 10"
+      },
+      {
+        "name": "mu_le_aux_spec",
+        "kind": "Theorem",
+        "role": "полная спецификация вспомогательного поиска mu_le_aux"
+      },
+      {
+        "name": "mu_le_some_iff",
+        "kind": "Corollary",
+        "role": "критерий возврата Some k как наименьшего свидетеля на [0, N]"
+      },
+      {
+        "name": "mu_le_none_iff",
+        "kind": "Corollary",
+        "role": "критерий возврата None как ложности P на всём [0, N]"
+      },
+      {
+        "name": "mu_le_dec",
+        "kind": "Theorem",
+        "role": "информативная разрешимость наличия свидетеля на [0, N]"
+      },
+      {
+        "name": "mu_le_max_aux",
+        "kind": "Fixpoint",
+        "role": "обратный поиск наибольшего свидетеля от cur вниз до 0"
+      },
+      {
+        "name": "mu_le_max",
+        "kind": "Definition",
+        "role": "наибольший свидетель P k = true на отрезке [0, N]"
+      },
+      {
+        "name": "mu_le_max_ex",
+        "kind": "Example",
+        "role": "нахождение числа 5 как наибольшего k <= 5 до 10"
+      },
+      {
+        "name": "mu_le_max_no_witness",
+        "kind": "Example",
+        "role": "возврат None обратным поиском при отсутствии свидетеля"
+      },
+      {
+        "name": "mu_le_max_aux_spec",
+        "kind": "Theorem",
+        "role": "спецификация обратного поиска наибольшего свидетеля"
+      },
+      {
+        "name": "mu_le_max_some_iff",
+        "kind": "Corollary",
+        "role": "критерий возврата Some k как наибольшего свидетеля на [0, N]"
+      },
+      {
+        "name": "mu_le_aux_monotone",
+        "kind": "Lemma",
+        "role": "стабильность найденного свидетеля mu_le_aux при росте числа шагов"
+      },
+      {
+        "name": "mu_le_monotone",
+        "kind": "Theorem",
+        "role": "сохранение результата mu_le при расширении границы N1 <= N2"
+      },
+      {
+        "name": "mu_process_finds_smallest",
+        "kind": "Theorem",
+        "role": "извлечение наименьшего свидетеля k0 <= k вызовом mu_le P k из P k = true"
+      },
+      {
+        "name": "mu_le_process_stabilizes",
+        "kind": "Theorem",
+        "role": "равносильность существования свидетеля на nat и стабилизации mu_le"
+      },
+      {
+        "name": "is_divisor",
+        "kind": "Definition",
+        "role": "булева проверка делимости n на d >= 2"
+      },
+      {
+        "name": "smallest_divisor",
+        "kind": "Definition",
+        "role": "наименьший делитель числа n >= 2 через mu_le"
+      },
+      {
+        "name": "sd_4",
+        "kind": "Example",
+        "role": "равенство двойке наименьшего делителя числа 4"
+      },
+      {
+        "name": "sd_15",
+        "kind": "Example",
+        "role": "равенство тройке наименьшего делителя числа 15"
+      },
+      {
+        "name": "sd_17",
+        "kind": "Example",
+        "role": "равенство 17 наименьшего делителя простого числа 17"
+      },
+      {
+        "name": "smallest_divisor_exists",
+        "kind": "Theorem",
+        "role": "существование и корректность smallest_divisor n при n >= 2"
+      },
+      {
+        "name": "first_index",
+        "kind": "Definition",
+        "role": "первый индекс элемента списка с истинным предикатом P"
+      },
+      {
+        "name": "first_index_some_iff",
+        "kind": "Theorem",
+        "role": "спецификация first_index как наименьшей подходящей позиции списка"
+      },
+      {
+        "name": "smallest_disagreement",
+        "kind": "Definition",
+        "role": "наименьшая точка несовпадения f k <> k до границы N"
+      },
+      {
+        "name": "disagree_succ",
+        "kind": "Example",
+        "role": "обнаружение нуля как первой точки сдвига S"
+      },
+      {
+        "name": "disagree_pred",
+        "kind": "Example",
+        "role": "обнаружение единицы как первой точки сдвига pred"
+      },
+      {
+        "name": "disagree_id",
+        "kind": "Example",
+        "role": "отсутствие точек несовпадения у тождественной функции"
+      },
+      {
+        "name": "mu_le_strong_induction",
+        "kind": "Theorem",
+        "role": "вывод Q k0 при mu_le P N = Some k0 из точечной импликации P k = true -> Q k"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "mu_le_some_iff",
+        "analysis": "Для любых P : nat -> bool и N, k без доп. посылок доказывает mu_le P N = Some k <-> k <= N /\\ P k = true /\\ (forall j, j < k -> P j = false).",
+        "tags": [
+          "bounded-mu",
+          "specification",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "mu_le_max_some_iff",
+        "analysis": "Для любых P : nat -> bool и N, k устанавливает двойственный критерий mu_le_max P N = Some k <-> k <= N /\\ P k = true /\\ (forall j, k < j <= N -> P j = false).",
+        "tags": [
+          "bounded-argmax",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "mu_le_process_stabilizes",
+        "analysis": "Для любого P : nat -> bool доказывает эквивалентность (exists k, P k = true) <-> (exists N k, mu_le P N = Some k), беря сам свидетель k границей поиска.",
+        "tags": [
+          "process-stabilization",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "smallest_divisor_exists",
+        "analysis": "При условии 2 <= n конструктивно строит d с smallest_divisor n = Some d, 2 <= d <= n и n mod d = 0, используя самоделимость n mod n = 0.",
+        "tags": [
+          "smallest-divisor",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Без-аксиомная реализация ограниченного минимального и максимального линейного поиска на булевых предикатах с теоремами стабилизации и применениями к делимости и спискам.",
+      "caveat": "Работает только для булевых предикатов nat -> bool; кроме того, mu_le_strong_induction вопреки комментарию не выполняет сильную индукцию: вторая посылка в доказательстве не используется, а Q k0 сразу следует из P k0 = true и первой посылки."
+    },
+    "tags": [
+      "cs",
+      "mu-recursion",
+      "bounded-search",
+      "smallest-divisor",
+      "0-axioms"
+    ],
+    "notes": "Фактический счёт: 25 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 33 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  }
 ]

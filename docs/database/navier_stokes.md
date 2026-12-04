@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**37 files / 945 Qed.** Score distribution: s5=0 / s4=1 / s3=3 / s2=12 / s1=21 / s0=0
+**40 files / 1020 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=13 / s1=21 / s0=0
 
 ---
 
@@ -1153,4 +1153,185 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Uniqueness - score 4 (synthesis+observation).** Бескорневая рациональная геометризация 2D/3D проекторов Лере, вывод stretch_2D == 0 при любом K, замыкание триадного отбора l+m=k в 3D-ловушке малых данных и беспивотный коэрцитивный интегратор Кранка–Николсона–Кэли с точным равенством энергии при всех dt >= 0 за 0 аксиом.
 > _Caveat:_ Открытая проблема тысячелетия (безусловная 3D-регулярность при больших начальных данных и полных обратных триадах), континуальный предел K -> infty, dt -> 0 в пространствах Соболева и пустота сингулярного множества строго и явно отделены от доказанного конечного ядра. [Сверка 04.12.2026: в утверждении small_data_forward_triad_trap_invariant размерности нет (скалярные амплитуды, номер моды из nat, прямые триады); прежнее имя small_data_3d_triad_global_regularity обещало больше утверждения; теорема переименована по слову автора 04.12.2026.] [Сверка с литературой 04.12.2026, список 27: Л17 — исход Б (найдена близкая машинная запись, отличие названо в списке).]
+
+---
+
+## #2139 - `src/navier_stokes/GalerkinAdvection.v` - score 2 (methods)
+
+**Galerkin Modal Advection over Q: Skew-Symmetry Diagnosis, Energy Rate, and Euler Step**
+
+- **Topic.** Shows that couplings antisymmetric in (l, m) — including B_coeff of GalerkinSystem.v — make every mode's nonlinear term identically zero (nl_mode_zero, grhs_formal_is_viscous). Introduces (k, m)-antisymmetrization adv T, proves exact cubic energy cancellation sum_k a_k nl_k = 0 alongside nonzero two-mode transfer, and derives the algebraic energy rate -2 nu Omega and exact one-step Euler energy identity.
+- **Role.** Diagnoses the degenerate coupling symmetry of GalerkinSystem.v and supplies explicit-Euler trajectory definitions and step-energy identities for GalerkinEnergyEstimate.v and GalerkinEnstrophyRegion.v.
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction, navier_stokes.GalerkinSystem
+- **E/R/R.** _Elements:_ Rational modal amplitudes a : nat -> Q for modes k < K, raw couplings T, viscosity nu, and step dt. _Roles:_ Modal nonlinearity nl, transporting coupling adv T, right-hand side grhs, Euler step gstep, and trajectory gtraj. _Rules:_ Antisymmetry in (l, m) zeroes every mode; antisymmetry in (k, m) preserves inter-mode transport while cancelling cubic energy work. _P4:_ Evolution is the state gtraj after n finite steps over Q, and energy rate is a finite sum rather than a derivative.
+- **Classical counterpart.** Galerkin ODE da_k/dt = -nu k^2 a_k + B_k(a,a) with skew-symmetric advection; here discrete explicit Euler over Q without continuum derivatives.
+- **Tags.** navier-stokes, galerkin, advection, energy-conservation, 0-axioms
+- **Notes.** Фактический счёт: 23 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 31 объявлений Closed under the global context. Явно фиксирует вырождение B_coeff из GalerkinSystem.v: из-за антисимметрии по (l, m) сумма inner_double_sum тождественно равна нулю в каждой моде. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (31):**
+
+| name | kind | role |
+|---|---|---|
+| `nl` | Definition | квадратичный нелинейный член моды k по двойной сумме с тензором B |
+| `nl_zero_coupling` | Lemma | зануление нелинейного члена при нулевом тензоре связи |
+| `antisym_quadratic_form_zero` | Lemma | равенство нулю конечной квадратичной формы с кососимметричной матрицей |
+| `lm_antisym_nl_zero` | Lemma | зануление nl каждой моды при антисимметризации по (l, m) |
+| `nl_Bcoeff_is_inner` | Lemma | совпадение nl B_coeff с суммой inner_double_sum из GalerkinSystem.v |
+| `nl_mode_zero` | Lemma | тождественное равенство нулю inner_double_sum в каждой моде для NSCoupling |
+| `adv` | Definition | антисимметризация сырого тензора связи по индексам (k, m) |
+| `adv_antisym` | Lemma | кососимметричность adv T по первому и третьему индексам |
+| `sum_ns_sub` | Lemma | линейность конечной суммы sum_Q_ns относительно вычитания |
+| `sum3_rev` | Lemma | перестановка внешних индексов k и m в тройной сумме |
+| `sum3_sub` | Lemma | разбиение тройной суммы разности на разность тройных сумм |
+| `adv_energy_zero` | Theorem | равенство нулю кубической суммы энергии с adv T для любого сырого тензора |
+| `raw_coupling_adv_energy_zero` | Corollary | сохранение энергии нелинейным членом adv B_raw для любой NSCoupling |
+| `T_pair` | Definition | двухмодовый сырой тензор с единственной компонентой T 0 0 1 = 1 |
+| `adv_pair_nl` | Lemma | явный вид двухмодового переноса da_0 = a_0 a_1 и da_1 = -a_0^2 |
+| `a_unit` | Definition | единичное модальное состояние на всех модах |
+| `adv_nl_nonzero` | Lemma | ненулевые компоненты переноса adv T_pair на единичном состоянии |
+| `wgt` | Definition | диссипативный вес моды (k + 1)^2 в Q |
+| `wgt_pos` | Lemma | строгая положительность веса wgt k |
+| `grhs` | Definition | правая часть Галёркина моды k из вязкости и нелинейности |
+| `gstep` | Definition | один шаг явной схемы Эйлера для амплитуд Галёркина |
+| `gtraj` | Fixpoint | состояние системы Галёркина после n шагов Эйлера |
+| `gtraj_S` | Lemma | раскрытие шага S n траектории gtraj через gstep |
+| `grhs_formal_is_viscous` | Lemma | вырождение правой части с B_coeff в чисто вязкий член |
+| `gstep_zero_coupling` | Lemma | умножение моды на 1 - dt * nu * wgt k без нелинейной связи |
+| `galerkin_energy_rate` | Theorem | вывод скорости энергии -2 * nu * modal_enstrophy вдоль grhs с adv T |
+| `galerkin_energy_rate_nonpos` | Corollary | неположительность скорости энергии при nu >= 0 |
+| `galerkin_inviscid_energy_rate` | Corollary | нулевая скорость энергии при нулевой вязкости nu = 0 |
+| `energy_step_identity` | Lemma | точное квадратичное разложение модальной энергии при сдвиге a + dt * F |
+| `galerkin_step_energy` | Theorem | точное энергетическое тождество одного явного шага Эйлера с adv T |
+| `galerkin_transfer_example` | Lemma | расчёт невязкого шага на двух модах с ростом энергии с 1 до 5/4 из-за O(dt^2) |
+
+**Key lemmas (deep):**
+
+- **`grhs_formal_is_viscous`** - Для любых nsc : NSCoupling, nu, K, a, k доказывает grhs nu B_coeff K a k == - nu * wgt k * a k, вскрывая полное зануление нелинейности в GalerkinSystem.v из-за антисимметрии B_coeff по (l, m). _(audit-diagnosis, galerkin-coupling, 0-axioms)_
+- **`adv_energy_zero`** - Для произвольного сырого тензора T (без оценок роста), числа мод K и вектора a доказывает sum_Q_ns (fun k => a k * nl (adv T) K a k) K == 0 перестановкой внешних индексов тройной суммы. _(energy-conservation, skew-symmetry, 0-axioms)_
+- **`galerkin_step_energy`** - Для любых nu, T, K, dt и a выводит точное тождество шага modal_energy K (gstep nu (adv T) K dt a) == modal_energy K a - 2 * nu * dt * modal_enstrophy K a + (1#2) * dt^2 * sum_k (grhs_k)^2. _(explicit-euler, step-identity, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конструктивный разбор различия между антисимметрией по (l, m) и по (k, m) в конечных суммах Галёркина над Q с выводом точного энергетического баланса явного шага Эйлера.
+> _Caveat:_ Модель чисто алгебраическая на конечных рациональных векторах: реальная проекция конвективного члена (u · ∇)u на бездивергентный базис, давление и непрерывное время не формализованы.
+
+---
+
+## #2140 - `src/navier_stokes/GalerkinEnergyEstimate.v` - score 3 (new-framing)
+
+**A Priori Energy Stability for Explicit-Euler Galerkin Trajectories over Q**
+
+- **Topic.** Proves that energy_decreasing fails on arbitrary sequences and unconstrained Euler steps (galerkin_euler_energy_can_grow), then establishes l2 bounds on grhs and an inductive a priori energy bound E(n) <= E(0) under 2 dt nu K^2 <= 1 and 4 dt M^2 K^3 E(a0) <= nu. Also discharges energy_decreasing for formal B_coeff trajectories and ResolutionRegularity.euler_evolve.
+- **Role.** Connects GalerkinAdvection.v with EnergyEstimate.v and ResolutionRegularity.v by proving explicit step-size regimes guaranteeing energy_decreasing.
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction, navier_stokes.GalerkinSystem, navier_stokes.EnergyEstimate, navier_stokes.GalerkinAdvection, navier_stokes.ResolutionRegularity
+- **E/R/R.** _Elements:_ Modal states a0 over K modes, coupling bound M, viscosity nu, step dt, and step index n. _Roles:_ Predicate energy_conserving as zero nonlinear work, O(dt^2) term as scheme cost, and upfront dt bounds as stability regime. _Rules:_ While E(a) <= E0, linear CFL and quadratic step bounds make viscous dissipation dominate O(dt^2) error, preserving E <= E0 by induction. _P4:_ Energy boundedness holds at every finite step n over Q without continuum time or K-uniform limits.
+- **Classical counterpart.** Leray/Galerkin a priori energy bound E(t) <= E(0); here proved for explicit-Euler trajectories over Q under K-dependent linear and quadratic step bounds.
+- **Tags.** navier-stokes, galerkin, energy-estimate, cfl-condition, 0-axioms
+- **Notes.** Фактический счёт: 30 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `u_grow` | Definition | линейно растущий временной ряд для опровержения безусловной оценки энергии |
+| `energy_bound_needs_premise` | Lemma | опровержение оценки E(n) <= E(0) на произвольных рядах без посылок |
+| `u_grow_not_decreasing` | Lemma | нарушение предиката energy_decreasing на ряде u_grow |
+| `energy_conserving` | Definition | равенство нулю кубической работы нелинейного члена на всех состояниях |
+| `adv_energy_conserving` | Lemma | выполнение energy_conserving для антисимметризованной связи adv T |
+| `formal_energy_conserving` | Lemma | тривиальное выполнение energy_conserving для вырожденного B_coeff |
+| `conserving_energy_rate` | Theorem | скорость энергии -2 * nu * modal_enstrophy для энергосохраняющей связи |
+| `conserving_step_energy` | Theorem | энергетическое тождество шага Эйлера для энергосохраняющей связи |
+| `conserving_step_energy_le` | Corollary | локальное условие на шаг dt для невозрастания энергии за один шаг |
+| `galerkin_euler_energy_can_grow` | Lemma | строгий рост энергии за шаг Эйлера при нарушении малости dt |
+| `galerkin_traj_energy_bounded` | Theorem | убывание энергии вдоль траектории при поточечном условии на орбите |
+| `qmul_le_l` | Lemma | умножение рационального неравенства слева на неотрицательный множитель |
+| `inject_nat_S_ns` | Lemma | разложение inject_Z (Z.of_nat (S n)) в сумму с единицей |
+| `inject_nat_nonneg_ns` | Lemma | неотрицательность рационального вложения натурального числа |
+| `sum_ns_constant` | Lemma | сумма константы c длины n как произведение n * c |
+| `sum_ns_abs_le` | Lemma | неравенство треугольника для модуля суммы sum_Q_ns |
+| `Qabs_mult_le_half_squares` | Lemma | оценка модуля произведения полусуммой квадратов сомножителей |
+| `sq_le_of_abs_le` | Lemma | оценка квадрата числа квадратом мажоранты его модуля |
+| `sq_add_bound` | Lemma | оценка квадрата суммы удвоенной суммой квадратов |
+| `double_sum_sq_eval` | Lemma | свёртывание двойной суммы c * (a_l^2 + a_m^2) к однократной сумме квадратов |
+| `nl_bound` | Lemma | оценка модуля nl_k через границу связи M, число мод K и сумму квадратов |
+| `wgt_ge_1` | Lemma | нижняя оценка единицей веса моды wgt k |
+| `wgt_le_K2` | Lemma | верхняя оценка веса wgt k величиной K^2 при k < K |
+| `rhs_sq_sum_bound` | Lemma | оценка суммы квадратов правых частей через энстрофию и квадрат энергии |
+| `small_step_energy_le` | Lemma | невозрастание энергии за один шаг при E(a) <= E0 и двух условиях на dt |
+| `galerkin_traj_energy_apriori` | Theorem | априорное убывание и оценка E(n) <= E(0) на всей траектории Галёркина |
+| `adv_traj_energy_apriori` | Corollary | априорная оценка E(n) <= E(0) для траектории со связью adv T |
+| `sq_contract` | Lemma | сжатие квадрата числа при умножении на 1 - c при c из [0, 1] |
+| `formal_traj_energy_decreasing` | Theorem | убывание энергии формальной системы с B_coeff при линейном условии CFL |
+| `visc_factor` | Lemma | принадлежность отрезку [0, 1] вязкого множителя при nu * K^2 <= N |
+| `viscous_euler_energy_decreasing` | Theorem | доказательство energy_decreasing для ломаной euler_evolve из ResolutionRegularity.v |
+| `viscous_euler_energy_bounded` | Corollary | оценка энергии ломаной euler_evolve начальной энергией на любом шаге |
+
+**Key lemmas (deep):**
+
+- **`galerkin_euler_energy_can_grow`** - Без внешних посылок предъявляет режим (nu = 1#100, dt = 1, K = 2, adv T_pair, a_unit), где modal_energy 2 a_unit < modal_energy 2 (gstep ...), опровергая безусловную устойчивость явной схемы. _(counterexample, cfl-necessity, 0-axioms)_
+- **`galerkin_traj_energy_apriori`** - При посылках energy_conserving B K, 0 <= nu, 0 <= dt, \|B k l m\| <= M на модах < K, 2 * dt * nu * K^2 <= 1 и 4 * dt * M^2 * K^3 * modal_energy K a0 <= nu индукцией доказывает energy_decreasing и E(n) <= E(0) для всех n. _(apriori-estimate, nonlinear-stability, 0-axioms)_
+- **`viscous_euler_energy_decreasing`** - При условиях 0 <= nu, 0 < N и nu * K^2 <= N закрывает посылку energy_decreasing K для траектории ResolutionRegularity.euler_evolve nu K N. _(cross-module-bridge, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Замыкает условные энергетические теоремы из EnergyEstimate.v и ResolutionRegularity.v явным нелинейным априорным режимом устойчивости шага Эйлера над Q и контрпримерами на необходимость условий малости шага.
+> _Caveat:_ Ограничение 4 * dt * M^2 * K^3 * E(a0) <= nu зависит от числа мод K и начальной энергии (при росте K допустимый шаг dt стремится к нулю), поэтому равномерной по K оценки Лере–Хопфа здесь нет.
+
+---
+
+## #2141 - `src/navier_stokes/GalerkinEnstrophyRegion.v` - score 3 (new-framing)
+
+**Galerkin Enstrophy Balance, Zero-Stretching Triad Regularity, and Invariant Region Step**
+
+- **Topic.** Defines nonlinear enstrophy production stretch, proves the step enstrophy identity, constructs a 3-mode energy- and enstrophy-conserving triad Btri (-5, 8, -3), and proves simultaneous a priori energy and enstrophy bounds (discharging full_regularity_2d) when stretch == 0. Also proves step/trajectory invariance of |a_k| <= A_inv(nu)/k under conditional damping bounds and constructs ex_coupling showing InvariantRegion.forcing_in_region fails to bound mode_forcing.
+- **Role.** Synthesizes and audits GalerkinAdvection.v, GalerkinEnergyEstimate.v, EnergyEstimate.v, Vorticity.v, TriadicInteraction.v, and InvariantRegion.v.
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction, GalerkinSystem, EnergyEstimate, TriadicInteraction, InvariantRegion, GalerkinAdvection, GalerkinEnergyEstimate, Vorticity
+- **E/R/R.** _Elements:_ Modal states over K modes, weights w_k = (k+1)^2, triad tensor Btri, and counterexample NSCoupling ex_coupling. _Roles:_ Quantity stretch as enstrophy production, palinstrophy as dissipation, in_region as invariant cone, and Btri / ex_coupling as witnesses. _Rules:_ Zero stretching lets palinstrophy absorb O(dt^2) step error; boundary damping \|Nl_k\| <= nu k A_inv(nu) with CFL preserves \|a_k\| <= A_inv(nu)/k. _P4:_ Regularity means bounded energy/enstrophy or region membership at every finite step n without spatial dimension or PDE limits.
+- **Classical counterpart.** 2D Navier-Stokes enstrophy dissipation (zero vortex stretching) and invariant modal cones \|a_k\| <= A/k; here discrete Euler trajectory theorems over Q plus an audit counterexample for InvariantRegion.v.
+- **Tags.** navier-stokes, enstrophy, vortex-stretching, invariant-region, 0-axioms
+- **Notes.** Фактический счёт: 22 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 30 объявлений Closed under the global context. 22 Qed и 1 Defined (ex_coupling для вычисления vm_compute в forcing_in_region_not_a_bound). Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (30):**
+
+| name | kind | role |
+|---|---|---|
+| `stretching_2d_is_literal_zero` | Lemma | равенство буквальному нулю константы Vorticity.stretching_2d по определению |
+| `stretch` | Definition | нелинейное производство энстрофии вдоль модального состояния |
+| `galerkin_enstrophy_rate` | Theorem | скорость энстрофии вдоль grhs как -2 * nu * palinstrophy + stretch |
+| `no_stretching_enstrophy_rate` | Corollary | чисто диссипативная скорость энстрофии при нулевом вытяжении |
+| `enstrophy_step_identity` | Lemma | квадратичное тождество модальной энстрофии на сдвиге a + dt * F |
+| `galerkin_step_enstrophy` | Theorem | точное тождество изменения энстрофии за один шаг Эйлера |
+| `no_stretching_step_enstrophy_le` | Corollary | локальное условие невозрастания энстрофии за шаг без вытяжения |
+| `a_pm` | Definition | знакопеременное двухмодовое состояние (1, -1) |
+| `pair_stretching_values` | Lemma | значения вытяжения -3 и +3 для связи adv T_pair |
+| `Btri` | Definition | трёхмодовая триада с коэффициентами (-5, 8, -3) по разностям весов (1, 4, 9) |
+| `Btri_nl` | Lemma | квадратичные формулы компонент нелинейности для триады Btri |
+| `Btri_energy_conserving` | Lemma | сохранение энергии трёхмодовой триадой Btri |
+| `Btri_no_stretching` | Lemma | нулевое производство энстрофии на любом состоянии для триады Btri |
+| `Btri_bound` | Lemma | равномерная оценка модуля коэффициентов Btri числом 8 |
+| `rhs_wsq_sum_bound` | Lemma | оценка взвешенной суммы квадратов grhs через палинстрофию и квадрат энергии |
+| `small_step_enstrophy_le` | Lemma | невозрастание энстрофии за шаг при stretch == 0 и малом dt |
+| `no_stretching_traj_apriori` | Theorem | априорное убывание энергии и энстрофии на всей траектории без вытяжения |
+| `triad_traj_regular` | Corollary | дискретная регулярность энергии и энстрофии для триады Btri при малом шаге |
+| `gstep_gen` | Definition | шаг Эйлера с произвольным нелинейным членом Nl в нумерации InvariantRegion.v |
+| `giter` | Fixpoint | траектория обобщённого шага gstep_gen за n итераций |
+| `region_invariant_step` | Theorem | сохранение области \|a_k\| <= A_inv(nu)/k за шаг при оценке Nl граничным затуханием |
+| `region_invariant_iter` | Theorem | условное удержание всей траектории giter в инвариантной области |
+| `region_iter_mode_enstrophy` | Corollary | оценка A_inv(nu)^2 вклада каждой моды в энстрофию вдоль траектории в области |
+| `formal_region_invariant` | Corollary | сохранение инвариантной области для формальной системы с нулевым B_coeff |
+| `B_ex` | Definition | сырой тензор без отбора триад для построения контрпримера |
+| `B_ex_bound` | Lemma | линейная оценка антисимметризованного B_ex для аксиом NSCoupling |
+| `ex_coupling` | Definition | экземпляр NSCoupling на основе B_ex в прозрачном режиме Defined |
+| `a_ex` | Definition | модальное состояние с амплитудами 1 и 1/2 на первых двух модах |
+| `a_ex_in_region` | Lemma | принадлежность состояния a_ex инвариантной области при nu = 1, K = 3 |
+| `forcing_in_region_not_a_bound` | Lemma | расхождение между forcing_in_region = 0 и реальной мажорантой mode_forcing = 1 |
+
+**Key lemmas (deep):**
+
+- **`no_stretching_traj_apriori`** - При посылках energy_conserving B K, (forall a, stretch B K a == 0), 0 <= nu, 0 <= dt, \|B k l m\| <= M, 2 * dt * nu * K^2 <= 1 и 4 * dt * M^2 * K^3 * K^2 * E(a0) <= nu доказывает убывание энергии и энстрофии, закрывая посылки full_regularity_2d. _(enstrophy-estimate, zero-stretching, 0-axioms)_
+- **`Btri_no_stretching`** - Для трёхмодовой триады Btri (-5, 8, -3) без дополнительных посылок доказывает forall a, stretch Btri 3 a == 0 при одновременном сохранении энергии. _(triad-interaction, enstrophy-conservation, 0-axioms)_
+- **`region_invariant_iter`** - При 0 < nu, 0 <= dt, dt * nu * K^2 <= 1, in_region nu K a0 и условной оценке \|Nl b k\| <= boundary_damping nu k внутри области доказывает in_region nu K (giter nu dt Nl a0 n) для всех n. _(invariant-region, conditional-regularity, 0-axioms)_
+- **`forcing_in_region_not_a_bound`** - Строит запись ex_coupling : NSCoupling и состояние a_ex в области, где @forcing_in_region ex_coupling 1 1 == 0 при @mode_forcing ex_coupling 1 3 a_ex == 1, опровергая достаточность аксиом NSCoupling без отбора триад. _(audit-counterexample, triad-selection, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Соединяет дискретный баланс энстрофии без вытяжения (со свидетелем Btri) и условную инвариантность области с точным внутренним аудитом Vorticity.v и InvariantRegion.v.
+> _Caveat:_ Размерность пространства и отбор волновых векторов k = l + m не формализованы; шаг зависит от K, а инвариантность области условна по оценке нелинейности.
 

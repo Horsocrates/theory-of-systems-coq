@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**12 files / 216 Qed.** Score distribution: s5=0 / s4=4 / s3=5 / s2=2 / s1=1 / s0=0
+**14 files / 232 Qed.** Score distribution: s5=0 / s4=4 / s3=5 / s2=3 / s1=2 / s0=0
 
 ---
 
@@ -533,4 +533,86 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 3 (new-framing).** Полное 0-аксиомное закрытие бывшей позиции горизонта RHigmanGeneralAlphabet Части X: конструктивная лемма Хигмана для любого конечного алфавита и всех Fin k (0 Defined), теорема Хейнса, двухканальное произведение слов и безрамсеевский гибрид Хигмана–Диксона Sigma^* x N^d.
 > _Caveat:_ Конструктивное доказательство леммы Хигмана через индуктивные бары восходит к Мурти и Кокану–Фридлендеру (1994); вклад — самодостаточная безаксиомная формализация без конвойного зависимого паттерн-матчинга с прямым сцеплением с d-мерным баром Диксона и реестром ChoicePriceMap.v. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: лемма Хигмана для конечного алфавита — классика, её конструктивные доказательства и машинные записи известны (Кокан — Фридлендер и др.; сведения о литературе — по памяти, стоят в списке проверки); вклад — самодостаточная запись без аксиом внутри корпуса и сцепление с баром Диксона. Строка реестра ChoicePriceMap.RHigmanGeneralAlphabet = PHorizon после этого модуля устарела; правка существующего файла — за словом автора.] [04.12.2026, третья очередь: по слову автора реестр ChoicePriceMap.v обновлён — price RHigmanGeneralAlphabet = PZero; higman_horizon_resolved утверждает новую строку; пакет P2.3d применён к страницам X.5 и X.6.] [Сверка с литературой 04.12.2026, список 27: Л2 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).] [04.12.2026, пятая очередь: по слову автора оценка снижена с 4 до 3 — по сверке (Л2, исход А) лемма Хигмана уже записана машинно в других системах; вклад — самодостаточная запись внутри корпуса и сцепление с баром Диксона.]
+
+---
+
+## #2145 - `src/settheory/ListModes.v` - score 1 (exposition)
+
+**Finite Lists Viewed in Multiset and Set Modes: What Each Step Forgets**
+
+- **Topic.** Defines multiset multiplicity (count_occ) and set support (In) on finite lists with decidable equality, proving same_multiset <-> Permutation, support <-> mult > 0, same_multiset -> same_set, and existence of NoDup representatives via nodup. Shows on nat examples that multiset functions ignore order and set functions ignore multiplicity.
+- **Role.** Standalone pedagogical file in settheory illustrating the list -> multiset -> set forgetful chain via Stdlib.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Lists.List, Sorting.Permutation, Arith.PeanoNat, micromega.Lia
+- **E/R/R.** _Elements:_ Finite lists l : list A over A with decidable equality eq_dec. _Roles:_ List position (order) and occurrence count mult l x selectively kept or ignored. _Rules:_ Multiset mode equates lists up to Permutation; set mode keeps only positive-count membership In. _P4:_ Uses only finite lists and decidable equality without infinite sets or quotient types.
+- **Classical counterpart.** Quotient chain FinSeq(A) -> Bag(A) -> FinSet(A); here expressed on finite lists with decidable equality via count_occ, Permutation, and In.
+- **Tags.** set-theory, finite-lists, multisets, exposition, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `mult` | Definition | кратность элемента в списке через count_occ |
+| `support` | Definition | носитель списка как предикат принадлежности In |
+| `same_multiset` | Definition | совпадение кратностей всех элементов двух списков |
+| `same_set` | Definition | совпадение носителей двух списков |
+| `first_step_forgets_exactly_order` | Theorem | равносильность same_multiset и перестановочности Permutation |
+| `support_from_mult` | Theorem | принадлежность носителю тогда и только тогда, когда кратность положительна |
+| `second_step_well_defined` | Theorem | следование равенства множеств same_set из равенства мультимножеств |
+| `set_ignores_order` | Corollary | сохранение носителя same_set при перестановке списка |
+| `set_ignores_multiplicity` | Lemma | сохранение носителя same_set при дублировании головы списка |
+| `set_has_duplicate_free_list` | Theorem | существование списка без повторов NoDup с тем же носителем |
+| `order_is_forgotten` | Theorem | неравенство [1;2;3] и [3;2;1] при совпадении их мультимножеств |
+| `multiplicity_is_forgotten` | Theorem | равенство носителей [1;1;2;3] и [1;2;3] при различии мультимножеств |
+| `set_mode_cannot_see_multiplicity` | Theorem | равенство g [1;1] = g [1] для любой функции, уважающей same_set |
+| `multiset_mode_cannot_see_order` | Theorem | равенство g [1;2] = g [2;1] для любой функции, уважающей same_multiset |
+
+**Key lemmas (deep):**
+
+- **`first_step_forgets_exactly_order`** - При наличии разрешимого равенства eq_dec на A доказывает same_multiset l1 l2 <-> Permutation l1 l2 прямой ссылкой на Permutation_count_occ. _(multiset, permutation, 0-axioms)_
+- **`set_has_duplicate_free_list`** - При разрешимом равенстве eq_dec для каждого списка l предъявляет nodup eq_dec l со свойствами NoDup и same_set l l'. _(finite-sets, nodup, 0-axioms)_
+- **`set_mode_cannot_see_multiplicity`** - Для любой функции g : list nat -> B, инвариантной относительно same_set nat, выводит g [1; 1] = g [1]. _(information-loss, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Наглядная 10-леммовая упаковка цепочки забывания «список -> мультимножество -> множество» поверх готовых лемм Stdlib.
+> _Caveat:_ Все содержательные шаги прямо делегированы Permutation_count_occ, count_occ_In и nodup_In; остальные файлы settheory от этого модуля не зависят.
+
+---
+
+## #2146 - `src/settheory/ZermeloDeterminacy.v` - score 2 (methods)
+
+**Zermelo Determinacy for Finite-Horizon Games over Nat via Classic and L4_witness**
+
+- **Topic.** Defines backward-induction forcing WinI W r h for K-round games with nat moves and arbitrary payoff W : GameState -> Prop from BorelDeterminacy.v. Using Classical_Prop.classic and ToS_Axioms.L4_witness to build strategy functions sI_win and sII_spoil, proves invariant preservation and full determinacy zermelo_determinacy : forall W K, determined W K.
+- **Role.** Upgrades BorelDeterminacy.weak_determinacy from excluded middle on Player I winning to actual strategy construction for finite-horizon games with infinite move branching.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Lists.List, micromega.Lia, Bool, Arith.PeanoNat; ToS: ToS_Axioms, settheory.BorelDeterminacy
+- **E/R/R.** _Elements:_ Histories h : GameState (lists of nat), horizon K : nat, and payoff W : GameState -> Prop. _Roles:_ Forcing predicate WinI W r h and strategy functions sI_win / sII_spoil. _Rules:_ Excluded middle splits on WinI W K []; L4_witness picks at each history a move keeping WinI or ~ WinI. _P4:_ Exhibits the constructivity boundary: finite horizon K with infinite branching nat and undecidable W requires classic + L4_witness.
+- **Classical counterpart.** Zermelo's determinacy theorem for finite-horizon games of perfect information over countably infinite branching nat, proved via backward induction and choice.
+- **Tags.** set-theory, game-theory, zermelo-determinacy, classic, L4_witness
+- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 10 объявлений 2 Closed under the global context; опираются на аксиомы (8): choose_ex, pick, pick_spec, sI_win, sII_spoil, winI_invariant, notwinI_invariant, zermelo_determinacy. Формулировка «no axioms of its own» в STATUS означает лишь отсутствие локальных объявлений Axiom; строки 17–18 шапки прямо указывают зависимость от Classical_Prop.classic и ToS_Axioms.L4_witness. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `WinI` | Fixpoint | рекурсивный предикат способности первого игрока форсировать W за r раундов из позиции h |
+| `choose_ex` | Lemma | существование условного свидетеля для предиката на nat по закону исключённого третьего |
+| `pick` | Definition | выбор натурального хода по предикату через L4_witness и choose_ex |
+| `pick_spec` | Lemma | выполнение предиката Q на выбранном ходе pick Q при непустоте Q |
+| `sI_win` | Definition | выигрывающая стратегия первого игрока, сохраняющая инвариант WinI |
+| `sII_spoil` | Definition | блокирующая стратегия второго игрока, сохраняющая отрицание WinI |
+| `play_step` | Lemma | одношаговое продолжение партии play очередным ходом активного игрока |
+| `winI_invariant` | Lemma | сохранение WinI вдоль первых k раундов при игре по стратегии sI_win |
+| `notwinI_invariant` | Lemma | сохранение ~ WinI вдоль первых k раундов при игре по стратегии sII_spoil |
+| `zermelo_determinacy` | Theorem | детерминированность всякой игры конечной длины K с произвольным предикатом W |
+
+**Key lemmas (deep):**
+
+- **`pick_spec`** - Для Q : nat -> Prop при посылке (exists m, Q m) доказывает Q (pick Q), опираясь на Classical_Prop.classic и ToS_Axioms.L4_witness. _(choice-operator, classic, L4_witness)_
+- **`notwinI_invariant`** - Для любых W, K, sI и k <= K из посылки ~ WinI W K [] выводит ~ WinI W (K - k) (play sI (sII_spoil W K) k) через классическое отрицание всеобщности. _(backward-induction, classic, L4_witness)_
+- **`zermelo_determinacy`** - Для произвольных W : GameState -> Prop и длины K : nat без дополнительных посылок доказывает determined W K с использованием classic и L4_witness. _(zermelo-determinacy, classic, L4_witness)_
+
+**Uniqueness - score 2 (methods).** Лаконичное доказательство теоремы Цермело для игр конечной длины со счётным ветвлением ходов nat и произвольным W, фиксирующее точную аксиоматическую разницу с конечными деревьями из FiniteGameDeterminacy.v.
+> _Caveat:_ 8 из 10 деклараций зависят от аксиом: choose_ex использует Classical_Prop.classic, а pick, pick_spec, sI_win, sII_spoil, winI_invariant, notwinI_invariant и zermelo_determinacy используют одновременно Classical_Prop.classic и ToS_Axioms.L4_witness (свободны от аксиом только WinI и play_step).
 

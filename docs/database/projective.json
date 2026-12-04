@@ -251,5 +251,166 @@
       "caveat": "Гильбертово пространство как пополнение/предел конечномерных стандартно; вклад — явная Q-башня с усечённой метрикой как процесс, не новая функан-конструкция."
     },
     "tags": ["hilbert", "tower", "projective", "quantum", "methods"]
+  },
+  {
+    "num": 2144,
+    "path": "src/projective/ProjectiveLimitConstructive.v",
+    "cluster": "projective",
+    "classical_counterpart": "Projective limit Frechet metric sum 2^(-n) d_n(x_n,y_n) and dyadic interval coding of [-1,1]; here constructive over Q with explicit geometric tail modulus 2^(-N).",
+    "title": "Explicit Tail Moduli for Projective Frechet Distance and Dyadic Circle-Arc Threads",
+    "topic": "Proves an explicit geometric tail bound for non-negative series dominated by (1/2)^n, yielding Cauchy modulus (1/2)^N for Frechet partial sums on any MetricProjSys, and builds a concrete instance Q_metric_tower with min(|x - y|, 1). Also defines a dyadic arc projective system arc_tower under Nat.div2 whose binary threads form nested intervals in [-1, 1] with Cauchy left endpoints.",
+    "role": "Bridges projective/ProjectiveSystem.v and ProjectiveLimit.v with CauchyReal.v, SeriesConvergence.v, and geometry/ManifoldAsLimit.v via explicit moduli and tower instances.",
+    "qed": 12,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, ZArith, Lia, List, Lqa, PeanoNat, Qabs, Bool, Qminmax",
+      "ToS: CauchyReal, SeriesConvergence, projective.ProjectiveSystem, projective.ProjectiveLimit, geometry.ManifoldAsLimit"
+    ],
+    "err": {
+      "elements": "Rational Frechet terms, capped distances capd x y, dyadic arc indices k : nat, and left endpoints tpar b n : Q.",
+      "roles": "Frechet partial sums as finite-stage distances, Nat.div2 as coarsening projection, and arc_thread b as point address.",
+      "rules": "Terms in [0, (1/2)^n] have tail sums <= (1/2)^N; binary choices satisfy Nat.div2 (arc_idx b (S n)) = arc_idx b n.",
+      "p4": "Distances and circle-arc points are Cauchy processes with explicit stage modulus 2^(-n), without classic or completed continua."
+    },
+    "lemmas": [
+      {
+        "name": "Qpow_half_le",
+        "kind": "Lemma",
+        "role": "невозрастание степеней (1/2)^n при росте показателя"
+      },
+      {
+        "name": "geometric_tail",
+        "kind": "Lemma",
+        "role": "двусторонняя оценка хвоста частичных сумм ряда с мажорантой (1/2)^n"
+      },
+      {
+        "name": "dominated_series_cauchy_constructive",
+        "kind": "Theorem",
+        "role": "фундаментальность частичных сумм мажорируемого ряда без классических аксиом"
+      },
+      {
+        "name": "frechet_partials_dominated",
+        "kind": "Corollary",
+        "role": "неотрицательность, геометрическая мажоранта и фундаментальность членов расстояния Фреше"
+      },
+      {
+        "name": "frechet_tail_modulus",
+        "kind": "Theorem",
+        "role": "явный модуль сходимости (1/2)^N для хвоста частичных сумм Фреше в MetricProjSys"
+      },
+      {
+        "name": "capd",
+        "kind": "Definition",
+        "role": "срезанная единицей рациональная метрика min(|x - y|, 1)"
+      },
+      {
+        "name": "capd_cases",
+        "kind": "Lemma",
+        "role": "разбор случаев метрики capd при малом и большом расстоянии"
+      },
+      {
+        "name": "capd_triangle",
+        "kind": "Lemma",
+        "role": "неравенство треугольника для срезанной метрики capd"
+      },
+      {
+        "name": "Q_metric_tower",
+        "kind": "Definition",
+        "role": "экземпляр MetricProjSys для постоянной башни над Q с метрикой capd"
+      },
+      {
+        "name": "Q_metric_tower_frechet_cauchy",
+        "kind": "Corollary",
+        "role": "фундаментальность частичных сумм Фреше в башне Q_metric_tower"
+      },
+      {
+        "name": "arc_tower",
+        "kind": "Definition",
+        "role": "проективная башня диадических дуг с проекцией деления пополам Nat.div2"
+      },
+      {
+        "name": "arc_bit",
+        "kind": "Definition",
+        "role": "перевод булева выбора стадии n в бит 0 или 1"
+      },
+      {
+        "name": "arc_idx",
+        "kind": "Fixpoint",
+        "role": "вычисление индекса диадической дуги стадии n по потоку битов"
+      },
+      {
+        "name": "arc_thread",
+        "kind": "Definition",
+        "role": "согласованная нить башни дуг arc_tower по последовательности битов"
+      },
+      {
+        "name": "tpar",
+        "kind": "Definition",
+        "role": "рациональный левый конец дуги стадии n на отрезке [-1, 1]"
+      },
+      {
+        "name": "thread_arcs_nested",
+        "kind": "Theorem",
+        "role": "вложенность соседних диадических дуг нити стадий n и S n"
+      },
+      {
+        "name": "thread_within",
+        "kind": "Lemma",
+        "role": "вложенность дуги стадии n + k в дугу стадии n"
+      },
+      {
+        "name": "thread_param_range",
+        "kind": "Theorem",
+        "role": "принадлежность всех диадических дуг нити сегменту [-1, 1]"
+      },
+      {
+        "name": "thread_is_cauchy_point",
+        "kind": "Theorem",
+        "role": "оценка разности левых концов tpar b m - tpar b n модулем 2^(-n) при n <= m"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "dominated_series_cauchy_constructive",
+        "analysis": "При (forall n, 0 <= a n) и (forall n, a n <= Qpow (1#2) n) конструктивно доказывает is_cauchy (partial_sum a) через geometric_tail и Qpow_vanish.",
+        "tags": [
+          "constructive-analysis",
+          "cauchy-modulus",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "frechet_tail_modulus",
+        "analysis": "Для любых M : MetricProjSys, нитей x, y и N <= k доказывает явную оценку 0 <= proj_dist_partial M x y k - proj_dist_partial M x y N <= Qpow (1#2) N.",
+        "tags": [
+          "projective-limit",
+          "frechet-metric",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "thread_is_cauchy_point",
+        "analysis": "Для любого потока выборов b : nat -> bool и стадий n <= m доказывает 0 <= tpar b m - tpar b n <= half_pow n, задавая точку дуги как процесс Коши.",
+        "tags": [
+          "circle-arcs",
+          "projective-thread",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Даёт явный геометрический модуль сходимости расстояния Фреше без аксиом, строит первый конкретный экземпляр MetricProjSys и связывает нити диадических дуг с точками Коши полуокружности.",
+      "caveat": "Полнота проективного предела и топологическое отождествление башни дуг с полной окружностью не утверждаются и не формализованы."
+    },
+    "tags": [
+      "projective-limit",
+      "frechet-distance",
+      "dyadic-intervals",
+      "0-axioms"
+    ],
+    "notes": "Фактический счёт: 12 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 19 объявлений Closed under the global context. 12 Qed и 2 Defined (Q_metric_tower, arc_thread). Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
   }
 ]
