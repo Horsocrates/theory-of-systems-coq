@@ -1,0 +1,21 @@
+@@FILE Направления/Математика/Том Математика/12 Геометрия, многообразия, группы Ли/04 Алгебра Ли и инфинитезимальная структура.md
+@@OLD
+[^2]: `LieAlgebraSO3.v`: `bracket_e1_e2`, `bracket_e2_e3`, `bracket_e3_e1` — структурные константы $\varepsilon_{ijk}$.
+@@NEW
+[^2]: `LieAlgebraSO3.v`: `bracket_e1_e2`, `bracket_e2_e3`, `bracket_e3_e1` — структурные константы $\varepsilon_{ijk}$. Полная таблица девяти скобок базиса с символом $\varepsilon_{ijk}$ — `structure_constants_full`; скобка любых двух векторов восстанавливается из трёх скобок базиса — `bracket_from_structure_constants` (`geometry/LieAlgebraCayleyBridge.v`).
+@@END
+@@OLD
+[^3]: `LieAlgebraSO3.v`: `bracket_antisym`, `bracket_self_zero`, `bracket_add_l`/`bracket_scale_l` (и правые версии), `jacobi` (тождество Якоби) и `so3_nonabelian`. В геометрическом слое ToS это базовая алгебра Ли со скобкой и Якоби.
+@@NEW
+[^3]: `LieAlgebraSO3.v`: `bracket_antisym`, `bracket_self_zero`, `bracket_add_l`/`bracket_scale_l` (и правые версии), `jacobi` (тождество Якоби) и `so3_nonabelian`. В геометрическом слое ToS это базовая алгебра Ли со скобкой и Якоби. Согласованность скобки с равенством векторов и законы векторного пространства $ℚ^3$ — `bracket_compat`, `V3_vector_space` (`geometry/LieAlgebraCayleyBridge.v`).
+@@END
+@@OLD
+[^4]: `LieAlgebraSO3.v`: базисные скобки `bracket_e1_e2` и т.д. суть структурные константы, общие для $\so(3)$ и $\su(2)$ (определение `structure_constant_123`). Формализована рациональная $\so(3)$-модель ($ℚ^3$ со скобкой); совпадение со $\su(2)$ — математическое чтение тех же структурных констант, не отдельная формализация матриц Паули над $ℂ$.
+@@NEW
+[^4]: `LieAlgebraSO3.v`: базисные скобки `bracket_e1_e2` и т.д. суть структурные константы, общие для $\so(3)$ и $\su(2)$ (`structure_constant_123` — второе имя теоремы `bracket_e1_e2`). Изоморфизм — `geometry/LieAlgebraCayleyBridge.v`: $\su(2)$ взята как чистые кватернионы с коммутатором, и коммутатор кватернионов есть скобка Ли (`Hcomm_lie`); $T(v)=v/2$ — линейная биекция $ℚ^3$ на чистые кватернионы, переводящая векторное произведение в коммутатор (`so3_iso_su2`); $\so(3)$ как кососимметрические матрицы с коммутатором — `hat_bracket`. Накрытие в первом порядке: сопряжение кватернионом $1+t T(v)$ действует как $w\mapsto w+t [v,w]$ с точностью до $t^2$ (`cover_first_order`). Матриц Паули над $ℂ$ в формализации нет.
+@@END
+@@OLD
+[^5]: `CayleySO3.v` (0 аксиом): `cay_num` (числитель Кэли), `cay_orthogonal_scaled` ($N^{\mathsf T}N=(1+\norm{v}^2)^2 I$ — кольцевое тождество), `cay_det_scaled`, `cay_identity` ($v=0\mapsto I$) и конкретный `rot90x`. Двумерная карта — `cayley_on_circle` (`RationalRotationGroup.v`).
+@@NEW
+[^5]: `CayleySO3.v` (0 аксиом): `cay_num` (числитель Кэли), `cay_orthogonal_scaled` ($N^{\mathsf T}N=(1+\norm{v}^2)^2 I$ — кольцевое тождество), `cay_det_scaled`, `cay_identity` ($v=0\mapsto I$) и конкретный `rot90x`. Двумерная карта при всяком рациональном $t$ — `cayley2_in_SO2Q` (`geometry/LieAlgebraCayleyBridge.v`) и `cayley_on_circle_Q`, `cayley_complete` (`geometry/RotationGroupsOverQ.v`); `cayley_on_circle` (`RationalRotationGroup.v`) — тождество для целого $t$. Мост целиком — `geometry/LieAlgebraCayleyBridge.v` (0 аксиом): таблица `cay_num` есть числитель матрицы $(I+K)(I-K)^{-1}$ при $K=\hat v$ (`cay_num_is_numerator`, `cay_is_cayley_transform`); нормированная матрица лежит в $\SO(3,ℚ)$ при всяком $v$ (`cay_in_SO3`); в первом порядке по $t$ действие матрицы Кэли от $tv$ на вектор $w$ есть $w+2t [v,w]$ (`cay_first_order_is_bracket`); закон композиции — произведение матриц Кэли от $a$ и $b$ есть матрица Кэли от $(a+b+[a,b])/(1-a\cdot b)$ (`cayley_composition_law`); образ — в точности повороты со следом, отличным от $-1$ (`cayley_bijection_onto_SO3_without_half_turns`), он не замкнут относительно умножения (`cayley_image_not_closed`), но всякая матрица из $\SO(3,ℚ)$ есть произведение двух матриц Кэли (`SO3Q_generated_by_cayley`). Формуле $(I-K)(I+K)^{-1}$ отвечает транспонированная матрица — значение при $-v$ (`cayley_minus_plus_is_transpose`).
+@@END

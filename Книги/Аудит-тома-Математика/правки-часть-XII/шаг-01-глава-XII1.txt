@@ -1,0 +1,45 @@
+@@FILE Направления/Математика/Том Математика/12 Геометрия, многообразия, группы Ли/01 Геометрия как рациональная и решёточная структура.md
+@@OLD
+параметризованное семейство (в классическом чтении оно покрывает все рациональные точки
+сферы, кроме полюса). Формально используется прямое направление: всякая рациональная пара
+даёт точку сферы.[^7]
+@@NEW
+параметризованное семейство: оно покрывает все рациональные точки сферы, кроме полюса.
+Формально доказаны оба направления: всякая рациональная пара даёт точку сферы, и всякая
+рациональная точка сферы, кроме полюса, получается из единственной рациональной пары.[^7]
+@@END
+@@OLD
+[^6]: `PythagoreanTree.v`: три матрицы Барнинга, сохраняющие пифагоровость, корень $(3,4,5)$, первые потомки, рост гипотенузы, `no_isosceles_pyth` ($a\neq b$). Полное *покрытие* дерева — математическое чтение.
+@@NEW
+[^6]: `PythagoreanTree.v`: три матрицы Барнинга, сохраняющие пифагоровость, корень $(3,4,5)$, первые потомки, `no_isosceles_pyth` ($a\neq b$). Рост гипотенузы у всякого потомка всякого узла дерева, для всех трёх матриц, — `bnode_child_hyp_grows` (`geometry/RationalLoci.v`); всякий узел дерева — положительная пифагорова тройка (`bnode_positive_pyth`). Полное *покрытие* дерева — математическое чтение.
+@@END
+@@OLD
+[^7]: `RationalSphere.v`: `stereographic_on_sphere` (образ лежит на сфере — пифагорова четвёрка), конкретные точки и `no_integer_diagonal_sphere` (нет точки с $x=y=z$).
+@@NEW
+[^7]: `RationalSphere.v`: `stereographic_on_sphere` (пифагорова четвёрка для целых $p$, $q$), конкретные точки и `no_integer_diagonal_sphere` (нет целой точки с $x=y=z$). Для рациональной пары и в обе стороны — `geometry/RationalLoci.v`: `stereographic_Q_on_sphere` (всякая рациональная пара даёт точку сферы), `stereographic_Q_complete` (всякая рациональная точка сферы, кроме полюса, получается из рациональной пары), `stereographic_Q_injective` (пара восстанавливается по точке); свод — `sphere_rational_points_exactly`. Рациональной точки с $x=y=z$ нет — `no_rational_diagonal_sphere`.
+@@END
+@@OLD
+[^8]: `ConicDuality.v`: `diophantus_circle`, `param_on_hyperbola` — рациональная параметризация коник.
+@@NEW
+[^8]: `ConicDuality.v`: `diophantus_circle`, `param_on_hyperbola` — формулы параметризации дают точки коник. Сама хорда и полнота — `geometry/RationalLoci.v`: прямая с рациональным наклоном через точку $(-1,0)$ пересекает окружность ещё ровно в одной точке, и она рациональна (`chord_second_intersection`); рациональные точки окружности — в точности $(-1,0)$ и образ параметризации (`circle_rational_points_exactly`); то же для гиперболы $g^2-s^2=1$ (`hyperbola_rational_points_exactly`); точки окружности занумерованы натуральными числами (`circle_points_enumerated`).
+@@END
+@@OLD
+[^9]: `PickTheorem.v`: `tarea_det` (площадь через определитель${}={}$шнуровку), `pick_rectangle`, `unimodular_triangle_doubled_one`, инвариантность переноса. Полная индуктивная теорема Пика для произвольного многоугольника — следующий слой.
+@@NEW
+[^9]: `PickTheorem.v`: `tarea_det` (площадь через определитель${}={}$шнуровку), инвариантность переноса. Случаи формулы Пика со счётом узлов — `geometry/LatticePick.v`: узлы прямоугольника перечислены списком без повторений и сосчитаны — внутренних $(w-1)(h-1)$, граничных $2(w+h)$ (`pick_rectangle_counted`), и счёт сведён с площадью по шнуровке (`pick_formula_rectangle`); в унимодулярном треугольнике узлов, кроме трёх вершин, нет, то есть $I=0$, $B=3$ (`pick_unimodular_triangle`); единичный треугольник — его частный случай (`pick_formula_unit_triangle`). В самом `PickTheorem.v` леммы `pick_rectangle` и `unimodular_triangle_doubled_one` — алгебраические тождества, в которые числа узлов подставлены формулами. Полная индуктивная теорема Пика для произвольного многоугольника — следующий слой.
+@@END
+@@OLD
+[^10]: `LatticeEquilateral.v`: `equilateral_forces_3sq` ($(pt-rq)^2=3(pr+qt)^2$) и `no_lattice_equilateral` (целочисленные рёбра не образуют равносторонний треугольник): $3$ оказался бы квадратом, что невозможно (иррациональность $\sqrt3$). Машинно проверено.
+@@NEW
+[^10]: `LatticeEquilateral.v`: `equilateral_forces_3sq` ($(pt-rq)^2=3(pr+qt)^2$) и `no_lattice_equilateral` (целочисленные рёбра не образуют равносторонний треугольник): $3$ оказался бы квадратом, что невозможно (иррациональность $\sqrt3$). Машинно проверено. В вершинах: трёх узлов решётки с попарно равными ненулевыми расстояниями нет — `no_lattice_equilateral_vertices` (`geometry/LatticeRegularPolygons.v`).
+@@END
+@@OLD
+[^11]: `LatticePolygons.v`: `square_on_lattice`, `no_lattice_pentagon`, `phi_sq_no_rational` ($\varphi^2=d^2/s^2$ иррационально); равносторонний и шестиугольник — через `no_lattice_equilateral`.
+@@NEW
+[^11]: `LatticePolygons.v`: `square_on_lattice`, `no_lattice_pentagon` (уравнение $D^2-3DS+S^2=0$ не имеет целых решений с $S\neq0$), `phi_sq_no_rational` ($\varphi^2=d^2/s^2$ иррационально). Фигуры как наборы узлов — `geometry/LatticeRegularPolygons.v`: из расстояний между четырьмя последовательными вершинами правильного пятиугольника выведено это уравнение (`pentagon_relation`), поэтому пяти узлов решётки, образующих правильный пятиугольник, нет (`no_regular_lattice_pentagon`); у правильного шестиугольника вершины через одну образуют равносторонний треугольник, поэтому нет и его (`no_regular_lattice_hexagon`, через `no_lattice_equilateral`).
+@@END
+@@OLD
+[^12]: `EisensteinTriples.v`: `enorm`${}=a^2-ab+b^2$, `eisenstein_triples`, `eisenstein_norm_mult` — целочисленные стороны с углом $60^\circ$ ($60^\circ$-аналог пифагоровых троек).
+@@NEW
+[^12]: `EisensteinTriples.v`: `enorm`${}=a^2-ab+b^2$, `eisenstein_triples`, `eisenstein_norm_mult` — целочисленные стороны с углом $60^\circ$ ($60^\circ$-аналог пифагоровых троек). Равносторонний треугольник на этой решётке: точки $0$, $a+b\omega$ и $(a+b\omega)(1+\omega)$ попарно на одном расстоянии — `eisenstein_lattice_equilateral` (`geometry/LatticeRegularPolygons.v`).
+@@END

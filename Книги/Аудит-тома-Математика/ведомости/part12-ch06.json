@@ -1,0 +1,945 @@
+{
+ "batch": "audit-part-12",
+ "chapter": "12 Геометрия, многообразия, группы Ли/06 Синтез и карта границ.md",
+ "checked": "2026-12-01",
+ "auto": true,
+ "records": [
+  {
+   "line": 10,
+   "theorem": "barA_pyth",
+   "file": "src/stdlib/PythagoreanTree.v",
+   "claim": "фигура — локус под правилом (пифагорово дерево, стереография, хорда Диофанта)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "barA_pyth (:66), barB_pyth (:77), barC_pyth (:88): три преобразования Барнинга переводят всякую целую тройку с a² + b² = c² в такую же тройку; корень 3-4-5 и первые потомки — pyth_seed, barABC_345. Что дерево перечисляет все примитивные тройки, в src не доказано; глава XII.1 (сноска 6) называет это чтением, синтез говорит о дереве как о примере правила."
+  },
+  {
+   "line": 10,
+   "theorem": "stereographic_on_sphere",
+   "file": "src/stdlib/RationalSphere.v",
+   "claim": "фигура — локус под правилом (пифагорово дерево, стереография, хорда Диофанта)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stereographic_on_sphere (:56): forall p q : Z, (2p)² + (2q)² + (p² + q² − 1)² = (p² + q² + 1)² — тождество для целых p, q (прямое направление). Что так получаются все рациональные точки сферы, не доказано; страница относит общую параметризацию сферы к несделанному (стр. 35–38)."
+  },
+  {
+   "line": 10,
+   "theorem": "diophantus_circle",
+   "file": "src/stdlib/ConicDuality.v",
+   "claim": "фигура — локус под правилом (пифагорово дерево, стереография, хорда Диофанта)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "diophantus_circle (:59): forall p q : Z, (q² − p²)² + (2pq)² = (q² + p²)² — тождество для целых p, q; param_on_hyperbola (:91) — для всякого рационального t с t² ≠ 1. Для окружности при всяком рациональном t — param_on_circle (stdlib/PythagoreanTriples.v:89), страницами Части не назван. Полноты параметризации (всякая рациональная точка получается) в src нет."
+  },
+  {
+   "line": 10,
+   "theorem": "pick_formula_rectangle",
+   "file": "src/geometry/LatticePick.v",
+   "claim": "мера — конечная величина (площадь Пика, шнуровка)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): pick_formula_rectangle (LatticePick.v:323): удвоенная площадь прямоугольника по шнуровке (сумма tarea двух треугольников, rectangle_shoelace :317) равна 2 * I_rect + B_rect − 2. Closed under the global context. pick_rectangle_counted (LatticePick.v:286): forall w h : nat, I_rect (S w) (S h) = w * h /\\ B_rect (S w) (S h) = 2 * (S w + S h) /\\ 2 * I_rect (S w) (S h) + B_rect (S w) (S h) = 2 * (S w * S h) + 2; I_rect, B_rect (:225–226) — длины отфильтрованного списка узлов rect_grid (:168); список без повторений — rect_grid_nodup (:214). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 10,
+   "theorem": "no_lattice_equilateral",
+   "file": "src/stdlib/LatticeEquilateral.v",
+   "claim": "Края — $\\sqrt{}$-обструкции.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_lattice_equilateral (:98): для всех целых p, q, r, t из |u|² = |v|², |u|² = |v − u|², |u|² > 0 следует False — равностороннего треугольника с целыми вершинами нет (общая теорема о координатах). Также no_rational_60 (stdlib/RationalRotationGroup.v:118), no_isosceles_pyth (stdlib/PythagoreanTree.v:126), no_integer_diagonal_sphere (stdlib/RationalSphere.v:85)."
+  },
+  {
+   "line": 11,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "Кривизна — локальный дефект ($\\sum\\delta/\\pi=2\\chi$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): было пять вычислений при подставленных числах; теперь — descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 11,
+   "theorem": "refine_total_defect",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "claim": "многообразие — рефайнинг-триангуляция",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): refine_total_defect (TriangulationRefinement.v:354): forall n V0 fs, tri_surface V0 fs -> total_defect (concat (refine_surface n V0 fs)) (V0 + n) == total_defect (concat fs) V0; стадии вложены — прежние грани, кроме разбитой, остаются (stellar_keeps_faces, :223), вершины остаются (refine_vertices_nested, :430); прежние вершины хранят дефект (refine_defect_old, :379), новые плоски (refine_defect_new, :390). Closed under the global context. Примеры: sphere_stage (:455), flat_stage (:542).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 11,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "окружность — монотонный процесс вписанных многоугольников без последней стадии",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context. Без последней стадии: poly_area_never_attains (:873).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 12,
+   "theorem": "SO2Q_group",
+   "file": "src/algebra/NormTowerUnits.v",
+   "claim": "$\\SO(2,ℚ)$ (мультипликативная норма)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO2Q_group (:279): матрицы 2×2 с AᵀA = I и det A = 1 (SO2Q, :147) замкнуты по умножению, содержат единицу, умножение ассоциативно, обратная — транспонированная, группа коммутативна. Файл Части XI (декабрь 2026). В файле, названном страницами Части XII (stdlib/RationalRotationGroup.v), — отдельные тождества: rotation_compose_closed (:64, тождество двух квадратов), rotation_identity (:77), rotation_inverse (:81)."
+  },
+  {
+   "line": 12,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "кватернионы и двойное накрытие $\\SU(2)\\to\\SO(3)$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 12,
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "кристаллографическое ограничение ($1,2,3,4,6$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "integer_matrix_orders_exactly (:679): forall n, (exists A : M2Z, M_order A n) <-> n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6 — о порядке целочисленной матрицы 2×2 (файл Части XI). В файле, который называют страницы Части XII (stdlib/CrystallographicRestriction.v), — теорема о рациональном следе: crystallographic_restriction (:196), realizable_orders (:129). Решётки как объекта в src нет."
+  },
+  {
+   "line": 13,
+   "theorem": "so3_iso_su2",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "$\\so(3)\\cong\\su(2)$ над $ℚ$ как $(ℚ^3,\\times)$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (формализацией; текст фразы не менялся): в формализации была одна алгебра (ℚ³, ×); теперь — so3_iso_su2 (LieAlgebraCayleyBridge.v:422): T(v) = v/2 (:150) переводит ℚ³ в чистые кватернионы; всякий чистый кватернион есть T v; T инъективно и линейно; Heq (Hcomm (T a) (T b)) (T (bracket a b)). Коммутатор кватернионов — скобка Ли (Hcomm_lie, :370). Матриц Паули над ℂ в формализации нет: su(2) — чистые кватернионы с коммутатором. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 13,
+   "theorem": "jacobi",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "структурные константы, тождество Якоби",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "jacobi (:101): forall a b c, [a,[b,c]] + [b,[c,a]] + [c,[a,b]] = 0 — для всех векторов ℚ³; bracket_antisym (:79), bracket_add_l, bracket_scale_l, bracket_add_r, bracket_scale_r (:83–:96) — для всех векторов. Структурные константы — bracket_e1_e2, bracket_e2_e3, bracket_e3_e1 (:63–:69); остальные базисные скобки следуют из антисимметрии."
+  },
+  {
+   "line": 13,
+   "theorem": "cay_orthogonal_scaled",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "экспонента заменена рациональным отображением Кэли",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cay_orthogonal_scaled (:80): NᵀN = (1 + |v|²)²·I и cay_det_scaled (:89): det N = (1 + |v|²)³ — для всех рациональных x, y, z, где N = cay_num x y z (:74) — выписанная матрица числителя. Нормированная матрица N/(1 + |v|²) в файле не определена; что она ортогональна с определителем 1 при всех v — прямое следствие (Check.v, cay_in_SO3). Связи с экспонентой в src нет — страница говорит о замене."
+  },
+  {
+   "line": 14,
+   "theorem": "plen_ge",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "Геодезическая — роль-экстремаль (кратчайший дискретный путь / орбита)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Кратчайший дискретный путь»: plen_ge (:116): forall l a, d1 a (pend a l) <= plen a l — для всякого конечного пути по рациональным точкам плоскости, в метрике ℓ¹ (d1, :46); straight_is_shortest (:130), geodesic_insert (:140). Общая теорема. Об «орбите» — следующая запись."
+  },
+  {
+   "line": 14,
+   "theorem": "isco_is_6M",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "Геодезическая — роль-экстремаль (кратчайший дискретный путь / орбита)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «орбита» в прежнем файле — значения определений на числах; теперь — stable_iff_outside_6M (DiscreteGeodesicsGravity.v:337): forall M L u, ~ L == 0 -> (0 < Vs2 M L u <-> 6 * M * u < 1); Vs M L u := (1 - 2*M*u) * (1 + L*L*u*u) (:326); Vs1, Vs2, Vs3 — коэффициенты разложения Vs(u + h) − Vs(u) по степеням h (Vs_expand, :331), условие круговой орбиты — Vs1 M L u == 0. Closed under the global context. isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 14,
+   "theorem": "flat_lattice_zero_action",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "кривизна-дефект выражает гравитацию (геометрическое чтение; действие Редже)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Страница называет это чтением. В файле: deficit_angle k := 44/7 − k·22/21 (:73, π заменено на 22/7), regge_action (:160) — сумма дефектов, умноженная на площадь одного треугольника (433/1000·ℓ²); flat_lattice_zero_action (:178): при всех валентностях 6 действие равно 0. ReggeLattice (:133) — число вершин и функция валентностей, без триангуляции. Теоремы, связывающей дефект с тяготением, в src нет."
+  },
+  {
+   "line": 18,
+   "theorem": null,
+   "file": null,
+   "claim": "Всё это — конечные рациональные данные на каждой стадии, а геометрический слой ToS (`src/geometry/`) сверен как 0-аксиомный.[^1]",
+   "page_price": "0-аксиомный",
+   "verdict": "ok",
+   "note": "Цена верна: в src/geometry семь файлов; Print Assumptions всех 85 объявлений Lemma/Theorem этих файлов — Closed under the global context (пробный файл PA.v). Строк Axiom, Parameter, Admitted нет; подключена только стандартная библиотека (QArith, Qabs, Lqa, Lia, List, ZArith).",
+   "assumptions": "85 объявлений 7 файлов src/geometry: Closed under the global context"
+  },
+  {
+   "line": 22,
+   "theorem": null,
+   "file": null,
+   "claim": "Конечно-актуально и без аксиом.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "Для семи файлов src/geometry и десяти файлов «существующего корпуса» сноски 1 цена верна: 197 объявлений — Closed under the global context (PA.v). Единственное исключение во всём кластере Части (581 объявление 41 файла) — две леммы о метрике Фреше в projective/ProjectiveLimit.v; оно записано к строке 31, где назван проективный предел.",
+   "assumptions": "197 объявлений 17 файлов: Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "frechet_partials_cauchy",
+   "file": "src/projective/ProjectiveLimit.v",
+   "claim": "Система ToS-геометрии *покрывает* (0 аксиом)",
+   "page_price": "0 аксиом; в столбце «Цена»: нет",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (вопрос 3 — вариант 1; формализацией, текст не менялся): frechet_partials_cauchy (ProjectiveLimit.v:295): forall M (x y : ProjElem (mps_sys M)), is_cauchy (proj_dist_partial M x y) — с 01.12 доказана явной оценкой хвоста (proj_dist_partial_tail, :279); прежде стояла на Classical_Prop.classic через q_inc_bounded_cauchy. frechet_tail_modulus (ProjectiveLimitConstructive.v:127): при N <= k хвост частичных сумм не больше Qpow (1 # 2) N. Print Assumptions всех 48 объявлений ProjectiveLimit.v — Closed under the global context (_p12step3/VerifyStep3.v). Две леммы, стоявшие на classic (frechet_partials_cauchy и frechet_tail_vanishes, :493), теперь закрыты; остальные 579 объявлений 41 файла кластера были закрыты при первой вычитке.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "pick_unimodular_triangle",
+   "file": "src/geometry/LatticePick.v",
+   "claim": "рациональная/решёточная геометрия (вкл. шнуровку и базовые случаи Пика)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): pick_unimodular_triangle (LatticePick.v:128): forall a b c d : Z, a*d - b*c = 1 -> узлы замкнутого треугольника (0,0), (a,b), (c,d) суть в точности три вершины (in_tri, :70); вершины попарно различны; внутренних узлов нет; tarea 0 0 a b c d = 2 * 0 + 3 - 2. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "rotation_compose_closed",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "группы симметрий над $ℚ$ — $\\SO(2,ℚ)$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В названном страницами Части файле — замкнутость (rotation_compose_closed, :64), единица и обратный как отдельные тождества на координатах. Группа как целое — SO2Q_group (algebra/NormTowerUnits.v:279, файл Части XI): матрицы SO(2,ℚ) замкнуты, с единицей, ассоциативностью, обратной и коммутативностью; rot_mul (:206) связывает умножение матриц с rcompose этого файла. Closed under the global context."
+  },
+  {
+   "line": 31,
+   "theorem": "unit_quaternions_form_group",
+   "file": "src/algebra/NormTowerUnits.v",
+   "claim": "кватернионы${}+{}$двойное накрытие $\\SU(2)\\to\\SO(3)$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "«Кватернионы»: unit_quaternions_form_group (:500) — единичные рациональные кватернионы (запись H из geometry/QuaternionRotation.v) замкнуты по умножению, умножение ассоциативно, есть единица и обратный-сопряжённый. Мультипликативность нормы — Hnorm2_mult (QuaternionRotation.v:82). «SU(2)» здесь — запись из четырёх рациональных чисел, не комплексные матрицы 2×2. О накрытии — следующая запись."
+  },
+  {
+   "line": 31,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "кватернионы${}+{}$двойное накрытие $\\SU(2)\\to\\SO(3)$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3). Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "trace_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "кристаллографическое ограничение ($1,2,3,4,6$)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Построено как теоремы о порядке: trace_orders_exactly (:239) — для рационального следа; integer_matrix_orders_exactly (:679) — для целочисленной матрицы 2×2: порядок n реализуется тогда и только тогда, когда n ∈ {1, 2, 3, 4, 6}. Closed under the global context. Что симметрия решётки в её базисе есть целочисленная матрица — чтение (решётки как объекта в src нет)."
+  },
+  {
+   "line": 31,
+   "theorem": "finite_rotation_subgroups_over_Q",
+   "file": "src/geometry/FiniteRotationSubgroups.v",
+   "claim": "конечные подгруппы",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): были только элементы порядка 3; теперь — finite_rotation_subgroups_over_Q (FiniteRotationSubgroups.v:378): cyc3, klein4, tetra12, cube24 суть конечные подгруппы SO(3,ℚ) (finite_rotation_subgroup, :193) из 3, 4, 12 и 24 элементов; попарная различность — в теоремах о каждой (:266, :276, :286, :328); образ всякой конечной подгруппы единичных кватернионов есть конечная подгруппа поворотов (image_of_unit_subgroup, :226). Классификация конечных подгрупп — горизонт. Closed under the global context. Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "so3_iso_su2",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "алгебра Ли $\\so(3)\\cong\\su(2)$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (формализацией; текст фразы не менялся): so3_iso_su2 (LieAlgebraCayleyBridge.v:422): T(v) = v/2 (:150) переводит ℚ³ в чистые кватернионы; всякий чистый кватернион есть T v; T инъективно и линейно; Heq (Hcomm (T a) (T b)) (T (bracket a b)). Коммутатор кватернионов — скобка Ли (Hcomm_lie, :370). Матриц Паули над ℂ в формализации нет: su(2) — чистые кватернионы с коммутатором. Closed under the global context. Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "кривизна${}={}$угловой дефект (Декарт/Гаусс–Бонне, Форман, Редже)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): «Декарт/Гаусс–Бонне»: descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context. Цена верна: Print Assumptions всех объявлений четырёх файлов шага — Closed under the global context (_p12step2/VerifyStep2.v).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "forman_curvature",
+   "file": "src/physics/GraphCurvature.v",
+   "claim": "кривизна${}={}$угловой дефект (Декарт/Гаусс–Бонне, Форман, Редже)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "«Форман»: forman_curvature (:35) — определение 4 − deg u − deg v + 3·(число общих соседей) для графа, заданного списками смежности, и вычисления на четырёх графах: chain_flat (:88), k4_curvature (:116), tri_curvature (:128), star_curvature (:148). Общих утверждений о кривизне Формана нет; это комбинаторная кривизна ребра, не угловой дефект. 15 объявлений — Closed under the global context."
+  },
+  {
+   "line": 31,
+   "theorem": "deficit_flat",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "кривизна${}={}$угловой дефект (Декарт/Гаусс–Бонне, Форман, Редже)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "«Редже»: deficit_angle (:73) для вершины из k правильных треугольников при π ≈ 22/7; deficit_flat (:77): k = 6 даёт 0; deficit_positive (:84), deficit_negative (:93) — знак при k < 6 и k > 6 (для всех k); flat_lattice_zero_action (:178). Решётка — число вершин и функция валентностей, без триангуляции. В файле подключён модуль Classical, но все 18 объявлений — Closed under the global context."
+  },
+  {
+   "line": 31,
+   "theorem": "refine_total_defect",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "claim": "многообразие${}={}$процесс (рефайнинг / окружность-предел / проективный предел)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): «Рефайнинг»: refine_total_defect (TriangulationRefinement.v:354): forall n V0 fs, tri_surface V0 fs -> total_defect (concat (refine_surface n V0 fs)) (V0 + n) == total_defect (concat fs) V0; стадии вложены — прежние грани, кроме разбитой, остаются (stellar_keeps_faces, :223), вершины остаются (refine_vertices_nested, :430); прежние вершины хранят дефект (refine_defect_old, :379), новые плоски (refine_defect_new, :390). Closed under the global context. sphere_manifold_is_icosahedron_refinement (TriangulationRefinement.v:501): forall K, pm_vertices sphere_manifold K = 12 + 10 * K /\\ length (concat (sphere_stage K)) = 2 * pm_edges sphere_manifold K /\\ pm_total_deficit sphere_manifold K == (22 # 7) * total_defect (concat (sphere_stage K)) (pm_vertices sphere_manifold K). Closed under the global context. Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "многообразие${}={}$процесс (рефайнинг / окружность-предел / проективный предел)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): «Окружность-предел»: circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context. poly_area_never_attains (CirclePolygonProcess.v:873): forall L : Q, (forall n, poly_area n <= L) -> forall n, poly_area n < L — ни одна стадия не достигает никакой верхней границы процесса; общая форма — strictly_increasing_never_attains (:444). Closed under the global context. Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "ProjSys",
+   "file": "src/projective/ProjectiveSystem.v",
+   "claim": "многообразие${}={}$процесс (рефайнинг / окружность-предел / проективный предел)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "«Проективный предел»: Record ProjSys (:40) — башня типов с проекциями и равенствами, ProjElem (:53) — совместимая нить; морфизмы, произведения, сдвиги, примеры Q_tower, QVec_tower, interval_sys. Общая схема; примера, связанного с триангуляциями или многообразиями, в файлах нет (поиск по словам manifold, triangul, polygon, circle — пусто). О цене — запись к этой же строке (расхождение 9)."
+  },
+  {
+   "line": 31,
+   "theorem": "cay_det_scaled",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "$\\exp$ заменена Кэли (2D и 3D)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "3D: cay_orthogonal_scaled (:80), cay_det_scaled (:89) — тождества для числителя при всех рациональных x, y, z; пример — cay_num_90x (:105), rot90x_orthogonal (:109), rot90x_det (:115). 2D: cayley_on_circle (stdlib/RationalRotationGroup.v:96) — для целого t; для всякого рационального t — param_on_circle и закон сложения параметра param_group_law (stdlib/PythagoreanTriples.v:89, :180), страницами Части не названы. Closed under the global context."
+  },
+  {
+   "line": 31,
+   "theorem": "straight_is_shortest",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "геодезические дискретно (кратчайший путь; орбиты ISCO/Кеплер)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "«Кратчайший путь»: straight_is_shortest (:130): forall l a b, pend a l = b -> plen a [b] <= plen a l — для всякого конечного пути в метрике ℓ¹ на ℚ²; plen_ge (:116), d1_triangle (:98), geodesic_insert (:140). Closed under the global context. Об орбитах — следующие записи."
+  },
+  {
+   "line": 31,
+   "theorem": "isco_is_6M",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "геодезические дискретно (кратчайший путь; орбиты ISCO/Кеплер)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «ISCO»: isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context. Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "kepler_third_law_circular",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "геодезические дискретно (кратчайший путь; орбиты ISCO/Кеплер)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «Кеплер»: kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context. Цена верна.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 32,
+   "theorem": null,
+   "file": null,
+   "claim": "гладкое многообразие как завершённый континуум; алгебра Ли над $ℝ$ и аналитическая экспонента; непрерывный тензор кривизны, связность и уравнение Эйнштейна; непрерывный Гаусс–Бонне; гладкая риманова метрика",
+   "page_price": "континуум",
+   "verdict": "ok",
+   "note": "Статус назван верно: ничего из перечисленного в src нет; библиотека Reals не подключается ни в одном из 41 файла кластера, тригонометрических функций и экспоненты в них нет."
+  },
+  {
+   "line": 34,
+   "theorem": null,
+   "file": null,
+   "claim": "Верхний ярус — то, что система *есть*: конечно-рациональная геометрия, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Цена верна для всех объявлений кластера (полная проверка 04.12): двадцать один файл src/geometry — 896, десять названных в сноске 1 модулей — 163, два файла проективного предела — 67; все Closed under the global context. При первой вычитке исключением были две леммы файла проективного предела (classic); на шаге 3 они передоказаны без classic по слову автора.",
+   "assumptions": "896 объявлений 21 файла src/geometry, 163 объявления 10 модулей, 67 объявлений 2 файлов проективного предела: Closed under the global context"
+  },
+  {
+   "line": 35,
+   "theorem": null,
+   "file": null,
+   "claim": "отдельные недостроенные места верхнего слоя (полная теорема Пика для произвольных многоугольников, полная классификация правильных решёточных многоугольников, полнота дерева Барнинга, классификация конечных подгрупп вращений, инвариантность эйлеровой характеристики при всякой перестройке триангуляции) суть *труд-бэклог* над $ℚ$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора): пункт «общая параметризация рациональной сферы» снят — после шага 1 она доказана в обе стороны (sphere_rational_points_exactly, geometry/RationalLoci.v:216), и глава XII.1 об этом говорит. Два прежних пункта названы верно: общей теоремы Пика нет (доказаны унимодулярный треугольник и прямоугольник — geometry/LatticePick.v); из правильных решёточных многоугольников разобраны n = 3, 5, 6 и пример n = 4 (geometry/LatticeRegularPolygons.v), общее n — горизонт. Вопрос 2 — вариант 1: вписаны три открытых места, названные в журнале шагов как горизонт Части, — полнота дерева Барнинга (шаг 1), классификация конечных подгрупп вращений (шаг 4), инвариантность эйлеровой характеристики при всякой перестройке триангуляции (шаг 3)."
+  },
+  {
+   "line": 40,
+   "theorem": null,
+   "file": null,
+   "claim": "*Карта границ Части XII: система покрывает рациональную геометрию, кривизну-дефект, группы симметрий, алгебру Ли и процесс-многообразие (0 аксиом)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Цена верна для 579 из 581 объявления кластера (PA.v); исключение записано к строке 31 (расхождение 9). О том, что именно стоит за словами «кривизна-дефект», «группы симметрий», «процесс-многообразие», — записи к строке 31.",
+   "assumptions": "579 из 581 объявления 41 файла: Closed under the global context; 2 — Classical_Prop.classic"
+  },
+  {
+   "line": 54,
+   "theorem": "refine_total_defect",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "claim": "гладкое многообразие — не стена, а *процесс* (рефайнинг-триангуляция, 12.2): континуум-объект становится незавершающейся башней приближений",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): башня приближений теперь составлена из самих триангуляций: refine_total_defect (TriangulationRefinement.v:354): forall n V0 fs, tri_surface V0 fs -> total_defect (concat (refine_surface n V0 fs)) (V0 + n) == total_defect (concat fs) V0; стадии вложены — прежние грани, кроме разбитой, остаются (stellar_keeps_faces, :223), вершины остаются (refine_vertices_nested, :430); прежние вершины хранят дефект (refine_defect_old, :379), новые плоски (refine_defect_new, :390). Closed under the global context. Процесс продолжается с любой стадии (refine_surface_add, :338).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 54,
+   "theorem": "radical_tower_no_maximal_rung",
+   "file": "src/algebra/RadicalTower.v",
+   "claim": "как $\\overline{ℚ}$ в Части XI;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "radical_tower_no_maximal_rung (:207): в башне полей ℚ ⊂ ℚ[2^(1/2)] ⊂ ℚ[2^(1/4)] ⊂ … вложение каждой ступени в следующую — инъективный гомоморфизм, на ступени есть элемент без квадратного корня, на следующей корень есть. Это модель замыкания как процесса (глава XI.6); само замыкание не построено — страница XI.6 это говорит. Closed under the global context."
+  },
+  {
+   "line": 55,
+   "theorem": "cay_num",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "экспонента $\\exp\\colon\\g\\to G$ — не стена, а *рациональная замена* Кэли (12.4), попадающая точно в рациональные вращения;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cay_num (:74) — матрица числителя с рациональными элементами; cay_orthogonal_scaled (:80), cay_det_scaled (:89) дают NᵀN = (1 + |v|²)²·I, det N = (1 + |v|²)³ при всех v. Утверждение о нормированной матрице (ортогональна, определитель 1) в файле не записано, но следует делением на 1 + |v|² > 0 (Check.v, cay_in_SO3). Образ отображения (какие вращения получаются) в src не описан; глава XII.4 оговаривает, что повороты на π не получаются."
+  },
+  {
+   "line": 56,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "непрерывная кривизна — не стена, а *дискретный дефект* (12.2, 12.5), чья сумма равна целому топологическому инварианту.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 73,
+   "theorem": "equilateral_forces_3sq",
+   "file": "src/stdlib/LatticeEquilateral.v",
+   "claim": "запрещает равносторонний треугольник на $ℤ^2$ (12.1)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "equilateral_forces_3sq (:74): из равенства трёх сторон и |u|² > 0 следует (pt − rq)² = 3(pr + qt)² и pr + qt ≠ 0; no_lattice_equilateral (:98) — отсюда False по sqrt3_irrational_Z. Теорема о координатах вершин, для всех целых. Closed under the global context."
+  },
+  {
+   "line": 73,
+   "theorem": "no_rational_60",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "поворот на $60^\\circ$ как рациональную точку (12.3)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_rational_60 (:118): ~ (exists y : Q, (1/2)·(1/2) + y·y == 1) — на единичной окружности нет рациональной точки с абсциссой 1/2; из no_rational_sqrt3. Closed under the global context."
+  },
+  {
+   "line": 74,
+   "theorem": "no_regular_lattice_pentagon",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "claim": "$\\sqrt5$ запрещает правильный пятиугольник (12.1)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): no_regular_lattice_pentagon (LatticeRegularPolygons.v:154): forall x0 y0 x1 y1 x2 y2 x3 y3 x4 y4 : Z, ~ regular_pentagon x0 y0 x1 y1 x2 y2 x3 y3 x4 y4; regular_pentagon (:144) — пять равных сторон (квадрат длины S > 0) и пять равных диагоналей. Closed under the global context. pentagon_relation (LatticeRegularPolygons.v:99): из шести равенств квадратов расстояний между точками (0,0), (a,b), (c,d), (e,f) — три стороны S, три диагонали D — следует (D + S) * (D*D - 3*D*S + S*S) = 0; довод — определитель Грама трёх векторов плоскости равен нулю (gram3_planar, :90). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 74,
+   "theorem": "no_integer_matrix_of_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "пятую ось симметрии (12.3)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5); в файле, названном страницами Части XII, — no_rational_order5 (stdlib/CrystallographicRestriction.v:117) о последовательности следов; для кватернионов — no_rational_quaternion_of_order5 (algebra/NormTowerUnits.v:656). Closed under the global context."
+  },
+  {
+   "line": 75,
+   "theorem": "no_rational_golden",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "Части XI это *тот же* неприводимый квадратичный ярус: $x^2+x-1=0$ без рационального корня.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_rational_golden (:105): ~ (exists x : Q, x·x + x − 1 == 0). Closed under the global context. Уравнение отвечает преграде √5; преграде √3 отвечает x² = 3 (no_rational_sqrt3, analysis/Sqrt3Irrational.v:152)."
+  },
+  {
+   "line": 79,
+   "theorem": "RealProcess",
+   "file": "src/process/ProcessCore.v",
+   "claim": "Вещественное число оказалось процессом Коши (Часть IV)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition RealProcess := nat -> Q (process/ProcessCore.v:34). Свойство Коши задаётся отдельно (is_cauchy, CauchyReal.v:43; запись CauchySeq)."
+  },
+  {
+   "line": 80,
+   "theorem": "radical_tower_is_process",
+   "file": "src/algebra/RadicalTower.v",
+   "claim": "алгебраическое замыкание — восходящей башней (Часть XI)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Башня полей без наибольшей ступени — radical_tower_no_maximal_rung (:207), radical_tower_is_process (:332); это модель замыкания ℚ как процесса, само замыкание в src не построено (глава XI.6 это называет). Closed under the global context."
+  },
+  {
+   "line": 80,
+   "theorem": "refine_total_defect",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "claim": "многообразие — рефайнинг-триангуляцией (12.2)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): refine_total_defect (TriangulationRefinement.v:354): forall n V0 fs, tri_surface V0 fs -> total_defect (concat (refine_surface n V0 fs)) (V0 + n) == total_defect (concat fs) V0; стадии вложены — прежние грани, кроме разбитой, остаются (stellar_keeps_faces, :223), вершины остаются (refine_vertices_nested, :430); прежние вершины хранят дефект (refine_defect_old, :379), новые плоски (refine_defect_new, :390). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 85,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "сумма дефектов есть топология (Гаусс–Бонне)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context. Сумма определяется числами V, E, F и от углов не зависит (total_defect_independent_of_angles, :234); V − E + F не меняется при двух элементарных подразбиениях (euler_subdivision_invariant, :377); неизменность при произвольной смене разбиения — горизонт. Первая половина фразы («кривизна … выражает гравитацию») дана страницей как чтение.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 99,
+   "theorem": "tarea_det",
+   "file": "src/stdlib/PickTheorem.v",
+   "claim": "определяющие уравнения фигур и формула Пика",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Названо как правило теории. В src ему отвечают тождества pick_rectangle (:95), pick_unit_triangle (:107) и шнуровка треугольника tarea_det (:72); формулы Пика со счётом узлов нет — расхождение 7 (запись к строке 31)."
+  },
+  {
+   "line": 99,
+   "theorem": "vertex_defect_pi",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "дефект $2\\pi-\\sum\\alpha$ и Гаусс–Бонне $\\sum\\delta=2\\pi\\chi$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Названо как правило теории. vertex_defect_pi m a := 2 − m·a (:40) — дефект в единицах π для вершины, где сходятся m одинаковых граней с углом a; total_defect_pi (:44) — его произведение на число вершин. Равенство с 2χ проверено для пяти тел — расхождение 1 (запись к строке 11). Множитель 2πχ на странице верен; в stdlib/SimplicialHomology.v стоит 4·(22/7)·χ (см. заметки, «вне главы»)."
+  },
+  {
+   "line": 99,
+   "theorem": "Hnorm2_mult",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "мультипликативная норма (два/четыре квадрата) и групповые аксиомы",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Hnorm2_mult (:82): forall a b, Hnorm2 (Hmul a b) == Hnorm2 a · Hnorm2 b; euler_four_square (stdlib/RationalQuaternions.v:66); два квадрата — внутри rotation_compose_closed (stdlib/RationalRotationGroup.v:64). Групповые аксиомы: SO2Q_group (algebra/NormTowerUnits.v:279), unit_quaternions_form_group (:500); ассоциативность — Hmul_assoc (:96), qmul_assoc (gauge/SU2Group.v:113). Closed under the global context."
+  },
+  {
+   "line": 99,
+   "theorem": "bracket_e2_e3",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "скобка $[e_i,e_j]=\\varepsilon_{ijk}e_k$ с Якоби",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "bracket_e1_e2 (:63), bracket_e2_e3 (:66), bracket_e3_e1 (:69) — три циклические базисные скобки; остальные — из bracket_antisym (:79) и bracket_self_zero (:75). Тождество Якоби — jacobi (:101), для всех векторов. Closed under the global context."
+  },
+  {
+   "line": 99,
+   "theorem": "cay_is_cayley_transform",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "Кэли $(I+K)(I-K)^{-1}$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (вопрос 1 — вариант 1): формула «(I−K)(I+K)⁻¹» заменена на «(I+K)(I−K)⁻¹». cay_num_is_numerator (LieAlgebraCayleyBridge.v:521): forall v, Meq (Mmul (cayN v) (ImK v)) (Mscale (den v) (IpK v)) /\\ Meq (Mmul (ImK v) (cayN v)) (Mscale (den v) (IpK v)); IpK v = I + hat v, ImK v = I − hat v, den v = 1 + |v|², cayN v — таблица cay_num. cay_is_cayley_transform (:557): forall v, Meq (cay v) (Mmul (IpK v) (ImK_inv v)), то есть cay v = (I + K)(I − K)⁻¹. Формуле (I − K)(I + K)⁻¹ отвечает транспонированная таблица (cayley_minus_plus_is_transpose, :527). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 99,
+   "theorem": "d1_triangle",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "экстремаль пути (неравенство треугольника)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "d1_triangle (:98): forall a b c, d1 a c <= d1 a b + d1 b c — для метрики ℓ¹ на ℚ²; из него plen_ge (:116) индукцией по пути. Closed under the global context."
+  },
+  {
+   "line": 99,
+   "theorem": "regge_action",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "действие Редже",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Названо как правило теории. regge_action R := total_deficit R · triangle_area (regge_edge_length R) (:160): сумма дефектов по вершинам, умноженная на площадь одного треугольника (постоянная 433/1000 вместо √3/4, π ≈ 22/7); единственная теорема о действии — flat_lattice_zero_action (:178). regge_is_discrete_gr (:219) повторяет flat_weight_one: вес плоской решётки равен 1."
+  },
+  {
+   "line": 101,
+   "theorem": null,
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "конечные данные над $ℚ$: координаты, узлы решётки, дефекты в единицах $\\pi$, рациональные точки/кватернионы/матрицы вращений, структурные константы, числители Кэли, дискретные пути",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Соответствует типам: Pt := Q * Q (ManifoldAsLimit.v), целые координаты Z (PickTheorem.v, LatticeEquilateral.v), vertex_defect_pi : Q (DiscreteGaussBonnet.v), Record H — четыре рациональных числа (QuaternionRotation.v:37), Record M3 — девять (CayleySO3.v:32 и RationalSO3.v:31, две одинаковые записи), Record V3 (LieAlgebraSO3.v:28), cay_num, list Point (DiscreteGeodesic.v). В process/ProcessRegge.v дефект записан не в единицах π, а при π ≈ 22/7."
+  },
+  {
+   "line": 119,
+   "theorem": null,
+   "file": null,
+   "claim": "Всё это конечно-актуально и обходится без аксиом",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "Цена верна для 579 из 581 объявления кластера (PA.v); исключение — две леммы файла проективного предела — записано к строке 31 (расхождение 9).",
+   "assumptions": "579 из 581 объявления 41 файла: Closed under the global context; 2 — Classical_Prop.classic"
+  },
+  {
+   "line": 130,
+   "theorem": null,
+   "file": null,
+   "claim": "конечно-актуально, без аксиом.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "Цена верна для 579 из 581 объявления кластера (PA.v); исключение записано к строке 31 (расхождение 9).",
+   "assumptions": "579 из 581 объявления 41 файла: Closed under the global context; 2 — Classical_Prop.classic"
+  },
+  {
+   "line": 135,
+   "theorem": "jacobi",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v` (`jacobi`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "jacobi (:101) — тождество Якоби для всех a, b, c : V3. В файле 14 Qed (шапка: 14); все 14 объявлений — Closed under the global context."
+  },
+  {
+   "line": 135,
+   "theorem": "double_cover",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "`QuaternionRotation.v` (`double_cover`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "Цена верна. double_cover (:151): forall q v, Heq (conjugate_action (Hneg q) v) (conjugate_action q v). Одноимённая лемма есть в foundation/TwoSU2OneQuaternion.v:92 (то же утверждение для другой записи кватернионов); глава называет этот файл. В файле 24 Qed (шапка: 24). О том, что это утверждение не есть двойное накрытие, — расхождение 3."
+  },
+  {
+   "line": 135,
+   "theorem": "cay_orthogonal_scaled",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "`CayleySO3.v` (`cay_orthogonal_scaled`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "cay_orthogonal_scaled (:80): forall x y z, Meq (Mmul (Mtrans (cay_num x y z)) (cay_num x y z)) (Mscale ((1 + |v|²)·(1 + |v|²)) Mid). В файле 6 Qed (шапка: 6)."
+  },
+  {
+   "line": 135,
+   "theorem": null,
+   "file": "src/geometry/RationalSO3.v",
+   "claim": "`RationalSO3.v`",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "В файле 5 Qed (шапка: 5): rot_z_orthogonal (:73), rot_z_det (:80) — матрица поворота вокруг оси z по рациональной точке окружности ортогональна с определителем 1; cyc_orthogonal, cyc_det, cyc_order3 (:89–:96). Все 5 — Closed under the global context. Замкнутости SO(3,ℚ) по умножению в файле нет (шапка это называет).",
+   "assumptions": "все 5 объявлений файла: Closed under the global context"
+  },
+  {
+   "line": 135,
+   "theorem": "total_defect_pi",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v` (`total_defect_pi`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "total_defect_pi (:44) — определение, не теорема: total_defect_pi V m a := V·(2 − m·a). Теоремы файла — tetra_defect, cube_defect, octa_defect, dodeca_defect, icosa_defect, platonic_euler, gauss_bonnet_general, gauss_bonnet_tetra, defect_sum_is_rational; все 9 — Closed under the global context. В файле 9 Qed (шапка: 9)."
+  },
+  {
+   "line": 135,
+   "theorem": "no_maximal_stage",
+   "file": "src/geometry/ManifoldAsLimit.v",
+   "claim": "`ManifoldAsLimit.v` (`no_maximal_stage`, `manifold_is_a_process`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "Цена верна. no_maximal_stage (:163): forall a, StrictlyIncreasing a -> forall n, exists m, a n < a m — следствие определения StrictlyIncreasing (:158) со свидетелем S n. В файле 14 Qed (шапка: 14). О содержании — расхождение 2."
+  },
+  {
+   "line": 135,
+   "theorem": "manifold_is_a_process",
+   "file": "src/geometry/ManifoldAsLimit.v",
+   "claim": "`ManifoldAsLimit.v` (`no_maximal_stage`, `manifold_is_a_process`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "Цена верна. manifold_is_a_process (:179): shoelace square_pts < shoelace dodeca_pts ∧ StrictlyIncreasing approx ∧ BoundedBy approx 4 ∧ (forall n, exists m, approx n < approx m) — одно сравнение площадей двух многоугольников и три свойства числовой последовательности approx. О содержании — расхождение 2."
+  },
+  {
+   "line": 135,
+   "theorem": "plen_ge",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "`DiscreteGeodesic.v` (`plen_ge`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "plen_ge (:116): forall l a, d1 a (pend a l) <= plen a l. В файле 13 Qed (шапка: 13); все — Closed under the global context."
+  },
+  {
+   "line": 135,
+   "theorem": null,
+   "file": null,
+   "claim": "С прежним корпусом слой связан теоремами этих четырнадцати файлов:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10; расхождение 10): семь исходных файлов названных модулей не подключают; связи появились в файлах шагов 1–6 и теперь названы теоремами — каждая стоит в файле, который подключает названный модуль (RotationGroupsOverQ.v, LatticePick.v, TriangulationRefinement.v, DescartesGaussBonnet.v, ReggeDeficit.v, DiscreteGeodesicsGravity.v). Записи о теоремах-связках — ниже, по одной на теорему."
+  },
+  {
+   "line": 135,
+   "theorem": null,
+   "file": "src/gauge/SU2Group.v",
+   "claim": "Объявления этих десяти модулей — также без аксиом; без аксиом и файлы проективного предела (`projective/ProjectiveLimit.v`, `projective/ProjectiveLimitConstructive.v`).",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): слова «статус — по их шапкам отдельно» заменены проверенной ценой. Полная проверка 04.12 (все объявления, включая определения): десять названных файлов — 163 объявления (RationalRotationGroup 8, RationalQuaternions 6, SU2Group 44, CrystallographicRestriction 15, PickTheorem 8, ProcessManifold 13, SimplicialHomology 13, ProcessRegge 29, ProcessGeodesic 15, GeodesicDeviation 12), все Closed under the global context; файлы проективного предела — ProjectiveLimit.v — 48 объявлений и ProjectiveLimitConstructive.v — 19, все Closed under the global context (две леммы ProjectiveLimit.v, стоявшие на classic, передоказаны на шаге 3 по слову автора). Шапки прежних файлов со счётом расходятся (ProcessRegge.v — «25 Qed» при 18; SU2Group.v — «~30» при 29) — в перечне «вне глав».",
+   "assumptions": "163 объявления 10 файлов и 67 объявлений 2 файлов проективного предела: Closed under the global context"
+  },
+  {
+   "line": 31,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "pick_rectangle_counted (LatticePick.v:286): forall w h : nat, I_rect (S w) (S h) = w * h /\\ B_rect (S w) (S h) = 2 * (S w + S h) /\\ 2 * I_rect (S w) (S h) + B_rect (S w) (S h) = 2 * (S w * S h) + 2; I_rect, B_rect (:225–226) — длины отфильтрованного списка узлов rect_grid (:168); список без повторений — rect_grid_nodup (:214). Closed under the global context.",
+   "theorem": "pick_rectangle_counted",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context",
+   "claim": "рациональная/решёточная геометрия (вкл. шнуровку и базовые случаи Пика)"
+  },
+  {
+   "line": 31,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "«Форман»: path_interior_flat (FormanCurvatureFamilies.v:58): forall n u, (1 <= u)%nat -> (u + 2 < n)%nat -> forman_curvature (path_graph_adj n) u (S u) = 0%Z; path_graph_adj (:49) — цепь на n узлах; цепь прежнего файла — её член при n = 4 (chain_adj_is_path_4, :54). Closed under the global context. complete_graph_curvature (FormanCurvatureFamilies.v:149): forall n u v, (u < n)%nat -> (v < n)%nat -> u <> v -> forman_curvature (complete_graph_adj n) u v = Z.of_nat n; треугольник и K4 прежнего файла — члены семейства (tri_is_complete_3, :91; k4_is_complete_4, :89); положительность — complete_graph_positive (:157). Closed under the global context.",
+   "theorem": "complete_graph_curvature",
+   "file": "src/geometry/FormanCurvatureFamilies.v",
+   "assumptions": "Closed under the global context",
+   "claim": "кривизна${}={}$угловой дефект (Декарт/Гаусс–Бонне, Форман, Редже)"
+  },
+  {
+   "line": 31,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "«Редже»: regge_gauss_bonnet (ReggeDeficit.v:135): forall (K E F : nat) (val : nat -> nat), (2 * E = 3 * F)%nat -> valence_sum K val = (3 * F)%nat -> total_deficit_sum K val == two_pi_approx * (inject_Z (Z.of_nat K) - inject_Z (Z.of_nat E) + inject_Z (Z.of_nat F)). Closed under the global context. regge_deficit_is_gauss_bonnet_defect (ReggeDeficit.v:179): forall k, deficit_angle k == pi_approx * GB.vertex_defect_pi k GB.tri_angle; deficit_in_units_of_pi_approx (:73): deficit_angle k == pi_approx * (2 - inject_Z (Z.of_nat k) / 3); pi_approx := 22 # 7 (ProcessRegge.v:40). Closed under the global context.",
+   "theorem": "regge_gauss_bonnet",
+   "file": "src/geometry/ReggeDeficit.v",
+   "assumptions": "Closed under the global context",
+   "claim": "кривизна${}={}$угловой дефект (Декарт/Гаусс–Бонне, Форман, Редже)"
+  },
+  {
+   "line": 31,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "«Проективный предел», экземпляр для окружности: arc_tower (ProjectiveLimitConstructive.v:195) — проективная система: объект стадии n — номер дуги, проекция — Nat.div2; arc_thread (:210): всякая b : nat -> bool задаёт нить; thread_arcs_nested (:225): tpar b n <= tpar b (S n) /\\ tpar b (S n) + half_pow (S n) <= tpar b n + half_pow n; thread_is_cauchy_point (:265): при n <= m 0 <= tpar b m - tpar b n <= half_pow n. Closed under the global context.",
+   "theorem": "arc_tower",
+   "file": "src/projective/ProjectiveLimitConstructive.v",
+   "assumptions": "Closed under the global context",
+   "claim": "многообразие${}={}$процесс (рефайнинг / окружность-предел / проективный предел)"
+  },
+  {
+   "line": 54,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Башня приближений окружности: circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context.",
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "гладкое многообразие — не стена, а *процесс* (рефайнинг-триангуляция, 12.2): континуум-объект становится незавершающейся башней приближений"
+  },
+  {
+   "line": 31,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "cube24_not_covered (FiniteRotationSubgroups.v:355): ~ (forall B, In B cube24 -> exists q : H, Hunit q /\\ Meq (Rq q) B) — в cube24 лежит четверть оборота (cube24_contains_quarter_turn, :343); no_order_5_in_rotation_subgroup (:370): в конечной подгруппе SO(3,ℚ) нет элемента порядка 5. Closed under the global context.",
+   "theorem": "cube24_not_covered",
+   "file": "src/geometry/FiniteRotationSubgroups.v",
+   "assumptions": "Closed under the global context",
+   "claim": "конечные подгруппы"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): сноска называет все файлы слоя. В src/geometry двадцать один файл: семь исходных и четырнадцать, добавленных на шагах 1–7 (в них 553 Qed).",
+   "claim": "[^1]: Геометрический слой ToS — `src/geometry/`, двадцать один файл.",
+   "assumptions": "896 объявлений 21 файла: Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): проверено — во всех семи исходных файлах только From Stdlib Require Import (QArith, Qabs, Lqa, Lia, List, ZArith); модулей проекта они не подключают.",
+   "claim": "они подключают только стандартную библиотеку."
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): счёт Qed — RationalLoci 21, LatticePick 18, LatticeRegularPolygons 8 (шаг 1); DescartesGaussBonnet 28, FormanCurvatureFamilies 10, SimplicialBoundary 2, ReggeDeficit 13 (шаг 2); CirclePolygonProcess 93, TriangulationRefinement 61 (шаг 3); RotationGroupsOverQ 114, FiniteRotationSubgroups 21 (шаг 4); LieAlgebraCayleyBridge 93 (шаг 5); DiscreteGeodesicsGravity 48 (шаг 6); CurvatureLinkAndRedshift 23 (шаг 7). Всего 553; пятнадцатый новый файл Части — projective/ProjectiveLimitConstructive.v (12 Qed, шаг 3).",
+   "claim": "Четырнадцать файлов доводят главы 12.1–12.5: `RationalLoci.v`, `LatticePick.v`, `LatticeRegularPolygons.v` (12.1); `DescartesGaussBonnet.v`, `FormanCurvatureFamilies.v`, `SimplicialBoundary.v`, `CirclePolygonProcess.v`, `TriangulationRefinement.v` (12.2); `RotationGroupsOverQ.v`, `FiniteRotationSubgroups.v` (12.3); `LieAlgebraCayleyBridge.v` (12.4); `ReggeDeficit.v`, `DiscreteGeodesicsGravity.v`, `CurvatureLinkAndRedshift.v` (12.5)."
+  },
+  {
+   "line": 135,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): цена верна — Print Assumptions всех 896 объявлений двадцати одного файла src/geometry (полная проверка 04.12, tools/tom-pa-all.cjs): все Closed under the global context.",
+   "claim": "Все объявления двадцати одного файла — «Closed under the global context» (0 аксиом) по `Print Assumptions`.",
+   "assumptions": "896 объявлений 21 файла: Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем RationalRotationGroup (файл RotationGroupsOverQ.v его подключает). исправлено 01.12 (Часть XII, шаг 4, слово автора): «собирается как отдельный каркас» → «собран записью `SO2Q_Group`». SO2Q_Group (RotationGroupsOverQ.v:197) — экземпляр записи Group (stdlib/GroupTheory.v): носитель — рациональные точки единичной окружности, умножение rcompose, единица (1, 0), обратный (c, −s); законы — поля записи. Коммутативность — SO2Q_Group_commutative (:208); носитель — те же матрицы, что SO2Q в algebra/NormTowerUnits.v (SO2Q_Group_is_matrix_group, :213). Closed under the global context.",
+   "claim": "`RationalRotationGroup` — `SO2Q_Group`;",
+   "theorem": "SO2Q_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем SU2Group (файл RotationGroupsOverQ.v его подключает). исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): записи группы не было; теперь — SU2_Group (RotationGroupsOverQ.v:558) — экземпляр записи Group: носитель — единичные кватернионы записи SU2Group.Quaternion, умножение qmul, единица qid, обратный — сопряжённый (su2_inv_l); ассоциативность — поле записи (из qmul_assoc). Некоммутативность — SU2_Group_not_commutative (:575). Комплексных матриц 2 × 2 в формализации нет: SU(2) — имя группы единичных кватернионов. Closed under the global context.",
+   "claim": "`RationalQuaternions` и `SU2Group` — `SU2_Group`, `quaternion_records_agree`;",
+   "theorem": "SU2_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем RationalQuaternions и SU2Group (файл RotationGroupsOverQ.v его подключает). quaternion_records_agree (RotationGroupsOverQ.v:588): перевод toH из записи SU2Group.Quaternion в запись H сохраняет умножение, сопряжение и норму; согласована и третья запись (RationalQuaternions). Closed under the global context.",
+   "claim": "`RationalQuaternions` и `SU2Group` — `SU2_Group`, `quaternion_records_agree`;",
+   "theorem": "quaternion_records_agree",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем CrystallographicRestriction (файл RotationGroupsOverQ.v его подключает). SO2Q_finite_order_points (RotationGroupsOverQ.v:369): точка единичной окружности, некоторая степень которой (n >= 1) есть (1, 0), — одна из (1, 0), (−1, 0), (0, 1), (0, −1); SO2Q_orders_exactly (:456): forall n, (exists z, unit2 z /\\ rorder z n) <-> (n = 1 \\/ n = 2 \\/ n = 4). Closed under the global context.",
+   "claim": "`CrystallographicRestriction` — `SO2Q_finite_order_points`;",
+   "theorem": "SO2Q_finite_order_points",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем PickTheorem (файл LatticePick.v его подключает). Унимодулярный треугольник: pick_unimodular_triangle (LatticePick.v:128): forall a b c d : Z, a*d - b*c = 1 -> узлы замкнутого треугольника (0,0), (a,b), (c,d) суть в точности три вершины (in_tri, :70); вершины попарно различны; внутренних узлов нет; tarea 0 0 a b c d = 2 * 0 + 3 - 2. Closed under the global context.",
+   "claim": "`PickTheorem` — `pick_unimodular_triangle`, `pick_formula_rectangle`;",
+   "theorem": "pick_unimodular_triangle",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем PickTheorem (файл LatticePick.v его подключает). исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): в прежних леммах числа узлов были подставлены формулами; теперь узлы сосчитаны. Прямоугольник: pick_rectangle_counted (LatticePick.v:286): forall w h : nat, I_rect (S w) (S h) = w * h /\\ B_rect (S w) (S h) = 2 * (S w + S h) /\\ 2 * I_rect (S w) (S h) + B_rect (S w) (S h) = 2 * (S w * S h) + 2; I_rect, B_rect (:225–226) — длины отфильтрованного списка узлов rect_grid (:168); список без повторений — rect_grid_nodup (:214). Closed under the global context. pick_formula_rectangle (LatticePick.v:323): удвоенная площадь прямоугольника по шнуровке (сумма tarea двух треугольников, rectangle_shoelace :317) равна 2 * I_rect + B_rect − 2. Closed under the global context.",
+   "claim": "`PickTheorem` — `pick_unimodular_triangle`, `pick_formula_rectangle`;",
+   "theorem": "pick_formula_rectangle",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем ProcessManifold (файл TriangulationRefinement.v его подключает). «Сферическое многообразие описано как такой процесс»: sphere_manifold_is_icosahedron_refinement (TriangulationRefinement.v:501): forall K, pm_vertices sphere_manifold K = 12 + 10 * K /\\ length (concat (sphere_stage K)) = 2 * pm_edges sphere_manifold K /\\ pm_total_deficit sphere_manifold K == (22 # 7) * total_defect (concat (sphere_stage K)) (pm_vertices sphere_manifold K). Closed under the global context. sphere_stage_total_defect (TriangulationRefinement.v:458): forall K, total_defect (concat (sphere_stage K)) (12 + 10 * K) == 4; sphere_stage K (:455) — икосаэдр после 10 K разбиений. Closed under the global context.",
+   "claim": "`ProcessManifold` — `sphere_manifold_is_icosahedron_refinement`, `flat_manifold_is_torus_refinement`;",
+   "theorem": "sphere_manifold_is_icosahedron_refinement",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем ProcessManifold (файл TriangulationRefinement.v его подключает). «Плоское многообразие описано как такой процесс»: flat_manifold_is_torus_refinement (TriangulationRefinement.v:577): forall K, pm_vertices flat_manifold K = 4 + flat_steps K /\\ length (concat (flat_stage K)) = 2 * pm_edges flat_manifold K /\\ pm_total_deficit flat_manifold K == (22 # 7) * total_defect (concat (flat_stage K)) (pm_vertices flat_manifold K). Closed under the global context. flat_stage_flat_everywhere (TriangulationRefinement.v:545): forall K w, (w < 4 * S K * S K)%nat -> defect_at (concat (flat_stage K)) w == 0; flat_stage K (:542) — уточнения триангулированного тора 2 × 2 (torus2_faces, :519). Closed under the global context.",
+   "claim": "`ProcessManifold` — `sphere_manifold_is_icosahedron_refinement`, `flat_manifold_is_torus_refinement`;",
+   "theorem": "flat_manifold_is_torus_refinement",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем SimplicialHomology (файл DescartesGaussBonnet.v его подключает). исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт.",
+   "claim": "`SimplicialHomology` — `gb_predict_is_total_defect`;",
+   "theorem": "gb_predict_is_total_defect",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем ProcessRegge (файл ReggeDeficit.v его подключает). regge_gauss_bonnet (ReggeDeficit.v:135): для замкнутой триангуляции (2E = 3F, сумма валентностей 3F) суммарный дефект равен 2π·(V − E + F) с π ≈ 22/7. Closed under the global context.",
+   "claim": "`ProcessRegge` — `regge_gauss_bonnet`, `regge_deficit_is_gauss_bonnet_defect`;",
+   "theorem": "regge_gauss_bonnet",
+   "file": "src/geometry/ReggeDeficit.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем ProcessRegge (файл ReggeDeficit.v его подключает). исправлено 01.12 (Часть XII, шаг 2, слово автора) (текст фразы не менялся; сноска 4 дополнена): дефект в ProcessRegge.v записан с приближением π ≈ 22/7, и сноска теперь это называет; в единицах π он равен 2 − k/3. regge_deficit_is_gauss_bonnet_defect (ReggeDeficit.v:179): forall k, deficit_angle k == pi_approx * GB.vertex_defect_pi k GB.tri_angle; deficit_in_units_of_pi_approx (:73): deficit_angle k == pi_approx * (2 - inject_Z (Z.of_nat k) / 3); pi_approx := 22 # 7 (ProcessRegge.v:40). Closed under the global context. Площадь петли — triangle_area (ProcessRegge.v:141), приближение √3/4 ≈ 433/1000, тоже названо в сноске. Постоянная Кеплера с 22/7 — записи к стр. 113 и 154 (место 5.2, шаг 6).",
+   "claim": "`ProcessRegge` — `regge_gauss_bonnet`, `regge_deficit_is_gauss_bonnet_defect`;",
+   "theorem": "regge_deficit_is_gauss_bonnet_defect",
+   "file": "src/geometry/ReggeDeficit.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем ProcessGeodesic (файл DiscreteGeodesicsGravity.v его подключает). file_potential_is_Vnewt (DiscreteGeodesicsGravity.v:297): forall M ell L k, 0 < ell -> PG.effective_potential M ell L k == Vnewt M L (/ shell_radius ell k); Vnewt M L u := (1 # 2) * (L * L) * u * u - M * u + (1 # 2) (:295) — потенциал прежнего файла как функция u = 1/r, без члена −ML²u³. Closed under the global context.",
+   "claim": "`ProcessGeodesic` — `file_potential_is_Vnewt`, `kepler_constant_uses_22_7`;",
+   "theorem": "file_potential_is_Vnewt",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем ProcessGeodesic (файл DiscreteGeodesicsGravity.v его подключает). kepler_constant_uses_22_7 (DiscreteGeodesicsGravity.v:422): forall M, PG.kepler_T_sq_over_r3 M == 4 * pi_approx * pi_approx / M — постоянная прежнего файла есть 4·(22/7)²/M; радиус и период в определение не входят. Closed under the global context.",
+   "claim": "`ProcessGeodesic` — `file_potential_is_Vnewt`, `kepler_constant_uses_22_7`;",
+   "theorem": "kepler_constant_uses_22_7",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем GeodesicDeviation (файл DiscreteGeodesicsGravity.v его подключает). zero_deviation_any_number (DiscreteGeodesicsGravity.v:431): forall a : nat, GD.metric_deviation a a = 0%Z — «нулевая девиация» прежнего файла есть разность двух равных чисел, для всякого числа. Closed under the global context.",
+   "claim": "`GeodesicDeviation` — `zero_deviation_any_number`, `freq_ratio_is_linear`.",
+   "theorem": "zero_deviation_any_number",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем GeodesicDeviation (файл DiscreteGeodesicsGravity.v его подключает). freq_ratio_is_linear (DiscreteGeodesicsGravity.v:453): forall a b, GD.freq_ratio a b == 1 + (a - b) * (1 # 10) — отношение частот прежнего файла есть линейная функция разности с постоянной 1/10, вписанной в определение. Closed under the global context.",
+   "claim": "`GeodesicDeviation` — `zero_deviation_any_number`, `freq_ratio_is_linear`.",
+   "theorem": "freq_ratio_is_linear",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context"
+  }
+ ]
+}

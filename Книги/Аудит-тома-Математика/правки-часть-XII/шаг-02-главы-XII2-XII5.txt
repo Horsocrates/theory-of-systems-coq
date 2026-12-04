@@ -1,0 +1,34 @@
+@@FILE Направления/Математика/Том Математика/12 Геометрия, многообразия, группы Ли/02 Кривизна как угловой дефект; многообразие как процесс.md
+@@OLD
+Кривизна Формана ребра $e=(u,v)$ собирается из степеней концов и общих соседей; на цепи она
+нулевая (плоско), на треугольнике и полном графе — положительная.[^2] И там, и там кривизна — *правило* над конечными данными (углы, степени), а не
+@@NEW
+Кривизна Формана ребра $e=(u,v)$ собирается из степеней концов и общих соседей; на внутренних рёбрах цепи она
+нулевая (плоско), на треугольнике и полном графе — положительная.[^2] И там, и там кривизна — *правило* над конечными данными (углы, степени), а не
+@@END
+@@OLD
+[^2]: `GraphCurvature.v`: `forman_curvature` $=4-\deg u-\deg v+3 |\text{общие соседи}|$; `chain_flat` (цепь плоская), положительная кривизна на треугольнике и полном графе.
+@@NEW
+[^2]: `GraphCurvature.v`: `forman_curvature` $=4-\deg u-\deg v+3 |\text{общие соседи}|$; `chain_flat` — внутреннее ребро цепи из четырёх узлов, `chain_boundary_curvature` — на крайнем ребре той же цепи кривизна равна $1$; вычислены также одно ребро треугольника и одно ребро $K_4$. Для всякой цепи и всякого полного графа — `geometry/FormanCurvatureFamilies.v`: на всяком внутреннем ребре цепи кривизна равна $0$ (`path_interior_flat`), на крайнем — $1$ (`path_boundary_curved`); на всяком ребре полного графа $K_n$ она равна $n$ (`complete_graph_curvature`).
+@@END
+@@OLD
+[^3]: `DiscreteGaussBonnet.v`: `platonic_euler` ($\chi=2$ для тетраэдра/куба/октаэдра/додекаэдра/икосаэдра), `gauss_bonnet_general` (если $\sum\delta/\pi=4$ и $\chi=2$, то $\sum\delta/\pi=2\chi$) и `gauss_bonnet_tetra`.
+@@NEW
+[^3]: `DiscreteGaussBonnet.v`: `platonic_euler` ($\chi=2$ для тетраэдра/куба/октаэдра/додекаэдра/икосаэдра), `gauss_bonnet_general` (если $\sum\delta/\pi=4$ и $\chi=2$, то $\sum\delta/\pi=2\chi$) и `gauss_bonnet_tetra`. Общая теорема — `geometry/DescartesGaussBonnet.v`: для всякого списка граней с евклидовыми суммами углов, у которого все углы стоят при вершинах $0,\dots,V-1$, а у граней всего $2E$ сторон, сумма дефектов равна $2(V-E+F)$ (`descartes_gauss_bonnet`); от самих углов она не зависит (`total_defect_independent_of_angles`). Пять платоновых тел заданы списками граней (`tetra_gauss_bonnet`, `cube_gauss_bonnet`, `octa_gauss_bonnet`, `icosa_gauss_bonnet`, `dodeca_gauss_bonnet`); рядом — пирамида с разными дефектами в вершинах, призма и тор с суммой $0$ (`pyramid_gauss_bonnet`, `prism_gauss_bonnet`, `torus_gauss_bonnet`).
+@@END
+@@OLD
+[^4]: `foundation/EulerCharProtectedInteger.v` (4 Qed, 0 аксиом): эйлерова характеристика — *защищённое целое*, достигаемое четырьмя независимыми путями ($\chi(S^2)=2$ — `sphere_chi_four_ways`; тор $\chi=0$ — `torus_chi_zero`; все тела Платона $\chi=2$ — `all_platonic_chi_2`; капстоун `euler_char_protected_integer`). Наблюдение об устойчивости целочисленного инварианта, не новая теорема; машинно проверено, 0 аксиом.
+@@NEW
+[^4]: `foundation/EulerCharProtectedInteger.v` (4 Qed, 0 аксиом): эйлерова характеристика — *защищённое целое*: значение $\chi(S^2)=2$ получено тремя путями — суммой дефектов, счётом $V-E+F$ и по числам Бетти (`sphere_chi_four_ways`; четвёртый путь файла, «индекс», совпадает со счётом $V-E+F$ по определению); тор $\chi=0$ — `torus_chi_zero`; суммы дефектов пяти тел Платона — `all_platonic_chi_2`; капстоун `euler_char_protected_integer`. Что для каждого из пяти тел сумма дефектов равна $2\chi$ при $\chi=2$ — `all_platonic_defect_is_2chi`; что $V-E+F$ не меняется при добавлении вершины и при разрезании грани диагональю — `euler_subdivision_invariant` (оба — `geometry/DescartesGaussBonnet.v`). Наблюдение об устойчивости целочисленного инварианта, не новая теорема; машинно проверено, 0 аксиом.
+@@END
+@@OLD
+[^5]: `SimplicialHomology.v`: `triangle_boundary_verified` ($\partial^2=0$), числа Бетти (`betti_S2/T2/g2`), $\chi$ через Бетти (`euler_from_betti`, `euler_S2`${}=2$) и Гаусс–Бонне $\sum\delta=4\pi\chi$ (`gauss_bonnet_predict`). Это гладко-топологическая запись того же инварианта; Element-форма «$\sum\delta/\pi=2\chi$ для тел Платона» — в `DiscreteGaussBonnet.v`.
+@@NEW
+[^5]: `SimplicialHomology.v`: `triangle_boundary_verified` ($\partial^2=0$ для заполненного треугольника), числа Бетти сферы, тора и поверхности рода 2 заданы списками (`betti_S2/T2/g2`), $\chi$ через Бетти (`euler_from_betti`, `euler_S2`${}=2$) и Гаусс–Бонне $\sum\delta=4\pi\chi$ (`gauss_bonnet_predict`). Что граница границы всякой 2-цепи равна нулю — `boundary_of_boundary_zero` (`geometry/SimplicialBoundary.v`). Гладкой кривизны и её интеграла в формализации нет: совпадение с гладкой записью — классическое чтение; Element-форма «$\sum\delta/\pi=2\chi$» для всякого списка граней — `descartes_gauss_bonnet` (`geometry/DescartesGaussBonnet.v`).
+@@END
+@@FILE Направления/Математика/Том Математика/12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md
+@@OLD
+[^4]: `ProcessRegge.v`: `deficit_angle` (дефект валентности; `deficit_flat`${}=0$ при валентности $6$, положителен при меньшей), `Record ReggeLattice`, `regge_action` ($\sum\delta\cdot$площадь), `flat_lattice_zero_action` и капстоун `regge_is_discrete_gr` (Редже как дискретный геометрический аналог действия Эйнштейна–Гильберта; динамика — предмет физики). Дискретное вариационное чтение уравнения поля — `process/ProcessDiscreteEinstein.v`.
+@@NEW
+[^4]: `ProcessRegge.v`: `deficit_angle` (дефект валентности; `deficit_flat`${}=0$ при валентности $6$, положителен при меньшей), `Record ReggeLattice`, `regge_action` ($\sum\delta\cdot$площадь), `flat_lattice_zero_action` и капстоун `regge_is_discrete_gr` (Редже как дискретный геометрический аналог действия Эйнштейна–Гильберта; динамика — предмет физики). Дискретное вариационное чтение уравнения поля — `process/ProcessDiscreteEinstein.v`. Дефект в `ProcessRegge.v` записан с приближением $\pi\approx22/7$; в единицах $\pi$ он равен $2-k/3$ и совпадает с дефектом главы 12.2 (`regge_deficit_is_gauss_bonnet_defect`, `geometry/ReggeDeficit.v`); площадь петли — с приближением $\sqrt3/4\approx433/1000$.
+@@END

@@ -1,0 +1,697 @@
+{
+ "batch": "audit-part-12",
+ "chapter": "12 Геометрия, многообразия, группы Ли/04 Алгебра Ли и инфинитезимальная структура.md",
+ "checked": "2026-12-01",
+ "auto": true,
+ "records": [
+  {
+   "line": 15,
+   "theorem": null,
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "для вращений это $\\so(3)\\cong\\su(2)$, реализованная как $(ℚ^3,\\ \\text{векторное произведение})$ со *структурными константами* $[e_i,e_j]=\\varepsilon_{ijk}e_k$;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формализована одна алгебра: запись V3 (:28) со скобкой bracket (:39) и тремя циклическими скобками базиса (:63, :66, :69). Отдельного объекта su(2) и отображения между двумя алгебрами в формализации нет; страница говорит это сама в сноске 4 (стр. 178)."
+  },
+  {
+   "line": 20,
+   "theorem": "SO3Q_generated_by_cayley",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "Группа восстанавливается из алгебры рациональным отображением Кэли; аналитическая экспонента — гладкий роль-предел.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (формализацией; текст фразы не менялся): были доказаны два тождества о таблице числителя; теперь — SO3Q_generated_by_cayley (LieAlgebraCayleyBridge.v:946): forall R, orthogonal R -> Mdet R == 1 -> exists a b : V3, Meq (Mmul (cay a) (cay b)) R. Closed under the global context. Закон композиции: cayley_composition_law (LieAlgebraCayleyBridge.v:670): forall a b, ~ (vdot a b == 1) -> Meq (Mmul (cay a) (cay b)) (cay (Vscale (/ (1 - vdot a b)) (Vadd (Vadd a b) (bracket a b)))). Closed under the global context. Образ: cayley_bijection_onto_SO3_without_half_turns (LieAlgebraCayleyBridge.v:852): всякая cay v ортогональна, имеет определитель 1 и след, отличный от −1; cay инъективна; всякая ортогональная R с определителем 1 и следом, отличным от −1, есть cay v. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 31,
+   "theorem": "bracket",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "Алгебра $\\so(3)$ — это просто $ℚ^3$ со *скобкой*, равной *векторному произведению*:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition bracket (a b : V3) : V3 (:39) — координаты vy a * vz b - vz a * vy b, vz a * vx b - vx a * vz b, vx a * vy b - vy a * vx b; совпадает с формулой страницы. Пределов и производных в файле нет. Имя so(3) дано этой записи по определению: кососимметрических матриц с коммутатором в файле нет (заметки, сомнительное место 3)."
+  },
+  {
+   "line": 175,
+   "theorem": null,
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v` (0 аксиом): `Record V3` ($ℚ^3$), `bracket` (векторное произведение), генераторы `e1`,`e2`,`e3`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле 14 строк Qed; строк Axiom, Parameter, Hypothesis, Admitted нет; подключены только QArith и Lqa. Record V3 : Set := mkV3 { vx : Q ; vy : Q ; vz : Q } (:28).",
+   "assumptions": "все 25 объявлений файла (PA.v): Closed under the global context"
+  },
+  {
+   "line": 175,
+   "theorem": "e1",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v` (0 аксиом): `Record V3` ($ℚ^3$), `bracket` (векторное произведение), генераторы `e1`,`e2`,`e3`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Definition e1 : V3 := mkV3 1 0 0 (:45). Одноимённые определения есть в stdlib/EisensteinMUB.v и stdlib/FiniteSizeHydrogen.v; страница называет файл."
+  },
+  {
+   "line": 175,
+   "theorem": "e2",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v` (0 аксиом): `Record V3` ($ℚ^3$), `bracket` (векторное произведение), генераторы `e1`,`e2`,`e3`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Definition e2 : V3 := mkV3 0 1 0 (:46). Одноимённые определения есть в stdlib/EisensteinMUB.v и stdlib/FiniteSizeHydrogen.v; страница называет файл."
+  },
+  {
+   "line": 175,
+   "theorem": "e3",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v` (0 аксиом): `Record V3` ($ℚ^3$), `bracket` (векторное произведение), генераторы `e1`,`e2`,`e3`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Definition e3 : V3 := mkV3 0 0 1 (:47)."
+  },
+  {
+   "line": 176,
+   "theorem": "bracket_e1_e2",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: `bracket_e1_e2`, `bracket_e2_e3`, `bracket_e3_e1` — структурные константы $\\varepsilon_{ijk}$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem bracket_e1_e2 : Veq (bracket e1 e2) e3 (:63), доказана тактикой ring. Closed under the global context."
+  },
+  {
+   "line": 176,
+   "theorem": "bracket_e2_e3",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: `bracket_e1_e2`, `bracket_e2_e3`, `bracket_e3_e1` — структурные константы $\\varepsilon_{ijk}$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem bracket_e2_e3 : Veq (bracket e2 e3) e1 (:66). Closed under the global context."
+  },
+  {
+   "line": 176,
+   "theorem": "bracket_e3_e1",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: `bracket_e1_e2`, `bracket_e2_e3`, `bracket_e3_e1` — структурные константы $\\varepsilon_{ijk}$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem bracket_e3_e1 : Veq (bracket e3 e1) e2 (:69). Closed under the global context."
+  },
+  {
+   "line": 48,
+   "theorem": null,
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "(то есть $[e_i,e_j]=\\varepsilon_{ijk}e_k$ с символом Леви–Чивиты). Это *правило*, из которого вырастает вся группа вращений; оно целочисленно и проверяется кольцевой арифметикой.[^2]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Теоремами записаны три циклические скобки, доказаны тактикой ring; символ Леви-Чивиты и остальные шесть скобок базиса в файле не объявлены (следуют из bracket_antisym и bracket_self_zero; полная таблица — пробный файл, structure_constants_full). Слова «вырастает вся группа вращений» теоремой не подкреплены — см. записи стр. 20 и 111."
+  },
+  {
+   "line": 51,
+   "theorem": "jacobi",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "Скобка удовлетворяет аксиомам алгебры Ли — и все они доказаны над $ℚ$ без аксиом теории: *антисимметрия* $[a,b]=-[b,a]$ (и $[a,a]=0$); *билинейность* по обоим аргументам; и главное — *тождество Якоби*",
+   "page_price": "без аксиом теории",
+   "verdict": "ok",
+   "note": "Theorem jacobi : forall a b c, Veq (Vadd (bracket a (bracket b c)) (Vadd (bracket b (bracket c a)) (bracket c (bracket a b)))) Vzero (:101) — для всех векторов, не только базисных. Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "bracket_antisym",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: `bracket_antisym`, `bracket_self_zero`, `bracket_add_l`/`bracket_scale_l` (и правые версии), `jacobi` (тождество Якоби) и `so3_nonabelian`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem bracket_antisym : forall a b, Veq (bracket a b) (Vneg (bracket b a)) (:79). Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "bracket_self_zero",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: `bracket_antisym`, `bracket_self_zero`, `bracket_add_l`/`bracket_scale_l` (и правые версии), `jacobi` (тождество Якоби) и `so3_nonabelian`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem bracket_self_zero : forall a, Veq (bracket a a) Vzero (:75). Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "bracket_add_l",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: `bracket_antisym`, `bracket_self_zero`, `bracket_add_l`/`bracket_scale_l` (и правые версии), `jacobi` (тождество Якоби) и `so3_nonabelian`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem bracket_add_l : forall a b c, Veq (bracket (Vadd a b) c) (Vadd (bracket a c) (bracket b c)) (:83); правая версия — bracket_add_r (:92). Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "bracket_scale_l",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: `bracket_antisym`, `bracket_self_zero`, `bracket_add_l`/`bracket_scale_l` (и правые версии), `jacobi` (тождество Якоби) и `so3_nonabelian`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem bracket_scale_l : forall k a b, Veq (bracket (Vscale k a) b) (Vscale k (bracket a b)) (:87); правая версия — bracket_scale_r (:96). Closed under the global context."
+  },
+  {
+   "line": 59,
+   "theorem": "so3_nonabelian",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "Алгебра *неабелева*: $[e_1,e_2]=e_3\\neq -e_3=[e_2,e_1]$.[^3]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem so3_nonabelian : ~ Veq (bracket e1 e2) (bracket e2 e1) (:110). Closed under the global context."
+  },
+  {
+   "line": 59,
+   "theorem": null,
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "Перед нами *полный набор аксиом* алгебры Ли для этого конкретного рационального примера — инфинитезимальное правило симметрии, целиком на конечных рациональных данных.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Антисимметрия, [a,a] = 0, аддитивность и однородность по каждому аргументу, тождество Якоби — теоремы для всех векторов. Законов векторного пространства для V3 и согласованности операций с равенством Veq в файле нет (есть рефлексивность, симметрия и транзитивность Veq); они доказываются — пробный файл, V3_vector_space, bracket_compat (заметки, сомнительное место 1)."
+  },
+  {
+   "line": 62,
+   "theorem": null,
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "*$\\so(3)$ над $ℚ$ — это $(ℚ^3,\\times)$: скобка как конечное правило, структурные константы $[e_i,e_j]=\\varepsilon_{ijk}e_k$, антисимметрия, билинейность, Якоби, неабелевость — без предела и без аксиом.*",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "Цена верна: Print Assumptions всех 25 объявлений LieAlgebraSO3.v — Closed under the global context.",
+   "assumptions": "все 25 объявлений файла (PA.v): Closed under the global context"
+  },
+  {
+   "line": 70,
+   "theorem": "so3_iso_su2",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "Векторное произведение на $ℚ^3$ — их общая рациональная реализация: одна и та же таблица скобок $\\varepsilon_{ijk}$ есть и $\\so(3)$, и $\\su(2)$.[^4]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (формализацией; текст фразы не менялся): совпадение было чтением; теперь — so3_iso_su2 (LieAlgebraCayleyBridge.v:422): T(v) = v/2 (:150) переводит ℚ³ в чистые кватернионы; всякий чистый кватернион есть T v; T инъективно и линейно; Heq (Hcomm (T a) (T b)) (T (bracket a b)). Коммутатор кватернионов — скобка Ли (Hcomm_lie, :370). Матриц Паули над ℂ в формализации нет: su(2) — чистые кватернионы с коммутатором. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 178,
+   "theorem": "structure_constant_123",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: базисные скобки `bracket_e1_e2` и т.д. суть структурные константы, общие для $\\so(3)$ и $\\su(2)$ (`structure_constant_123` — второе имя теоремы `bracket_e1_e2`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора): «(определение `structure_constant_123`)» → «(`structure_constant_123` — второе имя теоремы `bracket_e1_e2`)». Definition structure_constant_123 : Veq (bracket e1 e2) e3 := bracket_e1_e2 (LieAlgebraSO3.v:121). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 178,
+   "theorem": null,
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "Матриц Паули над $ℂ$ в формализации нет.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора): фраза о «математическом чтении» заменена — изоморфизм теперь теорема (so3_iso_su2, LieAlgebraCayleyBridge.v:422), а об отсутствии матриц Паули сказано отдельно. su(2) в формализации — чистые кватернионы с коммутатором."
+  },
+  {
+   "line": 75,
+   "theorem": "double_cover",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "$\\SU(2)\\to\\SO(3)$ — отображение $2{:}1$ ($q$ и $-q$ — одно вращение).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem double_cover : forall q v, Heq (conjugate_action (Hneg q) v) (conjugate_action q v) (:151) — q и −q действуют одинаково; это и сказано в скобках. Что одинаково действуют только q и −q, теоремой не записано — предмет ведомости главы 12.3; доказывается (пробный файл, cover_kernel). Closed under the global context."
+  },
+  {
+   "line": 75,
+   "theorem": null,
+   "file": null,
+   "claim": "Но на *инфинитезимальном* уровне накрытие *исчезает*: у $\\SU(2)$ и $\\SO(3)$ *одна и та же* алгебра Ли.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формального утверждения за этой фразой нет: в формализации одна алгебра (ℚ³, ×), а связи алгебры с группами SU(2) и SO(3) теоремой не записано. Страница формализованным это не называет (сноска 4: «математическое чтение»). Доводится: линейная по параметру часть действия кватерниона 1 + t·T(v) на вектор w есть t·[v,w] (пробный файл, cover_first_order; заметки, сомнительное место 6)."
+  },
+  {
+   "line": 93,
+   "theorem": "param_on_circle",
+   "file": "src/stdlib/PythagoreanTriples.v",
+   "claim": "В двух измерениях это уже знакомая карта $t\\mapsto\\bigl(\\tfrac{1-t^2}{1+t^2},\\tfrac{2t}{1+t^2}\\bigr)$ из §12.3.2, попадающая точно в рациональные точки $\\SO(2,ℚ)$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Для всякого рационального t это теорема param_on_circle : forall t : Q, on_circle (px t) (py t) (:89), где px t = (1 - t*t)/(1 + t*t), py t = (2*t)/(1 + t*t). Страница её не называет, а называет лемму о целом t — см. запись стр. 179. Closed under the global context."
+  },
+  {
+   "line": 95,
+   "theorem": "cay_is_cayley_transform",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "В трёх измерениях для кососимметричной матрицы $K=\\hat v$ (образ вектора $v\\inℚ^3$ — элемента $\\so(3)$) преобразование Кэли $$ R \\;=\\; (I+K)(I-K)^{-1} $$ даёт *рациональную* матрицу вращения.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (вопрос 1 — вариант 1): формула «(I−K)(I+K)⁻¹» заменена на «(I+K)(I−K)⁻¹». cay_num_is_numerator (LieAlgebraCayleyBridge.v:521): forall v, Meq (Mmul (cayN v) (ImK v)) (Mscale (den v) (IpK v)) /\\ Meq (Mmul (ImK v) (cayN v)) (Mscale (den v) (IpK v)); IpK v = I + hat v, ImK v = I − hat v, den v = 1 + |v|², cayN v — таблица cay_num. cay_is_cayley_transform (:557): forall v, Meq (cay v) (Mmul (IpK v) (ImK_inv v)), то есть cay v = (I + K)(I − K)⁻¹. Формуле (I − K)(I + K)⁻¹ отвечает транспонированная таблица (cayley_minus_plus_is_transpose, :527). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 102,
+   "theorem": "cay_orthogonal_scaled",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "Чтобы остаться в кольцевой арифметике (без обращения матриц), работаем с числителем $N=(1+\\norm{v}^2) R$ и доказываем *кольцевое тождество*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem cay_orthogonal_scaled : forall x y z, Meq (Mmul (Mtrans (cay_num x y z)) (cay_num x y z)) (Mscale ((1 + (x*x+y*y+z*z)) * (1 + (x*x+y*y+z*z))) Mid) (:80) — для всех рациональных x, y, z. Closed under the global context."
+  },
+  {
+   "line": 109,
+   "theorem": null,
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "откуда $R=N/(1+\\norm{v}^2)\\in\\SO(3,ℚ)$: ортогональна с определителем $+1$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Нормированной матрицы R и утверждения о ней в файле нет: теоремы говорят о числителе N; неравенство 1+|v|² > 0 в файле не доказано; нормированная матрица проверена для одного вектора (rot90x). Шаг «откуда» сделан на странице и подан как вывод. Закрывается теоремой cay_in_SO3 : forall v, orthogonal (cay v) /\\ Mdet (cay v) == 1 (пробный файл, проверено; заметки, сомнительное место 7)."
+  },
+  {
+   "line": 109,
+   "theorem": "rot90x",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "Нормировка — рациональный знаменатель $1+\\norm{v}^2>0$; для $v=(1,0,0)$ выходит поворот на $90^\\circ$ вокруг оси $x$.[^5]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition rot90x : M3 := mkM3 1 0 0 0 0 (-(1)) 0 1 0 (:102); cay_num_90x : Meq (cay_num 1 0 0) (Mscale 2 rot90x) (:105), rot90x_orthogonal (:109), rot90x_det (:115). Closed under the global context. Допущения названных имён (cay_num_90x, rot90x_orthogonal, rot90x_det) — Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 111,
+   "theorem": "cayley_composition_law",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "Так алгебра Ли из §12.4.2 *соединяется* с группой вращений из 12.3 рациональным мостом Кэли — без всякой экспоненты.[^6]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (формализацией; текст фразы не менялся): связь файлов стояла комментарием; теперь скобка входит в теоремы о Кэли: cayley_composition_law (LieAlgebraCayleyBridge.v:670): forall a b, ~ (vdot a b == 1) -> Meq (Mmul (cay a) (cay b)) (cay (Vscale (/ (1 - vdot a b)) (Vadd (Vadd a b) (bracket a b)))). Closed under the global context. cay_first_order_is_bracket (LieAlgebraCayleyBridge.v:604): forall (t : Q) (v w : V3), Veq (Mapply (cayN (Vscale t v)) w) (Vadd w (Vadd (Vscale (2 * t) (bracket v w)) (Vscale (t * t) (…)))) — точное тождество: линейный по t член есть скобка. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 115,
+   "theorem": null,
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "Кэли — не вся экспонента: она пропускает повороты на $\\pi$ (антиподальные точки, где $\\norm{v}^2\\to\\infty$), и аналитическая $\\exp$ над $ℝ$ остаётся роль-пределом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В CayleySO3.v это комментарий (:23–25), теоремы нет; страница подаёт это как границу, а не как доказанное. Для двумерной карты граница доказана: px_ne_neg1 (stdlib/PythagoreanTriples.v:205). Для трёх измерений доказывается: след образа Кэли строго больше −1 (пробный файл, cay_trace_gt_minus1, cay_misses_trace_minus1; заметки, сомнительное место 8)."
+  },
+  {
+   "line": 120,
+   "theorem": "cay_is_cayley_transform",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "рациональная замена — Кэли: в 2D карта окружности, в 3D $R=(I+K)(I-K)^{-1}$ с кольцевым $N^{\\mathsf T}N=(1+\\norm{v}^2)^2 I$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (вопрос 1 — вариант 1): формула «(I−K)(I+K)⁻¹» заменена на «(I+K)(I−K)⁻¹». cay_num_is_numerator (LieAlgebraCayleyBridge.v:521): forall v, Meq (Mmul (cayN v) (ImK v)) (Mscale (den v) (IpK v)) /\\ Meq (Mmul (ImK v) (cayN v)) (Mscale (den v) (IpK v)); IpK v = I + hat v, ImK v = I − hat v, den v = 1 + |v|², cayN v — таблица cay_num. cay_is_cayley_transform (:557): forall v, Meq (cay v) (Mmul (IpK v) (ImK_inv v)), то есть cay v = (I + K)(I − K)⁻¹. Формуле (I − K)(I + K)⁻¹ отвечает транспонированная таблица (cayley_minus_plus_is_transpose, :527). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 130,
+   "theorem": "cay_is_cayley_transform",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "преобразование Кэли $R=(I+K)(I-K)^{-1}$ как правило перехода алгебра${}\\to{}$группа",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (вопрос 1 — вариант 1): формула «(I−K)(I+K)⁻¹» заменена на «(I+K)(I−K)⁻¹». cay_num_is_numerator (LieAlgebraCayleyBridge.v:521): forall v, Meq (Mmul (cayN v) (ImK v)) (Mscale (den v) (IpK v)) /\\ Meq (Mmul (ImK v) (cayN v)) (Mscale (den v) (IpK v)); IpK v = I + hat v, ImK v = I − hat v, den v = 1 + |v|², cayN v — таблица cay_num. cay_is_cayley_transform (:557): forall v, Meq (cay v) (Mmul (IpK v) (ImK_inv v)), то есть cay v = (I + K)(I − K)⁻¹. Формуле (I − K)(I + K)⁻¹ отвечает транспонированная таблица (cayley_minus_plus_is_transpose, :527). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 135,
+   "theorem": "cay_det_scaled",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "Переход корректен: $N^{\\mathsf T}N=(1+\\norm{v}^2)^2 I$ и $\\det N=(1+\\norm{v}^2)^3$ дают после нормировки $R\\in\\SO(3,ℚ)$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem cay_det_scaled : forall x y z, Mdet (cay_num x y z) == (1 + (x*x+y*y+z*z)) * ((1 + (x*x+y*y+z*z)) * (1 + (x*x+y*y+z*z))) (:89). Оба тождества — о числителе; нормированная матрица в файле не объявлена, вывод сделан на странице (см. запись стр. 109). Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": null,
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "`CayleySO3.v` (0 аксиом): `cay_num` (числитель Кэли), `cay_orthogonal_scaled` ($N^{\\mathsf T}N=(1+\\norm{v}^2)^2 I$ — кольцевое тождество), `cay_det_scaled`, `cay_identity` ($v=0\\mapsto I$) и конкретный `rot90x`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле 6 строк Qed; строк Axiom, Parameter, Hypothesis, Admitted нет; подключён только QArith.",
+   "assumptions": "все 16 объявлений файла (PA.v): Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": "cay_identity",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "`CayleySO3.v` (0 аксиом): `cay_num` (числитель Кэли), `cay_orthogonal_scaled` ($N^{\\mathsf T}N=(1+\\norm{v}^2)^2 I$ — кольцевое тождество), `cay_det_scaled`, `cay_identity` ($v=0\\mapsto I$) и конкретный `rot90x`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem cay_identity : Meq (cay_num 0 0 0) Mid (:97). Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "cayley_on_circle",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "`cayley_on_circle` (`RationalRotationGroup.v`) — тождество для целого $t$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора): сноска 5 переписана — лемма названа тождеством для целого t, карта при рациональном t отнесена к новым теоремам. cayley_on_circle (stdlib/RationalRotationGroup.v:96): forall t : Z, ((1 - t * t) * (1 - t * t) + (2 * t) * (2 * t) = (1 + t * t) * (1 + t * t))%Z. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 138,
+   "theorem": null,
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "$\\so(3)\\cong\\su(2)$ над $ℚ$ — полная алгебра Ли (структурные константы, Якоби), 0 аксиом, единственная в библиотеке.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Цена верна. «Единственная»: тождество Якоби доказано в src только здесь (поиск по слову jacobi; ещё одно объявление с этим словом, jacobi_identity_observation в projective/ProcessOperator.v:331, утверждает [A,A] = 0); другие файлы с коммутаторами полного набора аксиом алгебры Ли не содержат. Знак ≅ su(2) — чтение, см. сноску 4.",
+   "assumptions": "все 25 объявлений файла (PA.v): Closed under the global context"
+  },
+  {
+   "line": 139,
+   "theorem": "cayley_composition_law",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "Отображение Кэли — рациональный мост алгебра${}\\to{}$группа в 2D и 3D, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (формализацией; текст фразы не менялся): cayley_composition_law (LieAlgebraCayleyBridge.v:670): forall a b, ~ (vdot a b == 1) -> Meq (Mmul (cay a) (cay b)) (cay (Vscale (/ (1 - vdot a b)) (Vadd (Vadd a b) (bracket a b)))). Closed under the global context. В 2D: cayley2_in_SO2Q (LieAlgebraCayleyBridge.v:494): forall t : Q, NTU.SO2Q (NTU.rot (PT.px t, PT.py t)); полнота карты — cayley_complete (RotationGroupsOverQ.v:235). Closed under the global context. Цена верна: Print Assumptions всех 122 объявлений LieAlgebraCayleyBridge.v — Closed under the global context (_p12step5/VerifyStep5.v).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 156,
+   "theorem": null,
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "Алгебра Ли $\\so(3)\\cong\\su(2)$ построена над $ℚ$ *прямо*, как конечное правило: $ℚ^3$ со скобкой-векторным-произведением, структурные константы $[e_i,e_j]=\\varepsilon_{ijk}e_k$, антисимметрия, билинейность и тождество Якоби — полная алгебра Ли без предела и без аксиом.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "Итоговая фраза повторяет проверенное выше: bracket, три скобки базиса, bracket_antisym, bracket_add_l/r, bracket_scale_l/r, jacobi — все Closed under the global context. Знак ≅ su(2) — чтение (сноска 4)."
+  },
+  {
+   "line": 161,
+   "theorem": "cay_is_cayley_transform",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "claim": "ToS провёл *рационально*, отображением Кэли: в 2D — картой окружности, в 3D — $R=(I+K)(I-K)^{-1}$ с кольцевым тождеством $N^{\\mathsf T}N=(1+\\norm{v}^2)^2 I$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора) (вопрос 1 — вариант 1): формула «(I−K)(I+K)⁻¹» заменена на «(I+K)(I−K)⁻¹». cay_num_is_numerator (LieAlgebraCayleyBridge.v:521): forall v, Meq (Mmul (cayN v) (ImK v)) (Mscale (den v) (IpK v)) /\\ Meq (Mmul (ImK v) (cayN v)) (Mscale (den v) (IpK v)); IpK v = I + hat v, ImK v = I − hat v, den v = 1 + |v|², cayN v — таблица cay_num. cay_is_cayley_transform (:557): forall v, Meq (cay v) (Mmul (IpK v) (ImK_inv v)), то есть cay v = (I + K)(I − K)⁻¹. Формуле (I − K)(I + K)⁻¹ отвечает транспонированная таблица (cayley_minus_plus_is_transpose, :527). Closed under the global context. Двумерная карта: cayley2_in_SO2Q (LieAlgebraCayleyBridge.v:494): forall t : Q, NTU.SO2Q (NTU.rot (PT.px t, PT.py t)); полнота карты — cayley_complete (RotationGroupsOverQ.v:235). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 180,
+   "theorem": null,
+   "file": "src/foundation/CayleyGeometrySpectralBridge.v",
+   "claim": "`foundation/CayleyGeometrySpectralBridge.v` (6 Qed, 0 аксиом) — кэлиева спектральная точка лежит на $\\SO(2,ℚ)$ и там композируется (`spectral_composes_in_SO2Q`, `mass_4_is_rotation`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле 6 строк Qed. «Лежит на SO(2,ℚ)» — лемма spectral_point_on_circle (:56): Re_cayley λ · Re_cayley λ + cayley_im λ · cayley_im λ == 1 при посылке ~ (4 + λ·λ == 0); посылка выполнена при всяком рациональном λ (пробный файл, four_plus_sq_nz).",
+   "assumptions": "все 7 объявлений файла (PA.v): Closed under the global context"
+  },
+  {
+   "line": 180,
+   "theorem": "spectral_composes_in_SO2Q",
+   "file": "src/foundation/CayleyGeometrySpectralBridge.v",
+   "claim": "`foundation/CayleyGeometrySpectralBridge.v` (6 Qed, 0 аксиом) — кэлиева спектральная точка лежит на $\\SO(2,ℚ)$ и там композируется (`spectral_composes_in_SO2Q`, `mass_4_is_rotation`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem spectral_composes_in_SO2Q (:70): при ~ (4 + λ·λ == 0) и x·x + y·y == 1 произведение точки (Re_cayley λ, cayley_im λ) на (x, y) лежит на окружности; доказана применением rotation_compose_closed. Предиката SO2Q (algebra/NormTowerUnits.v:147) в утверждении нет: «SO(2,ℚ)» здесь значит «точка единичной окружности». Closed under the global context."
+  },
+  {
+   "line": 180,
+   "theorem": "mass_4_is_rotation",
+   "file": "src/foundation/CayleyGeometrySpectralBridge.v",
+   "claim": "`foundation/CayleyGeometrySpectralBridge.v` (6 Qed, 0 аксиом) — кэлиева спектральная точка лежит на $\\SO(2,ℚ)$ и там композируется (`spectral_composes_in_SO2Q`, `mass_4_is_rotation`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem mass_4_is_rotation (:92) — конъюнкция пяти вычисленных равенств при λ = 4: Re_cayley 4 == −3/5, cayley_im 4 == 4/5, совпадение с (1−2·2)/(1+2·2) и (2·2)/(1+2·2), сумма квадратов равна 1. Страница называет это наблюдением. Closed under the global context."
+  },
+  {
+   "line": 180,
+   "theorem": null,
+   "file": "src/foundation/CayleyFourierMassBridge.v",
+   "claim": "`CayleyFourierMassBridge.v` (9 Qed) связывает Кэли $\\leftrightarrow$ Фурье $\\leftrightarrow$ решёточную массу (`cayley_fourier_is_mass`, `lattice_masses_pythagorean`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле 9 строк Qed; файл лежит в src/foundation/.",
+   "assumptions": "все 10 объявлений файла (PA.v): Closed under the global context"
+  },
+  {
+   "line": 180,
+   "theorem": "cayley_fourier_is_mass",
+   "file": "src/foundation/CayleyFourierMassBridge.v",
+   "claim": "`CayleyFourierMassBridge.v` (9 Qed) связывает Кэли $\\leftrightarrow$ Фурье $\\leftrightarrow$ решёточную массу (`cayley_fourier_is_mass`, `lattice_masses_pythagorean`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem cayley_fourier_is_mass : forall lambda, cayley_eigenvalue lambda == Re_cayley lambda (:67) — равенство двух определений с одной и той же правой частью (4 − λ·λ)/(4 + λ·λ) (analysis/FourierCayleyConnection.v:37, lattice/MassFromSpectrum.v:34); доказано reflexivity, равны и сами функции по определению (пробный файл). «Фурье» и «масса» — имена этих определений. Страница называет это наблюдением, не новой теоремой. Closed under the global context."
+  },
+  {
+   "line": 180,
+   "theorem": "lattice_masses_pythagorean",
+   "file": "src/foundation/CayleyFourierMassBridge.v",
+   "claim": "`CayleyFourierMassBridge.v` (9 Qed) связывает Кэли $\\leftrightarrow$ Фурье $\\leftrightarrow$ решёточную массу (`cayley_fourier_is_mass`, `lattice_masses_pythagorean`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem lattice_masses_pythagorean (:133) — конъюнкция шести вычислений: Re_cayley 4, 8, 12 равны −3/5, −15/17, −35/37 и три целочисленных равенства 3²+4²=5², 15²+8²=17², 35²+12²=37². Closed under the global context."
+  },
+  {
+   "line": 180,
+   "theorem": null,
+   "file": "src/foundation/ThreeFifthsUnification.v",
+   "claim": "`ThreeFifthsUnification.v` (5 Qed) сводит значение $3/5$ в прочтениях Борна/Шрёдингера/Кэли (`three_fifths_unification`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле 5 строк Qed; файл лежит в src/foundation/.",
+   "assumptions": "все 5 объявлений файла (PA.v): Closed under the global context"
+  },
+  {
+   "line": 180,
+   "theorem": "three_fifths_unification",
+   "file": "src/foundation/ThreeFifthsUnification.v",
+   "claim": "`ThreeFifthsUnification.v` (5 Qed) сводит значение $3/5$ в прочтениях Борна/Шрёдингера/Кэли (`three_fifths_unification`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem three_fifths_unification (:85) — конъюнкция шести утверждений о числе 3/5: U00 == cayley_eigenvalue 1, (3#5) == cayley_eigenvalue 1, (3/5)² + (4/5)² == 1 в двух записях, 3²+4²=5², U00 + U01 ≠ 1. «Прочтение Борна» — постоянная U00 := 3#5 (physics/BornRuleFromUnitarity.v:32), «прочтение Шрёдингера» — литерал 3#5 (файл process/ProcessSchrodingerEvolution.v не подключён). Страница называет это наблюдением. Closed under the global context."
+  },
+  {
+   "line": 180,
+   "theorem": null,
+   "file": null,
+   "claim": "Все — 0 аксиом, машинно проверено; кросс-мосты-наблюдения (часть тяготеет к физике), не новые теоремы.",
+   "page_price": "0 аксиом, машинно проверено",
+   "verdict": "ok",
+   "note": "Строк Axiom, Parameter, Admitted в трёх файлах нет. Статус «наблюдения, не новые теоремы» отвечает содержанию: утверждения суть вычисления на числах, равенство двух одинаковых определений и одно применение rotation_compose_closed.",
+   "assumptions": "все 22 объявления трёх файлов (PA.v): Closed under the global context"
+  },
+  {
+   "line": 95,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Даёт рациональную матрицу вращения»: cay_in_SO3 (LieAlgebraCayleyBridge.v:564): forall v, orthogonal (cay v) /\\ Mdet (cay v) == 1; cay v := Mscale (/ den v) (cayN v) (:135). Closed under the global context.",
+   "theorem": "cay_in_SO3",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В трёх измерениях для кососимметричной матрицы $K=\\hat v$ (образ вектора $v\\inℚ^3$ — элемента $\\so(3)$) преобразование Кэли $$ R \\;=\\; (I+K)(I-K)^{-1} $$ даёт *рациональную* матрицу вращения."
+  },
+  {
+   "line": 111,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cay_first_order_is_bracket (LieAlgebraCayleyBridge.v:604): forall (t : Q) (v w : V3), Veq (Mapply (cayN (Vscale t v)) w) (Vadd w (Vadd (Vscale (2 * t) (bracket v w)) (Vscale (t * t) (…)))) — точное тождество: линейный по t член есть скобка. Closed under the global context.",
+   "theorem": "cay_first_order_is_bracket",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Так алгебра Ли из §12.4.2 *соединяется* с группой вращений из 12.3 рациональным мостом Кэли — без всякой экспоненты.[^6]"
+  },
+  {
+   "line": 111,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Связь с группами главы 12.3: cayley_numerator_is_Rq (RotationGroupsOverQ.v:967) — числитель Кэли есть матрица сопряжения кватернионом (1, x, y, z); cay_111_is_cyc (LieAlgebraCayleyBridge.v:579), cay_z_is_rot_z (:585). Closed under the global context.",
+   "theorem": "cayley_numerator_is_Rq",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Так алгебра Ли из §12.4.2 *соединяется* с группой вращений из 12.3 рациональным мостом Кэли — без всякой экспоненты.[^6]"
+  },
+  {
+   "line": 179,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора): сноска дополнена. cay_num_is_numerator (LieAlgebraCayleyBridge.v:521): forall v, Meq (Mmul (cayN v) (ImK v)) (Mscale (den v) (IpK v)) /\\ Meq (Mmul (ImK v) (cayN v)) (Mscale (den v) (IpK v)); IpK v = I + hat v, ImK v = I − hat v, den v = 1 + |v|², cayN v — таблица cay_num. cay_is_cayley_transform (:557): forall v, Meq (cay v) (Mmul (IpK v) (ImK_inv v)), то есть cay v = (I + K)(I − K)⁻¹. Формуле (I − K)(I + K)⁻¹ отвечает транспонированная таблица (cayley_minus_plus_is_transpose, :527). Closed under the global context.",
+   "theorem": "cay_num_is_numerator",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Мост целиком — `geometry/LieAlgebraCayleyBridge.v` (0 аксиом): таблица `cay_num` есть числитель матрицы $(I+K)(I-K)^{-1}$ при $K=\\hat v$ (`cay_num_is_numerator`, `cay_is_cayley_transform`);"
+  },
+  {
+   "line": 179,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "cay_num_is_numerator (LieAlgebraCayleyBridge.v:521): forall v, Meq (Mmul (cayN v) (ImK v)) (Mscale (den v) (IpK v)) /\\ Meq (Mmul (ImK v) (cayN v)) (Mscale (den v) (IpK v)); IpK v = I + hat v, ImK v = I − hat v, den v = 1 + |v|², cayN v — таблица cay_num. cay_is_cayley_transform (:557): forall v, Meq (cay v) (Mmul (IpK v) (ImK_inv v)), то есть cay v = (I + K)(I − K)⁻¹. Формуле (I − K)(I + K)⁻¹ отвечает транспонированная таблица (cayley_minus_plus_is_transpose, :527). Closed under the global context.",
+   "theorem": "cay_is_cayley_transform",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Мост целиком — `geometry/LieAlgebraCayleyBridge.v` (0 аксиом): таблица `cay_num` есть числитель матрицы $(I+K)(I-K)^{-1}$ при $K=\\hat v$ (`cay_num_is_numerator`, `cay_is_cayley_transform`);"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cay_in_SO3 (LieAlgebraCayleyBridge.v:564): forall v, orthogonal (cay v) /\\ Mdet (cay v) == 1; cay v := Mscale (/ den v) (cayN v) (:135). Closed under the global context.",
+   "theorem": "cay_in_SO3",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "нормированная матрица лежит в $\\SO(3,ℚ)$ при всяком $v$ (`cay_in_SO3`);"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cay_first_order_is_bracket (LieAlgebraCayleyBridge.v:604): forall (t : Q) (v w : V3), Veq (Mapply (cayN (Vscale t v)) w) (Vadd w (Vadd (Vscale (2 * t) (bracket v w)) (Vscale (t * t) (…)))) — точное тождество: линейный по t член есть скобка. Closed under the global context.",
+   "theorem": "cay_first_order_is_bracket",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "в первом порядке по $t$ действие матрицы Кэли от $tv$ на вектор $w$ есть $w+2t [v,w]$ (`cay_first_order_is_bracket`);"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cayley_composition_law (LieAlgebraCayleyBridge.v:670): forall a b, ~ (vdot a b == 1) -> Meq (Mmul (cay a) (cay b)) (cay (Vscale (/ (1 - vdot a b)) (Vadd (Vadd a b) (bracket a b)))). Closed under the global context.",
+   "theorem": "cayley_composition_law",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "закон композиции — произведение матриц Кэли от $a$ и $b$ есть матрица Кэли от $(a+b+[a,b])/(1-a\\cdot b)$ (`cayley_composition_law`);"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cayley_bijection_onto_SO3_without_half_turns (LieAlgebraCayleyBridge.v:852): всякая cay v ортогональна, имеет определитель 1 и след, отличный от −1; cay инъективна; всякая ортогональная R с определителем 1 и следом, отличным от −1, есть cay v. Closed under the global context.",
+   "theorem": "cayley_bijection_onto_SO3_without_half_turns",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "образ — в точности повороты со следом, отличным от $-1$ (`cayley_bijection_onto_SO3_without_half_turns`), он не замкнут относительно умножения (`cayley_image_not_closed`), но всякая матрица из $\\SO(3,ℚ)$ есть произведение двух матриц Кэли (`SO3Q_generated_by_cayley`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cayley_image_not_closed (LieAlgebraCayleyBridge.v:729): Meq (Mmul (cay e1) (cay e1)) half_turn_x /\\ (forall v, ~ Meq (cay v) half_turn_x). Closed under the global context.",
+   "theorem": "cayley_image_not_closed",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "образ — в точности повороты со следом, отличным от $-1$ (`cayley_bijection_onto_SO3_without_half_turns`), он не замкнут относительно умножения (`cayley_image_not_closed`), но всякая матрица из $\\SO(3,ℚ)$ есть произведение двух матриц Кэли (`SO3Q_generated_by_cayley`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO3Q_generated_by_cayley (LieAlgebraCayleyBridge.v:946): forall R, orthogonal R -> Mdet R == 1 -> exists a b : V3, Meq (Mmul (cay a) (cay b)) R. Closed under the global context.",
+   "theorem": "SO3Q_generated_by_cayley",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "образ — в точности повороты со следом, отличным от $-1$ (`cayley_bijection_onto_SO3_without_half_turns`), он не замкнут относительно умножения (`cayley_image_not_closed`), но всякая матрица из $\\SO(3,ℚ)$ есть произведение двух матриц Кэли (`SO3Q_generated_by_cayley`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора): сноска дополнена. cayley2_in_SO2Q (LieAlgebraCayleyBridge.v:494): forall t : Q, NTU.SO2Q (NTU.rot (PT.px t, PT.py t)); полнота карты — cayley_complete (RotationGroupsOverQ.v:235). Closed under the global context.",
+   "theorem": "cayley2_in_SO2Q",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Двумерная карта при всяком рациональном $t$ — `cayley2_in_SO2Q` (`geometry/LieAlgebraCayleyBridge.v`) и `cayley_on_circle_Q`, `cayley_complete` (`geometry/RotationGroupsOverQ.v`);"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cayley_on_circle_Q (RotationGroupsOverQ.v:231): forall t : Q, unit2 (cayley2 t). Closed under the global context.",
+   "theorem": "cayley_on_circle_Q",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Двумерная карта при всяком рациональном $t$ — `cayley2_in_SO2Q` (`geometry/LieAlgebraCayleyBridge.v`) и `cayley_on_circle_Q`, `cayley_complete` (`geometry/RotationGroupsOverQ.v`);"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cayley_complete (RotationGroupsOverQ.v:235): forall x y : Q, x*x + y*y == 1 -> ~ x == - (1) -> exists t : Q, peq (x, y) (cayley2 t). Closed under the global context.",
+   "theorem": "cayley_complete",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Двумерная карта при всяком рациональном $t$ — `cayley2_in_SO2Q` (`geometry/LieAlgebraCayleyBridge.v`) и `cayley_on_circle_Q`, `cayley_complete` (`geometry/RotationGroupsOverQ.v`);"
+  },
+  {
+   "line": 178,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора): сноска дополнена. Hcomm_lie (LieAlgebraCayleyBridge.v:370): коммутатор кватернионов антисимметричен, аддитивен и однороден по первому аргументу, удовлетворяет тождеству Якоби. Closed under the global context.",
+   "theorem": "Hcomm_lie",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Изоморфизм — `geometry/LieAlgebraCayleyBridge.v`: $\\su(2)$ взята как чистые кватернионы с коммутатором, и коммутатор кватернионов есть скобка Ли (`Hcomm_lie`);"
+  },
+  {
+   "line": 178,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "so3_iso_su2 (LieAlgebraCayleyBridge.v:422): T(v) = v/2 (:150) переводит ℚ³ в чистые кватернионы; всякий чистый кватернион есть T v; T инъективно и линейно; Heq (Hcomm (T a) (T b)) (T (bracket a b)). Коммутатор кватернионов — скобка Ли (Hcomm_lie, :370). Матриц Паули над ℂ в формализации нет: su(2) — чистые кватернионы с коммутатором. Closed under the global context.",
+   "theorem": "so3_iso_su2",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "$T(v)=v/2$ — линейная биекция $ℚ^3$ на чистые кватернионы, переводящая векторное произведение в коммутатор (`so3_iso_su2`);"
+  },
+  {
+   "line": 178,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hat_bracket (LieAlgebraCayleyBridge.v:355): forall a b, Meq (hat (bracket a b)) (Mcomm (hat a) (hat b)); всякая кососимметрическая матрица есть hat v (skew_is_hat, :327). Closed under the global context.",
+   "theorem": "hat_bracket",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "$\\so(3)$ как кососимметрические матрицы с коммутатором — `hat_bracket`."
+  },
+  {
+   "line": 178,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cover_first_order (LieAlgebraCayleyBridge.v:450): сопряжение кватернионом 1 + t·T(v) переводит w в w + t[v, w] + t²(…) — точное тождество. Closed under the global context.",
+   "theorem": "cover_first_order",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Накрытие в первом порядке: сопряжение кватернионом $1+t T(v)$ действует как $w\\mapsto w+t [v,w]$ с точностью до $t^2$ (`cover_first_order`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора): сноска дополнена. structure_constants_full (LieAlgebraCayleyBridge.v:303): forall i j, (i < 3)%nat -> (j < 3)%nat -> Veq (bracket (basis i) (basis j)) (сумма eps i j k · e_k); eps — символ Леви-Чивиты. Closed under the global context.",
+   "theorem": "structure_constants_full",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Полная таблица девяти скобок базиса с символом $\\varepsilon_{ijk}$ — `structure_constants_full`; скобка любых двух векторов восстанавливается из трёх скобок базиса — `bracket_from_structure_constants` (`geometry/LieAlgebraCayleyBridge.v`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "bracket_from_structure_constants (LieAlgebraCayleyBridge.v:315): скобка любых a, b есть линейная комбинация трёх скобок базиса. Closed under the global context.",
+   "theorem": "bracket_from_structure_constants",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Полная таблица девяти скобок базиса с символом $\\varepsilon_{ijk}$ — `structure_constants_full`; скобка любых двух векторов восстанавливается из трёх скобок базиса — `bracket_from_structure_constants` (`geometry/LieAlgebraCayleyBridge.v`)."
+  },
+  {
+   "line": 177,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 5, слово автора): сноска дополнена. bracket_compat (LieAlgebraCayleyBridge.v:278): Veq a a' -> Veq b b' -> Veq (bracket a b) (bracket a' b'). Closed under the global context.",
+   "theorem": "bracket_compat",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Согласованность скобки с равенством векторов и законы векторного пространства $ℚ^3$ — `bracket_compat`, `V3_vector_space` (`geometry/LieAlgebraCayleyBridge.v`)."
+  },
+  {
+   "line": 177,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "V3_vector_space (LieAlgebraCayleyBridge.v:287): восемь законов векторного пространства для Vadd, Vscale, Vzero, Vneg. Closed under the global context.",
+   "theorem": "V3_vector_space",
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Согласованность скобки с равенством векторов и законы векторного пространства $ℚ^3$ — `bracket_compat`, `V3_vector_space` (`geometry/LieAlgebraCayleyBridge.v`)."
+  }
+ ]
+}

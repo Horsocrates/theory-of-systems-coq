@@ -1,0 +1,1119 @@
+{
+ "batch": "audit-part-12",
+ "chapter": "12 Геометрия, многообразия, группы Ли/02 Кривизна как угловой дефект; многообразие как процесс.md",
+ "checked": "2026-12-01",
+ "auto": true,
+ "records": [
+  {
+   "line": 18,
+   "theorem": null,
+   "file": null,
+   "claim": "В Части IV вещественное число оказалось *процессом* Коши $ℕ\\toℚ$, а не точкой готового континуума. В Части XI алгебраическое замыкание $\\overline{ℚ}$ оказалось *башней* конечных расширений без максимальной ступени, а не завершённой стеной.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Номера частей верны: Часть IV «Процессные действительные числа», Часть XI «Алгебра, поля, Галуа». Содержание отсылок — в ведомостях этих частей (слова «без максимальной ступени» разбирались в Части XI)."
+  },
+  {
+   "line": 43,
+   "theorem": null,
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "Решающее для ToS наблюдение: *в единицах $\\pi$ дефект рационален*. Внутренние углы правильных граней суть рациональные кратные $\\pi$ (треугольник $\\pi/3$, квадрат $\\pi/2$, пятиугольник $3\\pi/5$), поэтому",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Три угла заданы постоянными: tri_angle := 1 # 3 (:34), sq_angle := 1 # 2 (:35), pent_angle := 3 # 5 (:36); дефект рационален по типу (Q). Формулы (n-2)/n для правильного n-угольника в файле нет (пробный файл: reg_angle_values); страница называет это наблюдением."
+  },
+  {
+   "line": 52,
+   "theorem": "vertex_defect_pi",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "Для тетраэдра при каждой из $4$ вершин сходятся $3$ треугольника, и $\\delta/\\pi = 2 - 3\\cdot\\tfrac13 = 1$; для куба $2 - 3\\cdot\\tfrac12 = \\tfrac12$; и так далее для всех пяти правильных тел.[^1]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition vertex_defect_pi (m : nat) (a : Q) : Q := 2 - inject_Z (Z.of_nat m) * a (:40). Значения 1, 1/2, 2/3, 1/5, 1/3 для пяти тел вычислены в пробном файле (platonic_vertex_defects); в самом файле лемм о дефекте одной вершины нет, есть пять сумм."
+  },
+  {
+   "line": 56,
+   "theorem": "forman_curvature",
+   "file": "src/physics/GraphCurvature.v",
+   "claim": "У кривизны-дефекта есть и чисто *комбинаторное* лицо — дискретный Риччи на графе. Кривизна Формана ребра $e=(u,v)$ собирается из степеней концов и общих соседей;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition forman_curvature (adj : nat -> list nat) (u v : nat) : Z := 4 - deg u - deg v + 3 * (число общих соседей) (:35); degree (:30), common_neighbors (:32). Граф — функция смежности nat -> list nat без условий."
+  },
+  {
+   "line": 57,
+   "theorem": "path_interior_flat",
+   "file": "src/geometry/FormanCurvatureFamilies.v",
+   "claim": "на внутренних рёбрах цепи она нулевая (плоско), на треугольнике и полном графе — положительная.[^2]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): «на цепи она нулевая» → «на внутренних рёбрах цепи она нулевая». path_interior_flat (FormanCurvatureFamilies.v:58): forall n u, (1 <= u)%nat -> (u + 2 < n)%nat -> forman_curvature (path_graph_adj n) u (S u) = 0%Z; path_graph_adj (:49) — цепь на n узлах; цепь прежнего файла — её член при n = 4 (chain_adj_is_path_4, :54). Closed under the global context. На крайнем ребре кривизна равна 1 (path_boundary_curved, :75).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 67,
+   "theorem": null,
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "Теорема Декарта (дискретный Гаусс–Бонне) утверждает: сумма угловых дефектов по всем вершинам замкнутого многогранника равна $4\\pi$ — то есть $2\\pi\\cdot\\chi$ при эйлеровой характеристике $\\chi=V-E+F=2$ для сферической топологии.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Классическая теорема названа, доказанной в формализации здесь не объявлена; ниже (стр. 76) страница говорит, что проверены пять платоновых тел. Общей теоремы в src нет; она доказана в пробном файле для всякого списка граней (descartes_gauss_bonnet). См. заметки, расхождение 2."
+  },
+  {
+   "line": 76,
+   "theorem": null,
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "Для всех пяти платоновых тел левая часть равна $4$, а $\\chi=2$ — и равенство выполняется тождественно.[^3]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Пять вычислений суммы (tetra_defect … icosa_defect, :52–:68) и пять вычислений V-E+F (platonic_euler, :72); числа (V, m, угол) и (V, E, F) набраны постоянными. Равенство «сумма = 2χ» теоремой записано для тетраэдра (gauss_bonnet_tetra, :87); для всех пяти — пробный файл, all_platonic_defect_is_2chi.",
+   "assumptions": "tetra_defect, cube_defect, octa_defect, dodeca_defect, icosa_defect, platonic_euler, gauss_bonnet_tetra: Closed under the global context"
+  },
+  {
+   "line": 78,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "Существенно вот что: *рациональная сумма дефектов равна целому топологическому инварианту* — и это равенство не зависит от (роль-предельного) значения самого $\\pi$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): было пять вычислений для платоновых тел на отдельно набранных числах; теперь — descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context. Число π в утверждение не входит: всё записано в его единицах.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 82,
+   "theorem": "gb_predict_is_total_defect",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "У того же инварианта есть и гладко-симплициальное лицо: цепной комплекс с границей $\\partial$, числа Бетти, эйлерова характеристика из них и форма Гаусса–Бонне $\\sum\\delta=2\\pi\\chi$.[^5]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 83,
+   "theorem": "gb_predict_is_total_defect",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "Две записи встречаются на топологии: *глобальная сумма* дискретных дефектов и гладкий *интеграл* полной кривизны имеют один и тот же топологический инвариант $2\\chi$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): числа двух файлов теперь совпадают: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Для сферы gauss_bonnet_predict 2 == 88 # 7, то есть (22/7) · 4. Гладкой кривизны и её интеграла в формализации нет; сноска 5 теперь называет совпадение с гладкой записью классическим чтением.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 89,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "Глобальные инварианты дискретной и гладкой кривизны совпадают (оба${}={}2\\chi$).*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): дискретная сторона — descartes_gauss_bonnet (DescartesGaussBonnet.v:217); формула прежнего файла связана с ней теоремой gb_predict_is_total_defect (:388); гладкая сторона — классическое чтение (сноска 5). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 100,
+   "theorem": "square_area",
+   "file": "src/geometry/ManifoldAsLimit.v",
+   "claim": "Вписанный квадрат с вершинами $(\\pm1,0),(0,\\pm1)$ имеет площадь $2$; рациональный $12$-угольник с вершинами $(\\pm1,0),(0,\\pm1),(\\pm\\tfrac35,\\pm\\tfrac45),(\\pm\\tfrac45,\\pm\\tfrac35)$ — площадь $74/25=2{,}96$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem square_area : shoelace square_pts == 2 (:109); вершины квадрата на окружности — square_on_circle (:94). Closed under the global context."
+  },
+  {
+   "line": 100,
+   "theorem": "dodeca_area",
+   "file": "src/geometry/ManifoldAsLimit.v",
+   "claim": "Вписанный квадрат с вершинами $(\\pm1,0),(0,\\pm1)$ имеет площадь $2$; рациональный $12$-угольник с вершинами $(\\pm1,0),(0,\\pm1),(\\pm\\tfrac35,\\pm\\tfrac45),(\\pm\\tfrac45,\\pm\\tfrac35)$ — площадь $74/25=2{,}96$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem dodeca_area : shoelace dodeca_pts == 74 # 25 (:112); двенадцать вершин списка dodeca_pts (:79) совпадают с названными, все на окружности — dodeca_on_circle (:101). Closed under the global context."
+  },
+  {
+   "line": 103,
+   "theorem": "inscribed_refinement_grows",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Площадь *строго растёт* при измельчении и остаётся ограниченной сверху площадью описанного квадрата $[-1,1]^2$, равной $4$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): было одно сравнение 2 < 74/25 (refinement_grows_area, ManifoldAsLimit.v:120); теперь — inscribed_refinement_grows (CirclePolygonProcess.v:265): forall l1 s m t l2, s < m -> m < t -> shoelace (l1 ++ cpt s :: cpt t :: l2) < shoelace (l1 ++ cpt s :: cpt m :: cpt t :: l2); cpt t (:204) — точка окружности ((1 − t²)/(1 + t²), 2t/(1 + t²)); вставка меняет площадь на площадь вставленного треугольника (shoelace_insert, :172). Closed under the global context. Для стадий процесса: poly_area_strictly_increasing (:360).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 104,
+   "theorem": "poly_area_is_cauchy",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Это *монотонный ограниченный рациональный процесс* $ℕ\\toℚ$, и его предел — площадь единичного круга $\\pi$ — *не достигается ни одной конечной стадией*.[^6]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): процесс прежнего файла (approx) был схемой 4 − 2·2^(−n) с пределом 4; теперь — poly_area_is_cauchy (CirclePolygonProcess.v:710): CauchyReal.is_cauchy poly_area — из явного модуля poly_area_modulus (:696), без общей леммы о монотонной ограниченной последовательности. Closed under the global context. π на странице — имя предела процесса (вопрос 1 — вариант 1): о пределе доказаны фундаментальность (poly_area_is_cauchy, :710) и границы 223/71 и 22/7 (poly_area_archimedes_bounds, :864); с процессами pi_leibniz (stdlib/PiLeibniz.v:34), pi_machin (stdlib/PiMachin.v:35), archimedes_s (stdlib/PiArchimedes.v:49) он теоремой не связан — горизонт.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 109,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Каждая стадия — конечные рациональные данные (список вершин, рациональная площадь); тотальность — монотонный ограниченный процесс с пределом $\\pi$, которого нет среди стадий.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context. π на странице — имя предела процесса (вопрос 1 — вариант 1): о пределе доказаны фундаментальность (poly_area_is_cauchy, :710) и границы 223/71 и 22/7 (poly_area_archimedes_bounds, :864); с процессами pi_leibniz (stdlib/PiLeibniz.v:34), pi_machin (stdlib/PiMachin.v:35), archimedes_s (stdlib/PiArchimedes.v:49) он теоремой не связан — горизонт.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 115,
+   "theorem": "refine_total_defect",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "claim": "*Процесс-многообразие* — это последовательность вложенных триангуляций с измельчающимся шагом, у которой *кривизна стабилизируется* по мере уточнения; плоское и сферическое многообразия описаны как такие процессы.[^7]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): стадия была четвёркой чисел, «стабилизация» — набранной постоянной; теперь стадия — сама триангуляция: refine_total_defect (TriangulationRefinement.v:354): forall n V0 fs, tri_surface V0 fs -> total_defect (concat (refine_surface n V0 fs)) (V0 + n) == total_defect (concat fs) V0; стадии вложены — прежние грани, кроме разбитой, остаются (stellar_keeps_faces, :223), вершины остаются (refine_vertices_nested, :430); прежние вершины хранят дефект (refine_defect_old, :379), новые плоски (refine_defect_new, :390). Closed under the global context. Слова «с измельчающимся шагом» оставлены по слову автора (вопрос 2 — вариант 1): у уточняемых поверхностей есть углы и нет длин; длина ребра — числовое поле записи (flat_finer, :697; sphere_finer, :700), сноска 7 это называет; убывание шага у поверхностей — горизонт.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 118,
+   "theorem": "ProjSys",
+   "file": "src/projective/ProjectiveSystem.v",
+   "claim": "А общая форма «континуум как предел стадий» — это *проективный предел*: башня с проекциями и совместимые нити над ней, стадийно фундаментальные.[^8]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Record ProjSys (:40) — типы по стадиям, равенство, проекции; нить — Record ProjElem (:53). Стадийная фундаментальность — is_cauchy_proj (ProjectiveLimit.v:248) — свойство ПОСЛЕДОВАТЕЛЬНОСТИ нитей, не одной нити. С многоугольниками и записью ProcessManifold проективная система в формализации не связана; страница называет её «абстрактной» (стр. 143). См. заметки, сомнительные места, п. 5."
+  },
+  {
+   "line": 123,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Окружность — монотонный ограниченный процесс вписанных рациональных многоугольников без последней стадии; её площадь $\\pi$ — роль-предел.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context. π на странице — имя предела процесса (вопрос 1 — вариант 1): о пределе доказаны фундаментальность (poly_area_is_cauchy, :710) и границы 223/71 и 22/7 (poly_area_archimedes_bounds, :864); с процессами pi_leibniz (stdlib/PiLeibniz.v:34), pi_machin (stdlib/PiMachin.v:35), archimedes_s (stdlib/PiArchimedes.v:49) он теоремой не связан — горизонт.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 133,
+   "theorem": "triangle_boundary_verified",
+   "file": "src/stdlib/SimplicialHomology.v",
+   "claim": "$\\partial^2=0$ (цепной комплекс)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В таблице правило названо, доказанным в общем виде не объявлено. В формализации оно проверено для одного комплекса — заполненного треугольника (три элемента произведения матриц); для всякой 2-цепи доказано в пробном файле (boundary_of_boundary_zero). См. запись к сноске 5."
+  },
+  {
+   "line": 137,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "**Корректность.** Кривизна корректна как дефект: сумма дефектов равна целому инварианту $2\\chi$ (Гаусс–Бонне).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 138,
+   "theorem": "refine_total_defect",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "claim": "Процесс-многообразие корректно: измельчение монотонно, ограничено и стабилизирует кривизну.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): «стабилизирует кривизну»: refine_total_defect (TriangulationRefinement.v:354): forall n V0 fs, tri_surface V0 fs -> total_defect (concat (refine_surface n V0 fs)) (V0 + n) == total_defect (concat fs) V0; стадии вложены — прежние грани, кроме разбитой, остаются (stellar_keeps_faces, :223), вершины остаются (refine_vertices_nested, :430); прежние вершины хранят дефект (refine_defect_old, :379), новые плоски (refine_defect_new, :390). Closed under the global context. «Монотонно, ограничено» — об окружности: poly_area_strictly_increasing (CirclePolygonProcess.v:360), poly_area_below_4 (:430).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 141,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "**Что даёт.** Кривизна — рациональный дефект (в единицах $\\pi$), равный целому $2\\chi$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 142,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Многообразие — конкретный монотонный процесс (окружность из многоугольников), 0 аксиом, плюс абстрактные процесс-многообразие и проективный предел.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context. Цена верна: Print Assumptions всех 108 объявлений CirclePolygonProcess.v — Closed under the global context (_p12step3/VerifyStep3.v).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 149,
+   "theorem": null,
+   "file": null,
+   "claim": "**Честные границы.** Гладкое многообразие как завершённый континуум, непрерывный тензор кривизны и связность, риманова метрика — роль-пределы (континуум-цена Части X). Полная карта — в 12.6.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Гладкого многообразия, тензора кривизны, связности и римановой метрики в названных файлах нет — оговорка честная. Глава 12.6 «Синтез и карта границ» есть. Слов «континуум-цена» в Части X нет (там «карта аксиомных цен», глава 10.6) — заметки, сомнительные места, п. 8."
+  },
+  {
+   "line": 161,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "а её глобальная сумма оказалась равна целому топологическому инварианту $2\\chi$ (Гаусс–Бонне), независимо от значения $\\pi$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (формализацией; текст фразы не менялся): descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 163,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "окружность — монотонный ограниченный процесс вписанных рациональных многоугольников без последней стадии, чья площадь $\\pi$ есть роль-предел.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context. π на странице — имя предела процесса (вопрос 1 — вариант 1): о пределе доказаны фундаментальность (poly_area_is_cauchy, :710) и границы 223/71 и 22/7 (poly_area_archimedes_bounds, :864); с процессами pi_leibniz (stdlib/PiLeibniz.v:34), pi_machin (stdlib/PiMachin.v:35), archimedes_s (stdlib/PiArchimedes.v:49) он теоремой не связан — горизонт.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 168,
+   "theorem": null,
+   "file": null,
+   "claim": "Глава 12.3 строит группы вращений над $ℚ$ — рациональную окружность $SO(2,ℚ)$, кватернионы и двойное накрытие $SU(2)\\to SO(3)$, конечные подгруппы и кристаллографическое ограничение. Глава 12.4 даёт инфинитезимальную сторону — алгебру Ли $so(3)$ над $ℚ$ и рациональное отображение Кэли вместо экспоненты.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Номера и названия глав верны (12.3 «Группы вращений над Q: SO(2), кватернионы, SU(2)», 12.4 «Алгебра Ли и инфинитезимальная структура»). Содержание анонса — предмет ведомостей этих глав; здесь не сверялось."
+  },
+  {
+   "line": 179,
+   "theorem": "total_defect_pi",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v`: `vertex_defect_pi`${}=2-m\\cdot a$ и `total_defect_pi`; `tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect` — сумма дефектов каждого тела равна $4$ (в единицах $\\pi$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition total_defect_pi (V m : nat) (a : Q) : Q := inject_Z (Z.of_nat V) * vertex_defect_pi m a (:44) — произведение числа вершин на дефект одной вершины, а не сумма по вершинам тела; тело (грани, инцидентность) в файле не представлено. Суммы по настоящим спискам граней — пробный файл, раздел 3."
+  },
+  {
+   "line": 179,
+   "theorem": "tetra_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v`: `vertex_defect_pi`${}=2-m\\cdot a$ и `total_defect_pi`; `tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect` — сумма дефектов каждого тела равна $4$ (в единицах $\\pi$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem tetra_defect : total_defect_pi 4 3 tri_angle == 4 (:52); vm_compute. Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "cube_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v`: `vertex_defect_pi`${}=2-m\\cdot a$ и `total_defect_pi`; `tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect` — сумма дефектов каждого тела равна $4$ (в единицах $\\pi$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem cube_defect : total_defect_pi 8 3 sq_angle == 4 (:56). Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "octa_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v`: `vertex_defect_pi`${}=2-m\\cdot a$ и `total_defect_pi`; `tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect` — сумма дефектов каждого тела равна $4$ (в единицах $\\pi$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem octa_defect : total_defect_pi 6 4 tri_angle == 4 (:60). Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "dodeca_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v`: `vertex_defect_pi`${}=2-m\\cdot a$ и `total_defect_pi`; `tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect` — сумма дефектов каждого тела равна $4$ (в единицах $\\pi$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem dodeca_defect : total_defect_pi 20 3 pent_angle == 4 (:64). Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "icosa_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v`: `vertex_defect_pi`${}=2-m\\cdot a$ и `total_defect_pi`; `tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect` — сумма дефектов каждого тела равна $4$ (в единицах $\\pi$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem icosa_defect : total_defect_pi 12 5 tri_angle == 4 (:68). Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": null,
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле 9 Qed; строк Axiom, Parameter, Admitted нет; Print Assumptions всех 15 объявлений — Closed under the global context (пробная папка, PA.v).",
+   "assumptions": "все 15 объявлений файла: Closed under the global context"
+  },
+  {
+   "line": 180,
+   "theorem": "forman_curvature",
+   "file": "src/physics/GraphCurvature.v",
+   "claim": "`GraphCurvature.v`: `forman_curvature` $=4-\\deg u-\\deg v+3 |\\text{общие соседи}|$;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формула совпадает с определением (:35). Файл лежит в src/physics/. Closed under the global context."
+  },
+  {
+   "line": 180,
+   "theorem": "chain_flat",
+   "file": "src/physics/GraphCurvature.v",
+   "claim": "`chain_flat` — внутреннее ребро цепи из четырёх узлов,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): «(цепь плоская)» → «внутреннее ребро цепи из четырёх узлов». chain_flat (GraphCurvature.v:88): forman_curvature chain_adj (S O) (S (S O)) = 0. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 180,
+   "theorem": "tri_curvature",
+   "file": "src/physics/GraphCurvature.v",
+   "claim": "вычислены также одно ребро треугольника и одно ребро $K_4$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): «положительная кривизна на треугольнике и полном графе» → «вычислены также одно ребро треугольника и одно ребро K₄». tri_curvature (GraphCurvature.v:128): forman_curvature tri_adj O (S O) = 3. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 181,
+   "theorem": "platonic_euler",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v`: `platonic_euler` ($\\chi=2$ для тетраэдра/куба/октаэдра/додекаэдра/икосаэдра),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem platonic_euler (:72) — конъюнкция пяти равенств euler V E F = 2 для троек (4,6,4), (8,12,6), (6,12,8), (20,30,12), (12,30,20); euler V E F := V - E + F (:48), числа набраны. Closed under the global context."
+  },
+  {
+   "line": 181,
+   "theorem": "gauss_bonnet_general",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`gauss_bonnet_general` (если $\\sum\\delta/\\pi=4$ и $\\chi=2$, то $\\sum\\delta/\\pi=2\\chi$) и `gauss_bonnet_tetra`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Страница пересказывает утверждение точно (:79). Заключение получается подстановкой посылок (4 = 2 * 2); переменные (Vn, m, a) и (V, E, F) между собой не связаны — пробный файл, gauss_bonnet_general_unrelated: «дефект тетраэдра равен 2χ» при V = E = 1000, F = 2. Closed under the global context."
+  },
+  {
+   "line": 181,
+   "theorem": "gauss_bonnet_tetra",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`gauss_bonnet_general` (если $\\sum\\delta/\\pi=4$ и $\\chi=2$, то $\\sum\\delta/\\pi=2\\chi$) и `gauss_bonnet_tetra`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem gauss_bonnet_tetra : total_defect_pi 4 3 tri_angle == 2 * inject_Z (euler 4 6 4) (:87). Одноимённое объявление с другим утверждением (π как 22/7) — process/ProcessLatticeTopology.v:105; глава называет DiscreteGaussBonnet.v. Closed under the global context."
+  },
+  {
+   "line": 182,
+   "theorem": null,
+   "file": "src/foundation/EulerCharProtectedInteger.v",
+   "claim": "`foundation/EulerCharProtectedInteger.v` (4 Qed, 0 аксиом)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле четыре строки Qed.; Print Assumptions всех семи объявлений — Closed under the global context.",
+   "assumptions": "все 7 объявлений файла: Closed under the global context"
+  },
+  {
+   "line": 182,
+   "theorem": "sphere_chi_four_ways",
+   "file": "src/foundation/EulerCharProtectedInteger.v",
+   "claim": "эйлерова характеристика — *защищённое целое*: значение $\\chi(S^2)=2$ получено тремя путями — суммой дефектов, счётом $V-E+F$ и по числам Бетти (`sphere_chi_four_ways`; четвёртый путь файла, «индекс», совпадает со счётом $V-E+F$ по определению);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): «достигаемое четырьмя независимыми путями» → «получено тремя путями … четвёртый путь файла, «индекс», совпадает со счётом V − E + F по определению». sphere_chi_four_ways (EulerCharProtectedInteger.v:78) — четыре вычисленных равенства; index_from_chain V E F := euler V E F (:66). О неизменности при подразбиении — euler_subdivision_invariant (DescartesGaussBonnet.v:377). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 182,
+   "theorem": "torus_chi_zero",
+   "file": "src/foundation/EulerCharProtectedInteger.v",
+   "claim": "тор $\\chi=0$ — `torus_chi_zero`;",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem torus_chi_zero (:96): euler 7 21 14 = 0, euler_betti 1 2 1 = 0, genus_from_euler 2 == 0, genus_from_euler 0 == 1 — четыре вычисления на набранных числах (7, 21, 14 — разбиение Часара). Closed under the global context."
+  },
+  {
+   "line": 182,
+   "theorem": "all_platonic_chi_2",
+   "file": "src/foundation/EulerCharProtectedInteger.v",
+   "claim": "суммы дефектов пяти тел Платона — `all_platonic_chi_2`;",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): «все тела Платона χ = 2» → «суммы дефектов пяти тел Платона». all_platonic_chi_2 (EulerCharProtectedInteger.v:111) — конъюнкция пяти равенств total_defect_pi … == 4. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 182,
+   "theorem": "euler_char_protected_integer",
+   "file": "src/foundation/EulerCharProtectedInteger.v",
+   "claim": "капстоун `euler_char_protected_integer`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска переписана — число путей и содержание теорем названы точно. euler_char_protected_integer (EulerCharProtectedInteger.v:134) — конъюнкция шести вычисленных равенств: четыре о сфере (sphere_chi_four_ways) и два о торе. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 182,
+   "theorem": null,
+   "file": "src/foundation/EulerCharProtectedInteger.v",
+   "claim": "Наблюдение об устойчивости целочисленного инварианта, не новая теорема; машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Статус назван честно («наблюдение, не новая теорема»), цена верна. Машинно проверено совпадение вычисленных значений; утверждения об устойчивости (неизменности) в файле нет — см. заметки, расхождение 3.",
+   "assumptions": "sphere_chi_four_ways, torus_chi_zero, all_platonic_chi_2, euler_char_protected_integer: Closed under the global context"
+  },
+  {
+   "line": 183,
+   "theorem": "triangle_boundary_verified",
+   "file": "src/stdlib/SimplicialHomology.v",
+   "claim": "`SimplicialHomology.v`: `triangle_boundary_verified` ($\\partial^2=0$ для заполненного треугольника),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Теорема (:65) — три элемента произведения triangle_d1 * triangle_d2 равны нулю: один комплекс, заполненный треугольник (ChainComplex.v:94, :101); имя это и говорит. Свойство boundary_sq_zero triangle_chain (ChainComplex.v:80) в src не доказано — пробный файл, triangle_boundary_sq_zero; для всякой 2-цепи — boundary_of_boundary_zero. Closed under the global context."
+  },
+  {
+   "line": 183,
+   "theorem": "betti_S2",
+   "file": "src/stdlib/SimplicialHomology.v",
+   "claim": "числа Бетти сферы, тора и поверхности рода 2 заданы списками (`betti_S2/T2/g2`),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): «числа Бетти» → «числа Бетти сферы, тора и поверхности рода 2 заданы списками». betti_S2 := [1; 0; 1], betti_T2 := [1; 2; 1], betti_g2 := [1; 4; 1] (SimplicialHomology.v:19–21). Вычисление чисел Бетти из комплекса — горизонт. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 183,
+   "theorem": "euler_from_betti",
+   "file": "src/stdlib/SimplicialHomology.v",
+   "claim": "$\\chi$ через Бетти (`euler_from_betti`, `euler_S2`${}=2$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition euler_from_betti (b : list nat) : Z (:23) — знакопеременная сумма списка. Closed under the global context."
+  },
+  {
+   "line": 183,
+   "theorem": "euler_S2",
+   "file": "src/stdlib/SimplicialHomology.v",
+   "claim": "$\\chi$ через Бетти (`euler_from_betti`, `euler_S2`${}=2$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma euler_S2 : euler_from_betti betti_S2 = 2%Z (:32) — вычисление 1 - 0 + 1 на набранном списке. Closed under the global context."
+  },
+  {
+   "line": 183,
+   "theorem": "gauss_bonnet_predict",
+   "file": "src/stdlib/SimplicialHomology.v",
+   "claim": "и формула Гаусса–Бонне $\\sum\\delta=2\\pi\\chi$ — определение с приближением $\\pi\\approx22/7$ (`gauss_bonnet_predict`);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): формула и коэффициент исправлены. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 183,
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "claim": "Гладкой кривизны и её интеграла в формализации нет: совпадение с гладкой записью — классическое чтение; Element-форма «$\\sum\\delta/\\pi=2\\chi$» для всякого списка граней — `descartes_gauss_bonnet` (`geometry/DescartesGaussBonnet.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): фраза переписана — гладкая сторона названа классическим чтением, Element-форма отнесена к общей теореме. descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 184,
+   "theorem": "shoelace",
+   "file": "src/geometry/ManifoldAsLimit.v",
+   "claim": "`ManifoldAsLimit.v` (0 аксиом): `shoelace` (рациональная площадь по вершинам), `square_area`${}=2$, `dodeca_area`${}=74/25$.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Definition shoelace (pts : list Pt) : Q (:67) — половина суммы cross по замкнутому обходу списка (sl, :61); Pt := Q * Q (:49). Все 27 объявлений файла — Closed under the global context; 14 Qed. Допущения названных имён (все 27 объявлений файла) — Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 184,
+   "theorem": "inscribed_refinement_grows",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Сам процесс — `geometry/CirclePolygonProcess.v` (0 аксиом): вставка вершины между соседними вершинами вписанного многоугольника строго увеличивает площадь (`inscribed_refinement_grows`);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): сноска переписана. inscribed_refinement_grows (CirclePolygonProcess.v:265): forall l1 s m t l2, s < m -> m < t -> shoelace (l1 ++ cpt s :: cpt t :: l2) < shoelace (l1 ++ cpt s :: cpt m :: cpt t :: l2); cpt t (:204) — точка окружности ((1 − t²)/(1 + t²), 2t/(1 + t²)); вставка меняет площадь на площадь вставленного треугольника (shoelace_insert, :172). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 184,
+   "theorem": "approx_tends_to_4",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Последовательность `approx` прежнего файла — схема $4-2\\cdot2^{-n}$ с пределом $4$ (`approx_tends_to_4`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): последовательность approx названа схемой. approx_tends_to_4 (CirclePolygonProcess.v:130): forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> 0 < 4 - approx n /\\ 4 - approx n < eps; approx n := 4 - 2 * half_pow n (ManifoldAsLimit.v:141). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 184,
+   "theorem": "poly_area_never_attains",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "площади образуют процесс Коши (`poly_area_is_cauchy`), и ни одна стадия не достигает верхней границы процесса (`poly_area_never_attains`);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): сноска переписана. poly_area_never_attains (CirclePolygonProcess.v:873): forall L : Q, (forall n, poly_area n <= L) -> forall n, poly_area n < L — ни одна стадия не достигает никакой верхней границы процесса; общая форма — strictly_increasing_never_attains (:444). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 184,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "стадия $n$ — многоугольник с $4\\cdot2^n$ рациональными вершинами на окружности, вершины стадии входят в следующую, квадрат стороны не больше $4\\cdot4^{-n}$ (`stage_sides_shrink`), площадь строго растёт, остаётся меньше $4$, а поздние стадии отличаются от стадии $n$ не больше чем на $\\tfrac83\\cdot4^{-n}$ (капстоун `circle_is_a_polygon_process`);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): сноска переписана. circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 185,
+   "theorem": "ProcessManifold",
+   "file": "src/stdlib/ProcessManifold.v",
+   "claim": "`ProcessManifold.v`: запись `ProcessManifold` (числа вершин и рёбер, длина ребра и суммарный дефект на стадии $K$), `pm_refining`, `pm_curvature_stable`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Record ProcessManifold := mkPM { pm_dim : nat; pm_vertices : nat -> nat; pm_edges : nat -> nat; pm_edge_length : nat -> Q; pm_total_deficit : nat -> Q } (:7). «Вершины, рёбра» — ЧИСЛА вершин и рёбер; полей-условий нет, поля между собой не связаны (пробный файл: empty_curved_passes). Файл лежит в src/stdlib/."
+  },
+  {
+   "line": 185,
+   "theorem": "pm_refining",
+   "file": "src/stdlib/ProcessManifold.v",
+   "claim": "`ProcessManifold.v`: запись `ProcessManifold` (числа вершин и рёбер, длина ребра и суммарный дефект на стадии $K$), `pm_refining`, `pm_curvature_stable`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition pm_refining (M) : Prop := forall K, pm_vertices M K <= pm_vertices M (S K) (:15) — число вершин не убывает. Доказано для плоского примера (flat_refining, :34); для сферического леммы нет (пробный файл: sphere_refining)."
+  },
+  {
+   "line": 185,
+   "theorem": "pm_curvature_stable",
+   "file": "src/stdlib/ProcessManifold.v",
+   "claim": "`ProcessManifold.v`: запись `ProcessManifold` (числа вершин и рёбер, длина ребра и суммарный дефект на стадии $K$), `pm_refining`, `pm_curvature_stable`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): сноска переписана — поля записи названы точно. pm_curvature_stable (ProcessManifold.v:21): forall K, pm_total_deficit M (S K) == pm_total_deficit M K — дефект одинаков на всех стадиях (curvature_stable_is_constant, TriangulationRefinement.v:704). У примеров значение поля теперь выведено из триангуляций: sphere_manifold_is_icosahedron_refinement (:501), flat_manifold_is_torus_refinement (:577). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 185,
+   "theorem": "process_manifolds_of_the_record",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "claim": "плоский и сферический примеры — записи с заданными формулами полей.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): «плоское и сферическое многообразия как процессы» → «плоский и сферический примеры — записи с заданными формулами полей». process_manifolds_of_the_record (TriangulationRefinement.v:722): для flat_manifold и sphere_manifold доказаны pm_refining, pm_finer и pm_curvature_stable (недостававшие sphere_refining :680, flat_finer :697, sphere_finer :700). Три свойства записи не связывают её поля между собой (pm_properties_do_not_tie_fields, :715). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 186,
+   "theorem": "ProjSys",
+   "file": "src/projective/ProjectiveSystem.v",
+   "claim": "`ProjectiveSystem.v`/`ProjectiveLimit.v`: проективная система `ProjSys` с проекциями, совместимый элемент как нить, стадийная фундаментальность (метрический проективный предел).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Record ProjSys (ProjectiveSystem.v:40) — типы по стадиям, равенство, проекции, согласованность; нить — Record ProjElem (:53). В файле 41 Qed и 11 Defined; все 71 объявление — Closed under the global context."
+  },
+  {
+   "line": 186,
+   "theorem": null,
+   "file": "src/projective/ProjectiveLimit.v",
+   "claim": "стадийная фундаментальность (метрический проективный предел).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "MetricProjSys (:41), is_cauchy_proj (:247), converges_proj (:254) — определения есть. Цена: с 01.12 все 48 объявлений файла без аксиом — доказательство frechet_partials_cauchy (:295) заменено явной оценкой хвоста (proj_dist_partial_tail, :279); прежде две леммы стояли на Classical_Prop.classic. Экземпляр MetricProjSys построен: Q_metric_tower (projective/ProjectiveLimitConstructive.v:168). Четыре леммы прежнего файла с утверждением (0 = 0)%nat (:762–:777) остаются — вне главы.",
+   "assumptions": "все 48 объявлений файла: Closed under the global context"
+  },
+  {
+   "line": 57,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«На треугольнике и полном графе — положительная»: complete_graph_curvature (FormanCurvatureFamilies.v:149): forall n u v, (u < n)%nat -> (v < n)%nat -> u <> v -> forman_curvature (complete_graph_adj n) u v = Z.of_nat n; треугольник и K4 прежнего файла — члены семейства (tri_is_complete_3, :91; k4_is_complete_4, :89); положительность — complete_graph_positive (:157). Closed under the global context.",
+   "theorem": "complete_graph_curvature",
+   "file": "src/geometry/FormanCurvatureFamilies.v",
+   "assumptions": "Closed under the global context",
+   "claim": "на внутренних рёбрах цепи она нулевая (плоско), на треугольнике и полном графе — положительная.[^2]"
+  },
+  {
+   "line": 180,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. chain_boundary_curvature (GraphCurvature.v:100): forman_curvature chain_adj O (S O) = 1. Closed under the global context.",
+   "theorem": "chain_boundary_curvature",
+   "file": "src/physics/GraphCurvature.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`chain_boundary_curvature` — на крайнем ребре той же цепи кривизна равна $1$;"
+  },
+  {
+   "line": 180,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "k4_curvature (GraphCurvature.v:116): forman_curvature k4_adj O (S O) = 4. Closed under the global context.",
+   "theorem": "k4_curvature",
+   "file": "src/physics/GraphCurvature.v",
+   "assumptions": "Closed under the global context",
+   "claim": "вычислены также одно ребро треугольника и одно ребро $K_4$."
+  },
+  {
+   "line": 180,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. path_interior_flat (FormanCurvatureFamilies.v:58): forall n u, (1 <= u)%nat -> (u + 2 < n)%nat -> forman_curvature (path_graph_adj n) u (S u) = 0%Z; path_graph_adj (:49) — цепь на n узлах; цепь прежнего файла — её член при n = 4 (chain_adj_is_path_4, :54). Closed under the global context.",
+   "theorem": "path_interior_flat",
+   "file": "src/geometry/FormanCurvatureFamilies.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Для всякой цепи и всякого полного графа — `geometry/FormanCurvatureFamilies.v`: на всяком внутреннем ребре цепи кривизна равна $0$ (`path_interior_flat`),"
+  },
+  {
+   "line": 180,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "path_boundary_curved (FormanCurvatureFamilies.v:75): forall n, (3 <= n)%nat -> forman_curvature (path_graph_adj n) 0 1 = 1%Z. Closed under the global context.",
+   "theorem": "path_boundary_curved",
+   "file": "src/geometry/FormanCurvatureFamilies.v",
+   "assumptions": "Closed under the global context",
+   "claim": "на крайнем — $1$ (`path_boundary_curved`);"
+  },
+  {
+   "line": 180,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "complete_graph_curvature (FormanCurvatureFamilies.v:149): forall n u v, (u < n)%nat -> (v < n)%nat -> u <> v -> forman_curvature (complete_graph_adj n) u v = Z.of_nat n; треугольник и K4 прежнего файла — члены семейства (tri_is_complete_3, :91; k4_is_complete_4, :89); положительность — complete_graph_positive (:157). Closed under the global context.",
+   "theorem": "complete_graph_curvature",
+   "file": "src/geometry/FormanCurvatureFamilies.v",
+   "assumptions": "Closed under the global context",
+   "claim": "на всяком ребре полного графа $K_n$ она равна $n$ (`complete_graph_curvature`)."
+  },
+  {
+   "line": 78,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "total_defect_independent_of_angles (DescartesGaussBonnet.v:234): два набора углов на списках граней с теми же V, E и тем же числом граней дают одну и ту же сумму дефектов. Closed under the global context.",
+   "theorem": "total_defect_independent_of_angles",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Существенно вот что: *рациональная сумма дефектов равна целому топологическому инварианту* — и это равенство не зависит от (роль-предельного) значения самого $\\pi$."
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. descartes_gauss_bonnet (DescartesGaussBonnet.v:217): forall (fs : list PFace) (V E : nat), Forall face_euclid fs -> Forall (fun c => (fst c < V)%nat) (concat fs) -> length (concat fs) = (2 * E)%nat -> total_defect (concat fs) V == 2 * inject_Z (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))). Поверхность — список граней, грань — список углов (вершина, угол в единицах π); дефект вершины вычисляется из углов граней при ней (defect_at, :116); face_euclid (:122) — сумма углов k-угольника равна k − 2. Замкнутость списка граней взята счётной посылкой: у граней всего 2E сторон. Closed under the global context.",
+   "theorem": "descartes_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Общая теорема — `geometry/DescartesGaussBonnet.v`: для всякого списка граней с евклидовыми суммами углов, у которого все углы стоят при вершинах $0,\\dots,V-1$, а у граней всего $2E$ сторон, сумма дефектов равна $2(V-E+F)$ (`descartes_gauss_bonnet`);"
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "total_defect_independent_of_angles (DescartesGaussBonnet.v:234): два набора углов на списках граней с теми же V, E и тем же числом граней дают одну и ту же сумму дефектов. Closed under the global context.",
+   "theorem": "total_defect_independent_of_angles",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "от самих углов она не зависит (`total_defect_independent_of_angles`)."
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "tetra_gauss_bonnet, cube_gauss_bonnet, octa_gauss_bonnet, icosa_gauss_bonnet, dodeca_gauss_bonnet (DescartesGaussBonnet.v:297–305): total_defect (concat <тело>_faces) V == 4 — из общей теоремы; тела заданы списками граней (:266–280); дефекты вершин, вычисленные по граням, суть числа прежнего файла (platonic_vertex_defects_from_incidence, :309). Closed under the global context.",
+   "theorem": "tetra_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Пять платоновых тел заданы списками граней (`tetra_gauss_bonnet`, `cube_gauss_bonnet`, `octa_gauss_bonnet`, `icosa_gauss_bonnet`, `dodeca_gauss_bonnet`);"
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "tetra_gauss_bonnet, cube_gauss_bonnet, octa_gauss_bonnet, icosa_gauss_bonnet, dodeca_gauss_bonnet (DescartesGaussBonnet.v:297–305): total_defect (concat <тело>_faces) V == 4 — из общей теоремы; тела заданы списками граней (:266–280); дефекты вершин, вычисленные по граням, суть числа прежнего файла (platonic_vertex_defects_from_incidence, :309). Closed under the global context.",
+   "theorem": "cube_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Пять платоновых тел заданы списками граней (`tetra_gauss_bonnet`, `cube_gauss_bonnet`, `octa_gauss_bonnet`, `icosa_gauss_bonnet`, `dodeca_gauss_bonnet`);"
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "tetra_gauss_bonnet, cube_gauss_bonnet, octa_gauss_bonnet, icosa_gauss_bonnet, dodeca_gauss_bonnet (DescartesGaussBonnet.v:297–305): total_defect (concat <тело>_faces) V == 4 — из общей теоремы; тела заданы списками граней (:266–280); дефекты вершин, вычисленные по граням, суть числа прежнего файла (platonic_vertex_defects_from_incidence, :309). Closed under the global context.",
+   "theorem": "octa_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Пять платоновых тел заданы списками граней (`tetra_gauss_bonnet`, `cube_gauss_bonnet`, `octa_gauss_bonnet`, `icosa_gauss_bonnet`, `dodeca_gauss_bonnet`);"
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "tetra_gauss_bonnet, cube_gauss_bonnet, octa_gauss_bonnet, icosa_gauss_bonnet, dodeca_gauss_bonnet (DescartesGaussBonnet.v:297–305): total_defect (concat <тело>_faces) V == 4 — из общей теоремы; тела заданы списками граней (:266–280); дефекты вершин, вычисленные по граням, суть числа прежнего файла (platonic_vertex_defects_from_incidence, :309). Closed under the global context.",
+   "theorem": "icosa_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Пять платоновых тел заданы списками граней (`tetra_gauss_bonnet`, `cube_gauss_bonnet`, `octa_gauss_bonnet`, `icosa_gauss_bonnet`, `dodeca_gauss_bonnet`);"
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "tetra_gauss_bonnet, cube_gauss_bonnet, octa_gauss_bonnet, icosa_gauss_bonnet, dodeca_gauss_bonnet (DescartesGaussBonnet.v:297–305): total_defect (concat <тело>_faces) V == 4 — из общей теоремы; тела заданы списками граней (:266–280); дефекты вершин, вычисленные по граням, суть числа прежнего файла (platonic_vertex_defects_from_incidence, :309). Closed under the global context.",
+   "theorem": "dodeca_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Пять платоновых тел заданы списками граней (`tetra_gauss_bonnet`, `cube_gauss_bonnet`, `octa_gauss_bonnet`, `icosa_gauss_bonnet`, `dodeca_gauss_bonnet`);"
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "pyramid_gauss_bonnet (DescartesGaussBonnet.v:326): total_defect (concat pyramid_faces) 5 == 4; pyramid_defects_differ (:328): дефект в вершине пирамиды 2/3, в вершине основания 5/6. Closed under the global context.",
+   "theorem": "pyramid_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "рядом — пирамида с разными дефектами в вершинах и призма (у обеих сумма $4$), а также тор с суммой $0$ (`pyramid_gauss_bonnet`, `prism_gauss_bonnet`, `torus_gauss_bonnet`)."
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "prism_gauss_bonnet (DescartesGaussBonnet.v:336): total_defect (concat prism_faces) 6 == 4 — треугольная призма. Closed under the global context.",
+   "theorem": "prism_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "рядом — пирамида с разными дефектами в вершинах и призма (у обеих сумма $4$), а также тор с суммой $0$ (`pyramid_gauss_bonnet`, `prism_gauss_bonnet`, `torus_gauss_bonnet`)."
+  },
+  {
+   "line": 181,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "torus_gauss_bonnet (DescartesGaussBonnet.v:354): total_defect (concat torus_faces) 9 == 0 — тор 3 × 3 из девяти квадратов (9 вершин, 18 рёбер). Closed under the global context.",
+   "theorem": "torus_gauss_bonnet",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "рядом — пирамида с разными дефектами в вершинах и призма (у обеих сумма $4$), а также тор с суммой $0$ (`pyramid_gauss_bonnet`, `prism_gauss_bonnet`, `torus_gauss_bonnet`)."
+  },
+  {
+   "line": 182,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. all_platonic_defect_is_2chi (DescartesGaussBonnet.v:368): для каждого из пяти тел total_defect_pi V m a == 2 * inject_Z (euler V E F) и euler V E F = 2 — на числах прежнего файла. Closed under the global context.",
+   "theorem": "all_platonic_defect_is_2chi",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Что для каждого из пяти тел сумма дефектов равна $2\\chi$ при $\\chi=2$ — `all_platonic_defect_is_2chi`;"
+  },
+  {
+   "line": 182,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "euler_subdivision_invariant (DescartesGaussBonnet.v:377): forall V E F : Z, euler (V + 1) (E + 3) (F + 2) = euler V E F /\\ euler V (E + 1) (F + 1) = euler V E F. Утверждение о числах V, E, F; неизменность при произвольной смене разбиения — горизонт. Closed under the global context.",
+   "theorem": "euler_subdivision_invariant",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "что $V-E+F$ не меняется при добавлении вершины и при разрезании грани диагональю — `euler_subdivision_invariant` (оба — `geometry/DescartesGaussBonnet.v`)."
+  },
+  {
+   "line": 82,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Цепной комплекс с границей ∂»: boundary_of_boundary_zero (SimplicialBoundary.v:74): forall (c : list (Q * Tri)) (v : nat), d1_at (d2 c) v == 0; 2-цепь — конечный список треугольников с рациональными коэффициентами (d2, :59; d1_at, :68). Closed under the global context.",
+   "theorem": "boundary_of_boundary_zero",
+   "file": "src/geometry/SimplicialBoundary.v",
+   "assumptions": "Closed under the global context",
+   "claim": "У того же инварианта есть и гладко-симплициальное лицо: цепной комплекс с границей $\\partial$, числа Бетти, эйлерова характеристика из них и форма Гаусса–Бонне $\\sum\\delta=2\\pi\\chi$.[^5]"
+  },
+  {
+   "line": 183,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context.",
+   "theorem": "gb_predict_is_total_defect",
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "assumptions": "Closed under the global context",
+   "claim": "для всякого списка граней её значение есть сумма дефектов, умноженная на это приближение (`gb_predict_is_total_defect`, `geometry/DescartesGaussBonnet.v`)."
+  },
+  {
+   "line": 183,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "boundary_of_boundary_zero (SimplicialBoundary.v:74): forall (c : list (Q * Tri)) (v : nat), d1_at (d2 c) v == 0; 2-цепь — конечный список треугольников с рациональными коэффициентами (d2, :59; d1_at, :68). Closed under the global context.",
+   "theorem": "boundary_of_boundary_zero",
+   "file": "src/geometry/SimplicialBoundary.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Что граница границы всякой 2-цепи равна нулю — `boundary_of_boundary_zero` (`geometry/SimplicialBoundary.v`)."
+  },
+  {
+   "line": 103,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Ограниченной сверху … равной 4»: poly_area_below_4 (CirclePolygonProcess.v:430): forall n, poly_area n < 4; poly_area n — площадь многоугольника стадии (circle_polygon_area, :535). Closed under the global context.",
+   "theorem": "poly_area_below_4",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Площадь *строго растёт* при измельчении и остаётся ограниченной сверху площадью описанного квадрата $[-1,1]^2$, равной $4$."
+  },
+  {
+   "line": 104,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Не достигается ни одной конечной стадией»: poly_area_never_attains (CirclePolygonProcess.v:873): forall L : Q, (forall n, poly_area n <= L) -> forall n, poly_area n < L — ни одна стадия не достигает никакой верхней границы процесса; общая форма — strictly_increasing_never_attains (:444). Closed under the global context.",
+   "theorem": "poly_area_never_attains",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Это *монотонный ограниченный рациональный процесс* $ℕ\\toℚ$, и его предел — площадь единичного круга $\\pi$ — *не достигается ни одной конечной стадией*.[^6]"
+  },
+  {
+   "line": 104,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Границы предела: poly_area_archimedes_bounds (CirclePolygonProcess.v:864): forall m, (6 <= m)%nat -> 223 # 71 < poly_area m /\\ poly_area m < 22 # 7; poly_area_below_22_7 (:853): forall m, poly_area m < 22 # 7. Closed under the global context.",
+   "theorem": "poly_area_archimedes_bounds",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Это *монотонный ограниченный рациональный процесс* $ℕ\\toℚ$, и его предел — площадь единичного круга $\\pi$ — *не достигается ни одной конечной стадией*.[^6]"
+  },
+  {
+   "line": 184,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "stage_sides_shrink (CirclePolygonProcess.v:835): forall n, sides_le (4 * (half_pow n * half_pow n)) (-1) (stage_params n) — квадрат всякой стороны правой половины многоугольника стадии n не больше 4 * 4^(-n); левая половина — антиподы (chord_sq_antipode). Closed under the global context.",
+   "theorem": "stage_sides_shrink",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "стадия $n$ — многоугольник с $4\\cdot2^n$ рациональными вершинами на окружности, вершины стадии входят в следующую, квадрат стороны не больше $4\\cdot4^{-n}$ (`stage_sides_shrink`), площадь строго растёт, остаётся меньше $4$, а поздние стадии отличаются от стадии $n$ не больше чем на $\\tfrac83\\cdot4^{-n}$ (капстоун `circle_is_a_polygon_process`);"
+  },
+  {
+   "line": 184,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "poly_area_is_cauchy (CirclePolygonProcess.v:710): CauchyReal.is_cauchy poly_area — из явного модуля poly_area_modulus (:696), без общей леммы о монотонной ограниченной последовательности. Closed under the global context.",
+   "theorem": "poly_area_is_cauchy",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "площади образуют процесс Коши (`poly_area_is_cauchy`), и ни одна стадия не достигает верхней границы процесса (`poly_area_never_attains`);"
+  },
+  {
+   "line": 184,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "poly_area_archimedes_bounds (CirclePolygonProcess.v:864): forall m, (6 <= m)%nat -> 223 # 71 < poly_area m /\\ poly_area m < 22 # 7; poly_area_below_22_7 (:853): forall m, poly_area m < 22 # 7. Closed under the global context.",
+   "theorem": "poly_area_archimedes_bounds",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "все площади меньше $22/7$, а с шестой стадии больше $223/71$ (`poly_area_archimedes_bounds`)."
+  },
+  {
+   "line": 184,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "square_vertices_in_dodeca (CirclePolygonProcess.v:153): incl square_pts dodeca_pts. Closed under the global context.",
+   "theorem": "square_vertices_in_dodeca",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Двенадцатиугольник страницы содержит вершины квадрата (`square_vertices_in_dodeca`), но стадией этого процесса не является (`dodeca_is_no_polygon_stage`): его площадь лежит между площадями стадий $1$ и $2$ — $14/5$ и $6486/2125$."
+  },
+  {
+   "line": 184,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "dodeca_is_no_polygon_stage (CirclePolygonProcess.v:894): forall n, ~ poly_area n == shoelace dodeca_pts; dodeca_between_stages (:887): poly_area 1 < shoelace dodeca_pts < poly_area 2; poly_area_values (:436): poly_area 1 == 14 # 5, poly_area 2 == 6486 # 2125. Closed under the global context.",
+   "theorem": "dodeca_is_no_polygon_stage",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Двенадцатиугольник страницы содержит вершины квадрата (`square_vertices_in_dodeca`), но стадией этого процесса не является (`dodeca_is_no_polygon_stage`): его площадь лежит между площадями стадий $1$ и $2$ — $14/5$ и $6486/2125$."
+  },
+  {
+   "line": 184,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (вопрос 1 — вариант 1): фраза дописана. π на странице — имя предела процесса (вопрос 1 — вариант 1): о пределе доказаны фундаментальность (poly_area_is_cauchy, :710) и границы 223/71 и 22/7 (poly_area_archimedes_bounds, :864); с процессами pi_leibniz (stdlib/PiLeibniz.v:34), pi_machin (stdlib/PiMachin.v:35), archimedes_s (stdlib/PiArchimedes.v:49) он теоремой не связан — горизонт.",
+   "theorem": null,
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Число $\\pi$ входит сюда как имя предела этого процесса: о пределе доказаны фундаментальность и названные границы; с другими процессами формализации, носящими имя $\\pi$ (ряд Лейбница, формула Мэчина), он теоремой не связан."
+  },
+  {
+   "line": 115,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Сферическое многообразие описано как такой процесс»: sphere_manifold_is_icosahedron_refinement (TriangulationRefinement.v:501): forall K, pm_vertices sphere_manifold K = 12 + 10 * K /\\ length (concat (sphere_stage K)) = 2 * pm_edges sphere_manifold K /\\ pm_total_deficit sphere_manifold K == (22 # 7) * total_defect (concat (sphere_stage K)) (pm_vertices sphere_manifold K). Closed under the global context. sphere_stage_total_defect (TriangulationRefinement.v:458): forall K, total_defect (concat (sphere_stage K)) (12 + 10 * K) == 4; sphere_stage K (:455) — икосаэдр после 10 K разбиений. Closed under the global context.",
+   "theorem": "sphere_manifold_is_icosahedron_refinement",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "*Процесс-многообразие* — это последовательность вложенных триангуляций с измельчающимся шагом, у которой *кривизна стабилизируется* по мере уточнения; плоское и сферическое многообразия описаны как такие процессы.[^7]"
+  },
+  {
+   "line": 115,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Плоское многообразие описано как такой процесс»: flat_manifold_is_torus_refinement (TriangulationRefinement.v:577): forall K, pm_vertices flat_manifold K = 4 + flat_steps K /\\ length (concat (flat_stage K)) = 2 * pm_edges flat_manifold K /\\ pm_total_deficit flat_manifold K == (22 # 7) * total_defect (concat (flat_stage K)) (pm_vertices flat_manifold K). Closed under the global context. flat_stage_flat_everywhere (TriangulationRefinement.v:545): forall K w, (w < 4 * S K * S K)%nat -> defect_at (concat (flat_stage K)) w == 0; flat_stage K (:542) — уточнения триангулированного тора 2 × 2 (torus2_faces, :519). Closed under the global context.",
+   "theorem": "flat_manifold_is_torus_refinement",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "*Процесс-многообразие* — это последовательность вложенных триангуляций с измельчающимся шагом, у которой *кривизна стабилизируется* по мере уточнения; плоское и сферическое многообразия описаны как такие процессы.[^7]"
+  },
+  {
+   "line": 138,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Измельчение монотонно, ограничено»: circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context.",
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Процесс-многообразие корректно: измельчение монотонно, ограничено и стабилизирует кривизну."
+  },
+  {
+   "line": 185,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): сноска дополнена. stellar (TriangulationRefinement.v:121): первый треугольник списка заменяется тремя (stellar_pieces, :111), куски дописываются в конец списка; прежний угол делится пополам между двумя кусками. Цена верна: Print Assumptions всех 74 объявлений файла — Closed under the global context (_p12step3/VerifyStep3.v).",
+   "theorem": "stellar",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Сами вложенные триангуляции — `geometry/TriangulationRefinement.v` (0 аксиом): шаг уточнения заменяет треугольник тремя треугольниками с новой вершиной;"
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stellar_defect_old (TriangulationRefinement.v:243): forall v f rest w, is_tri f -> w <> v -> defect_at (concat (stellar v (f :: rest))) w == defect_at (concat (f :: rest)) w; stellar (:121) заменяет первый треугольник списка тремя треугольниками с новой вершиной v. Closed under the global context.",
+   "theorem": "stellar_defect_old",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "прежние вершины остаются и сохраняют дефект (`stellar_defect_old`), новая вершина плоская (`stellar_defect_new`), суммарный дефект не меняется (`stellar_total_defect`)."
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stellar_defect_new (TriangulationRefinement.v:258): forall v f rest, is_tri f -> face_euclid f -> Forall (fun c => (fst c < v)%nat) (concat (f :: rest)) -> defect_at (concat (stellar v (f :: rest))) v == 0. Closed under the global context.",
+   "theorem": "stellar_defect_new",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "прежние вершины остаются и сохраняют дефект (`stellar_defect_old`), новая вершина плоская (`stellar_defect_new`), суммарный дефект не меняется (`stellar_total_defect`)."
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stellar_total_defect (TriangulationRefinement.v:276): при тех же посылках total_defect (concat (stellar V (f :: rest))) (S V) == total_defect (concat (f :: rest)) V. Closed under the global context.",
+   "theorem": "stellar_total_defect",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "прежние вершины остаются и сохраняют дефект (`stellar_defect_old`), новая вершина плоская (`stellar_defect_new`), суммарный дефект не меняется (`stellar_total_defect`)."
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sphere_stage_total_defect (TriangulationRefinement.v:458): forall K, total_defect (concat (sphere_stage K)) (12 + 10 * K) == 4; sphere_stage K (:455) — икосаэдр после 10 K разбиений. Closed under the global context.",
+   "theorem": "sphere_stage_total_defect",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Уточнения икосаэдра на всякой стадии имеют суммарный дефект $4$ (`sphere_stage_total_defect`), уточнения триангулированного тора плоски в каждой вершине (`flat_stage_flat_everywhere`);"
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "flat_stage_flat_everywhere (TriangulationRefinement.v:545): forall K w, (w < 4 * S K * S K)%nat -> defect_at (concat (flat_stage K)) w == 0; flat_stage K (:542) — уточнения триангулированного тора 2 × 2 (torus2_faces, :519). Closed under the global context.",
+   "theorem": "flat_stage_flat_everywhere",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Уточнения икосаэдра на всякой стадии имеют суммарный дефект $4$ (`sphere_stage_total_defect`), уточнения триангулированного тора плоски в каждой вершине (`flat_stage_flat_everywhere`);"
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sphere_manifold_is_icosahedron_refinement (TriangulationRefinement.v:501): forall K, pm_vertices sphere_manifold K = 12 + 10 * K /\\ length (concat (sphere_stage K)) = 2 * pm_edges sphere_manifold K /\\ pm_total_deficit sphere_manifold K == (22 # 7) * total_defect (concat (sphere_stage K)) (pm_vertices sphere_manifold K). Closed under the global context.",
+   "theorem": "sphere_manifold_is_icosahedron_refinement",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "записи `sphere_manifold` и `flat_manifold` несут числа вершин и рёбер и дефект этих стадий, с приближением $\\pi\\approx22/7$ (`sphere_manifold_is_icosahedron_refinement`, `flat_manifold_is_torus_refinement`)."
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "flat_manifold_is_torus_refinement (TriangulationRefinement.v:577): forall K, pm_vertices flat_manifold K = 4 + flat_steps K /\\ length (concat (flat_stage K)) = 2 * pm_edges flat_manifold K /\\ pm_total_deficit flat_manifold K == (22 # 7) * total_defect (concat (flat_stage K)) (pm_vertices flat_manifold K). Closed under the global context.",
+   "theorem": "flat_manifold_is_torus_refinement",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "записи `sphere_manifold` и `flat_manifold` несут числа вершин и рёбер и дефект этих стадий, с приближением $\\pi\\approx22/7$ (`sphere_manifold_is_icosahedron_refinement`, `flat_manifold_is_torus_refinement`)."
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "flat_finer (TriangulationRefinement.v:697): pm_finer flat_manifold; sphere_finer (:700): pm_finer sphere_manifold — длина ребра 1/(K + 1) убывает; это числовое поле записи, с триангуляцией стадии не связанное. Closed under the global context.",
+   "theorem": "flat_finer",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Длина ребра — числовое поле записи, убывающее у обоих примеров (`flat_finer`, `sphere_finer`); с триангуляцией стадии оно теоремой не связано."
+  },
+  {
+   "line": 185,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "flat_finer (TriangulationRefinement.v:697): pm_finer flat_manifold; sphere_finer (:700): pm_finer sphere_manifold — длина ребра 1/(K + 1) убывает; это числовое поле записи, с триангуляцией стадии не связанное. Closed under the global context.",
+   "theorem": "sphere_finer",
+   "file": "src/geometry/TriangulationRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Длина ребра — числовое поле записи, убывающее у обоих примеров (`flat_finer`, `sphere_finer`); с триангуляцией стадии оно теоремой не связано."
+  },
+  {
+   "line": 186,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): сноска дополнена. arc_tower (ProjectiveLimitConstructive.v:195) — проективная система: объект стадии n — номер дуги, проекция — Nat.div2; arc_thread (:210): всякая b : nat -> bool задаёт нить; thread_arcs_nested (:225): tpar b n <= tpar b (S n) /\\ tpar b (S n) + half_pow (S n) <= tpar b n + half_pow n; thread_is_cauchy_point (:265): при n <= m 0 <= tpar b m - tpar b n <= half_pow n. Closed under the global context.",
+   "theorem": "arc_tower",
+   "file": "src/projective/ProjectiveLimitConstructive.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Экземпляр для окружности — `projective/ProjectiveLimitConstructive.v`: дуги стадий образуют проективную систему (`arc_tower`), всякая последовательность двоичных выборов есть нить (`arc_thread`), дуги нити вложены (`thread_arcs_nested`), а их левые концы образуют процесс Коши с модулем $2^{-n}$ (`thread_is_cauchy_point`)."
+  },
+  {
+   "line": 186,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "arc_tower (ProjectiveLimitConstructive.v:195) — проективная система: объект стадии n — номер дуги, проекция — Nat.div2; arc_thread (:210): всякая b : nat -> bool задаёт нить; thread_arcs_nested (:225): tpar b n <= tpar b (S n) /\\ tpar b (S n) + half_pow (S n) <= tpar b n + half_pow n; thread_is_cauchy_point (:265): при n <= m 0 <= tpar b m - tpar b n <= half_pow n. Closed under the global context.",
+   "theorem": "arc_thread",
+   "file": "src/projective/ProjectiveLimitConstructive.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Экземпляр для окружности — `projective/ProjectiveLimitConstructive.v`: дуги стадий образуют проективную систему (`arc_tower`), всякая последовательность двоичных выборов есть нить (`arc_thread`), дуги нити вложены (`thread_arcs_nested`), а их левые концы образуют процесс Коши с модулем $2^{-n}$ (`thread_is_cauchy_point`)."
+  },
+  {
+   "line": 186,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "arc_tower (ProjectiveLimitConstructive.v:195) — проективная система: объект стадии n — номер дуги, проекция — Nat.div2; arc_thread (:210): всякая b : nat -> bool задаёт нить; thread_arcs_nested (:225): tpar b n <= tpar b (S n) /\\ tpar b (S n) + half_pow (S n) <= tpar b n + half_pow n; thread_is_cauchy_point (:265): при n <= m 0 <= tpar b m - tpar b n <= half_pow n. Closed under the global context.",
+   "theorem": "thread_arcs_nested",
+   "file": "src/projective/ProjectiveLimitConstructive.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Экземпляр для окружности — `projective/ProjectiveLimitConstructive.v`: дуги стадий образуют проективную систему (`arc_tower`), всякая последовательность двоичных выборов есть нить (`arc_thread`), дуги нити вложены (`thread_arcs_nested`), а их левые концы образуют процесс Коши с модулем $2^{-n}$ (`thread_is_cauchy_point`)."
+  },
+  {
+   "line": 186,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "arc_tower (ProjectiveLimitConstructive.v:195) — проективная система: объект стадии n — номер дуги, проекция — Nat.div2; arc_thread (:210): всякая b : nat -> bool задаёт нить; thread_arcs_nested (:225): tpar b n <= tpar b (S n) /\\ tpar b (S n) + half_pow (S n) <= tpar b n + half_pow n; thread_is_cauchy_point (:265): при n <= m 0 <= tpar b m - tpar b n <= half_pow n. Closed under the global context.",
+   "theorem": "thread_is_cauchy_point",
+   "file": "src/projective/ProjectiveLimitConstructive.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Экземпляр для окружности — `projective/ProjectiveLimitConstructive.v`: дуги стадий образуют проективную систему (`arc_tower`), всякая последовательность двоичных выборов есть нить (`arc_thread`), дуги нити вложены (`thread_arcs_nested`), а их левые концы образуют процесс Коши с модулем $2^{-n}$ (`thread_is_cauchy_point`)."
+  },
+  {
+   "line": 186,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (вопрос 3 — вариант 1): frechet_partials_cauchy (ProjectiveLimit.v:295): forall M (x y : ProjElem (mps_sys M)), is_cauchy (proj_dist_partial M x y) — с 01.12 доказана явной оценкой хвоста (proj_dist_partial_tail, :279); прежде стояла на Classical_Prop.classic через q_inc_bounded_cauchy. frechet_tail_modulus (ProjectiveLimitConstructive.v:127): при N <= k хвост частичных сумм не больше Qpow (1 # 2) N. Print Assumptions всех 48 объявлений ProjectiveLimit.v — Closed under the global context (_p12step3/VerifyStep3.v).",
+   "theorem": "frechet_partials_cauchy",
+   "file": "src/projective/ProjectiveLimit.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Частичные суммы расстояния Фреше фундаментальны, хвост за стадией $N$ не больше $2^{-N}$ (`frechet_partials_cauchy`, `frechet_tail_modulus`); 0 аксиом."
+  },
+  {
+   "line": 186,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "frechet_partials_cauchy (ProjectiveLimit.v:295): forall M (x y : ProjElem (mps_sys M)), is_cauchy (proj_dist_partial M x y) — с 01.12 доказана явной оценкой хвоста (proj_dist_partial_tail, :279); прежде стояла на Classical_Prop.classic через q_inc_bounded_cauchy. frechet_tail_modulus (ProjectiveLimitConstructive.v:127): при N <= k хвост частичных сумм не больше Qpow (1 # 2) N. Print Assumptions всех 48 объявлений ProjectiveLimit.v — Closed under the global context (_p12step3/VerifyStep3.v).",
+   "theorem": "frechet_tail_modulus",
+   "file": "src/projective/ProjectiveLimitConstructive.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Частичные суммы расстояния Фреше фундаментальны, хвост за стадией $N$ не больше $2^{-N}$ (`frechet_partials_cauchy`, `frechet_tail_modulus`); 0 аксиом."
+  }
+ ]
+}

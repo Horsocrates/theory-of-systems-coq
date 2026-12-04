@@ -39,7 +39,7 @@ Definition sphere_manifold : ProcessManifold := mkPM
   (fun K => (12 + 10 * K)%nat)
   (fun K => (30 + 30 * K)%nat)
   (fun K => 1 / inject_Z (Z.of_nat (S K)))
-  (fun _ => 176 # 7).
+  (fun _ => 88 # 7).
 
 Lemma sphere_curvature_stable : pm_curvature_stable sphere_manifold.
 Proof. intros K. reflexivity. Qed.
@@ -47,13 +47,13 @@ Proof. intros K. reflexivity. Qed.
 Lemma sphere_dim : pm_dim sphere_manifold = 2%nat.
 Proof. reflexivity. Qed.
 
-Lemma sphere_deficit_is_4pi : pm_total_deficit sphere_manifold 0 == 176 # 7.
+Lemma sphere_deficit_is_4pi : pm_total_deficit sphere_manifold 0 == 88 # 7.
 Proof. reflexivity. Qed.
 
 Theorem manifold_foundation :
   pm_curvature_stable flat_manifold /\
   pm_curvature_stable sphere_manifold /\
-  pm_total_deficit sphere_manifold 0 == 176 # 7.
+  pm_total_deficit sphere_manifold 0 == 88 # 7.
 Proof.
   split; [|split].
   - exact flat_curvature_stable.
