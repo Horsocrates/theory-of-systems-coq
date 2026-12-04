@@ -1940,3 +1940,6 @@ num	path
 1939	src/stdlib/compression/WeightQuantizationBound.v
 1940	src/stdlib/compression/BoundedErrorCodec.v
 1941	src/stdlib/compression/AnswerPreservation.v
+1942	src/stdlib/compression/QuantizationTrial.v
+1943	src/stdlib/compression/QuantizationTrialData.v
+1944	src/stdlib/compression/QuantizationTrialResults.v

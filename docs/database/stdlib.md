@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**720 files / 8442 Qed.** Score distribution: s5=1 / s4=28 / s3=101 / s2=250 / s1=318 / s0=22
+**723 files / 8507 Qed.** Score distribution: s5=1 / s4=28 / s3=101 / s2=252 / s1=318 / s0=23
 
 ---
 
@@ -31128,4 +31128,123 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 3 (new-framing).** Сертификат «квантованная сеть даёт тот же ответ» для точки и для коробки входов с проверщиком, корректность которого доказана, — в одной записи с границами шагов К1 и К2. По сведениям сверки на 04.12.2026 (список 27, Л20) в рецензируемой литературе такой границы с проверенным проверщиком не найдено.
 > _Caveat:_ Составные части классические: довод о зазоре, интервальные границы. Родственные машинные записи есть: корректность интервальных границ в Lean (TorchLean 2026), граница по возмущению весов и игрушечный пример с проверкой ядром в нерецензированных Lean-репозиториях 2026 года (QuantCert) — слова о новизне держатся только в пределах сверки, без слова «впервые». Отказ проверщика значит «не выдан», а не «ответ меняется». Интервальные границы и граница по нормам грубы: на глубоких сетях и широких коробках сертификат выдаваться не будет; насколько — покажет проба К4. Округления при исполнении сети в машине не покрыты; при равенстве выходов победителя нет. Оценка 3 поставлена автором файла (аудитором) 04.12.2026 и принята автором проекта в тот же день.
+
+---
+
+## #1942 - `src/stdlib/compression/QuantizationTrial.v` - score 2 (methods)
+
+**Measures of a quantization trial and their link to the proved bound: the measured deviation never exceeds the bound, a certified input is an agreeing input, a certified box holds for all its inputs, 0 axioms**
+
+- **Topic.** Definitions of what a trial measures: deviation and max_deviation (the largest distance between the outputs of a network and of its quantized copy over a finite list of inputs), certified_points and certified_boxes (how often the checkers certify_point and certify of AnswerPreservation.v issue the certificate), agreeing_points and correct_points (what is observed without a certificate). Theorems: max_deviation is at most net_bound for every network, every list of positive steps and every list of inputs in the box; certified_points is at most agreeing_points; a certified box has one answer of both networks at every input of the box. The region of the trial: the square [-1,1]^2 cut into 256 boxes of side 1/8, with the theorem that the boxes cover the square.
+- **Role.** Step K4 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2): the general half of the trial. The data are in QuantizationTrialData.v, the numbers in QuantizationTrialResults.v. The checkers run inside the kernel (vm_compute); extraction to OCaml is not part of this step.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List Bool; stdlib/NeuralNet.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v; stdlib/compression/AnswerPreservation.v
+- **E/R/R.** _Elements:_ Networks (lists of layers), lists of steps, finite lists of trial inputs, labelled inputs, interval boxes of inputs. _Roles:_ deviation, max_deviation — the measured distance; certified_points, certified_boxes — how often the certificate is issued; agreeing_points, correct_points — what is observed without a certificate; trial_boxes — the 256 boxes of the trial. _Rules:_ The measured deviation never exceeds the proved bound; a certified input is an agreeing input; a certified box has one answer of both networks at every input of the box; the boxes cover the square. P4: finite lists and rational numbers; the statement about every point of a box follows from finitely many comparisons. _P4:_ 
+- **Classical counterpart.** Empirical evaluation of a robustness certificate: certified accuracy against empirical agreement, the certified share of a partition of the input region. Here the measures are definitions inside the proof system and their relation to the proved bound is a theorem.
+- **Tags.** compression, quantization, neural-network, certificate, trial, plan-K4, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 29), доказательства — исполнитель; принято 04.12.2026.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `deviation` | Fixpoint | наибольшее расстояние между двумя списками выходов |
+| `answer` | Definition | ответ сети на входе: номер наибольшего выхода |
+| `max_deviation` | Definition | наибольшее отклонение выходов квантованной сети от исходной на списке входов |
+| `certified_points` | Definition | число входов, на которых проверщик выдал сертификат |
+| `agreeing_points` | Definition | число входов, на которых ответы двух сетей совпали |
+| `correct_points` | Definition | число входов с верным ответом |
+| `box_certified` | Definition | коробка входов удостоверена для какого-нибудь из ответов |
+| `certified_boxes` | Definition | число удостоверенных коробок |
+| `points_ok` | Definition | проверщик посылок: входы в коробке и нужной длины |
+| `deviation_le` | Theorem | векторы в пределах B дают отклонение не больше B |
+| `net_bound_nonneg` | Lemma | граница неотрицательна при неотрицательных допусках |
+| `max_deviation_le_bound` | Theorem | ★ измеренное отклонение не превосходит доказанной границы |
+| `certified_point_agrees` | Theorem | вход с сертификатом — вход с совпавшим ответом |
+| `certified_le_agreeing` | Theorem | сертификатов не больше, чем совпавших ответов |
+| `box_certified_sound` | Theorem | ★ удостоверенная коробка: ответы двух сетей равны при всяком её входе |
+| `points_ok_sound` | Lemma | проверщик посылок принимает только при выполненных посылках |
+| `trial_boxes` | Definition | 256 коробок со стороной 1/8 на квадрате [-1,1]^2 |
+| `trial_boxes_cover` | Theorem | коробки покрывают квадрат: всякий вход лежит в какой-нибудь из них |
+
+**Key lemmas (deep):**
+
+- **`max_deviation_le_bound`** - Связывает измерение с теоремой: какое бы отклонение ни было найдено на конечном списке входов, оно не больше числа net_bound. Отношение границы к измеренному отклонению — мера грубости границы на данной сети. _(bound, measurement)_
+- **`box_certified_sound`** - Счётчик удостоверенных коробок считает области, на которых ответ сохранён для всех входов, а не для выборки; вместе с trial_boxes_cover доля удостоверенных коробок есть доля площади области с гарантией. _(certificate, region)_
+
+**Uniqueness - score 2 (methods).** Меры пробы — определения внутри системы доказательств, и их отношения к границе и к сертификату доказаны; число, которое печатает проба, по построению согласовано с теоремами шагов К1–К3.
+> _Caveat:_ Утверждения — прямые следствия теорем шагов К1–К3 и счёта по спискам; новых идей доказательства нет. Доказательства написаны исполнителем (Opus 5.5) под формулировки аудитора; приёмка аудитора 04.12.2026: 28 определений и утверждений дословно, собственная сборка, все 32 объявления Closed under the global context.
+
+---
+
+## #1943 - `src/stdlib/compression/QuantizationTrialData.v` - score 0 (infrastructure)
+
+**Data of the quantization trial: a network 2-8-3 with weights that are multiples of 1/4096 and 200 labelled inputs**
+
+- **Topic.** Two definitions: trial_net (hidden layer of 8 neurons, output layer of 3) and trial_labelled (200 inputs with coordinates k/64 and the class given by the rule of the task: class 0 if x2 > |x1| - 1/4, otherwise class 1 if x1 < 0, otherwise class 2). The file is written by tools/quantization-trial/gen-trial.cjs; a second run of the script gives the same bytes.
+- **Role.** Step K4 of the plan 'compression with a machine-checked guarantee': the data of the first trial. The network is trained inside the project on a synthetic task (multiclass hinge loss, weight decay); it is not a public model.
+- **Counts.** Qed 0 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith List; stdlib/NeuralNet.v
+- **E/R/R.** _Elements:_ One network; 200 labelled inputs. _Roles:_ trial_net — the network under trial; trial_labelled — the inputs with their classes. _Rules:_ None proved here: the file is data. _P4:_ 
+- **Classical counterpart.** A trained multilayer perceptron and a labelled test set, written as exact rational numbers.
+- **Tags.** compression, quantization, neural-network, trial, data, plan-K4
+- **Notes.** Файл написан сценарием исполнителя; повторяемость и данные проверены аудитором 04.12.2026.
+
+**Lemmas (2):**
+
+| name | kind | role |
+|---|---|---|
+| `trial_net` | Definition | сеть пробы 2–8–3 |
+| `trial_labelled` | Definition | 200 пробных входов с метками |
+
+**Key lemmas (deep):**
+
+
+**Uniqueness - score 0 (infrastructure).** Данные пробы; утверждений нет.
+> _Caveat:_ Сеть обучена с шарнирной функцией потерь и затуханием весов — такой выбор тянет к запасу между выходами и держит нормы малыми, то есть благоприятен для сертификата. Данные сверены аудитором внутри Rocq: метки стоят по правилу задачи, 200 входов различны и не лежат на обучающей сетке, веса кратны 1/4096 (40 из 51 не кратны 1/1024).
+
+---
+
+## #1944 - `src/stdlib/compression/QuantizationTrialResults.v` - score 2 (methods)
+
+**Numbers of the first quantization trial, computed by the kernel: bound, measured deviation, certified inputs and certified boxes at seven steps, 0 axioms**
+
+- **Topic.** For the network 2-8-3 of QuantizationTrialData.v and seven quantization steps from 1/16 to 1/1024 (the same step on both layers): the proved bound B (from 3.05 down to 0.047), the measured largest deviation of the outputs on 200 inputs (from 0.34 down to 0.0032; B is 9 to 16 times larger), the number of inputs with a certificate (96, 110, 192, 197, 198, 198, 199 of 200), of inputs with the same answer (199 or 200 of 200), of boxes with a certificate (102, 120, 194, 210, 212, 212, 212 of 256) and of correct answers (197 of 200 for the original network, 197 or 198 for the quantized ones). A theorem from the general one: at every step the measured deviation is within the bound.
+- **Role.** Step K4 of the plan 'compression with a machine-checked guarantee': the first numbers of the certificate on a trained network. The same numbers are printed by tools/quantization-trial/check-quantization.cjs, which carries a task to the kernel and back.
+- **Counts.** Qed 48 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List Bool; stdlib/NeuralNet.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v; stdlib/compression/AnswerPreservation.v; stdlib/compression/QuantizationTrial.v; stdlib/compression/QuantizationTrialData.v
+- **E/R/R.** _Elements:_ The trial network, seven quantization steps, 200 trial inputs, 256 boxes. _Roles:_ For every step: the bound, the measured deviation, the counts of certified inputs, agreeing inputs, certified boxes and correct answers. _Rules:_ Every number is an equality checked by vm_compute; at every step the measured deviation is within the proved bound. P4: finite data, exact rational arithmetic. _P4:_ 
+- **Classical counterpart.** A table of an empirical evaluation: bound against measured error, certified against empirical agreement. Here every number of the table is an equality checked by the kernel.
+- **Tags.** compression, quantization, neural-network, certificate, trial, results, plan-K4, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 29), числа вычислены ядром; принято 04.12.2026.
+
+**Lemmas (17):**
+
+| name | kind | role |
+|---|---|---|
+| `trial_inputs` | Definition | 200 пробных входов |
+| `trial_steps` | Definition | семь шагов квантования от 1/16 до 1/1024 |
+| `trial_points_ok` | Example | входы лежат в коробке и имеют нужную длину |
+| `trial_net_shape` | Example | форма сети: 8 и 3 нейрона |
+| `trial_deviation_within_bound` | Theorem | ★ на каждом шаге измеренное отклонение не превосходит доказанной границы (из общей теоремы) |
+| `trial_correct_original` | Example | исходная сеть: 197 верных ответов из 200 |
+| `trial_bound_16` | Example | шаг 1/16: граница 399253/131072 ≈ 3,05 |
+| `trial_deviation_16` | Example | шаг 1/16: измеренное отклонение ≈ 0,344 |
+| `trial_certified_points_16` | Example | шаг 1/16: сертификат на 96 входах из 200 |
+| `trial_certified_boxes_16` | Example | шаг 1/16: сертификат на 102 коробках из 256 |
+| `trial_bound_64` | Example | шаг 1/64: граница 396949/524288 ≈ 0,757 |
+| `trial_certified_points_64` | Example | шаг 1/64: сертификат на 192 входах из 200 |
+| `trial_certified_boxes_64` | Example | шаг 1/64: сертификат на 194 коробках из 256 |
+| `trial_bound_1024` | Example | шаг 1/1024: граница 396229/8388608 ≈ 0,047 |
+| `trial_certified_points_1024` | Example | шаг 1/1024: сертификат на 199 входах из 200 |
+| `trial_agreeing_points_1024` | Example | шаг 1/1024: ответ совпал на 200 входах из 200 |
+| `trial_certified_boxes_1024` | Example | шаг 1/1024: сертификат на 212 коробках из 256 |
+
+**Key lemmas (deep):**
+
+- **`trial_certified_boxes_64`** - При шаге 1/64 (шесть двоичных знаков после запятой вместо двенадцати) проверщик ручается за 194 коробки из 256, то есть за три четверти площади области входов — для всех входов этих коробок, а не для выборки. Из 62 коробок без сертификата 58 касаются границ между классами по правилу задачи; при шаге 1/1024 без сертификата остаются 44 коробки, и все они касаются этих границ (сверка аудитора 04.12.2026). _(certificate, region, trial)_
+- **`trial_deviation_within_bound`** - Граница по нормам больше измеренного отклонения в 9–16 раз на этой сети: это мера её грубости. Сертификат выдаётся несмотря на грубость, потому что запас между выходами обученной сети велик. _(bound, tightness)_
+
+**Uniqueness - score 2 (methods).** Первые числа сертификата сохранения ответа на обученной сети, каждое — равенство, проверенное ядром: граница, измеренное отклонение, доля входов и доля области с сертификатом при семи шагах квантования.
+> _Caveat:_ Числа описывают одну малую сеть (51 параметр) и одну искусственную задачу; сеть обучена внутри проекта с функцией потерь, благоприятной для сертификата. О больших сетях и о настоящих данных числа не говорят. Шаг квантования один на оба слоя; смешанная точность не пробовалась. Округления при исполнении сети в машине не покрыты. Проверщик исполняется внутри ядра Rocq, отдельной программы ещё нет. Доказательства и числа подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: собственная сборка, все 50 объявлений Closed under the global context, сценарий проверки выдаёт те же числа.
 
