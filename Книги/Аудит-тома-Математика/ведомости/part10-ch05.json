@@ -740,7 +740,7 @@
   },
   {
    "line": 51,
-   "theorem": "hydra_battle_terminates",
+   "theorem": "decreasing_cnf_sequence_terminates",
    "file": "src/foundation/CantorNormalForm.v",
    "claim": "вполне-порядку. Более того, выделение канонических *нормальных форм Кантора* ниже $\\varepsilon_0$ (`CTree`: деревья вида $\\omega^e\\cdot(c+1)+r$ со строго убывающими показателями `is_cnf`) восстанавливает разрешимую линейную трихотомию (`ctree_lt_trichotomy`), даёт чисто структурное доказательство теоремы Генцена о фунд",
    "page_price": "0 аксиом",
