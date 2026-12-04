@@ -33347,5 +33347,294 @@
                  "new-framing"
              ],
     "notes":  "Actual Qed count = 6 (S2_at_half, S2_at_34, S2_at_13, S2_peaks_34, S2_peaks_13, information_is_structural_quantity), which MATCHES the STATUS header ('6 Qed') — no drift. (A raw 'Qed.' grep returns 7 because the footer comment on line 85 contains the text '6 Qed.'; only 6 are real proof terminators.) Binary entropy uses a Pade-approximation of log, not the true log — only entropy DIFFERENCES / the peak are meaningful (flagged in caveat). Pure consolidation of the existing 0-axiom info layer."
-}
+},
+  {
+    "num": 1935,
+    "path": "src/stdlib/compression/IntegerHaarLossless.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "The S-transform (sequential transform) and integer-to-integer wavelet transforms by lifting: Said, Pearlman (1996); Calderbank, Daubechies, Sweldens, Yeo (1998). The pair step s = floor((a+b)/2), d = a-b with the inverse a = s + floor((d+1)/2), b = a-d is the standard reversible integer Haar step used in lossless image coding.",
+    "title": "Reversible integer Haar transform: decode (encode x) = x for every list of length 2^k, 0 axioms",
+    "topic": "The pair step s_fwd / s_inv on Z x Z and its two round trips (a bijection of Z x Z); the multi-level transform haar_encode k / haar_decode k on lists of length 2^k (layout: top-level average first, then differences from coarse to fine); length preservation; both round trips (the transform is a bijection on lists of length 2^k); injectivity; the constant list goes to its value followed by zeros; range: values within M give coefficients within 2M. An executable example on eight integers.",
+    "role": "Step S2 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2): the lossless mode gets a transform that stays inside the integers. Feeds the end-to-end theorems of step S4.",
+    "qed": 22,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ZArith List Lia PeanoNat Bool"
+    ],
+    "err": {
+      "elements": "Lists of integers of length 2^k; a pair of neighbours (a, b).",
+      "roles": "s = floor((a + b) / 2) carries the coarse level (the average); d = a - b carries the detail; haar_encode k puts the top-level average first and the details after it.",
+      "rules": "One level replaces every pair (a, b) by s_fwd a b; the averages go to the next level; s_inv undoes the step exactly, so every level and the whole transform are bijections."
+    },
+    "lemmas": [
+      {
+        "name": "s_fwd",
+        "kind": "Definition",
+        "role": "шаг пары: среднее с округлением вниз и разность"
+      },
+      {
+        "name": "s_inv",
+        "kind": "Definition",
+        "role": "обратный шаг пары"
+      },
+      {
+        "name": "haar_encode",
+        "kind": "Fixpoint",
+        "role": "преобразование на k уровней"
+      },
+      {
+        "name": "haar_decode",
+        "kind": "Fixpoint",
+        "role": "обратное преобразование"
+      },
+      {
+        "name": "s_inv_fwd",
+        "kind": "Theorem",
+        "role": "круговой ход шага пары"
+      },
+      {
+        "name": "s_fwd_inv",
+        "kind": "Theorem",
+        "role": "обратный круговой ход: шаг пары — биекция"
+      },
+      {
+        "name": "s_fwd_range",
+        "kind": "Theorem",
+        "role": "размах: среднее в пределах M, разность в пределах 2M"
+      },
+      {
+        "name": "haar_encode_length",
+        "kind": "Theorem",
+        "role": "длина сохраняется"
+      },
+      {
+        "name": "haar_roundtrip",
+        "kind": "Theorem",
+        "role": "decode (encode x) = x для всякого списка длины 2^k"
+      },
+      {
+        "name": "haar_encode_decode",
+        "kind": "Theorem",
+        "role": "encode (decode c) = c: преобразование — биекция"
+      },
+      {
+        "name": "haar_encode_injective",
+        "kind": "Theorem",
+        "role": "разные списки дают разные коэффициенты"
+      },
+      {
+        "name": "haar_constant",
+        "kind": "Theorem",
+        "role": "постоянный список переходит в своё значение и нули"
+      },
+      {
+        "name": "haar_range",
+        "kind": "Theorem",
+        "role": "коэффициенты в пределах 2M при входе в пределах M"
+      },
+      {
+        "name": "haar_example_8",
+        "kind": "Example",
+        "role": "исполняемый пример на восьми целых"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "haar_roundtrip",
+        "analysis": "Обещание режима без потерь для шага преобразования: для всякого списка целых длины 2^k распаковка возвращает исходный список. Доказано для всех входов, без аксиом.",
+        "tags": [
+          "lossless",
+          "integer-transform",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "haar_constant",
+        "analysis": "Показывает, что преобразование действительно сжимает содержание: постоянный список переходит в одно значение и нули. Исключает пустое исполнение (тождественное отображение).",
+        "tags": [
+          "compression",
+          "sanity"
+        ]
+      },
+      {
+        "name": "haar_range",
+        "analysis": "Счёт разрядов: коэффициенты занимают не больше одного дополнительного бита на значение.",
+        "tags": [
+          "range",
+          "bits"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Обратимое целочисленное преобразование Хаара с доказанным круговым ходом для всех списков длины 2^k — шаг плана сжатия с машинной гарантией.",
+      "caveat": "Преобразование известно (S-преобразование, лифтинг: Said, Pearlman 1996; Calderbank, Daubechies, Sweldens, Yeo 1998); машинно проверенные кодеки без потерь есть в других системах (список 27, Л19). Новое — только в корпусе: звено к сквозным теоремам шага С4. Оценка 2 поставлена при приёмке 04.12.2026."
+    },
+    "tags": [
+      "compression",
+      "lossless",
+      "integer-Haar",
+      "S-transform",
+      "plan-C2",
+      "0-axioms"
+    ],
+    "notes": "Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 29 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 22 Qed."
+  },
+  {
+    "num": 1936,
+    "path": "src/stdlib/compression/PrefixCodeRoundtrip.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Prefix (instantaneous) codes and unique decodability; unary code; Golomb (1966) and Rice (1979) codes; the zigzag map of signed integers to naturals; an Elias-gamma-style length header. Machine-checked lossless codecs exist elsewhere (DEFLATE in Coq — Senjak, Hofmann 2016; Huffman in Isabelle and Coq).",
+    "title": "Prefix code with a proved round trip: unary, fixed-width, Golomb-Rice, zigzag and a stream of integers with a length header, 0 axioms",
+    "topic": "General layer: for any code enc with a one-symbol reader dec1 satisfying dec1 (enc a ++ rest) = Some (a, rest), reading n symbols off a concatenated record returns the list (decode_n_encode_list), the code is prefix-free (enc_prefix_free) and the record is injective on lists of equal length. Instances: unary; k-bit binary; Rice code with parameter k; zigzag Z <-> nat (a bijection); a stream of integers with a length header: decode_stream k (encode_stream k l) = Some l, injectivity, and the exact length of the record as a closed formula. An executable example with negative numbers.",
+    "role": "Step S3 of the plan 'compression with a machine-checked guarantee' (2.2): writing integers into a bit stream and back. Feeds the end-to-end theorems of step S4 and the coupling step K5.",
+    "qed": 27,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ZArith List Lia PeanoNat Bool"
+    ],
+    "err": {
+      "elements": "Symbols (any type A; then nat and Z); bit strings (list bool).",
+      "roles": "enc writes one symbol; dec1 reads one symbol off the front of a stream and returns the rest; the header carries the length of the list.",
+      "rules": "dec1 (enc a ++ rest) = Some (a, rest) — the one law of the general layer; everything else (prefix-freeness, round trip of lists, injectivity) follows from it."
+    },
+    "lemmas": [
+      {
+        "name": "encode_list",
+        "kind": "Definition",
+        "role": "склеенная запись списка"
+      },
+      {
+        "name": "decode_n",
+        "kind": "Fixpoint",
+        "role": "чтение n знаков с начала потока"
+      },
+      {
+        "name": "decode_n_encode_list",
+        "kind": "Theorem",
+        "role": "круговой ход списка для всякого кода с законом dec1_enc"
+      },
+      {
+        "name": "enc_prefix_free",
+        "kind": "Theorem",
+        "role": "код префиксный: закон чтения влечёт беспрефиксность"
+      },
+      {
+        "name": "encode_list_injective",
+        "kind": "Theorem",
+        "role": "запись однозначна на списках равной длины"
+      },
+      {
+        "name": "unary",
+        "kind": "Definition",
+        "role": "унарный код"
+      },
+      {
+        "name": "dec_unary_unary",
+        "kind": "Theorem",
+        "role": "круговой ход унарного кода"
+      },
+      {
+        "name": "dec_bin_bin",
+        "kind": "Theorem",
+        "role": "круговой ход k-значной двоичной записи при n < 2^k"
+      },
+      {
+        "name": "rice",
+        "kind": "Definition",
+        "role": "код Голомба — Райса с параметром k"
+      },
+      {
+        "name": "dec_rice_rice",
+        "kind": "Theorem",
+        "role": "круговой ход кода Райса для всех n"
+      },
+      {
+        "name": "rice_length",
+        "kind": "Theorem",
+        "role": "длина кода Райса: n / 2^k + 1 + k"
+      },
+      {
+        "name": "unzig_zig",
+        "kind": "Theorem",
+        "role": "зигзаг обратим"
+      },
+      {
+        "name": "zig_unzig",
+        "kind": "Theorem",
+        "role": "зигзаг — биекция Z и nat"
+      },
+      {
+        "name": "zig_le_twice_abs",
+        "kind": "Theorem",
+        "role": "зигзаг не больше удвоенного модуля"
+      },
+      {
+        "name": "stream_roundtrip",
+        "kind": "Theorem",
+        "role": "запись списка целых с заголовком читается обратно точно"
+      },
+      {
+        "name": "stream_injective",
+        "kind": "Theorem",
+        "role": "разные списки дают разные записи"
+      },
+      {
+        "name": "stream_length",
+        "kind": "Theorem",
+        "role": "длина записи явной формулой"
+      },
+      {
+        "name": "stream_example",
+        "kind": "Example",
+        "role": "исполняемый пример с отрицательными числами"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "stream_roundtrip",
+        "analysis": "Обещание режима без потерь для шага записи: всякий список целых, записанный в поток битов, читается обратно в точности; читатель требует, чтобы поток был прочитан до конца.",
+        "tags": [
+          "lossless",
+          "prefix-code",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "decode_n_encode_list",
+        "analysis": "Общий слой: один закон чтения знака даёт круговой ход списка для любого кода — следующий код (канонический, арифметический) подключается доказательством одного закона.",
+        "tags": [
+          "prefix-code",
+          "general-layer"
+        ]
+      },
+      {
+        "name": "stream_length",
+        "analysis": "Длина записи сосчитана явной формулой — основа для будущей теоремы о размере сжатого файла (шаги С4, К5).",
+        "tags": [
+          "length",
+          "bits"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Префиксный код с доказанным круговым ходом и сосчитанной длиной записи: общий слой и коды унарный, Голомба — Райса, зигзаг, поток целых с заголовком — шаг плана сжатия с машинной гарантией.",
+      "caveat": "Коды известны (Golomb 1966; Rice 1979); машинно проверенные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq; список 27, Л19). Новое — только в корпусе: звено к сквозным теоремам шага С4. Оценка 2 поставлена при приёмке 04.12.2026."
+    },
+    "tags": [
+      "compression",
+      "lossless",
+      "prefix-code",
+      "Golomb-Rice",
+      "zigzag",
+      "plan-C3",
+      "0-axioms"
+    ],
+    "notes": "Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 44 объявления Closed under the global context (Print Assumptions, прогон аудитора); 27 Qed."
+  }
 ]

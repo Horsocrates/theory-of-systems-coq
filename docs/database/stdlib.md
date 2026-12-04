@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**713 files / 8256 Qed.** Score distribution: s5=1 / s4=28 / s3=99 / s2=245 / s1=318 / s0=22
+**715 files / 8305 Qed.** Score distribution: s5=1 / s4=28 / s3=99 / s2=247 / s1=318 / s0=22
 
 ---
 
@@ -30785,4 +30785,94 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 3 (new-framing).** 0-аксиомный капстоун «информация = структурная величина», связывающий пик бинарной энтропии на равновероятном с явным разрезом границы финитизации: диадическое (2^k, точная длина) = Element, тритовое (log2 3 иррационально) = role-limit.
 > _Caveat:_ Пик энтропии и диадическое/тритовое различие — классическая теория информации (Шеннон). Чистая консолидация уже существующего слоя (dyadic_exact, log2_3_irrational из DyadicBits; остальное — проза), 0 нового содержания. log здесь = Паде-приближение (корректны лишь разности/пик, НЕ абсолютная энтропия); истинный log2-процесс, общий максимум по n исходов, пропускная способность канала и фон-Нейман явно вынесены как горизонт.
+
+---
+
+## #1935 - `src/stdlib/compression/IntegerHaarLossless.v` - score 2 (methods)
+
+**Reversible integer Haar transform: decode (encode x) = x for every list of length 2^k, 0 axioms**
+
+- **Topic.** The pair step s_fwd / s_inv on Z x Z and its two round trips (a bijection of Z x Z); the multi-level transform haar_encode k / haar_decode k on lists of length 2^k (layout: top-level average first, then differences from coarse to fine); length preservation; both round trips (the transform is a bijection on lists of length 2^k); injectivity; the constant list goes to its value followed by zeros; range: values within M give coefficients within 2M. An executable example on eight integers.
+- **Role.** Step S2 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2): the lossless mode gets a transform that stays inside the integers. Feeds the end-to-end theorems of step S4.
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool
+- **E/R/R.** _Elements:_ Lists of integers of length 2^k; a pair of neighbours (a, b). _Roles:_ s = floor((a + b) / 2) carries the coarse level (the average); d = a - b carries the detail; haar_encode k puts the top-level average first and the details after it. _Rules:_ One level replaces every pair (a, b) by s_fwd a b; the averages go to the next level; s_inv undoes the step exactly, so every level and the whole transform are bijections. _P4:_ 
+- **Classical counterpart.** The S-transform (sequential transform) and integer-to-integer wavelet transforms by lifting: Said, Pearlman (1996); Calderbank, Daubechies, Sweldens, Yeo (1998). The pair step s = floor((a+b)/2), d = a-b with the inverse a = s + floor((d+1)/2), b = a-d is the standard reversible integer Haar step used in lossless image coding.
+- **Tags.** compression, lossless, integer-Haar, S-transform, plan-C2, 0-axioms
+- **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 29 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 22 Qed.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `s_fwd` | Definition | шаг пары: среднее с округлением вниз и разность |
+| `s_inv` | Definition | обратный шаг пары |
+| `haar_encode` | Fixpoint | преобразование на k уровней |
+| `haar_decode` | Fixpoint | обратное преобразование |
+| `s_inv_fwd` | Theorem | круговой ход шага пары |
+| `s_fwd_inv` | Theorem | обратный круговой ход: шаг пары — биекция |
+| `s_fwd_range` | Theorem | размах: среднее в пределах M, разность в пределах 2M |
+| `haar_encode_length` | Theorem | длина сохраняется |
+| `haar_roundtrip` | Theorem | decode (encode x) = x для всякого списка длины 2^k |
+| `haar_encode_decode` | Theorem | encode (decode c) = c: преобразование — биекция |
+| `haar_encode_injective` | Theorem | разные списки дают разные коэффициенты |
+| `haar_constant` | Theorem | постоянный список переходит в своё значение и нули |
+| `haar_range` | Theorem | коэффициенты в пределах 2M при входе в пределах M |
+| `haar_example_8` | Example | исполняемый пример на восьми целых |
+
+**Key lemmas (deep):**
+
+- **`haar_roundtrip`** - Обещание режима без потерь для шага преобразования: для всякого списка целых длины 2^k распаковка возвращает исходный список. Доказано для всех входов, без аксиом. _(lossless, integer-transform, 0-axioms)_
+- **`haar_constant`** - Показывает, что преобразование действительно сжимает содержание: постоянный список переходит в одно значение и нули. Исключает пустое исполнение (тождественное отображение). _(compression, sanity)_
+- **`haar_range`** - Счёт разрядов: коэффициенты занимают не больше одного дополнительного бита на значение. _(range, bits)_
+
+**Uniqueness - score 2 (methods).** Обратимое целочисленное преобразование Хаара с доказанным круговым ходом для всех списков длины 2^k — шаг плана сжатия с машинной гарантией.
+> _Caveat:_ Преобразование известно (S-преобразование, лифтинг: Said, Pearlman 1996; Calderbank, Daubechies, Sweldens, Yeo 1998); машинно проверенные кодеки без потерь есть в других системах (список 27, Л19). Новое — только в корпусе: звено к сквозным теоремам шага С4. Оценка 2 поставлена при приёмке 04.12.2026.
+
+---
+
+## #1936 - `src/stdlib/compression/PrefixCodeRoundtrip.v` - score 2 (methods)
+
+**Prefix code with a proved round trip: unary, fixed-width, Golomb-Rice, zigzag and a stream of integers with a length header, 0 axioms**
+
+- **Topic.** General layer: for any code enc with a one-symbol reader dec1 satisfying dec1 (enc a ++ rest) = Some (a, rest), reading n symbols off a concatenated record returns the list (decode_n_encode_list), the code is prefix-free (enc_prefix_free) and the record is injective on lists of equal length. Instances: unary; k-bit binary; Rice code with parameter k; zigzag Z <-> nat (a bijection); a stream of integers with a length header: decode_stream k (encode_stream k l) = Some l, injectivity, and the exact length of the record as a closed formula. An executable example with negative numbers.
+- **Role.** Step S3 of the plan 'compression with a machine-checked guarantee' (2.2): writing integers into a bit stream and back. Feeds the end-to-end theorems of step S4 and the coupling step K5.
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool
+- **E/R/R.** _Elements:_ Symbols (any type A; then nat and Z); bit strings (list bool). _Roles:_ enc writes one symbol; dec1 reads one symbol off the front of a stream and returns the rest; the header carries the length of the list. _Rules:_ dec1 (enc a ++ rest) = Some (a, rest) — the one law of the general layer; everything else (prefix-freeness, round trip of lists, injectivity) follows from it. _P4:_ 
+- **Classical counterpart.** Prefix (instantaneous) codes and unique decodability; unary code; Golomb (1966) and Rice (1979) codes; the zigzag map of signed integers to naturals; an Elias-gamma-style length header. Machine-checked lossless codecs exist elsewhere (DEFLATE in Coq — Senjak, Hofmann 2016; Huffman in Isabelle and Coq).
+- **Tags.** compression, lossless, prefix-code, Golomb-Rice, zigzag, plan-C3, 0-axioms
+- **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 44 объявления Closed under the global context (Print Assumptions, прогон аудитора); 27 Qed.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `encode_list` | Definition | склеенная запись списка |
+| `decode_n` | Fixpoint | чтение n знаков с начала потока |
+| `decode_n_encode_list` | Theorem | круговой ход списка для всякого кода с законом dec1_enc |
+| `enc_prefix_free` | Theorem | код префиксный: закон чтения влечёт беспрефиксность |
+| `encode_list_injective` | Theorem | запись однозначна на списках равной длины |
+| `unary` | Definition | унарный код |
+| `dec_unary_unary` | Theorem | круговой ход унарного кода |
+| `dec_bin_bin` | Theorem | круговой ход k-значной двоичной записи при n < 2^k |
+| `rice` | Definition | код Голомба — Райса с параметром k |
+| `dec_rice_rice` | Theorem | круговой ход кода Райса для всех n |
+| `rice_length` | Theorem | длина кода Райса: n / 2^k + 1 + k |
+| `unzig_zig` | Theorem | зигзаг обратим |
+| `zig_unzig` | Theorem | зигзаг — биекция Z и nat |
+| `zig_le_twice_abs` | Theorem | зигзаг не больше удвоенного модуля |
+| `stream_roundtrip` | Theorem | запись списка целых с заголовком читается обратно точно |
+| `stream_injective` | Theorem | разные списки дают разные записи |
+| `stream_length` | Theorem | длина записи явной формулой |
+| `stream_example` | Example | исполняемый пример с отрицательными числами |
+
+**Key lemmas (deep):**
+
+- **`stream_roundtrip`** - Обещание режима без потерь для шага записи: всякий список целых, записанный в поток битов, читается обратно в точности; читатель требует, чтобы поток был прочитан до конца. _(lossless, prefix-code, 0-axioms)_
+- **`decode_n_encode_list`** - Общий слой: один закон чтения знака даёт круговой ход списка для любого кода — следующий код (канонический, арифметический) подключается доказательством одного закона. _(prefix-code, general-layer)_
+- **`stream_length`** - Длина записи сосчитана явной формулой — основа для будущей теоремы о размере сжатого файла (шаги С4, К5). _(length, bits)_
+
+**Uniqueness - score 2 (methods).** Префиксный код с доказанным круговым ходом и сосчитанной длиной записи: общий слой и коды унарный, Голомба — Райса, зигзаг, поток целых с заголовком — шаг плана сжатия с машинной гарантией.
+> _Caveat:_ Коды известны (Golomb 1966; Rice 1979); машинно проверенные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq; список 27, Л19). Новое — только в корпусе: звено к сквозным теоремам шага С4. Оценка 2 поставлена при приёмке 04.12.2026.
 

@@ -1933,3 +1933,5 @@ num	path
 1932	src/settheory/HigmanGeneralAlphabet.v
 1933	src/foundation/SequentialOrderP4.v
 1934	src/foundation/PlacesFromDistinction.v
+1935	src/stdlib/compression/IntegerHaarLossless.v
+1936	src/stdlib/compression/PrefixCodeRoundtrip.v
