@@ -11,8 +11,8 @@
                   Bar (Good R) [] => Bar (Good (prod_le R Nat.le)) [] (0 axioms!);
               (3) General d-dimensional Dickson's Lemma: for EVERY dimension d,
                   (ntuple d, ntuple_le d) is a WQO (dickson_general_d, 0 axioms);
-              (4) Fixed-length list form (dickson_list_d) and Gordan's Monomial
-                  Divisibility Theorem (no infinite sequence of pairwise
+              (4) Fixed-length list form (dickson_list_d) and Dickson's Lemma in
+                  monomial form (no infinite sequence of pairwise
                   non-divisible monomials in k[x_1,...,x_d]).
 
     Upgrades HigmanLemma.dickson_pair from dimension 2 to ALL dimensions d : nat,
@@ -378,7 +378,7 @@ Proof.
   apply (proj1 (list_to_ntuple_le_iff d (s i) (s j) (Hlen i) (Hlen j))), Hle.
 Qed.
 
-(** ★ Gordan's Monomial Divisibility Theorem (Algebraic Geometry Synergy):
+(** ★ Dickson's Lemma in monomial form (Algebraic Geometry Synergy):
     Representing a monomial x_1^(e_1) ... x_d^(e_d) by its exponent vector in N^d,
     monomial divisibility m_1 | m_2 is literally ntuple_le d m_1 m_2.
     Hence NO infinite sequence of monomials in d variables can be pairwise
@@ -386,7 +386,7 @@ Qed.
 Definition monomial_divides (d : nat) (m1 m2 : ntuple d) : Prop :=
   ntuple_le d m1 m2.
 
-Corollary gordan_no_infinite_monomial_antichain :
+Corollary dickson_no_infinite_monomial_antichain :
   forall (d : nat) (m : nat -> ntuple d),
     exists i j : nat, (i < j)%nat /\ monomial_divides d (m i) (m j).
 Proof.
