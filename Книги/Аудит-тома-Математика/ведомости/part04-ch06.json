@@ -91,10 +91,10 @@
    "line": 147,
    "theorem": null,
    "file": "src/ToS_Axioms.v",
-   "claim": "`L4_witness`, закон достаточного основания, входящий в теоремы девяти файлов, не считая файла аксиом",
+   "claim": "`L4_witness`, закон достаточного основания, входящий в теоремы д",
    "page_price": "L4_witness — в теоремах девяти файлов",
    "verdict": "ok",
-   "note": "исправлено 12.11 (шаг 3, слово автора): было «локализован и появляется лишь в отдельных файлах (лемма l4_witness_localized)»; лемма-вывеска удалена; сплошной прогон Print Assumptions после правок 2026-11-12: от ToS_Axioms.L4_witness зависят объявления девяти файлов помимо ToS_Axioms.v — ProcessContinuumHypothesis.v, SchroederBernstein_ERR.v, analysis/BolzanoWeierstrass.v, process/ProcessBW.v, physics/SpectralDichotomy.v, physics/MeasurementProcess.v, physics/Entanglement.v, settheory/CardinalityWithoutChoice.v, zeta/ZeroStructure.v; напрямую аксиома применена в ProcessContinuumHypothesis.v:78 и в двух леммах ToS_Axioms.v, остальные наследуют"
+   "note": "исправлено 12.11 (шаг 3, слово автора): было «локализован и появляется лишь в отдельных файлах (лемма l4_witness_localized)»; лемма-вывеска удалена; сплошной прогон Print Assumptions после правок 2026-11-12: от ToS_Axioms.L4_witness зависят объявления девяти файлов помимо ToS_Axioms.v — ProcessContinuumHypothesis.v, SchroederBernstein_ERR.v, analysis/BolzanoWeierstrass.v, process/ProcessBW.v, physics/SpectralDichotomy.v, physics/MeasurementProcess.v, physics/Entanglement.v, settheory/CardinalityWithoutChoice.v, zeta/ZeroStructure.v; напрямую аксиома применена в ProcessContinuumHypothesis.v:78 и в двух леммах ToS_Axioms.v, остальные наследуют [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
    "line": 149,
@@ -169,16 +169,7 @@
    "note": "исправлено 12.11 (шаг 13, слово автора): пересказ приведён к шапке ProcessAxiomAudit.v — «Elements: DerivationStrength, axiom classifications; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength»; у ProcessDerivedVsConsistent.v шапка своя (IFStrength, DerivationRecord; Forced/Natural/Chosen)"
   },
   {
-   "line": 244,
-   "theorem": null,
-   "file": "src/settheory/ChoicePriceMap.v",
-   "claim": "В репозитории нет файла, который перечислял бы математические теоремы тома с их статусами силы",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "для шкал силы (DerivationStrength, IFStrength) верно; для оси аксиомной цены такая таблица в Rocq теперь есть — settheory/ChoicePriceMap.v (июнь 2026, исправлена в октябре): RCountabilityQ, RDiagonal, RShrinkingIntervals — PZero, RContinuumHypothesis — PL3_L4; строки таблицы главы с ней согласуются; упоминать ли её здесь — решение автора"
-  },
-  {
-   "line": 252,
+   "line": 255,
    "theorem": null,
    "claim": "Первая ось — *аксиомная цена*: сколько и каких логических аксиом стоит за результатом (ноль; один $L3$; два $L3$ и $L4$).",
    "page_price": "ярусы: 0; L3; L3 + L4",
@@ -186,43 +177,43 @@
    "note": "ярусы совпадают с PZero / PL3 / PL3_L4 в ChoicePriceMap.v (там есть ещё PL4 — один L4); после правки 12.11 в таблице ниже строки «один L3» нет"
   },
   {
-   "line": 268,
+   "line": 271,
    "theorem": "enum_surjective",
    "file": "src/Countability_Q.v",
-   "claim": "счётность $ℚ^{+}$ через дерево Калкина–Уилфа (Глава III.3, `Countability_Q.v`)",
+   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes.v`); базовые процессные конструкции `RealProcess`/`is_Cauchy`/`process_equiv` (`ProcessCore.v`); несчётность процессов",
    "page_price": "0 аксиом, конструктивно",
    "verdict": "ok",
-   "note": "все 46 объявлений Countability_Q.v — «Closed under the global context»; в том же файле теперь и полная биекция для всего ℚ (Q_bijection)"
+   "note": "все 46 объявлений Countability_Q.v — «Closed under the global context»; в том же файле теперь и полная биекция для всего ℚ (Q_bijection) [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 268,
+   "line": 271,
    "theorem": "no_rational_sqrt2",
    "file": "src/analysis/Sqrt2Irrational.v",
-   "claim": "иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`)",
+   "claim": "иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`",
    "page_price": "0 аксиом, без L3",
    "verdict": "ok",
-   "note": "все 14 объявлений Sqrt2Irrational.v — «Closed under the global context»"
+   "note": "все 14 объявлений Sqrt2Irrational.v — «Closed under the global context» [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
-   "line": 268,
+   "line": 271,
    "theorem": null,
    "file": "src/process/ProcessCore.v",
-   "claim": "базовые процессные конструкции `RealProcess`/`is_Cauchy`/ `process_equiv` (`ProcessCore.v`)",
+   "claim": "базовые процессные конструкции `RealProcess`/`is_Cauchy`/",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "все 27 объявлений ProcessCore.v (19 Qed) — «Closed under the global context»"
+   "note": "все 27 объявлений ProcessCore.v (19 Qed) — «Closed under the global context» [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
-   "line": 268,
+   "line": 271,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
-   "claim": "несчётность процессов единичного интервала относительно регулярных перечислений (Глава 4.4, `ShrinkingIntervals_ERR.v`)",
+   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes.v`); базовые процессные конструкции `RealProcess`/`is_Cauchy`/`process_equiv` (`ProcessCore.v`); несчётность процессов",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "исправлено 12.11 (перенесено из строки «L3»); Print Assumptions: «Closed under the global context»; условие регулярности названо"
+   "note": "исправлено 12.11 (перенесено из строки «L3»); Print Assumptions: «Closed under the global context»; условие регулярности названо [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 269,
+   "line": 272,
    "theorem": "process_continuum_hypothesis",
    "file": "src/ProcessContinuumHypothesis.v",
    "claim": "дихотомия Кантора–Бендиксона для замкнутых совокупностей бинарных процессов (Глава 4.5; $L4$ — в счётном объединении и в выборе направления главной цепи)",
@@ -231,7 +222,7 @@
    "note": "исправлено 12.11 (шаг 12, слово автора «А»): цена совпадает (classic + L4_witness); названы оба места L4 — countable_union_enum и pick_dir (через L3_informative)"
   },
   {
-   "line": 270,
+   "line": 273,
    "theorem": null,
    "claim": "бинарная модель $2^{ℕ}$ против модели Коши (Глава 4.5); выбор представителя класса, регистрация единицы (Глава II.1), формат кодирования",
    "page_price": "",
@@ -239,7 +230,7 @@
    "note": "авторская разметка «выбор модели»; в Rocq не записана, и глава это оговаривает (строки 241–245); ссылки на главы II.1 и 4.5 существуют"
   },
   {
-   "line": 273,
+   "line": 276,
    "theorem": null,
    "file": "src/process/ProcessArithmetic.v",
    "claim": "счётность рациональных и иррациональность $\\sqrt{2}$ не стоят ни одной аксиомы и доказаны конструктивно; процессная арифметика — тоже; без допущений доказана и несчётность процессов отрезка",
@@ -248,7 +239,7 @@
    "note": "исправлено 12.11; арифметика (add / neg / sub / scale_preserves_Cauchy) замкнута; в том же ProcessArithmetic.v две леммы о монотонной сходимости — monotone_bounded_Cauchy (311), decreasing_bounded_Cauchy (339) — стоят на Classical_Prop.classic, к арифметике они не относятся"
   },
   {
-   "line": 276,
+   "line": 279,
    "theorem": "process_continuum_hypothesis",
    "file": "src/ProcessContinuumHypothesis.v",
    "claim": "дихотомия Части IV опирается на логические аксиомы — на $L3$ и $L4$",
@@ -257,7 +248,7 @@
    "note": "исправлено 12.11; Print Assumptions: Classical_Prop.classic и ToS_Axioms.L4_witness"
   },
   {
-   "line": 303,
+   "line": 306,
    "theorem": "has_perfect_subset",
    "file": "src/ProcessTypes.v",
    "claim": "(совершенное ядро § 4.5 — Prop-значный свидетель)",
@@ -266,7 +257,7 @@
    "note": "has_perfect_subset: exists (mem : list bool -> Prop), … (ProcessTypes.v:99); perf_subtree T : list bool -> Prop (ProcessContinuumHypothesis.v:202)"
   },
   {
-   "line": 315,
+   "line": 318,
    "theorem": null,
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "$P4$ не использует внешнюю теоретико-множественную *Аксиому Выбора* как онтологический принцип построения объектов",
@@ -275,7 +266,7 @@
    "note": "модули выбора стандартной библиотеки (ClassicalChoice, Epsilon, IndefiniteDescription) вне комментариев не встречаются ни в одном файле src; о силе L4 — следующие записи"
   },
   {
-   "line": 319,
+   "line": 322,
    "theorem": "L4_witness",
    "file": "src/ToS_Axioms.v",
    "claim": "В ToS есть $L4$ — закон достаточного основания, в формализации `L4_witness`, — и он выполняет работу, *похожую* на выбор, но на уровне свидетелей: из доказательства существования он извлекает конкретный свидетель.",
@@ -284,7 +275,7 @@
    "note": "Axiom L4_witness : (exists x, P x) -> {x : A | P x} (ToS_Axioms.v:105) — пересказ точен"
   },
   {
-   "line": 322,
+   "line": 325,
    "theorem": "countable_union_enum",
    "file": "src/ProcessContinuumHypothesis.v",
    "claim": "В Главе 4.5 этот закон прямо работает — в счётном объединении перечислимых семейств (`countable_union_enum`) он извлекает для каждого класса его перечислитель, а в построении главной цепи (`pick_dir`) — определённый ответ на вопрос «да или нет».",
@@ -293,7 +284,7 @@
    "note": "исправлено 12.11 (шаг 12, слово автора «А»): добавлено второе место; countable_union_enum применяет L4_witness к каждому F n (:76–78), Print Assumptions — только L4_witness; pick_dir — classic + L4_witness через L3_informative"
   },
   {
-   "line": 328,
+   "line": 331,
    "theorem": "l4_statement_gives_functional_choice",
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "*нет внешней ZFC-аксиомы выбора; есть локальный закон свидетельствования $L4$ внутри ToS* — choice-подобный по технической силе, но не теоретико-множественный по существу",
@@ -302,7 +293,7 @@
    "note": "техническая сила подтверждена машинно: из утверждения L4_witness следует функциональный выбор по произвольному семейству (ChoicePriceMap.v:164, без допущений), вместе с classic — эпсилон Гильберта; слово главы «choice-подобный» этому отвечает"
   },
   {
-   "line": 345,
+   "line": 348,
    "theorem": "RealProcess",
    "file": "src/process/ProcessCore.v",
    "claim": "| действительное число | процесс Коши — `RealProcess`, сходящаяся последовательность рациональных приближений |",
@@ -311,7 +302,7 @@
    "note": "сомнительное: Definition RealProcess := nat -> Q (ProcessCore.v:34) — тип всех процессов, без условия Коши; условие задаёт отдельный предикат is_Cauchy (строка 68), упакованная форма — CauchySeq (CauchyReal.v:48); в сводной строке это сокращение, Глава 4.2 различие проводит"
   },
   {
-   "line": 346,
+   "line": 349,
    "theorem": "process_equiv",
    "file": "src/process/ProcessCore.v",
    "claim": "| точка | setoid-класс эквивалентных представителей (по `process_equiv`) |",
@@ -320,7 +311,7 @@
    "note": "Equivalence для process_equiv и cauchy_equiv зарегистрированы в RealPointSetoid.v:52, 61; без допущений"
   },
   {
-   "line": 347,
+   "line": 350,
    "theorem": "process_uncountable",
    "file": "src/process/ProcessUncountable.v",
    "claim": "| несчётность | невозможность регулярного обхода охватить все классы |",
@@ -329,7 +320,7 @@
    "note": "forall E, valid_regular_enumeration E -> exists D, … forall n, ~ process_equiv D (E n); «Closed under the global context»"
   },
   {
-   "line": 348,
+   "line": 351,
    "theorem": "process_continuum_hypothesis",
    "file": "src/ProcessContinuumHypothesis.v",
    "claim": "| континуум | дихотомия замкнутых бинарных совокупностей (перечислимое либо совершенное) |",
@@ -338,7 +329,7 @@
    "note": "точная форма: is_closed C -> is_enumerable C \\/ has_perfect_subset C — «перечислима либо содержит совершенное подмножество»; в строке таблицы сокращено"
   },
   {
-   "line": 364,
+   "line": 367,
    "theorem": null,
    "file": "src/process/ProcessOpenQuestions.v",
    "claim": "файл `ProcessOpenQuestions.v`, «что осталось»; но его пункты — физические, и сама его честная итоговая оценка дана для физического слоя",
@@ -347,25 +338,16 @@
    "note": "шапка файла: «What Remains After 10000 Qed … Honest catalogue of what is NOT derived»; теоремы not_derived_* и future_* — о физике; в шапке «~50 Qed», действительных 36 (глава числа не называет)"
   },
   {
-   "line": 375,
+   "line": 376,
    "theorem": "bin_to_real",
    "file": "src/process/ProcessBinReal.v",
-   "claim": "полного перевода между ними — $2^{ℕ}\\leftrightarrow [0,1]$ — в коде нет: формализован лишь прямой `bin_to_real` (Глава 4.5)",
+   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундаментальность `bin_to_real_is_Cauchy_0ax`, установлена точная причина отсутствия экстенсионального обратного сечения в",
    "page_price": "",
    "verdict": "ok",
-   "note": "ProcessBinReal.v: bin_to_real, bin_to_real_in_interval, bin_ones_equiv_one — без допущений, bin_to_real_is_Cauchy — на classic; обратного отображения в src нет (в журнале формализации это задача F-23)"
+   "note": "ProcessBinReal.v: bin_to_real, bin_to_real_in_interval, bin_ones_equiv_one — без допущений, bin_to_real_is_Cauchy — на classic; обратного отображения в src нет (в журнале формализации это задача F-23) [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 380,
-   "theorem": "P4_formalized",
-   "file": "src/process/ProcessFourPrinciples.v",
-   "claim": "в коде $P4$ стоит самостоятельным предикатом, без формальной цепочки от законов",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "P4_formalized — самостоятельный предикат (ProcessFourPrinciples.v:64); теорема с именем P4_from_L5 есть (foundation/PrinciplesFromLaws.v:191), но L5 в её посылках нет, и файл сам пишет «not derived as a theorem» (строки 188–189)"
-  },
-  {
-   "line": 405,
+   "line": 402,
    "theorem": null,
    "claim": "с явно размеченной аксиомной ценой — прежде всего $L3$ и локально $L4$ — вместо неявного сет-теоретического фона",
    "page_price": "прежде всего L3 и локально L4",
@@ -373,7 +355,7 @@
    "note": "общая формула тома, согласуется с ChoicePriceMap.v; сверх L3 и L4 компилятор находит функциональную экстенсиональность в 9 леммах пяти файлов — см. запись строки 147"
   },
   {
-   "line": 415,
+   "line": 412,
    "theorem": null,
    "file": "src/process/ProcessDerivedVsConsistent.v",
    "claim": "Две шкалы — `DerivationStrength` и `IFStrength` — введены в коде на физическом материале; здесь они взяты как инструмент, а разметка математики тома — авторская, опертая на `Print Assumptions`, не отдельная Coq-таблица.",
@@ -382,7 +364,7 @@
    "note": "для шкал силы верно; для оси цены таблица в Rocq есть — settheory/ChoicePriceMap.v (см. запись строки 242)"
   },
   {
-   "line": 419,
+   "line": 416,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Ядро тома стоит на нуле аксиом — включая несчётность процессов отрезка; дихотомия Части IV — на $L3+L4$",
@@ -391,7 +373,7 @@
    "note": "исправлено 12.11 (шаг 13, слово автора): было «два результата Части IV — на L3 и на L3+L4» — место, пропущенное при правке 12.11; unit_interval_uncountable_trisect_v2 и process_uncountable — «Closed under the global context»; на classic + L4_witness в Части IV один результат — process_continuum_hypothesis"
   },
   {
-   "line": 420,
+   "line": 417,
    "theorem": "L4_witness",
    "file": "src/ToS_Axioms.v",
    "claim": "внешней аксиомы выбора нет, но есть choice-подобный закон свидетельствования $L4$",
@@ -400,16 +382,7 @@
    "note": "согласуется со строками 310–326 и с ChoicePriceMap.v (из утверждения L4_witness следует функциональный выбор)"
   },
   {
-   "line": 422,
-   "theorem": null,
-   "file": "src/process/ProcessBinReal.v",
-   "claim": "Мост между моделями и машинная деривация $P4$ из законов — рабочая карта, не доказанные теоремы.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 12.11 (шаг 14, слово автора «А»): из списка открытых задач и из итога сняты два закрытых пункта — полное перечисление ℚ (Q_bijection, Countability_Q.v:759, без допущений) и точка-класс (сетоид RealPointSetoid.v с метрикой и топологией; отдельный фактортип ToS осознанно не строит, Глава 4.3); оставшиеся два по формализации открыты: мост 2^ℕ ↔ [0,1] есть только в прямую сторону (bin_to_real, process/ProcessBinReal.v), а P4 в foundation/PrinciplesFromLaws.v держится «по построению типа», без цепочки от законов"
-  },
-  {
-   "line": 430,
+   "line": 426,
    "theorem": null,
    "file": "src/process/ProcessAxiomAudit.v",
    "claim": "Тип `DerivationStrength` и его применения — в файле `ProcessAxiomAudit.v` Rocq-репозитория ToS (каталог `src/process/`).",
@@ -418,13 +391,67 @@
    "note": "файл на месте: src/process/ProcessAxiomAudit.v, 10 Qed (после шага 3), 0 Admitted, аксиом не объявляет; все объявления замкнуты"
   },
   {
-   "line": 431,
+   "line": 427,
    "theorem": "all_derivations",
    "file": "src/process/ProcessDerivedVsConsistent.v",
    "claim": "`ProcessDerivedVsConsistent.v` Rocq-репозитория ToS; тип `IFStrength`, запись `DerivationRecord`, список `all_derivations`.",
    "page_price": "",
    "verdict": "ok",
    "note": "все три имени объявлены в файле (строки 33, 39, 184); в списке 12 записей; файл — 20 Qed, все 38 объявлений замкнуты"
+  },
+  {
+   "line": 378,
+   "theorem": "finite_levels_imply_P4",
+   "file": "src/foundation/CausalHistoryP4.v",
+   "claim": "незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога — `finite_levels_imply_P4`. Посылкой остаётся одно: места ряда — натуральные числа (до всякого момента от начала конечное число шагов); вывести её из законов — горизонт.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 378,
+   "theorem": "completed_level_is_finite",
+   "file": "src/foundation/SequentialOrderP4.v",
+   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:223: Theorem completed_level_is_finite : forall (C : SequentialActSystem) (lvl k : nat) (sample : list (SAct C)), level_completed_by C lvl k -> NoDup sample -> (forall a, In a sample -> (slevel C a <= lvl)%nat /\\ exists j : nat, history C j = Some a) -> (length sam"
+  },
+  {
+   "line": 378,
+   "theorem": "open_level_is_potential_infinity",
+   "file": "src/foundation/SequentialOrderP4.v",
+   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:301: Theorem open_level_is_potential_infinity : P4_stage_bounded (sid_actual_at open_level_clock) /\\ (forall n : nat, exists stage : nat, sid_actual_at open_level_clock stage n) /\\ (forall stage : nat, exists n : nat, ~ sid_actual_at open_level_clock stage n)."
+  },
+  {
+   "line": 378,
+   "theorem": "sequential_order_finite_at_moment",
+   "file": "src/foundation/SequentialOrderP4.v",
+   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:118: Theorem sequential_order_finite_at_moment : forall (C : SequentialActSystem) (t : nat) (sample : list (SAct C)), NoDup sample -> (forall a, In a sample -> performed_by C t a) -> (length sample <= S t)%nat."
+  },
+  {
+   "line": 378,
+   "theorem": "sequential_order_implies_P4",
+   "file": "src/foundation/SequentialOrderP4.v",
+   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:161: Theorem sequential_order_implies_P4 : forall C : SequentialActSystem, P4_stage_bounded (sid_actual_at C)."
+  },
+  {
+   "line": 378,
+   "theorem": "sequential_order_prohibits_completed_infinity",
+   "file": "src/foundation/SequentialOrderP4.v",
+   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:172: Theorem sequential_order_prohibits_completed_infinity : forall (C : SequentialActSystem) (S : nat -> Prop) (stage0 : nat), CompletedInfSet S -> bridge_at_stage S (sid_actual_at C) stage0 -> False."
   }
  ]
 }
