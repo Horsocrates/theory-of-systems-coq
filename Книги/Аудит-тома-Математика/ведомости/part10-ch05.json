@@ -353,13 +353,13 @@
   {
    "line": 163,
    "theorem": null,
-   "claim": "Глава 10.6 соберёт Часть X: что доказуемо без выбора (включая WQO-результаты Хигмана и Крускала для конкретных семейств и конечную детерминированность игр), полную карту аксиомных цен и честную «стену» — полную теорему Крускала, борелевскую детерминированность, метатеоретическую независимость, — куда ToS не заходит.",
+   "claim": "Крускала для конкретных семейств и конечную детерминированность игр), полную карту аксиомных цен и честную «стену» — полную теорему Крускала, борелевскую детерминированность, метатеоретическую независимость, — куда ToS не заходит.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Проверено на статус: в settheory/KruskalFull.v полная теорема записана определением `kruskal_full_statement` (:158) и не доказана, доказаны отдельные семейства (`L5_from_kruskal`, :166); settheory/BorelDeterminacy.v — игры конечной длины. Слову «стена» это соответствует; подробная сверка — в аудите главы X.6."
+   "note": "Проверено на статус: в settheory/KruskalFull.v полная теорема записана определением `kruskal_full_statement` (:158) и не доказана, доказаны отдельные семейства (`L5_from_kruskal`, :166); settheory/BorelDeterminacy.v — игры конечной длины. Слову «стена» это соответствует; подробная сверка — в аудите главы X.6. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
-   "line": 174,
+   "line": 173,
    "theorem": null,
    "file": "src/foundation/Ordinal.v",
    "claim": "`Ordinal.v`: `Ord` (с `OZero`/`OSucc`/`OLim`), `omega` ${}=\\mathrm{OLim} \\texttt{nat\\_to\\_ord}$, `epsilon_0` ${}=\\mathrm{OLim} \\texttt{omega\\_tower}$ — сверено `Print Assumptions`: Closed, 0 аксиом.",
@@ -368,7 +368,7 @@
    "note": "`Ord` (:20), `nat_to_ord` (:26), `omega` (:30), `omega_tower` (:57), `epsilon_0` (:61) — определения; ответ компилятора — Closed under the global context. Все 24 леммы файла — Closed."
   },
   {
-   "line": 174,
+   "line": 173,
    "theorem": "ord_add_zero_l",
    "file": "src/foundation/Ordinal.v",
    "claim": "Арифметика ($+,\\cdot,{}^\\wedge$) — структурной рекурсией; два тождества, проходящие через предел (`ord_add_zero_l`, `ord_mul_one_r`), записаны с точностью до постадийного равенства `ord_eq`, и функциональная экстенсиональность не привлекается: все 24 леммы файла закрыты.",
@@ -377,7 +377,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): было «часть её лемм опирается на функциональную экстенсиональность» — устарело после правки 12.11. ord_add_zero_l : forall a, ord_eq (ord_add OZero a) a. Closed under the global context; в Ordinal.v 24 Qed."
   },
   {
-   "line": 175,
+   "line": 174,
    "theorem": "wf_ord_lt",
    "file": "src/foundation/TransfiniteInduction.v",
    "claim": "Прежнее отношение `ord_lt` (`Ordinal.v`) тоже фундировано (`wf_ord_lt`, `transfinite_ind` в `TransfiniteInduction.v`), но ниже любой нотации по нему лежат только конечные нотации (`ord_lt_left_numeral`): $\\omega$ по нему не ниже $\\omega+1$ и не ниже $\\varepsilon_0$.",
@@ -386,7 +386,7 @@
    "note": "wf_ord_lt : well_founded ord_lt; transfinite_ind — индукция по ord_lt. Обе — Closed under the global context. Прежнее отношение ord_lt слева допускает только конечные нотации (ord_lt_left_numeral: ord_lt a b -> exists n, a = nat_to_ord n); lim_not_lt, below_epsilon_0_iff_below_omega — Closed."
   },
   {
-   "line": 175,
+   "line": 174,
    "theorem": "ord_rec_eq",
    "file": "src/foundation/OrdinalOrders.v",
    "claim": "рекурсия `ord_rec` с уравнением `ord_rec_eq`;",
@@ -395,7 +395,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 5, слово автора): было имя transfinite_rec — теорема без уравнения рекурсии (её тип населён и без фундированности); снята из TransfiniteInduction.v по слову автора (вариант А). ord_rec := Fix wf_ord_below …; ord_rec_eq : (шаг уважает поточечное равенство) -> forall a, ord_rec T step a = step a (fun b _ => ord_rec T step b). Closed under the global context."
   },
   {
-   "line": 175,
+   "line": 174,
    "theorem": "tower_induction",
    "file": "src/foundation/OrdinalOrders.v",
    "claim": "индукция по ступеням башни `tower_induction` и ниже $\\varepsilon_0$ — `induction_below_epsilon_0`;",
@@ -404,7 +404,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 5, слово автора): было имя omega_tower_induction — дословно индукция по ℕ; снята из TransfiniteInduction.v по слову автора (вариант А). tower_induction : P omega -> (forall n, P (omega_tower n) -> P (omega_tower (S n))) -> forall n, P (omega_tower n). Closed under the global context."
   },
   {
-   "line": 175,
+   "line": 174,
    "theorem": "transfinite_ind",
    "file": "src/foundation/TransfiniteInduction.v",
    "claim": "**0 аксиом** (сверено `Print Assumptions`).",
@@ -413,7 +413,7 @@
    "note": "Все утверждения OrdinalOrders.v и TransfiniteInduction.v — Closed under the global context. Шапка TransfiniteInduction.v, прежде называвшая classic и L4_witness, исправлена 13.11."
   },
   {
-   "line": 175,
+   "line": 174,
    "theorem": "level_strong_induction",
    "file": "src/foundation/TransfiniteInductionLevel.v",
    "claim": "любой нотации по нему лежат только конечные нотации (`ord_lt_left_numeral`): $\\omega$ по нему не ниже $\\omega+1$ и не ниже $\\varepsilon_0$. Дополнительно индукция по *уровневой* иерархии — `level_strong_induction` в `TransfiniteInductionLevel.v`, а структурная вполне-упорядоченность `nat` и `Level` без аксиомы выбора собрана в `settheory/StructuralWellOrdersWithoutChoice.v`",
@@ -422,7 +422,7 @@
    "note": "`level_strong_induction : forall P : Level -> Prop, (forall L, (forall L', L' << L -> P L') -> P L) -> forall L, P L` (:39); через `level_lt_wf` (:32) по рангу `level_depth`. Closed. Тип `Level` — `L1 | LS Level` (TheoryOfSystems_Core_ERR.v:59): иерархия конечных уровней, это сильная индукция по ним. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 176,
+   "line": 175,
    "theorem": "CB_transfinite_succ_stage",
    "file": "src/foundation/P4_Eliminates_ATR.v",
    "claim": "Пример `CB_transfinite` взят для модельного оператора `CB_step` (точка остаётся, если у неё есть сосед на расстоянии 1) — дискретного подобия производной Кантора–Бендиксона; его итерация стоит на месте уже после первого шага (`CB_transfinite_succ_stage`, `CB_transfinite_omega`).",
@@ -431,7 +431,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): было «CB_transfinite — трансфинитная итерация (производная Кантора–Бендиксона)». CB_transfinite_succ_stage : CB_transfinite X (OSucc a) n <-> CB_step X n; CB_transfinite_omega — то же на стадии omega. Closed under the global context."
   },
   {
-   "line": 176,
+   "line": 175,
    "theorem": "P4_eliminates_ATR0",
    "file": "src/foundation/P4_Eliminates_ATR.v",
    "claim": "`P4_eliminates_ATR0` фиксирует zero/successor-уравнения рекурсии (limit-стадия задана самим `Fixpoint`).",
@@ -440,7 +440,7 @@
    "note": "Описание точное: два равенства — на нуле и на успешнике, оба по определению (`split; reflexivity`). Предельная стадия — отдельной леммой `ATR_limit_stage` (:120), тоже по определению."
   },
   {
-   "line": 176,
+   "line": 175,
    "theorem": null,
    "file": "src/foundation/P4_Eliminates_ATR.v",
    "claim": "22 Qed, 0 аксиом (сверено `Print Assumptions`: Closed).",
@@ -449,7 +449,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): было 15; в P4_Eliminates_ATR.v 22 Qed (17 прежних и пять новых шага 6)."
   },
   {
-   "line": 177,
+   "line": 176,
    "theorem": null,
    "file": "src/foundation/P4_Eliminates_Pi11.v",
    "claim": "`P4_Eliminates_Pi11.v`: `Program := nat`; `P4_forall_functions` — квантор по кодам;",
@@ -458,7 +458,7 @@
    "note": "`Definition Program := nat` (:26); `P4_forall_functions phi n := forall c : Program, phi (eval_program c) n` (:35) — квантор по кодам; это определение."
   },
   {
-   "line": 177,
+   "line": 176,
    "theorem": "P4_eliminates_Pi11",
    "file": "src/foundation/P4_Eliminates_Pi11.v",
    "claim": "Итог — `P4_eliminates_Pi11`: квантор по кодам есть квантор по функциям, *заданным кодами*.",
@@ -467,7 +467,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): прежде обе стороны равносильности совпадали по определению; теорема переписана. P4_eliminates_Pi11 : forall eval_program phi n, P4_forall_functions eval_program phi n <-> (forall f, (exists c, f = eval_program c) -> phi f n). Closed under the global context."
   },
   {
-   "line": 177,
+   "line": 176,
    "theorem": "P4_forall_functions",
    "file": "src/foundation/P4_Eliminates_Pi11.v",
    "claim": "таблица кодов `eval_program` — переменная раздела без каких-либо свойств, так что все утверждения верны для любой таблицы.",
@@ -476,7 +476,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): было «зависит от eval_program (Parameter — вычислительный примитив универсальной машины)». С 13.11 eval_program — переменная раздела Section Codes (а не Parameter): все утверждения файла верны для любой таблицы Program -> nat -> nat; в выводе Print Assumptions её нет. Definition P4_forall_functions eval_program phi n := forall c : Program, phi (eval_program c) n."
   },
   {
-   "line": 178,
+   "line": 177,
    "theorem": "converges_unique",
    "file": "src/foundation/P4_Eliminates_Infinity.v",
    "claim": "`converges` — сходимость последовательности натуральных чисел: это стабилизация, и предел единствен (`converges_iff_stabilizes`, `converges_unique`).",
@@ -485,7 +485,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): определение converges усилено до строгого неравенства (прежде постоянная последовательность 1 «сходилась» к 0, 1 и 2). converges_unique : converges a L1 -> converges a L2 -> L1 = L2. Closed under the global context."
   },
   {
-   "line": 178,
+   "line": 177,
    "theorem": "P4_eliminates_Infinity",
    "file": "src/foundation/P4_Eliminates_Infinity.v",
    "claim": "`P4_Eliminates_Infinity.v`: итог — `P4_eliminates_Infinity`: правило индукции; никакая конечная стадия не исчерпывает натуральных чисел (`no_finite_stage_exhausts_nat`); за всяким числом есть большее.",
@@ -494,7 +494,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): прежде итог соединял четыре факта, не связанных с бесконечностью (индукция, n < n+1, 5! = 120, 0+1+2+3 = 6); теорема переписана. Closed under the global context."
   },
   {
-   "line": 178,
+   "line": 177,
    "theorem": null,
    "file": "src/foundation/P4_Eliminates_Infinity.v",
    "claim": "13 Qed, 0 аксиом.",
@@ -503,7 +503,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): было 12; в P4_Eliminates_Infinity.v 13 Qed."
   },
   {
-   "line": 178,
+   "line": 177,
    "theorem": null,
    "file": "src/foundation/P4CompletedInfinity.v",
    "claim": "Ср. 10.4: потенциальная бесконечность с P4 совместима, завершённая — нет.",
@@ -512,7 +512,7 @@
    "note": "`potential_compatible_with_P4` (P4CompletedInfinity.v:93) и `completed_inf_contradicts_P4` (:64; при посылке-мосте `bridge S actual`); обе — Closed under the global context. Сама глава 10.4 здесь не сверялась."
   },
   {
-   "line": 179,
+   "line": 178,
    "theorem": "russell_collector_escapes",
    "file": "src/foundation/P4ProhibitsImpredicative.v",
    "claim": "`P4ProhibitsImpredicative.v`: собиратель расселова условия по области сам в эту область не входит (`russell_collector_escapes`); по каждой конечной стадии он существует и лежит вне стадии (`staged_russell_collector_exists`); область, у которой он есть, не завершена (`russell_needs_incomplete_range`).",
@@ -521,7 +521,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): было «P1 + P4 исключают завершённую тотальность» — теоремы не было; три теоремы добавлены на шаге 2. Closed under the global context."
   },
   {
-   "line": 179,
+   "line": 178,
    "theorem": null,
    "file": "src/foundation/P4ProhibitsImpredicative.v",
    "claim": "11 Qed, 0 аксиом.",
@@ -530,7 +530,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора): было 10; в P4ProhibitsImpredicative.v 11 Qed (7 прежних и четыре шага 2)."
   },
   {
-   "line": 175,
+   "line": 174,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Новый файл шага 5. ord_below := clos_trans ord_sub, где ord_sub a (OSucc a) и ord_sub (f n) (OLim f) — порядок построения. wf_ord_below : well_founded ord_below; structural_transfinite_ind : (forall a, (forall b, ord_below b a -> P b) -> P a) -> forall a, P a. Closed under the global context.",
@@ -539,7 +539,7 @@
    "claim": "`OrdinalOrders.v`: порядок построения `ord_below` и его фундированность `wf_ord_below`; индукция `structural_transfinite_ind`;"
   },
   {
-   "line": 175,
+   "line": 174,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "induction_below_epsilon_0 : (forall a, ord_below a epsilon_0 -> (forall b, ord_below b a -> P b) -> P a) -> forall a, ord_below a epsilon_0 -> P a. Closed under the global context.",
@@ -548,7 +548,7 @@
    "claim": "индукция по ступеням башни `tower_induction` и ниже $\\varepsilon_0$ — `induction_below_epsilon_0`;"
   },
   {
-   "line": 175,
+   "line": 174,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "ole — порядок, в котором OLim f есть верхняя грань стадий; olt a b := ole (OSucc a) b. wf_olt : well_founded olt. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
@@ -557,7 +557,7 @@
    "claim": "рекурсия `ord_rec` с уравнением `ord_rec_eq`; индукция по ступеням башни `tower_induction` и ниже $\\varepsilon_0$ — `induction_below_epsilon_0`; предпорядок Брауэра `ole`/`olt` — `wf_olt`, `olt_trans`, `olt_omega_epsilon_0`. **0 аксиом** (сверено `Print Assumptions`). Канонические нормальные формы Кантора ниже $\\varepsilon_0$, теорема Генцена `wf_lt_cnf`, вложение"
   },
   {
-   "line": 175,
+   "line": 174,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "olt_trans : olt a b -> olt b c -> olt a c. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
@@ -566,7 +566,7 @@
    "claim": "рекурсия `ord_rec` с уравнением `ord_rec_eq`; индукция по ступеням башни `tower_induction` и ниже $\\varepsilon_0$ — `induction_below_epsilon_0`; предпорядок Брауэра `ole`/`olt` — `wf_olt`, `olt_trans`, `olt_omega_epsilon_0`. **0 аксиом** (сверено `Print Assumptions`). Канонические нормальные формы Кантора ниже $\\varepsilon_0$, теорема Генцена `wf_lt_cnf`, вложение"
   },
   {
-   "line": 175,
+   "line": 174,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "olt_omega_succ_omega : olt omega (OSucc omega); olt_omega_epsilon_0 : olt omega epsilon_0. Closed under the global context. Согласованность двух порядков: ord_below_ole — стадия построения не больше. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
@@ -575,7 +575,7 @@
    "claim": "с уравнением `ord_rec_eq`; индукция по ступеням башни `tower_induction` и ниже $\\varepsilon_0$ — `induction_below_epsilon_0`; предпорядок Брауэра `ole`/`olt` — `wf_olt`, `olt_trans`, `olt_omega_epsilon_0`. **0 аксиом** (сверено `Print Assumptions`). Канонические нормальные формы Кантора ниже $\\varepsilon_0$, теорема Генцена `wf_lt_cnf`, вложение `ctree_to_ord` с оценкой"
   },
   {
-   "line": 175,
+   "line": 174,
    "page_price": "",
    "verdict": "ok",
    "note": "ord_lt_left_numeral : forall b a, ord_lt a b -> exists n, a = nat_to_ord n. Closed under the global context. Следствия: omega_not_lt_succ_omega, omega_not_lt_epsilon_0, below_epsilon_0_iff_below_omega.",
@@ -584,7 +584,7 @@
    "claim": "ниже любой нотации по нему лежат только конечные нотации (`ord_lt_left_numeral`)"
   },
   {
-   "line": 176,
+   "line": 175,
    "page_price": "",
    "verdict": "ok",
    "note": "Fixpoint iterate_pred (P : (nat -> Prop) -> (nat -> Prop)) (alpha : Ord) (base : nat -> Prop) — структурная рекурсия по локальной копии типа Ord.",
@@ -593,7 +593,7 @@
    "claim": "`P4_Eliminates_ATR.v`: `iterate_pred` — итерация произвольного оператора на подмножествах $ℕ$ вдоль нотации как `Fixpoint` на `Ord`;"
   },
   {
-   "line": 176,
+   "line": 175,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Новое шага 6: Fixpoint CB_ord (X : PointSet) (a : Ord); CB_ord_nat : CB_ord X (nat_to_ord n) = CB_iter X n; CB_ord_omega : CB_ord X omega x <-> CB_omega X x. Closed under the global context. Множество, у которого стадии выше первой различны, не строилось.",
@@ -602,7 +602,7 @@
    "claim": "Настоящая производная итерируется вдоль нотаций в `CantorBendixsonFull.v`: `CB_ord`, на конечных нотациях совпадающая с `CB_iter`, на $\\omega$ — с `CB_omega` (`CB_ord_nat`, `CB_ord_omega`)."
   },
   {
-   "line": 177,
+   "line": 176,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "pi11_hierarchy_collapse (после шага 6): (forall f, exists c, f = eval_program c) -> forall n, (forall f, phi f n) <-> P4_forall_functions eval_program phi n. Closed under the global context. Слово «ровно»: обратное — что без этого условия совпадения нет — показывает codes_reading_is_weaker.",
@@ -611,7 +611,7 @@
    "claim": "Совпадение с квантором по всем функциям имеет место ровно при условии «всякая функция имеет код» (`pi11_hierarchy_collapse`), а оно не выполняется ни для какой таблицы (`no_table_covers_all_functions`)."
   },
   {
-   "line": 177,
+   "line": 176,
    "page_price": "classic",
    "verdict": "ok",
    "note": "pi11_negation: Axioms: Classical_Prop.classic. Остальные утверждения файла — Closed under the global context.",
@@ -620,7 +620,7 @@
    "claim": "По `Print Assumptions` — 0 аксиом; одна лемма файла, `pi11_negation`, стоит на `classic`."
   },
   {
-   "line": 177,
+   "line": 176,
    "page_price": "",
    "verdict": "ok",
    "note": "С 13.11 eval_program — переменная раздела файла P4_Eliminates_Pi11.v: Variable eval_program : Program -> nat -> nat. Прежде — Parameter.",
@@ -640,7 +640,7 @@
    "claim": "квантор по кодам строго слабее квантора по функциям (`no_table_covers_all_functions`, `codes_reading_is_weaker`)."
   },
   {
-   "line": 174,
+   "line": 173,
    "page_price": "закрыта",
    "verdict": "ok",
    "note": "ord_mul_one_r : forall a, ord_eq (ord_mul a (OSucc OZero)) a. Closed under the global context.",
@@ -649,7 +649,7 @@
    "claim": "два тождества, проходящие через предел (`ord_add_zero_l`, `ord_mul_one_r`), записаны с точностью до постадийного равенства `ord_eq`"
   },
   {
-   "line": 176,
+   "line": 175,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "CB_ord_nat : forall X n, CB_ord X (nat_to_ord n) = CB_iter X n. Closed under the global context.",
@@ -658,7 +658,7 @@
    "claim": "`CB_ord`, на конечных нотациях совпадающая с `CB_iter`, на $\\omega$ — с `CB_omega` (`CB_ord_nat`, `CB_ord_omega`)."
   },
   {
-   "line": 176,
+   "line": 175,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "CB_transfinite_omega : forall X n, CB_transfinite X omega n <-> CB_step X n. Closed under the global context.",
@@ -667,7 +667,7 @@
    "claim": "его итерация стоит на месте уже после первого шага (`CB_transfinite_succ_stage`, `CB_transfinite_omega`)."
   },
   {
-   "line": 178,
+   "line": 177,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "converges_iff_stabilizes : converges a L <-> exists N, forall n, n >= N -> a n = L. Closed under the global context.",
@@ -676,7 +676,7 @@
    "claim": "это стабилизация, и предел единствен (`converges_iff_stabilizes`, `converges_unique`)."
   },
   {
-   "line": 178,
+   "line": 177,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "no_finite_stage_exhausts_nat : forall l : list nat, exists n, ~ In n l. Closed under the global context.",
@@ -685,7 +685,7 @@
    "claim": "никакая конечная стадия не исчерпывает натуральных чисел (`no_finite_stage_exhausts_nat`);"
   },
   {
-   "line": 179,
+   "line": 178,
    "page_price": "при условии bridge",
    "verdict": "ok",
    "note": "completed_inf_contradicts_P4 : CompletedInfSet S -> P4_stage_bounded actual -> bridge S actual -> False. Условие названо. Closed under the global context.",
@@ -694,7 +694,7 @@
    "claim": "Что P4 исключает завершённую область — `completed_inf_contradicts_P4`, при условии `bridge` (Глава 10.4)."
   },
   {
-   "line": 179,
+   "line": 178,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "russell_needs_incomplete_range : (forall x, T x -> (mem x r <-> ~ mem x x)) -> ~ CompletedInfSet T. Closed under the global context.",
@@ -703,7 +703,7 @@
    "claim": "область, у которой он есть, не завершена (`russell_needs_incomplete_range`)."
   },
   {
-   "line": 179,
+   "line": 178,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "staged_russell_collector_exists : forall stage, exists r, (условие Рассела по стадии) /\\ ~ nat_staged_actual stage r /\\ nat_staged_actual (S stage) r. Closed under the global context.",
@@ -730,7 +730,7 @@
    "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CantorNormalForm.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 175,
+   "line": 174,
    "theorem": "ctree_bounded_by_epsilon_0_tower",
    "file": "src/foundation/CantorNormalForm.v",
    "claim": "[^2]: `OrdinalOrders.v`: порядок построения `ord_below` и его фундированность `wf_ord_below`; индукция `structural_transfinite_ind`; рекурсия `ord_rec` с уравнением `ord_rec_eq`; индукция по ступеням башни `tower_induction` и ниже $\\varepsilon_0$ — `induction_below_epsilon_0`; предпорядок Брауэра `ole`/`olt` — `wf_olt`",
@@ -757,7 +757,7 @@
    "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CantorNormalForm.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 175,
+   "line": 174,
    "theorem": "to_hbase_spec",
    "file": "src/foundation/CantorNormalForm.v",
    "claim": "[^2]: `OrdinalOrders.v`: порядок построения `ord_below` и его фундированность `wf_ord_below`; индукция `structural_transfinite_ind`; рекурсия `ord_rec` с уравнением `ord_rec_eq`; индукция по ступеням башни `tower_induction` и ниже $\\varepsilon_0$ — `induction_",
@@ -766,7 +766,7 @@
    "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/CantorNormalForm.v:635: Theorem to_hbase_spec : forall (B n : nat), (2 <= B)%nat -> valid_hbase B (to_hbase B n) /\\ eval_hbase B (to_hbase B n) = n."
   },
   {
-   "line": 175,
+   "line": 174,
    "theorem": "valid_hbase_unique",
    "file": "src/foundation/CantorNormalForm.v",
    "claim": "[^2]: `OrdinalOrders.v`: порядок построения `ord_below` и его фундированность `wf_ord_below`; индукция `structural_transfinite_ind`; рекурсия `ord_rec` с уравнением `ord_rec_eq`; индукция по ступеням башни `tower_induction` и ниже $\\varepsilon_0$ — `induction_",

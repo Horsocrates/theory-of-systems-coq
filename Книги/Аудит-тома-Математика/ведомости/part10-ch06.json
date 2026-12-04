@@ -68,7 +68,7 @@
    "note": "Для четырёх названных далее результатов верно: L4_witness в их файлах не применяется. В перечне ядра Шрёдер — Бернштейн стоит на classic и L4_witness — см. запись строки 9."
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "higman_unit",
    "file": "src/settheory/HigmanLemma.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно",
@@ -77,7 +77,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было «доказано для конкретных алфавитов (единичного, булева, ℕ) с леммой Диксона в основе». higman_unit : is_wqo (list_le (fun _ _ : unit => True)); wqo_bool, wqo_nat_le — о самих bool и nat. Closed under the global context. Алфавит из двух и более букв не доказан — горизонт. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 33,
+   "line": 30,
    "theorem": "kruskal_chains",
    "file": "src/settheory/KruskalTree.v",
    "claim": "*Теорема Крускала*: конечные деревья wqo под гомеоморфным вложением — доказано для конкретных семейств (цепи, вилки, деревья глубины $\\le 1$).[^2]",
@@ -86,7 +86,7 @@
    "note": "Семейства цепей и вилок: kruskal_chains, kruskal_forks (KruskalTree.v:265, 276) — is_wqo по любой последовательности цепей (вилок); звёзды: depth1_wqo (KruskalFull.v:129); все Closed. «Растущие последовательности» — growing_wqo, утверждение повторяет свою посылку (см. запись строки 172). Последовательности, где листья чередуются со звёздами, depth1_wqo не покрывает (в пробном файле CheckKruskal.v покрыты, Closed)."
   },
   {
-   "line": 35,
+   "line": 32,
    "theorem": "stable_stage_is_perfect_kernel",
    "file": "src/settheory/CantorBendixsonFull.v",
    "claim": "*Кантор–Бендиксон*: производная множества как процесс; $\\omega$-предел итераций содержит всякое совершенное подмножество, а при стабилизации на конечном шаге совпадает с совершенным ядром.[^3]",
@@ -95,7 +95,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было «ω-предел — совершенное ядро» — теоремы не было, и в общем виде она неверна. perfect_kernel_in_omega : subset P A -> is_perfect P -> subset P (CB_omega A); stable_stage_is_perfect_kernel: при стабилизации на шаге n этот шаг совершенен, равен ω-пределу и содержит всякое совершенное подмножество. Closed under the global context."
   },
   {
-   "line": 37,
+   "line": 34,
    "theorem": "zermelo_determinacy",
    "file": "src/settheory/ZermeloDeterminacy.v",
    "claim": "И *конечная детерминированность игр* (Цермело, 1913): в игре конечной длины выигрышная стратегия есть у одного из игроков.[^4]",
@@ -104,34 +104,25 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): прежде для произвольной игры было доказано только «у первого игрока стратегия либо есть, либо её нет» (weak_determinacy). zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness."
   },
   {
-   "line": 42,
+   "line": 39,
    "theorem": null,
    "file": null,
-   "claim": "ToS проводит их *конструктивные ядра для конкретных семейств* без выбора — но *не* в полной общности.",
+   "claim": "Крускала имеет большую ординальную силу за пределами $\\varepsilon_0$): для леммы Хигмана над любым конечным алфавитом и $d$-мерной леммы Диксона (вплоть до их гибрида $\\Sigma^*\\times\\mathbb{N}^d$; его ординальная мера, по литературе, лежит ниже $\\varepsilon_0$) ToS достигает *полной общности* без выбора, тогда как для теоремы Крускала проводит *конструктивные ядра конкретных",
    "page_price": "без выбора",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): слова прежние, за ними добавлена оговорка об играх с бесконечным числом ходов. dickson_pair доказана конструктивно (dickson_pair_constructive); higman_synthesis, wqo_nat_pair — Closed under the global context. Прежний классический путь (right_min, tail_min_exists, right_min_unbounded) снят по слову автора (вариант А); в файле 16 Qed и ни одного допущения. Крускал (семейства), Кантор — Бендиксон, деревья игры — Closed. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness."
+   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): слова прежние, за ними добавлена оговорка об играх с бесконечным числом ходов. dickson_pair доказана конструктивно (dickson_pair_constructive); higman_synthesis, wqo_nat_pair — Closed under the global context. Прежний классический путь (right_min, tail_min_exists, right_min_unbounded) снят по слову автора (вариант А); в файле 16 Qed и ни одного допущения. Крускал (семейства), Кантор — Бендиксон, деревья игры — Closed. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 175,
+   "theorem": "finite_game_strategically_determined",
+   "file": "src/foundation/FiniteGameDeterminacy.v",
+   "claim": "— исключённое третье для «у первого игрока есть стратегия», и частные случаи (`zero_game_determined`); 19 Qed, 1 аксиома (`classic`). Для конечных деревьев игры — без допущений: `finite_game_strategically_determined` (`foundation/FiniteGameDeterminacy.v`). NB: вопреки имени файла `BorelDeterminacy.v`, борелевская (Мартина) детерминированность здесь не доказана.",
+   "page_price": "без выбора",
+   "verdict": "ok",
+   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было «…и конечная (цермеловская) детерминированность». finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 49,
-   "theorem": "finite_game_strategically_determined",
-   "file": "src/foundation/FiniteGameDeterminacy.v",
-   "claim": "Без выбора доказуемы wqo-результаты (Хигман — для однобуквенного алфавита, Крускал — для конкретных семейств) и детерминированность конечных деревьев игры; для игр конечной длины с бесконечным числом ходов стратегию приходится извлекать — ценой L3 и L4.",
-   "page_price": "без выбора",
-   "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было «…и конечная (цермеловская) детерминированность». finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness."
-  },
-  {
-   "line": 51,
-   "theorem": null,
-   "file": null,
-   "claim": "Это ядра «высоких» теорем, не их полная общность.*",
-   "page_price": "конструктивные ядра",
-   "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): слово «конструктивные» снято: детерминированность игр конечной длины стоит на classic и L4_witness. Остальные ядра — Closed under the global context."
-  },
-  {
-   "line": 56,
    "theorem": "price",
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "Все результаты Части X выстраиваются по *цене аксиом*.",
@@ -140,7 +131,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): страница не менялась. Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект)."
   },
   {
-   "line": 56,
+   "line": 49,
    "theorem": "price",
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "Это оформлено как таблица-реестр: каждому результату сопоставлен ярус, сверенный с выводом `Print Assumptions` его теоремы.[^5]",
@@ -149,7 +140,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «доказан итог — ни один доказанный результат не требует полной аксиомы выбора» — тот итог был конъюнкцией десяти True по таблице. Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект)."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "Q_countable",
    "file": "src/Countability_Q.v",
    "claim": "счётность ℚ (Калкин–Уилф)",
@@ -158,7 +149,7 @@
    "note": "Q_countable (Countability_Q.v:610): forall q, exists n, enum_Q n == q; Q_bijection (:759) — оба Closed. Метод файла — дерево Калкина — Уилфа. Строка реестра RCountabilityQ = PZero согласована с компилятором."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "diagonal_differs",
    "file": "src/ProcessDiagonal.v",
    "claim": "диагональ (`diagonal_differs`)",
@@ -167,7 +158,7 @@
    "note": "ProcessDiagonal.v:85: forall f n, ~ bp_eq (diagonal f) (f n) — Closed. Реестр (RDiagonal = PZero) называет опорой binary_processes_not_enumerable (:108) — тоже Closed."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "несчётность $[0,1]$ при заданной скорости сходимости (трисекция)",
@@ -176,7 +167,7 @@
    "note": "ShrinkingIntervals_ERR.v:3569 — Closed; строка реестра RShrinkingIntervals = PZero согласована. Теорема дана при условии valid_regular_enumeration E (перечисление регулярных процессов Коши); в ячейке таблицы условие не названо."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "cantor_no_surjection",
    "file": "src/settheory/CantorTheoremGeneral.v",
    "claim": "| 0 аксиом | счётность ℚ (Калкин–Уилф); диагональ (`diagonal_differs`); несчётность $[0,1]$ при заданной скорости сходимости (трисекция); общий Кантор $X\\not\\twoheadrightarrow(X\\to\\mathtt{bool})$; Шрёдер–Бернштейн из исключённого третьего и единственного свидетеля, взятых посылками (`Schroeder_Bernstein_definite`)",
@@ -185,7 +176,7 @@
    "note": "cantor_no_surjection (:55), no_maximal_bool_power (:75), no_maximal_cardinality (CardinalityWithoutChoice.v:108) — Closed; X — произвольный тип. Строка реестра RCantorGeneral = PZero согласована. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "finite_set_scattered",
    "file": "src/settheory/CantorBendixsonFull.v",
    "claim": "Кантор–Бендиксон (производная, ядро при стабилизации, конечные множества)",
@@ -194,7 +185,7 @@
    "note": "Все 23 леммы CantorBendixsonFull.v — Closed; строка реестра RCantorBendixson = PZero согласована. Ярус относится к фактам о производной; дихотомия для замкнутых множеств — отдельная строка реестра RContinuumHypothesis = PL3_L4, на странице её нет (см. запись строки 150)."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "kruskal_forks",
    "file": "src/settheory/KruskalTree.v",
    "claim": "Крускал (конкретные семейства)",
@@ -203,25 +194,25 @@
    "note": "kruskal_chains, kruskal_forks (KruskalTree.v:265, 276), depth1_wqo, L5_from_kruskal (KruskalFull.v:129, 166) — Closed; все 11 и 19 лемм двух файлов — Closed. Строка реестра RKruskalFamilies = PZero согласована."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "wf_ord_below",
    "file": "src/foundation/OrdinalOrders.v",
-   "claim": "алфавит) и **общая $d$-мерная лемма Диксона** (`dickson_general_d`, мономиальная делимость Гордана); детерминированность конечных деревьев игры; ординалы — порядок построения, `wf_ord_below`, `structural_transfinite_ind`, **нормальная форма Кантора до $\\varepsilon_0$, гидра Кирби–Париса и теорема Гудстейна** (`wf_lt_cnf`, `goodstein_sequence_terminates`, сверено",
+   "claim": "Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$** (`higman_dickson_hybrid_wqo`, `HigmanGeneralAlphabet`, 58 Qed); детерминированность конечных деревьев игры; ординалы — порядок построения, `wf_ord_below`, `structural_transfinite_ind`, **нормальная форма Кантора до $\\varepsilon_0$, гидра Кирби–Париса и теорема Гудстейна** (`wf_lt_cnf`, `goodstein_sequence_terminates`, сверено",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «wf_ord_lt, transfinite_ind» — прежнее отношение сравнивает только конечные обозначения (шаг 5). wf_ord_below — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «wf_ord_lt, transfinite_ind» — прежнее отношение сравнивает только конечные обозначения (шаг 5). wf_ord_below — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "structural_transfinite_ind",
    "file": "src/foundation/OrdinalOrders.v",
-   "claim": "и **общая $d$-мерная лемма Диксона** (`dickson_general_d`, мономиальная делимость Гордана); детерминированность конечных деревьев игры; ординалы — порядок построения, `wf_ord_below`, `structural_transfinite_ind`, **нормальная форма Кантора до $\\varepsilon_0$, гидра Кирби–Париса и теорема Гудстейна** (`wf_lt_cnf`, `goodstein_sequence_terminates`, сверено `Print",
+   "claim": "$\\Sigma^*\\times\\mathbb{N}^d$** (`higman_dickson_hybrid_wqo`, `HigmanGeneralAlphabet`, 58 Qed); детерминированность конечных деревьев игры; ординалы — порядок построения, `wf_ord_below`, `structural_transfinite_ind`, **нормальная форма Кантора до $\\varepsilon_0$, гидра Кирби–Париса и теорема Гудстейна** (`wf_lt_cnf`, `goodstein_sequence_terminates`, сверено `Print",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора). structural_transfinite_ind — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора). structural_transfinite_ind — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "level_strong_induction",
    "file": "src/foundation/TransfiniteInductionLevel.v",
    "claim": "уровневая индукция",
@@ -230,7 +221,7 @@
    "note": "level_strong_induction (TransfiniteInductionLevel.v:39), level_lt_wf (:32), no_universal_level (:72) — Closed. Реестр (RTransfiniteLevel = PZero) называет опорой no_universal_level — согласовано."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "P4_eliminates_ATR0",
    "file": "src/foundation/P4_Eliminates_ATR.v",
    "claim": "переинтерпретации P4 — выбор-правило, ATR, Бесконечность, импредикативность, $\\Pi^1_1$",
@@ -239,7 +230,7 @@
    "note": "Цена: все леммы P4_Eliminates_ATR.v (17), P4_Eliminates_Infinity.v (10), P4ProhibitsImpredicative.v (7), P4_Eliminates_AC.v (15), P4ProhibitsAC.v (12), P4CompletedInfinity.v (9), P4ProhibitionSynthesis.v (6) — Closed. В реестре ChoicePriceMap этой строки нет. Формулировки — предмет ведомостей глав X.4 и X.5."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "P4_eliminates_Infinity",
    "file": "src/foundation/P4_Eliminates_Infinity.v",
    "claim": "переинтерпретации P4 — выбор-правило, ATR, Бесконечность, импредикативность, $\\Pi^1_1$",
@@ -248,7 +239,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было `P4_Eliminates` — часть имён файлов, не объявление. P4_eliminates_Infinity — Closed under the global context."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "russell_requires_completed_totality",
    "file": "src/foundation/P4ProhibitsImpredicative.v",
    "claim": "переинтерпретации P4 — выбор-правило, ATR, Бесконечность, импредикативность, $\\Pi^1_1$",
@@ -257,7 +248,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было `Prohibits` — часть имён файлов, не объявление. russell_requires_completed_totality — Closed under the global context."
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "higman_synthesis",
    "file": "src/settheory/HigmanLemma.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно",
@@ -266,7 +257,7 @@
    "note": "Сверено 12.11 (закрывает непроверенную запись сверки). higman_synthesis (HigmanLemma.v:169) — Classical_Prop.classic; строка реестра RHigman = PL3 согласована с компилятором. classic входит только через пятый конъюнкт (dickson_pair); четыре остальных — Closed. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "higman_unit",
    "file": "src/settheory/HigmanLemma.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно",
@@ -275,7 +266,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): прежде «Хигман» стоял в ярусе classic. higman_unit, dickson_pair, higman_synthesis — Closed under the global context (лемма Диксона доказана конструктивно, шаг 7). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 63,
+   "line": 56,
    "theorem": "weak_determinacy",
    "file": "src/settheory/BorelDeterminacy.v",
    "claim": "| classic (L3) | `weak_determinacy`: у первого игрока выигрышная стратегия либо есть, либо её нет |",
@@ -284,7 +275,7 @@
    "note": "Цена верна: weak_determinacy (:154), zero_game_determined (:164), can_win_or_not (:272) — BorelDeterminacy.classic (местное объявление того же высказывания); строка реестра RFiniteDeterminacy = PL3 согласована. Формулировка — см. запись строки 35."
   },
   {
-   "line": 65,
+   "line": 58,
    "theorem": "Schroeder_Bernstein",
    "file": "src/SchroederBernstein_ERR.v",
    "claim": "Шрёдер–Бернштейн и антисимметрия мощностей в записи на двух аксиомах (`cardinal_antisym`)",
@@ -293,7 +284,7 @@
    "note": "SchroederBernstein_ERR.v:357: exists h : A -> B, инъективна и сюръективна (A, B — произвольные типы, f, g — инъекции) — Classical_Prop.classic и ToS_Axioms.L4_witness. Строка реестра RSchroederBernstein = PL3_L4 согласована."
   },
   {
-   "line": 65,
+   "line": 58,
    "theorem": "cardinal_antisym",
    "file": "src/settheory/CardinalityWithoutChoice.v",
    "claim": "Шрёдер–Бернштейн и антисимметрия мощностей в записи на двух аксиомах (`cardinal_antisym`)",
@@ -302,7 +293,7 @@
    "note": "CardinalityWithoutChoice.v:98: forall A B, injects A B -> injects B A -> bijects A B — Classical_Prop.classic и ToS_Axioms.L4_witness. Строка реестра RCardinalAntisym = PL3_L4 согласована."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "P4_eliminates_Pi11",
    "file": "src/foundation/P4_Eliminates_Pi11.v",
    "claim": "переинтерпретации P4 — выбор-правило, ATR, Бесконечность, импредикативность, $\\Pi^1_1$",
@@ -311,7 +302,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 6, слово автора). P4_eliminates_Pi11 : forall eval_program phi n, P4_forall_functions eval_program phi n <-> (forall f, (exists c, f = eval_program c) -> phi f n). Closed under the global context. С 13.11 eval_program — переменная раздела Section Codes (а не Parameter): все утверждения файла верны для любой таблицы Program -> nat -> nat; в выводе Print Assumptions её нет. Одна лемма файла, pi11_negation, стоит на classic."
   },
   {
-   "line": 67,
+   "line": 60,
    "theorem": null,
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "завершённый актуально-бесконечный *объект* — единственный P4-запрет: завершённый граф выбора и $\\mathcal{P}(\\mathbb{N})$ как Element (правило-ядро выбора у нас — L5)",
@@ -320,16 +311,16 @@
    "note": "В реестре ярус PBoundary несут RPowerSetObject, RFullKruskal, RBorelDeterminacy с пометкой «not constructed»; строки о графе выбора в реестре нет (вместо неё RFunctionalChoice = PL4 и RACOnNat = PZero). Запрет завершённого множества — отдельная теорема completed_inf_contradicts_P4 (Closed), при условии bridge. Правило выбора: ac_on_nat_free, AC_on_nat_as_rule — Closed."
   },
   {
-   "line": 66,
+   "line": 59,
    "theorem": null,
    "file": "src/settheory/KruskalFull.v",
-   "claim": "| **Горизонт (`PHorizon`)** | не построено: полная теорема Крускала; борелевская детерминированность; лемма Хигмана для алфавита из двух и более букв |",
+   "claim": "| **Горизонт (`PHorizon`)** | не построено: полная теорема Крускала; борелевская детерминированность",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): «не построено» вынесено из строки «Граница» в отдельный ярус PHorizon (строки реестра RFullKruskal, RBorelDeterminacy, RHigmanGeneralAlphabet)."
+   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): «не построено» вынесено из строки «Граница» в отдельный ярус PHorizon (строки реестра RFullKruskal, RBorelDeterminacy, RHigmanGeneralAlphabet). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
-   "line": 69,
+   "line": 62,
    "theorem": "surjects_injects_back",
    "file": "src/settheory/CardinalityWithoutChoice.v",
    "claim": "Главное наблюдение: содержательное ядро теории множеств — от счётности до Кантора–Бендиксона и wqo — живёт на ярусе «0 аксиом». Выбор из многих свидетелей входит только там, где L4 берётся в полную силу: в мосте от сюръекции к вложению, в дихотомии замкнутых совокупностей, в играх с бесконечным числом ходов.",
@@ -338,7 +329,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «живёт на ярусах 0 / L3 / L3 + L4, и ни один доказанный результат не требует полной аксиомы выбора». Три места: surjects_injects_back (L4_witness), process_continuum_hypothesis и zermelo_determinacy (classic + L4_witness). Ещё одно место яруса L4 — unit_interval_uncountable_general (в таблице названо). l4_statement_gives_functional_choice — Closed."
   },
   {
-   "line": 82,
+   "line": 75,
    "theorem": "price",
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "каждый результат несёт ярус (0 / L3 / L4 / L3${}+{}$L4), сверенный с компилятором; где входит выбор из многих свидетелей — названо.",
@@ -347,25 +338,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «и доказано, что доказанное не требует полной AC». Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект)."
   },
   {
-   "line": 90,
-   "theorem": null,
-   "file": "src/settheory/KruskalFull.v",
-   "claim": "*процессные формы* высоких теорем — полная теорема Крускала во всей общности и борелевская (Мартина) детерминированность (их откат — ниже)",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Статус «не построено» честен: kruskal_full_statement (KruskalFull.v:158) — определение без доказательства; борелевской детерминированности в формализации нет."
-  },
-  {
-   "line": 92,
-   "theorem": null,
-   "file": "src/settheory/CardinalityWithoutChoice.v",
-   "claim": "лемма Хигмана для алфавита из двух и более букв;",
-   "page_price": "не построено",
-   "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): на этом месте списка «не привлечено» прежде стоял «обратный мост сюръекция → инъекция (это сам выбор)» — он доказан ценой L4_witness (surjects_injects_back) и перенесён в таблицу цен. Лемма Хигмана для двух и более букв в формализации не доказана (строка реестра RHigmanGeneralAlphabet, PHorizon)."
-  },
-  {
-   "line": 95,
+   "line": 88,
    "theorem": "no_maximal_cardinality",
    "file": "src/settheory/CardinalityWithoutChoice.v",
    "claim": "его bool-предикатный слой $X\\not\\twoheadrightarrow(X\\to\\mathtt{bool})$ *доказан* в 10.3",
@@ -374,7 +347,7 @@
    "note": "CardinalityWithoutChoice.v:108: forall X : Type, ~ surjects X (X -> bool) — Closed."
   },
   {
-   "line": 99,
+   "line": 92,
    "theorem": "completed_inf_contradicts_P4",
    "file": "src/foundation/P4CompletedInfinity.v",
    "claim": "*Второй род — запрещено P4 (object-форма несовместима)*: завершённый граф выбора (`completed_inf_contradicts_P4`)",
@@ -383,7 +356,7 @@
    "note": "P4CompletedInfinity.v:64: CompletedInfSet S -> P4_stage_bounded actual -> bridge S actual -> False — Closed. Теорема общая (любое множество, содержащее все натуральные числа), о графе выбора — её частный случай completed_graph_contradicts_P4 (P4ProhibitsAC.v:108). Противоречие получено при условии bridge: все элементы актуальны на стадии 0."
   },
   {
-   "line": 101,
+   "line": 94,
    "theorem": "russell_requires_completed_totality",
    "file": "src/foundation/P4ProhibitsImpredicative.v",
    "claim": "импредикативная тотальность-в-себе (P1${}+{}$P4). Это не «пока не доказано», а *несовместимо* с конечной актуальностью.",
@@ -392,7 +365,7 @@
    "note": "закрыто 13.11 (Часть X, шаг 2): страница не менялась; теорема появилась. russell_collector_escapes, russell_needs_incomplete_range, russell_requires_completed_totality — Closed under the global context; запрет завершённой области — completed_inf_contradicts_P4, при условии bridge."
   },
   {
-   "line": 184,
+   "line": 177,
    "theorem": "tos_verdict",
    "file": "src/foundation/ZFCAxiomLedger.v",
    "claim": "[^6]: `foundation/ZFCAxiomLedger.v` (9 Qed, 0 аксиом): машинный реестр-вердикт девяти аксиом ZFC — `tos_verdict`, `eight_axioms_eliminated`, `only_powerset_is_role_limit`; `bitvectors_length` ($| 2^{[0,n)} | = 2^n$, конечный powerset — Element). Реестр — *синтез/классификация* (вердикты цитируют существующие 0-аксиомные файлы), не новая теорема. Машинно проверено.",
@@ -401,7 +374,7 @@
    "note": "Пересказ совпадает с таблицей tos_verdict (ZFCAxiomLedger.v:74), записанной рукой; глава называет это аудитом, сноска 6 — «синтез/классификация, не новая теорема». Леммы-якоря со ссылкой на файл есть у четырёх вердиктов из девяти (Infinity, Choice, Foundation, Separation); у Replacement и трёх «тривиальных» ссылки на доказанное нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 110,
+   "line": 103,
    "theorem": "bitvectors_length",
    "file": "src/foundation/ZFCAxiomLedger.v",
    "claim": "конечный степенной объект $2^n$ перечислим явно (Element, доказано)",
@@ -410,7 +383,7 @@
    "note": "ZFCAxiomLedger.v:119: forall n, length (bitvectors n) = 2 ^ n — Closed."
   },
   {
-   "line": 184,
+   "line": 177,
    "theorem": "only_powerset_is_role_limit",
    "file": "src/foundation/ZFCAxiomLedger.v",
    "claim": "[^6]: `foundation/ZFCAxiomLedger.v` (9 Qed, 0 аксиом): машинный реестр-вердикт девяти аксиом ZFC — `tos_verdict`, `eight_axioms_eliminated`, `only_powerset_is_role_limit`; `bitvectors_length` ($| 2^{[0,n)} | = 2^n$, конечный powerset — Element). Реестр — *синтез/классификация* (вердикты цитируют существующие 0-аксиомные файлы), не новая теорема. Машинно проверено.",
@@ -419,7 +392,7 @@
    "note": "ZFCAxiomLedger.v:132: forall a, tos_verdict a = RoleLimit <-> a = Powerset — свойство таблицы tos_verdict, доказано перебором девяти случаев; Closed. Сноска 6 называет реестр классификацией. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 115,
+   "line": 108,
    "theorem": "former_walls_are_artifacts",
    "file": "src/foundation/FormerWallsLedger.v",
    "claim": "при разборе оказывается ZFC-*упаковкой*, а не стеной: для степени содержание достигается *без* завершённого объекта, для Крускала и Бореля без него построены нижние ступени.",
@@ -428,7 +401,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «содержание достигается без завершённого объекта» для всех трёх. FormerWallsLedger.status: WPowersetObject — ReachedFreely; WMinimalBadSequence и WBorelTower — PartiallyReached. former_walls_are_artifacts — свойство таблицы; Closed under the global context."
   },
   {
-   "line": 117,
+   "line": 110,
    "theorem": "powerset_card",
    "file": "src/foundation/PowersetRoleType.v",
    "claim": "Степень есть роль-тип $\\mathbb{N}\\to\\mathtt{bool}$: на каждой конечной стадии ровно $2^n$ подмножеств, а её ядро «несчётность» — отсутствие перечислителя ролей (диагональ), 0-аксиомно",
@@ -437,7 +410,7 @@
    "note": "PowersetRoleType.v:34: forall l, length (powerset l) = 2 ^ length l — Closed."
   },
   {
-   "line": 117,
+   "line": 110,
    "theorem": "cantor_bool_seq",
    "file": "src/foundation/PowersetRoleType.v",
    "claim": "Степень есть роль-тип $\\mathbb{N}\\to\\mathtt{bool}$: на каждой конечной стадии ровно $2^n$ подмножеств, а её ядро «несчётность» — отсутствие перечислителя ролей (диагональ), 0-аксиомно",
@@ -446,7 +419,7 @@
    "note": "PowersetRoleType.v:45: forall f : nat -> (nat -> bool), exists g, forall n, g <> f n — Closed."
   },
   {
-   "line": 118,
+   "line": 111,
    "theorem": "finite_game_strategically_determined",
    "file": "src/foundation/FiniteGameDeterminacy.v",
    "claim": "конечная детерминированность — обратная индукция на дереве игры, тоже без башни",
@@ -455,7 +428,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась; слова теперь опираются на теорему, связывающую обратную индукцию с выигрышем. finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context. Прежняя finite_game_determined утверждала лишь, что булево значение равно true или false."
   },
   {
-   "line": 119,
+   "line": 112,
    "theorem": "only_completed_infinity_is_a_wall",
    "file": "src/foundation/FormerWallsLedger.v",
    "claim": "Остаётся ровно один подлинный запрет — завершённая актуальная бесконечность *как объект*; полный wqo и борелевская детерминированность — не стены, а *не привлечённые* процессные конструкции.[^7]",
@@ -464,7 +437,7 @@
    "note": "FormerWallsLedger.v:70: forall w, forbidden (status w) = true <-> w = WCompletedInfinity — свойство таблицы status, записанной рукой; Closed. Сноска 7 называет свод классификацией. В таблице полный Крускал и Борель имеют статус PartiallyReached (см. запись строки 177)."
   },
   {
-   "line": 123,
+   "line": 116,
    "theorem": null,
    "file": null,
    "claim": "(процессные формы полного Крускала и Мартина, линейность шкалы — открыто)",
@@ -473,7 +446,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): из перечня открытого убран «мост выбора» — он доказан (surjects_injects_back, L4_witness). Теоремы о линейности порядка вложений в формализации нет."
   },
   {
-   "line": 135,
+   "line": 128,
    "theorem": "Ord",
    "file": "src/foundation/Ordinal.v",
    "claim": "структурная рекурсия по `Ord`",
@@ -482,7 +455,7 @@
    "note": "Ordinal.v:20: Inductive Ord := OZero | OSucc | OLim (nat -> Ord)."
   },
   {
-   "line": 156,
+   "line": 149,
    "theorem": "l4_statement_gives_functional_choice",
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "Теория множеств перестроена без аксиомы выбора как постулата и без завершённой бесконечности",
@@ -491,7 +464,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «без аксиомы выбора». Аксиома выбора не объявлена; но из записи L4_witness выбор по семейству следует (l4_statement_gives_functional_choice, Closed), и три результата берут L4 в полную силу — они названы в таблице цен."
   },
   {
-   "line": 157,
+   "line": 150,
    "theorem": "Schroeder_Bernstein_definite",
    "file": "src/SchroederBernstein_ERR.v",
    "claim": "Содержательные теоремы выжили: Шрёдер–Бернштейн и общая теорема Кантора без выбора",
@@ -500,7 +473,7 @@
    "note": "закрыто 13.11 (Часть X, шаг 1): страница не менялась. Schroeder_Bernstein_definite (SchroederBernstein_ERR.v): заключение из двух посылок — исключённого третьего и извлечения единственного свидетеля; Closed under the global context. Schroeder_Bernstein, cardinal_antisym — те же теоремы на двух аксиомах: classic + L4_witness."
   },
   {
-   "line": 157,
+   "line": 150,
    "theorem": "no_maximal_bool_power",
    "file": "src/settheory/CantorTheoremGeneral.v",
    "claim": "Содержательные теоремы выжили: Шрёдер–Бернштейн и общая теорема Кантора без выбора",
@@ -509,7 +482,7 @@
    "note": "CantorTheoremGeneral.v:75: forall (X : Type) (f : X -> (X -> bool)), ~ surjective f — Closed. Теорема о предикатах со значениями в bool; глава оговаривает это в строках 86–87 и 164."
   },
   {
-   "line": 158,
+   "line": 151,
    "theorem": "Q_bijection",
    "file": "src/Countability_Q.v",
    "claim": "конструктивная счётность ℚ",
@@ -518,7 +491,7 @@
    "note": "Countability_Q.v:759: index_of_Q (enum_Q n) = n и enum_Q (index_of_Q q) == q — Closed."
   },
   {
-   "line": 158,
+   "line": 151,
    "theorem": "binary_processes_not_enumerable",
    "file": "src/ProcessDiagonal.v",
    "claim": "несчётность через диагональ и трисекцию",
@@ -527,7 +500,7 @@
    "note": "ProcessDiagonal.v:108: ~ exists f : nat -> BinProcess, forall p, exists n, bp_eq (f n) p — Closed; unit_interval_uncountable_trisect_v2 — Closed, при условии регулярности перечисления."
   },
   {
-   "line": 65,
+   "line": 58,
    "theorem": "process_continuum_hypothesis",
    "file": "src/ProcessContinuumHypothesis.v",
    "claim": "| classic ${}+{}$ L4 | Шрёдер–Бернштейн и антисимметрия мощностей в записи на двух аксиомах (`cardinal_antisym`); дихотомия структурно разделённых представлений замкнутых совокупностей (`process_continuum_hypothesis`, см. Главу IV.5); детерминированность игр конечной длины (`zermelo_determinacy`) |",
@@ -536,16 +509,16 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «дихотомия Кантора–Бендиксона» среди доказанного без выбора. process_continuum_hypothesis (ProcessContinuumHypothesis.v): Axioms: Classical_Prop.classic, ToS_Axioms.L4_witness. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 159,
+   "line": 152,
    "theorem": null,
    "file": null,
-   "claim": "wqo-результаты Хигмана и Крускала для конкретных семейств",
+   "claim": "структурно разделённых замкнутых совокупностей (ценой L3 и L4, Глава IV.5), общая лемма Хигмана над любым конечным алфавитом (вместе с гибридом Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$) и wqo-результаты Крускала для конкретных семейств, конечная",
    "page_price": "",
    "verdict": "ok",
-   "note": "Крускал — цепи, вилки, звёзды (kruskal_chains, kruskal_forks, depth1_wqo); Хигман — один алфавит, однобуквенный (higman_unit). См. запись строки 29."
+   "note": "Крускал — цепи, вилки, звёзды (kruskal_chains, kruskal_forks, depth1_wqo); Хигман — один алфавит, однобуквенный (higman_unit). См. запись строки 29. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 159,
+   "line": 152,
    "theorem": "finite_game_strategically_determined",
    "file": "src/foundation/FiniteGameDeterminacy.v",
    "claim": "для конкретных семейств, конечная детерминированность.",
@@ -554,7 +527,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась. finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness."
   },
   {
-   "line": 160,
+   "line": 153,
    "theorem": null,
    "file": null,
    "claim": "Сильные аксиомы — выбор, бесконечность, импредикативность, ATR$_0$, $\\Pi^1_1$ — получили единый двухуровневый разбор",
@@ -563,7 +536,7 @@
    "note": "Итоговая фраза о главах X.4 и X.5; формулировки сверяются в их ведомостях."
   },
   {
-   "line": 171,
+   "line": 164,
    "theorem": "Schroeder_Bernstein_definite",
    "file": "src/SchroederBernstein_ERR.v",
    "claim": "Доказуемое без выбора простирается до Шрёдера–Бернштейна, bool-варианта теоремы Кантора ($X\\not\\twoheadrightarrow(X\\to\\mathtt{bool})$), Кантора–Бендиксона и wqo",
@@ -572,7 +545,7 @@
    "note": "закрыто 13.11 (Часть X, шаги 1 и 7): страница не менялась. Schroeder_Bernstein_definite (SchroederBernstein_ERR.v): заключение из двух посылок — исключённого третьего и извлечения единственного свидетеля; Closed under the global context. Schroeder_Bernstein, cardinal_antisym — те же теоремы на двух аксиомах: classic + L4_witness. Кантор, Кантор — Бендиксон (производная, ядро при стабилизации), wqo — Closed under the global context."
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "is_wqo",
    "file": "src/settheory/HigmanLemma.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно",
@@ -581,7 +554,7 @@
    "note": "HigmanLemma.v:27: forall f : nat -> A, exists i j, i < j /\\ le (f i) (f j). Транзитивность и рефлексивность отношения в определение не входят. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "wqo_nat_le",
    "file": "src/settheory/HigmanLemma.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно",
@@ -590,7 +563,7 @@
    "note": "HigmanLemma.v:59: is_wqo Nat.le — Closed. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "dickson_pair",
    "file": "src/settheory/HigmanLemma.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно",
@@ -599,7 +572,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора). dickson_pair доказана конструктивно (dickson_pair_constructive); higman_synthesis, wqo_nat_pair — Closed under the global context. Прежний классический путь (right_min, tail_min_exists, right_min_unbounded) снят по слову автора (вариант А); в файле 16 Qed и ни одного допущения. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "higman_unit",
    "file": "src/settheory/HigmanLemma.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно",
@@ -608,7 +581,7 @@
    "note": "HigmanLemma.v:158: is_wqo (list_le (fun _ _ : unit => True)) — Closed. Списки над однобуквенным алфавитом. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "higman_synthesis",
    "file": "src/settheory/HigmanLemma.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно",
@@ -617,7 +590,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора). dickson_pair доказана конструктивно (dickson_pair_constructive); higman_synthesis, wqo_nat_pair — Closed under the global context. Прежний классический путь (right_min, tail_min_exists, right_min_unbounded) снят по слову автора (вариант А); в файле 16 Qed и ни одного допущения. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 180,
+   "line": 173,
    "theorem": "kruskal_chains",
    "file": "src/settheory/KruskalTree.v",
    "claim": "`KruskalTree.v`: `kruskal_chains`, `kruskal_forks` — любая последовательность цепей, любая последовательность вилок; `KruskalFull.v`: `depth1_wqo` (звёзды), `depth_le1_wqo` (деревья глубины $\\le 1$, листья и звёзды вперемешку).",
@@ -626,7 +599,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было имя chain_wqo — лемма об одной фиксированной последовательности. kruskal_chains : is_wqo (fun m n => tree_embed (chain m) (chain n)) — любая последовательность цепей. Closed under the global context."
   },
   {
-   "line": 180,
+   "line": 173,
    "theorem": "kruskal_forks",
    "file": "src/settheory/KruskalTree.v",
    "claim": "`KruskalTree.v`: `kruskal_chains`, `kruskal_forks` — любая последовательность цепей, любая последовательность вилок; `KruskalFull.v`: `depth1_wqo` (звёзды), `depth_le1_wqo` (деревья глубины $\\le 1$, листья и звёзды вперемешку).",
@@ -635,7 +608,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было имя fork_wqo — лемма об одной фиксированной последовательности. kruskal_forks — любая последовательность вилок. Closed under the global context."
   },
   {
-   "line": 180,
+   "line": 173,
    "theorem": "depth_le1_wqo",
    "file": "src/settheory/KruskalFull.v",
    "claim": "`KruskalTree.v`: `kruskal_chains`, `kruskal_forks` — любая последовательность цепей, любая последовательность вилок; `KruskalFull.v`: `depth1_wqo` (звёзды), `depth_le1_wqo` (деревья глубины $\\le 1$, листья и звёзды вперемешку).",
@@ -644,7 +617,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было имя growing_wqo — лемма, возвращающая свою посылку. depth_le1_wqo : (forall k, depth_le1 (f k)) -> exists i j, i < j /\\ tree_embed (f i) (f j) — любая последовательность деревьев глубины <= 1. Closed under the global context."
   },
   {
-   "line": 180,
+   "line": 173,
    "theorem": "depth1_wqo",
    "file": "src/settheory/KruskalFull.v",
    "claim": "`KruskalTree.v`: `kruskal_chains`, `kruskal_forks` — любая последовательность цепей, любая последовательность вилок; `KruskalFull.v`: `depth1_wqo` (звёзды), `depth_le1_wqo` (деревья глубины $\\le 1$, листья и звёзды вперемешку).",
@@ -653,7 +626,7 @@
    "note": "KruskalFull.v:129: для любой последовательности звёзд FNode (repeat FLeaf m) есть пара i < j с вложением; сводится к wqo_nat_le — Closed."
   },
   {
-   "line": 180,
+   "line": 173,
    "theorem": null,
    "file": "src/settheory/KruskalFull.v",
    "claim": "19 и 12 Qed, 0 аксиом.",
@@ -662,7 +635,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было «15 Qed»; в KruskalTree.v 19 Qed, в KruskalFull.v 12."
   },
   {
-   "line": 181,
+   "line": 174,
    "theorem": "CB_deriv",
    "file": "src/settheory/CantorBendixsonFull.v",
    "claim": "`CantorBendixsonFull.v`: `CB_deriv` (точки накопления), `CB_iter`, `CB_omega` ($\\omega$-предел).",
@@ -671,7 +644,7 @@
    "note": "CantorBendixsonFull.v:37: CB_deriv S x := is_accumulation S x — оставляет точки накопления. С «удалением изолированных точек» это совпадает при исключённом третьем; в файле доказана несовместимость двух свойств (isolated_not_accumulation, :122)."
   },
   {
-   "line": 181,
+   "line": 174,
    "theorem": "CB_omega",
    "file": "src/settheory/CantorBendixsonFull.v",
    "claim": "`CantorBendixsonFull.v`: `CB_deriv` (точки накопления), `CB_iter`, `CB_omega` ($\\omega$-предел).",
@@ -680,7 +653,7 @@
    "note": "CantorBendixsonFull.v:48: CB_omega S x := forall n, CB_iter S n x — пересечение конечных итераций."
   },
   {
-   "line": 181,
+   "line": 174,
    "theorem": "perfect_kernel_in_omega",
    "file": "src/settheory/CantorBendixsonFull.v",
    "claim": "Всякое совершенное подмножество лежит в $\\omega$-пределе (`perfect_kernel_in_omega`); при стабилизации на конечном шаге этот шаг совершенен и совпадает с $\\omega$-пределом (`stable_stage_is_perfect_kernel`);",
@@ -689,7 +662,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было «совершенное-или-пустое ядро» — такой теоремы в файле не было. Closed under the global context."
   },
   {
-   "line": 181,
+   "line": 174,
    "theorem": "finite_set_scattered",
    "file": "src/settheory/CantorBendixsonFull.v",
    "claim": "всякое конечное множество рассеяно (`finite_set_scattered`).",
@@ -698,7 +671,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): прежде доказано было для одного множества {0, 1, 2} (S_finite_scattered). finite_set_scattered : forall l : list Q, is_scattered (in_list l). Closed under the global context."
   },
   {
-   "line": 181,
+   "line": 174,
    "theorem": null,
    "file": "src/settheory/CantorBendixsonFull.v",
    "claim": "35 Qed, 0 аксиом.",
@@ -707,7 +680,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было 20; в CantorBendixsonFull.v 35 Qed."
   },
   {
-   "line": 182,
+   "line": 175,
    "theorem": "weak_determinacy",
    "file": "src/settheory/BorelDeterminacy.v",
    "claim": "`BorelDeterminacy.v`: `weak_determinacy` — исключённое третье для «у первого игрока есть стратегия», и частные случаи (`zero_game_determined`);",
@@ -716,7 +689,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): weak_determinacy : forall W K, determined_weak W K — вид «P или не P»; Axioms: BorelDeterminacy.classic. Страница это теперь говорит."
   },
   {
-   "line": 182,
+   "line": 175,
    "theorem": "zero_game_determined",
    "file": "src/settheory/BorelDeterminacy.v",
    "claim": "`BorelDeterminacy.v`: `weak_determinacy` — исключённое третье для «у первого игрока есть стратегия», и частные случаи (`zero_game_determined`);",
@@ -725,7 +698,7 @@
    "note": "BorelDeterminacy.v:164: forall W, determined W 0 — игра без ходов; BorelDeterminacy.classic."
   },
   {
-   "line": 182,
+   "line": 175,
    "theorem": "classic",
    "claim": "19 Qed, 1 аксиома (`classic`).",
    "page_price": "1 аксиома (classic)",
@@ -734,7 +707,7 @@
    "external": true
   },
   {
-   "line": 182,
+   "line": 175,
    "theorem": "zermelo_determinacy",
    "file": "src/settheory/ZermeloDeterminacy.v",
    "claim": "NB: вопреки имени файла `BorelDeterminacy.v`, борелевская (Мартина) детерминированность здесь не доказана.",
@@ -743,7 +716,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора). zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness."
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "AxiomPrice",
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "`AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`)",
@@ -752,25 +725,25 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было четыре конструктора из пяти. Inductive AxiomPrice := PZero | PL3 | PL4 | PL3_L4 | PHorizon | PBoundary (ChoicePriceMap.v, после шага 8)."
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "price",
    "file": "src/settheory/ChoicePriceMap.v",
-   "claim": "функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности пять: три непостроенные и две запрещённые.",
+   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullKruskal`, `RBorelDeterminacy`) и две запрещённые; строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
    "page_price": "",
    "verdict": "ok",
-   "note": "ChoicePriceMap.v:110: функция на 18 именах. Построчная сверка с компилятором: 13 строк с названной опорной теоремой согласованы; у RFiniteChoice опорная теорема не названа; у RFunctionalChoice = PL4 названная лемма l4_statement_gives_functional_choice — Closed (L4 взят посылкой). Таблица сверки — в заметках."
+   "note": "ChoicePriceMap.v:110: функция на 18 именах. Построчная сверка с компилятором: 13 строк с названной опорной теоремой согласованы; у RFiniteChoice опорная теорема не названа; у RFunctionalChoice = PL4 названная лемма l4_statement_gives_functional_choice — Closed (L4 взят посылкой). Таблица сверки — в заметках. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "proven_results_below_boundary",
    "file": "src/settheory/ChoicePriceMap.v",
-   "claim": "функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности пять: три непостроенные и две запрещённые.",
+   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullKruskal`, `RBorelDeterminacy`) и две запрещённые; строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context."
+   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": null,
    "file": "src/settheory/ChoicePriceMap.v",
    "claim": "Это аудит-слой: таблица записана рукой и сверена с `Print Assumptions` построчно; свойство таблицы — не теорема о результатах.",
@@ -779,7 +752,7 @@
    "note": "Статус назван честно. Сверх таблицы файл содержит три доказанных леммы о силе L4 (l4_statement_gives_functional_choice, l3_l4_statements_give_epsilon, ac_on_nat_free — Closed), которых страница не упоминает."
   },
   {
-   "line": 184,
+   "line": 177,
    "theorem": "eight_axioms_eliminated",
    "file": "src/foundation/ZFCAxiomLedger.v",
    "claim": "`foundation/ZFCAxiomLedger.v` (9 Qed, 0 аксиом): машинный реестр-вердикт девяти аксиом ZFC — `tos_verdict`, `eight_axioms_eliminated`, `only_powerset_is_role_limit`",
@@ -788,7 +761,7 @@
    "note": "Счёт верен: 9 Qed (в шапке файла — 10), все 9 лемм — Closed. eight_axioms_eliminated (:141): forall a, a <> Powerset -> tos_verdict a <> RoleLimit — свойство таблицы; страница называет файл реестром."
   },
   {
-   "line": 184,
+   "line": 177,
    "theorem": null,
    "file": "src/foundation/ZFCAxiomLedger.v",
    "claim": "Реестр — *синтез/классификация* (вердикты цитируют существующие 0-аксиомные файлы), не новая теорема.",
@@ -797,7 +770,7 @@
    "note": "Статус назван честно. Файлы, названные у вердиктов-якорей (P4_Eliminates_Infinity.v, P4_Eliminates_AC.v, P4ProhibitsImpredicative.v, P1_no_self_membership в TheoryOfSystems_Core_ERR.v), — Closed. В перечне «образующих» шапки есть P4_Eliminates_Pi11.v с Parameter eval_program; вердикт Replacement файла не называет."
   },
   {
-   "line": 185,
+   "line": 178,
    "theorem": null,
    "file": "src/foundation/PowersetRoleType.v",
    "claim": "Откат закреплён машинно (0 аксиом каждый)",
@@ -806,7 +779,7 @@
    "note": "Цена верна: все леммы PowersetRoleType.v (3), FiniteGameDeterminacy.v (2), FiniteWqoPigeonhole.v (1), FormerWallsLedger.v (4) — Closed."
   },
   {
-   "line": 185,
+   "line": 178,
    "theorem": "finite_game_strategically_determined",
    "file": "src/foundation/FiniteGameDeterminacy.v",
    "claim": "`foundation/FiniteGameDeterminacy.v` (`finite_game_strategically_determined`: каждая позиция конечного дерева выиграна ровно одной стороной, и обратная индукция `mover_wins` вычисляет, какой)",
@@ -815,7 +788,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 7, слово автора). finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context."
   },
   {
-   "line": 185,
+   "line": 178,
    "theorem": null,
    "file": "src/foundation/FiniteWqoPigeonhole.v",
    "claim": "`foundation/FiniteWqoPigeonhole.v` (конечное голубятное ядро wqo)",
@@ -824,7 +797,7 @@
    "note": "FiniteWqoPigeonhole.v:24, bool_pigeonhole3: forall a b c : bool, a = b \\/ b = c \\/ a = c — Closed. Единственная лемма файла; об упорядочениях и последовательностях она не говорит."
   },
   {
-   "line": 185,
+   "line": 178,
    "theorem": "former_walls_are_artifacts",
    "file": "src/foundation/FormerWallsLedger.v",
    "claim": "Свод-вердикт — `foundation/FormerWallsLedger.v` (`former_walls_are_artifacts`, `only_completed_infinity_is_a_wall`)",
@@ -833,7 +806,7 @@
    "note": "FormerWallsLedger.v:106 — конъюнкция двух свойств таблиц, записанных рукой; zfc_posits_completed_object (:87) не зависит от аргумента. Страница называет свод классификацией."
   },
   {
-   "line": 185,
+   "line": 178,
    "theorem": null,
    "file": "src/foundation/FormerWallsLedger.v",
    "claim": "ровно завершённая бесконечность запрещена, три «стены» откатываются: степень — полностью (`ReachedFreely`), Крускал и Борель — частично (`PartiallyReached`)",
@@ -842,7 +815,7 @@
    "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «(ReachedFreely / NotYetBuilt)» — статус NotYetBuilt в таблице никому не присвоен; у двух стен стоит PartiallyReached."
   },
   {
-   "line": 182,
+   "line": 175,
    "page_price": "classic и L4_witness",
    "verdict": "ok",
    "note": "Новый файл шага 7. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness.",
@@ -851,7 +824,7 @@
    "claim": "`ZermeloDeterminacy.v`: `zermelo_determinacy` — при любом условии выигрыша и любом числе раундов стратегия есть у одного из игроков; цена — `classic` и `L4_witness` (ходов бесконечно много, стратегию приходится извлекать)."
   },
   {
-   "line": 182,
+   "line": 175,
    "page_price": "без допущений",
    "verdict": "ok",
    "note": "finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context.",
@@ -860,7 +833,7 @@
    "claim": "Для конечных деревьев игры — без допущений: `finite_game_strategically_determined` (`foundation/FiniteGameDeterminacy.v`)."
   },
   {
-   "line": 43,
+   "line": 39,
    "page_price": "L3 и L4 в полную силу",
    "verdict": "ok",
    "note": "zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context.",
@@ -869,7 +842,7 @@
    "claim": "Одна оговорка: детерминированность игр с бесконечным числом ходов на каждом шаге требует извлечь стратегию и потому стоит на L3 и L4, взятом в полную силу; для конечных деревьев игры она доказана без допущений."
   },
   {
-   "line": 179,
+   "line": 172,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "wqo_nat_pair : is_wqo (fun p q : nat * nat => fst p <= fst q /\\ snd p <= snd q). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
@@ -878,7 +851,7 @@
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивные бары `Bar (Good R) []`, замкнутость относительно"
   },
   {
-   "line": 181,
+   "line": 174,
    "page_price": "",
    "verdict": "ok",
    "note": "Fixpoint CB_ord — итерация производной вдоль Ord (шаг 6). Что ω-предел в общем случае не совершенен — известный факт (множество ранга ω + 1); примера в формализации нет, теорема об этом не доказана.",
@@ -887,7 +860,7 @@
    "claim": "В общем случае $\\omega$-предел совершенным ядром не является: ядро достигается продолжением итерации вдоль нотаций (`CB_ord`)."
   },
   {
-   "line": 62,
+   "line": 55,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Schroeder_Bernstein_definite (SchroederBernstein_ERR.v): заключение из двух посылок — исключённого третьего и извлечения единственного свидетеля; Closed under the global context. Schroeder_Bernstein, cardinal_antisym — те же теоремы на двух аксиомах: classic + L4_witness.",
@@ -896,7 +869,7 @@
    "claim": "Шрёдер–Бернштейн из исключённого третьего и единственного свидетеля, взятых посылками (`Schroeder_Bernstein_definite`)"
   },
   {
-   "line": 50,
+   "line": 45,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "finite_game_strategically_determined — Closed under the global context (шаг 7).",
@@ -905,7 +878,7 @@
    "claim": "детерминированность конечных деревьев игры"
   },
   {
-   "line": 64,
+   "line": 57,
    "page_price": "L4",
    "verdict": "ok",
    "note": "surjects_injects_back — Axioms: ToS_Axioms.L4_witness (шаг 1).",
@@ -914,7 +887,7 @@
    "claim": "| L4 | мост «сюръекция → вложение» (`surjects_injects_back`);"
   },
   {
-   "line": 64,
+   "line": 57,
    "page_price": "L4",
    "verdict": "ok",
    "note": "unit_interval_uncountable_general — Axioms: ToS_Axioms.L4_witness (шаг 3). С исключённым третьим и единственным свидетелем (посылками) — unit_interval_uncountable_general_definite, Closed.",
@@ -923,7 +896,7 @@
    "claim": "несчётность $[0,1]$ для произвольных сходящихся процессов без исключённого третьего"
   },
   {
-   "line": 65,
+   "line": 58,
    "page_price": "classic + L4",
    "verdict": "ok",
    "note": "process_continuum_hypothesis — Axioms: Classical_Prop.classic, ToS_Axioms.L4_witness. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
@@ -932,7 +905,7 @@
    "claim": "| classic ${}+{}$ L4 | Шрёдер–Бернштейн и антисимметрия мощностей в записи на двух аксиомах (`cardinal_antisym`); дихотомия структурно разделённых представлений замкнутых совокупностей (`process_continuum_hypothesis`, см. Главу IV.5); детерминированность игр конечной длины (`zermelo_determinacy`) |"
   },
   {
-   "line": 65,
+   "line": 58,
    "page_price": "classic + L4",
    "verdict": "ok",
    "note": "zermelo_determinacy — Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness (шаг 7).",
@@ -941,7 +914,7 @@
    "claim": "детерминированность игр конечной длины (`zermelo_determinacy`)"
   },
   {
-   "line": 72,
+   "line": 65,
    "page_price": "0 аксиом (L4 — посылкой)",
    "verdict": "ok",
    "note": "l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context.",
@@ -950,7 +923,7 @@
    "claim": "Из самой записи L4 выбор по семейству следует (`l4_statement_gives_functional_choice`); карта это называет."
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "bar_good_prod_nat",
    "file": "src/settheory/DicksonGeneral.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивн",
@@ -959,16 +932,16 @@
    "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 32,
+   "line": 29,
    "theorem": "dickson_general_d",
    "file": "src/settheory/DicksonGeneral.v",
-   "claim": "Диксона для пар и **общая $d$-мерная лемма Диксона** для всех размерностей $d\\in\\mathbb{N}$ вместе с мономиальной делимостью Гордана (`dickson_general_d`, `gordan_no_infinite_monomial_antichain` — 0 аксиом, через конструктивные индуктивные бары без леммы Рамсея и без минимально-плохих последовательностей).[^1]",
+   "claim": "антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `gordan_no_infinite_monomial_antichain`) и **гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 179,
+   "line": 172,
    "theorem": "dickson_list_d",
    "file": "src/settheory/DicksonGeneral.v",
    "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для всех $d\\in\\mathbb{N}$ — `settheory/DicksonGeneral.v`: индуктивн",
@@ -977,16 +950,16 @@
    "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 32,
+   "line": 29,
    "theorem": "gordan_no_infinite_monomial_antichain",
    "file": "src/settheory/DicksonGeneral.v",
-   "claim": "Диксона для пар и **общая $d$-мерная лемма Диксона** для всех размерностей $d\\in\\mathbb{N}$ вместе с мономиальной делимостью Гордана (`dickson_general_d`, `gordan_no_infinite_monomial_antichain` — 0 аксиом, через конструктивные индуктивные бары без леммы Рамсея и без минимально-плохих последовательностей).[^1]",
+   "claim": "подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `gordan_no_infinite_monomial_antichain`) и **гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и $d$-счётчиковых сетей",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "measure_fan_iff_coded_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
    "claim": "Связка с теорией меры Части VI развёрнута в `process/ProcessMeasureWeakKonig.v` (100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, теорема Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и безвыборный вывод `WKL` и",
@@ -995,7 +968,7 @@
    "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "em_wwkl_iff_coded_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
    "claim": "VI развёрнута в `process/ProcessMeasureWeakKonig.v` (100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, теорема Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и безвыборный вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок",
@@ -1004,7 +977,7 @@
    "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "em_bin_rep_wwkl_iff_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
    "claim": "(100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, теорема Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и безвыборный вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`,",
@@ -1013,7 +986,7 @@
    "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "dd_implies_uc_bool",
    "file": "src/process/ProcessMeasureWeakKonig.v",
    "claim": "вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
@@ -1022,7 +995,7 @@
    "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "em_uc_bool_proves_wkl",
    "file": "src/process/ProcessMeasureWeakKonig.v",
    "claim": "/ `em_bin_rep_wwkl_iff_segment_not_null` и безвыборный вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
@@ -1031,7 +1004,7 @@
    "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 183,
+   "line": 176,
    "theorem": "em_uc_bool_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
    "claim": "и безвыборный вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
@@ -1040,7 +1013,7 @@
    "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "goodstein_sequence_terminates",
    "file": "src/foundation/CantorNormalForm.v",
    "claim": "| 0 аксиом | счётность ℚ (Калкин–Уилф); диагональ (`diagonal_differs`); несчётность $[0,1]$ при заданной скорости сходимости (трисекция); общий Кантор $X\\not\\twoheadrightarrow(X\\to\\mathtt{bool})$; Шрёдер–Бернштейн из исключённого третьего и единственного свиде",
@@ -1049,13 +1022,184 @@
    "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/CantorNormalForm.v:712: Theorem goodstein_sequence_terminates : forall (b0 n0 : nat), (2 <= b0)%nat -> exists K : nat, goodstein_seq b0 n0 K = 0%nat."
   },
   {
-   "line": 62,
+   "line": 55,
    "theorem": "wf_lt_cnf",
    "file": "src/foundation/CantorNormalForm.v",
    "claim": "| 0 аксиом | счётность ℚ (Калкин–Уилф); диагональ (`diagonal_differs`); несчётность $[0,1]$ при заданной скорости сходимости (трисекция); общий Кантор $X\\not\\twoheadrightarrow(X\\to\\mathtt{bool})$; Шрёдер–Бернштейн из исключённого третьего и единственного свиде",
    "page_price": "",
    "verdict": "ok",
    "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/CantorNormalForm.v:212: Theorem wf_lt_cnf : well_founded lt_cnf."
+  },
+  {
+   "line": 172,
+   "theorem": "bar_good_sum",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "лемма Хигмана для любого конечного алфавита произвольного размера $k\\ge 0$ — `settheory/HigmanGeneralAlphabet.v` (58 Qed, **0 аксиом**): алгебра `Bar`-квазипорядков (`bar_good_sum`, `bar_good_option`, `bar_good_finite_eq`), мульти-слотовая доступность `MultiBar` и отношение отщепления Кокана–Фридлендера `T_strip`, трёхслойная индукция",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 172,
+   "theorem": "bar_good_finite_eq",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "алфавита произвольного размера $k\\ge 0$ — `settheory/HigmanGeneralAlphabet.v` (58 Qed, **0 аксиом**): алгебра `Bar`-квазипорядков (`bar_good_sum`, `bar_good_option`, `bar_good_finite_eq`), мульти-слотовая доступность `MultiBar` и отношение отщепления Кокана–Фридлендера `T_strip`, трёхслойная индукция `partial_active_bar` $\\Rightarrow$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 172,
+   "theorem": "bar_good_higman_finite",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "мульти-слотовая доступность `MultiBar` и отношение отщепления Кокана–Фридлендера `T_strip`, трёхслойная индукция `partial_active_bar` $\\Rightarrow$ `bar_good_higman_finite` / `higman_general_alphabet` / `higman_finite_refl_wqo`, канонические конечные алфавиты `higman_bool_eq` и `higman_fin_k` ($\\forall k:\\mathtt{nat}$), слова с",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 29,
+   "theorem": "higman_general_alphabet",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "Хигмана*: списки над **любым конечным алфавитом произвольного размера $k\\ge 0$** образуют хорошо-квазиупорядочение (wqo) относительно разреженного вложения подслов (`higman_general_alphabet`, `higman_fin_k`, `higman_bool_eq` — **0 аксиом**, через трёхслойную конструктивную индукцию по пропущенным буквам, мульти-слотовой доступности `MultiBar` и",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 172,
+   "theorem": "higman_finite_refl_wqo",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "и отношение отщепления Кокана–Фридлендера `T_strip`, трёхслойная индукция `partial_active_bar` $\\Rightarrow$ `bar_good_higman_finite` / `higman_general_alphabet` / `higman_finite_refl_wqo`, канонические конечные алфавиты `higman_bool_eq` и `higman_fin_k` ($\\forall k:\\mathtt{nat}$), слова с ограниченными буквами `higman_bounded_nat_words`, теорема",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 29,
+   "theorem": "higman_bool_eq",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "произвольного размера $k\\ge 0$** образуют хорошо-квазиупорядочение (wqo) относительно разреженного вложения подслов (`higman_general_alphabet`, `higman_fin_k`, `higman_bool_eq` — **0 аксиом**, через трёхслойную конструктивную индукцию по пропущенным буквам, мульти-слотовой доступности `MultiBar` и отщеплению головной буквы `T_strip`, без",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 29,
+   "theorem": "higman_fin_k",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "конечным алфавитом произвольного размера $k\\ge 0$** образуют хорошо-квазиупорядочение (wqo) относительно разреженного вложения подслов (`higman_general_alphabet`, `higman_fin_k`, `higman_bool_eq` — **0 аксиом**, через трёхслойную конструктивную индукцию по пропущенным буквам, мульти-слотовой доступности `MultiBar` и отщеплению головной буквы",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 172,
+   "theorem": "higman_bounded_nat_words",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "/ `higman_finite_refl_wqo`, канонические конечные алфавиты `higman_bool_eq` и `higman_fin_k` ($\\forall k:\\mathtt{nat}$), слова с ограниченными буквами `higman_bounded_nat_words`, теорема Хейнса `haines_no_infinite_antichain` / `upward_closure_redundant_step`, двухканальный словесный wqo `higman_two_channel_wqo` и безрамсеевский гибрид",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 29,
+   "theorem": "haines_no_infinite_antichain",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "головной буквы `T_strip`, без минимально-плохих последовательностей Нэша-Уильямса); вместе с нею доказаны теорема Хейнса об отсутствии бесконечных антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 172,
+   "theorem": "upward_closure_redundant_step",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "`higman_bool_eq` и `higman_fin_k` ($\\forall k:\\mathtt{nat}$), слова с ограниченными буквами `higman_bounded_nat_words`, теорема Хейнса `haines_no_infinite_antichain` / `upward_closure_redundant_step`, двухканальный словесный wqo `higman_two_channel_wqo` и безрамсеевский гибрид Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$ (`bar_good_higman_dickson`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 29,
+   "theorem": "higman_two_channel_wqo",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "Нэша-Уильямса); вместе с нею доказаны теорема Хейнса об отсутствии бесконечных антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `gordan_no_infinite_monomial_antichain`) и **гибридная теорема",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 172,
+   "theorem": "bar_good_higman_dickson",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "/ `upward_closure_redundant_step`, двухканальный словесный wqo `higman_two_channel_wqo` и безрамсеевский гибрид Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$ (`bar_good_higman_dickson`, `higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors`, `higman_two_channel_dickson_wqo`, свод `higman_horizon_resolved`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 29,
+   "theorem": "higman_dickson_hybrid_wqo",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "и **гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и $d$-счётчиковых сетей (`higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors` — 0 аксиом, без леммы Рамсея).[^1]",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 29,
+   "theorem": "higman_dickson_words_and_vectors",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "**гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и $d$-счётчиковых сетей (`higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors` — 0 аксиом, без леммы Рамсея).[^1]",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 172,
+   "theorem": "higman_two_channel_dickson_wqo",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "и безрамсеевский гибрид Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$ (`bar_good_higman_dickson`, `higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors`, `higman_two_channel_dickson_wqo`, свод `higman_horizon_resolved`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 172,
+   "theorem": "higman_horizon_resolved",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "$\\Sigma^*\\times\\mathbb{N}^d$ (`bar_good_higman_dickson`, `higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors`, `higman_two_channel_dickson_wqo`, свод `higman_horizon_resolved`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 176,
+   "theorem": "higman_general_alphabet_costs_nothing",
+   "file": "src/settheory/ChoicePriceMap.v",
+   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). settheory/ChoicePriceMap.v:217: Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero."
+  },
+  {
+   "line": 172,
+   "theorem": "bar_good_option",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для все",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. settheory/HigmanGeneralAlphabet.v:206: Theorem bar_good_option : forall {A : Type} (R : A -> A -> Prop), Bar (Good R) [] -> Bar (Good (option_le R)) []."
+  },
+  {
+   "line": 172,
+   "theorem": "partial_active_bar",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для все",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. settheory/HigmanGeneralAlphabet.v:573: Lemma partial_active_bar : forall (m : nat) (missing active : list A), (length missing <= m)%nat -> (forall a : A, In a active \\/ In a missing) -> forall (slots : list (list (list A))) (ws : list (list A)), Forall (Bar GoodW) slots -> Forall2 (fun a zs => T_st"
   }
  ]
 }
