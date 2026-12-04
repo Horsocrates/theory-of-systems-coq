@@ -652,10 +652,10 @@
    "line": 413,
    "theorem": "finite_levels_imply_P4",
    "file": "src/foundation/CausalHistoryP4.v",
-   "claim": "актам (`SL1_distinct_acts_distinct_elements`). В `foundation/CausalHistoryP4.v` тот же итог получен поуровнево — при условии, что на каждом уровне актов конечное число (`finite_levels_imply_P4`); для систем, все уровни которых завершаются, это условие само выводится из ряда (`finite_levels_follow_from_sequential_order`). Посылкой вывода остаётся одно:",
+   "claim": "считаются по актам (`SL1_distinct_acts_distinct_elements`). В `foundation/CausalHistoryP4.v` тот же итог получен поуровнево — при условии, что на каждом уровне актов конечное число (`finite_levels_imply_P4`); для систем, все уровни которых завершаются, это условие само выводится из ряда (`finite_levels_follow_from_sequential_order`). В этой записи места ряда взяты",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 413,
@@ -746,6 +746,60 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:201: Lemma SL1_distinct_acts_distinct_elements : forall (C : SequentialActSystem) (sample : list (SAct C)), NoDup sample -> NoDup (map (sact_id C) sample) /\\ length (map (sact_id C) sample) = length sample."
+  },
+  {
+   "line": 413,
+   "theorem": "finitely_many_acts_by_every_place",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:221: Theorem finitely_many_acts_by_every_place : forall (R : DistinctionRow) (A : Type) (h : Place R -> option A) (p : Place R), exists l : list A, forall a : A, performed_by_place R A h p a <-> In a l."
+  },
+  {
+   "line": 413,
+   "theorem": "P4_at_every_place",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:337: Theorem P4_at_every_place : forall (W : RowActSystem) (p : Place (rrow W)), exists bound : nat, forall n : nat, rid_actual_at W p n -> n <= bound."
+  },
+  {
+   "line": 413,
+   "theorem": "place_of_stage_counts",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:394: Theorem place_of_stage_counts : forall (Ds : list Distinction) (n : nat), counts Ds n <-> stage_place Ds = place_of unit_row n."
+  },
+  {
+   "line": 413,
+   "theorem": "places_are_numbers",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:172: Theorem places_are_numbers : forall (R : DistinctionRow) (p : Place R), exists! n : nat, place_of R n = p."
+  },
+  {
+   "line": 413,
+   "theorem": "row_le_place_of",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:181: Theorem row_le_place_of : forall (R : DistinctionRow) (m n : nat), row_le R (place_of R m) (place_of R n) <-> m <= n."
+  },
+  {
+   "line": 413,
+   "theorem": "ungenerated_row_has_infinite_past",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:440: Theorem ungenerated_row_has_infinite_past : exists (P : Type) (first : P) (nx : P -> P), (forall p q : P, nx p = nx q -> p = q) /\\ (forall p : P, nx p <> first) /\\ exists p : P, ~ exists l : list P, forall q : P, chain_le nx q p -> In q l."
   }
  ]
 }

@@ -403,55 +403,82 @@
    "line": 378,
    "theorem": "finite_levels_imply_P4",
    "file": "src/foundation/CausalHistoryP4.v",
-   "claim": "незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога — `finite_levels_imply_P4`. Посылкой остаётся одно: места ряда — натуральные числа (до всякого момента от начала конечное число шагов); вывести её из законов — горизонт.",
+   "claim": "уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога — `finite_levels_imply_P4`. Прежняя посылка — места ряда суть натуральные числа (до всякого момента от начала конечное число шагов) — выведена в `foundation/PlacesFromDistinction.v`: у ряда,",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 378,
    "theorem": "completed_level_is_finite",
    "file": "src/foundation/SequentialOrderP4.v",
-   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "claim": "(`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога —",
    "page_price": "",
    "verdict": "ok",
-   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:223: Theorem completed_level_is_finite : forall (C : SequentialActSystem) (lvl k : nat) (sample : list (SAct C)), level_completed_by C lvl k -> NoDup sample -> (forall a, In a sample -> (slevel C a <= lvl)%nat /\\ exists j : nat, history C j = Some a) -> (length sam"
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:223: Theorem completed_level_is_finite : forall (C : SequentialActSystem) (lvl k : nat) (sample : list (SAct C)), level_completed_by C lvl k -> NoDup sample -> (forall a, In a sample -> (slevel C a <= lvl)%nat /\\ exists j : nat, history C j = Some a) -> (length sam [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 378,
    "theorem": "open_level_is_potential_infinity",
    "file": "src/foundation/SequentialOrderP4.v",
-   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "claim": "и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога — `finite_levels_imply_P4`. Прежняя посылка — места ряда суть натуральные числа (до всякого момента от начала конечное",
    "page_price": "",
    "verdict": "ok",
-   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:301: Theorem open_level_is_potential_infinity : P4_stage_bounded (sid_actual_at open_level_clock) /\\ (forall n : nat, exists stage : nat, sid_actual_at open_level_clock stage n) /\\ (forall stage : nat, exists n : nat, ~ sid_actual_at open_level_clock stage n)."
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:301: Theorem open_level_is_potential_infinity : P4_stage_bounded (sid_actual_at open_level_clock) /\\ (forall n : nat, exists stage : nat, sid_actual_at open_level_clock stage n) /\\ (forall stage : nat, exists n : nat, ~ sid_actual_at open_level_clock stage n). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 378,
    "theorem": "sequential_order_finite_at_moment",
    "file": "src/foundation/SequentialOrderP4.v",
-   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "claim": "когда акты различения стоят в ряд — на одном месте не больше одного акта, уровень завершается раньше, чем начинается следующий, — конечность числа актов к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент",
    "page_price": "",
    "verdict": "ok",
-   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:118: Theorem sequential_order_finite_at_moment : forall (C : SequentialActSystem) (t : nat) (sample : list (SAct C)), NoDup sample -> (forall a, In a sample -> performed_by C t a) -> (length sample <= S t)%nat."
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:118: Theorem sequential_order_finite_at_moment : forall (C : SequentialActSystem) (t : nat) (sample : list (SAct C)), NoDup sample -> (forall a, In a sample -> performed_by C t a) -> (length sample <= S t)%nat. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 378,
    "theorem": "sequential_order_implies_P4",
    "file": "src/foundation/SequentialOrderP4.v",
-   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "claim": "уровень завершается раньше, чем начинается следующий, — конечность числа актов к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня",
    "page_price": "",
    "verdict": "ok",
-   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:161: Theorem sequential_order_implies_P4 : forall C : SequentialActSystem, P4_stage_bounded (sid_actual_at C)."
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:161: Theorem sequential_order_implies_P4 : forall C : SequentialActSystem, P4_stage_bounded (sid_actual_at C). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 378,
    "theorem": "sequential_order_prohibits_completed_infinity",
    "file": "src/foundation/SequentialOrderP4.v",
-   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения стоят в ряд — на одном месте не больше",
+   "claim": "к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в",
    "page_price": "",
    "verdict": "ok",
-   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:172: Theorem sequential_order_prohibits_completed_infinity : forall (C : SequentialActSystem) (S : nat -> Prop) (stage0 : nat), CompletedInfSet S -> bridge_at_stage S (sid_actual_at C) stage0 -> False."
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:172: Theorem sequential_order_prohibits_completed_infinity : forall (C : SequentialActSystem) (S : nat -> Prop) (stage0 : nat), CompletedInfSet S -> bridge_at_stage S (sid_actual_at C) stage0 -> False. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 378,
+   "theorem": "finitely_many_acts_by_every_place",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:221: Theorem finitely_many_acts_by_every_place : forall (R : DistinctionRow) (A : Type) (h : Place R -> option A) (p : Place R), exists l : list A, forall a : A, performed_by_place R A h p a <-> In a l."
+  },
+  {
+   "line": 378,
+   "theorem": "places_are_numbers",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:172: Theorem places_are_numbers : forall (R : DistinctionRow) (p : Place R), exists! n : nat, place_of R n = p."
+  },
+  {
+   "line": 378,
+   "theorem": "ungenerated_row_has_infinite_past",
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:440: Theorem ungenerated_row_has_infinite_past : exists (P : Type) (first : P) (nx : P -> P), (forall p q : P, nx p = nx q -> p = q) /\\ (forall p : P, nx p <> first) /\\ exists p : P, ~ exists l : list P, forall q : P, chain_le nx q p -> In q l."
   }
  ]
 }
