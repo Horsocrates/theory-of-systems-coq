@@ -1,5 +1,15 @@
-(** * CausalHistoryP4.v — Formal Machine Derivation of P4 from L1 and L5
-      (Closing Named Open Problem F-18, Part IV.1 & IV.6)
+(** * CausalHistoryP4.v — P4 for systems of acts with finite levels
+      (the level-by-level reading of problem F-18, Part IV.1 & IV.6)
+
+    NOTE (04.12.2026, acceptance audit). In this file the finiteness of every level
+    is a FIELD of the record [CausalActSystem] ([L5_level_listing], [L5_level_exhausts]),
+    that is, a premise: the theorem says "if every level holds finitely many acts,
+    then finitely many acts are actual at every stage". The core theorem is therefore
+    named [finite_levels_imply_P4] (it was [L1_and_L5_imply_P4]). The derivation of
+    finiteness from sequential order itself (L5: acts stand in a row, one act per
+    moment) is in [foundation/SequentialOrderP4.v]: there the finite list of a
+    completed level is a theorem, and this record is constructed from a sequential
+    system ([causal_of_sequential]).
 
     Elements: distinction acts a : Act with determinate IDs act_id a : nat;
               finite stage slices stage_acts stage : list Act
@@ -182,7 +192,7 @@ Qed.
 (** ★★ Step 4 (CORE F-18 THEOREM): L1 /\ L5 => P4_stage_bounded!
     The stage-bounded actuality predicate of P4CompletedInfinity.v is
     machine-derived for EVERY CausalActSystem! *)
-Theorem L1_and_L5_imply_P4 : forall C : CausalActSystem,
+Theorem finite_levels_imply_P4 : forall C : CausalActSystem,
   P4_stage_bounded (id_actual_at C).
 Proof.
   intros C stage.
@@ -205,7 +215,7 @@ Theorem L1_L5_prohibit_completed_infinity_at_any_stage :
     False.
 Proof.
   intros C S stage0 Hcomp Hbr.
-  destruct (L1_and_L5_imply_P4 C stage0) as [B HB].
+  destruct (finite_levels_imply_P4 C stage0) as [B HB].
   destruct (completed_inf_unbounded S Hcomp B) as [n [Hgt HSn]].
   pose proof (HB n (Hbr n HSn)).
   lia.
@@ -220,7 +230,7 @@ Corollary L1_L5_prohibit_completed_infinity :
 Proof.
   intros C S Hcomp Hbr.
   exact (completed_inf_contradicts_P4 S (id_actual_at C) Hcomp
-           (L1_and_L5_imply_P4 C) Hbr).
+           (finite_levels_imply_P4 C) Hbr).
 Qed.
 
 (* ===================================================================== *)
@@ -251,7 +261,7 @@ Theorem canonical_clock_realizes_P4_and_potential_infinity :
   (forall stage, exists n, ~ act stage n).
 Proof.
   cbn zeta.
-  split; [ apply L1_and_L5_imply_P4 | ].
+  split; [ apply finite_levels_imply_P4 | ].
   split; [ apply L5_causal_well_founded | ].
   split; [ | split ].
   - intros stage n [a [Hle Hid]]. exists a. unfold act_actual_at in *; simpl in *; lia.

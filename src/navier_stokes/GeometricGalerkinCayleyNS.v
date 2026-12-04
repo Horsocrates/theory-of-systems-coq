@@ -918,10 +918,16 @@ Proof.
       unfold forcing_in_region, C; lra.
 Qed.
 
-(** ★★ 3D SMALL-DATA TRIAD-SELECTED GLOBAL REGULARITY ON FINITE GALERKIN SYSTEM:
+(** ★★ SMALL-DATA TRAP INVARIANCE FOR THE FORWARD-TRIAD MODAL SYSTEM (finite Galerkin):
        Combines [triad_selected_le_forcing_in_region], [boundary_flow_all_modes],
-       and [region_invariant_iter] WITHOUT any external assumption on Nl! *)
-Theorem small_data_3d_triad_global_regularity :
+       and [region_invariant_iter] WITHOUT any external assumption on Nl!
+       What the statement is about: scalar modal amplitudes a_k with a mode number
+       k : nat and the forward-triad nonlinearity [nl_triad_sel] (l + m = k) under
+       |B k l (k - l)| <= C_B * k. No space dimension enters the statement; the "3D"
+       of the section title is the motivating reading (the trap closes without the 2D
+       conservation laws), not a hypothesis or a conclusion. Named
+       small_data_3d_triad_global_regularity before 04.12.2026. *)
+Theorem small_data_forward_triad_trap_invariant :
   forall (nsc : NSCoupling) (B : nat -> nat -> nat -> Q)
          (nu dt : Q) (K : nat) (a0 : modal_state),
   0 < nu -> 0 <= dt ->
@@ -981,7 +987,7 @@ Proof.
     assert (Hk : k = 1%nat \/ k = 2%nat \/ k = 3%nat) by lia.
     destruct Hk as [-> | [-> | ->]]; vm_compute; discriminate. }
   split; [vm_compute; reflexivity | split; [exact Hin |]].
-  apply (proj1 (small_data_3d_triad_global_regularity ex_coupling B_fwd3d 1 (1#9) 3 a_small_witness
+  apply (proj1 (small_data_forward_triad_trap_invariant ex_coupling B_fwd3d 1 (1#9) 3 a_small_witness
                   ltac:(lra) ltac:(lra) ltac:(vm_compute; discriminate) Hbd Hin)).
 Qed.
 

@@ -10,8 +10,12 @@
                   well-founded on CTree (pure structural Acc induction, 0 axioms!);
               (2) Embedding into Ordinal.v / OrdinalOrders.v (ctree_to_ord) and
                   strict bounding of every CTree below the finite omega-tower of epsilon_0;
-              (3) Kirby–Paris Hydra Termination (hydra_battle_terminates): EVERY
-                  CNF-decreasing Hydra process reaches 0 in finitely many steps;
+              (3) Termination of decreasing CNF sequences (decreasing_cnf_sequence_terminates,
+                  named hydra_battle_terminates before 04.12.2026): EVERY strictly
+                  ctree_lt-decreasing sequence of CNF trees reaches 0 in finitely many steps —
+                  the well-foundedness core of the Kirby–Paris hydra argument; the hydra game
+                  itself (cutting heads, regrowth) and the decrease of its moves are NOT
+                  formalized here;
               (4) Exact Hereditary Base Representation (to_hbase_spec, valid_hbase_unique)
                   and Strict Base-B Order Reflection (eval_hbase_mono, eval_hbase_lt_reflect);
               (5) Goodstein's Theorem (goodstein_sequence_terminates): for EVERY base
@@ -304,11 +308,13 @@ Proof.
     + rewrite <- Heq. exact IHe.
 Qed.
 
-(** ★ Kirby–Paris Hydra Termination Theorem (0 axioms):
-    Any battle sequence (h : nat -> CTree) of valid CNF Hydra trees in which
-    every non-empty Hydra transitions to a strictly smaller CNF Hydra (regardless
-    of head selection or step-dependent replication factor!) terminates at CZero. *)
-Theorem hydra_battle_terminates : forall (h : nat -> CTree),
+(** ★ Termination of decreasing CNF sequences (0 axioms):
+    Any sequence (h : nat -> CTree) of valid CNF trees in which every non-zero tree
+    is followed by a strictly smaller CNF tree terminates at CZero. This is the
+    well-foundedness core of the Kirby–Paris hydra argument: IF every move of a hydra
+    battle strictly decreases the CNF tree, the battle ends. The game itself and the
+    decrease of its moves are not formalized in this file. *)
+Theorem decreasing_cnf_sequence_terminates : forall (h : nat -> CTree),
   is_cnf (h 0%nat) ->
   (forall n : nat, h n <> CZero -> is_cnf (h (S n)) /\ ctree_lt (h (S n)) (h n)) ->
   exists N : nat, h N = CZero.
