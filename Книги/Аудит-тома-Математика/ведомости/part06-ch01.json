@@ -83,17 +83,17 @@
    "note": "Статус назван честно: в файле есть characteristic_step (:56) и measure_interval (:72) для интервала; общего предиката измеримости в LebesgueMeasure.v нет (слова «measurability = distinguishability» стоят в шапке и в заключительном комментарии). С 15.11 (шаг 2) предикат записан отдельно — distinguishable (src/process/ProcessMeasureIntervals.v:744); страница говорит об этом в конце абзаца."
   },
   {
-   "line": 165,
+   "line": 373,
    "theorem": "measure_additive",
    "file": "src/analysis/LebesgueMeasure.v",
-   "claim": "Это *базовый случай* конечной аддитивности; общая аддитивность для произвольного списка непересекающихся интервалов была бы естественным расширением той же схемы.",
+   "claim": "[^7]: Доказанная лемма `measure_additive` даёт случай двух примыкающих интервалов: $\\mu([a,b])+\\mu([b,c])=\\mu([a,c])$. Также `measure_monotone` и `measure_point_zero` (мера вырожденного интервала $[a,a]$ равна нулю). Все — 0 аксиом. Для цепочки из $n$ примыкающих интервалов аддитивность доказана отдельно — `measure_finite_additive_chain` (файл `ProcessMeasureIntervals.v`); для",
    "page_price": "",
    "verdict": "ok",
-   "note": "Статус назван честно: measure_additive (:140) — два примыкающих интервала; char_adjacent_sum (:198) — то же для списков из двух ступеней; утверждения о списке непересекающихся интервалов в файле нет. С 15.11 (шаг 2) цепочка из n примыкающих интервалов доказана — measure_finite_additive_chain (src/process/ProcessMeasureIntervals.v:243, сноска 7); произвольный список непересекающихся интервалов остаётся расширением.",
+   "note": "Статус назван честно: measure_additive (:140) — два примыкающих интервала; char_adjacent_sum (:198) — то же для списков из двух ступеней; утверждения о списке непересекающихся интервалов в файле нет. С 15.11 (шаг 2) цепочка из n примыкающих интервалов доказана — measure_finite_additive_chain (src/process/ProcessMeasureIntervals.v:243, сноска 7); произвольный список непересекающихся интервалов остаётся расширением. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 167,
+   "line": 165,
    "theorem": "measure_monotone",
    "file": "src/process/ProcessMeasureTheory.v",
    "claim": "Монотонность столь же прозрачна: если $A\\subseteq B$, то $\\chi_A\\le\\chi_B$ поточечно, а интеграл сохраняет порядок, значит $\\mu(A)\\le\\mu(B)$.",
@@ -103,17 +103,17 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 172,
+   "line": 170,
    "theorem": null,
    "file": "src/process/ProcessMeasureTheory.v",
-   "claim": "Параллельно в процессной линии есть *инфраструктура* меры как процесса: процессы индикаторов, рациональная интервальная мера $q_measure=d-c$, внешние покрытия и предикаты множества меры нуль.",
+   "claim": "Параллельно в процессной линии есть *инфраструктура* меры как процесса: процессы индикаторов, рациональная интервальная мера",
    "page_price": "",
    "verdict": "ok",
-   "note": "measure_process (:39), q_measure (:113, d − c), outer_approx и outer_sum (:172, :186 — длины и накопленная длина последовательности пар; связи с покрываемым множеством в определениях нет), is_null_set (:211 — один предикат, на процессе: «mu n < eps с некоторого номера», без модуля). Слово «инфраструктура» и оговорка стр. 170–171 соответствуют содержанию файла.",
+   "note": "measure_process (:39), q_measure (:113, d − c), outer_approx и outer_sum (:172, :186 — длины и накопленная длина последовательности пар; связи с покрываемым множеством в определениях нет), is_null_set (:211 — один предикат, на процессе: «mu n < eps с некоторого номера», без модуля). Слово «инфраструктура» и оговорка стр. 170–171 соответствуют содержанию файла. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
    "assumptions": "все 22 утверждения файла: Closed under the global context"
   },
   {
-   "line": 209,
+   "line": 207,
    "theorem": "monotone_bounded_Cauchy",
    "file": "src/process/ProcessArithmetic.v",
    "claim": "А монотонный ограниченный процесс над ℚ *сходится* — образует Коши-последовательность.",
@@ -123,7 +123,7 @@
    "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P"
   },
   {
-   "line": 222,
+   "line": 220,
    "theorem": "monotone_bounded_Cauchy",
    "file": "src/process/ProcessArithmetic.v",
    "claim": "Шаг «монотонный ограниченный процесс сходится» — классический: он опирается на Закон Исключённого Третьего (L3) в том же смысле, в каком на нём стоит теорема о монотонной сходимости процессов (`monotone_bounded_Cauchy` в процессной арифметике).",
@@ -133,7 +133,7 @@
    "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P"
   },
   {
-   "line": 239,
+   "line": 237,
    "theorem": "process_dct_dominated",
    "file": "src/process/ProcessDCT.v",
    "claim": "Мажоранта $g$ — не «какая-то существующая функция», а *данная*, предъявленная гипотезой функция; теорема говорит о паре $(f_n, g)$, где $g$ *показана*, а не вызвана к существованию.",
@@ -143,13 +143,13 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 251,
+   "line": 379,
    "theorem": "dominated_almost_uniform_convergence",
    "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "В Главе 6.4 он несёт всю теорему о мажорированной сходимости: имея $g$ как параметр, остаётся чисто конструктивная оценка $| I(f_n)-I(f) |\\le I(|f_n-f|)$ и сжатие невязки — и тогда сходимость интегралов следует *без единой аксиомы*.",
+   "claim": "сходимости и мажоранты не следует (`pointwise_dominated_not_enough`) и снимается, когда сходимость равномерна вне множества с малым интегралом мажоранты, — там мажоранта и несёт оценку (`dominated_almost_uniform_convergence`).",
    "page_price": "без единой аксиомы",
    "verdict": "ok",
-   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (формализацией; текст страницы не менялся), сноска 13 переписана: было — в process_dct мажоранты нет, сходимость выводится из одной посылки о невязках на фиксированной сетке. dominated_almost_uniform_convergence (:664): при a < b, forall n x, Qabs (fs n x) <= g x, forall x, Qabs (f x) <= g x и том же условии почти равномерной сходимости — integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b). Мажоранта несёт оценку на «плохом» множестве. Closed under the global context. Посылка о невязках и её место названы в сноске 13.",
+   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (формализацией; текст страницы не менялся), сноска 13 переписана: было — в process_dct мажоранты нет, сходимость выводится из одной посылки о невязках на фиксированной сетке. dominated_almost_uniform_convergence (:664): при a < b, forall n x, Qabs (fs n x) <= g x, forall x, Qabs (f x) <= g x и том же условии почти равномерной сходимости — integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b). Мажоранта несёт оценку на «плохом» множестве. Closed under the global context. Посылка о невязках и её место названы в сноске 13. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
@@ -570,10 +570,10 @@
    "line": 373,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 15.11 (Часть VI, шаг 2, слово автора) (добавлено): measure_finite_additive_chain : forall (p : nat -> Q) (Hm : forall k, p k <= p (S k)) n (H0n : p 0 <= p n), q_sum (fun k => LM.measure_interval (p k) (p (S k)) (Hm k)) n == LM.measure_interval (p 0) (p n) H0n (:243) — цепочка из n примыкающих интервалов с узлами p 0 <= p 1 <= … <= p n. Closed under the global context.",
+   "note": "исправлено 15.11 (Часть VI, шаг 2, слово автора) (добавлено): measure_finite_additive_chain : forall (p : nat -> Q) (Hm : forall k, p k <= p (S k)) n (H0n : p 0 <= p n), q_sum (fun k => LM.measure_interval (p k) (p (S k)) (Hm k)) n == LM.measure_interval (p 0) (p n) H0n (:243) — цепочка из n примыкающих интервалов с узлами p 0 <= p 1 <= … <= p n. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "measure_finite_additive_chain",
    "file": "src/process/ProcessMeasureIntervals.v",
-   "claim": "Для цепочки из $n$ примыкающих интервалов аддитивность доказана отдельно — `measure_finite_additive_chain` (файл `ProcessMeasureIntervals.v`)."
+   "claim": "Также `measure_monotone` и `measure_point_zero` (мера вырожденного интервала $[a,a]$ равна нулю). Все — 0 аксиом. Для цепочки из $n$ примыкающих интервалов аддитивность доказана отдельно — `measure_finite_additive_chain` (файл `ProcessMeasureIntervals.v`); для произвольного конечного неупорядоченного списка перекрывающихся сегментов $l$, покрывающего $(c,d)\\capℚ$, оценка"
   },
   {
    "line": 374,
@@ -637,6 +637,24 @@
    "theorem": "dominated_almost_uniform_convergence",
    "file": "src/process/ProcessConvergenceTheorems.v",
    "claim": "На фиксированной сетке эта гипотеза равносильна поточечной сходимости в узлах; для процесса интегралов она из поточечной сходимости и мажоранты не следует (`pointwise_dominated_not_enough`) и снимается, когда сходимость равномерна вне множества с малым интегралом мажоранты, — там мажоранта и несёт оценку (`dominated_almost_uniform_convergence`)."
+  },
+  {
+   "line": 165,
+   "theorem": "finite_cover_length_lower_bound",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "для произвольного неупорядоченного списка перекрывающихся сегментов, накрывающих рациональные точки $(c,d)$: суммарная длина такого покрытия всегда не меньше $d-c$ (`finite_cover_length_lower_bound` в `ProcessMeasureWeakKonig.v`, 0 аксиом).[^7] Монотонность столь же",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 373,
+   "theorem": "prefix_cover_q_sum_lower_bound",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "$(c,d)\\capℚ$, оценка снизу $\\mathrm{total\\_len}(l)\\ge d-c$ без сортировки и разбиений доказана в `process/ProcessMeasureWeakKonig.v` (`finite_cover_length_lower_bound`, `prefix_cover_q_sum_lower_bound`, 100 Qed, 0 аксиом).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   }
  ]
 }

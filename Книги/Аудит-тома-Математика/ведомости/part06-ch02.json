@@ -42,22 +42,22 @@
    "note": "исправлено 15.11 (Часть VI, шаг 2, слово автора) (формализацией; текст страницы не менялся): было — measure_scale (analysis/LebesgueMeasure.v:172) есть measure_interval 0 k H == k, то есть мера отрезка [0, k]. measure_scaling_nonneg : forall k a b (Hk : 0 <= k) (Hab : a <= b), LM.measure_interval (k * a) (k * b) (scale_le k a b Hk Hab) == k * LM.measure_interval a b Hab (:219); то же с явной посылкой k * a <= k * b — measure_scaling (:205). Closed under the global context. Сдвиг: measure_translation (analysis/LebesgueMeasure.v:179) и measure_shift_general : forall a b t (Hab : a <= b) (Ht : a + t <= b + t), LM.measure_interval (a + t) (b + t) Ht == LM.measure_interval a b Hab (:227). Closed under the global context."
   },
   {
-   "line": 23,
+   "line": 254,
    "theorem": "segment_rationals_null",
    "file": "src/process/ProcessNullCovers.v",
-   "claim": "мера нуль рациональных точек отрезка и канторова множества — как сходимость покрывающего процесса к нулю.",
+   "claim": "конечная сумма длин не превосходит $(1/2)^n$ — `rationals_covering_process`; эта оценка сходится к нулю — `rationals_cover_to_zero` (`ProcessRationalsNull.v`). Отсюда `rationals_null` и `segment_rationals_null`; общее правило для множества, исчерпанного последовательностью рациональных точек, — `countable_null`. Именно счётность (нумерация из Главы 3.3) делает суммарный",
    "page_price": "без аксиом",
    "verdict": "ok",
-   "note": "исправлено 15.11 (Часть VI, шаг 1, слово автора) (формализацией): было — две теоремы о сходимости (1/2)^n и (2/3)^n без покрытий. segment_rationals_null : forall c d : Q, null_set (segment_rational_point c d) (:300), где segment_rational_point c d x := exists q, c <= q /\\ q <= d /\\ x ~~ const_process q. Closed under the global context. Покрывающий процесс — rationals_covering_process, оценка half_pow ~~ const_process 0."
+   "note": "исправлено 15.11 (Часть VI, шаг 1, слово автора) (формализацией): было — две теоремы о сходимости (1/2)^n и (2/3)^n без покрытий. segment_rationals_null : forall c d : Q, null_set (segment_rational_point c d) (:300), где segment_rational_point c d x := exists q, c <= q /\\ q <= d /\\ x ~~ const_process q. Closed under the global context. Покрывающий процесс — rationals_covering_process, оценка half_pow ~~ const_process 0. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 24,
+   "line": 252,
    "theorem": "sigma_additive_converges",
    "file": "src/process/ProcessSigmaAdditive.v",
-   "claim": "*Доказано при явной цене* (L3): счётная аддитивность как сходимость частичных сумм (Глава 6.1).",
+   "claim": "[^3]: `sigma_additive_converges` (`ProcessSigmaAdditive.v`), цена — L3 (а то, что предел монотонно растущего ограниченного процесса в `CauchySeq` образует точную верхнюю грань `mct_inc_upper_bound` / `mct_inc_least`, доказано в `MonotoneConvergence.v`; конструктивная связь премер на неразрешённых предикатах с конечно-аддитивными мерами разобрана в",
    "page_price": "L3",
    "verdict": "ok",
-   "note": "sigma_additive_converges (:98): для mu : nat -> Q с mu k >= 0 и ограниченными частичными суммами процесс partial_measure mu есть is_Cauchy. Print Assumptions: Classical_Prop.classic (через monotone_bounded_Cauchy, process/ProcessArithmetic.v:311)."
+   "note": "sigma_additive_converges (:98): для mu : nat -> Q с mu k >= 0 и ограниченными частичными суммами процесс partial_measure mu есть is_Cauchy. Print Assumptions: Classical_Prop.classic (через monotone_bounded_Cauchy, process/ProcessArithmetic.v:311). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 25,
@@ -291,10 +291,10 @@
    "line": 252,
    "theorem": "sigma_additive_converges",
    "file": "src/process/ProcessSigmaAdditive.v",
-   "claim": "`sigma_additive_converges` (`ProcessSigmaAdditive.v`), цена — L3.",
+   "claim": "[^3]: `sigma_additive_converges` (`ProcessSigmaAdditive.v`), цена — L3 (а то, что предел монотонно растущего ограниченного процесса в `CauchySeq` образует точную верхнюю грань `mct_inc_upper_bound` / `mct_inc_least`, доказано в `MonotoneConvergence.v`; конструктивная связь премер на неразрешённых предикатах с конечно-аддитивными мерами разобрана в",
    "page_price": "L3",
    "verdict": "ok",
-   "note": "Theorem sigma_additive_converges (:98): forall (mu : nat -> Q) (B : Q), (forall k, 0 <= mu k) -> (forall n, partial_measure mu n <= B) -> is_Cauchy (partial_measure mu). Print Assumptions: Classical_Prop.classic."
+   "note": "Theorem sigma_additive_converges (:98): forall (mu : nat -> Q) (B : Q), (forall k, 0 <= mu k) -> (forall n, partial_measure mu n <= B) -> is_Cauchy (partial_measure mu). Print Assumptions: Classical_Prop.classic. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 254,
@@ -315,13 +315,13 @@
    "note": "исправлено 15.11 (Часть VI, шаг 1, слово автора) (формализацией): было — слова «процесс покрытия» теоремой не обеспечивались. cantor_null : null_set in_cantor (:536); покрывающий процесс — стадии построения (cantor_covering_process, :521), оценка — cantor_cover_measure. Closed under the global context."
   },
   {
-   "line": 23,
+   "line": 255,
    "page_price": "без аксиом",
    "verdict": "ok",
-   "note": "cantor_null : null_set in_cantor (:536); покрывающий процесс — стадии построения (cantor_covering_process, :521), оценка — cantor_cover_measure. Closed under the global context.",
+   "note": "cantor_null : null_set in_cantor (:536); покрывающий процесс — стадии построения (cantor_covering_process, :521), оценка — cantor_cover_measure. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "cantor_null",
    "file": "src/process/ProcessNullCovers.v",
-   "claim": "мера нуль рациональных точек отрезка и канторова множества — как сходимость покрывающего процесса к нулю."
+   "claim": "$(2/3)^n$ (`cantor_stage_total`), стадии вложены (`stage_nested`); множество — точки, лежащие во всех стадиях (`in_cantor`); покрывающий процесс — `cantor_covering_process`, мера нуль — `cantor_null`. Оценка $(2/3)^n$ сходится к нулю — `cantor_measure_zero` (`ProcessCantorMeasure.v`)."
   },
   {
    "line": 130,
@@ -502,6 +502,141 @@
    "theorem": "measure_finite_additive_chain",
    "file": "src/process/ProcessMeasureIntervals.v",
    "claim": "цепочка из $n$ примыкающих интервалов — `measure_finite_additive_chain`."
+  },
+  {
+   "line": 256,
+   "theorem": "hb_open_implies_segment_not_null",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "неупорядоченных перекрывающихся конечных покрытий `finite_cover_length_lower_bound` и вывод $\\neg\\,\\mathrm{null\\_set}$ из счётной компактности Гейне–Бореля (`hb_open_implies_segment_not_null`); (2) самоподобное канторовское усиление короткого покрытия границы $r<1$ до `null_set` со скоростью $r^m\\to 0$ (`short_cover_amplifies_to_null_01`) и",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "short_cover_amplifies_to_null_01",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "Гейне–Бореля (`hb_open_implies_segment_not_null`); (2) самоподобное канторовское усиление короткого покрытия границы $r<1$ до `null_set` со скоростью $r^m\\to 0$ (`short_cover_amplifies_to_null_01`) и эквивалентность $\\forall c<d,\\,\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)\\leftrightarrow \\mathrm{NonSingularCoverOn}$",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 150,
+   "theorem": "segment_not_null_iff_non_singular_cover",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "аксиом** методами конструктивной обратной математики в `ProcessMeasureWeakKonig.v`: самоподобное сжатие покрытий даёт жёсткую дихотомию внешней меры $0$ или $\\ge d-c$ (`segment_not_null_iff_non_singular_cover`), точный закон сохранения диадической массы на деревьях $2^{<\\mathbb{N}}$ показывает, что сингулярные деревья Клини–Кучеры в рекурсивном анализе",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "tree_dead_plus_surviving_eq_1",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "\\mathrm{NonSingularCoverOn}$ (`segment_not_null_iff_non_singular_cover`); (3) точный баланс диадической массы минимальных мёртвых узлов и выживших вершин `tree_dead_plus_surviving_eq_1`, построение нуль-покрытия кодируемого отрезка по любому сингулярному дереву Клини–Кучеры (`singular_tree_yields_null_coded_segment`, формальное обоснование",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 150,
+   "theorem": "singular_tree_yields_null_coded_segment",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "диадической массы на деревьях $2^{<\\mathbb{N}}$ показывает, что сингулярные деревья Клини–Кучеры в рекурсивном анализе действительно обнуляли бы кодируемый отрезок (`singular_tree_yields_null_coded_segment`), откуда на $0$ аксиомах выводится двусторонняя равносильность $\\mathrm{Measure\\_Fan\\_Neg}\\leftrightarrow \\forall",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "wkl_implies_wwkl",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "в `ProcessNullCovers.v`) и конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4)",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "measure_fan_iff_coded_segment_not_null",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "дереву Клини–Кучеры (`singular_tree_yields_null_coded_segment`, формальное обоснование оговорки `NOT claimed` в `ProcessNullCovers.v`) и конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`,",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "wwkl_implies_segment_not_null",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "и конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) безвыборное",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "wkl_implies_segment_not_null",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "`measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) безвыборное доказательство `WKL` и",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "em_wwkl_iff_coded_segment_not_null",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) безвыборное доказательство `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "em_bin_rep_wwkl_iff_segment_not_null",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "(segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) безвыборное доказательство `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из `L3_statement` и однозначного булева выбора",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 150,
+   "theorem": "em_uc_bool_proves_wkl",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "доказывается вообще **без произвольного выбора** (`0` `L4_witness`, `0` `DC`) — порядок $0<1$ в двоичном дереве однозначно фиксирует самую левую бесконечную ветвь (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`).[^7]",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 150,
+   "theorem": "em_uc_bool_segment_not_null",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "**без произвольного выбора** (`0` `L4_witness`, `0` `DC`) — порядок $0<1$ в двоичном дереве однозначно фиксирует самую левую бесконечную ветвь (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`).[^7]",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 256,
+   "theorem": "continuum_measure_triad_and_wkl_synthesis",
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "claim": "`UC_bool` через индуктивный предикат самой левой бесконечной ветви `LeftmostPrefix` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`, свод `continuum_measure_triad_and_wkl_synthesis`).",
+   "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 150,
+   "theorem": "DC",
+   "external": true,
+   "claim": "канторово множество (несчётно, мера нуль), отрезок целиком (несчётен, мера $d-c$ и *не* мера нуль в смысле счётных покрытий). Третья вершина этой триады — почему целый отрезок $[c,d]$ при $c<d$ нельзя, подобно $ℚ\\cap[c,d]$ и канторову множеству, накрыть счётны",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращение, не имя формализации: аксиома зависимого выбора; в формализации она не объявлена, что словам страницы («0 DC») соответствует."
   }
  ]
 }

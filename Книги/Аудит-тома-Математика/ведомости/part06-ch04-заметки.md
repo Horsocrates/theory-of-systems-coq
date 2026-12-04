@@ -550,3 +550,9 @@ $[a,b]$.
 - В `src` есть ещё один файл о мажорированной сходимости — `src/analysis/DominatedConvergence.v` (ступенчатые
   функции; `l1_convergence_integral`, `l1_cauchy_integral_cauchy`, `l1_convergence_alone_is_not_enough`). Глава
   на него не ссылается.
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 7; записей снято (фраза убрана или заменена правкой): 0.
+
