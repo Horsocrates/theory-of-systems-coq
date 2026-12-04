@@ -1936,3 +1936,5 @@ num	path
 1935	src/stdlib/compression/IntegerHaarLossless.v
 1936	src/stdlib/compression/PrefixCodeRoundtrip.v
 1937	src/stdlib/compression/LosslessCodec.v
+1938	src/stdlib/compression/WeightPerturbationBound.v
+1939	src/stdlib/compression/WeightQuantizationBound.v

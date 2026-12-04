@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**716 files / 8322 Qed.** Score distribution: s5=1 / s4=28 / s3=99 / s2=248 / s1=318 / s0=22
+**718 files / 8371 Qed.** Score distribution: s5=1 / s4=28 / s3=99 / s2=250 / s1=318 / s0=22
 
 ---
 
@@ -30920,4 +30920,101 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Сквозная теорема режима без потерь для рядов целых: преобразование Хаара в целых, префиксный код и самоописывающая запись сцеплены в одно равенство decompress (compress p d) = Some d для всех входов.
 > _Caveat:_ Доказанные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq, QOI, ANS; список 27, Л19) — первенства здесь нет. Новое — только в корпусе: первое из двух обещаний плана; второе (режим с границей ошибки), где машинной записи в литературе не найдено, — впереди. Выборы, не вынужденные теоремой: дополнение нулями (до 1 + p бит на добавленное место), один параметр кода на все коэффициенты. О скорости и о степени сжатия на настоящих данных файл не говорит. Оценка 2 поставлена автором файла (аудитором) 04.12.2026.
+
+---
+
+## #1938 - `src/stdlib/compression/WeightPerturbationBound.v` - score 2 (methods)
+
+**Output deviation of a ReLU network under bounded shifts of weights and biases: explicit rational bound net_bound for every network, own tolerance for every layer, 0 axioms**
+
+- **Topic.** Two networks of one shape (lists of layers of stdlib/NeuralNet.v, ReLU between layers, the last layer linear). If every weight and every bias of layer l is moved by at most delta_l and the input lies in the box |x_i| <= R, every output of the second network is within net_bound of the output of the first. The bound is computed from the first network, the box and the tolerances alone. One step: eps' = N * eps + n * delta * (R + eps) + delta, box R' = N * R + beta, where N is the largest sum of absolute weights of a neuron, beta the largest absolute bias, n the number of inputs of the layer. Closed formulas for one and two layers; an example where the bound is attained exactly.
+- **Role.** Step K1 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2): the base of direction 2 (quantization of weights with a certificate). Feeds K2 (WeightQuantizationBound.v), K3 (preservation of the answer) and K5 (compressed model with a guarantee).
+- **Counts.** Qed 38 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List; stdlib/NeuralNet.v
+- **E/R/R.** _Elements:_ Rational vectors (list Q); layers (lists of neurons: weights and a bias); networks (lists of layers). _Roles:_ net and net' — two networks of one shape; deltas — the tolerance of every layer; R — the box of inputs; net_bound — the explicit rational bound; layer_norm and layer_bias — the two numbers of a layer that enter the bound. _Rules:_ Closeness of the weights within the tolerances and an input in the box give closeness of the outputs within net_bound (net_perturbation). P4: finite lists and rational numbers only; the bound is a rational number computed by a finite recursion over the layers, no limit and no role-limit enters. _P4:_ 
+- **Classical counterpart.** Sensitivity (perturbation) analysis of feed-forward ReLU networks: the deviation of the output under bounded shifts of the weights, propagated layer by layer through the largest absolute row sum of a layer (the operator norm for the max-norm) and the non-expansiveness of ReLU. Relatives: Lipschitz bounds of networks, interval bound propagation, CROWN; quantization error bound verification (QEBVerif, CAV 2023) — tools not machine-checked themselves; a weight-perturbation bound in unreviewed Lean repositories of 2026 (QuantCert).
+- **Tags.** compression, quantization, neural-network, perturbation-bound, ReLU, plan-K1, 0-axioms
+- **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (задание 28; порядок «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все 29 заданных определений и утверждений стоят дословно; собрано вне дерева прогоном аудитора; все 49 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 38 Qed; доказательства прочитаны аудитором. Имя Statistics.weighted_sum во вспомогательных леммах стоит с квалификацией: NeuralNet.v подключает Statistics.v без Export.
+
+**Lemmas (25):**
+
+| name | kind | role |
+|---|---|---|
+| `sum_abs` | Fixpoint | сумма модулей весов нейрона |
+| `close_vec` | Definition | два вектора одной длины, отличие в каждом месте не больше eps |
+| `in_box` | Definition | вход в коробке: модуль каждого места не больше R |
+| `close_layer` | Definition | два слоя одной формы, каждый вес и смещение сдвинуты не больше чем на delta |
+| `layer_norm` | Fixpoint | наибольшая сумма модулей весов нейрона в слое |
+| `layer_bias` | Fixpoint | наибольший модуль смещения в слое |
+| `step_eps` | Definition | шаг границы на слое: N*eps + n*delta*(R+eps) + delta |
+| `step_box` | Definition | шаг коробки на слое: N*R + beta |
+| `net_forward` | Fixpoint | прямой проход сети: ReLU между слоями, последний слой линейный |
+| `close_net` | Fixpoint | две сети одной формы, слой l сдвинут в пределах допуска delta_l |
+| `net_bound` | Fixpoint | граница отклонения выхода: рекурсия по слоям |
+| `relu_nonexpansive` | Theorem | ReLU не увеличивает расстояний |
+| `term_perturb` | Lemma | одно произведение: a*w - a'*w' = w*(a - a') + a'*(w - w') |
+| `ws_perturb` | Lemma | взвешенная сумма при сдвиге входа и весов |
+| `layer_linear_perturbation` | Theorem | граница на линейном слое |
+| `layer_forward_perturbation` | Theorem | граница на слое с ReLU |
+| `layer_forward_box` | Theorem | коробка переходит в коробку step_box |
+| `net_forward_two_layers` | Theorem | согласие с two_layer_forward из NeuralNet.v |
+| `net_perturbation_gen` | Theorem | общая теорема: сдвинуты и веса, и вход |
+| `net_perturbation` | Theorem | ★ сдвиг весов в допусках и вход в коробке дают отклонение выхода не больше net_bound |
+| `net_perturbation_uniform` | Theorem | один допуск на все слои |
+| `net_bound_one_layer` | Theorem | формула границы для одного слоя: n*d*R + d |
+| `net_bound_two_layers` | Theorem | формула границы для двух слоёв |
+| `bound_attained_value` | Example | граница на слое из одного нейрона равна 7/10 |
+| `bound_attained_outputs` | Example | действительное отклонение на том же слое равно 7/10: граница достигается |
+
+**Key lemmas (deep):**
+
+- **`net_perturbation`** - Основа направления 2 плана: для всякой сети из слоёв с ReLU, всяких допусков по слоям и всякого входа из коробки отклонение каждого выхода ограничено явным рациональным числом, которое считается по первой сети, коробке и допускам. У каждого слоя свой допуск, поэтому смешанная точность — общий случай, а не добавление. _(perturbation, network, 0-axioms)_
+- **`net_perturbation_gen`** - Индукция по слоям с двумя величинами, идущими вместе: бюджет отклонения (step_eps) и коробка (step_box). Скрытый слой закрывают layer_forward_perturbation и layer_forward_box, последний — layer_linear_perturbation. _(induction, layers)_
+- **`bound_attained_outputs`** - Исключает пустое исполнение: на слое из одного нейрона действительное отклонение равно границе, 7/10. Теорема для одного слоя неулучшаема в этой форме. _(tightness, sanity)_
+
+**Uniqueness - score 2 (methods).** Граница отклонения выхода сети при сдвиге весов, доказанная для всех сетей вида stdlib/NeuralNet.v, со своим допуском у каждого слоя и явной рациональной формулой — основа сертификата квантования.
+> _Caveat:_ Оценка классическая (чувствительность сети по нормам слоёв; ReLU не увеличивает расстояний). Родственные машинные записи есть: граница по возмущению весов в нерецензированных Lean-репозиториях 2026 года (QuantCert), корректность интервальных границ в Lean (TorchLean 2026); список 27, Л20 — первенства здесь нет. Новое — только в корпусе: первый шаг к сертификату с проверенным проверщиком (К3–К5), где рецензируемой машинной записи не найдено (04.12.2026). Граница — оценка сверху по нормам: с глубиной сети она растёт быстро; округления при исполнении сети в машине не покрыты (проход — точная рациональная арифметика). Оценка 2 поставлена при приёмке 04.12.2026.
+
+---
+
+## #1939 - `src/stdlib/compression/WeightQuantizationBound.v` - score 2 (methods)
+
+**Output deviation of a network with quantized weights: within net_bound (half_steps steps) of the original on the whole box of inputs, own step for every layer, 0 axioms**
+
+- **Topic.** quantize_net rounds every weight and every bias of layer l to the nearest multiple of the step s_l (quantize of VerifiedQuantization.v). Rounding moves a number by at most half a step; hence the quantized network is close to the original within the tolerances s_l / 2, and the theorem of step K1 gives the bound of the output deviation on the whole box of inputs. Special cases: one step for all layers; the two-layer network of NeuralNet.v. A worked example: network 2-2-1, step 1/8, box 1 — the bound is 449/896, the actual deviation at a test point is 59/560.
+- **Role.** Step K2 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2): the bound for a real quantization scheme, mixed precision included. A corollary of K1 (WeightPerturbationBound.v). Feeds K3 (preservation of the answer), K4 (checker and trial) and K5 (compressed model with a guarantee).
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List; stdlib/NeuralNet.v; stdlib/compression/VerifiedQuantization.v; stdlib/compression/WeightPerturbationBound.v
+- **E/R/R.** _Elements:_ Networks with rational weights; quantization steps, one for every layer. _Roles:_ quantize_net steps net — the network whose weights and biases are rounded to multiples of the step of their layer; half_steps — the tolerances s_l / 2; net_bound — the bound of step K1. _Rules:_ Rounding to a multiple of the step moves a number by at most half a step; hence the quantized network is within net_bound (half_steps steps) of the original on the whole box. P4: finite lists and rational numbers only; no limit enters. _P4:_ 
+- **Classical counterpart.** Uniform (round-to-nearest) quantization of the weights of a neural network with its own step for every layer (mixed precision); the rounding error of one number is at most half a step. Relatives: post-training quantization, quantization error bound verification (QEBVerif, CAV 2023) — tools not machine-checked themselves; a toy kernel-checked example in unreviewed Lean repositories of 2026 (QuantCert).
+- **Tags.** compression, quantization, neural-network, mixed-precision, half-step, plan-K2, 0-axioms
+- **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (задание 28; порядок «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все 15 заданных определений и утверждений стоят дословно; собрано вне дерева прогоном аудитора; все 17 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 11 Qed; доказательства прочитаны аудитором. Лемма q_floor_bounds и ход доказательства оценки полшага перенесены из process/ProcessCyclotomicFFTCompression.v с пометкой; тот файл не импортируется.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `quantize_neuron` | Definition | нейрон с округлёнными весами и смещением |
+| `quantize_layer` | Definition | слой, округлённый с одним шагом |
+| `quantize_net` | Fixpoint | сеть, у каждого слоя свой шаг |
+| `half_steps` | Definition | допуски: половины шагов |
+| `q_floor_bounds` | Lemma | целая часть: floor y <= y < floor y + 1 (перенесено из ProcessCyclotomicFFTCompression.v) |
+| `quantize_error_le_half_step` | Theorem | округление к кратному шага сдвигает число не больше чем на полшага |
+| `quantize_layer_close` | Theorem | округлённый слой близок к исходному в пределах полшага |
+| `quantize_net_close` | Theorem | округлённая сеть близка к исходной в допусках half_steps |
+| `quantized_net_bound` | Theorem | ★ отклонение выхода квантованной сети на всей коробке не больше net_bound (half_steps steps) |
+| `quantized_net_bound_uniform` | Theorem | один шаг на все слои |
+| `quantized_two_layer_bound` | Theorem | двухслойная сеть two_layer_forward из NeuralNet.v |
+| `demo_bound_value` | Example | сеть 2-2-1, шаг 1/8, коробка 1: граница равна 449/896 |
+| `demo_actual_deviation` | Example | действительное отклонение в пробной точке равно 59/560 |
+| `demo_within_bound` | Example | 59/560 <= 449/896 |
+
+**Key lemmas (deep):**
+
+- **`quantized_net_bound`** - Граница для настоящей схемы квантования: шаги заданы по слоям, сеть всякая из вида NeuralNet.v, вход всякий из коробки. Число границы считается по исходной сети, коробке и шагам — до квантования и без пробных прогонов. _(quantization, mixed-precision, 0-axioms)_
+- **`quantize_error_le_half_step`** - Единственное место, где входит устройство округления; всё остальное — следствие шага К1. Замена схемы округления меняет только эту лемму и допуски. _(rounding, half-step)_
+- **`demo_actual_deviation`** - Мера запаса границы на малом примере: 449/896 (около 0,50) против действительных 59/560 (около 0,11) в пробной точке — граница по нормам верна и груба; насколько она тесна на настоящих сетях, покажет проба шага К4. _(example, slack)_
+
+**Uniqueness - score 2 (methods).** Граница отклонения выхода при квантовании весов со своим шагом у каждого слоя, доказанная для всех сетей вида stdlib/NeuralNet.v и всех входов из коробки, с исполняемым примером.
+> _Caveat:_ Следствие шага К1 и оценки полшага; обе классические. Родственные записи: QEBVerif (CAV 2023) и последующие инструменты дают такую границу без машинной проверки самих инструментов; в нерецензированных Lean-репозиториях 2026 года есть игрушечный пример с проверкой ядром (QuantCert); список 27, Л20 — первенства здесь нет. Новое — только в корпусе: звено к сертификату с проверенным проверщиком (К3–К5). В пробной точке граница почти впятеро больше действительного отклонения: оценка по нормам груба. Округления при исполнении сети в машине не покрыты. Оценка 2 поставлена при приёмке 04.12.2026.
 
