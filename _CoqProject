@@ -2190,3 +2190,5 @@ src/process/ProcessMeasureWeakKonig.v
 src/foundation/SequentialOrderP4.v
 src/settheory/HigmanGeneralAlphabet.v
 src/foundation/PlacesFromDistinction.v
+src/stdlib/compression/IntegerHaarLossless.v
+src/stdlib/compression/PrefixCodeRoundtrip.v
