@@ -2195,3 +2195,5 @@ src/stdlib/compression/PrefixCodeRoundtrip.v
 src/stdlib/compression/LosslessCodec.v
 src/stdlib/compression/WeightPerturbationBound.v
 src/stdlib/compression/WeightQuantizationBound.v
+src/stdlib/compression/BoundedErrorCodec.v
+src/stdlib/compression/AnswerPreservation.v
