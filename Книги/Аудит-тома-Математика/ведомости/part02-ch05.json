@@ -159,13 +159,13 @@
    "note": "compute_weight : RawScores -> IntegrityGate -> nat (ERRProcess.v:96): при пройденных воротах rs_struct_points + rs_current_domain * 10 + rs_domain_points, иначе 0. Три слагаемых — числа, подаваемые на вход; второе — номер домена с множителем 10 (weight_formula, пробный файл)."
   },
   {
-   "line": 514,
+   "line": 1088,
    "theorem": "candidate_iff_positive_weight",
    "file": "src/foundation/StructuralPath.v",
-   "claim": "По весу и решается, занять элементу роль или нет.",
+   "claim": "— `Candidate` (ворота пройдены) или `Invalid` (не пройдены); при номере домена не меньше единицы (в файле домены нумеруются от $1$ до $6$) допуск равносилен положительному весу — теорема `candidate_iff_positive_weight` (файл `StructuralPath.v`), и в этом смысле по весу и решается. Сама роль и её требование аргументами в `process_entity` не входят; подбор элемента под роль с",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 14.11 (Часть II, шаг 6, слово автора) (формализацией): слова страницы получили теорему. candidate_iff_positive_weight : forall id lg sig sc, 1 <= rs_current_domain sc -> (ent_status (process_entity id lg sig sc) = Candidate <-> 0 < ent_weight (process_entity id lg sig sc)). Closed under the global context. Условие (номер домена не меньше единицы) названо в сноске 5; без него обратная сторона неверна (candidate_with_zero_weight)."
+   "note": "исправлено 14.11 (Часть II, шаг 6, слово автора) (формализацией): слова страницы получили теорему. candidate_iff_positive_weight : forall id lg sig sc, 1 <= rs_current_domain sc -> (ent_status (process_entity id lg sig sc) = Candidate <-> 0 < ent_weight (process_entity id lg sig sc)). Closed under the global context. Условие (номер домена не меньше единицы) названо в сноске 5; без него обратная сторона неверна (candidate_with_zero_weight). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 515,
