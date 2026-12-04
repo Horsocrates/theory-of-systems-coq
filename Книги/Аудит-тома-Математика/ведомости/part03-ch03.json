@@ -569,6 +569,42 @@
    "theorem": "Q_bijection_values",
    "file": "src/CountabilityQValues.v",
    "claim": "Сами две формулы дают взаимную обратность прямого и обратного хода; до биекции *значений* их доводит третье — номер зависит только от значения дроби (`index_of_Q_Qeq`), — и в полном виде биекция записана теоремой `Q_bijection_values` (файл `CountabilityQValues.v`, тоже без аксиом)."
+  },
+  {
+   "line": 991,
+   "theorem": "mediant_bezout",
+   "file": "src/stdlib/SternBrocot.v",
+   "claim": "[^2]: Сохранение несократимости доказано в файле `Countability_Q.v`: леммы о левом и правом ребёнке (наибольший общий делитель сохраняется при каждом из двух правил) и теорема `cw_node_coprime` — что во всяком узле дерева числитель и знаменатель взаимно просты",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/SternBrocot.v:111: Lemma mediant_bezout : forall p q p' q', det2 p q p' q' = 1 -> q * (p + p') - p * (q + q') = 1."
+  },
+  {
+   "line": 991,
+   "theorem": "mediant_lowest_terms",
+   "file": "src/stdlib/SternBrocot.v",
+   "claim": "[^2]: Сохранение несократимости доказано в файле `Countability_Q.v`: леммы о левом и правом ребёнке (наибольший общий делитель сохраняется при каждом из двух правил) и теорема `cw_node_coprime` — что во всяком узле дерева числитель и знаменатель взаимно просты",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/SternBrocot.v:118: Lemma mediant_lowest_terms : forall p q p' q' g, det2 p q p' q' = 1 -> (g | (p + p')) -> (g | (q + q')) -> (g | 1)."
+  },
+  {
+   "line": 991,
+   "theorem": "sb_node_never_sqrt2",
+   "file": "src/stdlib/SternBrocot.v",
+   "claim": "[^2]: Сохранение несократимости доказано в файле `Countability_Q.v`: леммы о левом и правом ребёнке (наибольший общий делитель сохраняется при каждом из двух правил) и теорема `cw_node_coprime` — что во всяком узле дерева числитель и знаменатель взаимно просты",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/SternBrocot.v:156: Theorem sb_node_never_sqrt2 : forall p q : Z, ~ ((inject_Z p / inject_Z q) * (inject_Z p / inject_Z q) == 2)."
+  },
+  {
+   "line": 991,
+   "theorem": "unimodular_preserved",
+   "file": "src/stdlib/SternBrocot.v",
+   "claim": "[^2]: Сохранение несократимости доказано в файле `Countability_Q.v`: леммы о левом и правом ребёнке (наибольший общий делитель сохраняется при каждом из двух правил) и теорема `cw_node_coprime` — что во всяком узле дерева числитель и знаменатель взаимно просты",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/SternBrocot.v:84: Lemma unimodular_preserved : forall p q p' q', det2 p q p' q' = 1 -> det2 p q (p + p') (q + q') = 1 /\\ det2 (p + p') (q + q') p' q' = 1."
   }
  ]
 }

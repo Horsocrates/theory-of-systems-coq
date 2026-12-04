@@ -639,22 +639,22 @@
    "note": "Stdlib.Logic.Classical_Prop.classic; в выводе Print Assumptions ни для одного из 212 объявлений ShrinkingIntervals_ERR.v не встречается."
   },
   {
-   "line": 327,
+   "line": 329,
    "page_price": "",
    "verdict": "ok",
-   "note": "newton_strictly_improves : forall n, sqrt2_quality (sqrt2_newton (S n)) < sqrt2_quality (sqrt2_newton n) (:410). Closed under the global context.",
+   "note": "newton_strictly_improves : forall n, sqrt2_quality (sqrt2_newton (S n)) < sqrt2_quality (sqrt2_newton n) (:410). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "newton_strictly_improves",
    "file": "src/Sqrt2Processes.v",
-   "claim": "Обе доказаны отдельно — в файле `Sqrt2Processes.v`: каждый шаг строго точнее предыдущего (`newton_strictly_improves`), а квадратичная погрешность на шаге $n$ не превосходит $1/2^n$ (`newton_quality_bound`), так что процесс достигает любой точности (§ 4.5)."
+   "claim": "(`newton_strictly_improves`), а квадратичная погрешность на шаге $n$ не"
   },
   {
-   "line": 327,
+   "line": 330,
    "page_price": "",
    "verdict": "ok",
-   "note": "newton_quality_bound : forall n, Qabs (sqrt2_newton n * sqrt2_newton n - 2) * SI.Qpow2 n <= 1 (:361). Closed under the global context. Достижение любой точности — newton_gives_pos_sqrt2.",
+   "note": "newton_quality_bound : forall n, Qabs (sqrt2_newton n * sqrt2_newton n - 2) * SI.Qpow2 n <= 1 (:361). Closed under the global context. Достижение любой точности — newton_gives_pos_sqrt2. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "newton_quality_bound",
    "file": "src/Sqrt2Processes.v",
-   "claim": "Обе доказаны отдельно — в файле `Sqrt2Processes.v`: каждый шаг строго точнее предыдущего (`newton_strictly_improves`), а квадратичная погрешность на шаге $n$ не превосходит $1/2^n$ (`newton_quality_bound`), так что процесс достигает любой точности (§ 4.5)."
+   "claim": "превосходит $1/2^n$ (`newton_quality_bound`), так что процесс достигает"
   },
   {
    "line": 355,
@@ -729,13 +729,13 @@
    "claim": "оно следует из разрешимости порядка рациональных чисел и записано отдельно (`quality_comparable`, файл `Sqrt2Processes.v`)."
   },
   {
-   "line": 606,
+   "line": 608,
    "page_price": "",
    "verdict": "ok",
-   "note": "pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S (:170). Closed under the global context.",
+   "note": "pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S (:170). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "pos_sqrt2_unique",
    "file": "src/Sqrt2Processes.v",
-   "claim": "При условии неотрицательности членов класс этот один: любые два таких процесса эквивалентны (`pos_sqrt2_unique`, файл `Sqrt2Processes.v`)."
+   "claim": "эквивалентны по `process_equiv` (`pos_sqrt2_unique`, файл `Sqrt2Processes.v`; а для корней произвольного многочлена $P\\inℚ[x]$ любой степени $d\\ge 1$ на отделённом от нулей $P'$ отрезке $[a,b]$ те же автоматическая фундаментальность без постулата Коши в посылке и единственность класса `process_equiv` доказаны за 0 аксиом в `algebra/SturmClosureAlgebraic.v`:"
   },
   {
    "line": 614,
@@ -853,6 +853,186 @@
    "theorem": "sqrt2_bisect_Cauchy",
    "file": "src/Sqrt2Processes.v",
    "claim": "Для процесса деления отрезка пополам эта оценка проверена теоремой `bisect_is_Cauchy` того же файла, а сам процесс сжимающихся интервалов для $\\sqrt{2}$ — с выбором половины по сравнению квадрата середины с двойкой — построен в файле `Sqrt2Processes.v` (`sqrt2_bisect`, `sqrt2_bisect_Cauchy`)."
+  },
+  {
+   "line": 331,
+   "theorem": "newton_iter_eq_pell_dyadic",
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "claim": "любой точности (§ 4.5); более того, в `foundation/LiouvilleTranscendence.v` доказано точное алгебраическое совпадение $k$-й итерации Ньютона с $2^k$-м удвоением Пелля–Брахмагупты (`newton_iter_eq_pell_dyadic`) и выведена точная *дважды экспоненциальная* оценка $r_k^2 - 2 = 1/y_k^2 \\le 1/4^{2^k}$ (`newton_sqrt2_doubly_e",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 331,
+   "theorem": "newton_sqrt2_doubly_exponential",
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "claim": "любой точности (§ 4.5); более того, в `foundation/LiouvilleTranscendence.v` доказано точное алгебраическое совпадение $k$-й итерации Ньютона с $2^k$-м удвоением Пелля–Брахмагупты (`newton_iter_eq_pell_dyadic`) и выведена точная *дважды экспоненциальная* оценка $r_k^2 - 2 = 1/y_k^2 \\le 1/4^{2^k}$ (`newton_sqrt2_doubly_e",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 1081,
+   "theorem": "process_liouville_barrier",
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "claim": "аксиом: тождество шага Ньютона и удвоения Пелля `newton_step_eq_pell_double`, дважды экспоненциальная скорость $r_k^2 - 2 = 1/y_k^2 \\le 1/4^{2^k}$, конструктивный диофантов барьер Лиувилля `process_liouville_barrier`, который квадратичные иррациональности в точности насыщают при $d=2$, и полная трансцендентность процесса Лиувилля `liouville_process_is_transcendental`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 1081,
+   "theorem": "liouville_process_is_transcendental",
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "claim": "конструктивный диофантов барьер Лиувилля `process_liouville_barrier`, который квадратичные иррациональности в точности насыщают при $d=2$, и полная трансцендентность процесса Лиувилля `liouville_process_is_transcendental`) `foundation/GapPythagoreanBoundary.v` (рациональность спектральной щели бесследового $2\\times 2$-гамильтониана равносильна пифагоровости тройки",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 1075,
+   "theorem": "qp_eval_diff_factor",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "с одномерной теоремой Гильберта о нулях $P\\mid\\operatorname{sf}(P)^m$) закрыто за 0 аксиом в `algebra/SturmClosureAlgebraic.v` (429 Qed + 9 Defined): `qp_eval_diff_factor`, `qp_div_diff_diag`, `qp_divides_pow_squarefree`, `gives_alg_root_iff_squarefree`, `alg_root_auto_Cauchy`, `alg_root_unique_class`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 1075,
+   "theorem": "qp_div_diff_diag",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "теоремой Гильберта о нулях $P\\mid\\operatorname{sf}(P)^m$) закрыто за 0 аксиом в `algebra/SturmClosureAlgebraic.v` (429 Qed + 9 Defined): `qp_eval_diff_factor`, `qp_div_diff_diag`, `qp_divides_pow_squarefree`, `gives_alg_root_iff_squarefree`, `alg_root_auto_Cauchy`, `alg_root_unique_class`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 1075,
+   "theorem": "qp_divides_pow_squarefree",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "о нулях $P\\mid\\operatorname{sf}(P)^m$) закрыто за 0 аксиом в `algebra/SturmClosureAlgebraic.v` (429 Qed + 9 Defined): `qp_eval_diff_factor`, `qp_div_diff_diag`, `qp_divides_pow_squarefree`, `gives_alg_root_iff_squarefree`, `alg_root_auto_Cauchy`, `alg_root_unique_class`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 608,
+   "theorem": "gives_alg_root_iff_squarefree",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "Коши в посылке и единственность класса `process_equiv` доказаны за 0 аксиом в `algebra/SturmClosureAlgebraic.v`: `alg_root_auto_Cauchy`, `alg_root_unique_class`, `gives_alg_root_iff_squarefree`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 608,
+   "theorem": "alg_root_auto_Cauchy",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "те же автоматическая фундаментальность без постулата Коши в посылке и единственность класса `process_equiv` доказаны за 0 аксиом в `algebra/SturmClosureAlgebraic.v`: `alg_root_auto_Cauchy`, `alg_root_unique_class`, `gives_alg_root_iff_squarefree`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 608,
+   "theorem": "alg_root_unique_class",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "фундаментальность без постулата Коши в посылке и единственность класса `process_equiv` доказаны за 0 аксиом в `algebra/SturmClosureAlgebraic.v`: `alg_root_auto_Cauchy`, `alg_root_unique_class`, `gives_alg_root_iff_squarefree`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 1081,
+   "theorem": "sturm_theorem_complete",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "(429 Qed + 9 Defined, 0 аксиом: конструктивная евклидова теорема Штурма об изоляции всех вещественных корней в $(a,b)$ без компактности Гейне–Бореля `sturm_theorem_complete`, двумерный аннулятор-результант `biv_annihilator_spec`, безмарковское расщепление «равно нулю или отделимо от нуля» `alg_real_proc_zero_or_apart` и замкнутость",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 1081,
+   "theorem": "biv_annihilator_spec",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "евклидова теорема Штурма об изоляции всех вещественных корней в $(a,b)$ без компактности Гейне–Бореля `sturm_theorem_complete`, двумерный аннулятор-результант `biv_annihilator_spec`, безмарковское расщепление «равно нулю или отделимо от нуля» `alg_real_proc_zero_or_apart` и замкнутость вещественных алгебраических процессов относительно всех",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 1081,
+   "theorem": "alg_real_proc_zero_or_apart",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "компактности Гейне–Бореля `sturm_theorem_complete`, двумерный аннулятор-результант `biv_annihilator_spec`, безмарковское расщепление «равно нулю или отделимо от нуля» `alg_real_proc_zero_or_apart` и замкнутость вещественных алгебраических процессов относительно всех операций подполя `algebraic_real_subfield_closure`). Алгебраическая сторона этих границ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 1081,
+   "theorem": "algebraic_real_subfield_closure",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "расщепление «равно нулю или отделимо от нуля» `alg_real_proc_zero_or_apart` и замкнутость вещественных алгебраических процессов относительно всех операций подполя `algebraic_real_subfield_closure`). Алгебраическая сторона этих границ возвращается в Части XI.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 1081,
+   "theorem": "cf_det_nonzero",
+   "file": "src/stdlib/ContinuedFractions.v",
+   "claim": "[^19]: За пределами частного образца $\\sqrt{2}$ общая разрешимая граница между рациональной позицией (элемент) и процессом (роль-предел) развёрнута в репозитории за 0 аксиом в серии смежных модулей: `stdlib/GeneralSqrt.v` ($\\sqrt{n} \\in ℚ \\iff n = m^2$), `foun",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/ContinuedFractions.v:154: Corollary cf_det_nonzero : forall a n, cfh a n * cfk1 a n - cfh1 a n * cfk a n <> 0."
+  },
+  {
+   "line": 1081,
+   "theorem": "is_square_Q_reflect",
+   "file": "src/foundation/DecidableBoundaryQ.v",
+   "claim": "[^19]: За пределами частного образца $\\sqrt{2}$ общая разрешимая граница между рациональной позицией (элемент) и процессом (роль-предел) развёрнута в репозитории за 0 аксиом в серии смежных модулей: `stdlib/GeneralSqrt.v` ($\\sqrt{n} \\in ℚ \\iff n = m^2$), `foun",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/DecidableBoundaryQ.v:148: Theorem is_square_Q_reflect : forall x, is_square_Q_b x = true <-> is_square_Q x."
+  },
+  {
+   "line": 1081,
+   "theorem": "newton_step_eq_pell_double",
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "claim": "[^19]: За пределами частного образца $\\sqrt{2}$ общая разрешимая граница между рациональной позицией (элемент) и процессом (роль-предел) развёрнута в репозитории за 0 аксиом в серии смежных модулей: `stdlib/GeneralSqrt.v` ($\\sqrt{n} \\in ℚ \\iff n = m^2$), `foun",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/LiouvilleTranscendence.v:482: Theorem newton_step_eq_pell_double : forall (D x y : Z), (0 < x)%Z -> (0 < y)%Z -> newton_step_D D (inject_Z x / inject_Z y) == inject_Z (fst (pell_double_pair D (x, y))) / inject_Z (snd (pell_double_pair D (x, y)))."
+  },
+  {
+   "line": 1081,
+   "theorem": "pell_double",
+   "file": "src/stdlib/PellDichotomy.v",
+   "claim": "[^19]: За пределами частного образца $\\sqrt{2}$ общая разрешимая граница между рациональной позицией (элемент) и процессом (роль-предел) развёрнута в репозитории за 0 аксиом в серии смежных модулей: `stdlib/GeneralSqrt.v` ($\\sqrt{n} \\in ℚ \\iff n = m^2$), `foun",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/PellDichotomy.v:83: Theorem pell_double : forall D x y : Z, x*x - D*(y*y) = 1 -> (x*x + D*(y*y)) * (x*x + D*(y*y)) - D * ((2*x*y) * (2*x*y)) = 1."
+  },
+  {
+   "line": 1081,
+   "theorem": "pell_square_trivial",
+   "file": "src/stdlib/PellDichotomy.v",
+   "claim": "[^19]: За пределами частного образца $\\sqrt{2}$ общая разрешимая граница между рациональной позицией (элемент) и процессом (роль-предел) развёрнута в репозитории за 0 аксиом в серии смежных модулей: `stdlib/GeneralSqrt.v` ($\\sqrt{n} \\in ℚ \\iff n = m^2$), `foun",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/PellDichotomy.v:64: Theorem pell_square_trivial : forall x y k : Z, x*x - (k*k)*(y*y) = 1 -> k*y = 0."
+  },
+  {
+   "line": 1081,
+   "theorem": "rational_root_monic_is_integer",
+   "file": "src/foundation/MonicRationalRoot.v",
+   "claim": "[^19]: За пределами частного образца $\\sqrt{2}$ общая разрешимая граница между рациональной позицией (элемент) и процессом (роль-предел) развёрнута в репозитории за 0 аксиом в серии смежных модулей: `stdlib/GeneralSqrt.v` ($\\sqrt{n} \\in ℚ \\iff n = m^2$), `foun",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/MonicRationalRoot.v:76: Theorem rational_root_monic_is_integer : forall (cs : list Z) (a b : Z), rel_prime a b -> b > 0 -> mhom cs a b = 0 -> b = 1."
   }
  ]
 }
