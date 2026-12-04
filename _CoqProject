@@ -2197,3 +2197,6 @@ src/stdlib/compression/WeightPerturbationBound.v
 src/stdlib/compression/WeightQuantizationBound.v
 src/stdlib/compression/BoundedErrorCodec.v
 src/stdlib/compression/AnswerPreservation.v
+src/stdlib/compression/QuantizationTrial.v
+src/stdlib/compression/QuantizationTrialData.v
+src/stdlib/compression/QuantizationTrialResults.v
