@@ -673,5 +673,3855 @@
                  "role-limit"
              ],
     "notes":  "STATUS header says 7 Qed; actual Qed. count = 6 (drift). 0 Admitted, 0 own Axiom/Parameter (the unsolvability engine enters as a forall-hypothesis in the capstone, discharged by imported quintic_galois_group_not_solvable)."
-}
+},
+  {
+    "path": "src/algebra/KroneckerTowerQuintic.v",
+    "cluster": "algebra",
+    "title": "Kronecker's Quotient Functor F[x]/(p(x)), General Tower Law [M:F]=[M:L][L:F], Eisenstein over Q[x], and Complete 0-Axiom Closure of Quintic x^5 - 6x + 3",
+    "topic": "Constructive Euclidean division and Bezout algorithm over any decidable Field F building Kronecker quotient F[x]/(p(x)) with field <-> irreducibility equivalence and power basis; Steinitz exchange, basis dimension invariance, general Tower Law [M:F]=[M:L][L:F], Gaussian coordinate row-reduction, subextension degree divisibility, and general 2^k obstruction in QuadTower; Gauss primitive reduction and Eisenstein criterion over Q[x] of arbitrary degree; and complete 0-axiom closure for x^5 - 6x + 3 (irreducibility, degree-5 Kronecker field, exact 3 Cauchy-real roots via iff classification, and unsolvability of all 240 (5-cycle, transposition) pairs in S5).",
+    "role": "Flagship P1.3 algebraic/analytic/group synthesis closing the major Part XI structural backlogs across Chapters XI.1, XI.2, XI.3, XI.5, and XI.6.",
+    "qed": 217,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Lia ZArith Znumtheory List Bool PeanoNat Lqa Setoid Morphisms Ring Ring_theory",
+      "ToS: stdlib.GroupTheory stdlib.RingField CauchyReal algebra.FieldExtension algebra.QuadraticExtension algebra.IrreducibilityQ algebra.QuadraticTower algebra.SolvableGroup algebra.PermutationGroups"
+    ],
+    "err": {
+      "elements": "конечные списки коэффициентов над разрешимым полем F, базисные наборы и матрицы координат, целочисленные многочлены Z[x], бисекционные последовательности Коши на Q и 120 перестановок пяти точек.",
+      "roles": "F[x]/(p(x)) как универсальный этаж присоединения корня Кронекера; длина базиса как инвариантный ярус степени; делимость [L:F] | [M:F] как фильтр башни 2^k; три изолирующие коробки и 240 пар образующих как свидетель препятствия для x^5 - 6x + 3.",
+      "rules": "деление с остатком и соотношение Безу в F[x]; обмен Штейница и исключение Гаусса; сведение Гаусса к примитивным многочленам и критерий Эйзенштейна; кусочная монотонность с барьером |f(x)| >= 1/2 и сопряжение 5-циклов в S5.",
+      "p4": "расширения полей строятся конечными остатками по Кронекеру без леммы Цорна и без готового Qbar; вещественные корни x^5 - 6x + 3 предъявлены и исчерпаны процессами Коши за 0 аксиом без поля R/C и классической логики."
+    },
+    "lemmas": [
+      {
+        "name": "fp_coeff",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_coeff"
+      },
+      {
+        "name": "fp_eq",
+        "kind": "Definition",
+        "role": "Definition fp_eq"
+      },
+      {
+        "name": "fp_eq_refl",
+        "kind": "Lemma",
+        "role": "Lemma fp_eq_refl"
+      },
+      {
+        "name": "fp_eq_sym",
+        "kind": "Lemma",
+        "role": "Lemma fp_eq_sym"
+      },
+      {
+        "name": "fp_eq_trans",
+        "kind": "Lemma",
+        "role": "Lemma fp_eq_trans"
+      },
+      {
+        "name": "fp_sth",
+        "kind": "Lemma",
+        "role": "Lemma fp_sth"
+      },
+      {
+        "name": "fp_coeff_ge_len",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_ge_len"
+      },
+      {
+        "name": "fp_trim",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_trim"
+      },
+      {
+        "name": "fp_coeff_trim",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_trim"
+      },
+      {
+        "name": "fp_trim_eq",
+        "kind": "Lemma",
+        "role": "Lemma fp_trim_eq"
+      },
+      {
+        "name": "fp_trim_last_nz",
+        "kind": "Lemma",
+        "role": "Lemma fp_trim_last_nz"
+      },
+      {
+        "name": "fp_len",
+        "kind": "Definition",
+        "role": "Definition fp_len"
+      },
+      {
+        "name": "fp_coeff_last_nz",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_last_nz"
+      },
+      {
+        "name": "fp_len_le_iff",
+        "kind": "Lemma",
+        "role": "Lemma fp_len_le_iff"
+      },
+      {
+        "name": "fp_len_compat",
+        "kind": "Lemma",
+        "role": "Lemma fp_len_compat"
+      },
+      {
+        "name": "fp_len_zero_iff",
+        "kind": "Lemma",
+        "role": "Lemma fp_len_zero_iff"
+      },
+      {
+        "name": "fp_eq_dec",
+        "kind": "Lemma",
+        "role": "Lemma fp_eq_dec"
+      },
+      {
+        "name": "fp_add",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_add"
+      },
+      {
+        "name": "fp_opp",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_opp"
+      },
+      {
+        "name": "fp_sub",
+        "kind": "Definition",
+        "role": "Definition fp_sub"
+      },
+      {
+        "name": "fp_scale",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_scale"
+      },
+      {
+        "name": "fp_mul",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_mul"
+      },
+      {
+        "name": "fp_coeff_nil",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_nil"
+      },
+      {
+        "name": "fp_coeff_add",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_add"
+      },
+      {
+        "name": "fp_coeff_opp",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_opp"
+      },
+      {
+        "name": "fp_coeff_scale",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_scale"
+      },
+      {
+        "name": "fp_coeff_shift",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_shift"
+      },
+      {
+        "name": "fp_add_compat",
+        "kind": "Lemma",
+        "role": "Lemma fp_add_compat"
+      },
+      {
+        "name": "fp_opp_compat",
+        "kind": "Lemma",
+        "role": "Lemma fp_opp_compat"
+      },
+      {
+        "name": "fp_scale_compat",
+        "kind": "Lemma",
+        "role": "Lemma fp_scale_compat"
+      },
+      {
+        "name": "fp_shift_compat",
+        "kind": "Lemma",
+        "role": "Lemma fp_shift_compat"
+      },
+      {
+        "name": "fp_mul_compat",
+        "kind": "Lemma",
+        "role": "Lemma fp_mul_compat"
+      },
+      {
+        "name": "fp_ext",
+        "kind": "Lemma",
+        "role": "Lemma fp_ext"
+      },
+      {
+        "name": "fp_add_0_l",
+        "kind": "Lemma",
+        "role": "Lemma fp_add_0_l"
+      },
+      {
+        "name": "fp_add_comm",
+        "kind": "Lemma",
+        "role": "Lemma fp_add_comm"
+      },
+      {
+        "name": "fp_add_assoc",
+        "kind": "Lemma",
+        "role": "Lemma fp_add_assoc"
+      },
+      {
+        "name": "fp_opp_r",
+        "kind": "Lemma",
+        "role": "Lemma fp_opp_r"
+      },
+      {
+        "name": "fp_mul_1_l",
+        "kind": "Lemma",
+        "role": "Lemma fp_mul_1_l"
+      },
+      {
+        "name": "fp_mul_nil_r",
+        "kind": "Lemma",
+        "role": "Lemma fp_mul_nil_r"
+      },
+      {
+        "name": "fp_mul_shift_r",
+        "kind": "Lemma",
+        "role": "Lemma fp_mul_shift_r"
+      },
+      {
+        "name": "fp_distrib_r",
+        "kind": "Lemma",
+        "role": "Lemma fp_distrib_r"
+      },
+      {
+        "name": "fp_mul_comm",
+        "kind": "Lemma",
+        "role": "Lemma fp_mul_comm"
+      },
+      {
+        "name": "fp_scale_mul_l",
+        "kind": "Lemma",
+        "role": "Lemma fp_scale_mul_l"
+      },
+      {
+        "name": "fp_mul_assoc",
+        "kind": "Lemma",
+        "role": "Lemma fp_mul_assoc"
+      },
+      {
+        "name": "fp_rth",
+        "kind": "Lemma",
+        "role": "Lemma fp_rth"
+      },
+      {
+        "name": "fp_monom",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_monom"
+      },
+      {
+        "name": "fp_coeff_monom",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_monom"
+      },
+      {
+        "name": "fp_coeff_mul_monom",
+        "kind": "Lemma",
+        "role": "Lemma fp_coeff_mul_monom"
+      },
+      {
+        "name": "fp_len_add_le",
+        "kind": "Lemma",
+        "role": "Lemma fp_len_add_le"
+      },
+      {
+        "name": "fp_len_opp",
+        "kind": "Lemma",
+        "role": "Lemma fp_len_opp"
+      },
+      {
+        "name": "fp_mul_coeff_top",
+        "kind": "Lemma",
+        "role": "Lemma fp_mul_coeff_top"
+      },
+      {
+        "name": "fp_len_mul_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma fp_len_mul_nonzero"
+      },
+      {
+        "name": "fp_div_step",
+        "kind": "Definition",
+        "role": "Definition fp_div_step"
+      },
+      {
+        "name": "fp_divmod_fuel",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_divmod_fuel"
+      },
+      {
+        "name": "fp_divmod",
+        "kind": "Definition",
+        "role": "Definition fp_divmod"
+      },
+      {
+        "name": "fp_rem",
+        "kind": "Definition",
+        "role": "Definition fp_rem"
+      },
+      {
+        "name": "fp_div_step_shrinks",
+        "kind": "Lemma",
+        "role": "Lemma fp_div_step_shrinks"
+      },
+      {
+        "name": "fp_divmod_fuel_spec",
+        "kind": "Lemma",
+        "role": "Lemma fp_divmod_fuel_spec"
+      },
+      {
+        "name": "fp_divmod_spec",
+        "kind": "Theorem",
+        "role": "★ деление с остатком в F[x] над произвольным разрешимым полем F"
+      },
+      {
+        "name": "fp_egcd_fuel",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_egcd_fuel"
+      },
+      {
+        "name": "fp_egcd",
+        "kind": "Definition",
+        "role": "Definition fp_egcd"
+      },
+      {
+        "name": "fp_divides",
+        "kind": "Definition",
+        "role": "Definition fp_divides"
+      },
+      {
+        "name": "fp_egcd_fuel_spec",
+        "kind": "Lemma",
+        "role": "Lemma fp_egcd_fuel_spec"
+      },
+      {
+        "name": "fp_egcd_spec",
+        "kind": "Theorem",
+        "role": "★ расширенный алгоритм Евклида — соотношение Безу в F[x]"
+      },
+      {
+        "name": "fp_irreducible",
+        "kind": "Definition",
+        "role": "Definition fp_irreducible"
+      },
+      {
+        "name": "kron_eq",
+        "kind": "Definition",
+        "role": "Definition kron_eq"
+      },
+      {
+        "name": "kron_eq_refl",
+        "kind": "Lemma",
+        "role": "Lemma kron_eq_refl"
+      },
+      {
+        "name": "kron_eq_sym",
+        "kind": "Lemma",
+        "role": "Lemma kron_eq_sym"
+      },
+      {
+        "name": "kron_eq_trans",
+        "kind": "Lemma",
+        "role": "Lemma kron_eq_trans"
+      },
+      {
+        "name": "kron_add_compat",
+        "kind": "Lemma",
+        "role": "Lemma kron_add_compat"
+      },
+      {
+        "name": "kron_opp_compat",
+        "kind": "Lemma",
+        "role": "Lemma kron_opp_compat"
+      },
+      {
+        "name": "kron_mul_compat",
+        "kind": "Lemma",
+        "role": "Lemma kron_mul_compat"
+      },
+      {
+        "name": "fp_eq_implies_kron",
+        "kind": "Lemma",
+        "role": "Lemma fp_eq_implies_kron"
+      },
+      {
+        "name": "KronGroup",
+        "kind": "Definition",
+        "role": "Definition KronGroup"
+      },
+      {
+        "name": "KronRing",
+        "kind": "Definition",
+        "role": "фактор-кольцо F[x]/(p(x)) с каноническим умножением по модулю p(x)"
+      },
+      {
+        "name": "kron_zero_iff_rem_zero",
+        "kind": "Lemma",
+        "role": "Lemma kron_zero_iff_rem_zero"
+      },
+      {
+        "name": "kron_eq_dec",
+        "kind": "Lemma",
+        "role": "разрешимость равенства в F[x]/(p(x)) через нормализацию остатков"
+      },
+      {
+        "name": "kron_rem_equiv",
+        "kind": "Lemma",
+        "role": "Lemma kron_rem_equiv"
+      },
+      {
+        "name": "kron_p_pos",
+        "kind": "Lemma",
+        "role": "Lemma kron_p_pos"
+      },
+      {
+        "name": "kron_inv",
+        "kind": "Definition",
+        "role": "Definition kron_inv"
+      },
+      {
+        "name": "fp_len_1_is_const",
+        "kind": "Lemma",
+        "role": "Lemma fp_len_1_is_const"
+      },
+      {
+        "name": "kron_inv_r_raw",
+        "kind": "Lemma",
+        "role": "Lemma kron_inv_r_raw"
+      },
+      {
+        "name": "kron_inv_compat",
+        "kind": "Lemma",
+        "role": "Lemma kron_inv_compat"
+      },
+      {
+        "name": "KronExt",
+        "kind": "Definition",
+        "role": "★ универсальное поле Кронекера F[x]/(p(x)) для неприводимого p(x)"
+      },
+      {
+        "name": "kron_nontrivial",
+        "kind": "Lemma",
+        "role": "Lemma kron_nontrivial"
+      },
+      {
+        "name": "kron_field_iff_irreducible",
+        "kind": "Theorem",
+        "role": "★★ F[x]/(p(x)) является полем тогда и только тогда, когда многочлен p неприводим"
+      },
+      {
+        "name": "fp_eval_ext",
+        "kind": "Fixpoint",
+        "role": "Fixpoint fp_eval_ext"
+      },
+      {
+        "name": "kron_of",
+        "kind": "Definition",
+        "role": "Definition kron_of"
+      },
+      {
+        "name": "kron_root",
+        "kind": "Definition",
+        "role": "Definition kron_root"
+      },
+      {
+        "name": "fp_eval_kron_id",
+        "kind": "Lemma",
+        "role": "Lemma fp_eval_kron_id"
+      },
+      {
+        "name": "kron_adjoins_root",
+        "kind": "Theorem",
+        "role": "★★ класс переменной x = [0;1] является точным корнем p(x) = 0 в F[x]/(p(x))"
+      },
+      {
+        "name": "is_field_hom",
+        "kind": "Definition",
+        "role": "Definition is_field_hom"
+      },
+      {
+        "name": "field_hom_opp",
+        "kind": "Lemma",
+        "role": "Lemma field_hom_opp"
+      },
+      {
+        "name": "field_hom_comp",
+        "kind": "Lemma",
+        "role": "Lemma field_hom_comp"
+      },
+      {
+        "name": "lin_comb",
+        "kind": "Fixpoint",
+        "role": "Fixpoint lin_comb"
+      },
+      {
+        "name": "in_span",
+        "kind": "Definition",
+        "role": "Definition in_span"
+      },
+      {
+        "name": "spans",
+        "kind": "Definition",
+        "role": "Definition spans"
+      },
+      {
+        "name": "lin_indep",
+        "kind": "Definition",
+        "role": "Definition lin_indep"
+      },
+      {
+        "name": "is_basis",
+        "kind": "Definition",
+        "role": "Definition is_basis"
+      },
+      {
+        "name": "iota_wd",
+        "kind": "Lemma",
+        "role": "Lemma iota_wd"
+      },
+      {
+        "name": "lin_comb_zero_cs",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_zero_cs"
+      },
+      {
+        "name": "lin_comb_add",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_add"
+      },
+      {
+        "name": "lin_comb_scale",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_scale"
+      },
+      {
+        "name": "in_span_zero",
+        "kind": "Lemma",
+        "role": "Lemma in_span_zero"
+      },
+      {
+        "name": "in_span_add",
+        "kind": "Lemma",
+        "role": "Lemma in_span_add"
+      },
+      {
+        "name": "in_span_scale",
+        "kind": "Lemma",
+        "role": "Lemma in_span_scale"
+      },
+      {
+        "name": "in_span_wd",
+        "kind": "Lemma",
+        "role": "Lemma in_span_wd"
+      },
+      {
+        "name": "in_span_elem",
+        "kind": "Lemma",
+        "role": "Lemma in_span_elem"
+      },
+      {
+        "name": "in_span_trans",
+        "kind": "Lemma",
+        "role": "Lemma in_span_trans"
+      },
+      {
+        "name": "remove_nth",
+        "kind": "Fixpoint",
+        "role": "Fixpoint remove_nth"
+      },
+      {
+        "name": "length_remove_nth",
+        "kind": "Lemma",
+        "role": "Lemma length_remove_nth"
+      },
+      {
+        "name": "pivot_exchange",
+        "kind": "Lemma",
+        "role": "Lemma pivot_exchange"
+      },
+      {
+        "name": "proj_list",
+        "kind": "Fixpoint",
+        "role": "Fixpoint proj_list"
+      },
+      {
+        "name": "extract_proj_witness",
+        "kind": "Lemma",
+        "role": "Lemma extract_proj_witness"
+      },
+      {
+        "name": "proj_list_lin_comb",
+        "kind": "Lemma",
+        "role": "Lemma proj_list_lin_comb"
+      },
+      {
+        "name": "steinitz_bound",
+        "kind": "Theorem",
+        "role": "★ лемма обмена Штейница: мощность линейно независимого набора не превосходит мощности порождающего"
+      },
+      {
+        "name": "dimension_invariant",
+        "kind": "Theorem",
+        "role": "★★ инвариантность длины базиса конечномерного расширения над разрешимым полем"
+      },
+      {
+        "name": "prod_basis",
+        "kind": "Definition",
+        "role": "Definition prod_basis"
+      },
+      {
+        "name": "prod_basis_cons",
+        "kind": "Lemma",
+        "role": "Lemma prod_basis_cons"
+      },
+      {
+        "name": "length_prod_basis",
+        "kind": "Lemma",
+        "role": "Lemma length_prod_basis"
+      },
+      {
+        "name": "comp_hom",
+        "kind": "Definition",
+        "role": "Definition comp_hom"
+      },
+      {
+        "name": "kappa_wd",
+        "kind": "Lemma",
+        "role": "Lemma kappa_wd"
+      },
+      {
+        "name": "lin_comb_app",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_app"
+      },
+      {
+        "name": "lin_comb_block",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_block"
+      },
+      {
+        "name": "tower_product_basis",
+        "kind": "Theorem",
+        "role": "★ произведение базисов образует базис составного расширения M/F"
+      },
+      {
+        "name": "general_tower_law",
+        "kind": "Theorem",
+        "role": "★★ общий закон башни степеней [M:F] = [M:L] * [L:F] для произвольных полей"
+      },
+      {
+        "name": "kron_of_is_field_hom",
+        "kind": "Lemma",
+        "role": "Lemma kron_of_is_field_hom"
+      },
+      {
+        "name": "kron_pows",
+        "kind": "Fixpoint",
+        "role": "Fixpoint kron_pows"
+      },
+      {
+        "name": "length_kron_pows",
+        "kind": "Lemma",
+        "role": "Lemma length_kron_pows"
+      },
+      {
+        "name": "lin_comb_map_shift",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_map_shift"
+      },
+      {
+        "name": "lin_comb_kron_pows",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_kron_pows"
+      },
+      {
+        "name": "kron_power_basis",
+        "kind": "Theorem",
+        "role": "★ степенной базис {1, alpha, ..., alpha^(d-1)} длины deg p для F[x]/(p(x))"
+      },
+      {
+        "name": "vec_add",
+        "kind": "Fixpoint",
+        "role": "Fixpoint vec_add"
+      },
+      {
+        "name": "vec_scale",
+        "kind": "Definition",
+        "role": "Definition vec_scale"
+      },
+      {
+        "name": "vec_sub",
+        "kind": "Definition",
+        "role": "Definition vec_sub"
+      },
+      {
+        "name": "vec_comb",
+        "kind": "Fixpoint",
+        "role": "Fixpoint vec_comb"
+      },
+      {
+        "name": "vec_in_span",
+        "kind": "Definition",
+        "role": "Definition vec_in_span"
+      },
+      {
+        "name": "vec_comb_length",
+        "kind": "Lemma",
+        "role": "Lemma vec_comb_length"
+      },
+      {
+        "name": "vec_comb_cons_coord",
+        "kind": "Lemma",
+        "role": "Lemma vec_comb_cons_coord"
+      },
+      {
+        "name": "find_nonzero_head",
+        "kind": "Lemma",
+        "role": "Lemma find_nonzero_head"
+      },
+      {
+        "name": "vec_eq_refl_len",
+        "kind": "Lemma",
+        "role": "Lemma vec_eq_refl_len"
+      },
+      {
+        "name": "vec_eq_sym",
+        "kind": "Lemma",
+        "role": "Lemma vec_eq_sym"
+      },
+      {
+        "name": "vec_eq_trans",
+        "kind": "Lemma",
+        "role": "Lemma vec_eq_trans"
+      },
+      {
+        "name": "vec_comb_zero_cs",
+        "kind": "Lemma",
+        "role": "Lemma vec_comb_zero_cs"
+      },
+      {
+        "name": "vec_comb_elem",
+        "kind": "Lemma",
+        "role": "Lemma vec_comb_elem"
+      },
+      {
+        "name": "vec_add_comm_eq",
+        "kind": "Lemma",
+        "role": "Lemma vec_add_comm_eq"
+      },
+      {
+        "name": "vec_comb_add_cs",
+        "kind": "Lemma",
+        "role": "Lemma vec_comb_add_cs"
+      },
+      {
+        "name": "vec_comb_scale_cs",
+        "kind": "Lemma",
+        "role": "Lemma vec_comb_scale_cs"
+      },
+      {
+        "name": "vec_in_span_dec_prop",
+        "kind": "Theorem",
+        "role": "★ конструктивный строковый алгоритм Гаусса проверки принадлежности линейной оболочке в F^m"
+      },
+      {
+        "name": "sd_kappa_wd",
+        "kind": "Lemma",
+        "role": "Lemma sd_kappa_wd"
+      },
+      {
+        "name": "lin_comb_vec_add",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_vec_add"
+      },
+      {
+        "name": "lin_comb_vec_eq",
+        "kind": "Lemma",
+        "role": "Lemma lin_comb_vec_eq"
+      },
+      {
+        "name": "in_span_F_dec_prop",
+        "kind": "Lemma",
+        "role": "Lemma in_span_F_dec_prop"
+      },
+      {
+        "name": "in_span_L_iff_F",
+        "kind": "Lemma",
+        "role": "Lemma in_span_L_iff_F"
+      },
+      {
+        "name": "lin_indep_L_extend",
+        "kind": "Lemma",
+        "role": "Lemma lin_indep_L_extend"
+      },
+      {
+        "name": "subextension_degree_divides",
+        "kind": "Theorem",
+        "role": "★★ делимость степени промежуточного подполя [L:F] | [M:F]"
+      },
+      {
+        "name": "Q_field_nontrivial",
+        "kind": "Lemma",
+        "role": "Lemma Q_field_nontrivial"
+      },
+      {
+        "name": "qx_is_field_hom",
+        "kind": "Lemma",
+        "role": "Lemma qx_is_field_hom"
+      },
+      {
+        "name": "qx_std_basis",
+        "kind": "Lemma",
+        "role": "Lemma qx_std_basis"
+      },
+      {
+        "name": "quad_tower_has_pow2_basis",
+        "kind": "Theorem",
+        "role": "★ базис размера 2^h на каждом h-м этаже квадратичной башни QuadTower"
+      },
+      {
+        "name": "lead_nz_fp_len_Q",
+        "kind": "Lemma",
+        "role": "Lemma lead_nz_fp_len_Q"
+      },
+      {
+        "name": "irreducible_Q_to_fp",
+        "kind": "Lemma",
+        "role": "Lemma irreducible_Q_to_fp"
+      },
+      {
+        "name": "eh_iota_wd",
+        "kind": "Lemma",
+        "role": "Lemma eh_iota_wd"
+      },
+      {
+        "name": "fp_eval_ext_add",
+        "kind": "Lemma",
+        "role": "Lemma fp_eval_ext_add"
+      },
+      {
+        "name": "fp_eval_ext_opp",
+        "kind": "Lemma",
+        "role": "Lemma fp_eval_ext_opp"
+      },
+      {
+        "name": "fp_eval_ext_scale",
+        "kind": "Lemma",
+        "role": "Lemma fp_eval_ext_scale"
+      },
+      {
+        "name": "fp_eval_ext_mul",
+        "kind": "Lemma",
+        "role": "Lemma fp_eval_ext_mul"
+      },
+      {
+        "name": "fp_eval_ext_wd",
+        "kind": "Lemma",
+        "role": "Lemma fp_eval_ext_wd"
+      },
+      {
+        "name": "root_induces_kron_hom",
+        "kind": "Lemma",
+        "role": "Lemma root_induces_kron_hom"
+      },
+      {
+        "name": "quad_tower_nontrivial",
+        "kind": "Lemma",
+        "role": "Lemma quad_tower_nontrivial"
+      },
+      {
+        "name": "quad_tower_irreducible_root_deg_divides_pow2",
+        "kind": "Theorem",
+        "role": "★★ корень неприводимого многочлена f на h-м этаже QuadTower вынуждает deg f | 2^h"
+      },
+      {
+        "name": "odd_factor_not_div_pow2",
+        "kind": "Lemma",
+        "role": "Lemma odd_factor_not_div_pow2"
+      },
+      {
+        "name": "odd_degree_irreducible_no_root_in_quad_tower",
+        "kind": "Theorem",
+        "role": "★★ ни один неприводимый многочлен с нечётным простым делителем степени не имеет корня в QuadTower"
+      },
+      {
+        "name": "zp_coeff",
+        "kind": "Fixpoint",
+        "role": "Fixpoint zp_coeff"
+      },
+      {
+        "name": "zp_add",
+        "kind": "Fixpoint",
+        "role": "Fixpoint zp_add"
+      },
+      {
+        "name": "zp_scale",
+        "kind": "Definition",
+        "role": "Definition zp_scale"
+      },
+      {
+        "name": "zp_mul",
+        "kind": "Fixpoint",
+        "role": "Fixpoint zp_mul"
+      },
+      {
+        "name": "zp_to_Q",
+        "kind": "Definition",
+        "role": "Definition zp_to_Q"
+      },
+      {
+        "name": "zp_coeff_add",
+        "kind": "Lemma",
+        "role": "Lemma zp_coeff_add"
+      },
+      {
+        "name": "zp_coeff_scale",
+        "kind": "Lemma",
+        "role": "Lemma zp_coeff_scale"
+      },
+      {
+        "name": "zp_mul_nil_r",
+        "kind": "Lemma",
+        "role": "Lemma zp_mul_nil_r"
+      },
+      {
+        "name": "zp_mul_shift_r",
+        "kind": "Lemma",
+        "role": "Lemma zp_mul_shift_r"
+      },
+      {
+        "name": "zp_mul_comm_coeff",
+        "kind": "Lemma",
+        "role": "Lemma zp_mul_comm_coeff"
+      },
+      {
+        "name": "gauss_zp_mul_not_div",
+        "kind": "Lemma",
+        "role": "лемма Гаусса о первом неделимом на p коэффициенте произведения целочисленных многочленов"
+      },
+      {
+        "name": "first_nondiv",
+        "kind": "Fixpoint",
+        "role": "Fixpoint first_nondiv"
+      },
+      {
+        "name": "Z_rem_0_iff_div",
+        "kind": "Lemma",
+        "role": "Lemma Z_rem_0_iff_div"
+      },
+      {
+        "name": "first_nondiv_spec",
+        "kind": "Lemma",
+        "role": "Lemma first_nondiv_spec"
+      },
+      {
+        "name": "clear_den",
+        "kind": "Fixpoint",
+        "role": "Fixpoint clear_den"
+      },
+      {
+        "name": "zp_coeff_to_Q",
+        "kind": "Lemma",
+        "role": "Lemma zp_coeff_to_Q"
+      },
+      {
+        "name": "zp_to_Q_mul",
+        "kind": "Lemma",
+        "role": "Lemma zp_to_Q_mul"
+      },
+      {
+        "name": "clear_den_spec",
+        "kind": "Lemma",
+        "role": "Lemma clear_den_spec"
+      },
+      {
+        "name": "zp_gcd",
+        "kind": "Fixpoint",
+        "role": "Fixpoint zp_gcd"
+      },
+      {
+        "name": "zp_gcd_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma zp_gcd_nonneg"
+      },
+      {
+        "name": "zp_gcd_div_coeff",
+        "kind": "Lemma",
+        "role": "Lemma zp_gcd_div_coeff"
+      },
+      {
+        "name": "zp_gcd_greatest",
+        "kind": "Lemma",
+        "role": "Lemma zp_gcd_greatest"
+      },
+      {
+        "name": "zp_prim_part",
+        "kind": "Definition",
+        "role": "Definition zp_prim_part"
+      },
+      {
+        "name": "zp_prim_part_spec",
+        "kind": "Lemma",
+        "role": "★ выделение примитивной части многочлена в Z[x] и неделимость всех коэффициентов на простое p"
+      },
+      {
+        "name": "eisenstein_irreducible_Q",
+        "kind": "Theorem",
+        "role": "★★ общий критерий неприводимости Эйзенштейна над Q[x] для произвольной степени d >= 1"
+      },
+      {
+        "name": "prime_3",
+        "kind": "Lemma",
+        "role": "Lemma prime_3"
+      },
+      {
+        "name": "quintic_poly_Z",
+        "kind": "Definition",
+        "role": "Definition quintic_poly_Z"
+      },
+      {
+        "name": "quintic_poly_Q",
+        "kind": "Definition",
+        "role": "Definition quintic_poly_Q"
+      },
+      {
+        "name": "quintic_poly_Q_explicit",
+        "kind": "Lemma",
+        "role": "Lemma quintic_poly_Q_explicit"
+      },
+      {
+        "name": "quintic_poly_Q_degree",
+        "kind": "Lemma",
+        "role": "Lemma quintic_poly_Q_degree"
+      },
+      {
+        "name": "quintic_x5m6x3_irreducible_Q",
+        "kind": "Theorem",
+        "role": "★★ неприводимость квинтики x^5 - 6x + 3 над Q по критерию Эйзенштейна при p = 3"
+      },
+      {
+        "name": "QuinticField",
+        "kind": "Definition",
+        "role": "★ конструктивное поле Кронекера степени 5: Q[x]/(x^5 - 6x + 3)"
+      },
+      {
+        "name": "quintic_adjoined_root",
+        "kind": "Definition",
+        "role": "Definition quintic_adjoined_root"
+      },
+      {
+        "name": "quintic_field_degree_5_and_root",
+        "kind": "Theorem",
+        "role": "★ базис длины 5 и точный присоединённый корень для QuinticField"
+      },
+      {
+        "name": "quintic_x5m6x3_no_root_in_quad_tower",
+        "kind": "Theorem",
+        "role": "★ неконструктивность корней x^5 - 6x + 3 в любой квадратичной башне QuadTower"
+      },
+      {
+        "name": "q5_eval",
+        "kind": "Definition",
+        "role": "Definition q5_eval"
+      },
+      {
+        "name": "q5_eval_eq_poly",
+        "kind": "Lemma",
+        "role": "Lemma q5_eval_eq_poly"
+      },
+      {
+        "name": "q5_slope4",
+        "kind": "Definition",
+        "role": "Definition q5_slope4"
+      },
+      {
+        "name": "q5_diff_factor",
+        "kind": "Lemma",
+        "role": "Lemma q5_diff_factor"
+      },
+      {
+        "name": "q5_slope4_sym_opp",
+        "kind": "Lemma",
+        "role": "Lemma q5_slope4_sym_opp"
+      },
+      {
+        "name": "Qmul_nonneg_le",
+        "kind": "Lemma",
+        "role": "Lemma Qmul_nonneg_le"
+      },
+      {
+        "name": "q5_slope4_ge_one_pos",
+        "kind": "Lemma",
+        "role": "Lemma q5_slope4_ge_one_pos"
+      },
+      {
+        "name": "q5_slope4_ge_one_neg",
+        "kind": "Lemma",
+        "role": "Lemma q5_slope4_ge_one_neg"
+      },
+      {
+        "name": "q5_slope4_le_neg_one_unit",
+        "kind": "Lemma",
+        "role": "Lemma q5_slope4_le_neg_one_unit"
+      },
+      {
+        "name": "q5_inc_on_right",
+        "kind": "Lemma",
+        "role": "Lemma q5_inc_on_right"
+      },
+      {
+        "name": "q5_inc_on_left",
+        "kind": "Lemma",
+        "role": "Lemma q5_inc_on_left"
+      },
+      {
+        "name": "q5_dec_on_unit",
+        "kind": "Lemma",
+        "role": "Lemma q5_dec_on_unit"
+      },
+      {
+        "name": "q5_expansive_left",
+        "kind": "Lemma",
+        "role": "Lemma q5_expansive_left"
+      },
+      {
+        "name": "q5_expansive_unit",
+        "kind": "Lemma",
+        "role": "Lemma q5_expansive_unit"
+      },
+      {
+        "name": "q5_expansive_right",
+        "kind": "Lemma",
+        "role": "Lemma q5_expansive_right"
+      },
+      {
+        "name": "q5_lipschitz_box",
+        "kind": "Lemma",
+        "role": "Lemma q5_lipschitz_box"
+      },
+      {
+        "name": "q5_lipschitz_box3",
+        "kind": "Lemma",
+        "role": "Lemma q5_lipschitz_box3"
+      },
+      {
+        "name": "q5_at_neg2",
+        "kind": "Lemma",
+        "role": "Lemma q5_at_neg2"
+      },
+      {
+        "name": "q5_at_neg3_2",
+        "kind": "Lemma",
+        "role": "Lemma q5_at_neg3_2"
+      },
+      {
+        "name": "q5_at_2_5",
+        "kind": "Lemma",
+        "role": "Lemma q5_at_2_5"
+      },
+      {
+        "name": "q5_at_3_5",
+        "kind": "Lemma",
+        "role": "Lemma q5_at_3_5"
+      },
+      {
+        "name": "q5_at_6_5",
+        "kind": "Lemma",
+        "role": "Lemma q5_at_6_5"
+      },
+      {
+        "name": "q5_at_3_2",
+        "kind": "Lemma",
+        "role": "Lemma q5_at_3_2"
+      },
+      {
+        "name": "in_box",
+        "kind": "Definition",
+        "role": "Definition in_box"
+      },
+      {
+        "name": "in_root_boxes",
+        "kind": "Definition",
+        "role": "Definition in_root_boxes"
+      },
+      {
+        "name": "pow5_le_11_10",
+        "kind": "Lemma",
+        "role": "Lemma pow5_le_11_10"
+      },
+      {
+        "name": "q5_outside_boxes_ge_half",
+        "kind": "Lemma",
+        "role": "равномерный ненулевой барьер |x^5 - 6x + 3| >= 1/2 вне трёх изолирующих коробок"
+      },
+      {
+        "name": "in_root_boxes_dec",
+        "kind": "Lemma",
+        "role": "Lemma in_root_boxes_dec"
+      },
+      {
+        "name": "q_nonpos",
+        "kind": "Definition",
+        "role": "Definition q_nonpos"
+      },
+      {
+        "name": "q_nonpos_iff",
+        "kind": "Lemma",
+        "role": "Lemma q_nonpos_iff"
+      },
+      {
+        "name": "bisect_iv",
+        "kind": "Fixpoint",
+        "role": "Fixpoint bisect_iv"
+      },
+      {
+        "name": "qpow_half",
+        "kind": "Fixpoint",
+        "role": "Fixpoint qpow_half"
+      },
+      {
+        "name": "qpow_half_pos",
+        "kind": "Lemma",
+        "role": "Lemma qpow_half_pos"
+      },
+      {
+        "name": "qnat1",
+        "kind": "Fixpoint",
+        "role": "Fixpoint qnat1"
+      },
+      {
+        "name": "qpow_half_small",
+        "kind": "Lemma",
+        "role": "Lemma qpow_half_small"
+      },
+      {
+        "name": "bisect_iv_inv",
+        "kind": "Lemma",
+        "role": "Lemma bisect_iv_inv"
+      },
+      {
+        "name": "bisect_iv_nested_step",
+        "kind": "Lemma",
+        "role": "Lemma bisect_iv_nested_step"
+      },
+      {
+        "name": "bisect_iv_nested",
+        "kind": "Lemma",
+        "role": "Lemma bisect_iv_nested"
+      },
+      {
+        "name": "bisect_seq",
+        "kind": "Definition",
+        "role": "Definition bisect_seq"
+      },
+      {
+        "name": "qdiv_lt_mul",
+        "kind": "Lemma",
+        "role": "Lemma qdiv_lt_mul"
+      },
+      {
+        "name": "bisect_seq_is_cauchy",
+        "kind": "Lemma",
+        "role": "свойство Коши конструктивной бисекции для любой функции со сменой знака"
+      },
+      {
+        "name": "bisect_seq_root_limit",
+        "kind": "Lemma",
+        "role": "сходимость остатка f(l_n) -> 0 на бисекционном процессе для липшицевых функций"
+      },
+      {
+        "name": "quintic_r1",
+        "kind": "Definition",
+        "role": "конструктивный вещественный корень Коши r1 в [-2, -3/2]"
+      },
+      {
+        "name": "q5_neg",
+        "kind": "Definition",
+        "role": "Definition q5_neg"
+      },
+      {
+        "name": "quintic_r2",
+        "kind": "Definition",
+        "role": "конструктивный вещественный корень Коши r2 в [2/5, 3/5]"
+      },
+      {
+        "name": "quintic_r3",
+        "kind": "Definition",
+        "role": "конструктивный вещественный корень Коши r3 в [6/5, 3/2]"
+      },
+      {
+        "name": "quintic_r1_in_box",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r1_in_box"
+      },
+      {
+        "name": "quintic_r2_in_box",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r2_in_box"
+      },
+      {
+        "name": "quintic_r3_in_box",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r3_in_box"
+      },
+      {
+        "name": "is_quintic_real_root",
+        "kind": "Definition",
+        "role": "Definition is_quintic_real_root"
+      },
+      {
+        "name": "quintic_r1_is_root",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r1_is_root"
+      },
+      {
+        "name": "quintic_r2_is_root",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r2_is_root"
+      },
+      {
+        "name": "quintic_r3_is_root",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r3_is_root"
+      },
+      {
+        "name": "quintic_r1_neq_r2",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r1_neq_r2"
+      },
+      {
+        "name": "quintic_r1_neq_r3",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r1_neq_r3"
+      },
+      {
+        "name": "quintic_r2_neq_r3",
+        "kind": "Lemma",
+        "role": "Lemma quintic_r2_neq_r3"
+      },
+      {
+        "name": "is_quintic_real_root_from_bounded_equiv",
+        "kind": "Lemma",
+        "role": "Lemma is_quintic_real_root_from_bounded_equiv"
+      },
+      {
+        "name": "quintic_exact_three_real_roots",
+        "kind": "Theorem",
+        "role": "★★ конструктивная теорема о ровно трёх вещественных корнях Коши для x^5 - 6x + 3 (двусторонний iff)"
+      },
+      {
+        "name": "quintic_no_four_distinct_real_roots",
+        "kind": "Corollary",
+        "role": "★ следствие: у x^5 - 6x + 3 не может быть четырёх попарно различных вещественных корней Коши"
+      },
+      {
+        "name": "moved_pts",
+        "kind": "Definition",
+        "role": "Definition moved_pts"
+      },
+      {
+        "name": "moved_count",
+        "kind": "Definition",
+        "role": "Definition moved_count"
+      },
+      {
+        "name": "is_transposition",
+        "kind": "Definition",
+        "role": "Definition is_transposition"
+      },
+      {
+        "name": "is_5cycle",
+        "kind": "Definition",
+        "role": "Definition is_5cycle"
+      },
+      {
+        "name": "swap_ap",
+        "kind": "Definition",
+        "role": "Definition swap_ap"
+      },
+      {
+        "name": "swapP",
+        "kind": "Definition",
+        "role": "Definition swapP"
+      },
+      {
+        "name": "has_swap_witness_b",
+        "kind": "Definition",
+        "role": "Definition has_swap_witness_b"
+      },
+      {
+        "name": "is_transposition_eq_swap_b",
+        "kind": "Lemma",
+        "role": "Lemma is_transposition_eq_swap_b"
+      },
+      {
+        "name": "is_transposition_iff_swap",
+        "kind": "Theorem",
+        "role": "★ семантическая характеризация всех 10 транспозиций S5 как парных обменов точек"
+      },
+      {
+        "name": "nodup_pt5",
+        "kind": "Fixpoint",
+        "role": "Fixpoint nodup_pt5"
+      },
+      {
+        "name": "nodup_pt5_NoDup",
+        "kind": "Lemma",
+        "role": "Lemma nodup_pt5_NoDup"
+      },
+      {
+        "name": "orbit5_of_f0",
+        "kind": "Definition",
+        "role": "Definition orbit5_of_f0"
+      },
+      {
+        "name": "single_5orbit_b",
+        "kind": "Definition",
+        "role": "Definition single_5orbit_b"
+      },
+      {
+        "name": "is_5cycle_eq_single_5orbit_b",
+        "kind": "Lemma",
+        "role": "Lemma is_5cycle_eq_single_5orbit_b"
+      },
+      {
+        "name": "is_5cycle_iff_single_orbit",
+        "kind": "Theorem",
+        "role": "★ семантическая характеризация всех 24 пятициклов S5 через единую 5-элементную орбиту"
+      },
+      {
+        "name": "all_transpositions_S5",
+        "kind": "Definition",
+        "role": "Definition all_transpositions_S5"
+      },
+      {
+        "name": "all_5cycles_S5",
+        "kind": "Definition",
+        "role": "Definition all_5cycles_S5"
+      },
+      {
+        "name": "transpositions_count_10",
+        "kind": "Theorem",
+        "role": "ровно 10 попарно различных транспозиций в S5"
+      },
+      {
+        "name": "five_cycles_count_24",
+        "kind": "Theorem",
+        "role": "ровно 24 попарно различных 5-цикла в S5"
+      },
+      {
+        "name": "c_std",
+        "kind": "Definition",
+        "role": "Definition c_std"
+      },
+      {
+        "name": "conj_of_5cycle",
+        "kind": "Definition",
+        "role": "Definition conj_of_5cycle"
+      },
+      {
+        "name": "all_5cycles_conjugate_to_c_std",
+        "kind": "Lemma",
+        "role": "Lemma all_5cycles_conjugate_to_c_std"
+      },
+      {
+        "name": "conj_inv_preserves_transposition",
+        "kind": "Lemma",
+        "role": "Lemma conj_inv_preserves_transposition"
+      },
+      {
+        "name": "push_vis",
+        "kind": "Definition",
+        "role": "Definition push_vis"
+      },
+      {
+        "name": "expand_fr",
+        "kind": "Fixpoint",
+        "role": "Fixpoint expand_fr"
+      },
+      {
+        "name": "bfs_ct",
+        "kind": "Fixpoint",
+        "role": "Fixpoint bfs_ct"
+      },
+      {
+        "name": "c_std_generates_with_b",
+        "kind": "Definition",
+        "role": "Definition c_std_generates_with_b"
+      },
+      {
+        "name": "all_10_transpositions_with_c_std_generate_S5",
+        "kind": "Lemma",
+        "role": "Lemma all_10_transpositions_with_c_std_generate_S5"
+      },
+      {
+        "name": "push_vis_forall",
+        "kind": "Lemma",
+        "role": "Lemma push_vis_forall"
+      },
+      {
+        "name": "c_std_and_transposition_generate_S5",
+        "kind": "Lemma",
+        "role": "Lemma c_std_and_transposition_generate_S5"
+      },
+      {
+        "name": "every_5cycle_transposition_generates_S5",
+        "kind": "Theorem",
+        "role": "★★ каждая из 24 * 10 = 240 пар (5-цикл, транспозиция) порождает всю группу S5"
+      },
+      {
+        "name": "every_5cycle_transposition_subgroup_not_solvable",
+        "kind": "Theorem",
+        "role": "★★ всякая подгруппа H <= S5, содержащая любой 5-цикл и любую транспозицию, неразрешима (~ SolvableFrom S5 H)"
+      },
+      {
+        "name": "quintic_x5m6x3_complete_closure",
+        "kind": "Theorem",
+        "role": "★★ сводный флагман P1.3: полное 0-аксиомное замыкание алгебры, анализа и группы S5 для x^5 - 6x + 3"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "kron_field_iff_irreducible",
+        "analysis": "Конструктивно строит над любым полем F с разрешимым равенством фактор-кольцо F[x]/(p(x)) и доказывает за 0 аксиом двусторонний критерий: оно является полем тогда и только тогда, когда многочлен p неприводим, присоединяя точный корень kron_adjoins_root со степенным базисом kron_power_basis.",
+        "tags": [
+          "kronecker-functor",
+          "field-extension",
+          "bezout",
+          "irreducibility",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "general_tower_law",
+        "analysis": "Через конструктивную лемму обмена Штейница и строковое исключение Гаусса закрывает пробелы Главы XI.1: доказывает инвариантность длины базиса dimension_invariant, общий закон башни [M:F]=[M:L]*[L:F], делимость subextension_degree_divides и общий не-2^k запрет odd_degree_irreducible_no_root_in_quad_tower.",
+        "tags": [
+          "tower-law",
+          "steinitz-exchange",
+          "dimension-invariance",
+          "constructibility",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "eisenstein_irreducible_Q",
+        "analysis": "Закрывает пробел Главы XI.2 для степеней d >= 4: через очистку знаменателей и примитивную часть Гаусса доказывает общий критерий неприводимости Эйзенштейна над Q[x] любой степени и выводит неприводимость квинтики x^5 - 6x + 3 при p = 3.",
+        "tags": [
+          "eisenstein",
+          "gauss-lemma",
+          "irreducibility-over-Q",
+          "quintic",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "quintic_exact_three_real_roots",
+        "analysis": "Над CauchyReal.v без единой аксиомы предъявляет три бисекционных корня Коши для x^5 - 6x + 3 в [-2,-3/2], [2/5,3/5], [6/5,3/2] и доказывает через барьер |f(x)| >= 1/2 вне коробок двустороннюю классификацию: всякий вещественный корень Коши эквивалентен одному из этих трёх.",
+        "tags": [
+          "cauchy-reals",
+          "root-isolation",
+          "quintic",
+          "constructive-analysis",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "every_5cycle_transposition_subgroup_not_solvable",
+        "analysis": "Семантически верифицирует все 10 транспозиций и 24 пятицикла в S5 и через явное сопряжение + фронтальный BFS доказывает, что каждая из 240 пар порождает всю S5, откуда ни одна подгруппа H <= S5, содержащая любой 5-цикл и любую транспозицию, не разрешима.",
+        "tags": [
+          "galois-theory",
+          "S5",
+          "abel-ruffini",
+          "unsolvable-quintic",
+          "0-axioms"
+        ]
+      }
+    ],
+    "classical_counterpart": "Kronecker's 1887 field construction F[x]/(p(x)), Steinitz exchange & Tower Law [M:F]=[M:L][L:F], Gauss-Eisenstein irreducibility over Q[x], and the classical S5 unsolvable quintic x^5 - 6x + 3. Classical ZFC embeds into completed C and invokes Zorn's lemma / nonconstructive root indexing; HERE proved constructively over Q and CauchySeq with 0 axioms and universal quantification over all 240 generator pairs.",
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Единое 0-аксиомное замыкание общего функтора Кронекера F[x]/(p(x)), инвариантности размерности и закона башни, критерия Эйзенштейна над Q[x], конструктивной классификации ровно 3 корней Коши и универсальной неразрешимости всех 240 пар (5-цикл, транспозиция) в S5 для x^5 - 6x + 3.",
+      "caveat": "Два абстрактных моста классической теории Галуа (отождествление комплексного сопряжения на поле разложения с транспозицией в Aut(Split(f)/Q) и общий критерий башен произвольных радикалов m-й степени) честно оставлены в статусе классического чтения. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: теоремы классические (Кронекер, закон башни, Эйзенштейн); мост «группа Галуа многочлена есть S5» и «радикалы равносильны разрешимости» не формализован.]"
+    },
+    "tags": [
+      "algebra",
+      "kronecker-field",
+      "tower-law",
+      "eisenstein",
+      "quintic",
+      "abel-ruffini",
+      "S5",
+      "P4",
+      "0-axioms"
+    ],
+    "num": 1925,
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis."
+  },
+  {
+    "num": 1930,
+    "path": "src/algebra/SturmClosureAlgebraic.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Sturm's root-counting theorem (1829), univariate Hilbert Nullstellensatz (radical generation by squarefree core), Sylvester resultant arithmetic of algebraic numbers, Kronecker's polynomial factorization over Q[x] (1882), Kronecker-Trager primitive element splitting, and Steinitz's algebraic closure of Q (1910). Classical ZFC treatments prove root convergence via Dedekind completeness, Sturm's theorem via Heine-Borel compactness + LEM, algebraic subfield closure via embedding into C, real algebraic invertibility via Markov's principle or LEM, and the existence of Q-bar via Zorn's Lemma (Axiom of Choice) on maximal ideals; HERE all four layers hold constructively in 0 axioms over Q.",
+    "title": "Limit-free algebraic root processes of arbitrary degree, Heine-Borel-free Euclidean Sturm root isolation, resultant algebraic real subfield, Kronecker factorizer, and Zorn-free process algebraic closure Q-bar",
+    "topic": "Divided differences, squarefree reduction, Sturm chains, bivariate resultants, Kronecker factorization, Kronecker-Trager number-field splitting, and computable algebraic closure tower over Q",
+    "role": "flagship-synthesis",
+    "qed": 429,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "stdlib.GroupTheory",
+      "stdlib.RingField",
+      "CauchyReal",
+      "algebra.FieldExtension",
+      "algebra.QuadraticExtension",
+      "algebra.IrreducibilityQ",
+      "algebra.QuadraticTower",
+      "algebra.KroneckerTowerQuintic",
+      "algebra.AlgebraicClosureProcess",
+      "Countability_Q",
+      "process.ProcessCore"
+    ],
+    "err": {
+      "elements": "многочлены в Q[x] и Q[x, y], знаковые евклидовы цепи Штурма, рациональные изолирующие отрезки [a, b], процессы Коши R : nat -> Q, простые числовые поля Q[x]/(M(x)) и канонические Qred-нормализованные элементы ступеней Qbar_field n.",
+      "roles": "разделённая разность Delta_P(x, y) как точный свидетель наклона; бесквадратное ядро sf(P) = P/gcd(P, P') как порождающий радикала; разность знакоперемен V(a) - V(b) как счётчик корней; двумерный аннулятор c(G(x, y)) как результант; башня Qbar_tower : ACP.AlgTower как процессное алгебраическое замыкание Q.",
+      "rules": "P(x) - P(y) = (x - y)*Delta_P(x, y), P | sf(P)^m и автоматическая фундаментальность |P(R_n)| -> 0 => is_Cauchy R на отделённом от нулей P' отрезке; евклидова изоляция Штурма ровно V(a) - V(b) корней с шагом Безу–Липшица delta > 0 без Гейне–Бореля; замкнутость подполя вещественных алгебраических процессов с безмарковским отделителем; полная факторизация Кронекера в Q[x], разложение Кронекера–Трагера над Q[x]/(M(x)) и полное расщепление каждого непостоянного многочлена над Q и над каждой конечной ступенью Qbar_field m.",
+      "p4": "алгебраические числа и алгебраическое замыкание Q-bar не требуют ни дедекиндовых сечений, ни леммы Цорна / аксиомы выбора: каждый вещественный корень есть класс эквивалентности рациональных процессов под конечным полиномиальным правилом, а Q-bar есть открытая вычислимая башня конечномерных полей Qbar_field n с каноническим лейбницевским равенством, где каждый элемент и каждое разложение локализованы на конечной ступени."
+    },
+    "lemmas": [
+      {
+        "name": "qp_sth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_ext",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_rth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sca_qabs_wd",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_qred_eq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_len_qred",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_wd_x",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_nil_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_opp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_sub",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_mul",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ext_Q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_diff_factor",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_diag",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_sym",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_zero_poly",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_coeff_deriv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_deriv_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_deriv_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_scale_eq_mul_const",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_mul_const_const",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_deriv_mul",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_len_deriv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_box_bound_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_le_box_bound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_bound_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_le_bound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_lip_const_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_lipschitz",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_slope_lip_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_lipschitz",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_near_deriv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "box_radius_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "in_interval_abs_le_radius",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sep_slope_from_deriv_at_left",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sep_slope_stability",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_root_auto_Cauchy",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "alg_root_unique_class",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "alg_bisect_gives_root",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_squarefree_bezout",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "irreducible_is_squarefree",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "squarefree_root_deriv_separated",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_mul_cancel_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_coprime_bezout",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_bezout_coprime",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_gauss",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_div_exact_of_divides",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_divides_len_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_deriv_pow",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "exists_squarefree_divisor",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "extract_coprime_power",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_squarefree_is_squarefree",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_pow_divides_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_pow_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_sfg_divides_sfp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_divides_pow_squarefree",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_pow",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qabs_qpow",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qpow_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qpow_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qpow_mono_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qpow_reflect_lt",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gives_alg_root_iff_squarefree",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "q_sgn_zero_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_sgn_neg_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_sgn_pos_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_sgn_pm1_of_nz",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_sgn_wd",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_sgn_same_of_near",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "filter_nz_sgn_all_pm1",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "count_sign_changes_cons2",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "parity_sign_changes",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "triple_opposite_var",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "wsc_head_firm",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "firm_head_filter_cons",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "firm_chain_var_eq",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "sturm_tail_invariants",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_chain_sf_invariants",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_min_le_l",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_min_le_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_min_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_max_ge_l",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_max_ge_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qdiv_exact",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qabs_pos_of_nz",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "pair_bezout_eta_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "chain_pair_eta_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "chain_quot_max_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "chain_lip_max_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_suffix_well_separated",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "last_nonempty_irrel",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_params_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_step_delta_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_non_double_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_local_dichotomy",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "q_ceil_nat_gt",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_partition_aux_valid",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_partition_valid",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gives_alg_root_widen",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_equiv_sym",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_equiv_trans",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cauchy_root_split_at_nonroot",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_mesh_master",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sturm_theorem_complete",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "sturm_count_sqrt2_all",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "sturm_count_sqrt2_pos",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "sturm_count_golden",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "sturm_count_cbrt2",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "sturm_count_casus_irreducibilis",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "sturm_count_quintic_x5m6x3",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "sturm_count_x2_plus_1",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "sturm_count_multiple_x2m2_sq",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "qv_nth_map_seq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qv_elim_vec_nth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sca_firstn_len_exact",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sca_firstn_len_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sca_firstn_app_rem",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sca_skipn_len",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qv_lin_comb_app_prefix",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qv_lin_comb_app_exact",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qv_lin_comb_all_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "extract_pivot_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "last_app_nonempty",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qv_elim_lin_comb",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "min_dep_poly_spec",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "min_dep_poly_nonconst",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_opp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_sub",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_scale_x",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_mul",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_pow",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_of_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_firstn_len",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_drop_last_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_nth_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_nth_opp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_nth_scale_of_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_length_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_divmod_y_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "biv_divmod_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nth_concat_blocks",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "biv_flatten_nth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "horner_sum_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_as_horner",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_as_horner",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_lin_comb_reduced_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_lin_comb_poly",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "biv_red_one_entry00",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_lin_comb_pows",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "biv_annihilator_spec",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_x_plus_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_x_minus_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_x_mul_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "biv_annihilator_sqrt2_plus_sqrt3",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "biv_annihilator_sqrt2_mul_sqrt3",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "bp_box_bound_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_le_box_bound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "biv_annihilator_gives_root",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_of_Q_is_alg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_zero_is_alg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_one_is_alg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_add_is_Cauchy",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_opp_is_Cauchy",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_sub_is_Cauchy",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_mul_bounded_Cauchy",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gives_alg_root_ext_eq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_real_proc_add",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "alg_real_proc_sub",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "alg_real_proc_opp",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "alg_real_proc_mul",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "alg_real_proc_zero_or_apart",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "alg_real_proc_apart_iff_not_zero",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_app",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qpow_inv_cancel",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_rev_reciprocal",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_strip_zero_roots_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prefix_max_abs_ge",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prefix_max_abs_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_real_proc_inv",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "algebraic_real_subfield_closure",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "smallest_div_from_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "exists_prime_divisor_Z",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "zp_eval_to_Q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "zp_eval_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "zp_eval_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "zp_eval_mul",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_to_prim_Z_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gauss_primitive_factorization",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "z_divisors_complete",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "z_tuples_complete",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_interp_pts_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_len_linear",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_factor_root",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_zero_of_roots",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eq_of_agree_nat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_interp_nat_recover",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_monic_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_find_nat_root_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_search_candidates_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_find_factor_spec",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_irreducible_dec",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "qp_prod_list_app",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_factor_spec",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_factor_biquad_2_3",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "qp_factor_sqrt2_plus_sqrt3_irr",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "qp_factor_quintic_irr",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "nf_dim_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_eq_dec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_iota_is_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_nontrivial",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_x_irreducible",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_x_monic",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cr_sth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cr_ext",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cr_add_comm",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cr_rth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_ring_hom_inj",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_of_x",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_lift_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_comp_uni",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eq_of_eval_all_Q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_as_poly_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eq_of_eval_all_Q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_div_diff_biv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_bp_diag",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_div_diff_diag_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_second_div_diff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ring_wd",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ring_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ring_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ring_mul",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_ring_wd",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_ring_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_ring_scale_x",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_ring_mul",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_ring_of_x",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_ring_lift_y",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bp_eval_ring_comp_uni",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "biv_annihilator_ring_zero",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "qp_div_diff_ring_factor",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_deriv_minus_div_diff_ring",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_coeff_nil",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_coeff_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_coeff_opp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_coeff_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_sth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_add_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_opp_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_scale_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_mul_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_cons_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_rth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_ext",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_refl",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_sym",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_trans",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_add_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_opp_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_mul_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_implies_rk",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_add_assoc_grp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_add_0_l_grp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_add_inv_l_grp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_mul_assoc_grp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_mul_comm_grp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_mul_1_l_grp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_distrib_l_grp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_coeff_map_seq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_shift_red_coeff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_shift_red_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_shift_red_nil",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_shift_red_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_shift_red_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_monic_red_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_monic_red_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_monic_red_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_monic_red_short",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_app_monic_decomp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_monic_red_poly_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_monic_red_mul_poly_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "monic_kron_nontrivial",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "rk_eval_poly_root",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_q_ring_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_monic_F_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_coeff_deriv_F",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_coprime_gauss",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_divides_same_len",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_factor_root_F",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_horner_div_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_horner_div_monic",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_cancel_monic_linear",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_rem_len_lt",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_rem_linear",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_vec_zero_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_rem_unique_F",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_vec_entry",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_rem_compat_M",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_vec_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_vec_linear",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_vec_one_entry0",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "phi_opp_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fld_to_ring_hom_inj",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_in_ring_wd",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_in_ring_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_in_ring_opp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_in_ring_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_in_ring_mul",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "root_in_ring_induces_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "q_ring_hom_iff_fld",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ring_eq_fp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "length_pows_from_A",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_q_hom_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_ring_nontrivial",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_vec_lin_comb_eval",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_mu_annihilates",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_deg_prod_list_ge",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_scan_factors_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "phi_s_is_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "phi_s_inj",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "phi_s_q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "phi_s_x",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "phi_s_eval_Q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_theta_A",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_t_A_id",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gamma_plus_s_theta",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_good_shift_extract",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "phis_pow_u0",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "phis_kt_monom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "alg_vec_kt_monom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "theta_not_in_im_of_lt_dim",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "nf_sep_bezout",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "R_bad_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cr_add_0_l",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cr_add_0_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cr_mul_0_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "cr_opp_0",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_mul_assoc_l",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_mul_swap_l",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rsub_root_const",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_eq_implies_rk_eq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_eval_at_lift_rk",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_eval_at_rk_root_id",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ring_lift_const",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_compose_fld_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_of_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_of_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_of_eval_lift",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rk_nil_implies_rp_eq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_cancel_prep",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rp_sub_zero_to_rk",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ring_at_phi",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "annihilator_chain_in_R",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "eval_biv_via_poly_ring",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "kron_nil_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "eval_map_iota_Ks",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_bad_shift_eval_zero",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "kap_opp",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_coeff_map_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_map_hom_wd",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_map_hom_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_map_hom_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_map_hom_mul",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_map_hom_divides",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_map_hom_len",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_map_hom_linear_prod",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_ext_eq_map_id",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_ext_scale_gen",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_ext_add_gen",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_ext_mul_gen",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_eval_ext_wd_gen",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_len_monic_lin_F",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_len_linear_prod_F",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fp_divisor_of_linear_prod_splits",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "fld_mul_0_r_F",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fld_mul_1_r_F",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fld_lin_root_0_F",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_eval_at_gen_id",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_adjoin_raw_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_adjoin_one_root",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "nf_split_linear_monic",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_split_linear",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "tri_nat_ge_arg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "unpair_walk_shift",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "unpair_walk_tri",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "unpair_walk_diag",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "unpair_pair_nat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "pair_nat_ge_snd",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "decode_encode_nat_list",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "decode_encode_QPoly",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prime_2",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "eisenstein_Q_irr_and_len",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "eisenstein_root_dim_bound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_adjoin_raw_irr",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_adjoin_raw_monic",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_adjoin_step_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Q_leibniz_eq_dec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_qred_trim_unique",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_canon_equiv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_canon_unique",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_canon_idem",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_canon_car_eq_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_canon_car_eq_dec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fc_tc_equiv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_canon_nontrivial",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_to_canon_is_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_from_canon_is_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "tc_fc_id",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_canon_lift_is_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nf_canon_lift_inj",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "enum_target_QPoly_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "hom_commutes_iota_Q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "map_hom_iota_Q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "eval_ext_hom_iota_Q",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Qbar_cemb_is_field_hom",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "Qbar_iota_Q_is_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Qbar_emb_shift_is_field_hom",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Qbar_rung_splits_target_from",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Qbar_splits_every_Q_poly",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "fp_sub_nil_r_nf",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qp_eval_ring_at_t_A_eq_map",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Qbar_algebraically_closed_tower",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "Qbar_process_closure_summary",
+        "kind": "Theorem",
+        "role": ""
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "alg_root_auto_Cauchy",
+        "analysis": "Обобщает беспредельный феномен Sqrt2Processes.pos_sqrt2_Cauchy с x^2 - 2 на произвольный многочлен любой степени d >= 1: из P(x) - P(y) = (x - y)*Delta_P(x, y), Delta_P(x, x) = P'(x) и отделимости |P'| >= m > 0 на [a, b] выводит PC.is_Cauchy R и единственность класса process_equiv (alg_root_unique_class) напрямую из |P(R_n)| -> 0 без предположения фундаментальности R и без готового предела.",
+        "tags": [
+          "divided-differences",
+          "limit-free-process",
+          "cauchy",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "sturm_theorem_complete",
+        "analysis": "Полная конструктивная теорема Штурма за 0 аксиом без компактности Гейне–Бореля и без classic: явный рациональный шаг Безу–Липшица sturm_step_delta > 0 из соотношений Безу соседних остатков позволяет вычислимо изолировать ровно sturm_var P a - sturm_var P b строго возрастающих процессов Коши, исчерпывающих все вещественные корни P на (a, b) с точностью до process_equiv.",
+        "tags": [
+          "sturm-theorem",
+          "root-isolation",
+          "heine-borel-free",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "algebraic_real_subfield_closure",
+        "analysis": "Доказывает, что вещественные алгебраические процессы Коши замкнуты относительно 0, 1, of_Q, +, -, opp, *, inv за 0 аксиом: двумерный аннулятор biv_annihilator_spec строит монический результант степени <= deg P * deg Q0 и кофакторы Безу U, V в Q[x, y], а alg_real_proc_zero_or_apart решает равенство нулю или строгую отделимость от нуля без принципа Маркова через тождество Безу бесквадратного ядра.",
+        "tags": [
+          "resultant",
+          "algebraic-numbers",
+          "subfield",
+          "markov-free",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "qp_factor_spec",
+        "analysis": "Полный разрешающий алгоритм факторизации любого непостоянного многочлена в Q[x] на монические неприводимые множители (вместе с решателем неприводимости qp_irreducible_dec : {fp_irreducible p} + {...}) через примитивную редукцию Гаусса и интерполяцию Лагранжа по конечным декартовым произведениям целых делителей значений.",
+        "tags": [
+          "kronecker-factorization",
+          "irreducibility-decider",
+          "gauss-lemma",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "nf_split_linear",
+        "analysis": "Конструктивный алгоритм Кронекера–Трагера примитивно-элементного разложения любого непостоянного многочлена над простым числовым полем K = Q[x]/(M(x)) полностью на линейные множители в однократном простом расширении K' = Q[x]/(M'(x)) с гомоморфным вложением K -> K', использующий исключение плохих сдвигов результантом в двойном факторкольце.",
+        "tags": [
+          "primitive-element",
+          "kronecker-trager",
+          "splitting-field",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "Qbar_process_closure_summary",
+        "analysis": "Сводная вершина Главы XI.6 без леммы Цорна и аксиомы выбора: конкретная башня Qbar_tower : ACP.AlgTower канонических Qred-нормализованных полей Qbar_field n (с лейбницевским равенством = и гомоморфными вложениями Qbar_cemb_is_field_hom), не имеющая максимальной ступени и полностью расщепляющая на линейные множители каждый непостоянный многочлен над Q на ступени S(encode_QPoly p) (Qbar_splits_every_Q_poly) и каждый непостоянный многочлен над любой конечной ступенью m на ступени k + m (Qbar_algebraically_closed_tower).",
+        "tags": [
+          "algebraic-closure",
+          "zorn-free",
+          "process-tower",
+          "p4-ontology",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 5,
+      "level": "synthesis+observation",
+      "claim": "Первое в корпусе полное 0-аксиомное конструктивное замыкание теории алгебраических чисел и алгебраического замыкания Q-bar как процесса: беспредельная фундаментальность корневых процессов любой степени, теорема Штурма без компактности Гейне–Бореля, безмарковское результантное подполе алгебраических процессов, полный факторизатор Кронекера над Q[x] и башня канонических полей Qbar_tower без леммы Цорна, расщепляющая все многочлены над Q и над каждой конечной ступенью.",
+      "caveat": "Теорема Штурма, факторизация Кронекера и конструктивность алгебраического замыкания счётного поля с алгоритмом факторизации известны в конструктивной алгебре (Кронекер, Рихман, Мине, Кокан–Ломбарди); вклад — единая исполняемая в Rocq за 0 аксиом архитектура от беспредельных вещественных процессов Коши до лейбницевски-канонизированной башни Qbar_tower : ACP.AlgTower с закрытием открытого бэклога Главы XI.6. [Сверка 04.12.2026: оценка 5 принята с оговоркой: флагман линии «замыкание как процесс»; сама теорема классическая (оговорка карточки это называет); посылки разделов (Hypothesis) — условия теорем.]"
+    },
+    "tags": [
+      "sturm-theorem",
+      "divided-differences",
+      "squarefree",
+      "resultant",
+      "algebraic-numbers",
+      "kronecker-factorization",
+      "primitive-element",
+      "algebraic-closure",
+      "zorn-free",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis."
+  }
 ]

@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**10 files / 128 Qed.** Score distribution: s5=0 / s4=4 / s3=3 / s2=2 / s1=1 / s0=0
+**11 files / 145 Qed.** Score distribution: s5=0 / s4=5 / s3=3 / s2=2 / s1=1 / s0=0
 
 ---
 
@@ -372,4 +372,62 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 4 (synthesis+observation).** Структурные носители (nat, иерархия Level) вполне-упорядочиваемы БЕЗ выбора через внутреннюю глубину — вена B: вполне-упорядочение бесплатно, где структура его даёт; общая теорема (=AC) не заявлена.
 > _Caveat:_ Что nat вполне-упорядочен — тривиально; уникальность — в систематическом «структура вместо выбора» и явном отказе от general well-ordering (=AC), не в новой теореме.
+
+---
+
+## #1921 - `src/settheory/DicksonGeneral.v` - score 4 (synthesis+observation)
+
+**Constructive general d-dimensional Dickson lemma and Gordan monomial WQO (0 axioms)**
+
+- **Topic.** Inductive Good histories and constructive Bar accessibility trees, finite height-bucket induction (bar_capped_prod), ascending-ceiling spine induction closing Bar(Good) under product with Nat.le, general d-dimensional Dickson lemma for all d : nat, list formulation, and Gordan monomial divisibility theorem.
+- **Role.** Upgrades HigmanLemma.dickson_pair from dimension 2 to ALL dimensions d : nat in Part X.6 (0 axioms), and provides the monomial WQO foundation for multivariate algebra in Part XI.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Lia PeanoNat; ToS: settheory.HigmanLemma
+- **E/R/R.** _Elements:_ обратные конечные префиксы истории xs : list A, кортежи ntuple d и списки показателей мономов. _Roles:_ Bar (Good R) [] как конечный конструктивный сертификат неизбежности хорошей пары; SpineOrdered как растущий потолок высот. _Rules:_ разбиение высот < S M на верхнюю корзину = M и < M; сброс ограниченного бара при каждом новом рекорде высоты n >= M. _P4:_ бесконечное «минимально-плохое» рассуждение от противного полностью заменено конечным индуктивным деревом останова Bar.
+- **Classical counterpart.** Dickson lemma (1913) and Gordan lemma (1873) for monomial ideals. Classical proofs use non-constructive infinite Ramsey theorem or Nash-Williams minimal bad sequences (Dependent Choice + Excluded Middle); HERE proved 100% constructively via inductive Bar trees for 0 axioms.
+- **Tags.** wqo, dickson, gordan, bar-induction, no-AC, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (30):**
+
+| name | kind | role |
+|---|---|---|
+| `Good` | Inductive | Inductive Good |
+| `Bar` | Inductive | Inductive Bar |
+| `subseq` | Inductive | Inductive subseq |
+| `subseq_in` | Lemma | Lemma subseq_in |
+| `good_subseq` | Lemma | Lemma good_subseq |
+| `good_mono` | Lemma | Lemma good_mono |
+| `good_map_lift` | Lemma | Lemma good_map_lift |
+| `rev_prefix` | Fixpoint | Fixpoint rev_prefix |
+| `in_rev_prefix` | Lemma | Lemma in_rev_prefix |
+| `good_rev_prefix_to_pair` | Lemma | Lemma good_rev_prefix_to_pair |
+| `bar_good_implies_wqo` | Theorem | конструктивный переход от индуктивного бара Bar (Good R) [] к секвенциальному is_wqo R |
+| `bar_good_unit` | Lemma | Lemma bar_good_unit |
+| `prod_nat_le` | Definition | Definition prod_nat_le |
+| `eq_snd_R` | Definition | Definition eq_snd_R |
+| `eq_snd_R_implies_prod` | Lemma | Lemma eq_snd_R_implies_prod |
+| `capped_good` | Definition | Definition capped_good |
+| `bar_capped_prod` | Lemma | индукция по конечным корзинам высот < M для пар (A * nat) |
+| `SpineOrdered` | Inductive | Inductive SpineOrdered |
+| `good_fst_spine_to_prod` | Lemma | Lemma good_fst_spine_to_prod |
+| `bar_good_prod_nat` | Theorem | ★ замкнутость конструктивного бара Bar (Good R) [] относительно произведения с Nat.le (0 аксиом) |
+| `ntuple` | Fixpoint | Fixpoint ntuple |
+| `ntuple_le` | Fixpoint | Fixpoint ntuple_le |
+| `bar_good_ntuple` | Lemma | Lemma bar_good_ntuple |
+| `dickson_general_d` | Theorem | ★ общая d-мерная лемма Диксона для ВСЕХ размерностей d : nat (0 аксиом) |
+| `vec_coord_le` | Fixpoint | Fixpoint vec_coord_le |
+| `list_to_ntuple` | Fixpoint | Fixpoint list_to_ntuple |
+| `list_to_ntuple_le_iff` | Lemma | Lemma list_to_ntuple_le_iff |
+| `dickson_list_d` | Theorem | координатная формулировка леммы Диксона для последовательностей списков длины d |
+| `monomial_divides` | Definition | Definition monomial_divides |
+| `gordan_no_infinite_monomial_antichain` | Corollary | ★ мономиальная теорема Гордана: нет бесконечной последовательности попарно неделимых одночленов от d переменных |
+
+**Key lemmas (deep):**
+
+- **`bar_good_prod_nat`** - Сердце конструктивного доказательства без теоремы Рамсея: внешняя структурная индукция по Bar (Good R) копит монотонно неубывающий по второй координате хребет SpineOrdered, а внутренняя индукция по ограниченному бару перехватывает все падения ниже потолка M. _(bar-induction, wqo-product, constructive, 0-axioms)_
+- **`dickson_general_d`** - Итерацией bar_good_prod_nat от базы unit даёт is_wqo (ntuple_le d) сразу для всех d : nat за 0 аксиом, закрывая разрыв между парами в HigmanLemma.v и многомерным случаем. _(dickson, wqo, all-dimensions, flagship)_
+
+**Uniqueness - score 4 (synthesis+observation).** Полная d-мерная лемма Диксона и мономиальная делимость Гордана за 0 аксиом через компактную двухуровневую индукцию по ограниченным барам и растущему потолку без леммы Рамсея и без аксиомы выбора.
+> _Caveat:_ Конструктивные bar-доказательства леммы Диксона известны в литературе по теории типов (Fridlender, Coquand); вклад — короткая самодостаточная формализация в связке с HigmanLemma.v корпуса ToS.
 

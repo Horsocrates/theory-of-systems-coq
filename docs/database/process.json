@@ -16634,5 +16634,5382 @@
     },
     "tags": ["zeta", "apery", "partial-sums", "rational", "P4-process", "convergence", "methods", "vm_compute"],
     "notes": "STATUS-заголовок: '10 Qed' — совпадает с фактическим 10 (дрейфа нет). 0 собственных аксиом. v1_theorem_count=10 согласуется. Параллель к ProcessZetaComputation (#1028, s=2)."
+  },
+  {
+    "num": 1916,
+    "path": "src/process/ProcessWalshUncertainty.v",
+    "cluster": "process",
+    "classical_counterpart": "Donoho-Stark discrete uncertainty principle (1989) for DFT / unitary Hadamard matrices. Classical Fourier proofs use C, roots of unity e^(2pi i jk/N), and square roots for L2 norms; HERE proved purely over Q in squared/support form using +-1 Walsh signs.",
+    "title": "Exact Donoho-Stark discrete uncertainty principle for Walsh-Hadamard over Q",
+    "topic": "Support-size functional on rational signals of length 2^k, discrete Hausdorff-Young and restricted Cauchy-Schwarz bounds, exact Donoho-Stark product/sum uncertainty inequalities, and sharpness on Dirac delta and constant DC signals for all k.",
+    "role": "Completes the harmonic-analysis core of Part VII.2/VII.5 and provides the formal anchor cited in Part XVII.7. Builds on ProcessWalsh.v and ProcessL2.v.",
+    "qed": 30,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs ZArith Lia Lqa",
+      "ToS: SeriesConvergence process.ProcessCore process.ProcessL2 process.ProcessWalsh"
+    ],
+    "err": {
+      "elements": "конечные рациональные сигналы f : nat -> Q на диадической сетке 0..2^k-1, булев индикатор ненулевого отсчёта q_nonzero_b и счётчик носителя support_count.",
+      "roles": "носитель во времени и носитель по секвентности Уолша как сопряжённые ресурсы локализации; дельта-импульс и константа DC как экстремальные состояния.",
+      "rules": "равенство Парсеваля sum(Hf)^2 = 2^k sum f^2; квадратичная оценка Коши-Шварца (sum|g|)^2 <= |supp g| * sum g^2; поточечная граница |(Hf)_w| <= sum|f|.",
+      "p4": "принцип неопределённости полностью конечен и конструктивен (Element-сторона на каждой диадической стадии 2^k, 0 аксиом) без привлечения трансцендентных exp/pi."
+    },
+    "lemmas": [
+      {
+        "name": "walsh_transform",
+        "kind": "Definition",
+        "role": "ненормированное преобразование Уолша-Адамара размерности 2^k"
+      },
+      {
+        "name": "q_nonzero_b",
+        "kind": "Definition",
+        "role": "Definition q_nonzero_b"
+      },
+      {
+        "name": "q_nonzero_b_false_iff",
+        "kind": "Lemma",
+        "role": "Lemma q_nonzero_b_false_iff"
+      },
+      {
+        "name": "q_nonzero_b_true_iff",
+        "kind": "Lemma",
+        "role": "Lemma q_nonzero_b_true_iff"
+      },
+      {
+        "name": "q_nonzero_b_wd",
+        "kind": "Lemma",
+        "role": "Lemma q_nonzero_b_wd"
+      },
+      {
+        "name": "support_count",
+        "kind": "Fixpoint",
+        "role": "точный счётчик числа ненулевых координат сигнала на 0..N-1"
+      },
+      {
+        "name": "support_count_ext",
+        "kind": "Lemma",
+        "role": "Lemma support_count_ext"
+      },
+      {
+        "name": "support_count_le_N",
+        "kind": "Lemma",
+        "role": "Lemma support_count_le_N"
+      },
+      {
+        "name": "inject_Z_of_nat_add",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_add"
+      },
+      {
+        "name": "inject_Z_of_nat_mul",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_mul"
+      },
+      {
+        "name": "inject_Z_of_nat_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_nonneg"
+      },
+      {
+        "name": "inject_Z_of_nat_le_inv",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_le_inv"
+      },
+      {
+        "name": "q_sum_support_indicator",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_support_indicator"
+      },
+      {
+        "name": "support_mask_mul",
+        "kind": "Lemma",
+        "role": "Lemma support_mask_mul"
+      },
+      {
+        "name": "nonzero_signal_pos_energy",
+        "kind": "Lemma",
+        "role": "Lemma nonzero_signal_pos_energy"
+      },
+      {
+        "name": "had_abs_one",
+        "kind": "Lemma",
+        "role": "Lemma had_abs_one"
+      },
+      {
+        "name": "q_sum_abs_triangle",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_abs_triangle"
+      },
+      {
+        "name": "walsh_linf_l1_bound",
+        "kind": "Theorem",
+        "role": "дискретная оценка Хаусдорфа-Янга |(Hf)_w| <= ||f||_1"
+      },
+      {
+        "name": "l1_sq_le_support_l2",
+        "kind": "Theorem",
+        "role": "ограниченное по носителю неравенство Коши-Шварца ||g||_1^2 <= |supp g| * ||g||_2^2"
+      },
+      {
+        "name": "walsh_pointwise_support_bound",
+        "kind": "Theorem",
+        "role": "Theorem walsh_pointwise_support_bound"
+      },
+      {
+        "name": "seq_inner_le_support_times_bound",
+        "kind": "Lemma",
+        "role": "Lemma seq_inner_le_support_times_bound"
+      },
+      {
+        "name": "walsh_donoho_stark_uncertainty",
+        "kind": "Theorem",
+        "role": "★ принцип неопределённости Донохо-Старка 2^k <= |supp f| * |supp Hf| над Q"
+      },
+      {
+        "name": "walsh_uncertainty_from_witness",
+        "kind": "Corollary",
+        "role": "Corollary walsh_uncertainty_from_witness"
+      },
+      {
+        "name": "walsh_quadratic_sum_uncertainty",
+        "kind": "Corollary",
+        "role": "аддитивно-квадратичная форма неопределённости 2^(k+1) <= |supp f|^2 + |supp Hf|^2"
+      },
+      {
+        "name": "walsh_even_dim_sum_uncertainty",
+        "kind": "Corollary",
+        "role": "Corollary walsh_even_dim_sum_uncertainty"
+      },
+      {
+        "name": "walsh_sparse_incompressibility",
+        "kind": "Corollary",
+        "role": "★ несжимаемость разреженных сигналов в базисе Уолша"
+      },
+      {
+        "name": "had_col_zero",
+        "kind": "Lemma",
+        "role": "Lemma had_col_zero"
+      },
+      {
+        "name": "had_row_zero",
+        "kind": "Lemma",
+        "role": "Lemma had_row_zero"
+      },
+      {
+        "name": "support_count_all_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma support_count_all_nonzero"
+      },
+      {
+        "name": "support_count_ket0",
+        "kind": "Lemma",
+        "role": "Lemma support_count_ket0"
+      },
+      {
+        "name": "walsh_uncertainty_sharp_dirac",
+        "kind": "Theorem",
+        "role": "★ точное равенство 1 * 2^k = 2^k на дельта-импульсе для всех k"
+      },
+      {
+        "name": "dc_one",
+        "kind": "Definition",
+        "role": "Definition dc_one"
+      },
+      {
+        "name": "support_count_scale_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma support_count_scale_nonzero"
+      },
+      {
+        "name": "walsh_uncertainty_sharp_dc",
+        "kind": "Theorem",
+        "role": "★ точное равенство 2^k * 1 = 2^k на константном сигнале DC для всех k"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "walsh_donoho_stark_uncertainty",
+        "analysis": "Доказывает 2^k <= |supp f| * |supp Hf| для всякого ненулевого рационального сигнала длины 2^k без единого квадратного корня или комплексного числа — чистая алгебра над Q из Парсеваля и Коши-Шварца.",
+        "tags": [
+          "uncertainty-principle",
+          "donoho-stark",
+          "walsh-hadamard",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "walsh_uncertainty_sharp_dirac",
+        "analysis": "В паре с walsh_uncertainty_sharp_dc доказывает неулучшаемость константы 2^k во всех размерностях k : nat.",
+        "tags": [
+          "sharpness",
+          "dirac-delta",
+          "extremal"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Точный принцип неопределённости время-секвентность (Донохо-Старк) и его достижимость для всех 2^k, выведенные целиком в рациональной арифметике без pi, C и корней.",
+      "caveat": "Неравенство Донохо-Старка для матриц Адамара классическое; вклад — бестрансцендентная рациональная формализация за 0 аксиом в связке с ProcessWalsh.v."
+    },
+    "tags": [
+      "harmonic-analysis",
+      "walsh-hadamard",
+      "uncertainty",
+      "compressed-sensing",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "num": 1917,
+    "path": "src/process/ProcessRiemannComplete.v",
+    "cluster": "process",
+    "classical_counterpart": "Cauchy/Riemann integrability of continuous functions on compact [a,b], FTC Part 1, and Fubini theorem on rectangles. Classical ZFC derives continuity -> uniform continuity via Heine-Borel (false on Q!) and general Fubini via Lebesgue L1 completion; HERE explicit uniform continuity ucont_on + synchronized M*N rational grids give all three for 0 axioms.",
+    "title": "Complete process Riemann calculus: ucont integrability, FTC Part 1, and 2D Fubini (closes F-1)",
+    "topic": "Common M*N grid-refinement estimates over Q establishing Riemann integrability of all uniformly continuous functions, sharp Lipschitz convergence rate, genuine interval additivity for rational subdivisions, Fundamental Theorem of Calculus Part 1, and the continuous 2D Fubini Theorem.",
+    "role": "Closes named open problem F-1 of Part V and upgrades Chapters V.5, V.6, V.7 to full constructive calculus theorems (0 axioms).",
+    "qed": 40,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs ZArith Lia Lqa",
+      "ToS: SeriesConvergence RiemannIntegration process.ProcessCore process.ProcessIntegral process.ProcessFubini"
+    ],
+    "err": {
+      "elements": "равномерные разбиения отрезка [a,b] на n частей, двумерные прямоугольные сетки m*n и конечные суммы Римана над Q.",
+      "roles": "модуль равномерной непрерывности delta(eps) как вычислимый свидетель интегрируемости; общее измельчение M*N как синхронизатор двух процессов.",
+      "rules": "блочное разбиение суммы q_sum_blocks; коммутативность конечных двойных сумм q_sum_swap; соизмеримость рациональных подотрезков.",
+      "p4": "интеграл и повторные интегралы остаются процессами nat -> Q; равенство Фубини и производная верхнего предела доказаны как процессная эквивалентность без завершённой меры Лебега."
+    },
+    "lemmas": [
+      {
+        "name": "qmult_le_compat_l",
+        "kind": "Lemma",
+        "role": "Lemma qmult_le_compat_l"
+      },
+      {
+        "name": "inject_Z_of_nat_pos",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_pos"
+      },
+      {
+        "name": "inject_Z_of_nat_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_nonneg"
+      },
+      {
+        "name": "inject_Z_of_nat_le",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_le"
+      },
+      {
+        "name": "inject_Z_of_nat_add",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_add"
+      },
+      {
+        "name": "inject_Z_of_nat_mul",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_of_nat_mul"
+      },
+      {
+        "name": "q_sum_ext_lt",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_ext_lt"
+      },
+      {
+        "name": "q_sum_minus",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_minus"
+      },
+      {
+        "name": "q_sum_const_val",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_const_val"
+      },
+      {
+        "name": "q_sum_abs_bound",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_abs_bound"
+      },
+      {
+        "name": "q_sum_le_lt",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_le_lt"
+      },
+      {
+        "name": "q_sum_abs_le_sum_abs",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_abs_le_sum_abs"
+      },
+      {
+        "name": "q_sum_split_at",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_split_at"
+      },
+      {
+        "name": "q_sum_blocks",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_blocks"
+      },
+      {
+        "name": "q_sum_indices_bound",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_indices_bound"
+      },
+      {
+        "name": "ucont_on",
+        "kind": "Definition",
+        "role": "Definition ucont_on"
+      },
+      {
+        "name": "lipschitz_on",
+        "kind": "Definition",
+        "role": "Definition lipschitz_on"
+      },
+      {
+        "name": "lipschitz_implies_ucont",
+        "kind": "Lemma",
+        "role": "Lemma lipschitz_implies_ucont"
+      },
+      {
+        "name": "ucont_subinterval",
+        "kind": "Lemma",
+        "role": "Lemma ucont_subinterval"
+      },
+      {
+        "name": "ucont_proper_on",
+        "kind": "Lemma",
+        "role": "Lemma ucont_proper_on"
+      },
+      {
+        "name": "grid_pt",
+        "kind": "Definition",
+        "role": "Definition grid_pt"
+      },
+      {
+        "name": "grid_pt_in_interval",
+        "kind": "Lemma",
+        "role": "Lemma grid_pt_in_interval"
+      },
+      {
+        "name": "riemann_sum_as_q_sum",
+        "kind": "Lemma",
+        "role": "Lemma riemann_sum_as_q_sum"
+      },
+      {
+        "name": "riemann_sum_grid_pt_eq",
+        "kind": "Lemma",
+        "role": "Lemma riemann_sum_grid_pt_eq"
+      },
+      {
+        "name": "coarse_fine_pt_diff",
+        "kind": "Lemma",
+        "role": "Lemma coarse_fine_pt_diff"
+      },
+      {
+        "name": "coarse_minus_fine_decomp",
+        "kind": "Lemma",
+        "role": "Lemma coarse_minus_fine_decomp"
+      },
+      {
+        "name": "coarse_vs_fine_ucont_bound",
+        "kind": "Lemma",
+        "role": "Lemma coarse_vs_fine_ucont_bound"
+      },
+      {
+        "name": "ucont_riemann_integrable",
+        "kind": "Theorem",
+        "role": "★ всякая равномерно непрерывная на [a,b] функция интегрируема по Риману (процесс Коши, 0 аксиом)"
+      },
+      {
+        "name": "lipschitz_riemann_rate",
+        "kind": "Theorem",
+        "role": "точная оценка скорости сходимости сумм Римана для липшицевых функций"
+      },
+      {
+        "name": "rational_midpoint_grid_ratio",
+        "kind": "Lemma",
+        "role": "Lemma rational_midpoint_grid_ratio"
+      },
+      {
+        "name": "riemann_interval_additivity",
+        "kind": "Theorem",
+        "role": "★ истинная аддитивность интеграла по разбиению [a,m] cup [m,b] для всех m in Q cap [a,b]"
+      },
+      {
+        "name": "short_interval_mean_approx",
+        "kind": "Lemma",
+        "role": "Lemma short_interval_mean_approx"
+      },
+      {
+        "name": "ftc_part1_variable_upper_limit",
+        "kind": "Theorem",
+        "role": "★ Первая основная теорема анализа с переменным верхним пределом (0 аксиом)"
+      },
+      {
+        "name": "ucont_2d_on",
+        "kind": "Definition",
+        "role": "Definition ucont_2d_on"
+      },
+      {
+        "name": "ucont_2d_proper_on",
+        "kind": "Lemma",
+        "role": "Lemma ucont_2d_proper_on"
+      },
+      {
+        "name": "ucont_2d_slice_x",
+        "kind": "Lemma",
+        "role": "Lemma ucont_2d_slice_x"
+      },
+      {
+        "name": "ucont_2d_slice_y",
+        "kind": "Lemma",
+        "role": "Lemma ucont_2d_slice_y"
+      },
+      {
+        "name": "grid_sample_2d",
+        "kind": "Definition",
+        "role": "Definition grid_sample_2d"
+      },
+      {
+        "name": "iter_xy_rect",
+        "kind": "Definition",
+        "role": "Definition iter_xy_rect"
+      },
+      {
+        "name": "iter_yx_rect",
+        "kind": "Definition",
+        "role": "Definition iter_yx_rect"
+      },
+      {
+        "name": "double_integral_process",
+        "kind": "Definition",
+        "role": "Definition double_integral_process"
+      },
+      {
+        "name": "iterated_yx_process",
+        "kind": "Definition",
+        "role": "Definition iterated_yx_process"
+      },
+      {
+        "name": "iter_xy_rect_eq_nested_integral",
+        "kind": "Lemma",
+        "role": "Lemma iter_xy_rect_eq_nested_integral"
+      },
+      {
+        "name": "iter_yx_rect_eq_nested_integral",
+        "kind": "Lemma",
+        "role": "Lemma iter_yx_rect_eq_nested_integral"
+      },
+      {
+        "name": "iter_xy_rect_swap",
+        "kind": "Lemma",
+        "role": "Lemma iter_xy_rect_swap"
+      },
+      {
+        "name": "rect_grid_sum",
+        "kind": "Definition",
+        "role": "Definition rect_grid_sum"
+      },
+      {
+        "name": "iter_xy_rect_as_grid_sum",
+        "kind": "Lemma",
+        "role": "Lemma iter_xy_rect_as_grid_sum"
+      },
+      {
+        "name": "rect_grid_coarse_vs_fine",
+        "kind": "Lemma",
+        "role": "Lemma rect_grid_coarse_vs_fine"
+      },
+      {
+        "name": "fubini_2d_joint_cauchy",
+        "kind": "Theorem",
+        "role": "совместная сходимость прямоугольных сумм Римана на [a,b]x[c,d]"
+      },
+      {
+        "name": "continuous_fubini_process_theorem",
+        "kind": "Theorem",
+        "role": "★ закрытие открытой задачи F-1: двумерная процессная теорема Фубини (0 аксиом)"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "ucont_riemann_integrable",
+        "analysis": "Сравнивает произвольные разбиения M и N через их общее измельчение M*N (coarse_vs_fine_ucont_bound), избегая верхних/нижних супремумов Дарбу, требующих полноты R.",
+        "tags": [
+          "riemann-integral",
+          "uniform-continuity",
+          "grid-refinement"
+        ]
+      },
+      {
+        "name": "ftc_part1_variable_upper_limit",
+        "analysis": "Соединяет истинную аддитивность интеграла по отрезку с оценкой среднего на малом шаге [x, x+h], давая классическую ОТА-1 чисто над Q.",
+        "tags": [
+          "FTC",
+          "calculus",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "continuous_fubini_process_theorem",
+        "analysis": "Закрывает именованную открытую проблему F-1 Части V: диагональный двойной интеграл и оба повторных интеграла Римана эквивалентны как процессы Коши за 0 аксиом.",
+        "tags": [
+          "fubini",
+          "open-problem-F1",
+          "flagship",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Закрытие открытой проблемы F-1 (непрерывная 2D-теорема Фубини) и ОТА-1 в процессном анализе одним комбинаторным механизмом синхронных рациональных сеток M*N без L1-пополнения и без выбора.",
+      "caveat": "В конструктивном анализе Бишопа аналогичные теоремы известны для метрического пополнения R; вклад — прямая реализация над рациональными сетками в архитектуре RealProcess корпуса ToS."
+    },
+    "tags": [
+      "calculus",
+      "riemann",
+      "FTC",
+      "fubini",
+      "F-1",
+      "P4",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "num": 1918,
+    "path": "src/process/ProcessTunnelingConnectedness.v",
+    "cluster": "process",
+    "classical_counterpart": "Over completed R in ZFC, [0,2]\\{1} is disconnected into two components by IVT, while Q in the subspace topology is totally disconnected. HERE for Lipschitz paths over Q, a point puncture does NOT disconnect [0,2] cap Q (quadratic tunneling through sqrt(2)/2!), whereas interval gaps do, and Cauchy completion restores classical disconnection.",
+    "title": "Irrational Lipschitz path tunneling across Q-punctures and 3-tier process connectedness",
+    "topic": "Concatenation and reversal of Lipschitz paths over Q, explicit quadratic path 2t^2 tunneling across x=1 via irrationality of sqrt(2), global Lipschitz path-connectedness of ([0,2] cap Q)\\{1}, obstruction by positive-width rational gaps, and sealing of point punctures in CauchySeq.",
+    "role": "Provides a striking constructive topological diagnostic in Chapter V.2 separating Q-stage geometry from Cauchy role-limits.",
+    "qed": 18,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs ZArith Lia Lqa",
+      "ToS: CauchyReal Irrationality IVT_ERR process.ProcessCore process.ProcessConnectedness"
+    ],
+    "err": {
+      "elements": "рациональные липшицевы пути gamma : Q -> Q, проколотое множество ([0,2] cap Q)\\{1} и интервальные щели (u,v).",
+      "roles": "иррациональная дыра 1/sqrt(2) как канал туннелирования над Q; пополнение Коши CauchySeq как запечатывающий role-limit.",
+      "rules": "склейка и обращение липшицевых путей; неразрешимость 2t^2 == 1 в Q (no_rational_sqrt2); конструктивная ТПЗ ivt_cauchy_real.",
+      "p4": "наглядно разделяет три уровня: конечный шаг < рациональная траектория (пропускающая точечный прокол) < процессный континуум Коши (запечатывающий прокол)."
+    },
+    "lemmas": [
+      {
+        "name": "clamp01",
+        "kind": "Definition",
+        "role": "Definition clamp01"
+      },
+      {
+        "name": "clamp01_bounds",
+        "kind": "Lemma",
+        "role": "Lemma clamp01_bounds"
+      },
+      {
+        "name": "clamp01_id",
+        "kind": "Lemma",
+        "role": "Lemma clamp01_id"
+      },
+      {
+        "name": "clamp01_nonexpansive",
+        "kind": "Lemma",
+        "role": "Lemma clamp01_nonexpansive"
+      },
+      {
+        "name": "lip_path_qeq_compat",
+        "kind": "Lemma",
+        "role": "Lemma lip_path_qeq_compat"
+      },
+      {
+        "name": "reverse_lip_path",
+        "kind": "Lemma",
+        "role": "обращение липшицева пути с сохранением константы Липшица"
+      },
+      {
+        "name": "concat_lip_paths",
+        "kind": "Lemma",
+        "role": "склейка двух липшицевых путей с удвоением константы Липшица"
+      },
+      {
+        "name": "punctured_02",
+        "kind": "Definition",
+        "role": "Definition punctured_02"
+      },
+      {
+        "name": "tunnel_path",
+        "kind": "Definition",
+        "role": "Definition tunnel_path"
+      },
+      {
+        "name": "tunnel_path_never_one",
+        "kind": "Lemma",
+        "role": "Lemma tunnel_path_never_one"
+      },
+      {
+        "name": "tunnel_path_lipschitz_4",
+        "kind": "Lemma",
+        "role": "Lemma tunnel_path_lipschitz_4"
+      },
+      {
+        "name": "lipschitz_irrational_tunneling_0_to_2",
+        "kind": "Theorem",
+        "role": "★ квадратичный путь 2(clamp t)^2 соединяет 0 и 2 в Q, нигде не принимая значения 1"
+      },
+      {
+        "name": "linear_lip_in_punctured_left",
+        "kind": "Lemma",
+        "role": "Lemma linear_lip_in_punctured_left"
+      },
+      {
+        "name": "linear_lip_in_punctured_right",
+        "kind": "Lemma",
+        "role": "Lemma linear_lip_in_punctured_right"
+      },
+      {
+        "name": "punctured_interval_lip_connected",
+        "kind": "Theorem",
+        "role": "★ проколотый отрезок ([0,2] cap Q)\\{1} глобально линейно связен по Липшицу!"
+      },
+      {
+        "name": "lip_trapped_below_gap",
+        "kind": "Lemma",
+        "role": "Lemma lip_trapped_below_gap"
+      },
+      {
+        "name": "interval_gap_blocks_lip_path",
+        "kind": "Theorem",
+        "role": "★ рациональная щель положительной ширины (u,v) блокирует любые липшицевы пути"
+      },
+      {
+        "name": "cauchy_real_puncture_seals_path",
+        "kind": "Theorem",
+        "role": "★ в пополнении Коши CauchySeq всякий равномерно непрерывный путь от 0 до 2 проходит через 1"
+      },
+      {
+        "name": "lip_implies_ivt_ucont",
+        "kind": "Lemma",
+        "role": "Lemma lip_implies_ivt_ucont"
+      },
+      {
+        "name": "tunnel_path_sealed_in_cauchy_reals",
+        "kind": "Corollary",
+        "role": "Corollary tunnel_path_sealed_in_cauchy_reals"
+      },
+      {
+        "name": "three_tier_process_connectedness",
+        "kind": "Theorem",
+        "role": "★ сводная трёхуровневая теорема процессной связности (0 аксиом)"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "punctured_interval_lip_connected",
+        "analysis": "Парадоксальная конструктивная теорема: удаление рациональной точки x=1 НЕ нарушает глобальную липшицеву линейную связность рационального отрезка [0,2] cap Q, так как любые точки по разные стороны прокола соединяются через квадратичный туннель 2t^2.",
+        "tags": [
+          "tunneling",
+          "lipschitz-connectedness",
+          "sqrt2",
+          "counterintuitive"
+        ]
+      },
+      {
+        "name": "three_tier_process_connectedness",
+        "analysis": "Сводит в одну 0-аксиомную формулу три режима: туннелирование точечного прокола над Q, блокировку интервальной щелью над Q и запечатывание прокола на уровне CauchySeq.",
+        "tags": [
+          "three-tier",
+          "ivt",
+          "cauchy-completion",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Глобальная липшицева связность проколотого рационального отрезка ([0,2] cap Q)\\{1} через квадратичное туннелирование в паре с запечатыванием прокола в CauchySeq — точный топологический индикатор границы Element / role-limit.",
+      "caveat": "Невыполнение ТПЗ для 2t^2 - 1 над Q элементарно; новым является доведение этого наблюдения до полной теоремы о глобальной липшицевой линейной связности выколотого отрезка и трёхуровневой классификации."
+    },
+    "tags": [
+      "topology",
+      "connectedness",
+      "tunneling",
+      "irrationality",
+      "IVT",
+      "P4",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "num": 1920,
+    "path": "src/process/ProcessSignedBinary.v",
+    "cluster": "process",
+    "classical_counterpart": "In classical ZFC, every x in [0,1] has a binary expansion in {0,1}^N by trisecting/bisecting with Excluded Middle (classic) at dyadic rationals 1/2 = 0.1000... = 0.0111... Constructively (Brouwer, Wiedmer, Avizienis), unsigned {0,1}^N has no continuous/extensional section, whereas signed digits {-1,0,+1}^N give an exact constructive isomorphism.",
+    "title": "0-axiom Cauchy binary streams, Brouwer obstruction, and signed-binary bridge {-1,0,+1}^N <-> [-1,1] (closes F-19)",
+    "topic": "Elimination of classic from bin_to_real_is_Cauchy, double binary representation of 1/2, Brouwerian impossibility of an extensional inverse into unsigned {0,1}^N, and constructive 0-axiom two-way signed-binary representation over {-1,0,+1}^N on [-1,1] and [0,1].",
+    "role": "Closes named open problem F-19 of Part IV.5 and removes the unnecessary L3 dependency noted in technical-debt item T-3.",
+    "qed": 18,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs ZArith Lia Lqa",
+      "ToS: CauchyReal ProcessTypes process.ProcessCore process.ProcessArithmetic process.ProcessBinReal"
+    ],
+    "err": {
+      "elements": "беззнаковые потоки BinProcess : nat -> bool, знаковые цифры SDigit in {SD_Neg, SD_Zero, SD_Pos} и частичные диадические суммы sdigit_partial.",
+      "roles": "диадическая середина 1/2 как точка склейки беззнаковых кодов; нулевая цифра SD_Zero как буфер перекрытия подотрезков.",
+      "rules": "жадный рациональный выбор знаковой цифры с порогом +-1/(2*2^(n+1)); оценка геометрического хвоста |R_n - S_n| <= 1/2^n.",
+      "p4": "каждый префикс знакового потока вычисляется по конечному диадическому приближению R(n+2) за 0 аксиом без подглядывания в бесконечный хвост."
+    },
+    "lemmas": [
+      {
+        "name": "inv_two_pow_pos",
+        "kind": "Lemma",
+        "role": "Lemma inv_two_pow_pos"
+      },
+      {
+        "name": "inv_two_pow_le",
+        "kind": "Lemma",
+        "role": "Lemma inv_two_pow_le"
+      },
+      {
+        "name": "inv_two_pow_vanishes",
+        "kind": "Lemma",
+        "role": "Lemma inv_two_pow_vanishes"
+      },
+      {
+        "name": "bin_tail_bound",
+        "kind": "Lemma",
+        "role": "Lemma bin_tail_bound"
+      },
+      {
+        "name": "bin_to_real_is_Cauchy_0ax",
+        "kind": "Theorem",
+        "role": "★ снятие classic: всякий беззнаковый двоичный поток фундаментален в CauchySeq за 0 аксиом"
+      },
+      {
+        "name": "bin_half_upper",
+        "kind": "Definition",
+        "role": "Definition bin_half_upper"
+      },
+      {
+        "name": "bin_half_lower",
+        "kind": "Definition",
+        "role": "Definition bin_half_lower"
+      },
+      {
+        "name": "bin_half_reps_distinct",
+        "kind": "Lemma",
+        "role": "Lemma bin_half_reps_distinct"
+      },
+      {
+        "name": "bin_half_upper_val",
+        "kind": "Lemma",
+        "role": "Lemma bin_half_upper_val"
+      },
+      {
+        "name": "bin_half_lower_val",
+        "kind": "Lemma",
+        "role": "Lemma bin_half_lower_val"
+      },
+      {
+        "name": "bin_midpoint_double_representation",
+        "kind": "Theorem",
+        "role": "двойное двоичное представление середины: 0.1000... ~~ 0.0111... ~~ 1/2"
+      },
+      {
+        "name": "no_bp_eq_extensional_section",
+        "kind": "Theorem",
+        "role": "★ брауэровская невозможность экстенсионального по ~~ сечения в беззнаковый поток {0,1}^N"
+      },
+      {
+        "name": "SDigit",
+        "kind": "Inductive",
+        "role": "Inductive SDigit"
+      },
+      {
+        "name": "SDStream",
+        "kind": "Definition",
+        "role": "Definition SDStream"
+      },
+      {
+        "name": "sdigit_val",
+        "kind": "Definition",
+        "role": "Definition sdigit_val"
+      },
+      {
+        "name": "sdigit_val_abs",
+        "kind": "Lemma",
+        "role": "Lemma sdigit_val_abs"
+      },
+      {
+        "name": "sdigit_partial",
+        "kind": "Fixpoint",
+        "role": "Fixpoint sdigit_partial"
+      },
+      {
+        "name": "sdigit_to_real",
+        "kind": "Definition",
+        "role": "Definition sdigit_to_real"
+      },
+      {
+        "name": "sdigit_tail_bound",
+        "kind": "Lemma",
+        "role": "Lemma sdigit_tail_bound"
+      },
+      {
+        "name": "sdigit_to_real_in_interval",
+        "kind": "Theorem",
+        "role": "Theorem sdigit_to_real_in_interval"
+      },
+      {
+        "name": "sdigit_to_real_is_Cauchy",
+        "kind": "Theorem",
+        "role": "всякий знаковый поток из {-1,0,+1}^N задаёт процесс Коши на [-1,1]"
+      },
+      {
+        "name": "has_dyadic_modulus",
+        "kind": "Definition",
+        "role": "Definition has_dyadic_modulus"
+      },
+      {
+        "name": "choose_sdigit",
+        "kind": "Definition",
+        "role": "Definition choose_sdigit"
+      },
+      {
+        "name": "encode_prefix_sum",
+        "kind": "Fixpoint",
+        "role": "Fixpoint encode_prefix_sum"
+      },
+      {
+        "name": "real_to_sdigit",
+        "kind": "Definition",
+        "role": "Definition real_to_sdigit"
+      },
+      {
+        "name": "sdigit_partial_real_to_sdigit",
+        "kind": "Lemma",
+        "role": "Lemma sdigit_partial_real_to_sdigit"
+      },
+      {
+        "name": "real_to_sdigit_error_bound",
+        "kind": "Theorem",
+        "role": "точная оценка ошибки кодирования |sdigit_partial n - R(m)| <= 3/2^(n+1)"
+      },
+      {
+        "name": "real_to_sdigit_roundtrip",
+        "kind": "Theorem",
+        "role": "★ двустороннее обращение sdigit_to_real (real_to_sdigit R) ~~ R за 0 аксиом"
+      },
+      {
+        "name": "sdigit_to_unit_real",
+        "kind": "Definition",
+        "role": "Definition sdigit_to_unit_real"
+      },
+      {
+        "name": "unit_real_to_sdigit",
+        "kind": "Definition",
+        "role": "Definition unit_real_to_sdigit"
+      },
+      {
+        "name": "unit_interval_signed_binary_bridge",
+        "kind": "Theorem",
+        "role": "★ закрытие F-19: полный 0-аксиомный знаковый мост на единичном отрезке [0,1]"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "no_bp_eq_extensional_section",
+        "analysis": "Объясняет точную причину открытой проблемы F-19: любое экстенсиональное отображение ~~-классов в потоки с побитовым равенством bp_eq обязано склеивать или разрывать диадические середины, пока не введён избыточный знаковый разряд.",
+        "tags": [
+          "brouwer",
+          "unsigned-obstruction",
+          "dyadic"
+        ]
+      },
+      {
+        "name": "unit_interval_signed_binary_bridge",
+        "analysis": "Закрывает F-19 на ярусе 0 аксиом: аффинно переносит знаковый кодек {-1,0,+1}^N на [0,1], давая конструктивное разложение и сборку любого вещественного процесса с диадическим модулем.",
+        "tags": [
+          "signed-binary",
+          "open-problem-F19",
+          "flagship",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Закрытие открытой задачи F-19 и снятие лишнего classic с двоичных потоков: в одном 0-аксиомном модуле соединены невозможность беззнакового экстенсионального обратного кода и работающий знаковый мост {-1,0,+1}^N <-> [0,1].",
+      "caveat": "Знаковое избыточное представление вещественных чисел классично в конструктивном анализе и exact real arithmetic; вклад — интеграция в систему BinProcess/RealProcess Части IV и закрытие F-19. [Сверка 04.12.2026: обратное направление моста unit_interval_signed_binary_bridge требует предъявленного модуля сходимости (has_dyadic_modulus).]"
+    },
+    "tags": [
+      "continuum",
+      "signed-binary",
+      "brouwer",
+      "F-19",
+      "T-3",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "num": 1923,
+    "path": "src/process/ProcessBurgersGodunov.v",
+    "cluster": "process",
+    "classical_counterpart": "Godunov scheme (1959), Kruzhkov L1 entropy solutions (1970), Crandall-Majda monotone difference schemes (1980), and Harten TVD theory (1983). Classical ZFC PDE theory constructs entropy weak solutions in completed L^infty(R x R_+) via Schwartz distributions and Helly/Kolmogorov compactness; HERE all defining shock-capturing laws hold as exact 0-axiom rational lattice theorems on finite grids, with dx,dt -> 0 kept as an honest role-limit.",
+    "title": "Nonlinear Burgers shock-capturing Godunov process: L1 contraction, TVD, and Kruzhkov entropy over Q",
+    "topic": "Exact Godunov Riemann flux max((uL^+)^2/2, (uR^-)^2/2) for sign-changing inviscid Burgers profiles on periodic grids, variational min/max characterization, agreement with ProcessBurgersStep on nonnegative data, mass conservation, invariant box under sharp CFL lam*M <= 1, Crandall-Majda L1 contraction, Harten TVD, cellwise/global Kruzhkov entropy inequalities, and concrete selection of compressive shocks vs dissolution of expansion shocks.",
+    "role": "Flagship P1.1 closure of the nonlinear shock-wave horizon of Part IX, Chapter 4. Extends ProcessBurgersStep.v from one nonnegative step to all sign-changing profiles and all time steps n.",
+    "qed": 48,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs ZArith Lia Lqa",
+      "ToS: navier_stokes.GridFunction process.ProcessPDEGreen process.ProcessTransport process.ProcessTransportProcess process.ProcessBurgersStep"
+    ],
+    "err": {
+      "elements": "рациональные сеточные профили u^n_j in Q на периодическом кольце 0..N-1, отношение шагов lam = dt/dx и уровни энтропии k in [-M,M].",
+      "roles": "поток Годунова как решатель задачи Римана; скорость Ранкина-Гюгонио s=(uL+uR)/2; полная вариация TV_N как индикатор осцилляций; семейство |u-k| Кружкова как фильтр физических ударных волн.",
+      "rules": "сохранение массы при всех lam; трёхточечная монотонность при lam*M <= 1 => сохранение бокса [-M,M], L1-сжатие, TVD и клеточное неравенство Кружкова.",
+      "p4": "все нелинейные законы ударных волн и отбора по энтропии доказаны конструктивно на конечной сетке (Element, 0 аксиом), тогда как разрывный предел при dx,dt -> 0 остаётся честным role-limit."
+    },
+    "lemmas": [
+      {
+        "name": "qmax",
+        "kind": "Definition",
+        "role": "Definition qmax"
+      },
+      {
+        "name": "qmin",
+        "kind": "Definition",
+        "role": "Definition qmin"
+      },
+      {
+        "name": "qpos",
+        "kind": "Definition",
+        "role": "Definition qpos"
+      },
+      {
+        "name": "qneg",
+        "kind": "Definition",
+        "role": "Definition qneg"
+      },
+      {
+        "name": "qmax_wd",
+        "kind": "Lemma",
+        "role": "Lemma qmax_wd"
+      },
+      {
+        "name": "qmin_wd",
+        "kind": "Lemma",
+        "role": "Lemma qmin_wd"
+      },
+      {
+        "name": "qmax_comm",
+        "kind": "Lemma",
+        "role": "Lemma qmax_comm"
+      },
+      {
+        "name": "qmin_comm",
+        "kind": "Lemma",
+        "role": "Lemma qmin_comm"
+      },
+      {
+        "name": "qmax_idem",
+        "kind": "Lemma",
+        "role": "Lemma qmax_idem"
+      },
+      {
+        "name": "qmin_idem",
+        "kind": "Lemma",
+        "role": "Lemma qmin_idem"
+      },
+      {
+        "name": "qmax_mono",
+        "kind": "Lemma",
+        "role": "Lemma qmax_mono"
+      },
+      {
+        "name": "qmin_mono",
+        "kind": "Lemma",
+        "role": "Lemma qmin_mono"
+      },
+      {
+        "name": "qmax_lub",
+        "kind": "Lemma",
+        "role": "Lemma qmax_lub"
+      },
+      {
+        "name": "qmin_glb",
+        "kind": "Lemma",
+        "role": "Lemma qmin_glb"
+      },
+      {
+        "name": "qmax_diff_le_l",
+        "kind": "Lemma",
+        "role": "Lemma qmax_diff_le_l"
+      },
+      {
+        "name": "qmax_diff_le_r",
+        "kind": "Lemma",
+        "role": "Lemma qmax_diff_le_r"
+      },
+      {
+        "name": "qabs_as_max_min",
+        "kind": "Lemma",
+        "role": "Lemma qabs_as_max_min"
+      },
+      {
+        "name": "psucc",
+        "kind": "Definition",
+        "role": "Definition psucc"
+      },
+      {
+        "name": "psucc_lt",
+        "kind": "Lemma",
+        "role": "Lemma psucc_lt"
+      },
+      {
+        "name": "ppred_psucc_id",
+        "kind": "Lemma",
+        "role": "Lemma ppred_psucc_id"
+      },
+      {
+        "name": "psucc_ppred_id",
+        "kind": "Lemma",
+        "role": "Lemma psucc_ppred_id"
+      },
+      {
+        "name": "sum_psucc_shift_periodic",
+        "kind": "Lemma",
+        "role": "Lemma sum_psucc_shift_periodic"
+      },
+      {
+        "name": "burgers_flux",
+        "kind": "Definition",
+        "role": "Definition burgers_flux"
+      },
+      {
+        "name": "godunov_flux",
+        "kind": "Definition",
+        "role": "точный численный поток Римана-Годунова max((uL^+)^2/2, (uR^-)^2/2)"
+      },
+      {
+        "name": "godunov_flux_wd",
+        "kind": "Lemma",
+        "role": "Lemma godunov_flux_wd"
+      },
+      {
+        "name": "godunov_flux_consistent",
+        "kind": "Theorem",
+        "role": "согласованность F_God(u,u) == u^2/2 на всём Q"
+      },
+      {
+        "name": "godunov_flux_rarefaction_min",
+        "kind": "Theorem",
+        "role": "★ вариационный минимум потока Римана в режиме волны разрежения uL <= uR"
+      },
+      {
+        "name": "godunov_flux_shock_max",
+        "kind": "Theorem",
+        "role": "★ вариационный максимум потока Римана в режиме ударной волны uR <= uL"
+      },
+      {
+        "name": "godunov_flux_mono_l",
+        "kind": "Lemma",
+        "role": "Lemma godunov_flux_mono_l"
+      },
+      {
+        "name": "godunov_flux_antimono_r",
+        "kind": "Lemma",
+        "role": "Lemma godunov_flux_antimono_r"
+      },
+      {
+        "name": "godunov_flux_jump_bound",
+        "kind": "Lemma",
+        "role": "Lemma godunov_flux_jump_bound"
+      },
+      {
+        "name": "godunov_cell",
+        "kind": "Definition",
+        "role": "Definition godunov_cell"
+      },
+      {
+        "name": "godunov_step",
+        "kind": "Definition",
+        "role": "Definition godunov_step"
+      },
+      {
+        "name": "godunov_iter",
+        "kind": "Fixpoint",
+        "role": "Fixpoint godunov_iter"
+      },
+      {
+        "name": "godunov_cell_const",
+        "kind": "Lemma",
+        "role": "Lemma godunov_cell_const"
+      },
+      {
+        "name": "godunov_eq_burgers_step_nonneg",
+        "kind": "Theorem",
+        "role": "★ точное совпадение с ProcessBurgersStep.burgers_step на неотрицательных профилях"
+      },
+      {
+        "name": "godunov_step_mass",
+        "kind": "Theorem",
+        "role": "Theorem godunov_step_mass"
+      },
+      {
+        "name": "godunov_iter_mass",
+        "kind": "Theorem",
+        "role": "★ сохранение полной массы на всём процессе при всех lam и n"
+      },
+      {
+        "name": "godunov_cell_monotone",
+        "kind": "Theorem",
+        "role": "★ точная трёхточечная монотонность шага Годунова при условии Куранта lam*M <= 1"
+      },
+      {
+        "name": "le_on_grid",
+        "kind": "Definition",
+        "role": "Definition le_on_grid"
+      },
+      {
+        "name": "godunov_step_comparison",
+        "kind": "Theorem",
+        "role": "Theorem godunov_step_comparison"
+      },
+      {
+        "name": "godunov_step_box_grid",
+        "kind": "Theorem",
+        "role": "Theorem godunov_step_box_grid"
+      },
+      {
+        "name": "godunov_iter_box_grid",
+        "kind": "Theorem",
+        "role": "★ инвариантность бокса [-M,M] на всех шагах n (сохранение CFL-режима)"
+      },
+      {
+        "name": "godunov_iter_comparison",
+        "kind": "Theorem",
+        "role": "Theorem godunov_iter_comparison"
+      },
+      {
+        "name": "gf_max",
+        "kind": "Definition",
+        "role": "Definition gf_max"
+      },
+      {
+        "name": "gf_min",
+        "kind": "Definition",
+        "role": "Definition gf_min"
+      },
+      {
+        "name": "gf_max_min_in_box",
+        "kind": "Lemma",
+        "role": "Lemma gf_max_min_in_box"
+      },
+      {
+        "name": "godunov_cellwise_l1_lattice",
+        "kind": "Lemma",
+        "role": "Lemma godunov_cellwise_l1_lattice"
+      },
+      {
+        "name": "godunov_step_l1_contraction",
+        "kind": "Theorem",
+        "role": "Theorem godunov_step_l1_contraction"
+      },
+      {
+        "name": "godunov_iter_l1_contraction",
+        "kind": "Theorem",
+        "role": "★ нелинейная теорема L1-сжатия Крэндалла-Майды на всём процессе"
+      },
+      {
+        "name": "shift_pred",
+        "kind": "Definition",
+        "role": "Definition shift_pred"
+      },
+      {
+        "name": "total_variation",
+        "kind": "Definition",
+        "role": "Definition total_variation"
+      },
+      {
+        "name": "godunov_step_commutes_shift",
+        "kind": "Lemma",
+        "role": "Lemma godunov_step_commutes_shift"
+      },
+      {
+        "name": "shift_pred_in_box",
+        "kind": "Lemma",
+        "role": "Lemma shift_pred_in_box"
+      },
+      {
+        "name": "godunov_step_tvd",
+        "kind": "Theorem",
+        "role": "Theorem godunov_step_tvd"
+      },
+      {
+        "name": "godunov_iter_tvd",
+        "kind": "Theorem",
+        "role": "★ закон неувеличения полной вариации Хартена (TVD) на всём процессе"
+      },
+      {
+        "name": "kruzhkov_num_flux",
+        "kind": "Definition",
+        "role": "Definition kruzhkov_num_flux"
+      },
+      {
+        "name": "kruzhkov_flux_consistent",
+        "kind": "Theorem",
+        "role": "согласованность численного потока энтропии с потоком Кружкова |u-k|(u+k)/2"
+      },
+      {
+        "name": "godunov_kruzhkov_cell_entropy",
+        "kind": "Theorem",
+        "role": "★ клеточное дискретное энтропийное неравенство Кружкова для всех k in [-M,M]"
+      },
+      {
+        "name": "godunov_iter_kruzhkov_dissipation",
+        "kind": "Theorem",
+        "role": "глобальное неубывание диссипации (убывание энтропии Кружкова) на всём процессе"
+      },
+      {
+        "name": "rh_speed",
+        "kind": "Definition",
+        "role": "Definition rh_speed"
+      },
+      {
+        "name": "rankine_hugoniot_identity",
+        "kind": "Lemma",
+        "role": "тождество скорости скачка Ранкина-Гюгонио s = (uL+uR)/2"
+      },
+      {
+        "name": "lax_entropy_iff_compressive",
+        "kind": "Lemma",
+        "role": "критерий допустимости ударной волны Лакса uR < s < uL <=> uR < uL"
+      },
+      {
+        "name": "square_wave4",
+        "kind": "Definition",
+        "role": "Definition square_wave4"
+      },
+      {
+        "name": "square_wave4_shock_selection",
+        "kind": "Theorem",
+        "role": "★ эксперимент отбора на (+1,+1,-1,-1): скачок сжатия остаётся острым, скачок разрежения плавится со сбросом энтропии 4 -> 7/2"
+      },
+      {
+        "name": "shock_step4",
+        "kind": "Definition",
+        "role": "Definition shock_step4"
+      },
+      {
+        "name": "moving_shock_rh_speed_1",
+        "kind": "Lemma",
+        "role": "Lemma moving_shock_rh_speed_1"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "godunov_iter_l1_contraction",
+        "analysis": "Выводит нелинейное L1-сжатие полугруппы Крэндалла-Майды на всех шагах n чисто решёточным тождеством |a-b| = max(a,b)-min(a,b) из трёхточечной монотонности и сохранения массы.",
+        "tags": [
+          "crandall-majda",
+          "L1-contraction",
+          "nonlinear-semigroup",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "godunov_kruzhkov_cell_entropy",
+        "analysis": "Доказывает точное дискретное клеточное неравенство Кружкова в каждой ячейке j < N и для всякого уровня k in [-M,M] с согласованным потоком энтропии Q_k.",
+        "tags": [
+          "kruzhkov-entropy",
+          "shock-waves",
+          "irreversibility",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "square_wave4_shock_selection",
+        "analysis": "Машинно демонстрирует асимметрию времени на профиле (+1,+1,-1,-1): оба скачка имеют нулевую скорость Ранкина-Гюгонио, но скачок сжатия (+1->-1) сохраняется острым, а нефизический скачок разрежения (-1->+1) мгновенно расплывается со сбросом энтропии 4 -> 7/2.",
+        "tags": [
+          "rankine-hugoniot",
+          "lax-entropy",
+          "concrete-witness"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Полная 0-аксиомная решёточная теория ударных волн Годунова-Крэндалла-Майды-Хартена-Кружкова над Q, закрывающая нелинейный горизонт Главы IX.4 с честным отделением сеточного механизма от континуального role-limit.",
+      "caveat": "Дискретная теория монотонных схем Крэндалла-Майды классична; вклад — безаксиомная формализация над Q с явной демонстрацией отбора ударной волны сжатия против ложного скачка разрежения в архитектуре ToS."
+    },
+    "tags": [
+      "PDE",
+      "burgers",
+      "shock-waves",
+      "godunov",
+      "TVD",
+      "kruzhkov-entropy",
+      "P4",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "path": "src/process/ProcessEulerCayleyUnification.v",
+    "cluster": "process",
+    "title": "0-axiom unification of Euler & Taylor exponentials, harmonic oscillator convergence, and O(1/N^2) Cayley-Schrodinger propagator over Q",
+    "topic": "Constructive geometric tail bounds and Mertens convolution on Gaussian-rational plane Q2 = Q * Q lifting classic from PowerSeries.v and ExpFunctionalEquation.v, proving expt_process s ~~ exp_series s for all s in Q, explicit Euler harmonic oscillator convergence to (cos_series, -sin_series), and exact circle/probability/energy conservation with O(1/N^4) squared-L2 (O(1/N^2) amplitude) closeness for the Cayley-Crank-Nicolson Schrodinger propagator.",
+    "role": "Flagship P1.2 cross-part unification bridging Part IV (power series), Part VI.6 (quantum Cayley-Schrodinger evolution), and Part VIII.5 (ODE exponential ladder and harmonic oscillator).",
+    "qed": 62,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs ZArith Lia Lqa PeanoNat",
+      "ToS: SeriesConvergence PowerSeries CauchyProduct process.ProcessCore process.ProcessArithmetic process.ProcessMCT process.ProcessCompactSpectral process.ProcessSelfAdjointSpectral process.ProcessExpProcess process.ProcessODESystem process.ProcessSchrodingerEvolution process.ProcessEnergyConservation process.ProcessOperatorSpectrumEvolution"
+    ],
+    "err": {
+      "elements": "рациональные усечения рядов exp_series, cos_series, sin_series, лестница Эйлера expt_process и sho_euler, а также шаги вращения Кэли cayley_unit на парах Q2 = Q * Q.",
+      "roles": "Q2 как единое фазовое пространство вещественного роста (s,0) и квантово-колебательной фазы (0,t); лестница Эйлера и ряд Тейлора как два представления одного role-limit; шаг Кэли как точный рациональный хранитель окружности, нормы и энергии.",
+      "rules": "конструктивный потолок qceil_nat и геометрический хвост; безаксиомная оценка Мертенса на Q2; телескоп степеней и сжимаемость кубического полинома Тейлора |T_3(h)|^2 <= 1 при |h|<=1.",
+      "p4": "ни e^s, ни cos t / sin t, ни континуальная группа Стоуна exp(-iHt) не вводятся как завершённые объекты над R или C; их совпадение, групповой закон и скорость O(1/N^2) доказаны как точные соотношения между конечными рациональными процессами за 0 аксиом."
+    },
+    "lemmas": [
+      {
+        "name": "qceil_nat",
+        "kind": "Definition",
+        "role": "конструктивный рациональный потолок x < qceil_nat x без аксиом"
+      },
+      {
+        "name": "qceil_nat_pos",
+        "kind": "Lemma",
+        "role": "Lemma qceil_nat_pos"
+      },
+      {
+        "name": "qceil_nat_gt",
+        "kind": "Lemma",
+        "role": "Lemma qceil_nat_gt"
+      },
+      {
+        "name": "inject_Z_nat_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_nat_nonneg"
+      },
+      {
+        "name": "inject_Z_nat_pos",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_nat_pos"
+      },
+      {
+        "name": "inject_Z_nat_le",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_nat_le"
+      },
+      {
+        "name": "Qmult_le_compat_l",
+        "kind": "Lemma",
+        "role": "Lemma Qmult_le_compat_l"
+      },
+      {
+        "name": "exp_tail_K",
+        "kind": "Definition",
+        "role": "Definition exp_tail_K"
+      },
+      {
+        "name": "exp_term_nonneg_0ax",
+        "kind": "Lemma",
+        "role": "Lemma exp_term_nonneg_0ax"
+      },
+      {
+        "name": "exp_term_abs_0ax",
+        "kind": "Lemma",
+        "role": "Lemma exp_term_abs_0ax"
+      },
+      {
+        "name": "exp_term_half_decay",
+        "kind": "Lemma",
+        "role": "Lemma exp_term_half_decay"
+      },
+      {
+        "name": "exp_term_geom_tail",
+        "kind": "Lemma",
+        "role": "Lemma exp_term_geom_tail"
+      },
+      {
+        "name": "geom_half_sum_identity",
+        "kind": "Lemma",
+        "role": "Lemma geom_half_sum_identity"
+      },
+      {
+        "name": "geom_half_sum_le_2",
+        "kind": "Lemma",
+        "role": "Lemma geom_half_sum_le_2"
+      },
+      {
+        "name": "qpow_half_le_inv_succ",
+        "kind": "Lemma",
+        "role": "Lemma qpow_half_le_inv_succ"
+      },
+      {
+        "name": "exp_nonneg_tail_bound",
+        "kind": "Lemma",
+        "role": "явная геометрическая оценка хвоста частичной суммы exp_term R"
+      },
+      {
+        "name": "exp_abs_ub",
+        "kind": "Definition",
+        "role": "Definition exp_abs_ub"
+      },
+      {
+        "name": "exp_abs_ub_pos",
+        "kind": "Lemma",
+        "role": "Lemma exp_abs_ub_pos"
+      },
+      {
+        "name": "exp_nonneg_partial_ub",
+        "kind": "Lemma",
+        "role": "Lemma exp_nonneg_partial_ub"
+      },
+      {
+        "name": "exp_dominated_tail_small",
+        "kind": "Lemma",
+        "role": "Lemma exp_dominated_tail_small"
+      },
+      {
+        "name": "exp_dominated_series_Cauchy_0ax",
+        "kind": "Theorem",
+        "role": "★ 0-аксиомный критерий Коши для любого ряда, мажорируемого exp_term R"
+      },
+      {
+        "name": "exp_series_is_Cauchy_0ax",
+        "kind": "Theorem",
+        "role": "★ снятие classic с PowerSeries.exp_series_cauchy: фундаментальность exp_series s за 0 аксиом"
+      },
+      {
+        "name": "mertens_exp_dom_0ax",
+        "kind": "Theorem",
+        "role": "★ безаксиомная теорема Мертенса о произведении Коши экспоненциально мажорируемых рядов"
+      },
+      {
+        "name": "Q2",
+        "kind": "Definition",
+        "role": "плоскость гауссовых рациональных пар Q * Q"
+      },
+      {
+        "name": "q2_eq",
+        "kind": "Definition",
+        "role": "Definition q2_eq"
+      },
+      {
+        "name": "q2_zero",
+        "kind": "Definition",
+        "role": "Definition q2_zero"
+      },
+      {
+        "name": "q2_one",
+        "kind": "Definition",
+        "role": "Definition q2_one"
+      },
+      {
+        "name": "q2_add",
+        "kind": "Definition",
+        "role": "Definition q2_add"
+      },
+      {
+        "name": "q2_sub",
+        "kind": "Definition",
+        "role": "Definition q2_sub"
+      },
+      {
+        "name": "q2_conj",
+        "kind": "Definition",
+        "role": "Definition q2_conj"
+      },
+      {
+        "name": "q2_scale",
+        "kind": "Definition",
+        "role": "Definition q2_scale"
+      },
+      {
+        "name": "q2_mul",
+        "kind": "Definition",
+        "role": "Definition q2_mul"
+      },
+      {
+        "name": "q2_pow",
+        "kind": "Fixpoint",
+        "role": "Fixpoint q2_pow"
+      },
+      {
+        "name": "q2_l1",
+        "kind": "Definition",
+        "role": "Definition q2_l1"
+      },
+      {
+        "name": "q2_norm2",
+        "kind": "Definition",
+        "role": "Definition q2_norm2"
+      },
+      {
+        "name": "q2_l1_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma q2_l1_nonneg"
+      },
+      {
+        "name": "q2_l1_triangle",
+        "kind": "Lemma",
+        "role": "Lemma q2_l1_triangle"
+      },
+      {
+        "name": "q2_l1_submul",
+        "kind": "Lemma",
+        "role": "Lemma q2_l1_submul"
+      },
+      {
+        "name": "q2_l1_pow",
+        "kind": "Lemma",
+        "role": "Lemma q2_l1_pow"
+      },
+      {
+        "name": "q2_norm2_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma q2_norm2_nonneg"
+      },
+      {
+        "name": "q2_norm2_mul",
+        "kind": "Lemma",
+        "role": "Lemma q2_norm2_mul"
+      },
+      {
+        "name": "q2_norm2_pow",
+        "kind": "Lemma",
+        "role": "Lemma q2_norm2_pow"
+      },
+      {
+        "name": "q2_norm2_le_l1_sq",
+        "kind": "Lemma",
+        "role": "Lemma q2_norm2_le_l1_sq"
+      },
+      {
+        "name": "q2_pow_wd",
+        "kind": "Lemma",
+        "role": "Lemma q2_pow_wd"
+      },
+      {
+        "name": "q2_pow_snd0",
+        "kind": "Lemma",
+        "role": "Lemma q2_pow_snd0"
+      },
+      {
+        "name": "cexp_term",
+        "kind": "Definition",
+        "role": "Definition cexp_term"
+      },
+      {
+        "name": "cexp_re",
+        "kind": "Definition",
+        "role": "Definition cexp_re"
+      },
+      {
+        "name": "cexp_im",
+        "kind": "Definition",
+        "role": "Definition cexp_im"
+      },
+      {
+        "name": "cexp_sum",
+        "kind": "Definition",
+        "role": "частичная сумма комплексно-рациональной экспоненты на Q2"
+      },
+      {
+        "name": "cos_series",
+        "kind": "Definition",
+        "role": "канонический процесс ряда Тейлора косинуса над Q"
+      },
+      {
+        "name": "sin_series",
+        "kind": "Definition",
+        "role": "канонический процесс ряда Тейлора синуса над Q"
+      },
+      {
+        "name": "cexp_term_l1_bound",
+        "kind": "Lemma",
+        "role": "Lemma cexp_term_l1_bound"
+      },
+      {
+        "name": "cexp_re_im_dom",
+        "kind": "Lemma",
+        "role": "Lemma cexp_re_im_dom"
+      },
+      {
+        "name": "cos_series_is_Cauchy_0ax",
+        "kind": "Theorem",
+        "role": "фундаментальность ряда Тейлора cos_series t за 0 аксиом"
+      },
+      {
+        "name": "sin_series_is_Cauchy_0ax",
+        "kind": "Theorem",
+        "role": "фундаментальность ряда Тейлора sin_series t за 0 аксиом"
+      },
+      {
+        "name": "cexp_real_axis",
+        "kind": "Lemma",
+        "role": "Lemma cexp_real_axis"
+      },
+      {
+        "name": "cexp_term_ratio",
+        "kind": "Lemma",
+        "role": "Lemma cexp_term_ratio"
+      },
+      {
+        "name": "q2_conv_re",
+        "kind": "Definition",
+        "role": "Definition q2_conv_re"
+      },
+      {
+        "name": "q2_conv_im",
+        "kind": "Definition",
+        "role": "Definition q2_conv_im"
+      },
+      {
+        "name": "q2_conv_eq_sum_mul",
+        "kind": "Lemma",
+        "role": "Lemma q2_conv_eq_sum_mul"
+      },
+      {
+        "name": "local_partial_sum_head",
+        "kind": "Lemma",
+        "role": "Lemma local_partial_sum_head"
+      },
+      {
+        "name": "cexp_conv_id",
+        "kind": "Lemma",
+        "role": "тождество свёртки Вандермонда для cexp_term на Q2"
+      },
+      {
+        "name": "cexp_add_0ax",
+        "kind": "Theorem",
+        "role": "★ безаксиомный закон сложения гауссово-рациональной экспоненты E(z+w) ~~ E(z)*E(w)"
+      },
+      {
+        "name": "process_mul_pt",
+        "kind": "Definition",
+        "role": "Definition process_mul_pt"
+      },
+      {
+        "name": "process_mul_pt_compat_bounded",
+        "kind": "Lemma",
+        "role": "Lemma process_mul_pt_compat_bounded"
+      },
+      {
+        "name": "exp_series_add_0ax",
+        "kind": "Theorem",
+        "role": "★ снятие classic с ExpFunctionalEquation: групповой закон exp_series(u+v) ~~ exp_series u * exp_series v за 0 аксиом"
+      },
+      {
+        "name": "cos_sin_pythagorean_0ax",
+        "kind": "Theorem",
+        "role": "★ пифагорово тождество cos_series^2 + sin_series^2 ~~ 1 за 0 аксиом"
+      },
+      {
+        "name": "q2_pow_diff_l1",
+        "kind": "Lemma",
+        "role": "Lemma q2_pow_diff_l1"
+      },
+      {
+        "name": "cexp_pow_limit_0ax",
+        "kind": "Lemma",
+        "role": "Lemma cexp_pow_limit_0ax"
+      },
+      {
+        "name": "cexp_minus_euler_one_step",
+        "kind": "Lemma",
+        "role": "Lemma cexp_minus_euler_one_step"
+      },
+      {
+        "name": "euler_q2_converges_to_cexp",
+        "kind": "Theorem",
+        "role": "★ главная теорема сходимости лестницы Эйлера (1 + z0/(N+1))^(N+1) к ряду Тейлора cexp_sum z0 на Q2"
+      },
+      {
+        "name": "expt_eq_taylor_process",
+        "kind": "Theorem",
+        "role": "★ единство двух экспонент тома: expt_process s ~~ exp_series s для всех s in Q (0 аксиом)"
+      },
+      {
+        "name": "qpow_eq_Qpow",
+        "kind": "Lemma",
+        "role": "Lemma qpow_eq_Qpow"
+      },
+      {
+        "name": "expt_group_add_0ax",
+        "kind": "Theorem",
+        "role": "★ перенос группового гомоморфизма e^(u+v) ~~ e^u * e^v на лестницу ОДУ Эйлера (0 аксиом)"
+      },
+      {
+        "name": "sho_euler_eq_q2_pow",
+        "kind": "Lemma",
+        "role": "Lemma sho_euler_eq_q2_pow"
+      },
+      {
+        "name": "sho_euler_converges_to_cos_sin",
+        "kind": "Theorem",
+        "role": "★ закрытие сноски [^9] Главы VIII.5: сходимость sho_euler осциллятора к (cos_series t, -sin_series t)"
+      },
+      {
+        "name": "cayley_unit",
+        "kind": "Definition",
+        "role": "рациональный шаг вращения Кэли ((1-tau^2)/(1+tau^2), 2*tau/(1+tau^2))"
+      },
+      {
+        "name": "cos_cayley",
+        "kind": "Definition",
+        "role": "Definition cos_cayley"
+      },
+      {
+        "name": "sin_cayley",
+        "kind": "Definition",
+        "role": "Definition sin_cayley"
+      },
+      {
+        "name": "cayley_unit_norm2",
+        "kind": "Lemma",
+        "role": "Lemma cayley_unit_norm2"
+      },
+      {
+        "name": "cayley_trig_unit_circle",
+        "kind": "Theorem",
+        "role": "★ точное сохранение окружности cos_cayley^2 + sin_cayley^2 == 1 на каждой стадии N"
+      },
+      {
+        "name": "evolve_cayley_eq_q2_pow",
+        "kind": "Lemma",
+        "role": "Lemma evolve_cayley_eq_q2_pow"
+      },
+      {
+        "name": "t3_rot",
+        "kind": "Definition",
+        "role": "Definition t3_rot"
+      },
+      {
+        "name": "t3_rot_contraction",
+        "kind": "Lemma",
+        "role": "★ строгая сжимаемость кубического полинома Тейлора |T_3(h)|^2 = 1 - h^4(3-h^2)/36 <= 1 при |h| <= 1"
+      },
+      {
+        "name": "cayley_vs_t3_local_h6",
+        "kind": "Lemma",
+        "role": "локальная точность шестого порядка по квадрату нормы |cayley_unit(h/2) - T_3(h)|^2 <= h^6"
+      },
+      {
+        "name": "q2_contraction_pow_diff_norm2",
+        "kind": "Lemma",
+        "role": "безделение-телескоп для сжатий |A^n - B^n|^2 <= n^2 |A - B|^2 на Q2"
+      },
+      {
+        "name": "cayley_vs_taylor3_rate_N4",
+        "kind": "Theorem",
+        "role": "★ скорость O(1/N^4) по квадрату нормы (O(1/N^2) по амплитуде) вращения Кэли"
+      },
+      {
+        "name": "cayley_trig_eq_taylor_series",
+        "kind": "Theorem",
+        "role": "процессная эквивалентность cos_cayley/sin_cayley и рядов Тейлора cos_series/sin_series"
+      },
+      {
+        "name": "schrodinger_cayley_state",
+        "kind": "Definition",
+        "role": "Definition schrodinger_cayley_state"
+      },
+      {
+        "name": "schrodinger_t3_state",
+        "kind": "Definition",
+        "role": "Definition schrodinger_t3_state"
+      },
+      {
+        "name": "schrodinger_taylor_re",
+        "kind": "Definition",
+        "role": "Definition schrodinger_taylor_re"
+      },
+      {
+        "name": "schrodinger_taylor_im",
+        "kind": "Definition",
+        "role": "Definition schrodinger_taylor_im"
+      },
+      {
+        "name": "cayley_schrodinger_quartic_l2_bound",
+        "kind": "Theorem",
+        "role": "★ закрытие рубежа Главы VI.6: оценка O((Et)^6 / (N+1)^4) квадрата L2-ошибки эволюции Кэли-Шрёдингера"
+      },
+      {
+        "name": "cayley_schrodinger_conserves_and_converges",
+        "kind": "Theorem",
+        "role": "★ точное сохранение вероятности и энергии + покомпонентная сходимость к волновой функции Шрёдингера exp(-iEt)psi0"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "expt_eq_taylor_process",
+        "analysis": "Отождествляет за 0 аксиом два главных представления экспоненты в томе — динамическую лестницу ОДУ (1 + s/(N+1))^(N+1) из Части VIII и степенной ряд Тейлора sum s^k/k! из Части IV при всех рациональных s, перенося безаксиомный групповой закон expt_group_add_0ax.",
+        "tags": [
+          "exponential",
+          "euler-ladder",
+          "taylor-series",
+          "unification",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "cexp_add_0ax",
+        "analysis": "Доказывает теорему сложения экспоненты сразу на всей гауссово-рациональной плоскости Q2 за 0 аксиом через рекуррентное тождество Вандермонда и конструктивную оценку Мертенса, снимая classic с PowerSeries.v и ExpFunctionalEquation.v.",
+        "tags": [
+          "mertens",
+          "addition-theorem",
+          "gaussian-rationals",
+          "axiom-removal",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "sho_euler_converges_to_cos_sin",
+        "analysis": "Закрывает пробел сноски [^9] Главы VIII.5: явный метод Эйлера для осциллятора y'' = -y с шагом t/(N+1) сходится покомпонентно к (cos_series t, -sin_series t) за 0 аксиом.",
+        "tags": [
+          "harmonic-oscillator",
+          "explicit-euler",
+          "trig-convergence",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "cayley_schrodinger_quartic_l2_bound",
+        "analysis": "Закрывает открытый рубеж Главы VI.6 и ProcessOperatorSpectrumEvolution.v: за счёт полиномиального сжатия |T_3(h)|^2 = 1 - h^4(3-h^2)/36 <= 1 доказывает без квадратных корней оценку квадрата L2-ошибки <= ((Et)^6 / (N+1)^4)*||psi0||^2 (второй порядок O(1/N^2) по амплитуде) при точном сохранении нормы и энергии.",
+        "tags": [
+          "cayley-transform",
+          "crank-nicolson",
+          "schrodinger",
+          "rate-O(1/N^2)",
+          "0-axioms"
+        ]
+      }
+    ],
+    "classical_counterpart": "Euler limit (1+z/N)^N = sum z^k/k!, Mertens Cauchy product theorem, and Crank-Nicolson / Cayley second-order unitary approximation to Stone group exp(-iHt). Classical ZFC uses completed R/C, MCT (classic), and spectral calculus; HERE unified constructively on Q^2 with 0 axioms.",
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Безаксиомное сведение на Q^2 четырёх задач корпуса (снятие classic с экспоненты Тейлора и её группового закона, единство Эйлера=Тейлора, сходимость осциллятора и скорость O(1/N^2) пропагатора Кэли-Шрёдингера через полиномиальную сжимаемость T_3(h)).",
+      "caveat": "Классические аналитические формулы общеизвестны; вклад — единый безделение-механизм над Q^2 за 0 аксиом и честное разведение с инфинитарной группой Стоуна на полном L^2."
+    },
+    "tags": [
+      "exponential",
+      "cayley-transform",
+      "schrodinger",
+      "harmonic-oscillator",
+      "power-series",
+      "mertens",
+      "P4",
+      "0-axioms"
+    ],
+    "num": 1924,
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "path": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+    "cluster": "process",
+    "title": "Vector Space & Completeness of L1On, Embedding C_unif([a,b]) -> L1On (Lebesgue = Riemann), True Beppo Levi MCT, Multiscale Haar Wavelets, and Constructive Martingale Radon-Nikodym over Q",
+    "topic": "Seam-free dyadic step-function engine dyadic_sf with exact norm minimality among all step-list representations; vector space operations and regular diagonal Riesz-Fischer completeness of L1On a b; canonical embedding C_unif([a,b]) -> L1On a b with constructive Lebesgue = Riemann agreement, lattice closure, and concrete witness f(x)=x on [0,1]; two-way 0-axiom Beppo Levi Monotone Convergence Theorem in L1On a b and resolution of the rational-grid counterexample enum_Q_prefix_l1_zero; single N-independent multiscale Haar wavelet basis on [0,1] with rational squared norms 2^-j, exact Parseval identity, conditional-expectation partial sums, and simultaneous uniform/L2/L1On convergence on C_unif([0,1]); and constructive Martingale Radon-Nikodym Theorem on DyadicMeasureTower with exact cell-mass recovery, explicit witness f(x)=2x, and sharp singular Dirac delta_0 obstruction.",
+    "role": "Flagship P1.4 functional-analysis, measure, and harmonic-analysis synthesis uniting Parts VI and VII across Chapters VI.3, VI.4, VI.5, and VII.4.",
+    "qed": 139,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Qminmax List Lqa Lia ZArith PeanoNat Bool",
+      "ToS: analysis.StepIntegral RiemannIntegration process.ProcessCore process.ProcessArithmetic process.ProcessIntegral process.ProcessSimple process.ProcessMCT process.ProcessLebesgue process.ProcessRationalsNull process.ProcessL1Integrable process.ProcessL2CauchySchwarz process.ProcessRiemannComplete"
+    ],
+    "err": {
+      "elements": "конечные списки ступеней StepIntegral.StepFun, бесшовные диадические ступенчатые функции dyadic_sf, стадии процессов L1On a b, вейвлеты haar_step_fun k и массы двоичных ячеек dm_mass mu n i.",
+      "roles": "dyadic_sf как разбиение полуинтервалов без краевого удвоения; ucont_to_l1_on как каноническое вложение непрерывных функций в L1; haar_step_fun как единый многомасштабный ортогональный базис без перестройки при N -> infty; rn_derivative как конструктивная плотность Радона–Никодима d(mu)/d(lambda).",
+      "rules": "компенсация внутренних швов нулевой ширины минимизирует норму (dyadic_sf_norm_minimal); при монотонном росте ||f_m - f_k||_1 == I(f_m) - I(f_k) (Беппо Леви за 0 аксиом); локальная бабочка Хаара даёт точный рациональный Парсеваль, мартингальный закон Пифагора ||f_n - f_m||_2^2 = E_n - E_m и сходимость Радона–Никодима через мост Коши–Шварца ||w||_1^2 <= ||w||_2^2.",
+      "p4": "все интегрируемые функции, ряды Хаара и производные Радона–Никодима строятся как процессы конечных рациональных ступеней за 0 аксиом без завершённых сигма-алгебр Каратеодори, без корней sqrt(2^j) и без аксиомы выбора."
+    },
+    "lemmas": [
+      {
+        "name": "SI_norm_scale_any",
+        "kind": "Lemma",
+        "role": "Lemma SI_norm_scale_any"
+      },
+      {
+        "name": "l1_close_add",
+        "kind": "Lemma",
+        "role": "Lemma l1_close_add"
+      },
+      {
+        "name": "l1_close_scale",
+        "kind": "Lemma",
+        "role": "Lemma l1_close_scale"
+      },
+      {
+        "name": "l1_on_add",
+        "kind": "Definition",
+        "role": "Definition l1_on_add"
+      },
+      {
+        "name": "l1_on_scale",
+        "kind": "Definition",
+        "role": "Definition l1_on_scale"
+      },
+      {
+        "name": "l1_on_sub",
+        "kind": "Definition",
+        "role": "Definition l1_on_sub"
+      },
+      {
+        "name": "on_integral_add",
+        "kind": "Theorem",
+        "role": "Theorem on_integral_add"
+      },
+      {
+        "name": "on_integral_scale",
+        "kind": "Theorem",
+        "role": "Theorem on_integral_scale"
+      },
+      {
+        "name": "l1_on_add_compat",
+        "kind": "Theorem",
+        "role": "Theorem l1_on_add_compat"
+      },
+      {
+        "name": "l1_on_scale_compat",
+        "kind": "Theorem",
+        "role": "Theorem l1_on_scale_compat"
+      },
+      {
+        "name": "qpow2_inv",
+        "kind": "Fixpoint",
+        "role": "Fixpoint qpow2_inv"
+      },
+      {
+        "name": "qpow2_inv_pos",
+        "kind": "Lemma",
+        "role": "Lemma qpow2_inv_pos"
+      },
+      {
+        "name": "qpow2_inv_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma qpow2_inv_nonneg"
+      },
+      {
+        "name": "qpow2_inv_mono",
+        "kind": "Lemma",
+        "role": "Lemma qpow2_inv_mono"
+      },
+      {
+        "name": "qpow2_inv_eq_half_pow",
+        "kind": "Lemma",
+        "role": "Lemma qpow2_inv_eq_half_pow"
+      },
+      {
+        "name": "qpow2_inv_small",
+        "kind": "Lemma",
+        "role": "Lemma qpow2_inv_small"
+      },
+      {
+        "name": "reg_l1_seq_cauchy",
+        "kind": "Definition",
+        "role": "Definition reg_l1_seq_cauchy"
+      },
+      {
+        "name": "l1_on_diag_limit",
+        "kind": "Definition",
+        "role": "Definition l1_on_diag_limit"
+      },
+      {
+        "name": "l1_on_riesz_fischer_complete",
+        "kind": "Theorem",
+        "role": "Theorem l1_on_riesz_fischer_complete"
+      },
+      {
+        "name": "dpow2",
+        "kind": "Fixpoint",
+        "role": "Fixpoint dpow2"
+      },
+      {
+        "name": "dpow2_pos",
+        "kind": "Lemma",
+        "role": "Lemma dpow2_pos"
+      },
+      {
+        "name": "dpow2_Q_inv",
+        "kind": "Lemma",
+        "role": "Lemma dpow2_Q_inv"
+      },
+      {
+        "name": "d_step_len",
+        "kind": "Definition",
+        "role": "Definition d_step_len"
+      },
+      {
+        "name": "d_pt",
+        "kind": "Definition",
+        "role": "Definition d_pt"
+      },
+      {
+        "name": "d_step_len_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma d_step_len_nonneg"
+      },
+      {
+        "name": "d_pt_0",
+        "kind": "Lemma",
+        "role": "Lemma d_pt_0"
+      },
+      {
+        "name": "d_pt_top",
+        "kind": "Lemma",
+        "role": "Lemma d_pt_top"
+      },
+      {
+        "name": "d_pt_mono",
+        "kind": "Lemma",
+        "role": "Lemma d_pt_mono"
+      },
+      {
+        "name": "d_pt_succ",
+        "kind": "Lemma",
+        "role": "Lemma d_pt_succ"
+      },
+      {
+        "name": "d_pt_in_seg",
+        "kind": "Lemma",
+        "role": "Lemma d_pt_in_seg"
+      },
+      {
+        "name": "d_pt_double",
+        "kind": "Lemma",
+        "role": "Lemma d_pt_double"
+      },
+      {
+        "name": "d_cell_steps",
+        "kind": "Definition",
+        "role": "Definition d_cell_steps"
+      },
+      {
+        "name": "dyadic_sf_aux",
+        "kind": "Fixpoint",
+        "role": "Fixpoint dyadic_sf_aux"
+      },
+      {
+        "name": "dyadic_sf",
+        "kind": "Definition",
+        "role": "Definition dyadic_sf"
+      },
+      {
+        "name": "d_cell_inside",
+        "kind": "Lemma",
+        "role": "Lemma d_cell_inside"
+      },
+      {
+        "name": "dyadic_sf_inside",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_sf_inside"
+      },
+      {
+        "name": "d_cell_integral",
+        "kind": "Lemma",
+        "role": "Lemma d_cell_integral"
+      },
+      {
+        "name": "d_cell_norm",
+        "kind": "Lemma",
+        "role": "Lemma d_cell_norm"
+      },
+      {
+        "name": "dyadic_sf_integral",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_sf_integral"
+      },
+      {
+        "name": "dyadic_sf_norm",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_sf_norm"
+      },
+      {
+        "name": "d_cell_eval_half_open",
+        "kind": "Lemma",
+        "role": "Lemma d_cell_eval_half_open"
+      },
+      {
+        "name": "d_cell_eval_last",
+        "kind": "Lemma",
+        "role": "Lemma d_cell_eval_last"
+      },
+      {
+        "name": "chi_dcell",
+        "kind": "Definition",
+        "role": "Definition chi_dcell"
+      },
+      {
+        "name": "d_cell_eval_chi",
+        "kind": "Lemma",
+        "role": "Lemma d_cell_eval_chi"
+      },
+      {
+        "name": "dyadic_sf_eval_sum",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_sf_eval_sum"
+      },
+      {
+        "name": "dyadic_sf_eval_ext",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_sf_eval_ext"
+      },
+      {
+        "name": "dyadic_sf_eval_add",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_sf_eval_add"
+      },
+      {
+        "name": "dyadic_sf_eval_sub",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_sf_eval_sub"
+      },
+      {
+        "name": "chi_dcell_split",
+        "kind": "Lemma",
+        "role": "Lemma chi_dcell_split"
+      },
+      {
+        "name": "q_sum_pairs",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_pairs"
+      },
+      {
+        "name": "dyadic_sf_prolong1",
+        "kind": "Theorem",
+        "role": "Theorem dyadic_sf_prolong1"
+      },
+      {
+        "name": "div_pow2",
+        "kind": "Fixpoint",
+        "role": "Fixpoint div_pow2"
+      },
+      {
+        "name": "dyadic_sf_prolong",
+        "kind": "Theorem",
+        "role": "Theorem dyadic_sf_prolong"
+      },
+      {
+        "name": "dpow2_add",
+        "kind": "Lemma",
+        "role": "Lemma dpow2_add"
+      },
+      {
+        "name": "div_pow2_mul_bounds",
+        "kind": "Lemma",
+        "role": "Lemma div_pow2_mul_bounds"
+      },
+      {
+        "name": "div_pow2_bound",
+        "kind": "Lemma",
+        "role": "Lemma div_pow2_bound"
+      },
+      {
+        "name": "dpow2_step_len_prolong",
+        "kind": "Lemma",
+        "role": "Lemma dpow2_step_len_prolong"
+      },
+      {
+        "name": "d_pt_prolong_le_step",
+        "kind": "Lemma",
+        "role": "Lemma d_pt_prolong_le_step"
+      },
+      {
+        "name": "chi_dcell_01",
+        "kind": "Lemma",
+        "role": "Lemma chi_dcell_01"
+      },
+      {
+        "name": "chi_dcell_1_interval",
+        "kind": "Lemma",
+        "role": "Lemma chi_dcell_1_interval"
+      },
+      {
+        "name": "chi_dcell_disjoint",
+        "kind": "Lemma",
+        "role": "Lemma chi_dcell_disjoint"
+      },
+      {
+        "name": "chi_dcell_at_d_pt",
+        "kind": "Lemma",
+        "role": "Lemma chi_dcell_at_d_pt"
+      },
+      {
+        "name": "dyadic_sf_eval_at_d_pt",
+        "kind": "Theorem",
+        "role": "Theorem dyadic_sf_eval_at_d_pt"
+      },
+      {
+        "name": "dyadic_sf_eval_mono_vals",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_sf_eval_mono_vals"
+      },
+      {
+        "name": "ucont_dyadic_stage",
+        "kind": "Definition",
+        "role": "Definition ucont_dyadic_stage"
+      },
+      {
+        "name": "ucont_dyadic_stage_cauchy",
+        "kind": "Lemma",
+        "role": "Lemma ucont_dyadic_stage_cauchy"
+      },
+      {
+        "name": "ucont_to_l1_on",
+        "kind": "Definition",
+        "role": "Definition ucont_to_l1_on"
+      },
+      {
+        "name": "n_le_pred_dpow2",
+        "kind": "Lemma",
+        "role": "Lemma n_le_pred_dpow2"
+      },
+      {
+        "name": "ucont_stage_eq_riemann_pow2",
+        "kind": "Lemma",
+        "role": "Lemma ucont_stage_eq_riemann_pow2"
+      },
+      {
+        "name": "ucont_lebesgue_eq_riemann",
+        "kind": "Theorem",
+        "role": "Theorem ucont_lebesgue_eq_riemann"
+      },
+      {
+        "name": "id_lipschitz_01",
+        "kind": "Lemma",
+        "role": "Lemma id_lipschitz_01"
+      },
+      {
+        "name": "id_ucont_01",
+        "kind": "Lemma",
+        "role": "Lemma id_ucont_01"
+      },
+      {
+        "name": "zero_lt_one_Q",
+        "kind": "Lemma",
+        "role": "Lemma zero_lt_one_Q"
+      },
+      {
+        "name": "id_on_01",
+        "kind": "Definition",
+        "role": "Definition id_on_01"
+      },
+      {
+        "name": "q_sum_nat_exact",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_nat_exact"
+      },
+      {
+        "name": "q_sum_scale_l",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_scale_l"
+      },
+      {
+        "name": "q_sum_add",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_add"
+      },
+      {
+        "name": "id_on_01_integral_exact",
+        "kind": "Theorem",
+        "role": "Theorem id_on_01_integral_exact"
+      },
+      {
+        "name": "qabs_sub_abs_le",
+        "kind": "Lemma",
+        "role": "Lemma qabs_sub_abs_le"
+      },
+      {
+        "name": "ucont_lattice_closed",
+        "kind": "Theorem",
+        "role": "Theorem ucont_lattice_closed"
+      },
+      {
+        "name": "nonneg_tail_norm_eq_integral_gap",
+        "kind": "Lemma",
+        "role": "Lemma nonneg_tail_norm_eq_integral_gap"
+      },
+      {
+        "name": "beppo_levi_nonneg_series_iff",
+        "kind": "Theorem",
+        "role": "Theorem beppo_levi_nonneg_series_iff"
+      },
+      {
+        "name": "beppo_levi_series_limit",
+        "kind": "Corollary",
+        "role": "Corollary beppo_levi_series_limit"
+      },
+      {
+        "name": "mono_nat_le",
+        "kind": "Lemma",
+        "role": "Lemma mono_nat_le"
+      },
+      {
+        "name": "mono_eval_le",
+        "kind": "Lemma",
+        "role": "Lemma mono_eval_le"
+      },
+      {
+        "name": "dyadic_monotone_norm_eq_integral_gap",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_monotone_norm_eq_integral_gap"
+      },
+      {
+        "name": "beppo_levi_dyadic_iff",
+        "kind": "Theorem",
+        "role": "Theorem beppo_levi_dyadic_iff"
+      },
+      {
+        "name": "q_pt_step",
+        "kind": "Definition",
+        "role": "Definition q_pt_step"
+      },
+      {
+        "name": "q_pt_prefix_norm_zero",
+        "kind": "Lemma",
+        "role": "Lemma q_pt_prefix_norm_zero"
+      },
+      {
+        "name": "q_pt_tail_norm_zero",
+        "kind": "Lemma",
+        "role": "Lemma q_pt_tail_norm_zero"
+      },
+      {
+        "name": "q_pt_summable",
+        "kind": "Lemma",
+        "role": "Lemma q_pt_summable"
+      },
+      {
+        "name": "q_pt_prefix_eval_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma q_pt_prefix_eval_nonneg"
+      },
+      {
+        "name": "q_pt_prefix_hits_enum",
+        "kind": "Lemma",
+        "role": "Lemma q_pt_prefix_hits_enum"
+      },
+      {
+        "name": "enum_Q_l1",
+        "kind": "Definition",
+        "role": "Definition enum_Q_l1"
+      },
+      {
+        "name": "enum_Q_prefix_l1_zero",
+        "kind": "Theorem",
+        "role": "Theorem enum_Q_prefix_l1_zero"
+      },
+      {
+        "name": "q_sum_disjoint_01_abs",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_disjoint_01_abs"
+      },
+      {
+        "name": "dyadic_sf_eval_abs",
+        "kind": "Theorem",
+        "role": "Theorem dyadic_sf_eval_abs"
+      },
+      {
+        "name": "abs_step_fun",
+        "kind": "Definition",
+        "role": "Definition abs_step_fun"
+      },
+      {
+        "name": "abs_step_fun_integral_eq_norm",
+        "kind": "Lemma",
+        "role": "Lemma abs_step_fun_integral_eq_norm"
+      },
+      {
+        "name": "step_eval_abs_le_abs_step_fun",
+        "kind": "Lemma",
+        "role": "Lemma step_eval_abs_le_abs_step_fun"
+      },
+      {
+        "name": "dyadic_sf_norm_minimal",
+        "kind": "Theorem",
+        "role": "Theorem dyadic_sf_norm_minimal"
+      },
+      {
+        "name": "chi_dcell_partition_of_unity",
+        "kind": "Lemma",
+        "role": "Lemma chi_dcell_partition_of_unity"
+      },
+      {
+        "name": "Qle_0_1",
+        "kind": "Lemma",
+        "role": "Lemma Qle_0_1"
+      },
+      {
+        "name": "dpow2_mono",
+        "kind": "Lemma",
+        "role": "Lemma dpow2_mono"
+      },
+      {
+        "name": "haar_jm_pred",
+        "kind": "Fixpoint",
+        "role": "Fixpoint haar_jm_pred"
+      },
+      {
+        "name": "haar_jm_pred_spec",
+        "kind": "Lemma",
+        "role": "Lemma haar_jm_pred_spec"
+      },
+      {
+        "name": "haar_jm_unique",
+        "kind": "Lemma",
+        "role": "Lemma haar_jm_unique"
+      },
+      {
+        "name": "haar_jm_of_index",
+        "kind": "Lemma",
+        "role": "Lemma haar_jm_of_index"
+      },
+      {
+        "name": "haar_scale",
+        "kind": "Definition",
+        "role": "Definition haar_scale"
+      },
+      {
+        "name": "haar_scale_le_iff",
+        "kind": "Lemma",
+        "role": "Lemma haar_scale_le_iff"
+      },
+      {
+        "name": "haar_wavelet_vals",
+        "kind": "Definition",
+        "role": "Definition haar_wavelet_vals"
+      },
+      {
+        "name": "haar_base_vals",
+        "kind": "Definition",
+        "role": "Definition haar_base_vals"
+      },
+      {
+        "name": "haar_step_fun",
+        "kind": "Definition",
+        "role": "Definition haar_step_fun"
+      },
+      {
+        "name": "haar_no_N_rebuild_inside",
+        "kind": "Theorem",
+        "role": "Theorem haar_no_N_rebuild_inside"
+      },
+      {
+        "name": "haar_norm_sq_val",
+        "kind": "Definition",
+        "role": "Definition haar_norm_sq_val"
+      },
+      {
+        "name": "haar_norm_sq_pos",
+        "kind": "Lemma",
+        "role": "Lemma haar_norm_sq_pos"
+      },
+      {
+        "name": "haar_at_scale",
+        "kind": "Definition",
+        "role": "Definition haar_at_scale"
+      },
+      {
+        "name": "haar_step_fun_eval_at_scale",
+        "kind": "Lemma",
+        "role": "Lemma haar_step_fun_eval_at_scale"
+      },
+      {
+        "name": "dyadic_inner_n",
+        "kind": "Definition",
+        "role": "Definition dyadic_inner_n"
+      },
+      {
+        "name": "dyadic_norm2_n",
+        "kind": "Definition",
+        "role": "Definition dyadic_norm2_n"
+      },
+      {
+        "name": "dyadic_inner_sym",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_inner_sym"
+      },
+      {
+        "name": "dyadic_inner_ext",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_inner_ext"
+      },
+      {
+        "name": "dyadic_norm2_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_norm2_nonneg"
+      },
+      {
+        "name": "dyadic_inner_prolong1",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_inner_prolong1"
+      },
+      {
+        "name": "dyadic_inner_prolong",
+        "kind": "Theorem",
+        "role": "Theorem dyadic_inner_prolong"
+      },
+      {
+        "name": "q_sum_delta_lt",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_delta_lt"
+      },
+      {
+        "name": "inner_with_haar_wavelet",
+        "kind": "Lemma",
+        "role": "Lemma inner_with_haar_wavelet"
+      },
+      {
+        "name": "div_pow2_compose",
+        "kind": "Lemma",
+        "role": "Lemma div_pow2_compose"
+      },
+      {
+        "name": "haar_norm_sq",
+        "kind": "Theorem",
+        "role": "Theorem haar_norm_sq"
+      },
+      {
+        "name": "haar_orthogonal",
+        "kind": "Theorem",
+        "role": "Theorem haar_orthogonal"
+      },
+      {
+        "name": "avg1",
+        "kind": "Definition",
+        "role": "Definition avg1"
+      },
+      {
+        "name": "avg_down",
+        "kind": "Fixpoint",
+        "role": "Fixpoint avg_down"
+      },
+      {
+        "name": "avg_down_comm",
+        "kind": "Lemma",
+        "role": "Lemma avg_down_comm"
+      },
+      {
+        "name": "dyadic_inner_avg_adj",
+        "kind": "Lemma",
+        "role": "Lemma dyadic_inner_avg_adj"
+      },
+      {
+        "name": "haar_coeff_n",
+        "kind": "Definition",
+        "role": "Definition haar_coeff_n"
+      },
+      {
+        "name": "haar_coeff_0_eq_avg",
+        "kind": "Lemma",
+        "role": "Lemma haar_coeff_0_eq_avg"
+      },
+      {
+        "name": "haar_coeff_detail_eq_diff",
+        "kind": "Lemma",
+        "role": "Lemma haar_coeff_detail_eq_diff"
+      },
+      {
+        "name": "haar_series_sf",
+        "kind": "Fixpoint",
+        "role": "Fixpoint haar_series_sf"
+      },
+      {
+        "name": "haar_series_sf_inside",
+        "kind": "Lemma",
+        "role": "Lemma haar_series_sf_inside"
+      },
+      {
+        "name": "haar_series_sf_eval_sum",
+        "kind": "Lemma",
+        "role": "Lemma haar_series_sf_eval_sum"
+      },
+      {
+        "name": "haar_detail_layer_eval",
+        "kind": "Lemma",
+        "role": "Lemma haar_detail_layer_eval"
+      },
+      {
+        "name": "haar_partial_sum_is_dyadic_avg",
+        "kind": "Theorem",
+        "role": "Theorem haar_partial_sum_is_dyadic_avg"
+      },
+      {
+        "name": "haar_completeness_dyadic",
+        "kind": "Corollary",
+        "role": "Corollary haar_completeness_dyadic"
+      },
+      {
+        "name": "haar_butterfly_energy",
+        "kind": "Lemma",
+        "role": "Lemma haar_butterfly_energy"
+      },
+      {
+        "name": "haar_parseval_scale_n",
+        "kind": "Theorem",
+        "role": "Theorem haar_parseval_scale_n"
+      },
+      {
+        "name": "haar_parseval_exact",
+        "kind": "Corollary",
+        "role": "Corollary haar_parseval_exact"
+      },
+      {
+        "name": "haar_ucont_stage",
+        "kind": "Definition",
+        "role": "Definition haar_ucont_stage"
+      },
+      {
+        "name": "l1_close_eval_compat",
+        "kind": "Lemma",
+        "role": "Lemma l1_close_eval_compat"
+      },
+      {
+        "name": "haar_ucont_stage_eval",
+        "kind": "Lemma",
+        "role": "Lemma haar_ucont_stage_eval"
+      },
+      {
+        "name": "haar_ucont_l1",
+        "kind": "Definition",
+        "role": "Definition haar_ucont_l1"
+      },
+      {
+        "name": "haar_converges_ucont",
+        "kind": "Theorem",
+        "role": "Theorem haar_converges_ucont"
+      },
+      {
+        "name": "DyadicMeasureTower",
+        "kind": "Record",
+        "role": "Record DyadicMeasureTower"
+      },
+      {
+        "name": "dm_total_mass_const",
+        "kind": "Lemma",
+        "role": "Lemma dm_total_mass_const"
+      },
+      {
+        "name": "rn_val",
+        "kind": "Definition",
+        "role": "Definition rn_val"
+      },
+      {
+        "name": "rn_step_fun",
+        "kind": "Definition",
+        "role": "Definition rn_step_fun"
+      },
+      {
+        "name": "rn_step_fun_inside",
+        "kind": "Lemma",
+        "role": "Lemma rn_step_fun_inside"
+      },
+      {
+        "name": "rn_step_fun_total_integral",
+        "kind": "Lemma",
+        "role": "Lemma rn_step_fun_total_integral"
+      },
+      {
+        "name": "rn_martingale_property",
+        "kind": "Theorem",
+        "role": "Theorem rn_martingale_property"
+      },
+      {
+        "name": "rn_avg_down_martingale",
+        "kind": "Lemma",
+        "role": "Lemma rn_avg_down_martingale"
+      },
+      {
+        "name": "rn_inner_prolong",
+        "kind": "Theorem",
+        "role": "Theorem rn_inner_prolong"
+      },
+      {
+        "name": "haar_coeff_tower",
+        "kind": "Definition",
+        "role": "Definition haar_coeff_tower"
+      },
+      {
+        "name": "haar_coeff_tower_agrees",
+        "kind": "Lemma",
+        "role": "Lemma haar_coeff_tower_agrees"
+      },
+      {
+        "name": "rn_eq_haar_partial_sum",
+        "kind": "Theorem",
+        "role": "Theorem rn_eq_haar_partial_sum"
+      },
+      {
+        "name": "rn_energy",
+        "kind": "Definition",
+        "role": "Definition rn_energy"
+      },
+      {
+        "name": "rn_energy_eq_haar_parseval",
+        "kind": "Theorem",
+        "role": "Theorem rn_energy_eq_haar_parseval"
+      },
+      {
+        "name": "rn_energy_monotone",
+        "kind": "Theorem",
+        "role": "Theorem rn_energy_monotone"
+      },
+      {
+        "name": "rn_l2_diff_eq_energy_gap",
+        "kind": "Theorem",
+        "role": "Theorem rn_l2_diff_eq_energy_gap"
+      },
+      {
+        "name": "dyadic_l1_sq_le_l2_sq",
+        "kind": "Theorem",
+        "role": "Theorem dyadic_l1_sq_le_l2_sq"
+      },
+      {
+        "name": "rn_stages_l1_cauchy",
+        "kind": "Lemma",
+        "role": "Lemma rn_stages_l1_cauchy"
+      },
+      {
+        "name": "rn_derivative",
+        "kind": "Definition",
+        "role": "Definition rn_derivative"
+      },
+      {
+        "name": "rn_cell_stage",
+        "kind": "Definition",
+        "role": "Definition rn_cell_stage"
+      },
+      {
+        "name": "rn_cell_stage_cauchy",
+        "kind": "Lemma",
+        "role": "Lemma rn_cell_stage_cauchy"
+      },
+      {
+        "name": "rn_cell_restriction",
+        "kind": "Definition",
+        "role": "Definition rn_cell_restriction"
+      },
+      {
+        "name": "radon_nikodym_l2_tower",
+        "kind": "Theorem",
+        "role": "Theorem radon_nikodym_l2_tower"
+      },
+      {
+        "name": "lin_mass",
+        "kind": "Definition",
+        "role": "Definition lin_mass"
+      },
+      {
+        "name": "linear_density_tower",
+        "kind": "Definition",
+        "role": "Definition linear_density_tower"
+      },
+      {
+        "name": "linear_density_haar_coeffs",
+        "kind": "Lemma",
+        "role": "Lemma linear_density_haar_coeffs"
+      },
+      {
+        "name": "linear_density_energy_exact",
+        "kind": "Theorem",
+        "role": "Theorem linear_density_energy_exact"
+      },
+      {
+        "name": "linear_density_energy_cauchy",
+        "kind": "Lemma",
+        "role": "Lemma linear_density_energy_cauchy"
+      },
+      {
+        "name": "two_x_ucont_01",
+        "kind": "Lemma",
+        "role": "Lemma two_x_ucont_01"
+      },
+      {
+        "name": "linear_density_rn_is_2x",
+        "kind": "Theorem",
+        "role": "Theorem linear_density_rn_is_2x"
+      },
+      {
+        "name": "dirac0_mass",
+        "kind": "Definition",
+        "role": "Definition dirac0_mass"
+      },
+      {
+        "name": "dirac0_tower",
+        "kind": "Definition",
+        "role": "Definition dirac0_tower"
+      },
+      {
+        "name": "dirac0_energy_exact",
+        "kind": "Lemma",
+        "role": "Lemma dirac0_energy_exact"
+      },
+      {
+        "name": "dirac0_step_l1_norm_eq_1",
+        "kind": "Lemma",
+        "role": "Lemma dirac0_step_l1_norm_eq_1"
+      },
+      {
+        "name": "dirac0_singular_not_radon_nikodym",
+        "kind": "Theorem",
+        "role": "Theorem dirac0_singular_not_radon_nikodym"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "ucont_lebesgue_eq_riemann",
+        "analysis": "Через бесшовный диадический движок dyadic_sf вкладывает любую равномерно непрерывную функцию f на [a,b] в разбиение-независимое пространство L1On a b (ucont_to_l1_on) и доказывает за 0 аксиом эквивалентность её L1-интеграла Лебега с процессом интеграла Римана (включая id_on_01_integral_exact для f(x)=x).",
+        "tags": [
+          "lebesgue-integral",
+          "riemann-integral",
+          "L1On",
+          "uniform-continuity",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "dyadic_sf_norm_minimal",
+        "analysis": "Доказывает через монотонность ступенчатого интеграла, что бесшовная диадическая запись dyadic_sf достигает точного минимума step_fun_norm среди всех конечных списков ступеней с тем же поточечным поведением.",
+        "tags": [
+          "step-functions",
+          "norm-minimality",
+          "dyadic-partition",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "beppo_levi_dyadic_iff",
+        "analysis": "Истинная двусторонняя теорема Беппо Леви о монотонной сходимости в L1On a b за 0 аксиом: для любой поточечно возрастающей последовательности диадических ступенчатых функций (как и для неотрицательных рядов beppo_levi_nonneg_series_iff) сходимость в L1 равносильна условию Коши для интегралов, а в enum_Q_prefix_l1_zero парадокс рациональной сетки разрешается нулевой L1-нормой.",
+        "tags": [
+          "beppo-levi",
+          "monotone-convergence",
+          "L1On",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "haar_converges_ucont",
+        "analysis": "Строит единое счётно-индексированное семейство вейвлетов Хаара haar_step_fun без перестройки пространства при N -> infty с рациональными квадратами норм haar_norm_sq, ортогональностью haar_orthogonal, точным равенством Парсеваля haar_parseval_exact и одновременной равномерной, L2- и L1On-сходимостью для всех f из C_unif([0,1]).",
+        "tags": [
+          "haar-wavelets",
+          "multiscale-basis",
+          "parseval",
+          "harmonic-analysis",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "radon_nikodym_l2_tower",
+        "analysis": "Конструктивная мартингальная теорема Радона–Никодима на проективных диадических башнях мер DyadicMeasureTower: при условии Коши для монотонной энергии Реньи строит производную rn_derivative в L1On 0 1, точно восстанавливающую массу каждой двоичной ячейки, отождествляет плотность 2x в linear_density_rn_is_2x и отсекает сингулярную меру Дирака в dirac0_singular_not_radon_nikodym.",
+        "tags": [
+          "radon-nikodym",
+          "martingales",
+          "measure-theory",
+          "renyi-energy",
+          "0-axioms"
+        ]
+      }
+    ],
+    "classical_counterpart": "Daniell / Bishop-Cheng L1 completion and Lebesgue = Riemann theorem on C([a,b]), Beppo Levi Monotone Convergence Theorem, Haar (1910) multiscale wavelet basis of L2([0,1]), and Doob / von Neumann martingale Radon-Nikodym Theorem. Classical ZFC uses Caratheodory sigma-algebras, nonconstructive subsequence extraction, and Riesz representation; HERE unified constructively over Q with 0 axioms.",
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Безаксиомное слияние бесшовного пространства L1On (с минимальностью нормы dyadic_sf и теоремой Лебег = Риман на C_unif), двустороннего критерия Беппо Леви, неперестраиваемого вейвлет-базиса Хаара над Q и конструктивного мартингала Радона–Никодима.",
+      "caveat": "Энергетический критерий Радона–Никодима покрывает плотности из L2([0,1]) subset L1([0,1]); чисто L1-плотности с бесконечной энергией Реньи (вроде x^{-1/2}) и классический вывод is_Cauchy из голой ограниченности без скорости (L3) честно отделены. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: конструктивное L1, Беппо Леви, базис Хаара и мартингальная теорема Радона — Никодима — классика в процессной записи.]"
+    },
+    "tags": [
+      "process",
+      "lebesgue",
+      "L1On",
+      "beppo-levi",
+      "haar-wavelets",
+      "radon-nikodym",
+      "martingale",
+      "P4",
+      "0-axioms"
+    ],
+    "num": 1926,
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis."
+  },
+  {
+    "path": "src/process/ProcessCauchyCylinderODE.v",
+    "cluster": "process",
+    "title": "True process solution of y' = f(t, y) on a local invariant cylinder: cross-stage Picard convergence, FTC-1 ODE verification, Volterra uniqueness, and non-autonomous Euler == Picard over Q",
+    "topic": "Local Cauchy cylinder [t0, t0+T] x [y0-b, y0+b] with cone fit M*T <= b removing global boundedness on Q; quantitative Lipschitz Riemann additivity O(1/(N+1)) and uniform temporal Lipschitz invariant Cy* = (M + T*Kt)/(1 - L*T) proving joint (n, N)-Cauchy convergence of Riemann-Picard iterates; uniform-delta difference-quotient verification Y'(t) = f(t, Y(t)); supremum-free 2b-bootstrapped Volterra uniqueness; and non-autonomous dyadic Euler convergence & equivalence euler_cyl_dyadic ~~ picard_diag, showcased on y' = y and nonlinear Riccati y' = t + y^2.",
+    "role": "Flagship P1.6 module closing the named formal frontiers of Part VIII (Ch. 8.1 Footnote [^9], Ch. 8.3 Footnote [^10], and Ch. 8.4 continuous Volterra uniqueness) with 0 axioms.",
+    "qed": 49,
+    "defined": 2,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Qminmax ZArith Lia Lqa PeanoNat",
+      "ToS: CauchyReal SeriesConvergence FixedPoint MeanValueTheorem RiemannIntegration process.ProcessCore process.ProcessArithmetic process.ProcessDerivative process.ProcessIntegral process.ProcessPicard process.ProcessPicardStepContraction process.ProcessMCT process.ProcessFubiniGeneral process.ProcessRiemannComplete process.ProcessExpProcess process.ProcessExpLadder"
+    ],
+    "err": {
+      "elements": "локальный цилиндр Коши C = [t0, t0+T] x [y0-b, y0+b] над Q, двухиндуктивные приближения Пикара-Римана y^(n)_N(t), диагональный процесс Y_k(t) = y^(k)_k(t) и неавтономные диадические ломаные Эйлера euler_cyl_dyadic.",
+      "roles": "CauchyCylinder как локальная инвариантная арена (снимающая глобальное is_bounded_auto); Cy_star и Kg_star как не зависящие от (n, N) временные инварианты регулярности; picard_diag и euler_cyl_dyadic как два эквивалентных конструктивных представления одного role-limit решения ОДУ.",
+      "rules": "условие конуса M*T <= b удерживает Пикара и Эйлера в полосе; при L*T < 1 синхронизированная аддитивность Римана O(1/(N+1)) даёт совместную сходимость по (n, N), проверку уравнения Y'(t)=f(t,Y(t)), 2b-бутстрап единственности и совпадение Эйлера с Пикаром.",
+      "p4": "завершённая функция y : R -> R не актуализируется как теоретико-множественный элемент и супремум по бесконечному множеству точек Q не берётся; истинным решением выступает согласованный класс эквивалентности конечных рациональных процессов с явно предъявленными модулями сходимости за 0 аксиом."
+    },
+    "lemmas": [
+      {
+        "name": "lipschitz_subinterval",
+        "kind": "Lemma",
+        "role": "Lemma lipschitz_subinterval"
+      },
+      {
+        "name": "integral_process_degenerate",
+        "kind": "Lemma",
+        "role": "Lemma integral_process_degenerate"
+      },
+      {
+        "name": "integral_process_eq_endpoints",
+        "kind": "Lemma",
+        "role": "Lemma integral_process_eq_endpoints"
+      },
+      {
+        "name": "inv_Sn_pos",
+        "kind": "Lemma",
+        "role": "Lemma inv_Sn_pos"
+      },
+      {
+        "name": "lipschitz_riemann_rate_le",
+        "kind": "Lemma",
+        "role": "Lemma lipschitz_riemann_rate_le"
+      },
+      {
+        "name": "inv_Sn_antitone",
+        "kind": "Lemma",
+        "role": "Lemma inv_Sn_antitone"
+      },
+      {
+        "name": "lipschitz_riemann_additivity_rate",
+        "kind": "Theorem",
+        "role": "★ количественная аддитивность левых сумм Римана со скоростью 2 K T^2 / (N + 1)"
+      },
+      {
+        "name": "short_interval_lip_approx",
+        "kind": "Lemma",
+        "role": "локальная оценка среднего значения интеграла Римана липшицевой функции K (v - u)^2"
+      },
+      {
+        "name": "CauchyCylinder",
+        "kind": "Record",
+        "role": "локальный инвариантный цилиндр Коши [t0, t0+T] x [y0-b, y0+b] с условием конуса M * T <= b"
+      },
+      {
+        "name": "cc_f_wd_in_cyl",
+        "kind": "Lemma",
+        "role": "Lemma cc_f_wd_in_cyl"
+      },
+      {
+        "name": "in_cyl_band",
+        "kind": "Definition",
+        "role": "Definition in_cyl_band"
+      },
+      {
+        "name": "picard_step_cyl",
+        "kind": "Definition",
+        "role": "интегральный шаг Пикара на локальном цилиндре Коши"
+      },
+      {
+        "name": "picard_iter_cyl",
+        "kind": "Fixpoint",
+        "role": "двухиндуктивные итерации Пикара y^(n)_N(t) по номеру n и стадии Римана N"
+      },
+      {
+        "name": "walk_point_t0_range",
+        "kind": "Lemma",
+        "role": "Lemma walk_point_t0_range"
+      },
+      {
+        "name": "picard_step_cyl_maps_into_band",
+        "kind": "Theorem",
+        "role": "★ самоотображение полосы [y0 - b, y0 + b] оператором Пикара при M * T <= b"
+      },
+      {
+        "name": "picard_iter_cyl_in_band",
+        "kind": "Theorem",
+        "role": "★ удержание всех итераций Пикара y^(n)_N(t) в полосе цилиндра"
+      },
+      {
+        "name": "picard_step_cyl_contraction",
+        "kind": "Theorem",
+        "role": "сжатие цилиндрического шага Пикара с коэффициентом L * (t - t0)"
+      },
+      {
+        "name": "picard_iter_cyl_gap",
+        "kind": "Theorem",
+        "role": "геометрический зазор соседних итераций (L * T)^n * (M * T) при любой стадии N"
+      },
+      {
+        "name": "cyl_integrand_lipschitz",
+        "kind": "Lemma",
+        "role": "Lemma cyl_integrand_lipschitz"
+      },
+      {
+        "name": "picard_step_cyl_lipschitz_map",
+        "kind": "Lemma",
+        "role": "Lemma picard_step_cyl_lipschitz_map"
+      },
+      {
+        "name": "Cy_star",
+        "kind": "Definition",
+        "role": "априорный временной инвариант Липшица траекторий (M + T * Kt) / (1 - L * T)"
+      },
+      {
+        "name": "Kg_star",
+        "kind": "Definition",
+        "role": "равномерная по всем (n, N) константа Липшица подынтегральных функций Kt + L * Cy_star"
+      },
+      {
+        "name": "Cy_Kg_star_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma Cy_Kg_star_nonneg"
+      },
+      {
+        "name": "picard_iter_uniform_t_lipschitz",
+        "kind": "Theorem",
+        "role": "★ равномерная по всем (n, N) липшицевость траекторий y^(n)_N и подынтегральных функций f(s, y^(n)_N(s))"
+      },
+      {
+        "name": "picard_cross_stage_bound",
+        "kind": "Theorem",
+        "role": "★ явная межуровневая оценка |y^(m)_N1(t) - y^(n)_N2(t)| (закрытие ч. 1 сноски [^9] Гл. 8.1)"
+      },
+      {
+        "name": "picard_diag",
+        "kind": "Definition",
+        "role": "канонический диагональный процесс решения Y_k(t) = y^(k)_k(t)"
+      },
+      {
+        "name": "picard_joint_and_diag_cauchy",
+        "kind": "Theorem",
+        "role": "★ совместная (n, N)-сходимость Коши и фундаментальность диагонали picard_diag при L * T < 1"
+      },
+      {
+        "name": "picard_diag_volterra_residual",
+        "kind": "Theorem",
+        "role": "★ геометрическое затухание невязки Вольтерра диагонального процесса (L * T)^k * (M * T)"
+      },
+      {
+        "name": "integral_increment_lip_bound",
+        "kind": "Lemma",
+        "role": "двусторонняя оценка приращения левой суммы Римана при h > 0 и h < 0"
+      },
+      {
+        "name": "qabs_div_sub",
+        "kind": "Lemma",
+        "role": "Lemma qabs_div_sub"
+      },
+      {
+        "name": "qabs_sq_eq",
+        "kind": "Lemma",
+        "role": "Lemma qabs_sq_eq"
+      },
+      {
+        "name": "picard_diag_ode_quotient_bound",
+        "kind": "Theorem",
+        "role": "явная рациональная оценка разностного отношения |(Y_k(t+h)-Y_k(t))/h - f(t, Y_k(t))|"
+      },
+      {
+        "name": "picard_diag_solves_ode",
+        "kind": "Theorem",
+        "role": "★ равномерное по t выполнение дифференциального уравнения Y'(t) = f(t, Y(t)) (закрытие ч. 2 сноски [^9] Гл. 8.1)"
+      },
+      {
+        "name": "volterra_process_unique",
+        "kind": "Theorem",
+        "role": "★ конструктивная единственность процессов Вольтерра методом 2b-бутстрапа без супремумов"
+      },
+      {
+        "name": "euler_cyl",
+        "kind": "Fixpoint",
+        "role": "неавтономная ломаная Эйлера на локальном цилиндре Коши"
+      },
+      {
+        "name": "euler_cyl_in_band",
+        "kind": "Theorem",
+        "role": "удержание всех узлов неавтономной ломаной Эйлера внутри цилиндра при M * T <= b"
+      },
+      {
+        "name": "euler_cyl_step_wd",
+        "kind": "Lemma",
+        "role": "Lemma euler_cyl_step_wd"
+      },
+      {
+        "name": "K_eul",
+        "kind": "Definition",
+        "role": "Definition K_eul"
+      },
+      {
+        "name": "K_eul_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma K_eul_nonneg"
+      },
+      {
+        "name": "eul_refine_bound",
+        "kind": "Fixpoint",
+        "role": "Fixpoint eul_refine_bound"
+      },
+      {
+        "name": "euler_cyl_refine_step",
+        "kind": "Lemma",
+        "role": "Lemma euler_cyl_refine_step"
+      },
+      {
+        "name": "euler_cyl_refine_bound",
+        "kind": "Theorem",
+        "role": "Theorem euler_cyl_refine_bound"
+      },
+      {
+        "name": "qpow_ge_1_local",
+        "kind": "Lemma",
+        "role": "Lemma qpow_ge_1_local"
+      },
+      {
+        "name": "eul_refine_bound_le",
+        "kind": "Lemma",
+        "role": "Lemma eul_refine_bound_le"
+      },
+      {
+        "name": "euler_cyl_dyadic",
+        "kind": "Definition",
+        "role": "диадический процесс ломаных Эйлера с 2^j шагами длины tau / 2^j"
+      },
+      {
+        "name": "pow2_half_local",
+        "kind": "Lemma",
+        "role": "Lemma pow2_half_local"
+      },
+      {
+        "name": "half_pow_pos_local",
+        "kind": "Lemma",
+        "role": "Lemma half_pow_pos_local"
+      },
+      {
+        "name": "half_pow_antitone_local",
+        "kind": "Lemma",
+        "role": "Lemma half_pow_antitone_local"
+      },
+      {
+        "name": "euler_cyl_dyadic_is_Cauchy",
+        "kind": "Theorem",
+        "role": "★ фундаментальность диадических ломаных Эйлера на цилиндре при всех 0 <= tau <= T без условия L * T < 1 (закрытие сноски [^10] Гл. 8.3)"
+      },
+      {
+        "name": "bernoulli_lower_sub",
+        "kind": "Lemma",
+        "role": "Lemma bernoulli_lower_sub"
+      },
+      {
+        "name": "qpow_prod_one_minus_sq",
+        "kind": "Lemma",
+        "role": "Lemma qpow_prod_one_minus_sq"
+      },
+      {
+        "name": "one_plus_x_over_m_pow_bound",
+        "kind": "Lemma",
+        "role": "Lemma one_plus_x_over_m_pow_bound"
+      },
+      {
+        "name": "Qpow_ge_1",
+        "kind": "Lemma",
+        "role": "Lemma Qpow_ge_1"
+      },
+      {
+        "name": "gronwall_zero_start_le",
+        "kind": "Lemma",
+        "role": "Lemma gronwall_zero_start_le"
+      },
+      {
+        "name": "euler_eq_picard_on_cylinder",
+        "kind": "Theorem",
+        "role": "★ эквивалентность процессов euler_cyl_dyadic C tau ~~ picard_diag C (t0 + tau) на цилиндре при L * T < 1"
+      },
+      {
+        "name": "lin_exp_cyl",
+        "kind": "Definition",
+        "role": "локальный цилиндр Коши [0, 1/2] x [0, 2] для экспоненты y' = y, y(0) = 1"
+      },
+      {
+        "name": "lin_exp_cylinder_complete",
+        "kind": "Theorem",
+        "role": "★ полное 0-аксиомное решение y' = y, y(0) = 1 на цилиндре (Пикар + Эйлер + эквивалентность)"
+      },
+      {
+        "name": "riccati_vf",
+        "kind": "Definition",
+        "role": "Definition riccati_vf"
+      },
+      {
+        "name": "riccati_cyl",
+        "kind": "Definition",
+        "role": "локальный цилиндр Коши [0, 1/3] x [-1/3, 1/3] для нелинейного уравнения Риккати y' = t + y^2, y(0) = 0"
+      },
+      {
+        "name": "riccati_computational_checkpoints",
+        "kind": "Lemma",
+        "role": "точные рациональные проверки vm_compute для уравнения Риккати y' = t + y^2"
+      },
+      {
+        "name": "riccati_nonlinear_complete_solution",
+        "kind": "Theorem",
+        "role": "★ полное 0-аксиомное решение нелинейного неавтономного уравнения Риккати y' = t + y^2"
+      },
+      {
+        "name": "is_volterra_cyl_process",
+        "kind": "Definition",
+        "role": "предикат семейства процессов Вольтерра со значениями в полосе цилиндра"
+      },
+      {
+        "name": "picard_diag_is_volterra_cyl_process",
+        "kind": "Lemma",
+        "role": "принадлежность диагонального процесса Пикара классу процессов Вольтерра"
+      },
+      {
+        "name": "cauchy_cylinder_ode_synthesis",
+        "kind": "Theorem",
+        "role": "★★★ сводная теорема P1.6 о задаче Коши на инвариантном цилиндре"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "lipschitz_riemann_additivity_rate",
+        "analysis": "Синхронизирует разбиения [t0,v], [t0,u] и [u,v] множителем Ks = S N в один конечный шаг и доказывает количественную аддитивность левых сумм Римана с явной скоростью 2 K T^2 / (N + 1), зависящей только от константы Липшица K.",
+        "tags": [
+          "riemann-integral",
+          "quantitative-additivity",
+          "mesh-synchronization",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "picard_iter_uniform_t_lipschitz",
+        "analysis": "Устанавливает при L*T < 1 априорный временной инвариант Cy* = (M + T*Kt)/(1 - L*T), не зависящий ни от номера итерации n, ни от стадии интеграла N, разрывая порочный круг зависимости модуля непрерывности от стадии N в picard_cross_stage_bound и picard_joint_and_diag_cauchy.",
+        "tags": [
+          "picard-lindelof",
+          "uniform-lipschitz-invariant",
+          "cross-stage-convergence",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "picard_diag_solves_ode",
+        "analysis": "Через затухание невязки Вольтерра picard_diag_volterra_residual и двустороннюю оценку приращения интеграла доказывает равномерную по t сходимость разностных отношений (Y_k(t+h)-Y_k(t))/h к f(t, Y_k(t)) с единым шагом delta(eps) > 0.",
+        "tags": [
+          "ode-verification",
+          "ftc-part1",
+          "volterra-residual",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "volterra_process_unique",
+        "analysis": "Заменяет невычислимый на бесконечном множестве Q cap [t0, t0+T] супремум методом 2b-бутстрапа: полосная оценка |U_k - V_k| <= 2b за m проходов сжимается до (LT)^m * 2b + 2 eta / (1 - LT), доказывая U t ~~ V t за 0 аксиом.",
+        "tags": [
+          "uniqueness",
+          "volterra-equation",
+          "supremum-free",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "euler_eq_picard_on_cylinder",
+        "analysis": "Доказывает фундаментальность неавтономных диадических ломаных Эйлера на всём цилиндре (euler_cyl_dyadic_is_Cauchy) и через развязку индексов (j0, k0) и дискретную лемму Гронуолла отождествляет их с диагональным процессом Пикара, замыкая эталоны y'=y и нелинейного уравнения Риккати y'=t+y^2 (riccati_nonlinear_complete_solution).",
+        "tags": [
+          "euler-polygons",
+          "process-equivalence",
+          "riccati-equation",
+          "0-axioms"
+        ]
+      }
+    ],
+    "classical_counterpart": "Picard-Lindelof local existence and uniqueness theorem on C([t0, t0+T], R) with supremum norm and Peano-Cauchy-Lipschitz convergence of Euler polygons. Classical ZFC relies on completeness of R, suprema over uncountable intervals, and Arzela-Ascoli subsequence extraction to identify Euler limits; HERE proved constructively over Q with explicit rates, 2b-bootstrapping without suprema, and 0 axioms.",
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Полное безаксиомное конструктивное замыкание локальной задачи Коши y' = f(t, y) на инвариантном цилиндре над Q: совместная (n, N)-сходимость Римана-Пикара через априорный инвариант Cy*, равномерная проверка ОДУ в разностных отношениях, бессупремумная 2b-единственность Вольтерра и эквивалентность неавтономных ломаных Эйлера с диагональю Пикара (включая нелинейное уравнение Риккати y' = t + y^2).",
+      "caveat": "Теория построена на одном локальном инвариантном цилиндре при M*T <= b (и L*T < 1 для оператора Пикара и единственности); глобальное продолжение через цепочку цилиндров до границы области, теорема Пеано без условия Липшица и многомерные системы в Q^d остаются отдельными задачами. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: теорема Пикара — Линделёфа и её согласование с ломаными Эйлера — классика без аксиом над Q; счёт Qed в шапке файла исправлен при сверке (48 -> 49).]"
+    },
+    "tags": [
+      "ODE",
+      "picard-lindelof",
+      "cauchy-cylinder",
+      "euler-method",
+      "volterra-uniqueness",
+      "riccati-equation",
+      "P4",
+      "0-axioms"
+    ],
+    "num": 1928,
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Счёт Qed по файлу 49 (в карточке было 48). Оценка в карточке Carbon: 5 structural-theorem+synthesis."
+  },
+  {
+    "num": 1929,
+    "path": "src/process/ProcessCyclotomicFFTCompression.v",
+    "cluster": "process",
+    "classical_counterpart": "Cyclotomic discrete Fourier transform over Q(zeta_N), Cooley-Tukey radix-2 FFT (1965), Stechkin's nonlinear m-term approximation theorem (1955), uniform scalar quantization rate-distortion theory, and Walsh-Paley Gray-code sequency ordering. Classical ZFC treatments define the general-N DFT over analytic C via exp(2*pi*i/N) (or over Q(zeta_N) using Gauss's irreducibility of Phi_N) and prove Stechkin's theorem in infinite-dimensional l^1 -> l^2 spaces; HERE all results hold in 0 axioms over Q and the finite commutative quotient rings Q[x]/(Phi_N(x)) without C, pi, sin/cos, or Gauss irreducibility.",
+    "title": "Universal cyclotomic DFT for all N >= 1, radix-2 Cooley-Tukey FFT with butterfly cost, nonlinear best-K Stechkin compression, quantized codec, and Walsh-Paley Gray-code sequency over Q",
+    "topic": "Euler's totient divisor sum Sum_{d|N} phi(d) = N, squarefreeness of x^N - 1 over Q[x], constructive cyclotomic polynomials Phi_N(x) of degree phi(N) with Gauss-Euler product Prod_{d|N} Phi_d(x) == x^N - 1 and palindromicity for N >= 2; universal N-point cyclotomic DFT in Q[x]/(Phi_N(x)) with polynomial-composition Hermitian conjugation a(x^(N-1)), vanishing character sums, Hermitian orthogonality, exact inversion, Plancherel, and cyclic convolution for ALL N >= 1; radix-2 Cooley-Tukey FFT over Q[x]/(x^(2^(k-1))+1) in certified k*2^(k-1) butterflies; insertion-sorted nonlinear best-K mask optimality, sharp Stechkin rate ||f - f_{M_K*}||_2^2 <= ||Hf||_1^2/(4NK), universal <= Delta/2 quantization bound, Pythagorean rate-distortion, and exact Walsh-Paley bit-reversed Gray-code sequency.",
+    "role": "Tier P2.3a flagship closure for Part VII (Harmonic Analysis, Chapters 7.2, 7.3, 7.5): closes the general-N cyclotomic DFT frontier of Ch. 7.3, the 'first K vs best K' nonlinear compression frontier of Ch. 7.5, the universal quantization bound of VerifiedQuantization.v, and the Gray-code sequency remark of Ch. 7.2.",
+    "qed": 201,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Qminmax ZArith Lia Lqa Bool List PeanoNat Sorting Permutation Setoid Morphisms Ring Ring_theory",
+      "ToS: CauchyReal SeriesConvergence stdlib.GroupTheory stdlib.RingField algebra.FieldExtension algebra.QuadraticExtension algebra.KroneckerTowerQuintic process.ProcessCore process.ProcessArithmetic process.ProcessMCT process.ProcessFubiniGeneral process.ProcessCanonicalCommutator process.ProcessCompactSpectral process.ProcessSelfAdjointSpectral process.ProcessL2CauchySchwarz process.ProcessL2BesselGeneral process.ProcessWalshHadamard process.ProcessWalshCharacter process.ProcessFourierON process.ProcessFourierCompression process.ProcessFastWalsh process.ProcessFastWalshCost process.ProcessWalshCompaction process.ProcessWalshReconstruction process.ProcessDiscreteTrig process.ProcessDiscreteCharacters stdlib.compression.VerifiedQuantization"
+    ],
+    "err": {
+      "elements": "круговые многочлены Phi_N(x) in Q[x], классы вычетов в Q[x]/(Phi_N(x)), пары бабочек Кули–Тьюки со счётчиком k*2^(k-1), булевы маски веса <= K, шаг квантования Delta > 0, код Грея и бит-реверс.",
+      "roles": "Phi_N как универсальное алгебраическое соотношение корней из единицы; cyclo_conj как бескорневое эрмитово сопряжение; fft_ct как быстрый процесс-алгоритм; best_K_mask как адаптивный нелинейный проектор; bit_rev o gray_code как перестановка секвентности.",
+      "rules": "Sum_{d|N} phi(d) = N и Prod_{d|N} Phi_d = x^N - 1; эрмитова ортогональность, обращение, Планшерель и циклическая свёртка в Q[x]/(Phi_N) для всех N >= 1; FFT = DFT за k*2^(k-1) бабочек; глобальная оптимальность best-K, оценка Стечкина ||Hf||_1^2/(4NK), граница квантования <= Delta/2 и точное число знакоперемен s.",
+      "p4": "весь конечный гармонический анализ на всех циклических группах Z_N (включая быстрый алгоритм и нелинейное сжатие) конструктивен в конечных факторкольцах Q[x]/(Phi_N(x)) за 0 аксиом; граница P4 проходит строго по трансцендентному вложению exp(2*pi*i/N) in C, непрерывным sin/cos и числу pi."
+    },
+    "lemmas": [
+      {
+        "name": "list_nat_sum",
+        "kind": "Fixpoint",
+        "role": "Fixpoint list_nat_sum"
+      },
+      {
+        "name": "divisors_of",
+        "kind": "Definition",
+        "role": "Definition divisors_of"
+      },
+      {
+        "name": "proper_divisors",
+        "kind": "Definition",
+        "role": "Definition proper_divisors"
+      },
+      {
+        "name": "totient",
+        "kind": "Definition",
+        "role": "Definition totient"
+      },
+      {
+        "name": "totient_pos",
+        "kind": "Lemma",
+        "role": "Lemma totient_pos"
+      },
+      {
+        "name": "divisors_of_spec",
+        "kind": "Lemma",
+        "role": "Lemma divisors_of_spec"
+      },
+      {
+        "name": "proper_divisors_spec",
+        "kind": "Lemma",
+        "role": "Lemma proper_divisors_spec"
+      },
+      {
+        "name": "divisors_of_nodup",
+        "kind": "Lemma",
+        "role": "Lemma divisors_of_nodup"
+      },
+      {
+        "name": "proper_divisors_nodup",
+        "kind": "Lemma",
+        "role": "Lemma proper_divisors_nodup"
+      },
+      {
+        "name": "divisors_of_split",
+        "kind": "Lemma",
+        "role": "Lemma divisors_of_split"
+      },
+      {
+        "name": "sum_filter_cons_nodup",
+        "kind": "Lemma",
+        "role": "Lemma sum_filter_cons_nodup"
+      },
+      {
+        "name": "partition_length_by_key",
+        "kind": "Lemma",
+        "role": "Lemma partition_length_by_key"
+      },
+      {
+        "name": "strongly_sorted_lt_eq",
+        "kind": "Lemma",
+        "role": "Lemma strongly_sorted_lt_eq"
+      },
+      {
+        "name": "seq_strongly_sorted",
+        "kind": "Lemma",
+        "role": "Lemma seq_strongly_sorted"
+      },
+      {
+        "name": "filter_strongly_sorted",
+        "kind": "Lemma",
+        "role": "Lemma filter_strongly_sorted"
+      },
+      {
+        "name": "map_mul_strongly_sorted",
+        "kind": "Lemma",
+        "role": "Lemma map_mul_strongly_sorted"
+      },
+      {
+        "name": "totient_divisor_sum",
+        "kind": "Theorem",
+        "role": "★ тождество Гаусса–Эйлера Sum_{d|N} phi(d) = N для всех N >= 1 через разбиение {1..N} по gcd(k, N)"
+      },
+      {
+        "name": "qp_coeff",
+        "kind": "Definition",
+        "role": "Definition qp_coeff"
+      },
+      {
+        "name": "qp_eq",
+        "kind": "Definition",
+        "role": "Definition qp_eq"
+      },
+      {
+        "name": "qp_trim",
+        "kind": "Definition",
+        "role": "Definition qp_trim"
+      },
+      {
+        "name": "qp_len",
+        "kind": "Definition",
+        "role": "Definition qp_len"
+      },
+      {
+        "name": "qp_add",
+        "kind": "Definition",
+        "role": "Definition qp_add"
+      },
+      {
+        "name": "qp_opp",
+        "kind": "Definition",
+        "role": "Definition qp_opp"
+      },
+      {
+        "name": "qp_sub",
+        "kind": "Definition",
+        "role": "Definition qp_sub"
+      },
+      {
+        "name": "qp_scale",
+        "kind": "Definition",
+        "role": "Definition qp_scale"
+      },
+      {
+        "name": "qp_mul",
+        "kind": "Definition",
+        "role": "Definition qp_mul"
+      },
+      {
+        "name": "qp_monom",
+        "kind": "Definition",
+        "role": "Definition qp_monom"
+      },
+      {
+        "name": "qp_divmod",
+        "kind": "Definition",
+        "role": "Definition qp_divmod"
+      },
+      {
+        "name": "qp_rem",
+        "kind": "Definition",
+        "role": "Definition qp_rem"
+      },
+      {
+        "name": "qp_egcd",
+        "kind": "Definition",
+        "role": "Definition qp_egcd"
+      },
+      {
+        "name": "qp_divides",
+        "kind": "Definition",
+        "role": "Definition qp_divides"
+      },
+      {
+        "name": "qp_sth",
+        "kind": "Lemma",
+        "role": "Lemma qp_sth"
+      },
+      {
+        "name": "qp_ext",
+        "kind": "Lemma",
+        "role": "Lemma qp_ext"
+      },
+      {
+        "name": "qp_rth",
+        "kind": "Lemma",
+        "role": "Lemma qp_rth"
+      },
+      {
+        "name": "qp_len_compat",
+        "kind": "Lemma",
+        "role": "Lemma qp_len_compat"
+      },
+      {
+        "name": "qp_len_zero_iff",
+        "kind": "Lemma",
+        "role": "Lemma qp_len_zero_iff"
+      },
+      {
+        "name": "qp_len_mul_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma qp_len_mul_nonzero"
+      },
+      {
+        "name": "qp_mul_compat",
+        "kind": "Lemma",
+        "role": "Lemma qp_mul_compat"
+      },
+      {
+        "name": "qp_len_le_iff",
+        "kind": "Lemma",
+        "role": "Lemma qp_len_le_iff"
+      },
+      {
+        "name": "qp_mul_coeff_top",
+        "kind": "Lemma",
+        "role": "Lemma qp_mul_coeff_top"
+      },
+      {
+        "name": "qp_divides_compat",
+        "kind": "Lemma",
+        "role": "Lemma qp_divides_compat"
+      },
+      {
+        "name": "qp_divides_refl",
+        "kind": "Lemma",
+        "role": "Lemma qp_divides_refl"
+      },
+      {
+        "name": "qp_divides_trans",
+        "kind": "Lemma",
+        "role": "Lemma qp_divides_trans"
+      },
+      {
+        "name": "qp_divides_add",
+        "kind": "Lemma",
+        "role": "Lemma qp_divides_add"
+      },
+      {
+        "name": "qp_divides_sub",
+        "kind": "Lemma",
+        "role": "Lemma qp_divides_sub"
+      },
+      {
+        "name": "qp_divides_mul_l",
+        "kind": "Lemma",
+        "role": "Lemma qp_divides_mul_l"
+      },
+      {
+        "name": "qp_scale_as_mul",
+        "kind": "Lemma",
+        "role": "Lemma qp_scale_as_mul"
+      },
+      {
+        "name": "qp_monic",
+        "kind": "Definition",
+        "role": "Definition qp_monic"
+      },
+      {
+        "name": "qp_monic_compat",
+        "kind": "Lemma",
+        "role": "Lemma qp_monic_compat"
+      },
+      {
+        "name": "qp_monic_mul",
+        "kind": "Lemma",
+        "role": "Lemma qp_monic_mul"
+      },
+      {
+        "name": "qp_prod",
+        "kind": "Fixpoint",
+        "role": "Fixpoint qp_prod"
+      },
+      {
+        "name": "qp_monom_add",
+        "kind": "Lemma",
+        "role": "Lemma qp_monom_add"
+      },
+      {
+        "name": "qp_monic_monom",
+        "kind": "Lemma",
+        "role": "Lemma qp_monic_monom"
+      },
+      {
+        "name": "poly_xn_m1",
+        "kind": "Definition",
+        "role": "Definition poly_xn_m1"
+      },
+      {
+        "name": "poly_xn_m1_0",
+        "kind": "Lemma",
+        "role": "Lemma poly_xn_m1_0"
+      },
+      {
+        "name": "poly_xn_m1_monic",
+        "kind": "Lemma",
+        "role": "Lemma poly_xn_m1_monic"
+      },
+      {
+        "name": "geom_poly",
+        "kind": "Fixpoint",
+        "role": "Fixpoint geom_poly"
+      },
+      {
+        "name": "geom_poly_telescope",
+        "kind": "Lemma",
+        "role": "Lemma geom_poly_telescope"
+      },
+      {
+        "name": "poly_xn_m1_div_mult",
+        "kind": "Lemma",
+        "role": "Lemma poly_xn_m1_div_mult"
+      },
+      {
+        "name": "poly_xn_m1_add_split",
+        "kind": "Lemma",
+        "role": "Lemma poly_xn_m1_add_split"
+      },
+      {
+        "name": "common_div_xn_m1_gcd",
+        "kind": "Lemma",
+        "role": "общий делитель x^a - 1 и x^b - 1 над Q[x] делит x^{gcd(a,b)} - 1"
+      },
+      {
+        "name": "qp_deriv_aux",
+        "kind": "Fixpoint",
+        "role": "Fixpoint qp_deriv_aux"
+      },
+      {
+        "name": "qp_deriv",
+        "kind": "Definition",
+        "role": "Definition qp_deriv"
+      },
+      {
+        "name": "qp_coeff_deriv",
+        "kind": "Lemma",
+        "role": "Lemma qp_coeff_deriv"
+      },
+      {
+        "name": "qp_deriv_compat",
+        "kind": "Lemma",
+        "role": "Lemma qp_deriv_compat"
+      },
+      {
+        "name": "qp_deriv_add",
+        "kind": "Lemma",
+        "role": "Lemma qp_deriv_add"
+      },
+      {
+        "name": "qp_deriv_scale",
+        "kind": "Lemma",
+        "role": "Lemma qp_deriv_scale"
+      },
+      {
+        "name": "qp_deriv_shift",
+        "kind": "Lemma",
+        "role": "Lemma qp_deriv_shift"
+      },
+      {
+        "name": "qp_deriv_mul",
+        "kind": "Lemma",
+        "role": "Lemma qp_deriv_mul"
+      },
+      {
+        "name": "qp_sq_div_imp_deriv",
+        "kind": "Lemma",
+        "role": "Lemma qp_sq_div_imp_deriv"
+      },
+      {
+        "name": "qp_deriv_xn_m1",
+        "kind": "Lemma",
+        "role": "Lemma qp_deriv_xn_m1"
+      },
+      {
+        "name": "xn_m1_squarefree",
+        "kind": "Lemma",
+        "role": "★ бесквадратность x^N - 1 над Q[x] через формальную производную и тождество Безу (1/N)*x*(x^N - 1)' - (x^N - 1) == 1"
+      },
+      {
+        "name": "qp_coprime",
+        "kind": "Definition",
+        "role": "Definition qp_coprime"
+      },
+      {
+        "name": "qp_coprime_from_unit_gcd",
+        "kind": "Lemma",
+        "role": "Lemma qp_coprime_from_unit_gcd"
+      },
+      {
+        "name": "qp_coprime_mul_r",
+        "kind": "Lemma",
+        "role": "Lemma qp_coprime_mul_r"
+      },
+      {
+        "name": "qp_coprime_divides_mul",
+        "kind": "Lemma",
+        "role": "Lemma qp_coprime_divides_mul"
+      },
+      {
+        "name": "qp_prod_sublist_divides",
+        "kind": "Lemma",
+        "role": "Lemma qp_prod_sublist_divides"
+      },
+      {
+        "name": "qp_pairwise_coprime_prod_divides",
+        "kind": "Lemma",
+        "role": "Lemma qp_pairwise_coprime_prod_divides"
+      },
+      {
+        "name": "cyclotomic_fuel",
+        "kind": "Fixpoint",
+        "role": "Fixpoint cyclotomic_fuel"
+      },
+      {
+        "name": "cyclotomic_fuel_indep",
+        "kind": "Lemma",
+        "role": "Lemma cyclotomic_fuel_indep"
+      },
+      {
+        "name": "cyclotomic",
+        "kind": "Definition",
+        "role": "конструктивный N-й круговой многочлен Phi_N(x) in Q[x] для всех N >= 1"
+      },
+      {
+        "name": "cyclotomic_unfold",
+        "kind": "Lemma",
+        "role": "Lemma cyclotomic_unfold"
+      },
+      {
+        "name": "qp_monic_prod_list",
+        "kind": "Lemma",
+        "role": "Lemma qp_monic_prod_list"
+      },
+      {
+        "name": "qp_prod_app",
+        "kind": "Lemma",
+        "role": "Lemma qp_prod_app"
+      },
+      {
+        "name": "cyclotomic_master_spec",
+        "kind": "Theorem",
+        "role": "★ мастер-теорема Phi_N(x): унитарность степени phi(N) >= 1 и факторизация Prod_{d|N} Phi_d(x) == x^N - 1 для всех N >= 1"
+      },
+      {
+        "name": "cyclotomic_monic",
+        "kind": "Lemma",
+        "role": "Lemma cyclotomic_monic"
+      },
+      {
+        "name": "cyclotomic_divisor_product",
+        "kind": "Lemma",
+        "role": "Lemma cyclotomic_divisor_product"
+      },
+      {
+        "name": "qp_mul_cancel_monic_l",
+        "kind": "Lemma",
+        "role": "Lemma qp_mul_cancel_monic_l"
+      },
+      {
+        "name": "cyclotomic_pow2_succ",
+        "kind": "Theorem",
+        "role": "★ замкнутая формула Phi_{2^(k+1)}(x) == x^(2^k) + 1 для всех k"
+      },
+      {
+        "name": "cyclotomic_concrete_catalog",
+        "kind": "Lemma",
+        "role": "машинная проверка каталога Phi_N(x) для N in {1,2,3,4,5,6,8,12} через vm_compute"
+      },
+      {
+        "name": "qp_rev_poly_aux",
+        "kind": "Fixpoint",
+        "role": "Fixpoint qp_rev_poly_aux"
+      },
+      {
+        "name": "qp_rev_poly",
+        "kind": "Definition",
+        "role": "Definition qp_rev_poly"
+      },
+      {
+        "name": "qp_coeff_rev_poly",
+        "kind": "Lemma",
+        "role": "Lemma qp_coeff_rev_poly"
+      },
+      {
+        "name": "qp_rev_poly_compat",
+        "kind": "Lemma",
+        "role": "Lemma qp_rev_poly_compat"
+      },
+      {
+        "name": "qp_rev_poly_add",
+        "kind": "Lemma",
+        "role": "Lemma qp_rev_poly_add"
+      },
+      {
+        "name": "qp_rev_poly_monom",
+        "kind": "Lemma",
+        "role": "Lemma qp_rev_poly_monom"
+      },
+      {
+        "name": "qp_rev_poly_monom_mul",
+        "kind": "Lemma",
+        "role": "Lemma qp_rev_poly_monom_mul"
+      },
+      {
+        "name": "qp_poly_monom_expand",
+        "kind": "Lemma",
+        "role": "Lemma qp_poly_monom_expand"
+      },
+      {
+        "name": "qp_rev_poly_mul",
+        "kind": "Lemma",
+        "role": "Lemma qp_rev_poly_mul"
+      },
+      {
+        "name": "qp_rev_xn_m1",
+        "kind": "Lemma",
+        "role": "Lemma qp_rev_xn_m1"
+      },
+      {
+        "name": "cyclotomic_palindromic",
+        "kind": "Theorem",
+        "role": "★ палиндромность всех круговых многочленов Phi_N(x) при N >= 2"
+      },
+      {
+        "name": "cyclo_eq",
+        "kind": "Definition",
+        "role": "Definition cyclo_eq"
+      },
+      {
+        "name": "zeta",
+        "kind": "Definition",
+        "role": "Definition zeta"
+      },
+      {
+        "name": "c_pow",
+        "kind": "Fixpoint",
+        "role": "Fixpoint c_pow"
+      },
+      {
+        "name": "c_sum",
+        "kind": "Fixpoint",
+        "role": "Fixpoint c_sum"
+      },
+      {
+        "name": "qp_eq_implies_cyclo",
+        "kind": "Lemma",
+        "role": "Lemma qp_eq_implies_cyclo"
+      },
+      {
+        "name": "cyclo_add_compat",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_add_compat"
+      },
+      {
+        "name": "cyclo_opp_compat",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_opp_compat"
+      },
+      {
+        "name": "cyclo_sub_compat",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_sub_compat"
+      },
+      {
+        "name": "cyclo_mul_compat",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_mul_compat"
+      },
+      {
+        "name": "c_pow_compat",
+        "kind": "Lemma",
+        "role": "Lemma c_pow_compat"
+      },
+      {
+        "name": "c_pow_add",
+        "kind": "Lemma",
+        "role": "Lemma c_pow_add"
+      },
+      {
+        "name": "c_pow_mul",
+        "kind": "Lemma",
+        "role": "Lemma c_pow_mul"
+      },
+      {
+        "name": "zeta_pow_is_monom",
+        "kind": "Lemma",
+        "role": "Lemma zeta_pow_is_monom"
+      },
+      {
+        "name": "xn_m1_implies_cyclo",
+        "kind": "Lemma",
+        "role": "Lemma xn_m1_implies_cyclo"
+      },
+      {
+        "name": "zeta_pow_N",
+        "kind": "Lemma",
+        "role": "Lemma zeta_pow_N"
+      },
+      {
+        "name": "zeta_pow_mod",
+        "kind": "Lemma",
+        "role": "Lemma zeta_pow_mod"
+      },
+      {
+        "name": "cyclo_scalar_inj",
+        "kind": "Theorem",
+        "role": "инъективность канонического вложения скаляров Q -> Q[x]/(Phi_N(x)) для всех N >= 1"
+      },
+      {
+        "name": "c_sum_ext_bounded",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_ext_bounded"
+      },
+      {
+        "name": "c_sum_zero",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_zero"
+      },
+      {
+        "name": "c_sum_add",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_add"
+      },
+      {
+        "name": "c_sum_mul_l",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_mul_l"
+      },
+      {
+        "name": "c_sum_mul_r",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_mul_r"
+      },
+      {
+        "name": "c_sum_swap",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_swap"
+      },
+      {
+        "name": "list_c_sum",
+        "kind": "Fixpoint",
+        "role": "Fixpoint list_c_sum"
+      },
+      {
+        "name": "list_c_sum_perm",
+        "kind": "Lemma",
+        "role": "Lemma list_c_sum_perm"
+      },
+      {
+        "name": "c_sum_as_list",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_as_list"
+      },
+      {
+        "name": "coprime_mul_mod_perm",
+        "kind": "Lemma",
+        "role": "Lemma coprime_mul_mod_perm"
+      },
+      {
+        "name": "cyclo_geom_sum_zero",
+        "kind": "Theorem",
+        "role": "★ зануление геометрической суммы характеров Sum_{j<N} zeta_N^(m*j) == 0 в Q[x]/(Phi_N(x)) при всех N >= 2, 0 < m < N"
+      },
+      {
+        "name": "qp_comp",
+        "kind": "Fixpoint",
+        "role": "Fixpoint qp_comp"
+      },
+      {
+        "name": "qp_comp_add",
+        "kind": "Lemma",
+        "role": "Lemma qp_comp_add"
+      },
+      {
+        "name": "qp_comp_scale",
+        "kind": "Lemma",
+        "role": "Lemma qp_comp_scale"
+      },
+      {
+        "name": "qp_comp_shift",
+        "kind": "Lemma",
+        "role": "Lemma qp_comp_shift"
+      },
+      {
+        "name": "qp_comp_opp",
+        "kind": "Lemma",
+        "role": "Lemma qp_comp_opp"
+      },
+      {
+        "name": "qp_comp_mul",
+        "kind": "Lemma",
+        "role": "Lemma qp_comp_mul"
+      },
+      {
+        "name": "qp_comp_compat_l",
+        "kind": "Lemma",
+        "role": "Lemma qp_comp_compat_l"
+      },
+      {
+        "name": "qp_comp_monom",
+        "kind": "Lemma",
+        "role": "Lemma qp_comp_monom"
+      },
+      {
+        "name": "cyclo_conj",
+        "kind": "Definition",
+        "role": "алгебраическое эрмитово сопряжение a(x) |-> a(x^(N-1)) на Q[x]/(Phi_N(x)) без комплексных чисел"
+      },
+      {
+        "name": "cyclo_conj_zeta_pow",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_conj_zeta_pow"
+      },
+      {
+        "name": "cyclo_conj_phi_zero",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_conj_phi_zero"
+      },
+      {
+        "name": "cyclo_conj_compat",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_conj_compat"
+      },
+      {
+        "name": "cyclo_conj_add",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_conj_add"
+      },
+      {
+        "name": "cyclo_conj_mul",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_conj_mul"
+      },
+      {
+        "name": "cyclo_conj_scalar",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_conj_scalar"
+      },
+      {
+        "name": "cyclo_conj_sum",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_conj_sum"
+      },
+      {
+        "name": "cyclo_conj_invol",
+        "kind": "Lemma",
+        "role": "инволютивность эрмитова сопряжения cyclo_conj N (cyclo_conj N a) == a при всех N >= 1"
+      },
+      {
+        "name": "zeta_pow_unit_norm",
+        "kind": "Lemma",
+        "role": "Lemma zeta_pow_unit_norm"
+      },
+      {
+        "name": "chi_cyclo",
+        "kind": "Definition",
+        "role": "Definition chi_cyclo"
+      },
+      {
+        "name": "cyclo_instantiates_discrete_char_gen",
+        "kind": "Theorem",
+        "role": "★ прямая инстанциация ProcessDiscreteCharacters.discrete_orthogonality_gen для всех N >= 2"
+      },
+      {
+        "name": "c_sum_ones",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_ones"
+      },
+      {
+        "name": "cyclo_dft_hermitian_orthogonality",
+        "kind": "Theorem",
+        "role": "★ полная модульная эрмитова ортогональность характеров в Q[x]/(Phi_N(x)) для всех N >= 1 и всех k, k' < N"
+      },
+      {
+        "name": "cyclo_dft",
+        "kind": "Definition",
+        "role": "Definition cyclo_dft"
+      },
+      {
+        "name": "cyclo_idft",
+        "kind": "Definition",
+        "role": "Definition cyclo_idft"
+      },
+      {
+        "name": "chi_cyclo_sym",
+        "kind": "Lemma",
+        "role": "Lemma chi_cyclo_sym"
+      },
+      {
+        "name": "c_sum_qp_ext",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_qp_ext"
+      },
+      {
+        "name": "c_sum_delta",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_delta"
+      },
+      {
+        "name": "cyclo_dft_inversion",
+        "kind": "Theorem",
+        "role": "★ точное обращение N-точечного кругового DFT для всех N >= 1"
+      },
+      {
+        "name": "cyclo_dft_plancherel",
+        "kind": "Theorem",
+        "role": "★ эрмитово тождество Планшереля–Парсеваля для кругового DFT при всех N >= 1"
+      },
+      {
+        "name": "cyclo_conv",
+        "kind": "Definition",
+        "role": "Definition cyclo_conv"
+      },
+      {
+        "name": "cyclic_shift_perm",
+        "kind": "Lemma",
+        "role": "Lemma cyclic_shift_perm"
+      },
+      {
+        "name": "cyclo_cyclic_convolution",
+        "kind": "Theorem",
+        "role": "★ универсальная теорема о циклической свёртке F_N(f *_N g)_k == (F_N f)_k * (F_N g)_k для всех N >= 1"
+      },
+      {
+        "name": "qp_qred",
+        "kind": "Definition",
+        "role": "Definition qp_qred"
+      },
+      {
+        "name": "qp_qred_eq",
+        "kind": "Lemma",
+        "role": "Lemma qp_qred_eq"
+      },
+      {
+        "name": "cyclo_norm",
+        "kind": "Definition",
+        "role": "Definition cyclo_norm"
+      },
+      {
+        "name": "cyclo_norm_equiv",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_norm_equiv"
+      },
+      {
+        "name": "cyclo_dft_exec",
+        "kind": "Definition",
+        "role": "Definition cyclo_dft_exec"
+      },
+      {
+        "name": "cyclo_idft_exec",
+        "kind": "Definition",
+        "role": "Definition cyclo_idft_exec"
+      },
+      {
+        "name": "cyclo_dft_exec_equiv",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_dft_exec_equiv"
+      },
+      {
+        "name": "cyclo_idft_exec_equiv",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_idft_exec_equiv"
+      },
+      {
+        "name": "cyclo_dft5_pentagonal_showcase",
+        "kind": "Lemma",
+        "role": "вычислительная демонстрация vm_compute пятиугольного кругового DFT и IDFT при N = 5 на всех 5 координатах"
+      },
+      {
+        "name": "evens",
+        "kind": "Fixpoint",
+        "role": "Fixpoint evens"
+      },
+      {
+        "name": "odds",
+        "kind": "Fixpoint",
+        "role": "Fixpoint odds"
+      },
+      {
+        "name": "evens_length_even",
+        "kind": "Lemma",
+        "role": "Lemma evens_length_even"
+      },
+      {
+        "name": "odds_length_even",
+        "kind": "Lemma",
+        "role": "Lemma odds_length_even"
+      },
+      {
+        "name": "nth_evens_even",
+        "kind": "Lemma",
+        "role": "Lemma nth_evens_even"
+      },
+      {
+        "name": "nth_odds_even",
+        "kind": "Lemma",
+        "role": "Lemma nth_odds_even"
+      },
+      {
+        "name": "fft_top_half",
+        "kind": "Definition",
+        "role": "Definition fft_top_half"
+      },
+      {
+        "name": "fft_bot_half",
+        "kind": "Definition",
+        "role": "Definition fft_bot_half"
+      },
+      {
+        "name": "fft_ct",
+        "kind": "Fixpoint",
+        "role": "быстрое преобразование Фурье Кули–Тьюки с прореживанием по времени и счётчиком поворотных бабочек"
+      },
+      {
+        "name": "fft_ct_length",
+        "kind": "Lemma",
+        "role": "Lemma fft_ct_length"
+      },
+      {
+        "name": "fft_ct_butterflies_double",
+        "kind": "Theorem",
+        "role": "Theorem fft_ct_butterflies_double"
+      },
+      {
+        "name": "fft_ct_butterflies",
+        "kind": "Theorem",
+        "role": "точное число поворотных бабочек алгоритма Кули–Тьюки B(k) = k * 2^(k-1) при k >= 1"
+      },
+      {
+        "name": "dft_twiddle",
+        "kind": "Definition",
+        "role": "Definition dft_twiddle"
+      },
+      {
+        "name": "is_radix2_twiddle",
+        "kind": "Definition",
+        "role": "Definition is_radix2_twiddle"
+      },
+      {
+        "name": "c_sum_even_odd_split",
+        "kind": "Lemma",
+        "role": "Lemma c_sum_even_odd_split"
+      },
+      {
+        "name": "dft_twiddle_ext_bounded",
+        "kind": "Lemma",
+        "role": "Lemma dft_twiddle_ext_bounded"
+      },
+      {
+        "name": "qp_mul_m1_m1",
+        "kind": "Lemma",
+        "role": "Lemma qp_mul_m1_m1"
+      },
+      {
+        "name": "qp_mul_m1_opp",
+        "kind": "Lemma",
+        "role": "Lemma qp_mul_m1_opp"
+      },
+      {
+        "name": "fft_ct_correct_gen",
+        "kind": "Theorem",
+        "role": "общая корректность рекурсии Кули–Тьюки для любого поворотного множителя с w^(2^(k-1)) == -1"
+      },
+      {
+        "name": "cyclo_pow2_twiddle_valid",
+        "kind": "Lemma",
+        "role": "Lemma cyclo_pow2_twiddle_valid"
+      },
+      {
+        "name": "cyclo_fft_correct_and_cost",
+        "kind": "Theorem",
+        "role": "★ мастер-теорема FFT Кули–Тьюки при N = 2^k: точное совпадение с cyclo_dft в Q[x]/(Phi_{2^k}(x)) ровно за k * 2^(k-1) бабочек"
+      },
+      {
+        "name": "cyclo_fft_8_showcase",
+        "kind": "Lemma",
+        "role": "вычислительная проверка FFT Кули–Тьюки при N = 8: 12 бабочек и точное совпадение спектра на всех 8 частотах"
+      },
+      {
+        "name": "mask_weight",
+        "kind": "Fixpoint",
+        "role": "Fixpoint mask_weight"
+      },
+      {
+        "name": "spec_mask",
+        "kind": "Definition",
+        "role": "Definition spec_mask"
+      },
+      {
+        "name": "captured_mask",
+        "kind": "Definition",
+        "role": "Definition captured_mask"
+      },
+      {
+        "name": "dropped_mask",
+        "kind": "Definition",
+        "role": "Definition dropped_mask"
+      },
+      {
+        "name": "walsh_rec_mask",
+        "kind": "Definition",
+        "role": "Definition walsh_rec_mask"
+      },
+      {
+        "name": "captured_plus_dropped_mask",
+        "kind": "Lemma",
+        "role": "Lemma captured_plus_dropped_mask"
+      },
+      {
+        "name": "dropped_mask_as_inner",
+        "kind": "Lemma",
+        "role": "Lemma dropped_mask_as_inner"
+      },
+      {
+        "name": "pow2_Q_pos",
+        "kind": "Lemma",
+        "role": "Lemma pow2_Q_pos"
+      },
+      {
+        "name": "pow2_Q_neq0",
+        "kind": "Lemma",
+        "role": "Lemma pow2_Q_neq0"
+      },
+      {
+        "name": "walsh_mask_resid_transform",
+        "kind": "Lemma",
+        "role": "Lemma walsh_mask_resid_transform"
+      },
+      {
+        "name": "walsh_mask_error_eq",
+        "kind": "Theorem",
+        "role": "точная формула Парсеваля для ошибки восстановления по произвольной булевой спектральной маске"
+      },
+      {
+        "name": "list_q_sum",
+        "kind": "Fixpoint",
+        "role": "Fixpoint list_q_sum"
+      },
+      {
+        "name": "list_q_sum_app",
+        "kind": "Lemma",
+        "role": "Lemma list_q_sum_app"
+      },
+      {
+        "name": "list_q_sum_perm",
+        "kind": "Lemma",
+        "role": "Lemma list_q_sum_perm"
+      },
+      {
+        "name": "q_sum_as_list_q_sum",
+        "kind": "Lemma",
+        "role": "Lemma q_sum_as_list_q_sum"
+      },
+      {
+        "name": "is_sorted_desc_by",
+        "kind": "Fixpoint",
+        "role": "Fixpoint is_sorted_desc_by"
+      },
+      {
+        "name": "insert_desc",
+        "kind": "Fixpoint",
+        "role": "Fixpoint insert_desc"
+      },
+      {
+        "name": "sort_idx_desc",
+        "kind": "Definition",
+        "role": "Definition sort_idx_desc"
+      },
+      {
+        "name": "insert_desc_perm",
+        "kind": "Lemma",
+        "role": "Lemma insert_desc_perm"
+      },
+      {
+        "name": "sort_idx_desc_perm",
+        "kind": "Lemma",
+        "role": "Lemma sort_idx_desc_perm"
+      },
+      {
+        "name": "insert_desc_sorted",
+        "kind": "Lemma",
+        "role": "Lemma insert_desc_sorted"
+      },
+      {
+        "name": "sort_idx_desc_sorted",
+        "kind": "Lemma",
+        "role": "Lemma sort_idx_desc_sorted"
+      },
+      {
+        "name": "count_true_list",
+        "kind": "Fixpoint",
+        "role": "Fixpoint count_true_list"
+      },
+      {
+        "name": "count_true_perm",
+        "kind": "Lemma",
+        "role": "Lemma count_true_perm"
+      },
+      {
+        "name": "mask_weight_as_count_true",
+        "kind": "Lemma",
+        "role": "Lemma mask_weight_as_count_true"
+      },
+      {
+        "name": "sorted_mask_sum_le_firstn",
+        "kind": "Lemma",
+        "role": "Lemma sorted_mask_sum_le_firstn"
+      },
+      {
+        "name": "best_K_list",
+        "kind": "Definition",
+        "role": "Definition best_K_list"
+      },
+      {
+        "name": "best_K_mask",
+        "kind": "Definition",
+        "role": "нелинейный селектор K наибольших по квадрату модуля спектральных коэффициентов (через сортировку вставками)"
+      },
+      {
+        "name": "existsb_eqb_iff",
+        "kind": "Lemma",
+        "role": "Lemma existsb_eqb_iff"
+      },
+      {
+        "name": "best_K_mask_captured_eq_firstn",
+        "kind": "Lemma",
+        "role": "Lemma best_K_mask_captured_eq_firstn"
+      },
+      {
+        "name": "best_K_global_optimality",
+        "kind": "Theorem",
+        "role": "★ глобальная оптимальность best_K_mask среди всех булевых масок веса <= K"
+      },
+      {
+        "name": "walsh_best_K_minimal_error",
+        "kind": "Theorem",
+        "role": "★ минимизация L2-ошибки восстановления Уолша по лучшим K коэффициентам среди всех масок веса <= K"
+      },
+      {
+        "name": "best_K_strictly_beats_first_K",
+        "kind": "Lemma",
+        "role": "свидетель N = 4, K = 1 на строке w_3: линейные первые K дают ошибку 4, нелинейные лучшие K — ошибку 0"
+      },
+      {
+        "name": "is_sorted_Q_desc",
+        "kind": "Fixpoint",
+        "role": "Fixpoint is_sorted_Q_desc"
+      },
+      {
+        "name": "list_q_sum_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma list_q_sum_nonneg"
+      },
+      {
+        "name": "sorted_Q_desc_app",
+        "kind": "Lemma",
+        "role": "Lemma sorted_Q_desc_app"
+      },
+      {
+        "name": "list_q_sum_ge_const",
+        "kind": "Lemma",
+        "role": "Lemma list_q_sum_ge_const"
+      },
+      {
+        "name": "list_sq_sum_le_max_l1",
+        "kind": "Lemma",
+        "role": "Lemma list_sq_sum_le_max_l1"
+      },
+      {
+        "name": "stechkin_sorted_tail_bound",
+        "kind": "Theorem",
+        "role": "точное элементарное неравенство Стечкина 4*K*Sum_{r>=K} a_r^2 <= (Sum a_r)^2 на убывающем списке над Q"
+      },
+      {
+        "name": "qabs_sq",
+        "kind": "Lemma",
+        "role": "Lemma qabs_sq"
+      },
+      {
+        "name": "sq_le_imp_qabs_le",
+        "kind": "Lemma",
+        "role": "Lemma sq_le_imp_qabs_le"
+      },
+      {
+        "name": "stechkin_best_K_bound",
+        "kind": "Theorem",
+        "role": "★ конструктивная оценка Стечкина отброшенной энергии <= ||c||_1^2 / (4*K) для best_K_mask"
+      },
+      {
+        "name": "walsh_stechkin_compression_rate",
+        "kind": "Theorem",
+        "role": "★ скорость нелинейного сжатия Уолша–Стечкина ||f - f_{M_K*}||_2^2 <= ||H_k f||_1^2 / (4*N*K)"
+      },
+      {
+        "name": "q_floor_spec",
+        "kind": "Theorem",
+        "role": "универсальная спецификация рациональной целой части inject_Z (q_floor y) <= y < inject_Z (q_floor y) + 1 на всём Q"
+      },
+      {
+        "name": "quant_error_le_half_step",
+        "kind": "Theorem",
+        "role": "★ универсальная оценка ошибки равномерного квантования quant_error x step <= step * (1#2) для всех x in Q, step > 0"
+      },
+      {
+        "name": "spec_mask_quant",
+        "kind": "Definition",
+        "role": "Definition spec_mask_quant"
+      },
+      {
+        "name": "mask_quant_noise",
+        "kind": "Definition",
+        "role": "Definition mask_quant_noise"
+      },
+      {
+        "name": "walsh_quantized_rec",
+        "kind": "Definition",
+        "role": "Definition walsh_quantized_rec"
+      },
+      {
+        "name": "spec_mask_quant_pythagoras_inner",
+        "kind": "Lemma",
+        "role": "Lemma spec_mask_quant_pythagoras_inner"
+      },
+      {
+        "name": "mask_quant_noise_bound",
+        "kind": "Lemma",
+        "role": "Lemma mask_quant_noise_bound"
+      },
+      {
+        "name": "walsh_quantized_codec_pythagoras",
+        "kind": "Theorem",
+        "role": "точное пифагорово разложение искажения квантованного кодека Уолша на хвост усечения и шум квантования"
+      },
+      {
+        "name": "walsh_quantized_codec_rate_distortion",
+        "kind": "Theorem",
+        "role": "★ двухчленная оценка скорость–искажение квантованного кодека ||f - f_tilde||_2^2 <= ||H_k f||_1^2 / (4*N*K) + K*Delta^2 / (4*N)"
+      },
+      {
+        "name": "nat_odd_double",
+        "kind": "Lemma",
+        "role": "Lemma nat_odd_double"
+      },
+      {
+        "name": "nat_odd_double_plus1",
+        "kind": "Lemma",
+        "role": "Lemma nat_odd_double_plus1"
+      },
+      {
+        "name": "nat_odd_div2_decomp",
+        "kind": "Lemma",
+        "role": "Lemma nat_odd_div2_decomp"
+      },
+      {
+        "name": "nat_div2_double_bit",
+        "kind": "Lemma",
+        "role": "Lemma nat_div2_double_bit"
+      },
+      {
+        "name": "nat_odd_double_bit",
+        "kind": "Lemma",
+        "role": "Lemma nat_odd_double_bit"
+      },
+      {
+        "name": "gray_code",
+        "kind": "Definition",
+        "role": "Definition gray_code"
+      },
+      {
+        "name": "bit_rev",
+        "kind": "Fixpoint",
+        "role": "Fixpoint bit_rev"
+      },
+      {
+        "name": "seq_to_had",
+        "kind": "Fixpoint",
+        "role": "Fixpoint seq_to_had"
+      },
+      {
+        "name": "had_to_seq",
+        "kind": "Fixpoint",
+        "role": "Fixpoint had_to_seq"
+      },
+      {
+        "name": "seq_to_had_eq_bitrev_gray",
+        "kind": "Theorem",
+        "role": "замкнутая формула индекса секвентности через бит-реверс двоичного кода Грея bit_rev k (gray_code s)"
+      },
+      {
+        "name": "seq_to_had_bound",
+        "kind": "Lemma",
+        "role": "Lemma seq_to_had_bound"
+      },
+      {
+        "name": "had_to_seq_bound",
+        "kind": "Lemma",
+        "role": "Lemma had_to_seq_bound"
+      },
+      {
+        "name": "seq_to_had_bijection",
+        "kind": "Theorem",
+        "role": "полная конструктивная биекция между секвентностью s < 2^k и номером строки Адамара i < 2^k"
+      },
+      {
+        "name": "sign_changes_from",
+        "kind": "Fixpoint",
+        "role": "Fixpoint sign_changes_from"
+      },
+      {
+        "name": "sign_changes",
+        "kind": "Definition",
+        "role": "Definition sign_changes"
+      },
+      {
+        "name": "sign_changes_from_add",
+        "kind": "Lemma",
+        "role": "Lemma sign_changes_from_add"
+      },
+      {
+        "name": "sign_changes_from_shift",
+        "kind": "Lemma",
+        "role": "Lemma sign_changes_from_shift"
+      },
+      {
+        "name": "sign_changes_from_ext",
+        "kind": "Lemma",
+        "role": "Lemma sign_changes_from_ext"
+      },
+      {
+        "name": "sign_changes_from_pm1_scale",
+        "kind": "Lemma",
+        "role": "Lemma sign_changes_from_pm1_scale"
+      },
+      {
+        "name": "had_zero_right",
+        "kind": "Lemma",
+        "role": "Lemma had_zero_right"
+      },
+      {
+        "name": "walsh_sequency_and_endpoint",
+        "kind": "Lemma",
+        "role": "Lemma walsh_sequency_and_endpoint"
+      },
+      {
+        "name": "walsh_sequency_exact",
+        "kind": "Theorem",
+        "role": "★ точная теорема секвентности Уолша–Пэли: строка bit_rev k (gray_code s) матрицы H_{2^k} имеет ровно s перемен знака"
+      },
+      {
+        "name": "walsh_sequency_8_showcase",
+        "kind": "Lemma",
+        "role": "проверка vm_compute порядка секвентности [0;4;6;2;3;7;5;1] со знакопеременами [0..7] при N = 8"
+      },
+      {
+        "name": "cyclotomic_fft_compression_synthesis",
+        "kind": "Theorem",
+        "role": "★ сводная теорема синтеза P2.3a: круговой DFT для всех N >= 1, FFT Кули–Тьюки, сжатие Стечкина, квантованный кодек и секвентность Грея"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "cyclotomic_master_spec",
+        "analysis": "Строит все круговые многочлены Phi_N(x) in Q[x] рекурсивным делением x^N - 1 на произведение собственных круговых факторов и без леммы Гаусса доказывает их унитарность степени phi(N) >= 1 и тождество Prod_{d|N} Phi_d(x) == x^N - 1 через бесквадратность x^N - 1 (xn_m1_squarefree) и сумму делителей Эйлера (totient_divisor_sum).",
+        "tags": [
+          "cyclotomic",
+          "euler-totient",
+          "squarefree",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "cyclo_dft_hermitian_orthogonality",
+        "analysis": "Реализует полную модульную эрмитову ортогональность DFT для ВСЕХ N >= 1 в коммутативном кольце Q[x]/(Phi_N(x)) без предположения его целостности или неприводимости Phi_N: палиндромность Phi_N (cyclotomic_palindromic) гарантирует корректность инволюции a(x) |-> a(x^(N-1)), а перестановка вычетов по модулю d = N/gcd(m,N) зануляет геометрические суммы характеров.",
+        "tags": [
+          "DFT",
+          "cyclotomic-ring",
+          "hermitian-orthogonality",
+          "flagship",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "cyclo_fft_correct_and_cost",
+        "analysis": "Доказывает для всех N = 2^k (k >= 1), что рекурсивный алгоритм Кули–Тьюки с прореживанием по времени над Q[x]/(x^(2^(k-1)) + 1) вычисляет в точности круговой DFT ровно за k * 2^(k-1) поворотных бабочек (при N = 8 проверено vm_compute: 12 бабочек).",
+        "tags": [
+          "Cooley-Tukey",
+          "FFT",
+          "butterfly-complexity",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "walsh_quantized_codec_rate_distortion",
+        "analysis": "Объединяет глобальную оптимальность сортированного отбора best_K_mask, точную конструктивную оценку Стечкина ||c - c_{M_K*}||_2^2 <= ||c||_1^2/(4K) и универсальную границу равномерного квантователя <= Delta/2 в единое пифагорово неравенство скорость–искажение ||f - f_tilde||_2^2 <= ||Hf||_1^2/(4NK) + K*Delta^2/(4N).",
+        "tags": [
+          "Stechkin",
+          "best-K-approximation",
+          "quantization",
+          "rate-distortion",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "walsh_sequency_exact",
+        "analysis": "Формализует классическое соответствие Уолша–Пэли: композиция двоичного кода Грея g(s) = s xor (s/2) и бит-реверса bit_rev_k биективно переводит секвентность s < 2^k в строку матрицы Сильвестра–Адамара H_{2^k} с ровно s переменами знака.",
+        "tags": [
+          "Walsh-Paley",
+          "Gray-code",
+          "sequency",
+          "bit-reversal",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Единое 0-аксиомное замыкание конечного гармонического анализа и нелинейного сжатия над Q: круговой N-точечный DFT, Планшерель и циклическая свёртка для всех N >= 1 в Q[x]/(Phi_N(x)) без неприводимости Гаусса и без C, сертифицированный по числу бабочек FFT Кули–Тьюки, точная оценка Стечкина и скорость–искажение квантованного кодека Уолша, плюс формула секвентности Грея.",
+      "caveat": "Алгебраический DFT над коммутативными кольцами, алгоритм Кули–Тьюки и неравенство Стечкина классичны; вклад — безразрывная конструктивная реализация всех четырёх компонентов над Q в едином формальном каркасе ToS с точной демаркацией трансцендентной границы Главы VII.3."
+    },
+    "tags": [
+      "harmonic-analysis",
+      "cyclotomic-polynomials",
+      "DFT",
+      "Cooley-Tukey-FFT",
+      "Stechkin-theorem",
+      "nonlinear-approximation",
+      "quantization",
+      "Gray-code",
+      "Walsh-Paley",
+      "P4",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "num": 1931,
+    "path": "src/process/ProcessMeasureWeakKonig.v",
+    "cluster": "process",
+    "classical_counterpart": "Positive outer Lebesgue measure m*([c, d]) = d - c > 0, Kreisel-Lacombe-Shoenfield / Zaslavsky / Kucera singular coverings in recursive analysis, Yu & Simpson's theorem (1990) equating positive measure with Weak Weak Konig's Lemma (WWKL_0), and choice-free proof of WKL in ZF via leftmost branch selection. Classical ZFC treatments take infima over the completed powerset of open covers and invoke Heine-Borel without separating WWKL from WKL or arbitrary choice from unique witness extraction; HERE all 100 theorems hold in 0 global axioms.",
+    "title": "Positive measure of segments, self-similar singular-cover amplification, constructive Measure-Fan / Yu-Simpson WWKL equivalence, and choice-free WKL proof",
+    "topic": "Unordered finite cover subadditivity, 0-or-(d-c) outer measure dichotomy, binary tree mass conservation, singular trees, WWKL, and leftmost-branch WKL without AC",
+    "role": "flagship-synthesis",
+    "qed": 100,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "process.ProcessCore",
+      "process.ProcessArithmetic",
+      "process.ProcessMCT",
+      "ProcessTypes",
+      "process.ProcessBinReal",
+      "process.ProcessSignedBinary",
+      "process.ProcessRationalsNull",
+      "process.ProcessCantorMeasure",
+      "process.ProcessNullCovers",
+      "process.ProcessMeasureIntervals",
+      "analysis.LebesgueMeasure"
+    ],
+    "err": {
+      "elements": "рациональные сегменты [a, b], неупорядоченные конечные покрытия, счётные покрытия (lo, hi : nat -> Q), разрешимые двоичные деревья T : list bool -> bool, битовые потоки BinProcess и процессы Коши RealProcess.",
+      "roles": "total_len l как конечный бюджет покрытия; композиция Кантора comp_lo/comp_hi как самоподобный усилитель коротких покрытий; tree_measure T n как доля выжившей диадической массы; Measure_Fan_Neg, WWKL и WKL как точные калибры положительности меры; LeftmostPrefix как детерминированный L5-селектор самой левой ветви.",
+      "rules": "total_len l >= d - c для любого конечного покрытия (c, d) cap Q; самоподобное усиление границы r < 1 со скоростью r^m -> 0 и дихотомия ~ null_set <-> NonSingularCoverOn; точный баланс массы мёртвых и выживших вершин = 1 на 2^(<N); Measure_Fan_Neg <-> ~ null_set coded_segment, Ю–Симпсон WWKL <-> ~ null_set над EM/BinRep и L3 + UC_bool -> WKL -> ~ null_set без произвольного выбора.",
+      "p4": "положительность меры отрезка — правило о конечных и стадийных покрытиях без завершённой сигма-алгебры P(R): в отличие от множеств Витали (требующих произвольного выбора из несчётных классов), на дереве 2^(<N) порядок 0 < 1 (L5) однозначно фиксирует каждый бит самой левой бесконечной ветви."
+    },
+    "lemmas": [
+      {
+        "name": "total_len_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "total_len_app",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qmin_le_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qmax_le_compat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "clamp_interval_props",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "split_piece_len_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "clip_left_valid",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "clip_right_valid",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "clip_left_right_len_sum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "finite_cover_length_lower_bound",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "seq_intervals_valid",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "seq_intervals_total_len",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prefix_cover_q_sum_lower_bound",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "hb_open_implies_segment_not_null",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "nat_pair_unpair",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "tri_num_mono_strict",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nat_pair_inj",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "unpair_nat_pair",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "unpair_coords_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_list_Q_seq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "remove_one_nat_in_sum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "remove_one_nat_nodup_not_in",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "remove_one_nat_preserves_other",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_list_Q_sublist_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "in_box_pairs_codes",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_list_Q_app",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_box_pairs_product",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "affine_proc_Cauchy",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "inv_affine_proc_Cauchy",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "affine_proc_in_closed",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "inv_affine_proc_in_01",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "proc_in_closed_clamp_01",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "compose_covers_segment_01",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qpow_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bernoulli_pow_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qpow_tends_to_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "unit_trivial_cover",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "short_cover_amplifies_to_null_01",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "null_set_segment_affine_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "segment_not_null_iff_non_singular_cover",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "stream_prefix_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "stream_prefix_S_app",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "in_all_bitlists_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bits_lo_bounds",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bits_lo_app",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "two_pow_inv_eq_half_pow",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bin_partial_shift",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bits_lo_stream_prefix",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bin_to_real_in_subcell",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "dyadic_cells_cover_rationals",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Qle_b_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "avoid_cover_tree_is_bin_tree",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "surviving_cells_total_len",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "avoid_cover_tree_measure_lower_bound",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "dyadic_weight_sum_app",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "tree_surviving_S",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "partition_children_weight",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "tree_dead_plus_surviving_eq_1",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "pos_to_bits_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bits_to_pos_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "pos_to_bits_len_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "decode_encode_bits",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "encode_decode_bits",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "decode_bits_len_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "is_min_dead_in_words",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "first_dead_len_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "coded_segment_in_segment",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "null_set_coded_affine_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "dead_chains_upto_weight",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "is_dead_chain_in_upto",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "is_dead_chain_concat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "stream_prefix_add",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "stream_hit_dead_chain",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "remove_one_word_sum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "dyadic_weight_sum_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "dyadic_weight_sublist_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "singular_tree_yields_null_coded_segment",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "wkl_implies_wwkl",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "wwkl_implies_contrapos",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "contrapos_implies_measure_fan_neg",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "half_pow_k5_cov_radius2",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "null_coded_segment_gives_singular_tree",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "measure_fan_iff_coded_segment_not_null",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "coded_not_null_implies_segment_not_null",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "wwkl_implies_segment_not_null",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "wkl_implies_segment_not_null",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "wwkl_implies_closed_not_null",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "dd_implies_uc_bool",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "em_wwkl_iff_coded_segment_not_null",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "bin_rep_segment_iff_measure_fan",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "em_bin_rep_wwkl_iff_segment_not_null",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "tree_prefix_multi",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "inf_subtree_pigeonhole",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lp_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lp_unique",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lp_exists",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "em_uc_bool_proves_wkl",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "em_uc_bool_segment_not_null",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "em_dd_segment_not_null",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "continuum_measure_triad_and_wkl_synthesis",
+        "kind": "Theorem",
+        "role": ""
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "finite_cover_length_lower_bound",
+        "analysis": "Доказывает за 0 аксиом без сортировки и общих разбиений (двусторонним усечением q_min/q_max по длине списка), что любой конечный неупорядоченный список перекрывающихся рациональных сегментов, накрывающий рациональные точки (c, d), имеет суммарную длину >= d - c.",
+        "tags": [
+          "finite-subadditivity",
+          "interval-cover",
+          "partition-free",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "segment_not_null_iff_non_singular_cover",
+        "analysis": "Устанавливает жёсткую дихотомию внешней меры отрезка за 0 аксиом: если segment_points c d допускает хотя бы одно счётное покрытие границы < d - c, самоподобная итерация Кантора сжимает его как r^m -> 0 в null_set (short_cover_amplifies_to_null_01), поэтому ~ null_set равносильно границе >= d - c для всех счётных покрытий.",
+        "tags": [
+          "self-similar-amplification",
+          "outer-measure-dichotomy",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "singular_tree_yields_null_coded_segment",
+        "analysis": "Формально обосновывает оговорку NOT claimed строки 40 ProcessNullCovers.v: из точного баланса диадической массы tree_dead_plus_surviving_eq_1 выводит, что любое сингулярное дерево Клини–Кучеры (выжившая мера >= delta > 0 при обрыве каждого потока f) порождает покрывающий процесс кодируемого отрезка с бюджетом (1 - delta)^m -> 0.",
+        "tags": [
+          "singular-cover",
+          "kleene-tree",
+          "recursive-analysis",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "measure_fan_iff_coded_segment_not_null",
+        "analysis": "Чисто конструктивная (0 аксиом, без EM, принципа Маркова и выбора) двусторонняя эквивалентность между мерным веерным принципом Measure_Fan_Neg и положительностью меры ~ null_set (coded_segment c d) всех невырожденных отрезков, поднимающаяся над EM + BinRep до теоремы Ю–Симпсона WWKL <-> ~ null_set (segment_points c d).",
+        "tags": [
+          "constructive-reverse-mathematics",
+          "measure-fan",
+          "wwkl",
+          "yu-simpson",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "em_uc_bool_proves_wkl",
+        "analysis": "Доказывает WKL и положительность меры ~ null_set (segment_points c d) (em_uc_bool_segment_not_null) без L4_witness и без зависимого выбора DC — только из исключённого третьего L3_statement и извлечения единственного булева свидетеля UC_bool через индуктивный предикат самой левой бесконечной ветви LeftmostPrefix.",
+        "tags": [
+          "weak-konig-lemma",
+          "choice-free",
+          "unique-choice",
+          "leftmost-branch",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Полное 0-аксиомное решение открытого вопроса о положительности меры отрезка в процессной теории меры ToS: самоподобная дихотомия внешней меры 0-или-(d-c), строгое объяснение сингулярных покрытий Клини–Кучеры, конструктивная эквивалентность с Measure_Fan_Neg и WWKL Ю–Симпсона и безвыборный вывод WKL через детерминированную левую ветвь L5.",
+      "caveat": "Теорема Ю–Симпсона (1990) об эквивалентности WWKL_0 положительности меры в RCA_0 и сингулярные покрытия вычислимого континуума известны в обратной и конструктивной математике; вклад — единая безаксиомная реализация всех уровней над RealProcess в Rocq с прямой стыковкой Части VI и реестра ChoicePriceMap Части X. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: положительность меры отрезка и равносильность с WWKL (Ю — Симпсон) известны; вклад — единая безаксиомная реализация.]"
+    },
+    "tags": [
+      "lebesgue-measure",
+      "null-set",
+      "singular-cover",
+      "weak-konig-lemma",
+      "wwkl",
+      "reverse-mathematics",
+      "choice-free",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis."
   }
 ]

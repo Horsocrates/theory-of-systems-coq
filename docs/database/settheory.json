@@ -397,5 +397,217 @@
       "caveat": "Что nat вполне-упорядочен — тривиально; уникальность — в систематическом «структура вместо выбора» и явном отказе от general well-ordering (=AC), не в новой теореме."
     },
     "tags": ["well-order", "no-AC", "vein-B", "level", "structure"]
+  },
+  {
+    "num": 1921,
+    "path": "src/settheory/DicksonGeneral.v",
+    "cluster": "settheory",
+    "classical_counterpart": "Dickson lemma (1913) and Gordan lemma (1873) for monomial ideals. Classical proofs use non-constructive infinite Ramsey theorem or Nash-Williams minimal bad sequences (Dependent Choice + Excluded Middle); HERE proved 100% constructively via inductive Bar trees for 0 axioms.",
+    "title": "Constructive general d-dimensional Dickson lemma and Gordan monomial WQO (0 axioms)",
+    "topic": "Inductive Good histories and constructive Bar accessibility trees, finite height-bucket induction (bar_capped_prod), ascending-ceiling spine induction closing Bar(Good) under product with Nat.le, general d-dimensional Dickson lemma for all d : nat, list formulation, and Gordan monomial divisibility theorem.",
+    "role": "Upgrades HigmanLemma.dickson_pair from dimension 2 to ALL dimensions d : nat in Part X.6 (0 axioms), and provides the monomial WQO foundation for multivariate algebra in Part XI.",
+    "qed": 17,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List Lia PeanoNat",
+      "ToS: settheory.HigmanLemma"
+    ],
+    "err": {
+      "elements": "обратные конечные префиксы истории xs : list A, кортежи ntuple d и списки показателей мономов.",
+      "roles": "Bar (Good R) [] как конечный конструктивный сертификат неизбежности хорошей пары; SpineOrdered как растущий потолок высот.",
+      "rules": "разбиение высот < S M на верхнюю корзину = M и < M; сброс ограниченного бара при каждом новом рекорде высоты n >= M.",
+      "p4": "бесконечное «минимально-плохое» рассуждение от противного полностью заменено конечным индуктивным деревом останова Bar."
+    },
+    "lemmas": [
+      {
+        "name": "Good",
+        "kind": "Inductive",
+        "role": "Inductive Good"
+      },
+      {
+        "name": "Bar",
+        "kind": "Inductive",
+        "role": "Inductive Bar"
+      },
+      {
+        "name": "subseq",
+        "kind": "Inductive",
+        "role": "Inductive subseq"
+      },
+      {
+        "name": "subseq_in",
+        "kind": "Lemma",
+        "role": "Lemma subseq_in"
+      },
+      {
+        "name": "good_subseq",
+        "kind": "Lemma",
+        "role": "Lemma good_subseq"
+      },
+      {
+        "name": "good_mono",
+        "kind": "Lemma",
+        "role": "Lemma good_mono"
+      },
+      {
+        "name": "good_map_lift",
+        "kind": "Lemma",
+        "role": "Lemma good_map_lift"
+      },
+      {
+        "name": "rev_prefix",
+        "kind": "Fixpoint",
+        "role": "Fixpoint rev_prefix"
+      },
+      {
+        "name": "in_rev_prefix",
+        "kind": "Lemma",
+        "role": "Lemma in_rev_prefix"
+      },
+      {
+        "name": "good_rev_prefix_to_pair",
+        "kind": "Lemma",
+        "role": "Lemma good_rev_prefix_to_pair"
+      },
+      {
+        "name": "bar_good_implies_wqo",
+        "kind": "Theorem",
+        "role": "конструктивный переход от индуктивного бара Bar (Good R) [] к секвенциальному is_wqo R"
+      },
+      {
+        "name": "bar_good_unit",
+        "kind": "Lemma",
+        "role": "Lemma bar_good_unit"
+      },
+      {
+        "name": "prod_nat_le",
+        "kind": "Definition",
+        "role": "Definition prod_nat_le"
+      },
+      {
+        "name": "eq_snd_R",
+        "kind": "Definition",
+        "role": "Definition eq_snd_R"
+      },
+      {
+        "name": "eq_snd_R_implies_prod",
+        "kind": "Lemma",
+        "role": "Lemma eq_snd_R_implies_prod"
+      },
+      {
+        "name": "capped_good",
+        "kind": "Definition",
+        "role": "Definition capped_good"
+      },
+      {
+        "name": "bar_capped_prod",
+        "kind": "Lemma",
+        "role": "индукция по конечным корзинам высот < M для пар (A * nat)"
+      },
+      {
+        "name": "SpineOrdered",
+        "kind": "Inductive",
+        "role": "Inductive SpineOrdered"
+      },
+      {
+        "name": "good_fst_spine_to_prod",
+        "kind": "Lemma",
+        "role": "Lemma good_fst_spine_to_prod"
+      },
+      {
+        "name": "bar_good_prod_nat",
+        "kind": "Theorem",
+        "role": "★ замкнутость конструктивного бара Bar (Good R) [] относительно произведения с Nat.le (0 аксиом)"
+      },
+      {
+        "name": "ntuple",
+        "kind": "Fixpoint",
+        "role": "Fixpoint ntuple"
+      },
+      {
+        "name": "ntuple_le",
+        "kind": "Fixpoint",
+        "role": "Fixpoint ntuple_le"
+      },
+      {
+        "name": "bar_good_ntuple",
+        "kind": "Lemma",
+        "role": "Lemma bar_good_ntuple"
+      },
+      {
+        "name": "dickson_general_d",
+        "kind": "Theorem",
+        "role": "★ общая d-мерная лемма Диксона для ВСЕХ размерностей d : nat (0 аксиом)"
+      },
+      {
+        "name": "vec_coord_le",
+        "kind": "Fixpoint",
+        "role": "Fixpoint vec_coord_le"
+      },
+      {
+        "name": "list_to_ntuple",
+        "kind": "Fixpoint",
+        "role": "Fixpoint list_to_ntuple"
+      },
+      {
+        "name": "list_to_ntuple_le_iff",
+        "kind": "Lemma",
+        "role": "Lemma list_to_ntuple_le_iff"
+      },
+      {
+        "name": "dickson_list_d",
+        "kind": "Theorem",
+        "role": "координатная формулировка леммы Диксона для последовательностей списков длины d"
+      },
+      {
+        "name": "monomial_divides",
+        "kind": "Definition",
+        "role": "Definition monomial_divides"
+      },
+      {
+        "name": "gordan_no_infinite_monomial_antichain",
+        "kind": "Corollary",
+        "role": "★ мономиальная теорема Гордана: нет бесконечной последовательности попарно неделимых одночленов от d переменных"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "bar_good_prod_nat",
+        "analysis": "Сердце конструктивного доказательства без теоремы Рамсея: внешняя структурная индукция по Bar (Good R) копит монотонно неубывающий по второй координате хребет SpineOrdered, а внутренняя индукция по ограниченному бару перехватывает все падения ниже потолка M.",
+        "tags": [
+          "bar-induction",
+          "wqo-product",
+          "constructive",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "dickson_general_d",
+        "analysis": "Итерацией bar_good_prod_nat от базы unit даёт is_wqo (ntuple_le d) сразу для всех d : nat за 0 аксиом, закрывая разрыв между парами в HigmanLemma.v и многомерным случаем.",
+        "tags": [
+          "dickson",
+          "wqo",
+          "all-dimensions",
+          "flagship"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Полная d-мерная лемма Диксона и мономиальная делимость Гордана за 0 аксиом через компактную двухуровневую индукцию по ограниченным барам и растущему потолку без леммы Рамсея и без аксиомы выбора.",
+      "caveat": "Конструктивные bar-доказательства леммы Диксона известны в литературе по теории типов (Fridlender, Coquand); вклад — короткая самодостаточная формализация в связке с HigmanLemma.v корпуса ToS."
+    },
+    "tags": [
+      "wqo",
+      "dickson",
+      "gordan",
+      "bar-induction",
+      "no-AC",
+      "P4",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
   }
 ]

@@ -118,5 +118,804 @@
                  "millennium",
                  "no-overclaim"
              ]
-}
+},
+  {
+    "path": "src/navier_stokes/GeometricGalerkinCayleyNS.v",
+    "cluster": "navier_stokes",
+    "title": "Geometric 2D & 3D Leray-Helmholtz Projectors, Derivation of Zero 2D Vortex Stretching for All K, Triad-Selected 3D Small-Data Trap, and Unconditional Crank-Nicolson-Cayley Integrator over Q",
+    "topic": "Exact rational 2D and 3D Leray-Helmholtz projectors on Z^2 \\ {0} and Z^3 \\ {0} eliminating pressure gradients with 1D streamfunction parametrization in 2D vs 2 orthogonal polarizations in 3D; geometric derivation of both energy conservation and zero vortex stretching for arbitrary K on Z^2 \\ {0} (in Kraichnan velocity form B_geo2d and Biot-Savart vorticity form B_vort2d), 3-4-5 Pythagorean 5-mode bridge into no_stretching_traj_apriori, and explicit 3D divergence-free triad generating positive stretching; exact partial-fraction convolution identity sum_{l=1}^{k-1} 1/(l(k-l)) == 2 H_{k-1}/k closing the 3D small-data trap |a_k| <= nu/(C_B k) under forward-triad selection l + m = k; and pivotless coercive Schur-Gauss Q-solver powering the semi-implicit Crank-Nicolson-Cayley integrator with exact discrete Leray-Hopf energy equality for all dt >= 0 and all K, uniform discrete Markov bad-time bound, and unconditional 2D vorticity enstrophy balance.",
+    "role": "Flagship P1.5 synthesis for Part IX Chapter 5 (Navier-Stokes and Synthesis), bridging wavevector geometry, triad selection, and defect-free semi-implicit time integration while preserving strict Millennium-Problem honesty.",
+    "qed": 69,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Lia ZArith Lqa PeanoNat Bool",
+      "ToS: navier_stokes.{GridFunction,GalerkinSystem,EnergyEstimate,TriadicInteraction,PerModeBound,InvariantRegion,FatouRegularity,GalerkinAdvection,GalerkinEnergyEstimate,GalerkinEnstrophyRegion,Vorticity}"
+    ],
+    "err": {
+      "elements": "целочисленные волновые векторы Z^2 \\ {0} и Z^3 \\ {0}, рациональные модальные состояния скорости и завихренности и строго коэрцитивные K x K матрицы M = I + (dt/2)(nu D - L).",
+      "roles": "leray2 / leray3 как алгебраические проекторы несжимаемости (исключение давления); 1 функция тока в 2D против 2 ортогональных поляризаций в 3D как геометрический источник вытяжения вихрей; nl_triad_sel как правило отбора резонансных триад l + m = k; cn_cayley_step как бездефектный полунеявный шаг по времени.",
+      "rules": "ортогональное расщепление Гельмгольца ||v||^2 = ||P(k)v||^2 + |k|^2 p_k^2; циклическая симметрия k_l x k_m на k_i + k_l + k_m = 0 даёт E-сохранение и stretch_2D == 0 при всех K; разложение 1/(l(k-l)) = (1/k)(1/l + 1/(k-l)) и 2 H_{k-1} <= k замыкают 3D-ловушку малых данных; сохранение строгой коэрцитивности дополнением Шура даёт точное равенство E^{n+1} + 2 nu dt Omega = E^n при всех dt >= 0.",
+      "p4": "вся динамика разворачивается над Q на конечном числе мод K и конечном числе шагов n за 0 аксиом; непрерывный предел K -> infty, dt -> 0 в пространствах Соболева и проблема тысячелетия при больших данных в 3D остаются честным роль-пределом и открытой границей."
+    },
+    "lemmas": [
+      {
+        "name": "ZVec2",
+        "kind": "Definition",
+        "role": "Definition ZVec2"
+      },
+      {
+        "name": "QVec2",
+        "kind": "Definition",
+        "role": "Definition QVec2"
+      },
+      {
+        "name": "qvec2_eq",
+        "kind": "Definition",
+        "role": "Definition qvec2_eq"
+      },
+      {
+        "name": "qvec2_add",
+        "kind": "Definition",
+        "role": "Definition qvec2_add"
+      },
+      {
+        "name": "qvec2_sub",
+        "kind": "Definition",
+        "role": "Definition qvec2_sub"
+      },
+      {
+        "name": "qvec2_scale",
+        "kind": "Definition",
+        "role": "Definition qvec2_scale"
+      },
+      {
+        "name": "qdot2",
+        "kind": "Definition",
+        "role": "Definition qdot2"
+      },
+      {
+        "name": "qnorm2_sq",
+        "kind": "Definition",
+        "role": "Definition qnorm2_sq"
+      },
+      {
+        "name": "zvec2_to_Q",
+        "kind": "Definition",
+        "role": "Definition zvec2_to_Q"
+      },
+      {
+        "name": "zvec2_norm2",
+        "kind": "Definition",
+        "role": "Definition zvec2_norm2"
+      },
+      {
+        "name": "zvec2_nonzero",
+        "kind": "Definition",
+        "role": "Definition zvec2_nonzero"
+      },
+      {
+        "name": "z_pos_to_Q",
+        "kind": "Lemma",
+        "role": "Lemma z_pos_to_Q"
+      },
+      {
+        "name": "z_nonneg_to_Q",
+        "kind": "Lemma",
+        "role": "Lemma z_nonneg_to_Q"
+      },
+      {
+        "name": "zvec2_norm2_eq_Z",
+        "kind": "Lemma",
+        "role": "Lemma zvec2_norm2_eq_Z"
+      },
+      {
+        "name": "zvec2_norm2_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma zvec2_norm2_nonneg"
+      },
+      {
+        "name": "zvec2_norm2_pos",
+        "kind": "Lemma",
+        "role": "Lemma zvec2_norm2_pos"
+      },
+      {
+        "name": "pressure_mode2",
+        "kind": "Definition",
+        "role": "Definition pressure_mode2"
+      },
+      {
+        "name": "leray2",
+        "kind": "Definition",
+        "role": "Definition leray2"
+      },
+      {
+        "name": "leray2_properties",
+        "kind": "Theorem",
+        "role": "Theorem leray2_properties"
+      },
+      {
+        "name": "stream_perp2",
+        "kind": "Definition",
+        "role": "Definition stream_perp2"
+      },
+      {
+        "name": "incomp2_iff_streamfunction",
+        "kind": "Theorem",
+        "role": "Theorem incomp2_iff_streamfunction"
+      },
+      {
+        "name": "ZVec3",
+        "kind": "Definition",
+        "role": "Definition ZVec3"
+      },
+      {
+        "name": "QVec3",
+        "kind": "Definition",
+        "role": "Definition QVec3"
+      },
+      {
+        "name": "q3_x",
+        "kind": "Definition",
+        "role": "Definition q3_x"
+      },
+      {
+        "name": "q3_y",
+        "kind": "Definition",
+        "role": "Definition q3_y"
+      },
+      {
+        "name": "q3_z",
+        "kind": "Definition",
+        "role": "Definition q3_z"
+      },
+      {
+        "name": "z3_x",
+        "kind": "Definition",
+        "role": "Definition z3_x"
+      },
+      {
+        "name": "z3_y",
+        "kind": "Definition",
+        "role": "Definition z3_y"
+      },
+      {
+        "name": "z3_z",
+        "kind": "Definition",
+        "role": "Definition z3_z"
+      },
+      {
+        "name": "qvec3_eq",
+        "kind": "Definition",
+        "role": "Definition qvec3_eq"
+      },
+      {
+        "name": "qvec3_sub",
+        "kind": "Definition",
+        "role": "Definition qvec3_sub"
+      },
+      {
+        "name": "qvec3_scale",
+        "kind": "Definition",
+        "role": "Definition qvec3_scale"
+      },
+      {
+        "name": "qdot3",
+        "kind": "Definition",
+        "role": "Definition qdot3"
+      },
+      {
+        "name": "qnorm3_sq",
+        "kind": "Definition",
+        "role": "Definition qnorm3_sq"
+      },
+      {
+        "name": "zvec3_to_Q",
+        "kind": "Definition",
+        "role": "Definition zvec3_to_Q"
+      },
+      {
+        "name": "zvec3_norm2",
+        "kind": "Definition",
+        "role": "Definition zvec3_norm2"
+      },
+      {
+        "name": "zvec3_nonzero",
+        "kind": "Definition",
+        "role": "Definition zvec3_nonzero"
+      },
+      {
+        "name": "zvec3_norm2_pos",
+        "kind": "Lemma",
+        "role": "Lemma zvec3_norm2_pos"
+      },
+      {
+        "name": "pressure_mode3",
+        "kind": "Definition",
+        "role": "Definition pressure_mode3"
+      },
+      {
+        "name": "leray3",
+        "kind": "Definition",
+        "role": "Definition leray3"
+      },
+      {
+        "name": "leray3_properties",
+        "kind": "Theorem",
+        "role": "Theorem leray3_properties"
+      },
+      {
+        "name": "pol3_e1",
+        "kind": "Definition",
+        "role": "Definition pol3_e1"
+      },
+      {
+        "name": "pol3_e2",
+        "kind": "Definition",
+        "role": "Definition pol3_e2"
+      },
+      {
+        "name": "incomp3_two_orthogonal_polarizations",
+        "kind": "Theorem",
+        "role": "Theorem incomp3_two_orthogonal_polarizations"
+      },
+      {
+        "name": "zvec2_sum_zero",
+        "kind": "Definition",
+        "role": "Definition zvec2_sum_zero"
+      },
+      {
+        "name": "zcross2",
+        "kind": "Definition",
+        "role": "Definition zcross2"
+      },
+      {
+        "name": "zcross2_antisym",
+        "kind": "Lemma",
+        "role": "Lemma zcross2_antisym"
+      },
+      {
+        "name": "zvec2_sum_zero_sym_ml",
+        "kind": "Lemma",
+        "role": "Lemma zvec2_sum_zero_sym_ml"
+      },
+      {
+        "name": "zvec2_sum_zero_sym_lm",
+        "kind": "Lemma",
+        "role": "Lemma zvec2_sum_zero_sym_lm"
+      },
+      {
+        "name": "zvec2_sum_zero_cyc",
+        "kind": "Lemma",
+        "role": "Lemma zvec2_sum_zero_cyc"
+      },
+      {
+        "name": "zcross2_resonant_cyc",
+        "kind": "Lemma",
+        "role": "Lemma zcross2_resonant_cyc"
+      },
+      {
+        "name": "B_geo2d",
+        "kind": "Definition",
+        "role": "Definition B_geo2d"
+      },
+      {
+        "name": "B_vort2d",
+        "kind": "Definition",
+        "role": "Definition B_vort2d"
+      },
+      {
+        "name": "sum3_cyc",
+        "kind": "Lemma",
+        "role": "Lemma sum3_cyc"
+      },
+      {
+        "name": "sum3_add",
+        "kind": "Lemma",
+        "role": "Lemma sum3_add"
+      },
+      {
+        "name": "sum3_cyc_zero",
+        "kind": "Lemma",
+        "role": "Lemma sum3_cyc_zero"
+      },
+      {
+        "name": "b2d_energy_conserving",
+        "kind": "Theorem",
+        "role": "Theorem b2d_energy_conserving"
+      },
+      {
+        "name": "b2d_stretch_vanishes_general",
+        "kind": "Theorem",
+        "role": "Theorem b2d_stretch_vanishes_general"
+      },
+      {
+        "name": "bvort2d_enstrophy_and_energy_conserving",
+        "kind": "Theorem",
+        "role": "Theorem bvort2d_enstrophy_and_energy_conserving"
+      },
+      {
+        "name": "pyth5_modes",
+        "kind": "Definition",
+        "role": "Definition pyth5_modes"
+      },
+      {
+        "name": "pyth5_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma pyth5_nonzero"
+      },
+      {
+        "name": "pyth5_norm2_eq_wgt",
+        "kind": "Lemma",
+        "role": "Lemma pyth5_norm2_eq_wgt"
+      },
+      {
+        "name": "pyth5_stretch_zero",
+        "kind": "Theorem",
+        "role": "Theorem pyth5_stretch_zero"
+      },
+      {
+        "name": "a_pyth",
+        "kind": "Definition",
+        "role": "Definition a_pyth"
+      },
+      {
+        "name": "pyth5_cascade_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma pyth5_cascade_nonzero"
+      },
+      {
+        "name": "pyth5_bound_5",
+        "kind": "Lemma",
+        "role": "Lemma pyth5_bound_5"
+      },
+      {
+        "name": "pyth5_2d_traj_regular",
+        "kind": "Theorem",
+        "role": "Theorem pyth5_2d_traj_regular"
+      },
+      {
+        "name": "zvec3_sum_zero",
+        "kind": "Definition",
+        "role": "Definition zvec3_sum_zero"
+      },
+      {
+        "name": "T_geo3d",
+        "kind": "Definition",
+        "role": "Definition T_geo3d"
+      },
+      {
+        "name": "modes3_stretch",
+        "kind": "Definition",
+        "role": "Definition modes3_stretch"
+      },
+      {
+        "name": "pols3_stretch",
+        "kind": "Definition",
+        "role": "Definition pols3_stretch"
+      },
+      {
+        "name": "geo3d_conserves_energy_but_stretches_enstrophy",
+        "kind": "Theorem",
+        "role": "Theorem geo3d_conserves_energy_but_stretches_enstrophy"
+      },
+      {
+        "name": "sum_1_to",
+        "kind": "Fixpoint",
+        "role": "Fixpoint sum_1_to"
+      },
+      {
+        "name": "sum_1_to_ext",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_ext"
+      },
+      {
+        "name": "sum_1_to_add",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_add"
+      },
+      {
+        "name": "sum_1_to_scale",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_scale"
+      },
+      {
+        "name": "sum_1_to_le",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_le"
+      },
+      {
+        "name": "sum_1_to_abs_le",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_abs_le"
+      },
+      {
+        "name": "sum_1_to_zero",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_zero"
+      },
+      {
+        "name": "sum_1_to_single",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_single"
+      },
+      {
+        "name": "sum_1_to_shift",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_shift"
+      },
+      {
+        "name": "sum_1_to_rev",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_rev"
+      },
+      {
+        "name": "sum_1_to_harmonic",
+        "kind": "Lemma",
+        "role": "Lemma sum_1_to_harmonic"
+      },
+      {
+        "name": "partial_fraction_convolution_exact",
+        "kind": "Theorem",
+        "role": "Theorem partial_fraction_convolution_exact"
+      },
+      {
+        "name": "nl_triad_sel",
+        "kind": "Definition",
+        "role": "Definition nl_triad_sel"
+      },
+      {
+        "name": "nl_triad_sel_eq_double_sum",
+        "kind": "Lemma",
+        "role": "Lemma nl_triad_sel_eq_double_sum"
+      },
+      {
+        "name": "triad_selected_le_forcing_in_region",
+        "kind": "Theorem",
+        "role": "Theorem triad_selected_le_forcing_in_region"
+      },
+      {
+        "name": "small_data_3d_triad_global_regularity",
+        "kind": "Theorem",
+        "role": "Theorem small_data_3d_triad_global_regularity"
+      },
+      {
+        "name": "B_fwd3d",
+        "kind": "Definition",
+        "role": "Definition B_fwd3d"
+      },
+      {
+        "name": "a_small_witness",
+        "kind": "Definition",
+        "role": "Definition a_small_witness"
+      },
+      {
+        "name": "fwd3d_nontrivial_trapped_trajectory",
+        "kind": "Theorem",
+        "role": "Theorem fwd3d_nontrivial_trapped_trajectory"
+      },
+      {
+        "name": "qvec",
+        "kind": "Definition",
+        "role": "Definition qvec"
+      },
+      {
+        "name": "qmat",
+        "kind": "Definition",
+        "role": "Definition qmat"
+      },
+      {
+        "name": "qdot",
+        "kind": "Definition",
+        "role": "Definition qdot"
+      },
+      {
+        "name": "qmat_vec",
+        "kind": "Definition",
+        "role": "Definition qmat_vec"
+      },
+      {
+        "name": "strictly_coercive",
+        "kind": "Definition",
+        "role": "Definition strictly_coercive"
+      },
+      {
+        "name": "unit_vec",
+        "kind": "Definition",
+        "role": "Definition unit_vec"
+      },
+      {
+        "name": "sum_ns_unit_r",
+        "kind": "Lemma",
+        "role": "Lemma sum_ns_unit_r"
+      },
+      {
+        "name": "sum_ns_unit_l",
+        "kind": "Lemma",
+        "role": "Lemma sum_ns_unit_l"
+      },
+      {
+        "name": "coercive_diag_ge_1",
+        "kind": "Lemma",
+        "role": "Lemma coercive_diag_ge_1"
+      },
+      {
+        "name": "schur_last",
+        "kind": "Definition",
+        "role": "Definition schur_last"
+      },
+      {
+        "name": "lift_last",
+        "kind": "Definition",
+        "role": "Definition lift_last"
+      },
+      {
+        "name": "schur_last_coercive",
+        "kind": "Lemma",
+        "role": "Lemma schur_last_coercive"
+      },
+      {
+        "name": "coercive_solve",
+        "kind": "Fixpoint",
+        "role": "Fixpoint coercive_solve"
+      },
+      {
+        "name": "coercive_solve_correct",
+        "kind": "Theorem",
+        "role": "Theorem coercive_solve_correct"
+      },
+      {
+        "name": "sum_ns_sq_zero",
+        "kind": "Lemma",
+        "role": "Lemma sum_ns_sq_zero"
+      },
+      {
+        "name": "coercive_solve_unique",
+        "kind": "Theorem",
+        "role": "Theorem coercive_solve_unique"
+      },
+      {
+        "name": "skew_mat",
+        "kind": "Definition",
+        "role": "Definition skew_mat"
+      },
+      {
+        "name": "skew_mat_quad_zero",
+        "kind": "Lemma",
+        "role": "Lemma skew_mat_quad_zero"
+      },
+      {
+        "name": "weighted_norm",
+        "kind": "Definition",
+        "role": "Definition weighted_norm"
+      },
+      {
+        "name": "weighted_norm_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma weighted_norm_nonneg"
+      },
+      {
+        "name": "cn_gen_matrix",
+        "kind": "Definition",
+        "role": "Definition cn_gen_matrix"
+      },
+      {
+        "name": "cn_gen_matrix_coercive",
+        "kind": "Lemma",
+        "role": "Lemma cn_gen_matrix_coercive"
+      },
+      {
+        "name": "cn_gen_mid",
+        "kind": "Definition",
+        "role": "Definition cn_gen_mid"
+      },
+      {
+        "name": "cn_gen_step",
+        "kind": "Definition",
+        "role": "Definition cn_gen_step"
+      },
+      {
+        "name": "cn_gen_traj",
+        "kind": "Fixpoint",
+        "role": "Fixpoint cn_gen_traj"
+      },
+      {
+        "name": "cn_gen_midpoint_ode_spec",
+        "kind": "Theorem",
+        "role": "Theorem cn_gen_midpoint_ode_spec"
+      },
+      {
+        "name": "cn_gen_energy_equality",
+        "kind": "Theorem",
+        "role": "Theorem cn_gen_energy_equality"
+      },
+      {
+        "name": "L_adv",
+        "kind": "Definition",
+        "role": "Definition L_adv"
+      },
+      {
+        "name": "L_adv_skew",
+        "kind": "Lemma",
+        "role": "Lemma L_adv_skew"
+      },
+      {
+        "name": "L_adv_consistency",
+        "kind": "Lemma",
+        "role": "Lemma L_adv_consistency"
+      },
+      {
+        "name": "cn_cayley_mid",
+        "kind": "Definition",
+        "role": "Definition cn_cayley_mid"
+      },
+      {
+        "name": "cn_cayley_step",
+        "kind": "Definition",
+        "role": "Definition cn_cayley_step"
+      },
+      {
+        "name": "cn_cayley_traj",
+        "kind": "Definition",
+        "role": "Definition cn_cayley_traj"
+      },
+      {
+        "name": "cn_cayley_traj_S",
+        "kind": "Lemma",
+        "role": "Lemma cn_cayley_traj_S"
+      },
+      {
+        "name": "weighted_norm_wgt_eq_enstrophy",
+        "kind": "Lemma",
+        "role": "Lemma weighted_norm_wgt_eq_enstrophy"
+      },
+      {
+        "name": "cn_cayley_energy_equality",
+        "kind": "Theorem",
+        "role": "Theorem cn_cayley_energy_equality"
+      },
+      {
+        "name": "cn_cayley_unconditional_apriori",
+        "kind": "Theorem",
+        "role": "Theorem cn_cayley_unconditional_apriori"
+      },
+      {
+        "name": "cn_cayley_beats_euler_instability",
+        "kind": "Theorem",
+        "role": "Theorem cn_cayley_beats_euler_instability"
+      },
+      {
+        "name": "cn_cayley_telescope",
+        "kind": "Lemma",
+        "role": "Lemma cn_cayley_telescope"
+      },
+      {
+        "name": "cn_cayley_integrated_enstrophy_and_markov",
+        "kind": "Theorem",
+        "role": "Theorem cn_cayley_integrated_enstrophy_and_markov"
+      },
+      {
+        "name": "L_vort2d",
+        "kind": "Definition",
+        "role": "Definition L_vort2d"
+      },
+      {
+        "name": "L_vort2d_skew",
+        "kind": "Lemma",
+        "role": "Lemma L_vort2d_skew"
+      },
+      {
+        "name": "L_vort2d_consistency",
+        "kind": "Lemma",
+        "role": "Lemma L_vort2d_consistency"
+      },
+      {
+        "name": "cn_vort2d_mid",
+        "kind": "Definition",
+        "role": "Definition cn_vort2d_mid"
+      },
+      {
+        "name": "cn_vort2d_step",
+        "kind": "Definition",
+        "role": "Definition cn_vort2d_step"
+      },
+      {
+        "name": "cn_vort2d_traj",
+        "kind": "Definition",
+        "role": "Definition cn_vort2d_traj"
+      },
+      {
+        "name": "cn_vort2d_traj_S",
+        "kind": "Lemma",
+        "role": "Lemma cn_vort2d_traj_S"
+      },
+      {
+        "name": "cn_vort2d_unconditional_enstrophy",
+        "kind": "Theorem",
+        "role": "Theorem cn_vort2d_unconditional_enstrophy"
+      },
+      {
+        "name": "geometric_galerkin_cayley_ns_synthesis",
+        "kind": "Theorem",
+        "role": "Theorem geometric_galerkin_cayley_ns_synthesis"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "incomp3_two_orthogonal_polarizations",
+        "analysis": "В паре с leray2_properties, leray3_properties и incomp2_iff_streamfunction устанавливает над Q точную размерностную развилку несжимаемости: 1 скалярная степень свободы (функция тока) на волновой вектор в 2D против 2 взаимно ортогональных рациональных поляризаций pol3_e1, pol3_e2 в 3D.",
+        "tags": [
+          "leray-projector",
+          "helmholtz-decomposition",
+          "polarizations",
+          "navier-stokes",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "b2d_stretch_vanishes_general",
+        "analysis": "Геометрически выводит тождественное равенство нулю производства энстрофии при произвольном числе мод K и любом списке волновых векторов в Z^2 \\ {0} (в паре с bvort2d_enstrophy_and_energy_conserving, мостом pyth5_2d_traj_regular и 3D-контрастом geo3d_conserves_energy_but_stretches_enstrophy).",
+        "tags": [
+          "2d-navier-stokes",
+          "kraichnan-triads",
+          "enstrophy",
+          "vortex-stretching",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "small_data_3d_triad_global_regularity",
+        "analysis": "Через точное тождество простых дробей partial_fraction_convolution_exact доказывает triad_selected_le_forcing_in_region при отборе прямых триад l + m = k и замыкает глобальную инвариантность 3D-области малых данных |a_k| <= nu/(C_B k) без внешних гипотез на нелинейный член.",
+        "tags": [
+          "3d-small-data",
+          "triad-selection",
+          "invariant-region",
+          "harmonic-numbers",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "coercive_solve_correct",
+        "analysis": "Доказывает через сохранение строгой коэрцитивности дополнением Шура (schur_last_coercive) точность и единственность (coercive_solve_unique) всюду определённого беспивотного рационального решателя K x K линейных систем.",
+        "tags": [
+          "schur-complement",
+          "coercive-matrices",
+          "linear-solver",
+          "constructive-Q",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "cn_cayley_energy_equality",
+        "analysis": "Доказывает точное дискретное равенство энергии Лере–Хопфа E(a^{n+1}) + 2 nu dt Omega(mid) == E(a^n) для всех dt >= 0 и всех K без дефекта явного Эйлера (cn_cayley_beats_euler_instability), выводя равномерную меру Маркова cn_cayley_integrated_enstrophy_and_markov и 2D-вихревой баланс cn_vort2d_unconditional_enstrophy.",
+        "tags": [
+          "crank-nicolson",
+          "cayley-transform",
+          "leray-hopf-energy",
+          "markov-inequality",
+          "0-axioms"
+        ]
+      }
+    ],
+    "classical_counterpart": "Leray (1934) Helmholtz projection and Galerkin energy inequality, Kraichnan (1967) 2D energy-enstrophy dual cascade invariants, Ladyzhenskaya (1959) 2D global regularity, Fujita-Kato (1964) 3D small-data regularity, and semi-implicit Crank-Nicolson-Leray energy-conserving schemes. Classical ZFC uses Sobolev completions, Brouwer fixed-point / Aubin-Lions compactness (losing energy equality to an inequality in 3D); HERE proved constructively over Q for all finite K and dt >= 0 with 0 axioms.",
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Бескорневая рациональная геометризация 2D/3D проекторов Лере, вывод stretch_2D == 0 при любом K, замыкание триадного отбора l+m=k в 3D-ловушке малых данных и беспивотный коэрцитивный интегратор Кранка–Николсона–Кэли с точным равенством энергии при всех dt >= 0 за 0 аксиом.",
+      "caveat": "Открытая проблема тысячелетия (безусловная 3D-регулярность при больших начальных данных и полных обратных триадах), континуальный предел K -> infty, dt -> 0 в пространствах Соболева и пустота сингулярного множества строго и явно отделены от доказанного конечного ядра. [Сверка 04.12.2026: в утверждении small_data_3d_triad_global_regularity размерности нет (скалярные амплитуды, номер моды из nat, прямые триады); имя и слова «3D», «global regularity» обещают больше утверждения.]"
+    },
+    "tags": [
+      "navier-stokes",
+      "leray-projector",
+      "kraichnan-triads",
+      "enstrophy",
+      "small-data-trap",
+      "schur-complement",
+      "cayley-integrator",
+      "P4",
+      "0-axioms"
+    ],
+    "num": 1927,
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  }
 ]

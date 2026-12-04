@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**306 files / 2377 Qed.** Score distribution: s5=0 / s4=22 / s3=102 / s2=151 / s1=31 / s0=0
+**310 files / 2516 Qed.** Score distribution: s5=0 / s4=25 / s3=103 / s2=151 / s1=31 / s0=0
 
 ---
 
@@ -9332,4 +9332,289 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 4 (synthesis+observation).** Над разрешимым/ℕ-измеримым порядком и теорема wqo, и её минимально-плохой МЕТОД (Нэш–Уильямс) суть 0-аксиомные терминирующие процессы наименьшего-преемника (без Dependent Choice); полный Крускал точно локализован как consistency-strength горизонт-подъём, а не стена.
 > _Caveat:_ Все кирпичи классичны (wqo, фундированность ℕ, pullback-факт, наименьший-преемник = Бишоп; минимально-плохая последовательность = Нэш–Уильямс). Ново лишь process-упаковка + локализация горизонта. ПОДчасть мала: closure требует МОНОТОННОЙ ℕ-меры, отражающей порядок (incl. лишь depth-1 деревья), общий Higman/Kruskal НЕ формализован. Header заявляет 5 Qed — фактически 4.
+
+---
+
+## #1913 - `src/foundation/RoleLimitSpecies.v` - score 4 (synthesis+observation)
+
+**Два вида роль-предела: H1 стратифицирован на ограниченный (Вид I) vs неограниченный (Вид II), дихотомия = L3**
+
+- **Topic.** Размер-последовательность N:nat->Q (норма на конечной ступени). RegularLimit = sup ограничен (Вид I), SingularLimit = неограничен (Вид II). Дайл = отношение роста: c<1->I, r>1->II, r=1 критично (оба вида). NS-энстрофия = r=1 член.
+- **Role.** Капстоун нити NS/zeta-стен. Переиспользует is_cauchy (CauchyReal) и iterate_is_cauchy/is_contraction (FixedPoint) как Вид-I сертификат без дублирования. Импортируется navier_stokes/GalerkinFiniteRegularity.v (#1914).
+- **Counts.** Qed 39 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.QArith/Qabs/Lia/ZArith/Arith; Lqa; ToS.ToS_Axioms (classic=L3); ToS.CauchyReal (is_cauchy); ToS.FixedPoint (is_contraction,iterate,iterate_is_cauchy)
+- **E/R/R.** _Elements:_ Конечные ступени N n — актуальные рациональные нормы (энстрофия Omega_K, частичная сумма, модуль итерата); хвост (моды >K) — ещё не актуальная часть. _Roles:_ RegularLimit/SingularLimit — два слоя границы финитизации H1; дайл (отношение роста) делает членство разрешимым-в-принципе; Вид II — честный контейнер открытого аналитического слоя. _Rules:_ Исчерпываемость species_dichotomy = L3 (исключённое третье на ограниченности, через classic; De Morgan-проталкивание не-через-forall). Сертификаты: c<1 (decay_regular), r>1 (growth_singular); r=1 — дайл молчит, решает тонкая структура. _P4:_ Конечные ступени ограничены (вынуждено); равномерная-над-ступенями граница = роль-предел = потенциальна. NS = r=1 критич. член, классифицирован L3, какой вид — Millennium-зазор.
+- **Classical counterpart.** Bolzano-Weierstrass / Banach (contraction r<1) / convergence-vs-boundedness (pointwise vs uniform); harmonic series divergence (2^m doubling); Basel sum<2 (telescope); bounded-vs-unbounded = excluded middle. Ново: только E/R/R-стратификация границы финитизации H1 на два вида с явным дайлом, и наблюдение что флагман 'процесс, а не стена' покрывает лишь Вид I.
+- **Tags.** role-limit, H1, finitization-boundary, P4, L3, navier-stokes, cauchy, banach, harmonic, basel, no-overclaim
+
+**Lemmas (27):**
+
+| name | kind | role |
+|---|---|---|
+| `RegularLimit` | Definition | Вид I: размер-посл. ограничена (exists M, forall n, N n <= M) |
+| `SingularLimit` | Definition | Вид II: неограничена (forall M, exists n, M < N n) |
+| `regular_not_singular` | Lemma | взаимоисключение видов (конструктивно) |
+| `not_regular_singular` | Lemma | не-Вид-I -> Вид II (через classic) |
+| `species_dichotomy` | Theorem | исчерпываемость двух видов = L3 |
+| `decays_geometrically` | Definition | субкритический дайл c<1 |
+| `decay_regular` | Lemma | c<1 -> Вид I |
+| `qmax/maxabs/maxabs_ge` | Definition/Fixpoint/Lemma | конечный max-помощник для моста Cauchy |
+| `cauchy_regular` | Lemma | МОСТ: is_cauchy (CauchyReal) -> RegularLimit |
+| `contraction_regular` | Theorem | сжатие -> Вид I, через iterate_is_cauchy (Банах проекта) |
+| `Q_unbounded_nat` | Lemma | nat неограничен в Q (Архимед) |
+| `halfpow_regular` | Lemma | свидетель (1/2)^n: субкр. Вид I |
+| `cap_regular` | Lemma | свидетель 2-1/(n+1): маргин. r=1 Вид I |
+| `lin_singular` | Lemma | свидетель n: маргин. r=1 Вид II |
+| `grows_geometrically` | Definition | суперкритический дайл r>1 |
+| `grow_additive/grow_ge_init/grow_pos` | Lemma | аддитивная нижняя граница r^n роста |
+| `growth_singular` | Lemma | r>1 -> Вид II |
+| `pow2_singular` | Lemma | свидетель 2^n: суперкр. Вид II |
+| `Qinv_antitone` | Lemma | инверсия антитонна на положительных (общий помощник) |
+| `basel_bound` | Lemma | Sum 1/n^2 <= 2-1/n (телескоп) |
+| `basel_regular` | Lemma | свидетель Sum 1/n^2: канонический сходящийся Вид I |
+| `harmonic_block` | Lemma | блок (p,p+k] добавляет >= k/(p+k) |
+| `harmonic_double` | Lemma | H(2^m) >= 1+m/2 (удвоение) |
+| `harmonic_singular` | Lemma | свидетель Sum 1/n: канонический расходящийся Вид II |
+| `ns_regular/ns_is_classified` | Definition/Theorem | NS-регулярность = RegularLimit Omega; классифицирована L3 |
+| `canonical_witnesses` | Theorem | Sum 1/n^2 (Вид I) /\ Sum 1/n (Вид II) — классическая пара через порог p=1 |
+| `role_limit_species_capstone` | Theorem | капстоун: дихотомия + взаимоискл + оба сертификата + мост + оба вида на r=1 |
+
+**Key lemmas (deep):**
+
+- **`species_dichotomy`** - Исчерпываемость {Вид I, Вид II} — инстанс L3 (P\/~P на ограниченности). Проталкивание ~ через forall требует classic. Локализует ровно ту аксиому, на которой держится 'у Millennium есть определённый ответ': это L3, ядровая аксиома проекта, а не новая. _(L3, dichotomy, excluded-middle)_
+- **`cauchy_regular`** - Мост без дублирования: is_cauchy (CauchyReal) -> RegularLimit(\|a\|). RegularLimit(ограничена) СЛАБЕЕ Cauchy — и это правильная грань для 'нет взрыва'. contraction_regular факторизует через iterate_is_cauchy (теорема Банаха проекта, переиспользована дословно). Сильнейший Вид-I сертификат = Банах. _(interlock, banach, cauchy, no-duplication)_
+- **`canonical_witnesses`** - Sum 1/n^2 сходится (Вид I, <2 телескопом) vs Sum 1/n расходится (Вид II, 2^m-удвоение H(2^m)>=1+m/2), ОБА на r=1 — грубый дайл молчит, решает показатель. Скалярная тень NS-зазора энергия Sum a^2 (огр.) vs энстрофия Sum k^2 a^2 (открыта). _(harmonic, basel, critical, r=1, ns-shadow)_
+
+**Uniqueness - score 4 (synthesis+observation).** Стратификация границы финитизации H1 на Вид I (ограничен, растворяется процессом) vs Вид II (неограничен, открытый аналитический слой) через дайл-сжатие; NS на открытом конце Вида II; полный спектр свидетелей на всех режимах дайла (суб/супер/маргин); переиспользование Банаха проекта как Вид-I сертификата.
+> _Caveat:_ Все ОТДЕЛЬНЫЕ факты КЛАССИЧЕСКИЕ (суперкритичность 3D NS, расходимость Sum 1/n, Банах нужен r<1, сходимость/ограниченность vs поточечно/равномерно). Вклад — только E/R/R-каркас, стратификация и честное ОГРАНИЧЕНИЕ флагмана 'процесс, а не стена' (покрывает лишь Вид I). Регулярность NS не сдвинута. 0 аксиом сверх classic=L3.
+
+---
+
+## #1915 - `src/foundation/LiouvilleTranscendence.v` - score 4 (synthesis+observation)
+
+**Liouville Diophantine barrier, Newton=Pell doubling, and 0-axiom transcendence of Liouville process**
+
+- **Topic.** Polynomial Bezout identity for homogeneous evaluation phom, explicit Liouville rational-approximation barrier for irrational algebraic processes, algebraic identity between Newton sqrt steps and dyadic Pell doubling, and full 0-axiom transcendence of the Liouville factorial series over Z[x].
+- **Role.** Flagship bridge between Part III.4 (Pell/Newton over Q) and Part XI.2/XI.6 (algebraic degree barrier vs transcendental role-limits). Builds on H1AlgebraicElement.v and LiouvilleBeyondAlgebraic.v.
+- **Counts.** Qed 51 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa List; ToS: CauchyReal foundation.H1AlgebraicElement foundation.LiouvilleBeyondAlgebraic
+- **E/R/R.** _Elements:_ целочисленные многочлены list Z, рациональные приближения p/q, частичные суммы Лиувилля lsum n и диадические пары Пелля (x_k, y_k). _Roles:_ алгебраический корень степени d как role-limit со степенным барьером 1/q^d; ряд Лиувилля как трансцендентный role-limit за пределами всех степеней. _Rules:_ тождество Безу q^d P(x) = (qx-p)Q(x) + phom(P,p,q); оценка \|phom\| >= 1 вне рациональных корней; удвоение нормы Пелля x_k^2 - D y_k^2 = 1. _P4:_ вся трансцендентность выражена как невозможность зануления P(lsum n) -> 0 на конечных рациональных стадиях без привлечения завершённого поля R или несчётности.
+- **Classical counterpart.** Liouville theorem (1844) on Diophantine approximation of algebraic numbers and transcendence of Liouville constant; Newton-Raphson / Pell doubling equivalence. Classical ZFC textbooks often prove existence of transcendentals non-constructively via Cantor uncountability of R; HERE concrete transcendence of the entire ~~-class of sum 2^(-k!) is proved constructively over Q with 0 axioms.
+- **Tags.** transcendence, liouville, pell, newton, diophantine, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (67):**
+
+| name | kind | role |
+|---|---|---|
+| `qmult_le_compat_l` | Lemma | Lemma qmult_le_compat_l |
+| `qabs_inject_Z_nonzero` | Lemma | Lemma qabs_inject_Z_nonzero |
+| `inject_Z_pos` | Lemma | Lemma inject_Z_pos |
+| `inject_Z_le_iff` | Lemma | Lemma inject_Z_le_iff |
+| `inject_Z_lt_iff` | Lemma | Lemma inject_Z_lt_iff |
+| `zpow_pos` | Lemma | Lemma zpow_pos |
+| `zpow_mul` | Lemma | Lemma zpow_mul |
+| `zpow_mono_exp` | Lemma | Lemma zpow_mono_exp |
+| `zpow_eq_z_pow` | Lemma | Lemma zpow_eq_z_pow |
+| `pevalQ` | Fixpoint | Fixpoint pevalQ |
+| `pevalQ_proper` | Lemma | Lemma pevalQ_proper |
+| `qpow_nat` | Fixpoint | Fixpoint qpow_nat |
+| `qpow_nat_inject_Z` | Lemma | Lemma qpow_nat_inject_Z |
+| `paddZ` | Fixpoint | Fixpoint paddZ |
+| `pscaleZ` | Definition | Definition pscaleZ |
+| `pevalQ_paddZ` | Lemma | Lemma pevalQ_paddZ |
+| `pevalQ_pscaleZ` | Lemma | Lemma pevalQ_pscaleZ |
+| `pdiv_lin` | Fixpoint | Fixpoint pdiv_lin |
+| `length_paddZ_ge` | Lemma | Lemma length_paddZ_ge |
+| `length_pscaleZ` | Lemma | Lemma length_pscaleZ |
+| `length_pdiv_lin` | Lemma | Lemma length_pdiv_lin |
+| `bezout_phom_identity` | Theorem | ★ однородное тождество Безу q^d P(x) = (qx-p)Q(x) + phom(P,p,q) |
+| `phom_clears_pevalQ` | Corollary | Corollary phom_clears_pevalQ |
+| `nonroot_pevalQ_lower_bound` | Lemma | Lemma nonroot_pevalQ_lower_bound |
+| `pbound` | Fixpoint | Fixpoint pbound |
+| `pbound_nonneg` | Lemma | Lemma pbound_nonneg |
+| `pevalQ_bound` | Lemma | Lemma pevalQ_bound |
+| `plip` | Fixpoint | Fixpoint plip |
+| `plip_nonneg` | Lemma | Lemma plip_nonneg |
+| `pevalQ_lipschitz` | Lemma | Lemma pevalQ_lipschitz |
+| `phom_scale` | Lemma | Lemma phom_scale |
+| `no_alg_element_phom_nonzero` | Lemma | Lemma no_alg_element_phom_nonzero |
+| `is_alg_root_process` | Definition | Definition is_alg_root_process |
+| `process_liouville_barrier` | Theorem | ★ процессный диофантов барьер Лиувилля \|R_k - p/q\| >= 1/(2(M+1)q^d) |
+| `pell_double_pair` | Definition | Definition pell_double_pair |
+| `pell_dyadic` | Fixpoint | Fixpoint pell_dyadic |
+| `newton_step_D` | Definition | Definition newton_step_D |
+| `newton_iter_D` | Fixpoint | Fixpoint newton_iter_D |
+| `newton_step_eq_pell_double` | Theorem | совпадение шага Ньютона с формулой удвоения Пелля |
+| `pell_dyadic_pos` | Lemma | Lemma pell_dyadic_pos |
+| `newton_iter_eq_pell_dyadic` | Theorem | ★ k итераций Ньютона = 2^k-я диадическая степень Пелля |
+| `pell_double_norm_sq` | Lemma | Lemma pell_double_norm_sq |
+| `pell_dyadic_unit` | Lemma | Lemma pell_dyadic_unit |
+| `pow2_nat` | Fixpoint | Fixpoint pow2_nat |
+| `pell_dyadic_den_doubly_exp` | Lemma | Lemma pell_dyadic_den_doubly_exp |
+| `newton_sqrt2_doubly_exponential` | Theorem | ★ двукратно-экспоненциальная сходимость Ньютона к sqrt(2) (насыщение d=2) |
+| `lnum` | Fixpoint | Fixpoint lnum |
+| `lsum_as_fraction` | Lemma | Lemma lsum_as_fraction |
+| `lsum_envelope_dec` | Lemma | Lemma lsum_envelope_dec |
+| `lsum_envelope_le_start` | Lemma | Lemma lsum_envelope_le_start |
+| `lsum_mono` | Lemma | Lemma lsum_mono |
+| `lsum_tail_bound` | Theorem | Theorem lsum_tail_bound |
+| `lsum_abs_le_2` | Lemma | Lemma lsum_abs_le_2 |
+| `qden_gt_nat` | Lemma | Lemma qden_gt_nat |
+| `qden_archimedean` | Lemma | Lemma qden_archimedean |
+| `lsum_is_Cauchy` | Theorem | фундаментальность ряда Лиувилля в CauchySeq |
+| `ptrim` | Fixpoint | Fixpoint ptrim |
+| `pevalQ_ptrim` | Lemma | Lemma pevalQ_ptrim |
+| `length_ptrim_le` | Lemma | Lemma length_ptrim_le |
+| `ptrim_nonempty_iff` | Lemma | Lemma ptrim_nonempty_iff |
+| `ptrim_last_nonzero` | Lemma | Lemma ptrim_last_nonzero |
+| `paddZ_snoc_longer` | Lemma | Lemma paddZ_snoc_longer |
+| `pdiv_lin_preserves_nontrivial` | Lemma | Lemma pdiv_lin_preserves_nontrivial |
+| `no_nonzero_poly_vanishes_on_lsum` | Theorem | ★ ни один ненулевой P in Z[x] не стремится к 0 вдоль lsum |
+| `is_algebraic_process` | Definition | Definition is_algebraic_process |
+| `liouville_class_transcendental` | Theorem | ★ трансцендентность всего ~~-класса процесса Лиувилля (0 аксиом) |
+| `liouville_process_is_transcendental` | Corollary | ★ процесс Лиувилля не является алгебраическим ни для какого нетривиального P in Z[x] |
+
+**Key lemmas (deep):**
+
+- **`process_liouville_barrier`** - Конструктивное ядро теоремы Лиувилля без теоремы Лагранжа о среднем на R: из целочисленности ненулевого phom(P,p,q) напрямую получается нижняя граница \|R_k - p/q\| >= 1/(2(M+1)q^d) на конечных стадиях процесса. _(liouville, diophantine, algebraic-barrier, 0-axioms)_
+- **`newton_iter_eq_pell_dyadic`** - Соединяет аналитический итератор Ньютона с арифметической группой единиц Пелля: r_k = x_{2^k}/y_{2^k}, где x^2 - D y^2 = 1, откуда для D=2 остаток 1/y_k^2 <= 1/4^(2^k) насыщает показатель Лиувилля d=2. _(newton, pell, quadratic-convergence)_
+- **`liouville_class_transcendental`** - Первая в корпусе полная безаксиомная теорема о трансцендентности над Z[x], инвариантная относительно эквивалентности процессов Коши ~~. _(transcendence, liouville, flagship, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Единая 0-аксиомная шкала над Q от удвоения Пелля=Ньютона (насыщение d=2) через барьер Лиувилля 1/q^d до полной трансцендентности класса Лиувилля без поля R и без несчётности Кантора.
+> _Caveat:_ Сама теорема Лиувилля (1844) и связь Ньютона с уравнением Пелля классические; вклад — безаксиомная процессная формализация над Q и инвариантность по классу ~~.
+
+---
+
+## #1919 - `src/foundation/CausalHistoryP4.v` - score 3 (new-framing)
+
+**Derivation of P4 stage-boundedness from L1 identity and L5 causal order (closes F-18)**
+
+- **Topic.** Locally finite causal act systems governed by injective L1 act identifiers and strict L5 causal level progression with finite simultaneous slices; proof of well-foundedness, finite stage cardinality, P4_stage_bounded as a theorem, prohibition of completed infinity at any stage, and realization of potential infinity by the canonical distinction clock.
+- **Role.** Closes named open problem F-18 of Part IV (Chapters IV.1 & IV.6) by turning P4 from an external postulate into a consequence of L1 + L5.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Lia PeanoNat Wf_nat; ToS: foundation.P4CompletedInfinity
+- **E/R/R.** _Elements:_ акты различения Act с инъективными метками act_id (L1) и конечными срезами одновременности slice n. _Roles:_ причинная стадия n как горизонт актуализации; канонические тактовые часы как носитель потенциальной бесконечности. _Rules:_ строгий рост уровня вдоль причинной зависимости (L5) => фундированность и конечность накопленной истории stage_acts n. _P4:_ сам принцип P4 выведен как теорема L1_and_L5_imply_P4: на любой стадии n все актуализированные идентификаторы ограничены числом M, тогда как часы растут неограниченно.
+- **Classical counterpart.** ZFC postulates the Axiom of Infinity (completed infinite omega as a single set). Causal set theory (Bombelli-Lee-Meyer-Sorkin) postulates local finiteness on posets; HERE finite stage-boundedness P4_stage_bounded is derived directly from L1 injectivity + L5 sequential level slices (0 axioms).
+- **Tags.** foundation, P4, L1, L5, causal-history, F-18, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 4 synthesis+observation.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `CausalActSystem` | Record | запись локально конечной причинной системы актов с законами L1 и L5 |
+| `act_actual_at` | Definition | Definition act_actual_at |
+| `id_actual_at` | Definition | Definition id_actual_at |
+| `L5_causal_well_founded` | Theorem | фундированность причинного порядка из строгого возрастания уровня L5 |
+| `stage_acts` | Fixpoint | Fixpoint stage_acts |
+| `L5_stage_slice_finite` | Lemma | Lemma L5_stage_slice_finite |
+| `in_remove_other` | Lemma | Lemma in_remove_other |
+| `length_remove_in` | Lemma | Lemma length_remove_in |
+| `L1_act_eq_dec` | Definition | Definition L1_act_eq_dec |
+| `L1_L5_finite_act_cardinality` | Theorem | конечная мощность и отсутствие дубликатов всех актов до стадии n |
+| `nat_list_max` | Fixpoint | Fixpoint nat_list_max |
+| `in_le_nat_list_max` | Lemma | Lemma in_le_nat_list_max |
+| `L1_and_L5_imply_P4` | Theorem | ★ закрытие F-18: строгий вывод P4CompletedInfinity.P4_stage_bounded из L1 и L5 (0 аксиом) |
+| `bridge_at_stage` | Definition | Definition bridge_at_stage |
+| `L1_L5_prohibit_completed_infinity_at_any_stage` | Theorem | невозможность актуализировать бесконечное множество на любой конечной стадии |
+| `L1_L5_prohibit_completed_infinity` | Corollary | Corollary L1_L5_prohibit_completed_infinity |
+| `canonical_distinction_clock` | Definition | Definition canonical_distinction_clock |
+| `canonical_clock_realizes_P4_and_potential_infinity` | Theorem | непротиворечивость модели: тактовые часы реализуют P4 и потенциальную бесконечность одновременно |
+
+**Key lemmas (deep):**
+
+- **`L1_and_L5_imply_P4`** - Решает открытую задачу F-18 книги: сопоставляя каждой стадии конечный список stage_acts C n и беря максимум инъективных идентификаторов act_id, выводит в точности предикат P4_stage_bounded из P4CompletedInfinity.v. _(P4, L1, L5, open-problem-F18, 0-axioms)_
+- **`canonical_clock_realizes_P4_and_potential_infinity`** - Предъявляет явный населённый экземпляр CausalActSystem (канонические часы различий), доказывая непустоту условий теоремы и совместность P4 с неограниченным ростом стадий. _(consistency, potential-infinity, clock)_
+
+**Uniqueness - score 3 (new-framing).** Формальное закрытие открытой задачи F-18: принцип конечной актуальности P4 выведен как 0-аксиомная теорема из инъективности L1 и пошаговой локальной конечности L5.
+> _Caveat:_ Локальная конечность каждого такта заложена в спецификацию L5-среза CausalActSystem (иначе при бесконечном ветвлении за один такт возможна завершённая бесконечность на шаге 1 — это честно оговорено в шапке и прозе). [Сверка 04.12.2026: оценка Carbon 4 снижена до 3 до слова автора: L1_and_L5_imply_P4 — условная теорема; конечность числа актов на уровне (L5_level_listing, L5_level_exhausts) и уровень из nat стоят полями записи CausalActSystem, то есть посылкой; слова «закрытие F-18» — решение автора.]
+
+---
+
+## #1922 - `src/foundation/CantorNormalForm.v` - score 4 (synthesis+observation)
+
+**Cantor Normal Form below epsilon_0, Gentzen well-foundedness, Hydra, and Goodstein theorem (0 axioms)**
+
+- **Topic.** Canonical Cantor Normal Form trees CTree (omega^e*(c+1)+r), decidable trichotomy, Gentzen structural well-foundedness wf_lt_cnf, embedding into Ordinal.v/OrdinalOrders.v and epsilon_0 tower bound, Kirby-Paris Hydra termination, computable hereditary base-B encoding/reflection, and Goodstein theorem.
+- **Role.** Flagship ordinal-process capstone for Part X.5 and X.6: demonstrates that classic PA-independent theorems up to epsilon_0 hold constructively in ToS for 0 axioms without ZFC transfinite sets.
+- **Counts.** Qed 39 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Lia PeanoNat Compare_dec Wf_nat List Wellfounded; ToS: foundation.Ordinal foundation.OrdinalOrders
+- **E/R/R.** _Elements:_ конечные синтаксические деревья Кантора CTree (CZero \| CNode e c r) и натуральные члены последовательности Гудстейна goodstein_seq b0 n0 step. _Roles:_ дерево наследственной записи to_hbase (b0+step) n как убывающий ординальный ранг процесса ниже epsilon_0. _Rules:_ строгое убывание показателей head_exp_lt в CNF; монотонность вычисления eval_hbase_mono; спуск ранга goodstein_step_cnf_decreases при подстановке B -> B+1 и вычитании 1. _P4:_ трансфинитный ординал < epsilon_0 реализован не как актуально бесконечное множество фон Неймана, а как конечное дерево с фундированным правилом сравнения lt_cnf (0 аксиом).
+- **Classical counterpart.** Gentzen epsilon_0 transfinite induction (1936), Goodstein theorem (1944), and Kirby-Paris Hydra/PA-independence (1982). ZFC presentations routinely cast Goodstein theorem as requiring completed infinite ordinals beyond finite mathematics; HERE proved 100% constructively on finite syntax trees CTree with 0 axioms.
+- **Tags.** ordinals, cantor-normal-form, epsilon-0, goodstein, hydra, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (59):**
+
+| name | kind | role |
+|---|---|---|
+| `CTree` | Inductive | Inductive CTree |
+| `ctree_eq_dec` | Lemma | Lemma ctree_eq_dec |
+| `ctree_lt` | Inductive | Inductive ctree_lt |
+| `ctree_le` | Definition | Definition ctree_le |
+| `ctree_lt_irrefl` | Lemma | Lemma ctree_lt_irrefl |
+| `ctree_lt_trans` | Lemma | Lemma ctree_lt_trans |
+| `ctree_lt_trichotomy` | Lemma | вычислимая линейная трихотомия строгого порядка на деревьях Кантора |
+| `head_exp_lt` | Definition | Definition head_exp_lt |
+| `is_cnf` | Fixpoint | Fixpoint is_cnf |
+| `all_exps_lt` | Fixpoint | Fixpoint all_exps_lt |
+| `head_lt_implies_all_exps_lt` | Lemma | Lemma head_lt_implies_all_exps_lt |
+| `all_exps_lt_trans` | Lemma | Lemma all_exps_lt_trans |
+| `lt_cnf` | Definition | Definition lt_cnf |
+| `acc_lt_cnf_zero` | Lemma | Lemma acc_lt_cnf_zero |
+| `acc_all_exps_lt` | Lemma | Lemma acc_all_exps_lt |
+| `acc_cnode` | Lemma | Lemma acc_cnode |
+| `acc_lt_cnf_all_cnf` | Lemma | Lemma acc_lt_cnf_all_cnf |
+| `wf_lt_cnf` | Theorem | ★ теорема Генцена: конструктивная фундированность нормальных форм Кантора ниже epsilon_0 (0 аксиом) |
+| `ctree_to_ord` | Fixpoint | Fixpoint ctree_to_ord |
+| `nat_to_ctree` | Definition | Definition nat_to_ctree |
+| `nat_to_ctree_is_cnf` | Lemma | Lemma nat_to_ctree_is_cnf |
+| `ctree_to_ord_nat` | Lemma | Lemma ctree_to_ord_nat |
+| `ctree_nat_lt_epsilon_0` | Corollary | Corollary ctree_nat_lt_epsilon_0 |
+| `ctree_tower` | Fixpoint | Fixpoint ctree_tower |
+| `ctree_exp_depth` | Fixpoint | Fixpoint ctree_exp_depth |
+| `ctree_tower_is_cnf` | Lemma | Lemma ctree_tower_is_cnf |
+| `ctree_tower_strict_mono` | Lemma | Lemma ctree_tower_strict_mono |
+| `ctree_tower_mono_le` | Lemma | Lemma ctree_tower_mono_le |
+| `ctree_bounded_by_epsilon_0_tower` | Theorem | всякое дерево CTree строго мажорируется конечным этажом башни omega_tower для epsilon_0 |
+| `hydra_battle_terminates` | Theorem | ★ теорема Кирби-Париса: любая CNF-убывающая битва с гидрой завершается за конечное число шагов |
+| `eval_hbase` | Fixpoint | Fixpoint eval_hbase |
+| `valid_hbase` | Fixpoint | Fixpoint valid_hbase |
+| `valid_hbase_is_cnf` | Lemma | Lemma valid_hbase_is_cnf |
+| `valid_hbase_bump` | Lemma | Lemma valid_hbase_bump |
+| `pow_pos_ge2` | Lemma | Lemma pow_pos_ge2 |
+| `pow_strict_mono_ge2` | Lemma | Lemma pow_strict_mono_ge2 |
+| `pow_mono_le_ge2` | Lemma | Lemma pow_mono_le_ge2 |
+| `ctree_size` | Fixpoint | Fixpoint ctree_size |
+| `eval_lt_pow_from_mono` | Lemma | Lemma eval_lt_pow_from_mono |
+| `eval_hbase_mono` | Theorem | ★ строгая монотонность вычисления в наследственном основании B >= 2 относительно ctree_lt |
+| `eval_hbase_lt_reflect` | Corollary | Corollary eval_hbase_lt_reflect |
+| `valid_hbase_unique` | Corollary | единственность наследственного представления числа по основанию B >= 2 |
+| `k_lt_pow_ge2` | Lemma | Lemma k_lt_pow_ge2 |
+| `max_pow_up` | Fixpoint | Fixpoint max_pow_up |
+| `max_pow_exp` | Definition | Definition max_pow_exp |
+| `max_pow_up_spec` | Lemma | Lemma max_pow_up_spec |
+| `max_pow_exp_spec` | Lemma | Lemma max_pow_exp_spec |
+| `to_hbase_fuel` | Fixpoint | Fixpoint to_hbase_fuel |
+| `to_hbase` | Definition | Definition to_hbase |
+| `to_hbase_fuel_spec` | Lemma | Lemma to_hbase_fuel_spec |
+| `to_hbase_spec` | Theorem | корректность вычислимого кодировщика натуральных чисел в наследственное основание B >= 2 |
+| `to_hbase_zero_iff` | Lemma | Lemma to_hbase_zero_iff |
+| `goodstein_step` | Definition | Definition goodstein_step |
+| `goodstein_seq` | Fixpoint | Fixpoint goodstein_seq |
+| `goodstein_4_step_0` | Example | Example goodstein_4_step_0 |
+| `goodstein_4_step_1` | Example | Example goodstein_4_step_1 |
+| `goodstein_4_step_2` | Example | машинная проверка начального взрывного роста G(4): 4 -> 26 -> 41 |
+| `goodstein_step_cnf_decreases` | Lemma | каждый ненулевой шаг Гудстейна строго уменьшает CNF-дерево в lt_cnf |
+| `goodstein_sequence_terminates` | Theorem | ★ теорема Гудстейна (0 аксиом): для всех b0 >= 2 и n0 последовательность Гудстейна достигает 0 за конечное число шагов! |
+
+**Key lemmas (deep):**
+
+- **`wf_lt_cnf`** - Доказывает фундированность ординалов < epsilon_0 без трансфинитных множеств ZFC и без аксиом: тройной вложенной структурной индукцией по (Acc e, lt_wf c, Acc r) с 8-строчной леммой acc_all_exps_lt. _(gentzen, epsilon-0, well-founded, 0-axioms)_
+- **`eval_hbase_mono`** - Ключевой арифметический мост между ординальным порядком ctree_lt и числовым значением при подстановке любого основания B >= 2 вместо omega; через трихотомию сразу даёт обратное отражение порядка eval_hbase_lt_reflect и единственность записи. _(hereditary-base, order-reflection, uniqueness)_
+- **`goodstein_sequence_terminates`** - Полная числовая теорема Гудстейна за 0 аксиом: несмотря на неэлементарный рост (проверенный vm_compute на 4 -> 26 -> 41), наследственное дерево to_hbase (b0+step) строго убывает в фундированном порядке lt_cnf. _(goodstein, PA-independence, flagship, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Полная конструктивная формализация нормальной формы Кантора до epsilon_0, битвы с гидрой и числовой теоремы Гудстейна за 0 аксиом со стыковкой к OrdinalOrders.v — прямая демонстрация тезиса Части X о ненужности завершённых трансфинитных множеств ZFC.
+> _Caveat:_ Формализация ординалов Кантора и теоремы Гудстейна в зависимых типах известна (Casteran и др.); вклад — минималистичное 0-аксиомное доказательство через отражение наследственной базы eval_hbase_lt_reflect и интеграция с башней epsilon_0 корпуса ToS. [Сверка 04.12.2026: hydra_battle_terminates — обрыв всякой строго убывающей последовательности канонических форм; сама игра с гидрой не формализована; goodstein_sequence_terminates — настоящая теорема Гудстейна.]
 

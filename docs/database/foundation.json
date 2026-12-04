@@ -11410,5 +11410,929 @@
                  "basel",
                  "no-overclaim"
              ]
-}
+},
+  {
+    "num": 1915,
+    "path": "src/foundation/LiouvilleTranscendence.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Liouville theorem (1844) on Diophantine approximation of algebraic numbers and transcendence of Liouville constant; Newton-Raphson / Pell doubling equivalence. Classical ZFC textbooks often prove existence of transcendentals non-constructively via Cantor uncountability of R; HERE concrete transcendence of the entire ~~-class of sum 2^(-k!) is proved constructively over Q with 0 axioms.",
+    "title": "Liouville Diophantine barrier, Newton=Pell doubling, and 0-axiom transcendence of Liouville process",
+    "topic": "Polynomial Bezout identity for homogeneous evaluation phom, explicit Liouville rational-approximation barrier for irrational algebraic processes, algebraic identity between Newton sqrt steps and dyadic Pell doubling, and full 0-axiom transcendence of the Liouville factorial series over Z[x].",
+    "role": "Flagship bridge between Part III.4 (Pell/Newton over Q) and Part XI.2/XI.6 (algebraic degree barrier vs transcendental role-limits). Builds on H1AlgebraicElement.v and LiouvilleBeyondAlgebraic.v.",
+    "qed": 51,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs ZArith Lia Lqa List",
+      "ToS: CauchyReal foundation.H1AlgebraicElement foundation.LiouvilleBeyondAlgebraic"
+    ],
+    "err": {
+      "elements": "целочисленные многочлены list Z, рациональные приближения p/q, частичные суммы Лиувилля lsum n и диадические пары Пелля (x_k, y_k).",
+      "roles": "алгебраический корень степени d как role-limit со степенным барьером 1/q^d; ряд Лиувилля как трансцендентный role-limit за пределами всех степеней.",
+      "rules": "тождество Безу q^d P(x) = (qx-p)Q(x) + phom(P,p,q); оценка |phom| >= 1 вне рациональных корней; удвоение нормы Пелля x_k^2 - D y_k^2 = 1.",
+      "p4": "вся трансцендентность выражена как невозможность зануления P(lsum n) -> 0 на конечных рациональных стадиях без привлечения завершённого поля R или несчётности."
+    },
+    "lemmas": [
+      {
+        "name": "qmult_le_compat_l",
+        "kind": "Lemma",
+        "role": "Lemma qmult_le_compat_l"
+      },
+      {
+        "name": "qabs_inject_Z_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma qabs_inject_Z_nonzero"
+      },
+      {
+        "name": "inject_Z_pos",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_pos"
+      },
+      {
+        "name": "inject_Z_le_iff",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_le_iff"
+      },
+      {
+        "name": "inject_Z_lt_iff",
+        "kind": "Lemma",
+        "role": "Lemma inject_Z_lt_iff"
+      },
+      {
+        "name": "zpow_pos",
+        "kind": "Lemma",
+        "role": "Lemma zpow_pos"
+      },
+      {
+        "name": "zpow_mul",
+        "kind": "Lemma",
+        "role": "Lemma zpow_mul"
+      },
+      {
+        "name": "zpow_mono_exp",
+        "kind": "Lemma",
+        "role": "Lemma zpow_mono_exp"
+      },
+      {
+        "name": "zpow_eq_z_pow",
+        "kind": "Lemma",
+        "role": "Lemma zpow_eq_z_pow"
+      },
+      {
+        "name": "pevalQ",
+        "kind": "Fixpoint",
+        "role": "Fixpoint pevalQ"
+      },
+      {
+        "name": "pevalQ_proper",
+        "kind": "Lemma",
+        "role": "Lemma pevalQ_proper"
+      },
+      {
+        "name": "qpow_nat",
+        "kind": "Fixpoint",
+        "role": "Fixpoint qpow_nat"
+      },
+      {
+        "name": "qpow_nat_inject_Z",
+        "kind": "Lemma",
+        "role": "Lemma qpow_nat_inject_Z"
+      },
+      {
+        "name": "paddZ",
+        "kind": "Fixpoint",
+        "role": "Fixpoint paddZ"
+      },
+      {
+        "name": "pscaleZ",
+        "kind": "Definition",
+        "role": "Definition pscaleZ"
+      },
+      {
+        "name": "pevalQ_paddZ",
+        "kind": "Lemma",
+        "role": "Lemma pevalQ_paddZ"
+      },
+      {
+        "name": "pevalQ_pscaleZ",
+        "kind": "Lemma",
+        "role": "Lemma pevalQ_pscaleZ"
+      },
+      {
+        "name": "pdiv_lin",
+        "kind": "Fixpoint",
+        "role": "Fixpoint pdiv_lin"
+      },
+      {
+        "name": "length_paddZ_ge",
+        "kind": "Lemma",
+        "role": "Lemma length_paddZ_ge"
+      },
+      {
+        "name": "length_pscaleZ",
+        "kind": "Lemma",
+        "role": "Lemma length_pscaleZ"
+      },
+      {
+        "name": "length_pdiv_lin",
+        "kind": "Lemma",
+        "role": "Lemma length_pdiv_lin"
+      },
+      {
+        "name": "bezout_phom_identity",
+        "kind": "Theorem",
+        "role": "★ однородное тождество Безу q^d P(x) = (qx-p)Q(x) + phom(P,p,q)"
+      },
+      {
+        "name": "phom_clears_pevalQ",
+        "kind": "Corollary",
+        "role": "Corollary phom_clears_pevalQ"
+      },
+      {
+        "name": "nonroot_pevalQ_lower_bound",
+        "kind": "Lemma",
+        "role": "Lemma nonroot_pevalQ_lower_bound"
+      },
+      {
+        "name": "pbound",
+        "kind": "Fixpoint",
+        "role": "Fixpoint pbound"
+      },
+      {
+        "name": "pbound_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma pbound_nonneg"
+      },
+      {
+        "name": "pevalQ_bound",
+        "kind": "Lemma",
+        "role": "Lemma pevalQ_bound"
+      },
+      {
+        "name": "plip",
+        "kind": "Fixpoint",
+        "role": "Fixpoint plip"
+      },
+      {
+        "name": "plip_nonneg",
+        "kind": "Lemma",
+        "role": "Lemma plip_nonneg"
+      },
+      {
+        "name": "pevalQ_lipschitz",
+        "kind": "Lemma",
+        "role": "Lemma pevalQ_lipschitz"
+      },
+      {
+        "name": "phom_scale",
+        "kind": "Lemma",
+        "role": "Lemma phom_scale"
+      },
+      {
+        "name": "no_alg_element_phom_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma no_alg_element_phom_nonzero"
+      },
+      {
+        "name": "is_alg_root_process",
+        "kind": "Definition",
+        "role": "Definition is_alg_root_process"
+      },
+      {
+        "name": "process_liouville_barrier",
+        "kind": "Theorem",
+        "role": "★ процессный диофантов барьер Лиувилля |R_k - p/q| >= 1/(2(M+1)q^d)"
+      },
+      {
+        "name": "pell_double_pair",
+        "kind": "Definition",
+        "role": "Definition pell_double_pair"
+      },
+      {
+        "name": "pell_dyadic",
+        "kind": "Fixpoint",
+        "role": "Fixpoint pell_dyadic"
+      },
+      {
+        "name": "newton_step_D",
+        "kind": "Definition",
+        "role": "Definition newton_step_D"
+      },
+      {
+        "name": "newton_iter_D",
+        "kind": "Fixpoint",
+        "role": "Fixpoint newton_iter_D"
+      },
+      {
+        "name": "newton_step_eq_pell_double",
+        "kind": "Theorem",
+        "role": "совпадение шага Ньютона с формулой удвоения Пелля"
+      },
+      {
+        "name": "pell_dyadic_pos",
+        "kind": "Lemma",
+        "role": "Lemma pell_dyadic_pos"
+      },
+      {
+        "name": "newton_iter_eq_pell_dyadic",
+        "kind": "Theorem",
+        "role": "★ k итераций Ньютона = 2^k-я диадическая степень Пелля"
+      },
+      {
+        "name": "pell_double_norm_sq",
+        "kind": "Lemma",
+        "role": "Lemma pell_double_norm_sq"
+      },
+      {
+        "name": "pell_dyadic_unit",
+        "kind": "Lemma",
+        "role": "Lemma pell_dyadic_unit"
+      },
+      {
+        "name": "pow2_nat",
+        "kind": "Fixpoint",
+        "role": "Fixpoint pow2_nat"
+      },
+      {
+        "name": "pell_dyadic_den_doubly_exp",
+        "kind": "Lemma",
+        "role": "Lemma pell_dyadic_den_doubly_exp"
+      },
+      {
+        "name": "newton_sqrt2_doubly_exponential",
+        "kind": "Theorem",
+        "role": "★ двукратно-экспоненциальная сходимость Ньютона к sqrt(2) (насыщение d=2)"
+      },
+      {
+        "name": "lnum",
+        "kind": "Fixpoint",
+        "role": "Fixpoint lnum"
+      },
+      {
+        "name": "lsum_as_fraction",
+        "kind": "Lemma",
+        "role": "Lemma lsum_as_fraction"
+      },
+      {
+        "name": "lsum_envelope_dec",
+        "kind": "Lemma",
+        "role": "Lemma lsum_envelope_dec"
+      },
+      {
+        "name": "lsum_envelope_le_start",
+        "kind": "Lemma",
+        "role": "Lemma lsum_envelope_le_start"
+      },
+      {
+        "name": "lsum_mono",
+        "kind": "Lemma",
+        "role": "Lemma lsum_mono"
+      },
+      {
+        "name": "lsum_tail_bound",
+        "kind": "Theorem",
+        "role": "Theorem lsum_tail_bound"
+      },
+      {
+        "name": "lsum_abs_le_2",
+        "kind": "Lemma",
+        "role": "Lemma lsum_abs_le_2"
+      },
+      {
+        "name": "qden_gt_nat",
+        "kind": "Lemma",
+        "role": "Lemma qden_gt_nat"
+      },
+      {
+        "name": "qden_archimedean",
+        "kind": "Lemma",
+        "role": "Lemma qden_archimedean"
+      },
+      {
+        "name": "lsum_is_Cauchy",
+        "kind": "Theorem",
+        "role": "фундаментальность ряда Лиувилля в CauchySeq"
+      },
+      {
+        "name": "ptrim",
+        "kind": "Fixpoint",
+        "role": "Fixpoint ptrim"
+      },
+      {
+        "name": "pevalQ_ptrim",
+        "kind": "Lemma",
+        "role": "Lemma pevalQ_ptrim"
+      },
+      {
+        "name": "length_ptrim_le",
+        "kind": "Lemma",
+        "role": "Lemma length_ptrim_le"
+      },
+      {
+        "name": "ptrim_nonempty_iff",
+        "kind": "Lemma",
+        "role": "Lemma ptrim_nonempty_iff"
+      },
+      {
+        "name": "ptrim_last_nonzero",
+        "kind": "Lemma",
+        "role": "Lemma ptrim_last_nonzero"
+      },
+      {
+        "name": "paddZ_snoc_longer",
+        "kind": "Lemma",
+        "role": "Lemma paddZ_snoc_longer"
+      },
+      {
+        "name": "pdiv_lin_preserves_nontrivial",
+        "kind": "Lemma",
+        "role": "Lemma pdiv_lin_preserves_nontrivial"
+      },
+      {
+        "name": "no_nonzero_poly_vanishes_on_lsum",
+        "kind": "Theorem",
+        "role": "★ ни один ненулевой P in Z[x] не стремится к 0 вдоль lsum"
+      },
+      {
+        "name": "is_algebraic_process",
+        "kind": "Definition",
+        "role": "Definition is_algebraic_process"
+      },
+      {
+        "name": "liouville_class_transcendental",
+        "kind": "Theorem",
+        "role": "★ трансцендентность всего ~~-класса процесса Лиувилля (0 аксиом)"
+      },
+      {
+        "name": "liouville_process_is_transcendental",
+        "kind": "Corollary",
+        "role": "★ процесс Лиувилля не является алгебраическим ни для какого нетривиального P in Z[x]"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "process_liouville_barrier",
+        "analysis": "Конструктивное ядро теоремы Лиувилля без теоремы Лагранжа о среднем на R: из целочисленности ненулевого phom(P,p,q) напрямую получается нижняя граница |R_k - p/q| >= 1/(2(M+1)q^d) на конечных стадиях процесса.",
+        "tags": [
+          "liouville",
+          "diophantine",
+          "algebraic-barrier",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "newton_iter_eq_pell_dyadic",
+        "analysis": "Соединяет аналитический итератор Ньютона с арифметической группой единиц Пелля: r_k = x_{2^k}/y_{2^k}, где x^2 - D y^2 = 1, откуда для D=2 остаток 1/y_k^2 <= 1/4^(2^k) насыщает показатель Лиувилля d=2.",
+        "tags": [
+          "newton",
+          "pell",
+          "quadratic-convergence"
+        ]
+      },
+      {
+        "name": "liouville_class_transcendental",
+        "analysis": "Первая в корпусе полная безаксиомная теорема о трансцендентности над Z[x], инвариантная относительно эквивалентности процессов Коши ~~.",
+        "tags": [
+          "transcendence",
+          "liouville",
+          "flagship",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Единая 0-аксиомная шкала над Q от удвоения Пелля=Ньютона (насыщение d=2) через барьер Лиувилля 1/q^d до полной трансцендентности класса Лиувилля без поля R и без несчётности Кантора.",
+      "caveat": "Сама теорема Лиувилля (1844) и связь Ньютона с уравнением Пелля классические; вклад — безаксиомная процессная формализация над Q и инвариантность по классу ~~."
+    },
+    "tags": [
+      "transcendence",
+      "liouville",
+      "pell",
+      "newton",
+      "diophantine",
+      "P4",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "num": 1919,
+    "path": "src/foundation/CausalHistoryP4.v",
+    "cluster": "foundation",
+    "classical_counterpart": "ZFC postulates the Axiom of Infinity (completed infinite omega as a single set). Causal set theory (Bombelli-Lee-Meyer-Sorkin) postulates local finiteness on posets; HERE finite stage-boundedness P4_stage_bounded is derived directly from L1 injectivity + L5 sequential level slices (0 axioms).",
+    "title": "Derivation of P4 stage-boundedness from L1 identity and L5 causal order (closes F-18)",
+    "topic": "Locally finite causal act systems governed by injective L1 act identifiers and strict L5 causal level progression with finite simultaneous slices; proof of well-foundedness, finite stage cardinality, P4_stage_bounded as a theorem, prohibition of completed infinity at any stage, and realization of potential infinity by the canonical distinction clock.",
+    "role": "Closes named open problem F-18 of Part IV (Chapters IV.1 & IV.6) by turning P4 from an external postulate into a consequence of L1 + L5.",
+    "qed": 10,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List Lia PeanoNat Wf_nat",
+      "ToS: foundation.P4CompletedInfinity"
+    ],
+    "err": {
+      "elements": "акты различения Act с инъективными метками act_id (L1) и конечными срезами одновременности slice n.",
+      "roles": "причинная стадия n как горизонт актуализации; канонические тактовые часы как носитель потенциальной бесконечности.",
+      "rules": "строгий рост уровня вдоль причинной зависимости (L5) => фундированность и конечность накопленной истории stage_acts n.",
+      "p4": "сам принцип P4 выведен как теорема L1_and_L5_imply_P4: на любой стадии n все актуализированные идентификаторы ограничены числом M, тогда как часы растут неограниченно."
+    },
+    "lemmas": [
+      {
+        "name": "CausalActSystem",
+        "kind": "Record",
+        "role": "запись локально конечной причинной системы актов с законами L1 и L5"
+      },
+      {
+        "name": "act_actual_at",
+        "kind": "Definition",
+        "role": "Definition act_actual_at"
+      },
+      {
+        "name": "id_actual_at",
+        "kind": "Definition",
+        "role": "Definition id_actual_at"
+      },
+      {
+        "name": "L5_causal_well_founded",
+        "kind": "Theorem",
+        "role": "фундированность причинного порядка из строгого возрастания уровня L5"
+      },
+      {
+        "name": "stage_acts",
+        "kind": "Fixpoint",
+        "role": "Fixpoint stage_acts"
+      },
+      {
+        "name": "L5_stage_slice_finite",
+        "kind": "Lemma",
+        "role": "Lemma L5_stage_slice_finite"
+      },
+      {
+        "name": "in_remove_other",
+        "kind": "Lemma",
+        "role": "Lemma in_remove_other"
+      },
+      {
+        "name": "length_remove_in",
+        "kind": "Lemma",
+        "role": "Lemma length_remove_in"
+      },
+      {
+        "name": "L1_act_eq_dec",
+        "kind": "Definition",
+        "role": "Definition L1_act_eq_dec"
+      },
+      {
+        "name": "L1_L5_finite_act_cardinality",
+        "kind": "Theorem",
+        "role": "конечная мощность и отсутствие дубликатов всех актов до стадии n"
+      },
+      {
+        "name": "nat_list_max",
+        "kind": "Fixpoint",
+        "role": "Fixpoint nat_list_max"
+      },
+      {
+        "name": "in_le_nat_list_max",
+        "kind": "Lemma",
+        "role": "Lemma in_le_nat_list_max"
+      },
+      {
+        "name": "L1_and_L5_imply_P4",
+        "kind": "Theorem",
+        "role": "★ закрытие F-18: строгий вывод P4CompletedInfinity.P4_stage_bounded из L1 и L5 (0 аксиом)"
+      },
+      {
+        "name": "bridge_at_stage",
+        "kind": "Definition",
+        "role": "Definition bridge_at_stage"
+      },
+      {
+        "name": "L1_L5_prohibit_completed_infinity_at_any_stage",
+        "kind": "Theorem",
+        "role": "невозможность актуализировать бесконечное множество на любой конечной стадии"
+      },
+      {
+        "name": "L1_L5_prohibit_completed_infinity",
+        "kind": "Corollary",
+        "role": "Corollary L1_L5_prohibit_completed_infinity"
+      },
+      {
+        "name": "canonical_distinction_clock",
+        "kind": "Definition",
+        "role": "Definition canonical_distinction_clock"
+      },
+      {
+        "name": "canonical_clock_realizes_P4_and_potential_infinity",
+        "kind": "Theorem",
+        "role": "непротиворечивость модели: тактовые часы реализуют P4 и потенциальную бесконечность одновременно"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "L1_and_L5_imply_P4",
+        "analysis": "Решает открытую задачу F-18 книги: сопоставляя каждой стадии конечный список stage_acts C n и беря максимум инъективных идентификаторов act_id, выводит в точности предикат P4_stage_bounded из P4CompletedInfinity.v.",
+        "tags": [
+          "P4",
+          "L1",
+          "L5",
+          "open-problem-F18",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "canonical_clock_realizes_P4_and_potential_infinity",
+        "analysis": "Предъявляет явный населённый экземпляр CausalActSystem (канонические часы различий), доказывая непустоту условий теоремы и совместность P4 с неограниченным ростом стадий.",
+        "tags": [
+          "consistency",
+          "potential-infinity",
+          "clock"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Формальное закрытие открытой задачи F-18: принцип конечной актуальности P4 выведен как 0-аксиомная теорема из инъективности L1 и пошаговой локальной конечности L5.",
+      "caveat": "Локальная конечность каждого такта заложена в спецификацию L5-среза CausalActSystem (иначе при бесконечном ветвлении за один такт возможна завершённая бесконечность на шаге 1 — это честно оговорено в шапке и прозе). [Сверка 04.12.2026: оценка Carbon 4 снижена до 3 до слова автора: L1_and_L5_imply_P4 — условная теорема; конечность числа актов на уровне (L5_level_listing, L5_level_exhausts) и уровень из nat стоят полями записи CausalActSystem, то есть посылкой; слова «закрытие F-18» — решение автора.]"
+    },
+    "tags": [
+      "foundation",
+      "P4",
+      "L1",
+      "L5",
+      "causal-history",
+      "F-18",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 4 synthesis+observation."
+  },
+  {
+    "num": 1922,
+    "path": "src/foundation/CantorNormalForm.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Gentzen epsilon_0 transfinite induction (1936), Goodstein theorem (1944), and Kirby-Paris Hydra/PA-independence (1982). ZFC presentations routinely cast Goodstein theorem as requiring completed infinite ordinals beyond finite mathematics; HERE proved 100% constructively on finite syntax trees CTree with 0 axioms.",
+    "title": "Cantor Normal Form below epsilon_0, Gentzen well-foundedness, Hydra, and Goodstein theorem (0 axioms)",
+    "topic": "Canonical Cantor Normal Form trees CTree (omega^e*(c+1)+r), decidable trichotomy, Gentzen structural well-foundedness wf_lt_cnf, embedding into Ordinal.v/OrdinalOrders.v and epsilon_0 tower bound, Kirby-Paris Hydra termination, computable hereditary base-B encoding/reflection, and Goodstein theorem.",
+    "role": "Flagship ordinal-process capstone for Part X.5 and X.6: demonstrates that classic PA-independent theorems up to epsilon_0 hold constructively in ToS for 0 axioms without ZFC transfinite sets.",
+    "qed": 39,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Lia PeanoNat Compare_dec Wf_nat List Wellfounded",
+      "ToS: foundation.Ordinal foundation.OrdinalOrders"
+    ],
+    "err": {
+      "elements": "конечные синтаксические деревья Кантора CTree (CZero | CNode e c r) и натуральные члены последовательности Гудстейна goodstein_seq b0 n0 step.",
+      "roles": "дерево наследственной записи to_hbase (b0+step) n как убывающий ординальный ранг процесса ниже epsilon_0.",
+      "rules": "строгое убывание показателей head_exp_lt в CNF; монотонность вычисления eval_hbase_mono; спуск ранга goodstein_step_cnf_decreases при подстановке B -> B+1 и вычитании 1.",
+      "p4": "трансфинитный ординал < epsilon_0 реализован не как актуально бесконечное множество фон Неймана, а как конечное дерево с фундированным правилом сравнения lt_cnf (0 аксиом)."
+    },
+    "lemmas": [
+      {
+        "name": "CTree",
+        "kind": "Inductive",
+        "role": "Inductive CTree"
+      },
+      {
+        "name": "ctree_eq_dec",
+        "kind": "Lemma",
+        "role": "Lemma ctree_eq_dec"
+      },
+      {
+        "name": "ctree_lt",
+        "kind": "Inductive",
+        "role": "Inductive ctree_lt"
+      },
+      {
+        "name": "ctree_le",
+        "kind": "Definition",
+        "role": "Definition ctree_le"
+      },
+      {
+        "name": "ctree_lt_irrefl",
+        "kind": "Lemma",
+        "role": "Lemma ctree_lt_irrefl"
+      },
+      {
+        "name": "ctree_lt_trans",
+        "kind": "Lemma",
+        "role": "Lemma ctree_lt_trans"
+      },
+      {
+        "name": "ctree_lt_trichotomy",
+        "kind": "Lemma",
+        "role": "вычислимая линейная трихотомия строгого порядка на деревьях Кантора"
+      },
+      {
+        "name": "head_exp_lt",
+        "kind": "Definition",
+        "role": "Definition head_exp_lt"
+      },
+      {
+        "name": "is_cnf",
+        "kind": "Fixpoint",
+        "role": "Fixpoint is_cnf"
+      },
+      {
+        "name": "all_exps_lt",
+        "kind": "Fixpoint",
+        "role": "Fixpoint all_exps_lt"
+      },
+      {
+        "name": "head_lt_implies_all_exps_lt",
+        "kind": "Lemma",
+        "role": "Lemma head_lt_implies_all_exps_lt"
+      },
+      {
+        "name": "all_exps_lt_trans",
+        "kind": "Lemma",
+        "role": "Lemma all_exps_lt_trans"
+      },
+      {
+        "name": "lt_cnf",
+        "kind": "Definition",
+        "role": "Definition lt_cnf"
+      },
+      {
+        "name": "acc_lt_cnf_zero",
+        "kind": "Lemma",
+        "role": "Lemma acc_lt_cnf_zero"
+      },
+      {
+        "name": "acc_all_exps_lt",
+        "kind": "Lemma",
+        "role": "Lemma acc_all_exps_lt"
+      },
+      {
+        "name": "acc_cnode",
+        "kind": "Lemma",
+        "role": "Lemma acc_cnode"
+      },
+      {
+        "name": "acc_lt_cnf_all_cnf",
+        "kind": "Lemma",
+        "role": "Lemma acc_lt_cnf_all_cnf"
+      },
+      {
+        "name": "wf_lt_cnf",
+        "kind": "Theorem",
+        "role": "★ теорема Генцена: конструктивная фундированность нормальных форм Кантора ниже epsilon_0 (0 аксиом)"
+      },
+      {
+        "name": "ctree_to_ord",
+        "kind": "Fixpoint",
+        "role": "Fixpoint ctree_to_ord"
+      },
+      {
+        "name": "nat_to_ctree",
+        "kind": "Definition",
+        "role": "Definition nat_to_ctree"
+      },
+      {
+        "name": "nat_to_ctree_is_cnf",
+        "kind": "Lemma",
+        "role": "Lemma nat_to_ctree_is_cnf"
+      },
+      {
+        "name": "ctree_to_ord_nat",
+        "kind": "Lemma",
+        "role": "Lemma ctree_to_ord_nat"
+      },
+      {
+        "name": "ctree_nat_lt_epsilon_0",
+        "kind": "Corollary",
+        "role": "Corollary ctree_nat_lt_epsilon_0"
+      },
+      {
+        "name": "ctree_tower",
+        "kind": "Fixpoint",
+        "role": "Fixpoint ctree_tower"
+      },
+      {
+        "name": "ctree_exp_depth",
+        "kind": "Fixpoint",
+        "role": "Fixpoint ctree_exp_depth"
+      },
+      {
+        "name": "ctree_tower_is_cnf",
+        "kind": "Lemma",
+        "role": "Lemma ctree_tower_is_cnf"
+      },
+      {
+        "name": "ctree_tower_strict_mono",
+        "kind": "Lemma",
+        "role": "Lemma ctree_tower_strict_mono"
+      },
+      {
+        "name": "ctree_tower_mono_le",
+        "kind": "Lemma",
+        "role": "Lemma ctree_tower_mono_le"
+      },
+      {
+        "name": "ctree_bounded_by_epsilon_0_tower",
+        "kind": "Theorem",
+        "role": "всякое дерево CTree строго мажорируется конечным этажом башни omega_tower для epsilon_0"
+      },
+      {
+        "name": "hydra_battle_terminates",
+        "kind": "Theorem",
+        "role": "★ теорема Кирби-Париса: любая CNF-убывающая битва с гидрой завершается за конечное число шагов"
+      },
+      {
+        "name": "eval_hbase",
+        "kind": "Fixpoint",
+        "role": "Fixpoint eval_hbase"
+      },
+      {
+        "name": "valid_hbase",
+        "kind": "Fixpoint",
+        "role": "Fixpoint valid_hbase"
+      },
+      {
+        "name": "valid_hbase_is_cnf",
+        "kind": "Lemma",
+        "role": "Lemma valid_hbase_is_cnf"
+      },
+      {
+        "name": "valid_hbase_bump",
+        "kind": "Lemma",
+        "role": "Lemma valid_hbase_bump"
+      },
+      {
+        "name": "pow_pos_ge2",
+        "kind": "Lemma",
+        "role": "Lemma pow_pos_ge2"
+      },
+      {
+        "name": "pow_strict_mono_ge2",
+        "kind": "Lemma",
+        "role": "Lemma pow_strict_mono_ge2"
+      },
+      {
+        "name": "pow_mono_le_ge2",
+        "kind": "Lemma",
+        "role": "Lemma pow_mono_le_ge2"
+      },
+      {
+        "name": "ctree_size",
+        "kind": "Fixpoint",
+        "role": "Fixpoint ctree_size"
+      },
+      {
+        "name": "eval_lt_pow_from_mono",
+        "kind": "Lemma",
+        "role": "Lemma eval_lt_pow_from_mono"
+      },
+      {
+        "name": "eval_hbase_mono",
+        "kind": "Theorem",
+        "role": "★ строгая монотонность вычисления в наследственном основании B >= 2 относительно ctree_lt"
+      },
+      {
+        "name": "eval_hbase_lt_reflect",
+        "kind": "Corollary",
+        "role": "Corollary eval_hbase_lt_reflect"
+      },
+      {
+        "name": "valid_hbase_unique",
+        "kind": "Corollary",
+        "role": "единственность наследственного представления числа по основанию B >= 2"
+      },
+      {
+        "name": "k_lt_pow_ge2",
+        "kind": "Lemma",
+        "role": "Lemma k_lt_pow_ge2"
+      },
+      {
+        "name": "max_pow_up",
+        "kind": "Fixpoint",
+        "role": "Fixpoint max_pow_up"
+      },
+      {
+        "name": "max_pow_exp",
+        "kind": "Definition",
+        "role": "Definition max_pow_exp"
+      },
+      {
+        "name": "max_pow_up_spec",
+        "kind": "Lemma",
+        "role": "Lemma max_pow_up_spec"
+      },
+      {
+        "name": "max_pow_exp_spec",
+        "kind": "Lemma",
+        "role": "Lemma max_pow_exp_spec"
+      },
+      {
+        "name": "to_hbase_fuel",
+        "kind": "Fixpoint",
+        "role": "Fixpoint to_hbase_fuel"
+      },
+      {
+        "name": "to_hbase",
+        "kind": "Definition",
+        "role": "Definition to_hbase"
+      },
+      {
+        "name": "to_hbase_fuel_spec",
+        "kind": "Lemma",
+        "role": "Lemma to_hbase_fuel_spec"
+      },
+      {
+        "name": "to_hbase_spec",
+        "kind": "Theorem",
+        "role": "корректность вычислимого кодировщика натуральных чисел в наследственное основание B >= 2"
+      },
+      {
+        "name": "to_hbase_zero_iff",
+        "kind": "Lemma",
+        "role": "Lemma to_hbase_zero_iff"
+      },
+      {
+        "name": "goodstein_step",
+        "kind": "Definition",
+        "role": "Definition goodstein_step"
+      },
+      {
+        "name": "goodstein_seq",
+        "kind": "Fixpoint",
+        "role": "Fixpoint goodstein_seq"
+      },
+      {
+        "name": "goodstein_4_step_0",
+        "kind": "Example",
+        "role": "Example goodstein_4_step_0"
+      },
+      {
+        "name": "goodstein_4_step_1",
+        "kind": "Example",
+        "role": "Example goodstein_4_step_1"
+      },
+      {
+        "name": "goodstein_4_step_2",
+        "kind": "Example",
+        "role": "машинная проверка начального взрывного роста G(4): 4 -> 26 -> 41"
+      },
+      {
+        "name": "goodstein_step_cnf_decreases",
+        "kind": "Lemma",
+        "role": "каждый ненулевой шаг Гудстейна строго уменьшает CNF-дерево в lt_cnf"
+      },
+      {
+        "name": "goodstein_sequence_terminates",
+        "kind": "Theorem",
+        "role": "★ теорема Гудстейна (0 аксиом): для всех b0 >= 2 и n0 последовательность Гудстейна достигает 0 за конечное число шагов!"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "wf_lt_cnf",
+        "analysis": "Доказывает фундированность ординалов < epsilon_0 без трансфинитных множеств ZFC и без аксиом: тройной вложенной структурной индукцией по (Acc e, lt_wf c, Acc r) с 8-строчной леммой acc_all_exps_lt.",
+        "tags": [
+          "gentzen",
+          "epsilon-0",
+          "well-founded",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "eval_hbase_mono",
+        "analysis": "Ключевой арифметический мост между ординальным порядком ctree_lt и числовым значением при подстановке любого основания B >= 2 вместо omega; через трихотомию сразу даёт обратное отражение порядка eval_hbase_lt_reflect и единственность записи.",
+        "tags": [
+          "hereditary-base",
+          "order-reflection",
+          "uniqueness"
+        ]
+      },
+      {
+        "name": "goodstein_sequence_terminates",
+        "analysis": "Полная числовая теорема Гудстейна за 0 аксиом: несмотря на неэлементарный рост (проверенный vm_compute на 4 -> 26 -> 41), наследственное дерево to_hbase (b0+step) строго убывает в фундированном порядке lt_cnf.",
+        "tags": [
+          "goodstein",
+          "PA-independence",
+          "flagship",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Полная конструктивная формализация нормальной формы Кантора до epsilon_0, битвы с гидрой и числовой теоремы Гудстейна за 0 аксиом со стыковкой к OrdinalOrders.v — прямая демонстрация тезиса Части X о ненужности завершённых трансфинитных множеств ZFC.",
+      "caveat": "Формализация ординалов Кантора и теоремы Гудстейна в зависимых типах известна (Casteran и др.); вклад — минималистичное 0-аксиомное доказательство через отражение наследственной базы eval_hbase_lt_reflect и интеграция с башней epsilon_0 корпуса ToS. [Сверка 04.12.2026: hydra_battle_terminates — обрыв всякой строго убывающей последовательности канонических форм; сама игра с гидрой не формализована; goodstein_sequence_terminates — настоящая теорема Гудстейна.]"
+    },
+    "tags": [
+      "ordinals",
+      "cantor-normal-form",
+      "epsilon-0",
+      "goodstein",
+      "hydra",
+      "P4",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  }
 ]

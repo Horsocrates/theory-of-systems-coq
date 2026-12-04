@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**35 files / 872 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=12 / s1=21 / s0=0
+**37 files / 945 Qed.** Score distribution: s5=0 / s4=1 / s3=3 / s2=12 / s1=21 / s0=0
 
 ---
 
@@ -951,4 +951,206 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Uniqueness - score 1 (exposition).** Завихренность над Q (2D-растяжение исчезает ⟹ 2D-диссипация, иерархия норм, BKM).
 > _Caveat:_ Структура завихренности классична; ценность — Q-точность (2D vs 3D).
+
+---
+
+## #1914 - `src/navier_stokes/GalerkinFiniteRegularity.v` - score 3 (new-framing)
+
+**Конечные усечения Галёркина регулярны; NS-стена = роль-предел K->oo (Вид II)**
+
+- **Topic.** Каждое конечное усечение K безусловно регулярно (энергия и энстрофия ограничены по времени); взрыв — только роль-предел K->oo. NS-глобальная регулярность = RegularLimit энстрофийной refinement-последовательности.
+- **Role.** Парный капстоун к foundation/RoleLimitSpecies.v (#1913). Переиспользует energy_bounded_by_initial (EnergyEstimate), modal_energy/modal_enstrophy + sum_ns_le/sum_ns_scale (GalerkinSystem/GridFunction), RegularLimit/SingularLimit/ns_is_classified (RoleLimitSpecies).
+- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Imports.** Stdlib.QArith/Lia/ZArith; Lqa; ToS.foundation.RoleLimitSpecies; ToS.navier_stokes.GridFunction; ToS.navier_stokes.GalerkinSystem; ToS.navier_stokes.EnergyEstimate
+- **E/R/R.** _Elements:_ Конечно-ступенные размер-последовательности n\|->energy_at/enstrophy_at K u n — актуальные рациональные. _Roles:_ Энергия — всегда Вид I (равномерно по времени); энстрофия — Вид I при фиксированном K (потолок K^2*E0), но K-равномерность = Вид II = NS-регулярность. _Rules:_ triple_sum=0 (сохранение энергии нелинейностью) даёт energy_decreasing; вязкость диссипирует; вес K^2 = зазор на одну степень критичности. _P4:_ Конечное K регулярно (доказано: \|a_k\| и Omega_K ограничены); взрыв — роль-предел K->oo ТОЛЬКО. NS-стена = инстанс границы финитизации H1, Вид II.
+- **Classical counterpart.** Galerkin a priori energy bound E(t)<=E(0); finite-dim norm equivalence Sum (k+1)^2 a^2 <= K^2 Sum a^2 (K-dependent constant); 3D NS supercriticality. Ново: только мост к RoleLimitSpecies — конечно-K регулярность как Вид I, NS-стена = роль-предел Вида II.
+- **Tags.** navier-stokes, galerkin, role-limit, H1, P4, finite-regularity, millennium, no-overclaim
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `finite_galerkin_energy_regular` | Theorem | энергия при фикс. K — Вид I (из energy_bounded_by_initial) |
+| `enstrophy_le_Ksq_energy` | Lemma | Omega <= K^2 * E (потолок, растёт с K) через sum_ns_le |
+| `finite_galerkin_enstrophy_regular` | Theorem | энстрофия при фикс. K — Вид I (потолок K^2*E0): нет конечно-K взрыва |
+| `galerkin_finite_regularity_capstone` | Theorem | капстоун: конечно-K регулярно (энергия+энстрофия) + NS = роль-предел Вида II (L3) |
+
+**Key lemmas (deep):**
+
+- **`enstrophy_le_Ksq_energy`** - Omega=1/2 Sum (k+1)^2 a^2 <= 1/2 Sum K^2 a^2 = K^2*E, т.к. (k+1)^2<=K^2 для k<K (sum_ns_le). КОНСТАНТА K^2 РАСТЁТ с K — вот почему конечная граница ЕСТЬ, но не равномерна; неравномерность = открытый Вид II = Millennium. _(K-ceiling, supercritical, one-power-gap)_
+- **`galerkin_finite_regularity_capstone`** - Энергия безусловно Вид I; энстрофия Вид I при каждом K но с растущим потолком; NS-глобальная регулярность = RegularLimit refinement-посл., классифицирована L3 (ns_is_classified из RoleLimitSpecies). Тезис 'взрыв = чисто роль-предел K->oo' стал теоремой на реальных Галёркин-объектах. _(capstone, role-limit, P4, bridge)_
+
+**Uniqueness - score 3 (new-framing).** Конечно-K регулярность (энергия+энстрофия Вид I) и NS-стена = роль-предел Вида II — машинно на реальных Галёркин-объектах проекта; потолок K^2 делает явной неравномерность как точку обрыва.
+> _Caveat:_ Факты КЛАССИЧЕСКИЕ (a priori энерг. граница Галёркина; норм-эквивалентность с K-зависимой константой; суперкритичность 3D). Ново — только мост к RoleLimitSpecies (#1913) и P4-формулировка 'взрыв = роль-предел'. NS не решена. 0 аксиом сверх classic=L3.
+
+---
+
+## #1927 - `src/navier_stokes/GeometricGalerkinCayleyNS.v` - score 4 (synthesis+observation)
+
+**Geometric 2D & 3D Leray-Helmholtz Projectors, Derivation of Zero 2D Vortex Stretching for All K, Triad-Selected 3D Small-Data Trap, and Unconditional Crank-Nicolson-Cayley Integrator over Q**
+
+- **Topic.** Exact rational 2D and 3D Leray-Helmholtz projectors on Z^2 \ {0} and Z^3 \ {0} eliminating pressure gradients with 1D streamfunction parametrization in 2D vs 2 orthogonal polarizations in 3D; geometric derivation of both energy conservation and zero vortex stretching for arbitrary K on Z^2 \ {0} (in Kraichnan velocity form B_geo2d and Biot-Savart vorticity form B_vort2d), 3-4-5 Pythagorean 5-mode bridge into no_stretching_traj_apriori, and explicit 3D divergence-free triad generating positive stretching; exact partial-fraction convolution identity sum_{l=1}^{k-1} 1/(l(k-l)) == 2 H_{k-1}/k closing the 3D small-data trap |a_k| <= nu/(C_B k) under forward-triad selection l + m = k; and pivotless coercive Schur-Gauss Q-solver powering the semi-implicit Crank-Nicolson-Cayley integrator with exact discrete Leray-Hopf energy equality for all dt >= 0 and all K, uniform discrete Markov bad-time bound, and unconditional 2D vorticity enstrophy balance.
+- **Role.** Flagship P1.5 synthesis for Part IX Chapter 5 (Navier-Stokes and Synthesis), bridging wavevector geometry, triad selection, and defect-free semi-implicit time integration while preserving strict Millennium-Problem honesty.
+- **Counts.** Qed 69 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa PeanoNat Bool; ToS: navier_stokes.{GridFunction,GalerkinSystem,EnergyEstimate,TriadicInteraction,PerModeBound,InvariantRegion,FatouRegularity,GalerkinAdvection,GalerkinEnergyEstimate,GalerkinEnstrophyRegion,Vorticity}
+- **E/R/R.** _Elements:_ целочисленные волновые векторы Z^2 \ {0} и Z^3 \ {0}, рациональные модальные состояния скорости и завихренности и строго коэрцитивные K x K матрицы M = I + (dt/2)(nu D - L). _Roles:_ leray2 / leray3 как алгебраические проекторы несжимаемости (исключение давления); 1 функция тока в 2D против 2 ортогональных поляризаций в 3D как геометрический источник вытяжения вихрей; nl_triad_sel как правило отбора резонансных триад l + m = k; cn_cayley_step как бездефектный полунеявный шаг по времени. _Rules:_ ортогональное расщепление Гельмгольца \|\|v\|\|^2 = \|\|P(k)v\|\|^2 + \|k\|^2 p_k^2; циклическая симметрия k_l x k_m на k_i + k_l + k_m = 0 даёт E-сохранение и stretch_2D == 0 при всех K; разложение 1/(l(k-l)) = (1/k)(1/l + 1/(k-l)) и 2 H_{k-1} <= k замыкают 3D-ловушку малых данных; сохранение строгой коэрцитивности дополнением Шура даёт точное равенство E^{n+1} + 2 nu dt Omega = E^n при всех dt >= 0. _P4:_ вся динамика разворачивается над Q на конечном числе мод K и конечном числе шагов n за 0 аксиом; непрерывный предел K -> infty, dt -> 0 в пространствах Соболева и проблема тысячелетия при больших данных в 3D остаются честным роль-пределом и открытой границей.
+- **Classical counterpart.** Leray (1934) Helmholtz projection and Galerkin energy inequality, Kraichnan (1967) 2D energy-enstrophy dual cascade invariants, Ladyzhenskaya (1959) 2D global regularity, Fujita-Kato (1964) 3D small-data regularity, and semi-implicit Crank-Nicolson-Leray energy-conserving schemes. Classical ZFC uses Sobolev completions, Brouwer fixed-point / Aubin-Lions compactness (losing energy equality to an inequality in 3D); HERE proved constructively over Q for all finite K and dt >= 0 with 0 axioms.
+- **Tags.** navier-stokes, leray-projector, kraichnan-triads, enstrophy, small-data-trap, schur-complement, cayley-integrator, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (140):**
+
+| name | kind | role |
+|---|---|---|
+| `ZVec2` | Definition | Definition ZVec2 |
+| `QVec2` | Definition | Definition QVec2 |
+| `qvec2_eq` | Definition | Definition qvec2_eq |
+| `qvec2_add` | Definition | Definition qvec2_add |
+| `qvec2_sub` | Definition | Definition qvec2_sub |
+| `qvec2_scale` | Definition | Definition qvec2_scale |
+| `qdot2` | Definition | Definition qdot2 |
+| `qnorm2_sq` | Definition | Definition qnorm2_sq |
+| `zvec2_to_Q` | Definition | Definition zvec2_to_Q |
+| `zvec2_norm2` | Definition | Definition zvec2_norm2 |
+| `zvec2_nonzero` | Definition | Definition zvec2_nonzero |
+| `z_pos_to_Q` | Lemma | Lemma z_pos_to_Q |
+| `z_nonneg_to_Q` | Lemma | Lemma z_nonneg_to_Q |
+| `zvec2_norm2_eq_Z` | Lemma | Lemma zvec2_norm2_eq_Z |
+| `zvec2_norm2_nonneg` | Lemma | Lemma zvec2_norm2_nonneg |
+| `zvec2_norm2_pos` | Lemma | Lemma zvec2_norm2_pos |
+| `pressure_mode2` | Definition | Definition pressure_mode2 |
+| `leray2` | Definition | Definition leray2 |
+| `leray2_properties` | Theorem | Theorem leray2_properties |
+| `stream_perp2` | Definition | Definition stream_perp2 |
+| `incomp2_iff_streamfunction` | Theorem | Theorem incomp2_iff_streamfunction |
+| `ZVec3` | Definition | Definition ZVec3 |
+| `QVec3` | Definition | Definition QVec3 |
+| `q3_x` | Definition | Definition q3_x |
+| `q3_y` | Definition | Definition q3_y |
+| `q3_z` | Definition | Definition q3_z |
+| `z3_x` | Definition | Definition z3_x |
+| `z3_y` | Definition | Definition z3_y |
+| `z3_z` | Definition | Definition z3_z |
+| `qvec3_eq` | Definition | Definition qvec3_eq |
+| `qvec3_sub` | Definition | Definition qvec3_sub |
+| `qvec3_scale` | Definition | Definition qvec3_scale |
+| `qdot3` | Definition | Definition qdot3 |
+| `qnorm3_sq` | Definition | Definition qnorm3_sq |
+| `zvec3_to_Q` | Definition | Definition zvec3_to_Q |
+| `zvec3_norm2` | Definition | Definition zvec3_norm2 |
+| `zvec3_nonzero` | Definition | Definition zvec3_nonzero |
+| `zvec3_norm2_pos` | Lemma | Lemma zvec3_norm2_pos |
+| `pressure_mode3` | Definition | Definition pressure_mode3 |
+| `leray3` | Definition | Definition leray3 |
+| `leray3_properties` | Theorem | Theorem leray3_properties |
+| `pol3_e1` | Definition | Definition pol3_e1 |
+| `pol3_e2` | Definition | Definition pol3_e2 |
+| `incomp3_two_orthogonal_polarizations` | Theorem | Theorem incomp3_two_orthogonal_polarizations |
+| `zvec2_sum_zero` | Definition | Definition zvec2_sum_zero |
+| `zcross2` | Definition | Definition zcross2 |
+| `zcross2_antisym` | Lemma | Lemma zcross2_antisym |
+| `zvec2_sum_zero_sym_ml` | Lemma | Lemma zvec2_sum_zero_sym_ml |
+| `zvec2_sum_zero_sym_lm` | Lemma | Lemma zvec2_sum_zero_sym_lm |
+| `zvec2_sum_zero_cyc` | Lemma | Lemma zvec2_sum_zero_cyc |
+| `zcross2_resonant_cyc` | Lemma | Lemma zcross2_resonant_cyc |
+| `B_geo2d` | Definition | Definition B_geo2d |
+| `B_vort2d` | Definition | Definition B_vort2d |
+| `sum3_cyc` | Lemma | Lemma sum3_cyc |
+| `sum3_add` | Lemma | Lemma sum3_add |
+| `sum3_cyc_zero` | Lemma | Lemma sum3_cyc_zero |
+| `b2d_energy_conserving` | Theorem | Theorem b2d_energy_conserving |
+| `b2d_stretch_vanishes_general` | Theorem | Theorem b2d_stretch_vanishes_general |
+| `bvort2d_enstrophy_and_energy_conserving` | Theorem | Theorem bvort2d_enstrophy_and_energy_conserving |
+| `pyth5_modes` | Definition | Definition pyth5_modes |
+| `pyth5_nonzero` | Lemma | Lemma pyth5_nonzero |
+| `pyth5_norm2_eq_wgt` | Lemma | Lemma pyth5_norm2_eq_wgt |
+| `pyth5_stretch_zero` | Theorem | Theorem pyth5_stretch_zero |
+| `a_pyth` | Definition | Definition a_pyth |
+| `pyth5_cascade_nonzero` | Lemma | Lemma pyth5_cascade_nonzero |
+| `pyth5_bound_5` | Lemma | Lemma pyth5_bound_5 |
+| `pyth5_2d_traj_regular` | Theorem | Theorem pyth5_2d_traj_regular |
+| `zvec3_sum_zero` | Definition | Definition zvec3_sum_zero |
+| `T_geo3d` | Definition | Definition T_geo3d |
+| `modes3_stretch` | Definition | Definition modes3_stretch |
+| `pols3_stretch` | Definition | Definition pols3_stretch |
+| `geo3d_conserves_energy_but_stretches_enstrophy` | Theorem | Theorem geo3d_conserves_energy_but_stretches_enstrophy |
+| `sum_1_to` | Fixpoint | Fixpoint sum_1_to |
+| `sum_1_to_ext` | Lemma | Lemma sum_1_to_ext |
+| `sum_1_to_add` | Lemma | Lemma sum_1_to_add |
+| `sum_1_to_scale` | Lemma | Lemma sum_1_to_scale |
+| `sum_1_to_le` | Lemma | Lemma sum_1_to_le |
+| `sum_1_to_abs_le` | Lemma | Lemma sum_1_to_abs_le |
+| `sum_1_to_zero` | Lemma | Lemma sum_1_to_zero |
+| `sum_1_to_single` | Lemma | Lemma sum_1_to_single |
+| `sum_1_to_shift` | Lemma | Lemma sum_1_to_shift |
+| `sum_1_to_rev` | Lemma | Lemma sum_1_to_rev |
+| `sum_1_to_harmonic` | Lemma | Lemma sum_1_to_harmonic |
+| `partial_fraction_convolution_exact` | Theorem | Theorem partial_fraction_convolution_exact |
+| `nl_triad_sel` | Definition | Definition nl_triad_sel |
+| `nl_triad_sel_eq_double_sum` | Lemma | Lemma nl_triad_sel_eq_double_sum |
+| `triad_selected_le_forcing_in_region` | Theorem | Theorem triad_selected_le_forcing_in_region |
+| `small_data_3d_triad_global_regularity` | Theorem | Theorem small_data_3d_triad_global_regularity |
+| `B_fwd3d` | Definition | Definition B_fwd3d |
+| `a_small_witness` | Definition | Definition a_small_witness |
+| `fwd3d_nontrivial_trapped_trajectory` | Theorem | Theorem fwd3d_nontrivial_trapped_trajectory |
+| `qvec` | Definition | Definition qvec |
+| `qmat` | Definition | Definition qmat |
+| `qdot` | Definition | Definition qdot |
+| `qmat_vec` | Definition | Definition qmat_vec |
+| `strictly_coercive` | Definition | Definition strictly_coercive |
+| `unit_vec` | Definition | Definition unit_vec |
+| `sum_ns_unit_r` | Lemma | Lemma sum_ns_unit_r |
+| `sum_ns_unit_l` | Lemma | Lemma sum_ns_unit_l |
+| `coercive_diag_ge_1` | Lemma | Lemma coercive_diag_ge_1 |
+| `schur_last` | Definition | Definition schur_last |
+| `lift_last` | Definition | Definition lift_last |
+| `schur_last_coercive` | Lemma | Lemma schur_last_coercive |
+| `coercive_solve` | Fixpoint | Fixpoint coercive_solve |
+| `coercive_solve_correct` | Theorem | Theorem coercive_solve_correct |
+| `sum_ns_sq_zero` | Lemma | Lemma sum_ns_sq_zero |
+| `coercive_solve_unique` | Theorem | Theorem coercive_solve_unique |
+| `skew_mat` | Definition | Definition skew_mat |
+| `skew_mat_quad_zero` | Lemma | Lemma skew_mat_quad_zero |
+| `weighted_norm` | Definition | Definition weighted_norm |
+| `weighted_norm_nonneg` | Lemma | Lemma weighted_norm_nonneg |
+| `cn_gen_matrix` | Definition | Definition cn_gen_matrix |
+| `cn_gen_matrix_coercive` | Lemma | Lemma cn_gen_matrix_coercive |
+| `cn_gen_mid` | Definition | Definition cn_gen_mid |
+| `cn_gen_step` | Definition | Definition cn_gen_step |
+| `cn_gen_traj` | Fixpoint | Fixpoint cn_gen_traj |
+| `cn_gen_midpoint_ode_spec` | Theorem | Theorem cn_gen_midpoint_ode_spec |
+| `cn_gen_energy_equality` | Theorem | Theorem cn_gen_energy_equality |
+| `L_adv` | Definition | Definition L_adv |
+| `L_adv_skew` | Lemma | Lemma L_adv_skew |
+| `L_adv_consistency` | Lemma | Lemma L_adv_consistency |
+| `cn_cayley_mid` | Definition | Definition cn_cayley_mid |
+| `cn_cayley_step` | Definition | Definition cn_cayley_step |
+| `cn_cayley_traj` | Definition | Definition cn_cayley_traj |
+| `cn_cayley_traj_S` | Lemma | Lemma cn_cayley_traj_S |
+| `weighted_norm_wgt_eq_enstrophy` | Lemma | Lemma weighted_norm_wgt_eq_enstrophy |
+| `cn_cayley_energy_equality` | Theorem | Theorem cn_cayley_energy_equality |
+| `cn_cayley_unconditional_apriori` | Theorem | Theorem cn_cayley_unconditional_apriori |
+| `cn_cayley_beats_euler_instability` | Theorem | Theorem cn_cayley_beats_euler_instability |
+| `cn_cayley_telescope` | Lemma | Lemma cn_cayley_telescope |
+| `cn_cayley_integrated_enstrophy_and_markov` | Theorem | Theorem cn_cayley_integrated_enstrophy_and_markov |
+| `L_vort2d` | Definition | Definition L_vort2d |
+| `L_vort2d_skew` | Lemma | Lemma L_vort2d_skew |
+| `L_vort2d_consistency` | Lemma | Lemma L_vort2d_consistency |
+| `cn_vort2d_mid` | Definition | Definition cn_vort2d_mid |
+| `cn_vort2d_step` | Definition | Definition cn_vort2d_step |
+| `cn_vort2d_traj` | Definition | Definition cn_vort2d_traj |
+| `cn_vort2d_traj_S` | Lemma | Lemma cn_vort2d_traj_S |
+| `cn_vort2d_unconditional_enstrophy` | Theorem | Theorem cn_vort2d_unconditional_enstrophy |
+| `geometric_galerkin_cayley_ns_synthesis` | Theorem | Theorem geometric_galerkin_cayley_ns_synthesis |
+
+**Key lemmas (deep):**
+
+- **`incomp3_two_orthogonal_polarizations`** - В паре с leray2_properties, leray3_properties и incomp2_iff_streamfunction устанавливает над Q точную размерностную развилку несжимаемости: 1 скалярная степень свободы (функция тока) на волновой вектор в 2D против 2 взаимно ортогональных рациональных поляризаций pol3_e1, pol3_e2 в 3D. _(leray-projector, helmholtz-decomposition, polarizations, navier-stokes, 0-axioms)_
+- **`b2d_stretch_vanishes_general`** - Геометрически выводит тождественное равенство нулю производства энстрофии при произвольном числе мод K и любом списке волновых векторов в Z^2 \ {0} (в паре с bvort2d_enstrophy_and_energy_conserving, мостом pyth5_2d_traj_regular и 3D-контрастом geo3d_conserves_energy_but_stretches_enstrophy). _(2d-navier-stokes, kraichnan-triads, enstrophy, vortex-stretching, 0-axioms)_
+- **`small_data_3d_triad_global_regularity`** - Через точное тождество простых дробей partial_fraction_convolution_exact доказывает triad_selected_le_forcing_in_region при отборе прямых триад l + m = k и замыкает глобальную инвариантность 3D-области малых данных \|a_k\| <= nu/(C_B k) без внешних гипотез на нелинейный член. _(3d-small-data, triad-selection, invariant-region, harmonic-numbers, 0-axioms)_
+- **`coercive_solve_correct`** - Доказывает через сохранение строгой коэрцитивности дополнением Шура (schur_last_coercive) точность и единственность (coercive_solve_unique) всюду определённого беспивотного рационального решателя K x K линейных систем. _(schur-complement, coercive-matrices, linear-solver, constructive-Q, 0-axioms)_
+- **`cn_cayley_energy_equality`** - Доказывает точное дискретное равенство энергии Лере–Хопфа E(a^{n+1}) + 2 nu dt Omega(mid) == E(a^n) для всех dt >= 0 и всех K без дефекта явного Эйлера (cn_cayley_beats_euler_instability), выводя равномерную меру Маркова cn_cayley_integrated_enstrophy_and_markov и 2D-вихревой баланс cn_vort2d_unconditional_enstrophy. _(crank-nicolson, cayley-transform, leray-hopf-energy, markov-inequality, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Бескорневая рациональная геометризация 2D/3D проекторов Лере, вывод stretch_2D == 0 при любом K, замыкание триадного отбора l+m=k в 3D-ловушке малых данных и беспивотный коэрцитивный интегратор Кранка–Николсона–Кэли с точным равенством энергии при всех dt >= 0 за 0 аксиом.
+> _Caveat:_ Открытая проблема тысячелетия (безусловная 3D-регулярность при больших начальных данных и полных обратных триадах), континуальный предел K -> infty, dt -> 0 в пространствах Соболева и пустота сингулярного множества строго и явно отделены от доказанного конечного ядра. [Сверка 04.12.2026: в утверждении small_data_3d_triad_global_regularity размерности нет (скалярные амплитуды, номер моды из nat, прямые триады); имя и слова «3D», «global regularity» обещают больше утверждения.]
 
