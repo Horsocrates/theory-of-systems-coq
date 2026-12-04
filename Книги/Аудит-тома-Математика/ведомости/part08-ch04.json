@@ -120,16 +120,16 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 73,
+   "line": 240,
    "theorem": "picard_unique",
    "file": "src/process/ProcessPicardOperator.v",
-   "claim": "Единственность решения — уже доказанный факт (Глава 8.3): у сжимающего оператора Пикара не более одной неподвижной точки на сетке, и эта единственность установлена конструктивно, через конечный максимум, без закона исключённого третьего.[^2]",
+   "claim": "оценка расхождения как его случай, оценки в момент $t$, затухание; 0 аксиом) и `ProcessExpLadder.v` (лестница $(1+s/n)^n$: рост, ограниченность, свойство Коши; 0 аксиом). Единственность — `picard_unique` (`ProcessPicardOperator.v`, Глава 8.3).",
    "page_price": "конструктивно, без закона исключённого третьего",
    "verdict": "ok",
-   "note": "picard_unique (:183): при 0 < L, липшицевости f, 0 <= h и L * Tlen < 1 две функции, неподвижные под picard_op в узлах k <= N, совпадают в этих узлах; доказательство через конечный максимум gmax (:156). Closed under the global context. Условие сжатия для единственности на сетке не требуется (пробный файл, picard_unique_any_interval) — заметки, сомнительное место 1."
+   "note": "picard_unique (:183): при 0 < L, липшицевости f, 0 <= h и L * Tlen < 1 две функции, неподвижные под picard_op в узлах k <= N, совпадают в этих узлах; доказательство через конечный максимум gmax (:156). Closed under the global context. Условие сжатия для единственности на сетке не требуется (пробный файл, picard_unique_any_interval) — заметки, сомнительное место 1. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 77,
+   "line": 76,
    "theorem": "euler_same_start",
    "file": "src/process/ProcessGronwallInequality.v",
    "claim": "*единственность есть устойчивость при нулевом возмущении*. Если начальные условия совпадают, $\\Delta_0 = 0$, то оценка расхождения $\\lvert\\Delta_n\\rvert \\le (1+Lh)^n\\cdot 0 = 0$ заставляет траектории совпадать на каждом шаге.",
@@ -139,7 +139,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 99,
+   "line": 98,
    "theorem": "euler_step_diff",
    "file": "src/process/ProcessODEStability.v",
    "claim": "Каждый шаг растягивает расхождение не более чем в $(1+Lh)$ раз.[^3]",
@@ -148,7 +148,7 @@
    "note": "euler_step_diff (:64), формула страницы (стр. 92–95) совпадает с утверждением. Closed under the global context."
   },
   {
-   "line": 106,
+   "line": 105,
    "theorem": "euler_diff_bound",
    "file": "src/process/ProcessODEStability.v",
    "claim": "Расхождение в любой момент ограничено начальным возмущением, умноженным на геометрический множитель.[^4]",
@@ -158,7 +158,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 107,
+   "line": 106,
    "theorem": "euler_continuous_dependence",
    "file": "src/process/ProcessGronwallInequality.v",
    "claim": "На *конечном* интервале множитель конечен, и потому малое возмущение даёт малое расхождение — это и есть содержательная устойчивость над ℚ — дискретная процессная форма непрерывной зависимости",
@@ -168,7 +168,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 123,
+   "line": 122,
    "theorem": "gronwall_step",
    "file": "src/process/ProcessGronwall.v",
    "claim": "В дискретной процессной форме рекуррентный шаг Гронуолла — это",
@@ -177,7 +177,7 @@
    "note": "Definition gronwall_step (alpha beta h : Q) (u_n : Q) : Q := (1 + alpha * h) * u_n + beta * h (:44) — правая часть формулы страницы (стр. 124–126); шаг задан равенством."
   },
   {
-   "line": 130,
+   "line": 129,
    "theorem": "gronwall_beta_zero",
    "file": "src/process/ProcessGronwall.v",
    "claim": "В однородном случае ($\\beta = 0$) итерация решается явно и даёт в точности геометрический рост:",
@@ -186,7 +186,7 @@
    "note": "gronwall_beta_zero (:80): gronwall_iterate alpha 0 h u0 n == u0 * Qpow (1 + alpha * h) n, при любых знаках alpha, h, u0. Closed under the global context."
   },
   {
-   "line": 137,
+   "line": 136,
    "theorem": "gronwall_beta_zero",
    "file": "src/process/ProcessGronwall.v",
    "claim": "Это и есть процессная форма Гронуолла, и при $\\alpha = L$, $u_0 = \\lvert\\Delta_0\\rvert$ она совпадает с оценкой расхождения предыдущего раздела — устойчивость есть Гронуолл для расхождения.[^6]",
@@ -196,7 +196,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 139,
+   "line": 138,
    "theorem": "gronwall_iterate_decay_monotone",
    "file": "src/process/ProcessGronwallInequality.v",
    "claim": "А если множитель не превосходит единицы ($r = 1+\\alpha h$ в диапазоне $0 \\le r \\le 1$ — затухающий режим), итерация с неотрицательным началом $u_0 \\ge 0$ не растёт, а *убывает*: $u_{n+1} \\le u_n \\le u_0$.[^7]",
@@ -206,7 +206,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 157,
+   "line": 156,
    "theorem": "euler_growth_is_expt_process",
    "file": "src/process/ProcessODEStability.v",
    "claim": "Если взять шаг $h = t/n$ (то есть достичь момента $t$ за $n$ шагов), множитель станет $(1 + L t/n)^n$ — а это в точности стадия процесса для $e^{Lt}$, того самого $e$-процесса, что разбирался в Главе 8.2 и разбирается в Главе 8.5.[^8]",
@@ -216,7 +216,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 164,
+   "line": 163,
    "theorem": "euler_divergence_uniform",
    "file": "src/process/ProcessGronwallInequality.v",
    "claim": "Доказано конкретное и процессное: пошаговая и геометрическая оценки расхождения, их совпадение с однородным Гронуоллом, тождество множителя со стадией $e^{Lt}$-процесса, оценка расхождения в момент $t$ числом, не зависящим от числа шагов, и $\\varepsilon$-сходимость самой лестницы множителей.",
@@ -226,7 +226,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 167,
+   "line": 166,
    "theorem": null,
    "file": "src/process/ProcessGronwallInequality.v",
    "claim": "Завершённый $e^{Lt}$ и безусловная оценка на бесконечном интервале — роль-предел и граница: в формальном слое их нет.",
@@ -235,7 +235,7 @@
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): цена «L3» со страницы снята. Статус честный. Числа e^{Lt} как завершённого объекта, равенства потолка этому числу и оценки расхождения при неограниченном числе шагов с постоянной, не зависящей от n, в ProcessGronwallInequality.v и ProcessExpLadder.v нет (шапки файлов, раздел «NOT claimed»)."
   },
   {
-   "line": 181,
+   "line": 180,
    "theorem": null,
    "file": "src/process/ProcessODEStability.v",
    "claim": "читая E/R/R-шапку `ProcessODEStability.v`.[^9]",
@@ -244,7 +244,7 @@
    "note": "Шапка файла (:1–31), раздел «E/R/R разбор» (:15–22)."
   },
   {
-   "line": 187,
+   "line": 186,
    "theorem": "euler_step_diff",
    "file": "src/process/ProcessODEStability.v",
    "claim": "В основании — пошаговая оценка расхождения $\\lvert\\Delta_{n+1}\\rvert \\le (1+Lh)\\lvert\\Delta_n\\rvert$ из липшицевости.",
@@ -253,7 +253,7 @@
    "note": "euler_step_diff (:64); посылки — липшицевость f по второму аргументу и 0 <= h. Closed under the global context."
   },
   {
-   "line": 189,
+   "line": 188,
    "theorem": "gronwall_beta_zero",
    "file": "src/process/ProcessGronwall.v",
    "claim": "Над ней — геометрическая оценка $\\lvert\\Delta_n\\rvert \\le (1+Lh)^n\\lvert\\Delta_0\\rvert$ и её обобщение — неравенство Гронуолла ($u_n = u_0(1+\\alpha h)^n$ в однородном случае, затухание при множителе $\\le 1$).",
@@ -263,7 +263,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 191,
+   "line": 190,
    "theorem": "euler_growth_is_expt_process",
    "file": "src/process/ProcessODEStability.v",
    "claim": "Венчает — тождество множителя $(1+Lt/n)^n$ со стадией $e^{Lt}$-процесса и оценка расхождения в момент $t$ этой стадией: лестница стадий не убывает, ограничена и образует процесс Коши.",
@@ -273,7 +273,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 193,
+   "line": 192,
    "theorem": null,
    "file": "src/process/ProcessGronwallInequality.v",
    "claim": "Универсальный слой L3 в доказанное не входит: ни рациональные оценки, ни $\\varepsilon$-сходимость множителя его не требуют; к L3 относится лишь актуализация $e^{Lt}$ как завершённого объекта (Глава 8.1, § «Где появляется граница»), и в формальном слое её нет.",
@@ -283,7 +283,7 @@
    "assumptions": "все 38 объявлений ProcessGronwallInequality.v: Closed under the global context; все 44 утверждения ProcessExpLadder.v: Closed under the global context"
   },
   {
-   "line": 212,
+   "line": 211,
    "theorem": "euler_step_diff",
    "file": "src/process/ProcessODEStability.v",
    "claim": "| $\\lvert\\Delta_{n+1}\\rvert\\le(1+Lh)\\lvert\\Delta_n\\rvert$; Гронуолл $u_0(1+\\alpha h)^n$; множитель${}={}$стадия $e^{Lt}$ | КАК контролируется рост расхождения | Rules ($L5$) |",
@@ -292,7 +292,7 @@
    "note": "Строка таблицы повторяет три формулы: euler_step_diff (ProcessODEStability.v:64), gronwall_beta_zero (ProcessGronwall.v:80), euler_growth_is_expt_process (ProcessODEStability.v:110). С шага 4 Части VIII за словом «Гронуолл» стоит неравенство для произвольной последовательности (gronwall_inequality, ProcessGronwallInequality.v:104), за словами «множитель = стадия» — оценка расхождения стадией (euler_divergence_expt, :381)."
   },
   {
-   "line": 228,
+   "line": 227,
    "theorem": "euler_divergence_gronwall",
    "file": "src/process/ProcessGronwallInequality.v",
    "claim": "Единственность вписывается как предельный случай (нулевое возмущение), а Гронуолл — как общее Правило, частным случаем которого служит оценка расхождения.",
@@ -302,7 +302,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": null,
    "file": "src/process/ProcessODEStability.v",
    "claim": "Опорные файлы — `ProcessODEStability.v` (непрерывная зависимость: `euler_step_diff`, `euler_diff_bound`; 0 аксиом, `Print Assumptions` «closed under the global context»)",
@@ -312,7 +312,7 @@
    "assumptions": "qmul_le_l, euler_step_diff, euler_diff_bound, euler_growth_is_expt_process, stability_mult_8: Closed under the global context"
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": null,
    "file": "src/process/ProcessGronwall.v",
    "claim": "`ProcessGronwall.v` (`gronwall_step`, `gronwall_iterate`, `gronwall_beta_zero`: $u_0(1+\\alpha h)^n$; `gronwall_decay_factor`: затухание при множителе $\\le 1$)",
@@ -322,7 +322,7 @@
    "assumptions": "все 18 утверждений файла: Closed under the global context"
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": "picard_unique",
    "file": "src/process/ProcessPicardOperator.v",
    "claim": "Единственность — `picard_unique` (`ProcessPicardOperator.v`, Глава 8.3).",
@@ -331,7 +331,7 @@
    "note": "Theorem picard_unique (:183). Closed under the global context."
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": "picard_unique",
    "file": "src/process/ProcessPicardOperator.v",
    "claim": "`picard_unique` в `ProcessPicardOperator.v`: при $LT<1$, если две грид-функции неподвижны под оператором Пикара, они совпадают во всех узлах сетки; без условия на $LT$ — `picard_unique_any_rate` (`ProcessPicardGridSolution.v`).",
@@ -341,7 +341,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 243,
+   "line": 242,
    "theorem": "euler_step_diff",
    "file": "src/process/ProcessODEStability.v",
    "claim": "`euler_step_diff` в `ProcessODEStability.v`: $\\lvert\\Delta_{k+1}\\rvert \\le (1+Lh)\\lvert\\Delta_k\\rvert$, через неравенство треугольника и Липшица. 0 аксиом.",
@@ -350,7 +350,7 @@
    "note": "Утверждение (:64) совпадает с формулой сноски; доказательство — Qabs_triangle и посылка Hlip. Closed under the global context."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "euler_diff_bound",
    "file": "src/process/ProcessODEStability.v",
    "claim": "`euler_diff_bound` в `ProcessODEStability.v`: $\\lvert\\Delta_n\\rvert \\le (1+Lh)^n\\lvert\\Delta_0\\rvert$, индукцией по $n$ через `euler_step_diff`. 0 аксиом.",
@@ -359,7 +359,7 @@
    "note": "Утверждение (:86) совпадает с формулой сноски; доказательство — индукция по n с euler_step_diff. Closed under the global context."
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "gronwall_step",
    "file": "src/process/ProcessGronwall.v",
    "claim": "`gronwall_step` и `gronwall_iterate` в `ProcessGronwall.v`; `gronwall_process` — соответствующий `RealProcess`.",
@@ -368,7 +368,7 @@
    "note": "Definition gronwall_step (:44)."
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "gronwall_iterate",
    "file": "src/process/ProcessGronwall.v",
    "claim": "`gronwall_step` и `gronwall_iterate` в `ProcessGronwall.v`; `gronwall_process` — соответствующий `RealProcess`.",
@@ -377,7 +377,7 @@
    "note": "Fixpoint gronwall_iterate (:48): 0 ↦ u0, S m ↦ gronwall_step alpha beta h (gronwall_iterate alpha beta h u0 m)."
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "gronwall_process",
    "file": "src/process/ProcessGronwall.v",
    "claim": "`gronwall_step` и `gronwall_iterate` в `ProcessGronwall.v`; `gronwall_process` — соответствующий `RealProcess`.",
@@ -386,7 +386,7 @@
    "note": "Definition gronwall_process (alpha beta h u0 : Q) : RealProcess := fun n => gronwall_iterate alpha beta h u0 n (:55)."
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "RealProcess",
    "file": "src/process/ProcessCore.v",
    "claim": "`gronwall_step` и `gronwall_iterate` в `ProcessGronwall.v`; `gronwall_process` — соответствующий `RealProcess`.",
@@ -395,7 +395,7 @@
    "note": "В ProcessGronwall.v имя RealProcess разрешается в ToS.process.ProcessCore.RealProcess (Locate в окружении файла): Definition RealProcess := nat -> Q (ProcessCore.v:34). Условие Коши в тип не входит."
   },
   {
-   "line": 246,
+   "line": 245,
    "theorem": "gronwall_beta_zero",
    "file": "src/process/ProcessGronwall.v",
    "claim": "`gronwall_beta_zero` в `ProcessGronwall.v`: `gronwall_iterate alpha 0 h u0 n == u0 * Qpow (1+alpha*h) n`. 0 аксиом.",
@@ -404,7 +404,7 @@
    "note": "Запись сноски совпадает с утверждением (:80) с точностью до пробелов. Closed under the global context."
   },
   {
-   "line": 246,
+   "line": 245,
    "theorem": "euler_diff_bound",
    "file": "src/process/ProcessODEStability.v",
    "claim": "При $\\alpha=L$ это правая часть `euler_diff_bound` (`euler_bound_is_gronwall_iterate`).",
@@ -414,7 +414,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 247,
+   "line": 246,
    "theorem": "gronwall_decay_factor",
    "file": "src/process/ProcessGronwall.v",
    "claim": "`gronwall_decay_factor` в `ProcessGronwall.v`: для $0 \\le r \\le 1$ и $u_0 \\ge 0$ выполнено $u_0 r^n \\le u_0$; без условия $u_0 \\ge 0$ это неверно (`decay_factor_needs_u0_nonneg`).",
@@ -424,7 +424,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 248,
+   "line": 247,
    "theorem": "euler_growth_is_expt_process",
    "file": "src/process/ProcessODEStability.v",
    "claim": "`euler_growth_is_expt_process` в `ProcessODEStability.v`: множитель $(1+s/(k{+}1))^{k+1}$ *есть* стадия $\\texttt{expt\\_process} s k$ из `ProcessExpProcess.v` — по определению этого процесса. 0 аксиом.",
@@ -434,7 +434,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 249,
+   "line": 248,
    "theorem": null,
    "file": "src/process/ProcessODEStability.v",
    "claim": "Шапка размечает прямо: Rules — Липшиц $\\Rightarrow$ $\\lvert\\Delta_{n+1}\\rvert\\le(1+Lh)\\lvert\\Delta_n\\rvert$ $\\Rightarrow$ $\\lvert\\Delta_n\\rvert\\le(1+Lh)^n\\lvert\\Delta_0\\rvert$; Roles — $\\lvert\\Delta_n\\rvert$ роль-расхождение, $(1+Lh)^n$ роль-роста, $e^{Lt}$ роль-предел; Elements — рациональные $\\lvert\\Delta_n\\rvert$, $(1+Lh)^n$, конечный $n$.",
@@ -463,7 +463,7 @@
    "claim": "Глава 8.3 дала гарантию: при липшицевости правой части на достаточно коротком отрезке ($LT<1$) оператор Пикара сжимает, и его итерации сближаются геометрически; а на сетке решение существует и единственно при любой длине отрезка."
   },
   {
-   "line": 77,
+   "line": 76,
    "page_price": "",
    "verdict": "ok",
    "note": "Связь двух предметов — неподвижных точек сеточного оператора Пикара (о них picard_unique) и ломаных Эйлера (о них оценка расхождения): picard_fixed_stability : forall y0 z0 N (y z : nat -> Q), (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> (forall k, (k <= N)%nat -> picard_op f h z0 z k == z k) -> forall k, (k <= N)%nat -> Qabs (y k - z k) <= qpow (1 + L * h) k * Qabs (y0 - z0) (ProcessGronwallInequality.v:284). Опора — picard_fixed_eq_euler (ProcessPicardGridSolution.v:366): неподвижная точка сеточного оператора Пикара есть ломаная Эйлера; ломаная неподвижна — euler_is_picard_fixed (:274). Условия L·T < 1 нет. Closed under the global context.",
@@ -473,7 +473,7 @@
    "claim": "*единственность есть устойчивость при нулевом возмущении*. Если начальные условия совпадают, $\\Delta_0 = 0$, то оценка расхождения $\\lvert\\Delta_n\\rvert \\le (1+Lh)^n\\cdot 0 = 0$ заставляет траектории совпадать на каждом шаге."
   },
   {
-   "line": 107,
+   "line": 106,
    "page_price": "",
    "verdict": "ok",
    "note": "«На конечном интервале множитель конечен» — в момент t множитель ограничен числом, не зависящим от сетки: euler_continuous_dependence_uniform : forall f L, 0 <= L -> (липшицевость f по y) -> forall t, 0 <= t -> forall eps, 0 < eps -> exists delta, 0 < delta /\\ forall (k : nat) (y0 z0 : Q), Qabs (y0 - z0) < delta -> Qabs (euler f (t / inject_Z (Z.of_nat (S k))) y0 (S k) - euler f (t / inject_Z (Z.of_nat (S k))) z0 (S k)) < eps (ProcessGronwallInequality.v:467) — delta выбирается до числа шагов k: одно для всех сеток, приводящих в момент t. Closed under the global context. Опора — euler_divergence_uniform : те же посылки и forall k0 : nat, L * t < inject_Z (Z.of_nat (S k0)) -> forall (k : nat) (y0 z0 : Q), Qabs (...) <= 1 / qpow (1 - L * t / inject_Z (Z.of_nat (S k0))) (S k0) * Qabs (y0 - z0) (ProcessGronwallInequality.v:405) — правая часть от числа шагов k не зависит. При L·t < 1 — euler_divergence_expt_small (:423): не больше |y0 − z0| / (1 − L·t). Closed under the global context.",
@@ -483,7 +483,7 @@
    "claim": "На *конечном* интервале множитель конечен, и потому малое возмущение даёт малое расхождение — это и есть содержательная устойчивость над ℚ — дискретная процессная форма непрерывной зависимости"
   },
   {
-   "line": 137,
+   "line": 136,
    "page_price": "",
    "verdict": "ok",
    "note": "«При $\\alpha = L$, $u_0 = \\lvert\\Delta_0\\rvert$ она совпадает с оценкой расхождения»: euler_bound_is_gronwall_iterate : forall L h d n, qpow (1 + L * h) n * d == gronwall_iterate L 0 h d n (ProcessGronwallInequality.v:197) — правая часть euler_diff_bound есть однородная итерация Гронуолла с alpha = L, u0 = d. Две степенные функции, qpow (ProcessExpProcess.v:36) и Qpow (SeriesConvergence.v:35), совпадают — qpow_is_Qpow (:189). Closed under the global context.",
@@ -493,7 +493,7 @@
    "claim": "Это и есть процессная форма Гронуолла, и при $\\alpha = L$, $u_0 = \\lvert\\Delta_0\\rvert$ она совпадает с оценкой расхождения предыдущего раздела — устойчивость есть Гронуолл для расхождения.[^6]"
   },
   {
-   "line": 137,
+   "line": 136,
    "page_price": "",
    "verdict": "ok",
    "note": "«Устойчивость есть Гронуолл для расхождения»: euler_divergence_gronwall : forall y0 z0 n, Qabs (euler f h y0 n - euler f h z0 n) <= gronwall_iterate L 0 h (Qabs (y0 - z0)) n (ProcessGronwallInequality.v:227); доказательство — применение gronwall_inequality_from (:90) к последовательности |Δ_n| с шагом euler_step_diff (ProcessODEStability.v:64). Посылки раздела StabilityIsGronwall: 0 <= L, липшицевость f по второму аргументу с константой L, 0 <= h. В записи страницы — euler_divergence_gronwall_Qpow (:243). Closed under the global context.",
@@ -503,7 +503,7 @@
    "claim": "Это и есть процессная форма Гронуолла, и при $\\alpha = L$, $u_0 = \\lvert\\Delta_0\\rvert$ она совпадает с оценкой расхождения предыдущего раздела — устойчивость есть Гронуолл для расхождения.[^6]"
   },
   {
-   "line": 139,
+   "line": 138,
    "page_price": "",
    "verdict": "ok",
    "note": "«$u_n \\le u_0$» для самой итерации: gronwall_iterate_decay : forall alpha h u0 n, 0 <= 1 + alpha * h -> 1 + alpha * h <= 1 -> 0 <= u0 -> gronwall_iterate alpha 0 h u0 n <= u0 (ProcessGronwallInequality.v:523) — о самой итерации. Closed under the global context.",
@@ -513,7 +513,7 @@
    "claim": "А если множитель не превосходит единицы ($r = 1+\\alpha h$ в диапазоне $0 \\le r \\le 1$ — затухающий режим), итерация с неотрицательным началом $u_0 \\ge 0$ не растёт, а *убывает*: $u_{n+1} \\le u_n \\le u_0$.[^7]"
   },
   {
-   "line": 145,
+   "line": 144,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора) (вопрос 2 шага 4, вариант 1): курсив уточнён условием. При alpha < 0, h >= 0 и |alpha|·h <= 1 множитель 1 + alpha·h лежит в [0, 1] — посылки затухания: gronwall_iterate_decay : forall alpha h u0 n, 0 <= 1 + alpha * h -> 1 + alpha * h <= 1 -> 0 <= u0 -> gronwall_iterate alpha 0 h u0 n <= u0 (ProcessGronwallInequality.v:523) — о самой итерации. Closed under the global context. По модулю затухание держится до |1 + alpha·h| <= 1 (gronwall_iterate_abs_decay, :570); при |1 + alpha·h| > 1 модуль растёт: gronwall_iterate_abs : forall alpha h u0 n, Qabs (gronwall_iterate alpha 0 h u0 n) == Qabs u0 * Qpow (Qabs (1 + alpha * h)) n (ProcessGronwallInequality.v:558). Closed under the global context.",
@@ -523,7 +523,7 @@
    "claim": "устойчивость и затухание — два его режима ($\\alpha$ положительно — или отрицательно при $\\lvert\\alpha\\rvert h \\le 1$.)"
   },
   {
-   "line": 157,
+   "line": 156,
    "page_price": "",
    "verdict": "ok",
    "note": "«Множитель станет (1 + Lt/n)^n» — подстановка шага теоремой: euler_divergence_expt : forall f L, 0 <= L -> (липшицевость f по y) -> forall t, 0 <= t -> forall (k : nat) (y0 z0 : Q), Qabs (euler f (t / inject_Z (Z.of_nat (S k))) y0 (S k) - euler f (t / inject_Z (Z.of_nat (S k))) z0 (S k)) <= expt_process (L * t) k * Qabs (y0 - z0) (ProcessGronwallInequality.v:381) — подстановка шага h = t/(k+1) в оценку расхождения: за k+1 шагов, то есть в момент t. Closed under the global context.",
@@ -533,7 +533,7 @@
    "claim": "Если взять шаг $h = t/n$ (то есть достичь момента $t$ за $n$ шагов), множитель станет $(1 + L t/n)^n$ — а это в точности стадия процесса для $e^{Lt}$, того самого $e$-процесса, что разбирался в Главе 8.2 и разбирается в Главе 8.5.[^8]"
   },
   {
-   "line": 157,
+   "line": 156,
    "page_price": "",
    "verdict": "ok",
    "note": "«Того самого e-процесса»: expt_at_one : forall k, expt_process 1 k = exp1_process k (ProcessExpLadder.v:347); exp1_process (ProcessExpProcess.v:47) — процесс (1 + 1/n)^n Глав 8.2 и 8.5. Closed under the global context.",
@@ -543,7 +543,7 @@
    "claim": "Если взять шаг $h = t/n$ (то есть достичь момента $t$ за $n$ шагов), множитель станет $(1 + L t/n)^n$ — а это в точности стадия процесса для $e^{Lt}$, того самого $e$-процесса, что разбирался в Главе 8.2 и разбирается в Главе 8.5.[^8]"
   },
   {
-   "line": 164,
+   "line": 163,
    "page_price": "",
    "verdict": "ok",
    "note": "«Их совпадение с однородным Гронуоллом»: euler_bound_is_gronwall_iterate : forall L h d n, qpow (1 + L * h) n * d == gronwall_iterate L 0 h d n (ProcessGronwallInequality.v:197) — правая часть euler_diff_bound есть однородная итерация Гронуолла с alpha = L, u0 = d. Две степенные функции, qpow (ProcessExpProcess.v:36) и Qpow (SeriesConvergence.v:35), совпадают — qpow_is_Qpow (:189). Closed under the global context.",
@@ -553,7 +553,7 @@
    "claim": "Доказано конкретное и процессное: пошаговая и геометрическая оценки расхождения, их совпадение с однородным Гронуоллом, тождество множителя со стадией $e^{Lt}$-процесса, оценка расхождения в момент $t$ числом, не зависящим от числа шагов, и $\\varepsilon$-сходимость самой лестницы множителей."
   },
   {
-   "line": 164,
+   "line": 163,
    "page_price": "",
    "verdict": "ok",
    "note": "«$\\varepsilon$-сходимость самой лестницы множителей»: expt_process_is_Cauchy : forall s, 0 <= s -> is_Cauchy (expt_process s) (ProcessExpLadder.v:565); is_Cauchy (ProcessCore.v:68): для всякого eps > 0 найдётся N, за которым стадии отличаются меньше чем на eps. При s = L·t — growth_factor_is_Cauchy (ProcessGronwallInequality.v:502). Closed under the global context.",
@@ -563,7 +563,7 @@
    "claim": "Доказано конкретное и процессное: пошаговая и геометрическая оценки расхождения, их совпадение с однородным Гронуоллом, тождество множителя со стадией $e^{Lt}$-процесса, оценка расхождения в момент $t$ числом, не зависящим от числа шагов, и $\\varepsilon$-сходимость самой лестницы множителей."
   },
   {
-   "line": 189,
+   "line": 188,
    "page_price": "",
    "verdict": "ok",
    "note": "«И её обобщение — неравенство Гронуолла»: gronwall_inequality : forall alpha beta h (u : nat -> Q), 0 <= 1 + alpha * h -> (forall n, u (S n) <= (1 + alpha * h) * u n + beta * h) -> forall n, u n <= gronwall_iterate alpha beta h (u 0) n (ProcessGronwallInequality.v:104); с отдельным началом u 0 <= u0 — gronwall_inequality_from (:90). Последовательность u произвольна; условие на множитель существенно — gronwall_inequality_needs_nonneg_factor (:174). Closed under the global context.",
@@ -573,7 +573,7 @@
    "claim": "Над ней — геометрическая оценка $\\lvert\\Delta_n\\rvert \\le (1+Lh)^n\\lvert\\Delta_0\\rvert$ и её обобщение — неравенство Гронуолла ($u_n = u_0(1+\\alpha h)^n$ в однородном случае, затухание при множителе $\\le 1$)."
   },
   {
-   "line": 189,
+   "line": 188,
    "page_price": "",
    "verdict": "ok",
    "note": "«Затухание при множителе $\\le 1$»: gronwall_iterate_decay : forall alpha h u0 n, 0 <= 1 + alpha * h -> 1 + alpha * h <= 1 -> 0 <= u0 -> gronwall_iterate alpha 0 h u0 n <= u0 (ProcessGronwallInequality.v:523) — о самой итерации. Closed under the global context.",
@@ -583,7 +583,7 @@
    "claim": "Над ней — геометрическая оценка $\\lvert\\Delta_n\\rvert \\le (1+Lh)^n\\lvert\\Delta_0\\rvert$ и её обобщение — неравенство Гронуолла ($u_n = u_0(1+\\alpha h)^n$ в однородном случае, затухание при множителе $\\le 1$)."
   },
   {
-   "line": 191,
+   "line": 190,
    "page_price": "",
    "verdict": "ok",
    "note": "«Оценка расхождения в момент t этой стадией»: euler_divergence_expt : forall f L, 0 <= L -> (липшицевость f по y) -> forall t, 0 <= t -> forall (k : nat) (y0 z0 : Q), Qabs (euler f (t / inject_Z (Z.of_nat (S k))) y0 (S k) - euler f (t / inject_Z (Z.of_nat (S k))) z0 (S k)) <= expt_process (L * t) k * Qabs (y0 - z0) (ProcessGronwallInequality.v:381) — подстановка шага h = t/(k+1) в оценку расхождения: за k+1 шагов, то есть в момент t. Closed under the global context.",
@@ -593,7 +593,7 @@
    "claim": "Венчает — тождество множителя $(1+Lt/n)^n$ со стадией $e^{Lt}$-процесса и оценка расхождения в момент $t$ этой стадией: лестница стадий не убывает, ограничена и образует процесс Коши."
   },
   {
-   "line": 191,
+   "line": 190,
    "page_price": "",
    "verdict": "ok",
    "note": "«Лестница стадий не убывает»: expt_monotone : forall s k, 0 <= s -> expt_process s k <= expt_process s (S k) (ProcessExpLadder.v:396). Closed under the global context.",
@@ -603,7 +603,7 @@
    "claim": "Венчает — тождество множителя $(1+Lt/n)^n$ со стадией $e^{Lt}$-процесса и оценка расхождения в момент $t$ этой стадией: лестница стадий не убывает, ограничена и образует процесс Коши."
   },
   {
-   "line": 191,
+   "line": 190,
    "page_price": "",
    "verdict": "ok",
    "note": "«Ограничена»: expt_bounded : forall s m k0, 0 <= s -> s < inject_Z (Z.of_nat (S k0)) -> expt_process s m <= 1 / qpow (1 - s / inject_Z (Z.of_nat (S k0))) (S k0) (ProcessExpLadder.v:519) — потолок рационален и от номера стадии m не зависит. Closed under the global context.",
@@ -613,7 +613,7 @@
    "claim": "Венчает — тождество множителя $(1+Lt/n)^n$ со стадией $e^{Lt}$-процесса и оценка расхождения в момент $t$ этой стадией: лестница стадий не убывает, ограничена и образует процесс Коши."
   },
   {
-   "line": 191,
+   "line": 190,
    "page_price": "",
    "verdict": "ok",
    "note": "«И образует процесс Коши»: expt_process_is_Cauchy : forall s, 0 <= s -> is_Cauchy (expt_process s) (ProcessExpLadder.v:565); is_Cauchy (ProcessCore.v:68): для всякого eps > 0 найдётся N, за которым стадии отличаются меньше чем на eps. При s = L·t — growth_factor_is_Cauchy (ProcessGronwallInequality.v:502). Closed under the global context.",
@@ -623,7 +623,7 @@
    "claim": "Венчает — тождество множителя $(1+Lt/n)^n$ со стадией $e^{Lt}$-процесса и оценка расхождения в момент $t$ этой стадией: лестница стадий не убывает, ограничена и образует процесс Коши."
   },
   {
-   "line": 228,
+   "line": 227,
    "page_price": "",
    "verdict": "ok",
    "note": "«Единственность вписывается как предельный случай (нулевое возмущение)»: picard_unique_as_zero_perturbation : forall y0 z0 N (y z : nat -> Q), y0 == z0 -> (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> (forall k, (k <= N)%nat -> picard_op f h z0 z k == z k) -> forall k, (k <= N)%nat -> y k == z k (ProcessGronwallInequality.v:299) — единственность получена из picard_fixed_stability (:284) при нулевом возмущении. Closed under the global context.",
@@ -633,7 +633,7 @@
    "claim": "Единственность вписывается как предельный случай (нулевое возмущение), а Гронуолл — как общее Правило, частным случаем которого служит оценка расхождения."
   },
   {
-   "line": 228,
+   "line": 227,
    "page_price": "",
    "verdict": "ok",
    "note": "«Гронуолл — общее Правило»: gronwall_inequality : forall alpha beta h (u : nat -> Q), 0 <= 1 + alpha * h -> (forall n, u (S n) <= (1 + alpha * h) * u n + beta * h) -> forall n, u n <= gronwall_iterate alpha beta h (u 0) n (ProcessGronwallInequality.v:104); с отдельным началом u 0 <= u0 — gronwall_inequality_from (:90). Последовательность u произвольна; условие на множитель существенно — gronwall_inequality_needs_nonneg_factor (:174). Closed under the global context.",
@@ -643,7 +643,7 @@
    "claim": "Единственность вписывается как предельный случай (нулевое возмущение), а Гронуолл — как общее Правило, частным случаем которого служит оценка расхождения."
   },
   {
-   "line": 241,
+   "line": 240,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новый опорный файл в сноске. ProcessGronwallInequality.v: 37 Qed и одно определение (gronwall_cex); строк Axiom, Parameter, Admitted нет. Неравенство для произвольной последовательности — gronwall_inequality (:104); оценка расхождения как его случай — euler_divergence_gronwall (:227); оценки в момент t — euler_divergence_expt (:381), euler_divergence_uniform (:405); затухание — gronwall_iterate_decay (:523), gronwall_iterate_vanishes (:596).",
@@ -653,7 +653,7 @@
    "assumptions": "все 38 объявлений ProcessGronwallInequality.v: Closed under the global context"
   },
   {
-   "line": 241,
+   "line": 240,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новый опорный файл в сноске (шаг 1 Части VIII). ProcessExpLadder.v: 44 Qed; строк Axiom, Parameter, Admitted нет. Рост — expt_monotone (:396); ограниченность — expt_bounded (:519); свойство Коши — expt_process_is_Cauchy (:565).",
@@ -663,7 +663,7 @@
    "assumptions": "все 44 утверждения ProcessExpLadder.v: Closed under the global context"
   },
   {
-   "line": 242,
+   "line": 241,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новое имя в сноске. picard_unique_any_rate : forall (f : Q -> Q -> Q) (L : Q), (forall t y1 y2, Qabs (f t y1 - f t y2) <= L * Qabs (y1 - y2)) -> forall (h y0 : Q) (N : nat) (y z : nat -> Q), (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> (forall k, (k <= N)%nat -> picard_op f h y0 z k == z k) -> forall k, (k <= N)%nat -> y k == z k (ProcessPicardGridSolution.v:330); посылки L * Tlen < 1 нет. Closed under the global context.",
@@ -673,37 +673,37 @@
    "claim": "`picard_unique` в `ProcessPicardOperator.v`: при $LT<1$, если две грид-функции неподвижны под оператором Пикара, они совпадают во всех узлах сетки; без условия на $LT$ — `picard_unique_any_rate` (`ProcessPicardGridSolution.v`)."
   },
   {
-   "line": 242,
+   "line": 241,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. picard_fixed_stability : forall y0 z0 N (y z : nat -> Q), (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> (forall k, (k <= N)%nat -> picard_op f h z0 z k == z k) -> forall k, (k <= N)%nat -> Qabs (y k - z k) <= qpow (1 + L * h) k * Qabs (y0 - z0) (ProcessGronwallInequality.v:284). Опора — picard_fixed_eq_euler (ProcessPicardGridSolution.v:366): неподвижная точка сеточного оператора Пикара есть ломаная Эйлера; ломаная неподвижна — euler_is_picard_fixed (:274). Условия L·T < 1 нет. Closed under the global context.",
+   "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. picard_fixed_stability : forall y0 z0 N (y z : nat -> Q), (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> (forall k, (k <= N)%nat -> picard_op f h z0 z k == z k) -> forall k, (k <= N)%nat -> Qabs (y k - z k) <= qpow (1 + L * h) k * Qabs (y0 - z0) (ProcessGronwallInequality.v:284). Опора — picard_fixed_eq_euler (ProcessPicardGridSolution.v:366): неподвижная точка сеточного оператора Пикара есть ломаная Эйлера; ломаная неподвижна — euler_is_picard_fixed (:274). Условия L·T < 1 нет. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "picard_fixed_stability",
    "file": "src/process/ProcessGronwallInequality.v",
    "assumptions": "Closed under the global context",
-   "claim": "Прочтение «единственность есть устойчивость при нулевом возмущении» записано теоремами в `ProcessGronwallInequality.v`: две неподвижные точки с началами $y_0$ и $\\tilde y_0$ расходятся в узле $k$ не более чем в $(1+Lh)^k$ раз от $\\lvert y_0 - \\tilde y_0\\rvert$ (`picard_fixed_stability`), при равных началах они совпадают (`picard_unique_as_zero_perturbation`); для самих ломаных Эйлера — `euler_same_start`. 0 аксиом (Глава 8.3)."
+   "claim": "теоремами в `ProcessGronwallInequality.v`: две неподвижные точки с началами $y_0$ и $\\tilde y_0$ расходятся в узле $k$ не более чем в $(1+Lh)^k$ раз от $\\lvert y_0 - \\tilde y_0\\rvert$ (`picard_fixed_stability`), при равных началах они совпадают (`picard_unique_as_zero_perturbation`); для самих ломаных Эйлера — `euler_same_start`. На непрерывном рациональном отрезке"
   },
   {
-   "line": 242,
+   "line": 241,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "picard_unique_as_zero_perturbation : forall y0 z0 N (y z : nat -> Q), y0 == z0 -> (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> (forall k, (k <= N)%nat -> picard_op f h z0 z k == z k) -> forall k, (k <= N)%nat -> y k == z k (ProcessGronwallInequality.v:299) — единственность получена из picard_fixed_stability (:284) при нулевом возмущении. Closed under the global context.",
+   "note": "picard_unique_as_zero_perturbation : forall y0 z0 N (y z : nat -> Q), y0 == z0 -> (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> (forall k, (k <= N)%nat -> picard_op f h z0 z k == z k) -> forall k, (k <= N)%nat -> y k == z k (ProcessGronwallInequality.v:299) — единственность получена из picard_fixed_stability (:284) при нулевом возмущении. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "picard_unique_as_zero_perturbation",
    "file": "src/process/ProcessGronwallInequality.v",
    "assumptions": "Closed under the global context",
-   "claim": "Прочтение «единственность есть устойчивость при нулевом возмущении» записано теоремами в `ProcessGronwallInequality.v`: две неподвижные точки с началами $y_0$ и $\\tilde y_0$ расходятся в узле $k$ не более чем в $(1+Lh)^k$ раз от $\\lvert y_0 - \\tilde y_0\\rvert$ (`picard_fixed_stability`), при равных началах они совпадают (`picard_unique_as_zero_perturbation`); для самих ломаных Эйлера — `euler_same_start`. 0 аксиом (Глава 8.3)."
+   "claim": "точки с началами $y_0$ и $\\tilde y_0$ расходятся в узле $k$ не более чем в $(1+Lh)^k$ раз от $\\lvert y_0 - \\tilde y_0\\rvert$ (`picard_fixed_stability`), при равных началах они совпадают (`picard_unique_as_zero_perturbation`); для самих ломаных Эйлера — `euler_same_start`. На непрерывном рациональном отрезке локального цилиндра Коши ($MT\\le b$, $LT<1$), где конечный максимум"
   },
   {
-   "line": 242,
+   "line": 241,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "euler_same_start : forall y0 z0 n, y0 == z0 -> euler f h y0 n == euler f h z0 n (ProcessGronwallInequality.v:255) — следствие оценки расхождения при нулевом возмущении. Посылки раздела StabilityIsGronwall: 0 <= L, липшицевость f по второму аргументу с константой L, 0 <= h. Closed under the global context.",
+   "note": "euler_same_start : forall y0 z0 n, y0 == z0 -> euler f h y0 n == euler f h z0 n (ProcessGronwallInequality.v:255) — следствие оценки расхождения при нулевом возмущении. Посылки раздела StabilityIsGronwall: 0 <= L, липшицевость f по второму аргументу с константой L, 0 <= h. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "euler_same_start",
    "file": "src/process/ProcessGronwallInequality.v",
    "assumptions": "Closed under the global context",
-   "claim": "Прочтение «единственность есть устойчивость при нулевом возмущении» записано теоремами в `ProcessGronwallInequality.v`: две неподвижные точки с началами $y_0$ и $\\tilde y_0$ расходятся в узле $k$ не более чем в $(1+Lh)^k$ раз от $\\lvert y_0 - \\tilde y_0\\rvert$ (`picard_fixed_stability`), при равных началах они совпадают (`picard_unique_as_zero_perturbation`); для самих ломаных Эйлера — `euler_same_start`. 0 аксиом (Глава 8.3)."
+   "claim": "чем в $(1+Lh)^k$ раз от $\\lvert y_0 - \\tilde y_0\\rvert$ (`picard_fixed_stability`), при равных началах они совпадают (`picard_unique_as_zero_perturbation`); для самих ломаных Эйлера — `euler_same_start`. На непрерывном рациональном отрезке локального цилиндра Коши ($MT\\le b$, $LT<1$), где конечный максимум `gmax` неприменим, конструктивная единственность любых двух"
   },
   {
-   "line": 244,
+   "line": 243,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. euler_diff_bound_sharp : forall L h y0 z0 n, 0 <= L -> 0 <= h -> Qabs (euler (fun _ y => L * y) h y0 n - euler (fun _ y => L * y) h z0 n) == qpow (1 + L * h) n * Qabs (y0 - z0) (ProcessGronwallInequality.v:360) — для правой части L·y в оценке стоит равенство; липшицевость этой правой части — linear_is_lipschitz (:351). Closed under the global context.",
@@ -713,7 +713,7 @@
    "claim": "Оценка точна: для $f(t,y) = Ly$ в ней стоит равенство (`euler_diff_bound_sharp`)."
   },
   {
-   "line": 244,
+   "line": 243,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. euler_continuous_dependence : forall n eps, 0 < eps -> exists delta, 0 < delta /\\ forall y0 z0, Qabs (y0 - z0) < delta -> Qabs (euler f h y0 n - euler f h z0 n) < eps (ProcessGronwallInequality.v:319) — при данном шаге h и данном числе шагов n. Посылки раздела StabilityIsGronwall: 0 <= L, липшицевость f по второму аргументу с константой L, 0 <= h. Closed under the global context.",
@@ -723,7 +723,7 @@
    "claim": "«Малое возмущение даёт малое расхождение» в форме «для всякого $\\varepsilon$ найдётся $\\delta$» — `euler_continuous_dependence` (на данном шаге) и `euler_continuous_dependence_uniform` (в момент $t$: одно $\\delta$ для всякого числа шагов) в `ProcessGronwallInequality.v`. 0 аксиом."
   },
   {
-   "line": 244,
+   "line": 243,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "euler_continuous_dependence_uniform : forall f L, 0 <= L -> (липшицевость f по y) -> forall t, 0 <= t -> forall eps, 0 < eps -> exists delta, 0 < delta /\\ forall (k : nat) (y0 z0 : Q), Qabs (y0 - z0) < delta -> Qabs (euler f (t / inject_Z (Z.of_nat (S k))) y0 (S k) - euler f (t / inject_Z (Z.of_nat (S k))) z0 (S k)) < eps (ProcessGronwallInequality.v:467) — delta выбирается до числа шагов k: одно для всех сеток, приводящих в момент t. Closed under the global context.",
@@ -733,7 +733,7 @@
    "claim": "«Малое возмущение даёт малое расхождение» в форме «для всякого $\\varepsilon$ найдётся $\\delta$» — `euler_continuous_dependence` (на данном шаге) и `euler_continuous_dependence_uniform` (в момент $t$: одно $\\delta$ для всякого числа шагов) в `ProcessGronwallInequality.v`. 0 аксиом."
   },
   {
-   "line": 246,
+   "line": 245,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новое имя в сноске. euler_bound_is_gronwall_iterate : forall L h d n, qpow (1 + L * h) n * d == gronwall_iterate L 0 h d n (ProcessGronwallInequality.v:197) — правая часть euler_diff_bound есть однородная итерация Гронуолла с alpha = L, u0 = d. Две степенные функции, qpow (ProcessExpProcess.v:36) и Qpow (SeriesConvergence.v:35), совпадают — qpow_is_Qpow (:189). Closed under the global context.",
@@ -743,7 +743,7 @@
    "claim": "При $\\alpha=L$ это правая часть `euler_diff_bound` (`euler_bound_is_gronwall_iterate`)."
   },
   {
-   "line": 246,
+   "line": 245,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. gronwall_inequality : forall alpha beta h (u : nat -> Q), 0 <= 1 + alpha * h -> (forall n, u (S n) <= (1 + alpha * h) * u n + beta * h) -> forall n, u n <= gronwall_iterate alpha beta h (u 0) n (ProcessGronwallInequality.v:104); с отдельным началом u 0 <= u0 — gronwall_inequality_from (:90). Последовательность u произвольна; условие на множитель существенно — gronwall_inequality_needs_nonneg_factor (:174). Closed under the global context.",
@@ -753,7 +753,7 @@
    "claim": "Само неравенство — для всякой последовательности, растущей не быстрее шага, при неотрицательном множителе $1+\\alpha h$ — `gronwall_inequality` (однородный случай — `gronwall_inequality_hom`, с притоком в явном виде — `gronwall_inequality_forced`); оценка расхождения как его случай — `euler_divergence_gronwall`. Все — в `ProcessGronwallInequality.v`, 0 аксиом."
   },
   {
-   "line": 246,
+   "line": 245,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "gronwall_inequality_hom : forall alpha h (u : nat -> Q), 0 <= 1 + alpha * h -> (forall n, u (S n) <= (1 + alpha * h) * u n) -> forall n, u n <= u 0 * Qpow (1 + alpha * h) n (ProcessGronwallInequality.v:115) — от рекуррентной оценки произвольной последовательности к геометрической оценке. Closed under the global context.",
@@ -763,7 +763,7 @@
    "claim": "Само неравенство — для всякой последовательности, растущей не быстрее шага, при неотрицательном множителе $1+\\alpha h$ — `gronwall_inequality` (однородный случай — `gronwall_inequality_hom`, с притоком в явном виде — `gronwall_inequality_forced`); оценка расхождения как его случай — `euler_divergence_gronwall`. Все — в `ProcessGronwallInequality.v`, 0 аксиом."
   },
   {
-   "line": 246,
+   "line": 245,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "gronwall_inequality_forced : forall alpha beta h (u : nat -> Q), 0 < alpha -> 0 <= h -> (forall n, u (S n) <= (1 + alpha * h) * u n + beta * h) -> forall n, u n <= (u 0 + beta / alpha) * Qpow (1 + alpha * h) n - beta / alpha (ProcessGronwallInequality.v:150); посылки здесь сильнее: 0 < alpha и 0 <= h. Явный вид итерации — gronwall_iterate_closed (:131); при alpha = 0 приток накапливается линейно — gronwall_iterate_alpha_zero (:141). Closed under the global context.",
@@ -773,7 +773,7 @@
    "claim": "Само неравенство — для всякой последовательности, растущей не быстрее шага, при неотрицательном множителе $1+\\alpha h$ — `gronwall_inequality` (однородный случай — `gronwall_inequality_hom`, с притоком в явном виде — `gronwall_inequality_forced`); оценка расхождения как его случай — `euler_divergence_gronwall`. Все — в `ProcessGronwallInequality.v`, 0 аксиом."
   },
   {
-   "line": 246,
+   "line": 245,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "euler_divergence_gronwall : forall y0 z0 n, Qabs (euler f h y0 n - euler f h z0 n) <= gronwall_iterate L 0 h (Qabs (y0 - z0)) n (ProcessGronwallInequality.v:227); доказательство — применение gronwall_inequality_from (:90) к последовательности |Δ_n| с шагом euler_step_diff (ProcessODEStability.v:64). Посылки раздела StabilityIsGronwall: 0 <= L, липшицевость f по второму аргументу с константой L, 0 <= h. В записи страницы — euler_divergence_gronwall_Qpow (:243). Closed under the global context.",
@@ -783,7 +783,7 @@
    "claim": "Само неравенство — для всякой последовательности, растущей не быстрее шага, при неотрицательном множителе $1+\\alpha h$ — `gronwall_inequality` (однородный случай — `gronwall_inequality_hom`, с притоком в явном виде — `gronwall_inequality_forced`); оценка расхождения как его случай — `euler_divergence_gronwall`. Все — в `ProcessGronwallInequality.v`, 0 аксиом."
   },
   {
-   "line": 247,
+   "line": 246,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новое имя в сноске. decay_factor_needs_u0_nonneg : ~ (forall r u0 n, 0 <= r -> r <= 1 -> u0 * Qpow r n <= u0) (ProcessGronwallInequality.v:513) — свидетель: u0 = −1, r = 1/2, n = 1. Closed under the global context.",
@@ -793,7 +793,7 @@
    "claim": "`gronwall_decay_factor` в `ProcessGronwall.v`: для $0 \\le r \\le 1$ и $u_0 \\ge 0$ выполнено $u_0 r^n \\le u_0$; без условия $u_0 \\ge 0$ это неверно (`decay_factor_needs_u0_nonneg`)."
   },
   {
-   "line": 247,
+   "line": 246,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. gronwall_iterate_decay : forall alpha h u0 n, 0 <= 1 + alpha * h -> 1 + alpha * h <= 1 -> 0 <= u0 -> gronwall_iterate alpha 0 h u0 n <= u0 (ProcessGronwallInequality.v:523) — о самой итерации. Closed under the global context.",
@@ -803,7 +803,7 @@
    "claim": "Для самой итерации — `gronwall_iterate_decay` ($u_n \\le u_0$) и `gronwall_iterate_decay_monotone` ($u_{n+1} \\le u_n$) в `ProcessGronwallInequality.v`."
   },
   {
-   "line": 247,
+   "line": 246,
    "page_price": "",
    "verdict": "ok",
    "note": "gronwall_iterate_decay_monotone : forall alpha h u0 n, 0 <= 1 + alpha * h -> 1 + alpha * h <= 1 -> 0 <= u0 -> gronwall_iterate alpha 0 h u0 (S n) <= gronwall_iterate alpha 0 h u0 n (ProcessGronwallInequality.v:544); неотрицательность итерации — gronwall_iterate_hom_nonneg (:531). Closed under the global context.",
@@ -813,7 +813,7 @@
    "claim": "Для самой итерации — `gronwall_iterate_decay` ($u_n \\le u_0$) и `gronwall_iterate_decay_monotone` ($u_{n+1} \\le u_n$) в `ProcessGronwallInequality.v`."
   },
   {
-   "line": 247,
+   "line": 246,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза; r на странице — множитель 1 + alpha·h. gronwall_iterate_abs_monotone : forall alpha h u0 n, Qabs (1 + alpha * h) <= 1 -> Qabs (gronwall_iterate alpha 0 h u0 (S n)) <= Qabs (gronwall_iterate alpha 0 h u0 n) (ProcessGronwallInequality.v:578). Closed under the global context.",
@@ -823,7 +823,7 @@
    "claim": "При начале любого знака убывает модуль: если $\\lvert r\\rvert \\le 1$, то $\\lvert u_{n+1}\\rvert \\le \\lvert u_n\\rvert \\le \\lvert u_0\\rvert$ (`gronwall_iterate_abs_monotone`, `gronwall_iterate_abs_decay`), а при $\\lvert r\\rvert < 1$ итерация стремится к нулю (`gronwall_iterate_vanishes`). 0 аксиом."
   },
   {
-   "line": 247,
+   "line": 246,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "gronwall_iterate_abs_decay : forall alpha h u0 n, Qabs (1 + alpha * h) <= 1 -> Qabs (gronwall_iterate alpha 0 h u0 n) <= Qabs u0 (ProcessGronwallInequality.v:570) — начало любого знака. Closed under the global context. Равенство для модуля: gronwall_iterate_abs : forall alpha h u0 n, Qabs (gronwall_iterate alpha 0 h u0 n) == Qabs u0 * Qpow (Qabs (1 + alpha * h)) n (ProcessGronwallInequality.v:558). Closed under the global context.",
@@ -833,7 +833,7 @@
    "claim": "При начале любого знака убывает модуль: если $\\lvert r\\rvert \\le 1$, то $\\lvert u_{n+1}\\rvert \\le \\lvert u_n\\rvert \\le \\lvert u_0\\rvert$ (`gronwall_iterate_abs_monotone`, `gronwall_iterate_abs_decay`), а при $\\lvert r\\rvert < 1$ итерация стремится к нулю (`gronwall_iterate_vanishes`). 0 аксиом."
   },
   {
-   "line": 247,
+   "line": 246,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "gronwall_iterate_vanishes : forall alpha h u0, Qabs (1 + alpha * h) < 1 -> forall eps, 0 < eps -> exists N : nat, forall n, (N <= n)%nat -> Qabs (gronwall_iterate alpha 0 h u0 n) < eps (ProcessGronwallInequality.v:596); опора — Qpow_vanish (SeriesConvergence.v:164). Closed under the global context.",
@@ -843,7 +843,7 @@
    "claim": "При начале любого знака убывает модуль: если $\\lvert r\\rvert \\le 1$, то $\\lvert u_{n+1}\\rvert \\le \\lvert u_n\\rvert \\le \\lvert u_0\\rvert$ (`gronwall_iterate_abs_monotone`, `gronwall_iterate_abs_decay`), а при $\\lvert r\\rvert < 1$ итерация стремится к нулю (`gronwall_iterate_vanishes`). 0 аксиом."
   },
   {
-   "line": 248,
+   "line": 247,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. n на странице — число шагов k + 1. euler_divergence_expt : forall f L, 0 <= L -> (липшицевость f по y) -> forall t, 0 <= t -> forall (k : nat) (y0 z0 : Q), Qabs (euler f (t / inject_Z (Z.of_nat (S k))) y0 (S k) - euler f (t / inject_Z (Z.of_nat (S k))) z0 (S k)) <= expt_process (L * t) k * Qabs (y0 - z0) (ProcessGronwallInequality.v:381) — подстановка шага h = t/(k+1) в оценку расхождения: за k+1 шагов, то есть в момент t. Closed under the global context.",
@@ -853,7 +853,7 @@
    "claim": "Содержание тождеству дают теоремы: подстановка шага $h = t/n$ в оценку расхождения — `euler_divergence_expt` (`ProcessGronwallInequality.v`): расхождение в момент $t$ не больше стадии лестницы, умноженной на $\\lvert\\Delta_0\\rvert$;"
   },
   {
-   "line": 248,
+   "line": 247,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. expt_monotone : forall s k, 0 <= s -> expt_process s k <= expt_process s (S k) (ProcessExpLadder.v:396). Closed under the global context.",
@@ -863,7 +863,7 @@
    "claim": "стадии не убывают (`expt_monotone`) и ограничены числом, одним для всех (`expt_bounded`; оба — `ProcessExpLadder.v`), так что расхождение в момент $t$ оценено независимо от числа шагов (`euler_divergence_uniform`);"
   },
   {
-   "line": 248,
+   "line": 247,
    "page_price": "",
    "verdict": "ok",
    "note": "expt_bounded : forall s m k0, 0 <= s -> s < inject_Z (Z.of_nat (S k0)) -> expt_process s m <= 1 / qpow (1 - s / inject_Z (Z.of_nat (S k0))) (S k0) (ProcessExpLadder.v:519) — потолок рационален и от номера стадии m не зависит. Closed under the global context.",
@@ -873,7 +873,7 @@
    "claim": "стадии не убывают (`expt_monotone`) и ограничены числом, одним для всех (`expt_bounded`; оба — `ProcessExpLadder.v`), так что расхождение в момент $t$ оценено независимо от числа шагов (`euler_divergence_uniform`);"
   },
   {
-   "line": 248,
+   "line": 247,
    "page_price": "",
    "verdict": "ok",
    "note": "euler_divergence_uniform : те же посылки и forall k0 : nat, L * t < inject_Z (Z.of_nat (S k0)) -> forall (k : nat) (y0 z0 : Q), Qabs (...) <= 1 / qpow (1 - L * t / inject_Z (Z.of_nat (S k0))) (S k0) * Qabs (y0 - z0) (ProcessGronwallInequality.v:405) — правая часть от числа шагов k не зависит. При L·t < 1 — euler_divergence_expt_small (:423): не больше |y0 − z0| / (1 − L·t). Closed under the global context.",
@@ -883,7 +883,7 @@
    "claim": "стадии не убывают (`expt_monotone`) и ограничены числом, одним для всех (`expt_bounded`; оба — `ProcessExpLadder.v`), так что расхождение в момент $t$ оценено независимо от числа шагов (`euler_divergence_uniform`);"
   },
   {
-   "line": 248,
+   "line": 247,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 20.11 (Часть VIII, шаг 4, слово автора): новая фраза. expt_process_is_Cauchy : forall s, 0 <= s -> is_Cauchy (expt_process s) (ProcessExpLadder.v:565); is_Cauchy (ProcessCore.v:68): для всякого eps > 0 найдётся N, за которым стадии отличаются меньше чем на eps. При s = L·t — growth_factor_is_Cauchy (ProcessGronwallInequality.v:502). Closed under the global context.",
@@ -893,7 +893,7 @@
    "claim": "лестница множителей — процесс Коши с явным модулем (`expt_process_is_Cauchy`, `expt_modulus`); при $s = 1$ она совпадает с $e$-процессом (`expt_at_one`). 0 аксиом."
   },
   {
-   "line": 248,
+   "line": 247,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "expt_modulus : forall s k0, 0 <= s -> s < inject_Z (Z.of_nat (S k0)) -> forall m n, (k0 <= n)%nat -> expt_process s m - expt_process s n <= 1 / qpow (1 - s / inject_Z (Z.of_nat (S k0))) (S k0) * (s * s / inject_Z (Z.of_nat (S n))) (ProcessExpLadder.v:538) — явный модуль: зазор не больше B·s²/(n+1). Closed under the global context.",
@@ -903,7 +903,7 @@
    "claim": "лестница множителей — процесс Коши с явным модулем (`expt_process_is_Cauchy`, `expt_modulus`); при $s = 1$ она совпадает с $e$-процессом (`expt_at_one`). 0 аксиом."
   },
   {
-   "line": 248,
+   "line": 247,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "expt_at_one : forall k, expt_process 1 k = exp1_process k (ProcessExpLadder.v:347); exp1_process (ProcessExpProcess.v:47) — процесс (1 + 1/n)^n Глав 8.2 и 8.5. Closed under the global context.",
@@ -911,6 +911,24 @@
    "file": "src/process/ProcessExpLadder.v",
    "assumptions": "Closed under the global context",
    "claim": "лестница множителей — процесс Коши с явным модулем (`expt_process_is_Cauchy`, `expt_modulus`); при $s = 1$ она совпадает с $e$-процессом (`expt_at_one`). 0 аксиом."
+  },
+  {
+   "line": 241,
+   "theorem": "picard_diag_is_volterra_cyl_process",
+   "file": "src/process/ProcessCauchyCylinderODE.v",
+   "claim": "единственность любых двух процессов со значениями в полосе и равномерно затухающей невязкой Вольтерра (`is_volterra_cyl_process`, которой удовлетворяет `picard_diag` по `picard_diag_is_volterra_cyl_process`) доказана методом $2b$-бутстрапа в `volterra_process_unique` (`ProcessCauchyCylinderODE.v`). Все — 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.6, 2026-12-02): Модуль P1.6 ProcessCauchyCylinderODE.v (48 Qed + 2 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 241,
+   "theorem": "volterra_process_unique",
+   "file": "src/process/ProcessCauchyCylinderODE.v",
+   "claim": "невязкой Вольтерра (`is_volterra_cyl_process`, которой удовлетворяет `picard_diag` по `picard_diag_is_volterra_cyl_process`) доказана методом $2b$-бутстрапа в `volterra_process_unique` (`ProcessCauchyCylinderODE.v`). Все — 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.6, 2026-12-02): Модуль P1.6 ProcessCauchyCylinderODE.v (48 Qed + 2 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   }
  ]
 }
