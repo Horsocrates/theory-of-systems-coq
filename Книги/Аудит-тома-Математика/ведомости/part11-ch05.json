@@ -192,17 +192,17 @@
    "note": "abelian_solvable (:147): forall H, AbelianS H -> SolvableFrom H; производная подгруппа абелевой — тривиальная (abelian_IsDerived_trivial, :128). Пример: boolGroup = (bool, xorb) (:270), boolGroup_solvable (:283). Связь с радикалами — слова страницы, в файле её нет."
   },
   {
-   "line": 127,
+   "line": 218,
    "theorem": "S5_not_solvable",
    "file": "src/algebra/PermutationGroups.v",
-   "claim": "Движок даёт: $A_5$ не разрешима; а так как производная подгруппа $S_5$ есть $A_5$, не разрешима и $S_5$.[^11]",
+   "claim": "равенства; она не нужна). $A_5$ совершенна — `A5_perfect`; $A_5$ не разрешима — `A5_not_solvable`; производная подгруппа $S_5$ есть $A_5$ — `S5_derived_is_A5`; $S_5$ не разрешима — `S5_not_solvable` (через `derived_perfect_not_solvable`); свод — `quintic_group_engine`. Дополнительно в `algebra/QuinticUnsolvable.v` (6 Qed, 0 аксиом) для конкретной квинтики $x^5-6x+3$",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора) (вопрос 1 — вариант 1). S5_not_solvable (PermutationGroups.v:555): ~ Solvable S5 — из derived_perfect_not_solvable (:176), S5_derived_is_A5 (:535), A5sub_perfect (:526). S5 не совершенна: S5_not_perfect (:564). Closed under the global context. S5_derived_is_A5 (PermutationGroups.v:535): IsDerived S5 (fullS S5) A5sub — всякий коммутатор двух перестановок чётен (S5_comm_even, :509), и всякая чётная перестановка есть коммутатор. Closed under the global context.",
+   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора) (вопрос 1 — вариант 1). S5_not_solvable (PermutationGroups.v:555): ~ Solvable S5 — из derived_perfect_not_solvable (:176), S5_derived_is_A5 (:535), A5sub_perfect (:526). S5 не совершенна: S5_not_perfect (:564). Closed under the global context. S5_derived_is_A5 (PermutationGroups.v:535): IsDerived S5 (fullS S5) A5sub — всякий коммутатор двух перестановок чётен (S5_comm_even, :509), и всякая чётная перестановка есть коммутатор. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 132,
+   "line": 130,
    "theorem": "A5_perfect",
    "file": "src/algebra/PermutationGroups.v",
    "claim": "Сам *движок* (совершенная нетривиальная$ \\Rightarrow$ не разрешима) доказан полностью, и его посылка «$A_5$ совершенна» не принята, а *проверена* перебором на 60 элементах; *простота* $A_5$ (перебор нормальных подгрупп) для этого не понадобилась и не доказывается.",
@@ -212,7 +212,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 135,
+   "line": 133,
    "theorem": "A5_not_solvable",
    "file": "src/algebra/PermutationGroups.v",
    "claim": "Неразрешимость $A_5$ и $S_5$ — теоремы, *0 аксиом*, а не флаг `s5_is_solvable := false`.",
@@ -222,7 +222,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 141,
+   "line": 139,
    "theorem": "perfect_nonabelian_not_solvable_nodec",
    "file": "src/algebra/PermutationGroups.v",
    "claim": "Теорема (0 аксиом): совершенная неабелева/нетривиальная не разрешима. Применение к квинтике: $A_5$ совершенна и $A_5$ — коммутант $S_5$ (доказано перебором), поэтому $S_5$ не разрешима; классическим чтением остаётся, что группа общей квинтики есть $S_5$ и что решение в радикалах равносильно разрешимости группы; сам движок полон.*",
@@ -232,7 +232,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 156,
+   "line": 154,
    "theorem": "galois_inclusion_reversing",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "**Корректность.** Соответствие корректно: каждый автоморфизм — гомоморфизм, неподвижный на $ℚ$; неподвижные подполя вычислены; включение обращается (для всех пар подгрупп, в обе стороны). Движок корректен: разрешимость определена через производный ряд, и совершенство даёт строгую неразрешимость.",
@@ -242,7 +242,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 162,
+   "line": 160,
    "theorem": "S5_has_120_elements",
    "file": "src/algebra/PermutationGroups.v",
    "claim": "Конкретную некоммутативную $S_3$; группы $S_5$ и $A_5$ целиком ($120$ и $60$ элементов).",
@@ -252,7 +252,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 172,
+   "line": 170,
    "theorem": "galois_correspondence_Q23",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "*(а)* Соответствие построено для *конкретного* $ℚ[\\sqrt2,\\sqrt3]$ — с классификацией автоморфизмов и таблицей в обе стороны; полнота списка промежуточных полей доказана при посылке, что о $\\sqrt2$, $\\sqrt3$, $\\sqrt6$ решено, лежат ли они в поле; абстрактное соответствие $L/K\\mapsto\\Aut(L/K)$ для произвольного $L/K$ и Основная теорема в полной общности — не построены.",
@@ -262,7 +262,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 176,
+   "line": 174,
    "theorem": "A5_perfect",
    "file": "src/algebra/PermutationGroups.v",
    "claim": "*(б)* Движок неразрешимости полон (совершенная нетривиальная$ \\Rightarrow$ не разрешима, 0 аксиом) и применён: совершенность $A_5$ доказана перебором, $S_5$ не разрешима; простота $A_5$ не доказывается — движку она не нужна.",
@@ -272,7 +272,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 179,
+   "line": 177,
    "theorem": null,
    "file": "src/algebra/SolvableGroup.v",
    "claim": "Полной теоремы Абеля–Руффини (квинтика$ \\to S_5$ через неприводимость${}+{}$эквивалентность «радикальная башня${}\\Leftrightarrow{}$разрешимая группа») нет.",
@@ -281,7 +281,7 @@
    "note": "Верно: определений «группа Галуа многочлена» и «разрешимо в радикалах» в src/algebra нет (поиск); единственное объявление со словом radicals — quintic_not_solvable_by_radicals (GaloisCorrespondence.v:167), равенство s5_is_solvable = false на флаге."
   },
   {
-   "line": 184,
+   "line": 182,
    "theorem": "A5_perfect",
    "file": "src/algebra/PermutationGroups.v",
    "claim": "неразрешимость — совершенное ядро (движок, 0 аксиом; совершенность $A_5$ доказана).",
@@ -291,7 +291,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 189,
+   "line": 187,
    "theorem": "galois_correspondence_Q23",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "*Соответствие Галуа* для $ℚ[\\sqrt2,\\sqrt3]$ — не совпадение счётчиков, а сами четыре автоморфизма, группа $V_4$, вычисленные неподвижные подполя и обращающее порядок сопоставление подгруппа$ \\leftrightarrow$ подполе (таблица доказана в обе стороны; полнота списка полей — при посылке о трёх корнях).",
@@ -301,7 +301,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 192,
+   "line": 190,
    "theorem": "quintic_group_engine",
    "file": "src/algebra/PermutationGroups.v",
    "claim": "*Неразрешимость квинтики* — не флаг, а движок: разрешимость через производный ряд, теорема «совершенная неабелева/нетривиальная не разрешима» (0 аксиом); совершенность $A_5$ и неразрешимость $S_5$ доказаны, к общей квинтике они прилагаются классическим чтением.",
@@ -311,7 +311,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 210,
+   "line": 208,
    "theorem": "v4_subgroup_count",
    "file": "src/algebra/GaloisCorrespondence.v",
    "claim": "Числовой слой — `algebra/GaloisCorrespondence.v` (`v4_subgroup_count`${}=5={}$`biquadratic_field_count`, `s5_is_solvable`${}={}$`false`).",
@@ -320,7 +320,7 @@
    "note": "Definition v4_subgroup_count : nat := 5 (:52) — постоянная; страница называет слой числовым."
   },
   {
-   "line": 210,
+   "line": 208,
    "theorem": "biquadratic_field_count",
    "file": "src/algebra/GaloisCorrespondence.v",
    "claim": "Числовой слой — `algebra/GaloisCorrespondence.v` (`v4_subgroup_count`${}=5={}$`biquadratic_field_count`, `s5_is_solvable`${}={}$`false`).",
@@ -329,7 +329,7 @@
    "note": "Definition biquadratic_field_count : nat := 5 (:69) — постоянная; равенство двух постоянных — correspondence_biquadratic (:75)."
   },
   {
-   "line": 210,
+   "line": 208,
    "theorem": "false",
    "external": true,
    "assumptions": "Closed under the global context",
@@ -339,7 +339,7 @@
    "note": "Конструктор типа bool стандартной библиотеки (Corelib.Init.Datatypes.false); значение флага s5_is_solvable."
   },
   {
-   "line": 210,
+   "line": 208,
    "theorem": null,
    "file": "src/algebra/GaloisQ23.v",
    "claim": "Конкретная таблица соответствия — `algebra/GaloisQ23.v`; движок — `algebra/SolvableGroup.v` (обе — 0 аксиом).",
@@ -349,7 +349,7 @@
    "assumptions": "все объявления GaloisQ23.v и SolvableGroup.v: Closed under the global context"
   },
   {
-   "line": 211,
+   "line": 209,
    "theorem": "a_id",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v`: `a_id`, `a_sig`, `a_tau`, `a_st`.",
@@ -358,7 +358,7 @@
    "note": "Definition a_id (u : E) : E := u (:49)."
   },
   {
-   "line": 211,
+   "line": 209,
    "theorem": "a_sig",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v`: `a_id`, `a_sig`, `a_tau`, `a_st`.",
@@ -367,7 +367,7 @@
    "note": "a_sig u := mkE (c0 u) (- c1 u) (c2 u) (- c3 u) (:50): меняет знак при √2 и √6."
   },
   {
-   "line": 211,
+   "line": 209,
    "theorem": "a_tau",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v`: `a_id`, `a_sig`, `a_tau`, `a_st`.",
@@ -376,7 +376,7 @@
    "note": "a_tau u := mkE (c0 u) (c1 u) (- c2 u) (- c3 u) (:51): меняет знак при √3 и √6."
   },
   {
-   "line": 211,
+   "line": 209,
    "theorem": "a_st",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v`: `a_id`, `a_sig`, `a_tau`, `a_st`.",
@@ -385,7 +385,7 @@
    "note": "a_st u := mkE (c0 u) (- c1 u) (- c2 u) (c3 u) (:52): меняет знак при √2 и √3."
   },
   {
-   "line": 211,
+   "line": 209,
    "theorem": "sig_add",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "Файл проверяет их действие, гомоморфность (`sig_add`/`sig_mul` и т. д.), неподвижность на $ℚ$ (`base_fixed_by_all`), композиции и неподвижные подполя; *классификация* «любое отображение, сохраняющее сложение, умножение и $ℚ$, — одно из этих четырёх» — `galois_group_exactly_four` (`algebra/FieldQ23.v`).",
@@ -394,7 +394,7 @@
    "note": "sig_add (:70): Eeq (a_sig (Eadd u v)) (Eadd (a_sig u) (a_sig v)); так же tau_add (:73), st_add (:76). Согласованность отображений с Eeq в файле не записана (Check.v, sig_compat и др.)."
   },
   {
-   "line": 211,
+   "line": 209,
    "theorem": "sig_mul",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "Файл проверяет их действие, гомоморфность (`sig_add`/`sig_mul` и т. д.), неподвижность на $ℚ$ (`base_fixed_by_all`), композиции и неподвижные подполя; *классификация* «любое отображение, сохраняющее сложение, умножение и $ℚ$, — одно из этих четырёх» — `galois_group_exactly_four` (`algebra/FieldQ23.v`).",
@@ -403,7 +403,7 @@
    "note": "sig_mul (:81): Eeq (a_sig (Emul u v)) (Emul (a_sig u) (a_sig v)); так же tau_mul (:84), st_mul (:87)."
   },
   {
-   "line": 211,
+   "line": 209,
    "theorem": "base_fixed_by_all",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "Файл проверяет их действие, гомоморфность (`sig_add`/`sig_mul` и т. д.), неподвижность на $ℚ$ (`base_fixed_by_all`), композиции и неподвижные подполя; *классификация* «любое отображение, сохраняющее сложение, умножение и $ℚ$, — одно из этих четырёх» — `galois_group_exactly_four` (`algebra/FieldQ23.v`).",
@@ -412,7 +412,7 @@
    "note": "base_fixed_by_all (:179): forall a, fixed_by a_sig (Eofq a) /\\ fixed_by a_tau (Eofq a) /\\ fixed_by a_st (Eofq a)."
   },
   {
-   "line": 212,
+   "line": 210,
    "theorem": "sig_invol",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`sig_invol`, `sig_tau_eq_st` ($\\sigma\\circ\\tau=\\sigma\\tau$), `V4_abelian` ($\\sigma\\tau=\\tau\\sigma$).",
@@ -421,7 +421,7 @@
    "note": "sig_invol (:103): forall u, Eeq (a_sig (a_sig u)) u; так же tau_invol (:106), st_invol (:109)."
   },
   {
-   "line": 212,
+   "line": 210,
    "theorem": "sig_tau_eq_st",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`sig_invol`, `sig_tau_eq_st` ($\\sigma\\circ\\tau=\\sigma\\tau$), `V4_abelian` ($\\sigma\\tau=\\tau\\sigma$).",
@@ -430,7 +430,7 @@
    "note": "sig_tau_eq_st (:113): forall u, Eeq (a_sig (a_tau u)) (a_st u)."
   },
   {
-   "line": 212,
+   "line": 210,
    "theorem": "V4_abelian",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`sig_invol`, `sig_tau_eq_st` ($\\sigma\\circ\\tau=\\sigma\\tau$), `V4_abelian` ($\\sigma\\tau=\\tau\\sigma$).",
@@ -439,7 +439,7 @@
    "note": "V4_abelian (:120): forall u, Eeq (a_sig (a_tau u)) (a_tau (a_sig u)) — перестановочность σ и τ, как и сказано в сноске."
   },
   {
-   "line": 213,
+   "line": 211,
    "theorem": "fix_sig_iff",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`fix_sig_iff`: $\\mathrm{fixed\\_by}\\ \\sigma\\ u \\Leftrightarrow (c_1=0\\wedge c_3=0)$, то есть $u\\inℚ[\\sqrt3]$; аналогично `fix_tau_iff` ($ℚ[\\sqrt2]$), `fix_st_iff` ($ℚ[\\sqrt6]$), `fix_V4_iff` ($ℚ$).",
@@ -448,7 +448,7 @@
    "note": "fix_sig_iff (:132): fixed_by a_sig u <-> (c1 u == 0 /\\ c3 u == 0) — совпадает с формулой сноски."
   },
   {
-   "line": 213,
+   "line": 211,
    "theorem": "fix_tau_iff",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`fix_sig_iff`: $\\mathrm{fixed\\_by}\\ \\sigma\\ u \\Leftrightarrow (c_1=0\\wedge c_3=0)$, то есть $u\\inℚ[\\sqrt3]$; аналогично `fix_tau_iff` ($ℚ[\\sqrt2]$), `fix_st_iff` ($ℚ[\\sqrt6]$), `fix_V4_iff` ($ℚ$).",
@@ -457,7 +457,7 @@
    "note": "fix_tau_iff (:140): fixed_by a_tau u <-> (c2 u == 0 /\\ c3 u == 0)."
   },
   {
-   "line": 213,
+   "line": 211,
    "theorem": "fix_st_iff",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`fix_sig_iff`: $\\mathrm{fixed\\_by}\\ \\sigma\\ u \\Leftrightarrow (c_1=0\\wedge c_3=0)$, то есть $u\\inℚ[\\sqrt3]$; аналогично `fix_tau_iff` ($ℚ[\\sqrt2]$), `fix_st_iff` ($ℚ[\\sqrt6]$), `fix_V4_iff` ($ℚ$).",
@@ -466,7 +466,7 @@
    "note": "fix_st_iff (:148): fixed_by a_st u <-> (c1 u == 0 /\\ c2 u == 0)."
   },
   {
-   "line": 213,
+   "line": 211,
    "theorem": "fix_V4_iff",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`fix_sig_iff`: $\\mathrm{fixed\\_by}\\ \\sigma\\ u \\Leftrightarrow (c_1=0\\wedge c_3=0)$, то есть $u\\inℚ[\\sqrt3]$; аналогично `fix_tau_iff` ($ℚ[\\sqrt2]$), `fix_st_iff` ($ℚ[\\sqrt6]$), `fix_V4_iff` ($ℚ$).",
@@ -475,7 +475,7 @@
    "note": "fix_V4_iff (:156): (fixed_by a_sig u /\\ fixed_by a_tau u) <-> (c1 u == 0 /\\ c2 u == 0 /\\ c3 u == 0); неподвижность относительно всей четвёрки записана через σ и τ."
   },
   {
-   "line": 214,
+   "line": 212,
    "theorem": "correspondence_inclusion_reversing",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "Прежняя `correspondence_inclusion_reversing` (`GaloisQ23.v`) — одно включение, записанное в координатах.",
@@ -485,7 +485,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 215,
+   "line": 213,
    "theorem": "perm_compose",
    "file": "src/algebra/GaloisGroup.v",
    "claim": "`GaloisGroup.v`: `perm_compose`, `transpose`, `s3_non_commutative` (со свидетелями `s3_12_23_at_1`${}=2$ против `s3_23_12_at_1`${}=3$); `s3_order`${}=6$",
@@ -494,7 +494,7 @@
    "note": "Definition perm_compose (p q : Perm) : Perm := fun n => p (q n) (:33); Perm := nat -> nat (:29)."
   },
   {
-   "line": 215,
+   "line": 213,
    "theorem": "transpose",
    "file": "src/algebra/GaloisGroup.v",
    "claim": "`GaloisGroup.v`: `perm_compose`, `transpose`, `s3_non_commutative` (со свидетелями `s3_12_23_at_1`${}=2$ против `s3_23_12_at_1`${}=3$); `s3_order`${}=6$",
@@ -503,7 +503,7 @@
    "note": "Definition transpose (i j : nat) : Perm (:36) — обмен точек i и j."
   },
   {
-   "line": 215,
+   "line": 213,
    "theorem": "s3_non_commutative",
    "file": "src/algebra/GaloisGroup.v",
    "claim": "`GaloisGroup.v`: `perm_compose`, `transpose`, `s3_non_commutative` (со свидетелями `s3_12_23_at_1`${}=2$ против `s3_23_12_at_1`${}=3$); `s3_order`${}=6$",
@@ -512,7 +512,7 @@
    "note": "s3_non_commutative (:105): perm_compose s3_12 s3_23 1 <> perm_compose s3_23 s3_12 1. Closed under the global context."
   },
   {
-   "line": 215,
+   "line": 213,
    "theorem": "s3_12_23_at_1",
    "file": "src/algebra/GaloisGroup.v",
    "claim": "`GaloisGroup.v`: `perm_compose`, `transpose`, `s3_non_commutative` (со свидетелями `s3_12_23_at_1`${}=2$ против `s3_23_12_at_1`${}=3$); `s3_order`${}=6$",
@@ -521,7 +521,7 @@
    "note": "s3_12_23_at_1 (:117): perm_compose s3_12 s3_23 1 = 2."
   },
   {
-   "line": 215,
+   "line": 213,
    "theorem": "s3_23_12_at_1",
    "file": "src/algebra/GaloisGroup.v",
    "claim": "`GaloisGroup.v`: `perm_compose`, `transpose`, `s3_non_commutative` (со свидетелями `s3_12_23_at_1`${}=2$ против `s3_23_12_at_1`${}=3$); `s3_order`${}=6$",
@@ -530,7 +530,7 @@
    "note": "s3_23_12_at_1 (:120): perm_compose s3_23 s3_12 1 = 3."
   },
   {
-   "line": 215,
+   "line": 213,
    "theorem": "s3_order",
    "file": "src/algebra/GaloisGroup.v",
    "claim": "`GaloisGroup.v`: `perm_compose`, `transpose`, `s3_non_commutative` (со свидетелями `s3_12_23_at_1`${}=2$ против `s3_23_12_at_1`${}=3$); `s3_order`${}=6$",
@@ -539,7 +539,7 @@
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): число привязано к списку. Definition s3_order : nat := 6 (GaloisGroup.v:128); s3_order_is_length (algebra/PermutationGroups.v:126): GaloisGroup.s3_order = length s3_all."
   },
   {
-   "line": 216,
+   "line": 214,
    "theorem": "s5_order",
    "file": "src/algebra/GaloisCorrespondence.v",
    "claim": "`GaloisCorrespondence.v`: `s5_order`${}=120$, `a5_order`${}=60$, `a5_is_simple` — это *числовой маркер* (`a5_normal_subgroup_count`${}=2$), а не машинный перебор всех нормальных подгрупп $A_5$.",
@@ -548,7 +548,7 @@
    "note": "Definition s5_order : nat := 120 (:127) — постоянная; страница называет слой числовым."
   },
   {
-   "line": 216,
+   "line": 214,
    "theorem": "a5_order",
    "file": "src/algebra/GaloisCorrespondence.v",
    "claim": "`GaloisCorrespondence.v`: `s5_order`${}=120$, `a5_order`${}=60$, `a5_is_simple` — это *числовой маркер* (`a5_normal_subgroup_count`${}=2$), а не машинный перебор всех нормальных подгрупп $A_5$.",
@@ -557,7 +557,7 @@
    "note": "Definition a5_order : nat := 60 (:133) — постоянная."
   },
   {
-   "line": 216,
+   "line": 214,
    "theorem": "a5_is_simple",
    "file": "src/algebra/GaloisCorrespondence.v",
    "claim": "`GaloisCorrespondence.v`: `s5_order`${}=120$, `a5_order`${}=60$, `a5_is_simple` — это *числовой маркер* (`a5_normal_subgroup_count`${}=2$), а не машинный перебор всех нормальных подгрупп $A_5$.",
@@ -566,7 +566,7 @@
    "note": "a5_is_simple (:142): a5_normal_subgroup_count = 2 — равенство постоянной числу, reflexivity. Сноска называет это числовым маркером — верно."
   },
   {
-   "line": 216,
+   "line": 214,
    "theorem": "a5_normal_subgroup_count",
    "file": "src/algebra/GaloisCorrespondence.v",
    "claim": "`GaloisCorrespondence.v`: `s5_order`${}=120$, `a5_order`${}=60$, `a5_is_simple` — это *числовой маркер* (`a5_normal_subgroup_count`${}=2$), а не машинный перебор всех нормальных подгрупп $A_5$.",
@@ -575,7 +575,7 @@
    "note": "Definition a5_normal_subgroup_count : nat := 2 (:140) — постоянная."
   },
   {
-   "line": 217,
+   "line": 215,
    "theorem": "GroupStr",
    "file": "src/algebra/SolvableGroup.v",
    "claim": "`algebra/SolvableGroup.v` (0 аксиом): абстрактная группа `GroupStr` — запись, в которой аксиомы группы (ассоциативность, нейтраль, обратный) входят как *поля структуры*, а не как глобальные аксиомы теории; далее коммутатор, `IsDerived` (производная подгруппа как минимальная, содержащая все коммутаторы), индуктивный предикат `SolvableFrom`.",
@@ -584,7 +584,7 @@
    "note": "Record GroupStr (:40): носитель gT, операции gop, gid, ginv и пять полей-законов (gassoc, gidl, gidr, ginvl, ginvr) с равенством Лейбница. Коммутатор — comm (:81). Closed under the global context."
   },
   {
-   "line": 217,
+   "line": 215,
    "theorem": "IsDerived",
    "file": "src/algebra/SolvableGroup.v",
    "claim": "`algebra/SolvableGroup.v` (0 аксиом): абстрактная группа `GroupStr` — запись, в которой аксиомы группы (ассоциативность, нейтраль, обратный) входят как *поля структуры*, а не как глобальные аксиомы теории; далее коммутатор, `IsDerived` (производная подгруппа как минимальная, содержащая все коммутаторы), индуктивный предикат `SolvableFrom`.",
@@ -593,7 +593,7 @@
    "note": "IsDerived H D (:119): D лежит в H, содержит все коммутаторы элементов H и лежит во всякой подгруппе, их содержащей. Единственность — derived_unique (:156); существование — derived_exists (algebra/PermutationGroups.v:155)."
   },
   {
-   "line": 217,
+   "line": 215,
    "theorem": "SolvableFrom",
    "file": "src/algebra/SolvableGroup.v",
    "claim": "`algebra/SolvableGroup.v` (0 аксиом): абстрактная группа `GroupStr` — запись, в которой аксиомы группы (ассоциативность, нейтраль, обратный) входят как *поля структуры*, а не как глобальные аксиомы теории; далее коммутатор, `IsDerived` (производная подгруппа как минимальная, содержащая все коммутаторы), индуктивный предикат `SolvableFrom`.",
@@ -602,7 +602,7 @@
    "note": "Inductive SolvableFrom : SubGrp -> Prop (:138) с двумя правилами: solv_triv (подгруппа тривиальна) и solv_step (производная подгруппа разрешима)."
   },
   {
-   "line": 218,
+   "line": 216,
    "theorem": "perfect_nontrivial_not_solvable",
    "file": "src/algebra/SolvableGroup.v",
    "claim": "`perfect_nontrivial_not_solvable` (`SolvableGroup.v`): если $G$ совпадает со своей производной и содержит неединичный элемент, то $G$ не разрешима. Доказано конструктивно, 0 аксиом.",
@@ -611,7 +611,7 @@
    "note": "Утверждение (:216) доказано для всякой подгруппы H (в частности, для всей группы); Print Assumptions: Closed under the global context."
   },
   {
-   "line": 219,
+   "line": 217,
    "theorem": "abelian_solvable",
    "file": "src/algebra/SolvableGroup.v",
    "claim": "`abelian_solvable` и `boolGroup_solvable` (`SolvableGroup.v`).",
@@ -620,7 +620,7 @@
    "note": "abelian_solvable (:147): forall H, AbelianS H -> SolvableFrom H. Closed under the global context."
   },
   {
-   "line": 219,
+   "line": 217,
    "theorem": "boolGroup_solvable",
    "file": "src/algebra/SolvableGroup.v",
    "claim": "`abelian_solvable` и `boolGroup_solvable` (`SolvableGroup.v`).",
@@ -629,7 +629,7 @@
    "note": "boolGroup_solvable (:283): Solvable boolGroup, где boolGroup = (bool, xorb, false) (:270). Closed under the global context."
   },
   {
-   "line": 220,
+   "line": 218,
    "theorem": "quintic_galois_group_not_solvable",
    "file": "src/algebra/SolvableGroup.v",
    "claim": "`algebra/PermutationGroups.v`: *совершенная неабелева группа не разрешима* — `perfect_nonabelian_not_solvable_nodec` (в прежней `quintic_galois_group_not_solvable`, `SolvableGroup.v`, стоит ещё посылка о разрешимости равенства; она не нужна).",
@@ -637,15 +637,6 @@
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): названа как прежняя, с её лишней посылкой. Theorem quintic_galois_group_not_solvable (SolvableGroup.v:258): forall Quintic : GroupStr, (forall a b : gT Quintic, a = b \\/ a <> b) -> Perfect Quintic -> NonAbelianFull Quintic -> ~ Solvable Quintic. К S₅ она неприменима: S5_not_perfect (PermutationGroups.v:564). Closed under the global context.",
    "assumptions": "Closed under the global context"
-  },
-  {
-   "line": 220,
-   "theorem": null,
-   "file": "src/algebra/SolvableGroup.v",
-   "claim": "Связка «общая квинтика имеет группу $S_5$» и равносильность «решение в радикалах — разрешимая группа» не формализованы: классическое чтение.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): две связки из трёх стали теоремами (A5_perfect, S5_derived_is_A5); третья и равносильность с радикалами названы классическим чтением. Верно. Вне формализации: что группа Галуа общей квинтики (или конкретного многочлена) есть S₅; равносильность «решается в радикалах ⇔ группа разрешима» (определений «группа Галуа многочлена» и «разрешимо в радикалах» в src/algebra нет); простота A₅."
   },
   {
    "line": 22,
@@ -707,26 +698,17 @@
    "claim": "Группы $S_5$ и $A_5$ предъявлены целиком — списками из $120$ и $60$ перестановок, — и посылка движка на них проверена: всякая чётная перестановка пяти точек есть коммутатор двух чётных, значит $A_5$ совершенна."
   },
   {
-   "line": 127,
+   "line": 218,
    "page_price": "",
    "verdict": "ok",
-   "note": "A5_not_solvable (PermutationGroups.v:488): ~ Solvable A5 — из perfect_nonabelian_not_solvable_nodec (:165), A5_perfect (:460), A5_nonabelian (:481). Closed under the global context.",
+   "note": "A5_not_solvable (PermutationGroups.v:488): ~ Solvable A5 — из perfect_nonabelian_not_solvable_nodec (:165), A5_perfect (:460), A5_nonabelian (:481). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "A5_not_solvable",
    "file": "src/algebra/PermutationGroups.v",
    "assumptions": "Closed under the global context",
-   "claim": "Движок даёт: $A_5$ не разрешима; а так как производная подгруппа $S_5$ есть $A_5$, не разрешима и $S_5$.[^11]"
+   "claim": "(в прежней `quintic_galois_group_not_solvable`, `SolvableGroup.v`, стоит ещё посылка о разрешимости равенства; она не нужна). $A_5$ совершенна — `A5_perfect`; $A_5$ не разрешима — `A5_not_solvable`; производная подгруппа $S_5$ есть $A_5$ — `S5_derived_is_A5`; $S_5$ не разрешима — `S5_not_solvable` (через `derived_perfect_not_solvable`); свод — `quintic_group_engine`."
   },
   {
-   "line": 128,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора) (вопрос 1 — вариант 1): граница названа. Верно. Вне формализации: что группа Галуа общей квинтики (или конкретного многочлена) есть S₅; равносильность «решается в радикалах ⇔ группа разрешима» (определений «группа Галуа многочлена» и «разрешимо в радикалах» в src/algebra нет); простота A₅.",
-   "theorem": null,
-   "file": null,
-   "claim": "В *классическом чтении* отсюда следует, что общая квинтика не решается в радикалах: её группа Галуа есть $S_5$, а решение в радикалах равносильно разрешимости группы — эти два звена формализацией не покрыты."
-  },
-  {
-   "line": 135,
+   "line": 133,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_not_solvable (PermutationGroups.v:555): ~ Solvable S5 — из derived_perfect_not_solvable (:176), S5_derived_is_A5 (:535), A5sub_perfect (:526). S5 не совершенна: S5_not_perfect (:564). Closed under the global context.",
@@ -736,7 +718,7 @@
    "claim": "Неразрешимость $A_5$ и $S_5$ — теоремы, *0 аксиом*, а не флаг `s5_is_solvable := false`."
   },
   {
-   "line": 136,
+   "line": 134,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора) (вопрос 1 — вариант 1): граница названа. Верно. Вне формализации: что группа Галуа общей квинтики (или конкретного многочлена) есть S₅; равносильность «решается в радикалах ⇔ группа разрешима» (определений «группа Галуа многочлена» и «разрешимо в радикалах» в src/algebra нет); простота A₅.",
@@ -745,7 +727,7 @@
    "claim": "Граница — два классических звена: что группа общей квинтики есть $S_5$ и что решение в радикалах равносильно разрешимости группы."
   },
   {
-   "line": 141,
+   "line": 139,
    "page_price": "",
    "verdict": "ok",
    "note": "«A₅ — коммутант S₅ (доказано перебором)»: S5_derived_is_A5 (PermutationGroups.v:535): IsDerived S5 (fullS S5) A5sub — всякий коммутатор двух перестановок чётен (S5_comm_even, :509), и всякая чётная перестановка есть коммутатор. Closed under the global context.",
@@ -755,7 +737,7 @@
    "claim": "Теорема (0 аксиом): совершенная неабелева/нетривиальная не разрешима. Применение к квинтике: $A_5$ совершенна и $A_5$ — коммутант $S_5$ (доказано перебором), поэтому $S_5$ не разрешима; классическим чтением остаётся, что группа общей квинтики есть $S_5$ и что решение в радикалах равносильно разрешимости группы; сам движок полон.*"
   },
   {
-   "line": 141,
+   "line": 139,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_not_solvable (PermutationGroups.v:555): ~ Solvable S5 — из derived_perfect_not_solvable (:176), S5_derived_is_A5 (:535), A5sub_perfect (:526). S5 не совершенна: S5_not_perfect (:564). Closed under the global context.",
@@ -765,7 +747,7 @@
    "claim": "Теорема (0 аксиом): совершенная неабелева/нетривиальная не разрешима. Применение к квинтике: $A_5$ совершенна и $A_5$ — коммутант $S_5$ (доказано перебором), поэтому $S_5$ не разрешима; классическим чтением остаётся, что группа общей квинтики есть $S_5$ и что решение в радикалах равносильно разрешимости группы; сам движок полон.*"
   },
   {
-   "line": 161,
+   "line": 159,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): фраза дополнена. galois_correspondence_Q23 (GaloisCorrespondenceQ23.v:746) — конъюнкция шести утверждений: группа симметрий есть V4; подгрупп ровно пять; неподвижное множество подгруппы — подполе; Stab (Fix S) = S; включение обращается в обе стороны; промежуточная подалгебра при посылке о трёх корнях есть неподвижное множество одной из пяти подгрупп. Closed under the global context.",
@@ -775,7 +757,7 @@
    "claim": "Явную таблицу соответствия $V_4\\leftrightarrow$ подполя для $ℚ[\\sqrt2,\\sqrt3]$ — в обе стороны и с доказанной полнотой (при посылке о трёх корнях)."
   },
   {
-   "line": 162,
+   "line": 160,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_has_120_elements (PermutationGroups.v:425): всякий элемент S5 лежит в списке okl isperm, список без повторений, его длина 120; A5_has_60_elements (:434): то же для A5 и 60. S5 и A5 — записи GroupStr (:411, :421), построенные общей постройкой PG (:387). Closed under the global context.",
@@ -785,7 +767,7 @@
    "claim": "Конкретную некоммутативную $S_3$; группы $S_5$ и $A_5$ целиком ($120$ и $60$ элементов)."
   },
   {
-   "line": 163,
+   "line": 161,
    "page_price": "",
    "verdict": "ok",
    "note": "perfect_nonabelian_not_solvable_nodec (PermutationGroups.v:165): forall G : GroupStr, Perfect G -> NonAbelianFull G -> ~ Solvable G. В прежних perfect_nonabelian_not_solvable (SolvableGroup.v:242) и quintic_galois_group_not_solvable (:258) стоит ещё посылка forall a b, a = b \\/ a <> b. Closed under the global context. «Абелева ⇒ разрешима» — abelian_solvable (SolvableGroup.v:147).",
@@ -795,7 +777,7 @@
    "claim": "Настоящий движок: совершенная неабелева$ \\Rightarrow$ не разрешима; абелева$ \\Rightarrow$ разрешима; $A_5$ совершенна, $S_5$ не разрешима."
   },
   {
-   "line": 163,
+   "line": 161,
    "page_price": "",
    "verdict": "ok",
    "note": "A5_perfect (PermutationGroups.v:460): Perfect A5, где A5 : GroupStr (:421) — чётные перестановки пяти точек (пятёрки образов Perm5, :231; признак evenperm, :302). Доказано перебором: всякая чётная перестановка есть коммутатор двух чётных (A5_all_commutators, :443). Closed under the global context.",
@@ -805,7 +787,7 @@
    "claim": "Настоящий движок: совершенная неабелева$ \\Rightarrow$ не разрешима; абелева$ \\Rightarrow$ разрешима; $A_5$ совершенна, $S_5$ не разрешима."
   },
   {
-   "line": 163,
+   "line": 161,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_not_solvable (PermutationGroups.v:555): ~ Solvable S5 — из derived_perfect_not_solvable (:176), S5_derived_is_A5 (:535), A5sub_perfect (:526). S5 не совершенна: S5_not_perfect (:564). Closed under the global context.",
@@ -815,7 +797,7 @@
    "claim": "Настоящий движок: совершенная неабелева$ \\Rightarrow$ не разрешима; абелева$ \\Rightarrow$ разрешима; $A_5$ совершенна, $S_5$ не разрешима."
   },
   {
-   "line": 165,
+   "line": 163,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): фраза уточнена. Верно. Вне формализации: что группа Галуа общей квинтики (или конкретного многочлена) есть S₅; равносильность «решается в радикалах ⇔ группа разрешима» (определений «группа Галуа многочлена» и «разрешимо в радикалах» в src/algebra нет); простота A₅.",
@@ -824,7 +806,7 @@
    "claim": "Неразрешимость общей квинтики — классическое чтение поверх этих теорем."
   },
   {
-   "line": 172,
+   "line": 170,
    "page_price": "",
    "verdict": "ok",
    "note": "«Полнота списка промежуточных полей … при посылке»: intermediate_classification (GaloisCorrespondenceQ23.v:694): forall K : E -> Prop, Q_subalgebra K -> (K r2 \\/ ~ K r2) -> (K r3 \\/ ~ K r3) -> (K r6 \\/ ~ K r6) -> (forall u, K u <-> Fix H_id u) \\/ (forall u, K u <-> Fix H_sig u) \\/ (forall u, K u <-> Fix H_tau u) \\/ (forall u, K u <-> Fix H_st u) \\/ (forall u, K u <-> Fix H_all u). Посылка — подалгебра (поле ею является); три посылки о корнях — разрешимость трёх вопросов. intermediate_closed (:722): такая K замкнута относительно обратного, и K u <-> FixP (Stab K) u. Closed under the global context.",
@@ -834,7 +816,7 @@
    "claim": "*(а)* Соответствие построено для *конкретного* $ℚ[\\sqrt2,\\sqrt3]$ — с классификацией автоморфизмов и таблицей в обе стороны; полнота списка промежуточных полей доказана при посылке, что о $\\sqrt2$, $\\sqrt3$, $\\sqrt6$ решено, лежат ли они в поле; абстрактное соответствие $L/K\\mapsto\\Aut(L/K)$ для произвольного $L/K$ и Основная теорема в полной общности — не построены."
   },
   {
-   "line": 176,
+   "line": 174,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_not_solvable (PermutationGroups.v:555): ~ Solvable S5 — из derived_perfect_not_solvable (:176), S5_derived_is_A5 (:535), A5sub_perfect (:526). S5 не совершенна: S5_not_perfect (:564). Closed under the global context.",
@@ -844,7 +826,7 @@
    "claim": "*(б)* Движок неразрешимости полон (совершенная нетривиальная$ \\Rightarrow$ не разрешима, 0 аксиом) и применён: совершенность $A_5$ доказана перебором, $S_5$ не разрешима; простота $A_5$ не доказывается — движку она не нужна."
   },
   {
-   "line": 210,
+   "line": 208,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): сноска дополнена. Цена верна: Print Assumptions всех 70 объявлений GaloisCorrespondenceQ23.v и всех 85 объявлений PermutationGroups.v — Closed under the global context (_p11step6/VerifyStep6.v).",
@@ -853,7 +835,7 @@
    "claim": "Соответствие в обе стороны — `algebra/GaloisCorrespondenceQ23.v`; группы $S_5$, $A_5$ и применение движка — `algebra/PermutationGroups.v` (0 аксиом)."
   },
   {
-   "line": 211,
+   "line": 209,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): «в файле не доказывается (математическое чтение)» → теорема. galois_group_exactly_four (FieldQ23.v:520): forall f : E -> E, Q_alg_endo f -> (forall u, Eeq (f u) (a_id u)) \\/ (forall u, Eeq (f u) (a_sig u)) \\/ (forall u, Eeq (f u) (a_tau u)) \\/ (forall u, Eeq (f u) (a_st u)). Closed under the global context.",
@@ -863,7 +845,7 @@
    "claim": "Файл проверяет их действие, гомоморфность (`sig_add`/`sig_mul` и т. д.), неподвижность на $ℚ$ (`base_fixed_by_all`), композиции и неподвижные подполя; *классификация* «любое отображение, сохраняющее сложение, умножение и $ℚ$, — одно из этих четырёх» — `galois_group_exactly_four` (`algebra/FieldQ23.v`)."
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): сноска дополнена. V4_table (FieldQ23.v:552): девять равенств — три инволюции и шесть произведений σ, τ, στ. Closed under the global context.",
@@ -873,7 +855,7 @@
    "claim": "Полная таблица умножения — `V4_table` (`algebra/FieldQ23.v`); законы группы и согласованность действия с умножением — `v4_group_laws`, `act_mul` (`algebra/GaloisCorrespondenceQ23.v`)."
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "",
    "verdict": "ok",
    "note": "v4_group_laws (GaloisCorrespondenceQ23.v:99): ассоциативность v4_mul, единица слева и справа, g·g = e, коммутативность. Closed under the global context.",
@@ -883,7 +865,7 @@
    "claim": "Полная таблица умножения — `V4_table` (`algebra/FieldQ23.v`); законы группы и согласованность действия с умножением — `v4_group_laws`, `act_mul` (`algebra/GaloisCorrespondenceQ23.v`)."
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "",
    "verdict": "ok",
    "note": "act_mul (GaloisCorrespondenceQ23.v:111): forall g h u, Eeq (act (v4_mul g h) u) (act g (act h u)). Closed under the global context.",
@@ -893,7 +875,7 @@
    "claim": "Полная таблица умножения — `V4_table` (`algebra/FieldQ23.v`); законы группы и согласованность действия с умножением — `v4_group_laws`, `act_mul` (`algebra/GaloisCorrespondenceQ23.v`)."
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): сноска переписана. galois_group_is_V4 (GaloisCorrespondenceQ23.v:134): forall f : E -> E, Q_alg_endo f -> exists g : V4, (forall u, Eeq (f u) (act g u)) /\\ forall g' : V4, (forall u, Eeq (f u) (act g' u)) -> g' = g. V4 — тип из четырёх элементов (:84), act — действие (:86); Q_alg_endo — отображение, согласованное с равенством, сохраняющее сложение, умножение и ℚ (FieldQ23.v:478). Из galois_group_exactly_four (FieldQ23.v:520) и act_faithful (:123). Closed under the global context.",
@@ -903,7 +885,7 @@
    "claim": "`algebra/GaloisCorrespondenceQ23.v`: группа симметрий есть $V_4$ (`galois_group_is_V4`);"
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "v4_subgroups_exactly_five (GaloisCorrespondenceQ23.v:182): forall S : V4 -> bool, is_subgroup S <-> (same S H_id \\/ same S H_sig \\/ same S H_tau \\/ same S H_st \\/ same S H_all); is_subgroup S := S v_id = true /\\ forall g h, S g = true -> S h = true -> S (v4_mul g h) = true (:152). Closed under the global context.",
@@ -913,7 +895,7 @@
    "claim": "у неё ровно пять подгрупп (`v4_subgroups_exactly_five`);"
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "Fix_is_subfield (GaloisCorrespondenceQ23.v:425): forall S, Q_subalgebra (Fix S) /\\ (forall u, ~ Eeq u Ezero -> Fix S u -> Fix S (Einv u)); Fix S u := forall g, S g = true -> fixed_by (act g) u (:206); Q_subalgebra (:388) — согласовано с равенством, содержит ℚ, замкнуто относительно сложения и умножения. Closed under the global context.",
@@ -923,7 +905,7 @@
    "claim": "неподвижное множество подгруппы — подполе (`Fix_is_subfield`);"
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "Stab_Fix (GaloisCorrespondenceQ23.v:302): forall S : V4 -> bool, is_subgroup S -> forall g : V4, Stab (Fix S) g <-> S g = true; Stab K g := forall u, K u -> fixed_by (act g) u (:214). Closed under the global context.",
@@ -933,7 +915,7 @@
    "claim": "симметрии, оставляющие на месте неподвижное поле подгруппы, суть сама подгруппа (`Stab_Fix`);"
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "galois_inclusion_reversing (GaloisCorrespondenceQ23.v:339): forall S S' : V4 -> bool, is_subgroup S -> is_subgroup S' -> ((forall g, S g = true -> S' g = true) <-> (forall u, Fix S' u -> Fix S u)). Closed under the global context.",
@@ -943,7 +925,7 @@
    "claim": "включение обращается для всех пар подгрупп и в обе стороны (`galois_inclusion_reversing`), все шесть звеньев решётки строгие (`galois_links_strict`);"
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "galois_links_strict (GaloisCorrespondenceQ23.v:363): шесть пар «лежит в неподвижном множестве меньшей подгруппы и не лежит в неподвижном множестве большей» со свидетелями r2, r3, r6 (√2, √3, √6). Closed under the global context.",
@@ -953,7 +935,7 @@
    "claim": "включение обращается для всех пар подгрупп и в обе стороны (`galois_inclusion_reversing`), все шесть звеньев решётки строгие (`galois_links_strict`);"
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "intermediate_classification (GaloisCorrespondenceQ23.v:694): forall K : E -> Prop, Q_subalgebra K -> (K r2 \\/ ~ K r2) -> (K r3 \\/ ~ K r3) -> (K r6 \\/ ~ K r6) -> (forall u, K u <-> Fix H_id u) \\/ (forall u, K u <-> Fix H_sig u) \\/ (forall u, K u <-> Fix H_tau u) \\/ (forall u, K u <-> Fix H_st u) \\/ (forall u, K u <-> Fix H_all u). Посылка — подалгебра (поле ею является); три посылки о корнях — разрешимость трёх вопросов. intermediate_closed (:722): такая K замкнута относительно обратного, и K u <-> FixP (Stab K) u. Closed under the global context.",
@@ -963,7 +945,7 @@
    "claim": "промежуточная подалгебра, для которой решено, лежат ли в ней $\\sqrt2$, $\\sqrt3$, $\\sqrt6$, есть неподвижное поле одной из пяти подгрупп (`intermediate_classification`);"
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "galois_correspondence_Q23 (GaloisCorrespondenceQ23.v:746) — конъюнкция шести утверждений: группа симметрий есть V4; подгрупп ровно пять; неподвижное множество подгруппы — подполе; Stab (Fix S) = S; включение обращается в обе стороны; промежуточная подалгебра при посылке о трёх корнях есть неподвижное множество одной из пяти подгрупп. Closed under the global context.",
@@ -973,7 +955,7 @@
    "claim": "свод — `galois_correspondence_Q23`."
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "",
    "verdict": "ok",
    "note": "Верно: в доказательстве используются разрешимость равенства рациональных чисел (Qeq_dec) и три посылки о корнях; Print Assumptions intermediate_classification — Closed under the global context (classic не используется). Без посылок разбор случаев «лежит — не лежит» для произвольного свойства K потребовал бы закона исключённого третьего.",
@@ -982,7 +964,7 @@
    "claim": "Посылка о трёх корнях — три вопроса «лежит ли»; без неё понадобился бы закон исключённого третьего."
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): сноска дополнена. s3_six_distinct (PermutationGroups.v:86): NoDup (map s3_image s3_all); s3_arrangements_complete (:94): всякая тройка попарно различных точек из {1, 2, 3} есть образ одной из шести; s3_closed (:117): forall p q, In p s3_all -> In q s3_all -> exists r, In r s3_all /\\ forall n, perm_compose p q n = r n; s3_order_is_length (:126): GaloisGroup.s3_order = length s3_all. Closed under the global context.",
@@ -992,7 +974,7 @@
    "claim": "и это число перестановок: шесть перестановок файла дают шесть разных расстановок трёх точек, других расстановок нет, и произведение любых двух из шести — снова одна из шести (`s3_six_distinct`, `s3_arrangements_complete`, `s3_closed`, `s3_order_is_length`, `algebra/PermutationGroups.v`)."
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
    "note": "s3_six_distinct (PermutationGroups.v:86): NoDup (map s3_image s3_all); s3_arrangements_complete (:94): всякая тройка попарно различных точек из {1, 2, 3} есть образ одной из шести; s3_closed (:117): forall p q, In p s3_all -> In q s3_all -> exists r, In r s3_all /\\ forall n, perm_compose p q n = r n; s3_order_is_length (:126): GaloisGroup.s3_order = length s3_all. Closed under the global context.",
@@ -1002,7 +984,7 @@
    "claim": "и это число перестановок: шесть перестановок файла дают шесть разных расстановок трёх точек, других расстановок нет, и произведение любых двух из шести — снова одна из шести (`s3_six_distinct`, `s3_arrangements_complete`, `s3_closed`, `s3_order_is_length`, `algebra/PermutationGroups.v`)."
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
    "note": "s3_six_distinct (PermutationGroups.v:86): NoDup (map s3_image s3_all); s3_arrangements_complete (:94): всякая тройка попарно различных точек из {1, 2, 3} есть образ одной из шести; s3_closed (:117): forall p q, In p s3_all -> In q s3_all -> exists r, In r s3_all /\\ forall n, perm_compose p q n = r n; s3_order_is_length (:126): GaloisGroup.s3_order = length s3_all. Closed under the global context.",
@@ -1012,7 +994,7 @@
    "claim": "и это число перестановок: шесть перестановок файла дают шесть разных расстановок трёх точек, других расстановок нет, и произведение любых двух из шести — снова одна из шести (`s3_six_distinct`, `s3_arrangements_complete`, `s3_closed`, `s3_order_is_length`, `algebra/PermutationGroups.v`)."
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
    "note": "s3_six_distinct (PermutationGroups.v:86): NoDup (map s3_image s3_all); s3_arrangements_complete (:94): всякая тройка попарно различных точек из {1, 2, 3} есть образ одной из шести; s3_closed (:117): forall p q, In p s3_all -> In q s3_all -> exists r, In r s3_all /\\ forall n, perm_compose p q n = r n; s3_order_is_length (:126): GaloisGroup.s3_order = length s3_all. Closed under the global context.",
@@ -1022,7 +1004,7 @@
    "claim": "и это число перестановок: шесть перестановок файла дают шесть разных расстановок трёх точек, других расстановок нет, и произведение любых двух из шести — снова одна из шести (`s3_six_distinct`, `s3_arrangements_complete`, `s3_closed`, `s3_order_is_length`, `algebra/PermutationGroups.v`)."
   },
   {
-   "line": 216,
+   "line": 214,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): сноска дополнена. Definition S5 : GroupStr := PG isperm eq_refl S5_cl S5_inv (PermutationGroups.v:411) — все перестановки пяти точек. S5_has_120_elements (PermutationGroups.v:425): всякий элемент S5 лежит в списке okl isperm, список без повторений, его длина 120; A5_has_60_elements (:434): то же для A5 и 60. S5 и A5 — записи GroupStr (:411, :421), построенные общей постройкой PG (:387). Closed under the global context.",
@@ -1032,7 +1014,7 @@
    "claim": "Сами группы построены в `algebra/PermutationGroups.v`: `S5` и `A5` — записи `GroupStr` с ровно $120$ и $60$ элементами (`S5_has_120_elements`, `A5_has_60_elements`);"
   },
   {
-   "line": 216,
+   "line": 214,
    "page_price": "",
    "verdict": "ok",
    "note": "Definition A5 : GroupStr := PG evenperm eq_refl A5_cl A5_inv (PermutationGroups.v:421) — чётные перестановки (чётное число инверсий). S5_has_120_elements (PermutationGroups.v:425): всякий элемент S5 лежит в списке okl isperm, список без повторений, его длина 120; A5_has_60_elements (:434): то же для A5 и 60. S5 и A5 — записи GroupStr (:411, :421), построенные общей постройкой PG (:387). Closed under the global context.",
@@ -1042,7 +1024,7 @@
    "claim": "Сами группы построены в `algebra/PermutationGroups.v`: `S5` и `A5` — записи `GroupStr` с ровно $120$ и $60$ элементами (`S5_has_120_elements`, `A5_has_60_elements`);"
   },
   {
-   "line": 216,
+   "line": 214,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_has_120_elements (PermutationGroups.v:425): всякий элемент S5 лежит в списке okl isperm, список без повторений, его длина 120; A5_has_60_elements (:434): то же для A5 и 60. S5 и A5 — записи GroupStr (:411, :421), построенные общей постройкой PG (:387). Closed under the global context.",
@@ -1052,7 +1034,7 @@
    "claim": "Сами группы построены в `algebra/PermutationGroups.v`: `S5` и `A5` — записи `GroupStr` с ровно $120$ и $60$ элементами (`S5_has_120_elements`, `A5_has_60_elements`);"
   },
   {
-   "line": 216,
+   "line": 214,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_has_120_elements (PermutationGroups.v:425): всякий элемент S5 лежит в списке okl isperm, список без повторений, его длина 120; A5_has_60_elements (:434): то же для A5 и 60. S5 и A5 — записи GroupStr (:411, :421), построенные общей постройкой PG (:387). Closed under the global context.",
@@ -1062,7 +1044,7 @@
    "claim": "Сами группы построены в `algebra/PermutationGroups.v`: `S5` и `A5` — записи `GroupStr` с ровно $120$ и $60$ элементами (`S5_has_120_elements`, `A5_has_60_elements`);"
   },
   {
-   "line": 216,
+   "line": 214,
    "page_price": "",
    "verdict": "ok",
    "note": "Record GroupStr (SolvableGroup.v:40): носитель gT, операции gop, gid, ginv и пять полей-законов с равенством Лейбница.",
@@ -1072,7 +1054,7 @@
    "claim": "Сами группы построены в `algebra/PermutationGroups.v`: `S5` и `A5` — записи `GroupStr` с ровно $120$ и $60$ элементами (`S5_has_120_elements`, `A5_has_60_elements`);"
   },
   {
-   "line": 216,
+   "line": 214,
    "page_price": "",
    "verdict": "ok",
    "note": "Верно: понятия нормальной подгруппы и простой группы в src/algebra нет; доказана совершенность (A5_perfect, :460).",
@@ -1081,7 +1063,7 @@
    "claim": "простота $A_5$ там не доказывается — движку достаточно совершенности."
   },
   {
-   "line": 220,
+   "line": 218,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 6, слово автора): сноска переписана. perfect_nonabelian_not_solvable_nodec (PermutationGroups.v:165): forall G : GroupStr, Perfect G -> NonAbelianFull G -> ~ Solvable G. В прежних perfect_nonabelian_not_solvable (SolvableGroup.v:242) и quintic_galois_group_not_solvable (:258) стоит ещё посылка forall a b, a = b \\/ a <> b. Closed under the global context.",
@@ -1091,7 +1073,7 @@
    "claim": "`algebra/PermutationGroups.v`: *совершенная неабелева группа не разрешима* — `perfect_nonabelian_not_solvable_nodec` (в прежней `quintic_galois_group_not_solvable`, `SolvableGroup.v`, стоит ещё посылка о разрешимости равенства; она не нужна)."
   },
   {
-   "line": 220,
+   "line": 218,
    "page_price": "",
    "verdict": "ok",
    "note": "A5_perfect (PermutationGroups.v:460): Perfect A5, где A5 : GroupStr (:421) — чётные перестановки пяти точек (пятёрки образов Perm5, :231; признак evenperm, :302). Доказано перебором: всякая чётная перестановка есть коммутатор двух чётных (A5_all_commutators, :443). Closed under the global context.",
@@ -1101,7 +1083,7 @@
    "claim": "$A_5$ совершенна — `A5_perfect`; $A_5$ не разрешима — `A5_not_solvable`; производная подгруппа $S_5$ есть $A_5$ — `S5_derived_is_A5`; $S_5$ не разрешима — `S5_not_solvable` (через `derived_perfect_not_solvable`); свод — `quintic_group_engine`."
   },
   {
-   "line": 220,
+   "line": 218,
    "page_price": "",
    "verdict": "ok",
    "note": "A5_not_solvable (PermutationGroups.v:488): ~ Solvable A5 — из perfect_nonabelian_not_solvable_nodec (:165), A5_perfect (:460), A5_nonabelian (:481). Closed under the global context.",
@@ -1111,7 +1093,7 @@
    "claim": "$A_5$ совершенна — `A5_perfect`; $A_5$ не разрешима — `A5_not_solvable`; производная подгруппа $S_5$ есть $A_5$ — `S5_derived_is_A5`; $S_5$ не разрешима — `S5_not_solvable` (через `derived_perfect_not_solvable`); свод — `quintic_group_engine`."
   },
   {
-   "line": 220,
+   "line": 218,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_derived_is_A5 (PermutationGroups.v:535): IsDerived S5 (fullS S5) A5sub — всякий коммутатор двух перестановок чётен (S5_comm_even, :509), и всякая чётная перестановка есть коммутатор. Closed under the global context.",
@@ -1121,7 +1103,7 @@
    "claim": "$A_5$ совершенна — `A5_perfect`; $A_5$ не разрешима — `A5_not_solvable`; производная подгруппа $S_5$ есть $A_5$ — `S5_derived_is_A5`; $S_5$ не разрешима — `S5_not_solvable` (через `derived_perfect_not_solvable`); свод — `quintic_group_engine`."
   },
   {
-   "line": 220,
+   "line": 218,
    "page_price": "",
    "verdict": "ok",
    "note": "S5_not_solvable (PermutationGroups.v:555): ~ Solvable S5 — из derived_perfect_not_solvable (:176), S5_derived_is_A5 (:535), A5sub_perfect (:526). S5 не совершенна: S5_not_perfect (:564). Closed under the global context.",
@@ -1131,7 +1113,7 @@
    "claim": "$A_5$ совершенна — `A5_perfect`; $A_5$ не разрешима — `A5_not_solvable`; производная подгруппа $S_5$ есть $A_5$ — `S5_derived_is_A5`; $S_5$ не разрешима — `S5_not_solvable` (через `derived_perfect_not_solvable`); свод — `quintic_group_engine`."
   },
   {
-   "line": 220,
+   "line": 218,
    "page_price": "",
    "verdict": "ok",
    "note": "derived_perfect_not_solvable (PermutationGroups.v:176): forall G (H D : SubGrp G), IsDerived G H D -> IsDerived G D D -> (exists x, mem G D x /\\ x <> gid G) -> ~ SolvableFrom G H. Closed under the global context.",
@@ -1141,7 +1123,7 @@
    "claim": "$A_5$ совершенна — `A5_perfect`; $A_5$ не разрешима — `A5_not_solvable`; производная подгруппа $S_5$ есть $A_5$ — `S5_derived_is_A5`; $S_5$ не разрешима — `S5_not_solvable` (через `derived_perfect_not_solvable`); свод — `quintic_group_engine`."
   },
   {
-   "line": 220,
+   "line": 218,
    "page_price": "",
    "verdict": "ok",
    "note": "quintic_group_engine (PermutationGroups.v:576) — конъюнкция: движок без посылки о равенстве; Perfect A5, NonAbelianFull A5, ~ Solvable A5; IsDerived S5 (fullS S5) A5sub, IsDerived S5 A5sub A5sub; ~ Solvable S5, ~ Perfect S5; длины списков 120 и 60. Closed under the global context.",
@@ -1149,6 +1131,114 @@
    "file": "src/algebra/PermutationGroups.v",
    "assumptions": "Closed under the global context",
    "claim": "$A_5$ совершенна — `A5_perfect`; $A_5$ не разрешима — `A5_not_solvable`; производная подгруппа $S_5$ есть $A_5$ — `S5_derived_is_A5`; $S_5$ не разрешима — `S5_not_solvable` (через `derived_perfect_not_solvable`); свод — `quintic_group_engine`."
+  },
+  {
+   "line": 128,
+   "theorem": "quintic_x5m6x3_irreducible_Q",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "0 аксиом) за 0 аксиом закрыты все конструктивные посылки препятствия Абеля–Руффини: доказана её истинная **неприводимость над $ℚ$** по критерию Эйзенштейна при $p=3$ (`quintic_x5m6x3_irreducible_Q`), построено поле Кронекера степени $5$ (`QuinticField`, недостижимое никакой квадратичной башней), конструктивно предъявлены **ровно три различных",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 128,
+   "theorem": "QuinticField",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "Абеля–Руффини: доказана её истинная **неприводимость над $ℚ$** по критерию Эйзенштейна при $p=3$ (`quintic_x5m6x3_irreducible_Q`), построено поле Кронекера степени $5$ (`QuinticField`, недостижимое никакой квадратичной башней), конструктивно предъявлены **ровно три различных вещественных корня Коши** в боксах $[-2,-\\tfrac32]$, $[\\tfrac25,\\tfrac35]$,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 218,
+   "theorem": "quintic_field_degree_5_and_root",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "(217 Qed, 0 аксиом): неприводимость над $ℚ$ по Эйзенштейну при $p=3$ (`quintic_x5m6x3_irreducible_Q`), поле Кронекера степени $5$ (`QuinticField`, `quintic_field_degree_5_and_root`) и отсутствие корней в любой квадратичной башне (`quintic_x5m6x3_no_root_in_quad_tower`), конструктивная теорема о ровно трёх вещественных корнях Коши",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 218,
+   "theorem": "quintic_x5m6x3_no_root_in_quad_tower",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "$p=3$ (`quintic_x5m6x3_irreducible_Q`), поле Кронекера степени $5$ (`QuinticField`, `quintic_field_degree_5_and_root`) и отсутствие корней в любой квадратичной башне (`quintic_x5m6x3_no_root_in_quad_tower`), конструктивная теорема о ровно трёх вещественных корнях Коши (`quintic_exact_three_real_roots`, `quintic_no_four_distinct_real_roots`),",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 128,
+   "theorem": "quintic_exact_three_real_roots",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "корня Коши** в боксах $[-2,-\\tfrac32]$, $[\\tfrac25,\\tfrac35]$, $[\\tfrac65,\\tfrac32]$ с двусторонней классификацией, исключающей четвёртый вещественный корень (`quintic_exact_three_real_roots`, `quintic_no_four_distinct_real_roots`), и доказана **универсальная неразрешимость по всем $24\\times 10=240$ парам образующих** — *всякая* подгруппа $H\\le",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 128,
+   "theorem": "quintic_no_four_distinct_real_roots",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "$[\\tfrac25,\\tfrac35]$, $[\\tfrac65,\\tfrac32]$ с двусторонней классификацией, исключающей четвёртый вещественный корень (`quintic_exact_three_real_roots`, `quintic_no_four_distinct_real_roots`), и доказана **универсальная неразрешимость по всем $24\\times 10=240$ парам образующих** — *всякая* подгруппа $H\\le S_5$, содержащая *любой* $5$-цикл и",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 218,
+   "theorem": "is_transposition_iff_swap",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "вещественных корнях Коши (`quintic_exact_three_real_roots`, `quintic_no_four_distinct_real_roots`), семантическая верификация всех $10$ транспозиций и $24$ пятициклов (`is_transposition_iff_swap`, `is_5cycle_iff_single_orbit`) и теорема о том, что каждая из $240$ пар порождает всю $S_5$ и делает любую содержащую их подгруппу неразрешимой",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 218,
+   "theorem": "is_5cycle_iff_single_orbit",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "`quintic_no_four_distinct_real_roots`), семантическая верификация всех $10$ транспозиций и $24$ пятициклов (`is_transposition_iff_swap`, `is_5cycle_iff_single_orbit`) и теорема о том, что каждая из $240$ пар порождает всю $S_5$ и делает любую содержащую их подгруппу неразрешимой (`every_5cycle_transposition_generates_S5`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 218,
+   "theorem": "every_5cycle_transposition_generates_S5",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "`is_5cycle_iff_single_orbit`) и теорема о том, что каждая из $240$ пар порождает всю $S_5$ и делает любую содержащую их подгруппу неразрешимой (`every_5cycle_transposition_generates_S5`, `every_5cycle_transposition_subgroup_not_solvable`, свод `quintic_x5m6x3_complete_closure`). Связка «неприводимая квинтика с ровно тремя",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 128,
+   "theorem": "every_5cycle_transposition_subgroup_not_solvable",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "по всем $24\\times 10=240$ парам образующих** — *всякая* подгруппа $H\\le S_5$, содержащая *любой* $5$-цикл и *любую* транспозицию, совпадает с $S_5$ и не разрешима (`every_5cycle_transposition_subgroup_not_solvable`, свод `quintic_x5m6x3_complete_closure`).[^11] В *классическом чтении* отсюда прямо следует неразрешимость $x^5-6x+3=0$ в радикалах: вне",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 128,
+   "theorem": "quintic_x5m6x3_complete_closure",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "подгруппа $H\\le S_5$, содержащая *любой* $5$-цикл и *любую* транспозицию, совпадает с $S_5$ и не разрешима (`every_5cycle_transposition_subgroup_not_solvable`, свод `quintic_x5m6x3_complete_closure`).[^11] В *классическом чтении* отсюда прямо следует неразрешимость $x^5-6x+3=0$ в радикалах: вне формализации остаются ровно два абстрактных моста теории",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 218,
+   "theorem": "vm_compute",
+   "external": true,
+   "claim": "[^11]: `algebra/PermutationGroups.v`: *совершенная неабелева группа не разрешима* — `perfect_nonabelian_not_solvable_nodec` (в прежней `quintic_galois_group_not_solvable`, `SolvableGroup.v`, стоит ещё посылка о разрешимости равенства; она не нужна). $A_5$ сове",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Тактика Rocq, не имя формализации."
   }
  ]
 }

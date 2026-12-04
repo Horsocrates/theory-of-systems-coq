@@ -233,17 +233,17 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 195,
+   "line": 234,
    "theorem": "tower2_basis",
    "file": "src/algebra/QuadraticExtension.v",
-   "claim": "Общий закон башни для произвольных расширений не доказан — только для башни из двух квадратичных этажей (над любым полем).",
+   "claim": "— базис $ℚ[\\sqrt2]$ над $ℚ$, $\\{1,\\sqrt3\\}$ — базис `E` над $ℚ[\\sqrt2]$, четыре попарных произведения — базис `E` над $ℚ$; то же для двух квадратичных этажей над любым полем — `tower2_basis` (`QuadraticExtension.v`). Инвариантность длины базиса для произвольного расширения с разрешимым базовым полем (`dimension_invariant`), общий закон башни",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора): «для конкретных квадратичных семейств» заменено точным — «для башни из двух квадратичных этажей (над любым полем)». tower2_basis (QuadraticExtension.v:531): для поля F, d — не квадрат в F, e — не квадрат в F[√d] всякий элемент верхнего этажа есть комбинация 1, √d, √e, √d·√e с коэффициентами из F (t2_comb), и равенство двух комбинаций влечёт равенство коэффициентов. Closed under the global context. Для башни ℚ ⊂ ℚ[√2] ⊂ ℚ[√2,√3] — tower_law_Q23 (FieldQ23.v:398). Общий закон башни не доказан.",
+   "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора): «для конкретных квадратичных семейств» заменено точным — «для башни из двух квадратичных этажей (над любым полем)». tower2_basis (QuadraticExtension.v:531): для поля F, d — не квадрат в F, e — не квадрат в F[√d] всякий элемент верхнего этажа есть комбинация 1, √d, √e, √d·√e с коэффициентами из F (t2_comb), и равенство двух комбинаций влечёт равенство коэффициентов. Closed under the global context. Для башни ℚ ⊂ ℚ[√2] ⊂ ℚ[√2,√3] — tower_law_Q23 (FieldQ23.v:398). Общий закон башни не доказан. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 206,
+   "line": 205,
    "theorem": "degree_and_galois_order_Q23",
    "file": "src/algebra/FieldQ23.v",
    "claim": "Башня $ℚ\\subsetneqℚ[\\sqrt2]\\subsetneqℚ[\\sqrt2,\\sqrt3]$ невырождена, степень $4$ доказана через четыре автоморфизма и независимость $\\sqrt3$ от $ℚ[\\sqrt2]$,",
@@ -253,7 +253,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 208,
+   "line": 207,
    "theorem": "E_field",
    "file": "src/algebra/FieldQ23.v",
    "claim": "а абстрактная запись поля играет роль подтверждающего каркаса, не первоисточника.",
@@ -263,7 +263,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 209,
+   "line": 208,
    "theorem": null,
    "file": "src/algebra/GaloisQ23.v",
    "claim": "Всё — без аксиом.",
@@ -273,7 +273,7 @@
    "assumptions": "все объявления тринадцати названных файлов: Closed under the global context"
   },
   {
-   "line": 211,
+   "line": 210,
    "theorem": "nth_root_integer_or_irrational",
    "file": "src/algebra/RationalRootTest.v",
    "claim": "Глава 11.2: алгебраическое число как роль-предел процесса и минимальный многочлен как правило; рациональный корневой тест в общем виде.",
@@ -282,7 +282,7 @@
    "note": "В RationalRootTest.v — форма для чистой степени при любом показателе: coprime_div_pow_unit (:49), nth_root_integer_or_irrational (:62). Для произвольного приведённого целочисленного многочлена — rational_root_monic_is_integer (src/foundation/MonicRationalRoot.v:76). Теста для неприведённого многочлена (p делит свободный член, q — старший) в src нет. Подробно — ведомость Главы 11.2."
   },
   {
-   "line": 227,
+   "line": 226,
    "theorem": "L4_witness",
    "file": "src/ToS_Axioms.v",
    "claim": "Контраст с Частью X, где сравнение мощностей (Шрёдер–Бернштейн) опиралось на L3 плюс `L4_witness`.",
@@ -291,7 +291,7 @@
    "note": "Print Assumptions Schroeder_Bernstein (src/SchroederBernstein_ERR.v:497): Classical_Prop.classic и ToS_Axioms.L4_witness — совпадает со словами сноски."
   },
   {
-   "line": 227,
+   "line": 226,
    "theorem": null,
    "file": "src/algebra/GaloisQ23.v",
    "claim": "Каждый из перечисленных файлов (`GaloisQ23`, `GaloisDegreeQ23`, `IndependenceQ23`, `SplittingFieldQ23`, `FiniteFieldFp`, `RationalRootTest`, `SolvableGroup`, `AlgebraicClosureProcess`) — «Closed under the global context» (0 аксиом), что сверено `Print Assumptions` по каждому; для более широкого алгебраического кластера это проверяется пофайлово.",
@@ -301,7 +301,7 @@
    "assumptions": "все 256 объявлений двенадцати файлов src/algebra: Closed under the global context"
   },
   {
-   "line": 228,
+   "line": 227,
    "theorem": "a_sig",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v` (26 Qed, 0 аксиом): `a_sig`, `a_tau`, `a_st` и неподвижные подполя.",
@@ -310,7 +310,7 @@
    "note": "Число верно: 26 строк Qed. Definition a_sig (u : E) : E := mkE (c0 u) (- c1 u) (c2 u) (- c3 u) (:50); аддитивность, мультипликативность, неподвижность ℚ, инволютивность — sig_add, sig_mul, sig_fixes_base, sig_invol; неподвижное множество — fix_sig_iff (:132). Closed under the global context."
   },
   {
-   "line": 228,
+   "line": 227,
    "theorem": "a_tau",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v` (26 Qed, 0 аксиом): `a_sig`, `a_tau`, `a_st` и неподвижные подполя.",
@@ -319,7 +319,7 @@
    "note": "Definition a_tau (u : E) : E := mkE (c0 u) (c1 u) (- c2 u) (- c3 u) (:51); tau_add, tau_mul, tau_fixes_base, tau_invol; неподвижное множество — fix_tau_iff (:140). Closed under the global context."
   },
   {
-   "line": 228,
+   "line": 227,
    "theorem": "a_st",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v` (26 Qed, 0 аксиом): `a_sig`, `a_tau`, `a_st` и неподвижные подполя.",
@@ -328,7 +328,7 @@
    "note": "Definition a_st (u : E) : E := mkE (c0 u) (- c1 u) (- c2 u) (c3 u) (:52); st_add, st_mul, st_fixes_base, st_invol; неподвижное множество — fix_st_iff (:148). Что неподвижные множества замкнуты относительно умножения (суть подполя), отдельной леммой не записано. Closed under the global context."
   },
   {
-   "line": 229,
+   "line": 228,
    "theorem": "perfect_nontrivial_not_solvable",
    "file": "src/algebra/SolvableGroup.v",
    "claim": "`SolvableGroup.v` (18 Qed, 0 аксиом): `perfect_nontrivial_not_solvable`.",
@@ -337,7 +337,7 @@
    "note": "Число верно: 18 строк Qed (и два Defined). Теорема — :216. Closed under the global context."
   },
   {
-   "line": 230,
+   "line": 229,
    "theorem": "no_maximal_rung",
    "file": "src/algebra/AlgebraicClosureProcess.v",
    "claim": "Прежний `AlgebraicClosureProcess.v` (14 Qed, 0 аксиом) — схема башни: `no_maximal_rung`, `germ_finitely_sited`.",
@@ -347,7 +347,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 230,
+   "line": 229,
    "theorem": "germ_finitely_sited",
    "file": "src/algebra/AlgebraicClosureProcess.v",
    "claim": "Прежний `AlgebraicClosureProcess.v` (14 Qed, 0 аксиом) — схема башни: `no_maximal_rung`, `germ_finitely_sited`.",
@@ -357,7 +357,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 231,
+   "line": 230,
    "theorem": "i_not_in_Qsqrt2",
    "file": "src/stdlib/CliffordField.v",
    "claim": "Для $ℚ[\\sqrt2]$ vs $ℚ[i]$ конкретные записи и замкнутость — `CliffordField.v`: $ℚ[\\sqrt2]$ *реально* содержит квадратный корень из $2$, но *не* содержит $i$ (`i_not_in_Qsqrt2`), а $ℚ[i]$ не содержит $\\sqrt2$ (`no_gaussian_sqrt2`).",
@@ -366,7 +366,7 @@
    "note": "r2_is_sqrt2 (:88): req (rmul r2 r2) (2#1, 0); i_not_in_Qsqrt2 (:93): ~ (exists x : RQ, req (rmul x x) (-(1#1), 0)). RQ и GQ — тип пар (Q * Q), не Record; замкнутость дана типом операций. Closed under the global context."
   },
   {
-   "line": 231,
+   "line": 230,
    "theorem": "no_gaussian_sqrt2",
    "file": "src/stdlib/CliffordField.v",
    "claim": "Для $ℚ[\\sqrt2]$ vs $ℚ[i]$ конкретные записи и замкнутость — `CliffordField.v`: $ℚ[\\sqrt2]$ *реально* содержит квадратный корень из $2$, но *не* содержит $i$ (`i_not_in_Qsqrt2`), а $ℚ[i]$ не содержит $\\sqrt2$ (`no_gaussian_sqrt2`).",
@@ -375,7 +375,7 @@
    "note": "no_gaussian_sqrt2 (:150): ~ (exists g : GQ, geq (gmul g g) (2#1, 0)); опирается на no_rational_sqrt2. Для ℚ[i] в файле определено только умножение gmul, сложения нет. Closed under the global context."
   },
   {
-   "line": 232,
+   "line": 231,
    "theorem": "Eeq",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v`: `Record E := mkE {c0 c1 c2 c3}` с покоординатным равенством `Eeq` и умножением `Emul`, реализующим правила сурдов. Это свободный $ℚ$-модуль на базисе $\\{1,\\sqrt2,\\sqrt3,\\sqrt6\\}$.",
@@ -384,7 +384,7 @@
    "note": "Record E := mkE { c0 : Q; c1 : Q; c2 : Q; c3 : Q } (:28) — на странице запись сокращена (типы полей опущены). Eeq (:31) — четыре равенства Qeq; отношение эквивалентности — Eeq_refl, Eeq_sym, Eeq_trans. Порождение четырьмя элементами — generation (src/algebra/SplittingFieldQ23.v:77); линейная независимость отдельной леммой не записана (пробный файл, E_basis_over_Q)."
   },
   {
-   "line": 232,
+   "line": 231,
    "theorem": "Emul",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "`GaloisQ23.v`: `Record E := mkE {c0 c1 c2 c3}` с покоординатным равенством `Eeq` и умножением `Emul`, реализующим правила сурдов. Это свободный $ℚ$-модуль на базисе $\\{1,\\sqrt2,\\sqrt3,\\sqrt6\\}$.",
@@ -393,7 +393,7 @@
    "note": "Emul (:38) — таблица умножения базиса 1, √2, √3, √6; правила сурдов доказаны в SplittingFieldQ23.v (pos2_root, pos3_root, sqrt2_mul_sqrt3, sqrt6_squared). Ассоциативность, коммутативность и дистрибутивность Emul в src не доказаны (пробный файл: Emul_assoc, Emul_comm, Emul_distr_l)."
   },
   {
-   "line": 233,
+   "line": 232,
    "theorem": "sqrt2_poly",
    "file": "src/algebra/FieldExtension.v",
    "claim": "`FieldExtension.v`: `sqrt2_poly`${}=[-2;0;1]$ (то есть $x^2-2$) и `ext_degree_sqrt2_is_2` доказывает, что `poly_degree` этого многочлена равен $2$. Сам файл степень *вычисляет*, неприводимости не доказывая.",
@@ -402,7 +402,7 @@
    "note": "Definition sqrt2_poly : list Q := [-(2); 0; 1] (:91); sqrt2_poly_at_x (:93): eval_poly sqrt2_poly x == x * x - 2."
   },
   {
-   "line": 233,
+   "line": 232,
    "theorem": "ext_degree_sqrt2_is_2",
    "file": "src/algebra/FieldExtension.v",
    "claim": "`FieldExtension.v`: `sqrt2_poly`${}=[-2;0;1]$ (то есть $x^2-2$) и `ext_degree_sqrt2_is_2` доказывает, что `poly_degree` этого многочлена равен $2$. Сам файл степень *вычисляет*, неприводимости не доказывая.",
@@ -411,7 +411,7 @@
    "note": "Lemma ext_degree_sqrt2_is_2 : ext_degree_sqrt2 = 2%nat (:155), где ext_degree_sqrt2 := poly_degree sqrt2_poly (:153). Оговорка сноски точна: в файле проверено, что 1, 3/2 и 7/5 не корни; общего утверждения «нет рационального корня» в нём нет. Closed under the global context."
   },
   {
-   "line": 233,
+   "line": 232,
    "theorem": "poly_degree",
    "file": "src/algebra/FieldExtension.v",
    "claim": "`FieldExtension.v`: `sqrt2_poly`${}=[-2;0;1]$ (то есть $x^2-2$) и `ext_degree_sqrt2_is_2` доказывает, что `poly_degree` этого многочлена равен $2$. Сам файл степень *вычисляет*, неприводимости не доказывая.",
@@ -420,7 +420,7 @@
    "note": "Definition poly_degree (p : list Q) : nat := pred (length p) (:32) — длина списка без единицы; нулевые старшие коэффициенты не отбрасываются (для [-2;0;1] это не сказывается). Одноимённое объявление есть в src/process/ProcessRing.v:62; глава называет FieldExtension.v."
   },
   {
-   "line": 234,
+   "line": 233,
    "theorem": "no_rational_sqrt2",
    "file": "src/analysis/Sqrt2Irrational.v",
    "claim": "`no_rational_sqrt2` (`analysis/Sqrt2Irrational.v`): $\\forall r\\inℚ,\\ r\\cdot r\\neq2$. Отсюда минимальность $x^2-2$ и базис $\\{1,\\sqrt2\\}$ в математическом чтении.",
@@ -429,7 +429,7 @@
    "note": "Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2) (:200) — совпадает. Слова «в математическом чтении» честны: минимальность и базис в формализации не записаны. Closed under the global context."
   },
   {
-   "line": 235,
+   "line": 234,
    "theorem": "galois_group_four_distinct",
    "file": "src/algebra/GaloisDegreeQ23.v",
    "claim": "`FieldQ23.v`: $\\{1,\\sqrt2,\\sqrt3,\\sqrt6\\}$ — базис записи `E` над $ℚ$, порождает и линейно независим (`E_basis_over_Q`); `E` — поле (`E_is_field`); четыре автоморфизма попарно различны (`galois_group_four_distinct`, `GaloisDegreeQ23.v`), и других нет: всякое отображение `E` в себя, сохраняющее сложение, умножение и $ℚ$, совпадает с одним из четырёх (`galois_group_exactly_four`); свод — `degree_and_galois_order_Q23`.",
@@ -438,7 +438,7 @@
    "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора): сноска переписана. galois_group_four_distinct (GaloisDegreeQ23.v:46): шесть отрицаний Eeq — id/σ, id/τ, id/στ, σ/τ, σ/στ, τ/στ, на элементах r2 и r3. Closed under the global context."
   },
   {
-   "line": 235,
+   "line": 234,
    "theorem": "E_basis_over_Q",
    "file": "src/algebra/FieldQ23.v",
    "claim": "`FieldQ23.v`: $\\{1,\\sqrt2,\\sqrt3,\\sqrt6\\}$ — базис записи `E` над $ℚ$, порождает и линейно независим (`E_basis_over_Q`); `E` — поле (`E_is_field`); четыре автоморфизма попарно различны (`galois_group_four_distinct`, `GaloisDegreeQ23.v`), и других нет: всякое отображение `E` в себя, сохраняющее сложение, умножение и $ℚ$, совпадает с одним из четырёх (`galois_group_exactly_four`); свод — `degree_and_galois_order_Q23`.",
@@ -448,7 +448,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 235,
+   "line": 234,
    "theorem": "galois_group_exactly_four",
    "file": "src/algebra/FieldQ23.v",
    "claim": "`FieldQ23.v`: $\\{1,\\sqrt2,\\sqrt3,\\sqrt6\\}$ — базис записи `E` над $ℚ$, порождает и линейно независим (`E_basis_over_Q`); `E` — поле (`E_is_field`); четыре автоморфизма попарно различны (`galois_group_four_distinct`, `GaloisDegreeQ23.v`), и других нет: всякое отображение `E` в себя, сохраняющее сложение, умножение и $ℚ$, совпадает с одним из четырёх (`galois_group_exactly_four`); свод — `degree_and_galois_order_Q23`.",
@@ -458,7 +458,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 235,
+   "line": 234,
    "theorem": "tower_law_Q23",
    "file": "src/algebra/FieldQ23.v",
    "claim": "Закон башни для этой башни — утверждение о базисах (`tower_law_Q23`): $\\{1,\\sqrt2\\}$ — базис $ℚ[\\sqrt2]$ над $ℚ$, $\\{1,\\sqrt3\\}$ — базис `E` над $ℚ[\\sqrt2]$, четыре попарных произведения — базис `E` над $ℚ$; то же для двух квадратичных этажей над любым полем — `tower2_basis` (`QuadraticExtension.v`).",
@@ -468,17 +468,17 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 235,
+   "line": 234,
    "theorem": "E_basis_over_Q",
    "file": "src/algebra/FieldQ23.v",
-   "claim": "Степень $4$ здесь — число элементов этого базиса; что всякий другой базис состоит из стольких же элементов, отдельно не доказывалось.",
+   "claim": "[^9]: `FieldQ23.v`: $\\{1,\\sqrt2,\\sqrt3,\\sqrt6\\}$ — базис записи `E` над $ℚ$, порождает и линейно независим (`E_basis_over_Q`); `E` — поле (`E_is_field`); четыре автоморфизма попарно различны (`galois_group_four_distinct`, `GaloisDegreeQ23.v`), и других нет: всякое отображение `E` в себя, сохраняющее сложение, умножение и $ℚ$, совпадает с одним из четырёх",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора): оговорка уточнена. Степень 4 — число элементов базиса {1, √2, √3, √6} (E_basis_over_Q, FieldQ23.v:310). Инвариантность размерности (всякий базис E над ℚ состоит из четырёх элементов) в формализации не доказана — страница говорит это сама.",
+   "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора): оговорка уточнена. Степень 4 — число элементов базиса {1, √2, √3, √6} (E_basis_over_Q, FieldQ23.v:310). Инвариантность размерности (всякий базис E над ℚ состоит из четырёх элементов) в формализации не доказана — страница говорит это сама. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 236,
+   "line": 235,
    "theorem": "sqrt3_not_in_Qsqrt2",
    "file": "src/algebra/IndependenceQ23.v",
    "claim": "`IndependenceQ23.v`: `sqrt3_not_in_Qsqrt2`, опираясь на иррациональность $\\sqrt3$ и $\\sqrt6$.",
@@ -487,7 +487,7 @@
    "note": "Доказательство (:36–52) использует no_rational_sqrt3 (src/analysis/Sqrt3Irrational.v:152) и no_sq_6 (:27, через sqrt6_role_limit, src/stdlib/GeneralSqrt.v:132). Closed under the global context."
   },
   {
-   "line": 236,
+   "line": 235,
    "theorem": "three_nonsquare_in_Qsqrt2",
    "file": "src/algebra/FieldQ23.v",
    "claim": "Из неё выведено, что запись `E` — поле: `E` есть квадратичное расширение поля $ℚ[\\sqrt2]$ по числу $3$, которое в нём не квадрат (`three_nonsquare_in_Qsqrt2`, `E_is_iterated_quadratic`, `E_is_field`; `FieldQ23.v`).",
@@ -497,22 +497,13 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 237,
+   "line": 236,
    "theorem": "Field",
    "file": "src/stdlib/RingField.v",
    "claim": "`RingField.v`: `Record Ring` и `Record Field` с аксиомами кольца и поля; условия $0\\neq1$ в записи нет — оно доказано для каждого построенного поля.",
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора): сняты слова «с полным набором аксиом». Record Field (RingField.v:54): кольцо с обратным для ненулевых; условия 0 ≠ 1 в записи нет — Field_record_allows_one_eq_zero (QuadraticFieldsQ.v:218). Для построенных полей оно доказано: QD_nontrivial (QuadraticFieldsQ.v:139), E_nontrivial (FieldQ23.v:262), в общем виде — QuadExt_nontrivial (QuadraticExtension.v:448)."
-  },
-  {
-   "line": 237,
-   "theorem": "Group",
-   "file": "src/stdlib/GroupTheory.v",
-   "claim": "Аналогично `GroupTheory.v`: `Record Group` (см. также движок разрешимости главы 11.5, где абстрактная группа используется по-настоящему).",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Record Group (:30) — группа с собственным равенством g_eq; экземпляры — Z_add_group, Q_add_group. Движок разрешимости (src/algebra/SolvableGroup.v) пользуется другой записью — GroupStr (:40, с равенством Лейбница) — и GroupTheory.v не подключает."
   },
   {
    "line": 147,
@@ -545,7 +536,7 @@
    "claim": "(a,b)\\cdot(c,e) = (ac+d\\,be,\\;ae+bc),"
   },
   {
-   "line": 231,
+   "line": 230,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора): отсылка добавлена. QD_formulas (QuadraticFieldsQ.v:75): в QD_field d Hd сумма пар (a,b), (c,e) есть (a + c, b + e), произведение — (a*c + d*(b*e), a*e + b*c), обратный к (a,b) — (a / (a*a − d*(b*b)), −b / (a*a − d*(b*b))); равенства по определению. Closed under the global context.",
@@ -555,7 +546,7 @@
    "claim": "Для всякого $d$, не являющегося квадратом рационального числа, правила пар, норма и обратный — `QuadraticFieldsQ.v`: `QD_formulas`, `QD_invertible`."
   },
   {
-   "line": 231,
+   "line": 230,
    "page_price": "",
    "verdict": "ok",
    "note": "QD_invertible (QuadraticFieldsQ.v:97): forall d, Qnonsquare d -> forall a b, ~ (a == 0 /\\ b == 0) -> exists c e, a*c + d*(b*e) == 1 /\\ a*e + b*c == 0. Closed under the global context.",
@@ -565,7 +556,7 @@
    "claim": "Для всякого $d$, не являющегося квадратом рационального числа, правила пар, норма и обратный — `QuadraticFieldsQ.v`: `QD_formulas`, `QD_invertible`."
   },
   {
-   "line": 235,
+   "line": 234,
    "page_price": "",
    "verdict": "ok",
    "note": "E_is_field (FieldQ23.v:259): forall u, ~ Eeq u Ezero -> exists v, Eeq (Emul u v) Eone. E_field (:277) — запись E как экземпляр Field; обратный Einv (:239) приходит из поля ℚ[√2][√3] по изоморфизму E_is_iterated_quadratic (:220); E_integral (:280) — нет делителей нуля. Closed under the global context.",
@@ -575,7 +566,7 @@
    "claim": "`FieldQ23.v`: $\\{1,\\sqrt2,\\sqrt3,\\sqrt6\\}$ — базис записи `E` над $ℚ$, порождает и линейно независим (`E_basis_over_Q`); `E` — поле (`E_is_field`); четыре автоморфизма попарно различны (`galois_group_four_distinct`, `GaloisDegreeQ23.v`), и других нет: всякое отображение `E` в себя, сохраняющее сложение, умножение и $ℚ$, совпадает с одним из четырёх (`galois_group_exactly_four`); свод — `degree_and_galois_order_Q23`."
   },
   {
-   "line": 235,
+   "line": 234,
    "page_price": "",
    "verdict": "ok",
    "note": "degree_and_galois_order_Q23 (FieldQ23.v:568) — конъюнкция шести утверждений о записи E: 1, √2, √3, √6 порождают E над ℚ; они линейно независимы; всякий ненулевой элемент обратим; четыре отображения — гомоморфизмы над ℚ; они попарно различны; других нет. Closed under the global context.",
@@ -585,7 +576,7 @@
    "claim": "`FieldQ23.v`: $\\{1,\\sqrt2,\\sqrt3,\\sqrt6\\}$ — базис записи `E` над $ℚ$, порождает и линейно независим (`E_basis_over_Q`); `E` — поле (`E_is_field`); четыре автоморфизма попарно различны (`galois_group_four_distinct`, `GaloisDegreeQ23.v`), и других нет: всякое отображение `E` в себя, сохраняющее сложение, умножение и $ℚ$, совпадает с одним из четырёх (`galois_group_exactly_four`); свод — `degree_and_galois_order_Q23`."
   },
   {
-   "line": 235,
+   "line": 234,
    "page_price": "",
    "verdict": "ok",
    "note": "tower2_basis (QuadraticExtension.v:531): для поля F, d — не квадрат в F, e — не квадрат в F[√d] всякий элемент верхнего этажа есть комбинация 1, √d, √e, √d·√e с коэффициентами из F (t2_comb), и равенство двух комбинаций влечёт равенство коэффициентов. Closed under the global context.",
@@ -595,7 +586,7 @@
    "claim": "Закон башни для этой башни — утверждение о базисах (`tower_law_Q23`): $\\{1,\\sqrt2\\}$ — базис $ℚ[\\sqrt2]$ над $ℚ$, $\\{1,\\sqrt3\\}$ — базис `E` над $ℚ[\\sqrt2]$, четыре попарных произведения — базис `E` над $ℚ$; то же для двух квадратичных этажей над любым полем — `tower2_basis` (`QuadraticExtension.v`)."
   },
   {
-   "line": 236,
+   "line": 235,
    "page_price": "",
    "verdict": "ok",
    "note": "E_is_iterated_quadratic (FieldQ23.v:220): to_pairs и of_pairs взаимно обратны, согласованы с равенством (Eeq u v <-> равенство в Qsqrt2_sqrt3_field), сохраняют сложение, умножение и единицу. Closed under the global context.",
@@ -605,7 +596,7 @@
    "claim": "Из неё выведено, что запись `E` — поле: `E` есть квадратичное расширение поля $ℚ[\\sqrt2]$ по числу $3$, которое в нём не квадрат (`three_nonsquare_in_Qsqrt2`, `E_is_iterated_quadratic`, `E_is_field`; `FieldQ23.v`)."
   },
   {
-   "line": 236,
+   "line": 235,
    "page_price": "",
    "verdict": "ok",
    "note": "E_is_field (FieldQ23.v:259): forall u, ~ Eeq u Ezero -> exists v, Eeq (Emul u v) Eone. E_field (:277) — запись E как экземпляр Field; обратный Einv (:239) приходит из поля ℚ[√2][√3] по изоморфизму E_is_iterated_quadratic (:220); E_integral (:280) — нет делителей нуля. Closed under the global context.",
@@ -615,7 +606,7 @@
    "claim": "Из неё выведено, что запись `E` — поле: `E` есть квадратичное расширение поля $ℚ[\\sqrt2]$ по числу $3$, которое в нём не квадрат (`three_nonsquare_in_Qsqrt2`, `E_is_iterated_quadratic`, `E_is_field`; `FieldQ23.v`)."
   },
   {
-   "line": 236,
+   "line": 235,
    "page_price": "",
    "verdict": "ok",
    "note": "«Подлинной, а не формальной размерностью»: четырёхмерная запись есть поле, и это выведено из независимости. E_is_field (FieldQ23.v:259): forall u, ~ Eeq u Ezero -> exists v, Eeq (Emul u v) Eone. E_field (:277) — запись E как экземпляр Field; обратный Einv (:239) приходит из поля ℚ[√2][√3] по изоморфизму E_is_iterated_quadratic (:220); E_integral (:280) — нет делителей нуля. Closed under the global context.",
@@ -625,7 +616,7 @@
    "claim": "Это и делает степень $4$ подлинной, а не формальной размерностью."
   },
   {
-   "line": 237,
+   "line": 236,
    "page_price": "",
    "verdict": "ok",
    "note": "Q_field (RingField.v:314) := mkField Q_ring Qinv Q_field_inv_compat Q_field_inv_r. Closed under the global context.",
@@ -635,7 +626,7 @@
    "claim": "Экземпляры: $ℚ$ (`Q_field`); $ℚ[\\sqrt d]$ для всякого рационального $d$, не являющегося квадратом рационального числа (`QD_field`, `QuadraticFieldsQ.v`), — в их числе $ℚ[\\sqrt2]$, $ℚ[\\sqrt3]$, $ℚ[\\sqrt6]$, $ℚ[i]$; $ℚ[\\sqrt2,\\sqrt3]$ (`E_field`, `FieldQ23.v`)."
   },
   {
-   "line": 237,
+   "line": 236,
    "page_price": "",
    "verdict": "ok",
    "note": "QD_field (QuadraticFieldsQ.v:72): forall d, Qnonsquare d -> Field, := QuadExt Q_field d Hd — пары рациональных чисел с правилом «корень в квадрате равен d». Экземпляры: Qsqrt2_field, Qsqrt3_field, Qsqrt6_field (:147–149), Qi_field (:155), QsqrtZ_field (:165 — всякое целое, не являющееся квадратом). Closed under the global context.",
@@ -645,7 +636,7 @@
    "claim": "Экземпляры: $ℚ$ (`Q_field`); $ℚ[\\sqrt d]$ для всякого рационального $d$, не являющегося квадратом рационального числа (`QD_field`, `QuadraticFieldsQ.v`), — в их числе $ℚ[\\sqrt2]$, $ℚ[\\sqrt3]$, $ℚ[\\sqrt6]$, $ℚ[i]$; $ℚ[\\sqrt2,\\sqrt3]$ (`E_field`, `FieldQ23.v`)."
   },
   {
-   "line": 237,
+   "line": 236,
    "page_price": "",
    "verdict": "ok",
    "note": "E_field (FieldQ23.v:277) := mkField E_ring Einv Einv_compat Einv_r — запись E из GaloisQ23.v как экземпляр записи Field. Closed under the global context.",
@@ -655,14 +646,14 @@
    "claim": "Экземпляры: $ℚ$ (`Q_field`); $ℚ[\\sqrt d]$ для всякого рационального $d$, не являющегося квадратом рационального числа (`QD_field`, `QuadraticFieldsQ.v`), — в их числе $ℚ[\\sqrt2]$, $ℚ[\\sqrt3]$, $ℚ[\\sqrt6]$, $ℚ[i]$; $ℚ[\\sqrt2,\\sqrt3]$ (`E_field`, `FieldQ23.v`)."
   },
   {
-   "line": 237,
+   "line": 236,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора) (вариант 1 вопроса шага): общая теорема названа словами о шаге башни. QuadExt (QuadraticExtension.v:445): forall (F : Field) (d : fld_car F), fld_nonsquare F d -> Field — пары над F; обратимость ненулевых — qx_inv_r (:425), через норму: qx_norm_nonzero (:408). Closed under the global context. Оба этажа — её применения: QD_field (QuadraticFieldsQ.v:72) и Qsqrt2_sqrt3_field (FieldQ23.v:169).",
+   "note": "исправлено 25.11 (Часть XI, шаг 1, слово автора) (вариант 1 вопроса шага): общая теорема названа словами о шаге башни. QuadExt (QuadraticExtension.v:445): forall (F : Field) (d : fld_car F), fld_nonsquare F d -> Field — пары над F; обратимость ненулевых — qx_inv_r (:425), через норму: qx_norm_nonzero (:408). Closed under the global context. Оба этажа — её применения: QD_field (QuadraticFieldsQ.v:72) и Qsqrt2_sqrt3_field (FieldQ23.v:169). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "QuadExt",
    "file": "src/algebra/QuadraticExtension.v",
    "assumptions": "Closed under the global context",
-   "claim": "Шаг «присоединить корень из неквадрата» доказан сразу для любого уже построенного поля: квадратичное расширение поля по неквадрату есть поле (`QuadExt`, `QuadraticExtension.v`); оба этажа башни — его применения."
+   "claim": "$ℚ[\\sqrt2,\\sqrt3]$ (`E_field`, `FieldQ23.v`). Шаг «присоединить корень из неквадрата» доказан сразу для любого уже построенного поля: квадратичное расширение поля по неквадрату есть поле (`QuadExt`, `QuadraticExtension.v`); оба этажа башни — его применения; а общий шаг произвольной степени $d\\ge 1$ для любого поля $F$ с разрешимым равенством даёт универсальный фактор"
   },
   {
    "line": 46,
@@ -675,17 +666,17 @@
    "claim": "Чего ToS *не* делает: не строит абстрактное соответствие $L/K\\mapsto\\Aut(L/K)$ для *произвольного* $L/K$ (только конкретно для конкретных расширений); не доказывает общую теорему Абеля–Руффини и Основную теорему в полной общности; простоту группы $A_5$ не доказывает (движку она не нужна: доказана совершенность $A_5$, а с ней неразрешимость $S_5$)."
   },
   {
-   "line": 227,
+   "line": 226,
    "page_price": "Closed under the global context (0 аксиом)",
    "verdict": "ok",
-   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): сноска дополнена. Верно: Print Assumptions всех объявлений двенадцати файлов (QuadraticExtension 66, QuadraticFieldsQ 27, FieldQ23 61, IrreducibilityQ 39, FieldCbrt2 49, QuadraticTower 28, CrystallographicOrders 63, PrimeField 67, NormTowerUnits 88, GaloisCorrespondenceQ23 70, PermutationGroups 85, RadicalTower 32 — всего 675) — Closed under the global context (пробные файлы Verify*.v в папках _p11step1 … _p11step7); в файлах 493 строки Qed; строк Axiom, Parameter, Admitted нет.",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): сноска дополнена. Верно: Print Assumptions всех объявлений двенадцати файлов (QuadraticExtension 66, QuadraticFieldsQ 27, FieldQ23 61, IrreducibilityQ 39, FieldCbrt2 49, QuadraticTower 28, CrystallographicOrders 63, PrimeField 67, NormTowerUnits 88, GaloisCorrespondenceQ23 70, PermutationGroups 85, RadicalTower 32 — всего 675) — Closed under the global context (пробные файлы Verify*.v в папках _p11step1 … _p11step7); в файлах 493 строки Qed; строк Axiom, Parameter, Admitted нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": null,
    "file": "src/algebra/RadicalTower.v",
-   "claim": "То же верно для файлов, добавленных при сверке Части XI: `QuadraticExtension`, `QuadraticFieldsQ`, `FieldQ23`, `IrreducibilityQ`, `FieldCbrt2`, `QuadraticTower`, `PrimeField`, `NormTowerUnits`, `GaloisCorrespondenceQ23`, `PermutationGroups`, `RadicalTower` (`algebra/`) и `CrystallographicOrders` (`stdlib/`).",
+   "claim": "[^1]: Контраст с Частью X, где сравнение мощностей (Шрёдер–Бернштейн) опиралось на L3 плюс `L4_witness`. Каждый из перечисленных файлов (`GaloisQ23`, `GaloisDegreeQ23`, `IndependenceQ23`, `SplittingFieldQ23`, `FiniteFieldFp`, `RationalRootTest`, `SolvableGroup`, `AlgebraicClosureProcess`) — «Closed under the global context» (0 аксиом), что сверено `Print Assumptions` по",
    "assumptions": "все 675 объявлений двенадцати файлов сверки Части XI: Closed under the global context"
   },
   {
-   "line": 228,
+   "line": 227,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): сноска дополнена. galois_correspondence_Q23 (GaloisCorrespondenceQ23.v:746) — конъюнкция шести утверждений: группа симметрий есть V4; подгрупп ровно пять; неподвижное множество подгруппы — подполе; Stab (Fix S) = S; включение обращается в обе стороны; промежуточная подалгебра при посылке о трёх корнях есть неподвижное множество одной из пяти подгрупп. Closed under the global context.",
@@ -695,7 +686,7 @@
    "claim": "Соответствие в обе стороны — `galois_correspondence_Q23` (`GaloisCorrespondenceQ23.v`)."
   },
   {
-   "line": 229,
+   "line": 228,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): сноска дополнена. quintic_group_engine (PermutationGroups.v:576) — конъюнкция: движок без посылки о равенстве; Perfect A5, NonAbelianFull A5, ~ Solvable A5; IsDerived S5 (fullS S5) A5sub, IsDerived S5 A5sub A5sub; ~ Solvable S5, ~ Perfect S5; длины списков 120 и 60. Closed under the global context.",
@@ -705,7 +696,7 @@
    "claim": "Применение к $A_5$ и $S_5$ — `quintic_group_engine` (`PermutationGroups.v`)."
   },
   {
-   "line": 230,
+   "line": 229,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): сноска переписана. radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v).",
@@ -715,13 +706,76 @@
    "claim": "`RadicalTower.v` (0 аксиом): бесконечная башня полей над $ℚ$, в которой «нет максимальной ступени» — теорема о полях (`radical_tower_no_maximal_rung`)."
   },
   {
-   "line": 230,
+   "line": 229,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора): граница названа. Верно. Вне формализации: само алгебраическое замыкание ℚ — что корни всякого рационального многочлена лежат на какой-то ступени (на ступенях башни rung лежат корни степени 2ⁿ из двух и их рациональные сочетания, не более); мультиквадратичная башня √2, √3, √5, … дальше третьего этажа (независимость корней из всех простых); прямой предел башни как одно поле; многочлены над полем и присоединение корня произвольного многочлена (шапка RadicalTower.v, «NOT claimed»).",
    "theorem": null,
    "file": null,
    "claim": "Само замыкание $ℚ$ — что корни всякого рационального многочлена лежат на какой-то ступени — не формализовано."
+  },
+  {
+   "line": 195,
+   "theorem": "kron_field_iff_irreducible",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "$ℚ[\\sqrt2,\\sqrt3]$). Зато обе общие структурные опоры самого понятия яруса — универсальный фактор Кронекера $F[x]/(p(x))$ над любым полем $F$ с разрешимым равенством (`kron_field_iff_irreducible`, `kron_adjoins_root`, `kron_power_basis`) и инвариантность длины базиса вместе с общим законом башни $[M:F]=[M:L]\\cdot[L:F]$ и делимостью степени подрасширения",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 195,
+   "theorem": "kron_adjoins_root",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "общие структурные опоры самого понятия яруса — универсальный фактор Кронекера $F[x]/(p(x))$ над любым полем $F$ с разрешимым равенством (`kron_field_iff_irreducible`, `kron_adjoins_root`, `kron_power_basis`) и инвариантность длины базиса вместе с общим законом башни $[M:F]=[M:L]\\cdot[L:F]$ и делимостью степени подрасширения (`dimension_invariant`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 195,
+   "theorem": "kron_power_basis",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "самого понятия яруса — универсальный фактор Кронекера $F[x]/(p(x))$ над любым полем $F$ с разрешимым равенством (`kron_field_iff_irreducible`, `kron_adjoins_root`, `kron_power_basis`) и инвариантность длины базиса вместе с общим законом башни $[M:F]=[M:L]\\cdot[L:F]$ и делимостью степени подрасширения (`dimension_invariant`, `general_tower_law`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 195,
+   "theorem": "dimension_invariant",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "`kron_adjoins_root`, `kron_power_basis`) и инвариантность длины базиса вместе с общим законом башни $[M:F]=[M:L]\\cdot[L:F]$ и делимостью степени подрасширения (`dimension_invariant`, `general_tower_law`, `subextension_degree_divides`) — доказаны за 0 аксиом в `algebra/KroneckerTowerQuintic.v` (217 Qed).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 234,
+   "theorem": "tower_product_basis",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "Инвариантность длины базиса для произвольного расширения с разрешимым базовым полем (`dimension_invariant`), общий закон башни $[M:F]=[M:L]\\cdot[L:F]$ (`tower_product_basis`, `general_tower_law`) и делимость степени промежуточного подрасширения (`subextension_degree_divides`) доказаны за 0 аксиом в `algebra/KroneckerTowerQuintic.v`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 195,
+   "theorem": "general_tower_law",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "`kron_power_basis`) и инвариантность длины базиса вместе с общим законом башни $[M:F]=[M:L]\\cdot[L:F]$ и делимостью степени подрасширения (`dimension_invariant`, `general_tower_law`, `subextension_degree_divides`) — доказаны за 0 аксиом в `algebra/KroneckerTowerQuintic.v` (217 Qed).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 195,
+   "theorem": "subextension_degree_divides",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "и инвариантность длины базиса вместе с общим законом башни $[M:F]=[M:L]\\cdot[L:F]$ и делимостью степени подрасширения (`dimension_invariant`, `general_tower_law`, `subextension_degree_divides`) — доказаны за 0 аксиом в `algebra/KroneckerTowerQuintic.v` (217 Qed).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   }
  ]
 }

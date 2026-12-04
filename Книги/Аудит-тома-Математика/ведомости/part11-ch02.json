@@ -120,16 +120,16 @@
    "note": "Theorem coprime_div_pow_unit : forall (x y : Z) (n : nat), rel_prime x y -> (x | zpow y n) -> x = 1 \\/ x = -1 (:49) — совпадает со словами страницы; zpow — степень с натуральным показателем (:25). Closed under the global context. О названии «лемма Гаусса» и о том, что четыре случая в src из этого правила не выведены, — заметки, сомнительные места 6 и 8."
   },
   {
-   "line": 91,
+   "line": 174,
    "theorem": "nth_root_integer_or_irrational",
    "file": "src/algebra/RationalRootTest.v",
-   "claim": "Отсюда *рациональный корневой тест*: корень $n$-й степени из целого числа есть либо целое, либо иррациональное — среднего (нецелого рационального) не дано.[^5]",
+   "claim": "[^5]: Чисто-степенной случай: `coprime_div_pow_unit` и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 6 Qed, 0 аксиом; обобщение `coprime_div_cube_unit` из `AngleTrisection.v` на любую степень $n$, следствия `gauss_square`/`gauss_cube`). Полный полиномиальный критерий Гаусса над $\\mathbb{Z}[x]$: монический случай (`rational_root_monic_is_integer` в",
    "page_price": "",
    "verdict": "ok",
-   "note": "Theorem nth_root_integer_or_irrational : forall (p q : Z) (k : nat) (m : Z), q > 0 -> rel_prime p q -> zpow p (S k) = m * zpow q (S k) -> q = 1 (:62): у несократимой дроби p/q с целой (k+1)-й степенью знаменатель равен 1. Вид для рациональных чисел в файле не записан — пробный файл, Q_nth_root_integer. Это случай чистой степени; тест для произвольного целочисленного многочлена — src/foundation/H1AlgebraicElement.v (rational_root_criterion), страница его не называет. Closed under the global context."
+   "note": "Theorem nth_root_integer_or_irrational : forall (p q : Z) (k : nat) (m : Z), q > 0 -> rel_prime p q -> zpow p (S k) = m * zpow q (S k) -> q = 1 (:62): у несократимой дроби p/q с целой (k+1)-й степенью знаменатель равен 1. Вид для рациональных чисел в файле не записан — пробный файл, Q_nth_root_integer. Это случай чистой степени; тест для произвольного целочисленного многочлена — src/foundation/H1AlgebraicElement.v (rational_root_criterion), страница его не называет. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 95,
+   "line": 98,
    "theorem": "nth_root_integer_or_irrational",
    "file": "src/algebra/RationalRootTest.v",
    "claim": "вместо набора однотипных спусков (для $\\sqrt2$, $\\sqrt3$, $\\sqrt5$, $\\sqrt[3]2$, …) оно даёт *единый критерий*, решающий по делимости, закроется ли процесс извлечения корня в $ℚ$.",
@@ -138,7 +138,7 @@
    "note": "Критерий — nth_root_integer_or_irrational (:62). Четыре названных случая в src доказаны отдельными спусками и из общей теоремы не выведены; вывод всех четырёх из одного правила проверен в пробном файле (sqrt2_from_test, sqrt3_from_test, sqrt5_from_test, cbrt2_from_test)."
   },
   {
-   "line": 97,
+   "line": 100,
    "theorem": "nth_root_integer_or_irrational",
    "file": "src/algebra/RationalRootTest.v",
    "claim": "Все квадратичные сурды — частный случай $n=2$, кубические — $n=3$; ни один из них (кроме корней из точных степеней) не рационален.",
@@ -147,7 +147,7 @@
    "note": "Следует из теоремы: при q = 1 равенство даёт m = zpow p (S k), то есть m — точная степень. На уровне рациональных чисел — пробный файл, Q_nth_root_integer (r == inject_Z z и zpow z (S k) = m); частные случаи n = 2, 3 — gauss_square (:77), gauss_cube (:81)."
   },
   {
-   "line": 99,
+   "line": 102,
    "theorem": "cubic_irreducible_iff_no_root",
    "file": "src/algebra/IrreducibilityQ.v",
    "claim": "Правило-ярус и правило-иррациональность здесь сливаются: тест говорит, что $\\sqrt[3]2$ *иррационально* (у $x^3-2$ нет рационального корня); а поскольку для *кубика* отсутствие рационального корня равносильно неприводимости над $ℚ$, минимальный многочлен имеет *степень 3* (ярус 3).",
@@ -157,7 +157,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 104,
+   "line": 107,
    "theorem": "no_cbrt2_in_quadratic_tower",
    "file": "src/algebra/QuadraticTower.v",
    "claim": "Если $\\sqrt[3]2$ — ярус 3, то оно недостижимо квадратичной башней (ярусами вида $2^k$): доказано, что числа с кубом $2$ нет ни на одном этаже никакой квадратичной башни над $ℚ$, в частности $\\sqrt[3]2\\notinℚ[\\sqrt2]$.[^6]",
@@ -167,7 +167,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 105,
+   "line": 108,
    "theorem": "greek_cubics_no_root_in_tower",
    "file": "src/algebra/QuadraticTower.v",
    "claim": "Удвоение куба, трисекция угла, гептагон — всё это попытки закрыть *кубический* процесс *квадратичными* средствами; невозможность тут — теорема о ярусе (правило теста), а не нехватка инструментов.",
@@ -177,7 +177,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 109,
+   "line": 112,
    "theorem": "no_cbrt2_in_quadratic_tower",
    "file": "src/algebra/QuadraticTower.v",
    "claim": "Общая лемма Гаусса — одно правило вместо многих спусков: корень $n$-й степени из целого есть целое или иррациональное. Оно разом решает иррациональность и — при степенях 2 и 3 — фиксирует ярус ($\\sqrt[3]2$ — ярус 3, недостижимый квадратичной башней).",
@@ -187,7 +187,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 129,
+   "line": 132,
    "theorem": null,
    "file": null,
    "claim": "Иррациональность $\\sqrt2,\\sqrt3,\\sqrt5,\\sqrt[3]2,\\varphi$ — теоремы о процессах (спуск; «никогда не достигается»).",
@@ -197,7 +197,7 @@
    "assumptions": "no_rational_sqrt2, no_rational_sqrt3, no_rational_sqrt5, cbrt2_irrational, no_rational_golden, golden_never_exact, cf_phi_never_reached: Closed under the global context"
   },
   {
-   "line": 131,
+   "line": 134,
    "theorem": "cubic_no_root_in_tower",
    "file": "src/algebra/QuadraticTower.v",
    "claim": "Степень — ярус, сразу дающий препятствие (ярус 3 vs квадратичная башня).",
@@ -205,25 +205,6 @@
    "verdict": "ok",
    "note": "исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): препятствие доказано для всякой квадратичной башни. cubic_no_root_in_tower (QuadraticTower.v:241): forall F iota, QuadTower F iota -> forall c0 c1 c2 c3 : Q, ~ c3 == 0 -> (forall r : Q, ~ c0 + r * (c1 + r * (c2 + r * c3)) == 0) -> forall x : fld_car F, ~ fld_eq F (fld_cubic F (iota c0) (iota c1) (iota c2) (iota c3) x) (fld_0 F). Индукция по высоте башни; шаг — cubic_root_descends (:116). Closed under the global context.",
    "assumptions": "Closed under the global context"
-  },
-  {
-   "line": 138,
-   "theorem": "no_root_criterion_fails_at_degree_4",
-   "file": "src/algebra/IrreducibilityQ.v",
-   "claim": "Минимальность многочлена в строгом смысле — через отсутствие рационального корня: при степенях 2 и 3 это равносильно неприводимости (для $\\sqrt2$ это иррациональность); при степени 4 и выше отсутствие рационального корня неприводимости не даёт, и общего критерия здесь нет.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора): «общий разбор неприводимости — рациональным корневым тестом» заменено точным. quadratic_irreducible_iff_no_root (IrreducibilityQ.v:202): forall c0 c1 c2, ~ c2 == 0 -> (irreducible_Q [c0; c1; c2] <-> forall x, ~ is_root [c0; c1; c2] x). Closed under the global context. cubic_irreducible_iff_no_root (IrreducibilityQ.v:224): forall c0 c1 c2 c3, ~ c3 == 0 -> (irreducible_Q [c0; c1; c2; c3] <-> forall x, ~ is_root [c0; c1; c2; c3] x). Closed under the global context. quartic_no_root_but_reducible (IrreducibilityQ.v:419): (forall x, ~ is_root [-4; 0; 0; 0; 1] x) /\\ reducible_Q [-4; 0; 0; 0; 1] — множители [-2; 0; 1] и [2; 0; 1]; свод — no_root_criterion_fails_at_degree_4 (:440). Closed under the global context.",
-   "assumptions": "Closed under the global context"
-  },
-  {
-   "line": 140,
-   "theorem": null,
-   "file": null,
-   "claim": "Формальной теории *трансцендентности* ($\\pi$, $e$) ToS здесь не строит — контраст «процесс без конечного правила» приводится концептуально, не как доказанная теорема.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Верно: определения трансцендентности и теорем о ней в src нет (поиск по объявлениям). src/foundation/LiouvilleBeyondAlgebraic.v доказывает оценку приближений и вывод о трансцендентности сам называет классической теоремой, в файле не доказанной."
   },
   {
    "line": 154,
@@ -319,10 +300,10 @@
    "line": 171,
    "theorem": "golden_ratio_irrational",
    "file": "src/stdlib/MetallicRatios.v",
-   "claim": "`golden_ratio_irrational` — в `stdlib/MetallicRatios.v`.",
+   "claim": "($\\lnot\\exists q\\inℚ,\\ q^2=q+1$) в `stdlib/GoldenFibonacci.v`; `cf_phi_never_reached` и связь сходящихся с числами Фибоначчи (`cf_ones_fib`) — в `stdlib/ContinuedFractions.v`; `golden_ratio_irrational` — в `stdlib/MetallicRatios.v`; матричная характеризация периодических цепных дробей ($\\varphi=[1;\\overline{1}]$, $\\sqrt2=[1;\\overline{2}]$,",
    "page_price": "",
    "verdict": "ok",
-   "note": "Theorem golden_ratio_irrational : ~ (exists r : Q, r * r == r + 1) (:96) — то же утверждение, что no_rational_golden; доказательство — exact no_rational_golden. Closed under the global context."
+   "note": "Theorem golden_ratio_irrational : ~ (exists r : Q, r * r == r + 1) (:96) — то же утверждение, что no_rational_golden; доказательство — exact no_rational_golden. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 172,
@@ -380,58 +361,49 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 173,
-   "theorem": null,
-   "file": null,
-   "claim": "Это *эвристическое E/R/R-чтение*, а не формальное определение трансцендентности (его ToS здесь не строит).",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Верно: определения трансцендентности в src нет (поиск по объявлениям); статус назван честно."
-  },
-  {
    "line": 174,
    "theorem": "coprime_div_pow_unit",
    "file": "src/algebra/RationalRootTest.v",
-   "claim": "`coprime_div_pow_unit` и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 0 аксиом).",
+   "claim": "[^5]: Чисто-степенной случай: `coprime_div_pow_unit` и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 6 Qed, 0 аксиом; обобщение `coprime_div_cube_unit` из `AngleTrisection.v` на любую степень $n$, следствия `gauss_square`/`gauss_cube`). Полный полиномиальный критерий Гаусса над $\\mathbb{Z}[x]$: монический случай (`rational_root_monic_is_integer` в",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Theorem coprime_div_pow_unit (:49). Print Assumptions: Closed under the global context. В файле нет строк Axiom, Parameter, Admitted."
+   "note": "Theorem coprime_div_pow_unit (:49). Print Assumptions: Closed under the global context. В файле нет строк Axiom, Parameter, Admitted. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 174,
    "theorem": "nth_root_integer_or_irrational",
    "file": "src/algebra/RationalRootTest.v",
-   "claim": "`coprime_div_pow_unit` и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 0 аксиом).",
+   "claim": "[^5]: Чисто-степенной случай: `coprime_div_pow_unit` и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 6 Qed, 0 аксиом; обобщение `coprime_div_cube_unit` из `AngleTrisection.v` на любую степень $n$, следствия `gauss_square`/`gauss_cube`). Полный полиномиальный критерий Гаусса над $\\mathbb{Z}[x]$: монический случай (`rational_root_monic_is_integer` в",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Theorem nth_root_integer_or_irrational (:62). Print Assumptions: Closed under the global context. В файле 6 Qed (шапка файла называет 7; страница числа не называет)."
+   "note": "Theorem nth_root_integer_or_irrational (:62). Print Assumptions: Closed under the global context. В файле 6 Qed (шапка файла называет 7; страница числа не называет). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 174,
    "theorem": "coprime_div_cube_unit",
    "file": "src/stdlib/AngleTrisection.v",
-   "claim": "Это *обобщение* прежнего теста, который в репозитории был только для куба (`coprime_div_cube_unit`, `AngleTrisection.v`); теперь — любая степень $n$.",
+   "claim": "[^5]: Чисто-степенной случай: `coprime_div_pow_unit` и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 6 Qed, 0 аксиом; обобщение `coprime_div_cube_unit` из `AngleTrisection.v` на любую степень $n$, следствия `gauss_square`/`gauss_cube`). Полный полиномиальный критерий Гаусса над $\\mathbb{Z}[x]$: монический случай (`rational_root_monic_is_integer` в",
    "page_price": "",
    "verdict": "ok",
-   "note": "Lemma coprime_div_cube_unit : forall x y : Z, Z.gcd x y = 1 -> (x | y * y * y) -> x = 1 \\/ x = -1 (:50); общая лемма его покрывает (пробный файл, cube_test_from_general). О словах «был только для куба»: тест чистой степени для любого показателя есть также в src/stdlib/GeneralRoot.v (reduced_kth_power_integer, :93) — заметки, сомнительное место 7. Closed under the global context."
+   "note": "Lemma coprime_div_cube_unit : forall x y : Z, Z.gcd x y = 1 -> (x | y * y * y) -> x = 1 \\/ x = -1 (:50); общая лемма его покрывает (пробный файл, cube_test_from_general). О словах «был только для куба»: тест чистой степени для любого показателя есть также в src/stdlib/GeneralRoot.v (reduced_kth_power_integer, :93) — заметки, сомнительное место 7. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 174,
    "theorem": "gauss_square",
    "file": "src/algebra/RationalRootTest.v",
-   "claim": "Следствия `gauss_square`/`gauss_cube` возвращают частные случаи $n=2,3$.",
+   "claim": "и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 6 Qed, 0 аксиом; обобщение `coprime_div_cube_unit` из `AngleTrisection.v` на любую степень $n$, следствия `gauss_square`/`gauss_cube`). Полный полиномиальный критерий Гаусса над $\\mathbb{Z}[x]$: монический случай (`rational_root_monic_is_integer` в `foundation/MonicRationalRoot.v`, 9 Qed, 0",
    "page_price": "",
    "verdict": "ok",
-   "note": "Corollary gauss_square : forall x y : Z, rel_prime x y -> (x | zpow y 2) -> x = 1 \\/ x = -1 (:77); доказательство — применение coprime_div_pow_unit. Closed under the global context."
+   "note": "Corollary gauss_square : forall x y : Z, rel_prime x y -> (x | zpow y 2) -> x = 1 \\/ x = -1 (:77); доказательство — применение coprime_div_pow_unit. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 174,
    "theorem": "gauss_cube",
    "file": "src/algebra/RationalRootTest.v",
-   "claim": "Следствия `gauss_square`/`gauss_cube` возвращают частные случаи $n=2,3$.",
+   "claim": "и `nth_root_integer_or_irrational` (`algebra/RationalRootTest.v`, 6 Qed, 0 аксиом; обобщение `coprime_div_cube_unit` из `AngleTrisection.v` на любую степень $n$, следствия `gauss_square`/`gauss_cube`). Полный полиномиальный критерий Гаусса над $\\mathbb{Z}[x]$: монический случай (`rational_root_monic_is_integer` в `foundation/MonicRationalRoot.v`, 9 Qed, 0 аксиом), общий",
    "page_price": "",
    "verdict": "ok",
-   "note": "Corollary gauss_cube : forall x y : Z, rel_prime x y -> (x | zpow y 3) -> x = 1 \\/ x = -1 (:81); доказательство — применение coprime_div_pow_unit. Closed under the global context."
+   "note": "Corollary gauss_cube : forall x y : Z, rel_prime x y -> (x | zpow y 3) -> x = 1 \\/ x = -1 (:81); доказательство — применение coprime_div_pow_unit. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 175,
@@ -453,7 +425,7 @@
    "claim": "Степень правила — это ровно ярус из 11.1: $x^2-2$ — ярус 2, $x^3-2$ — ярус 3."
   },
   {
-   "line": 99,
+   "line": 102,
    "page_price": "",
    "verdict": "ok",
    "note": "«Тест говорит, что ∛2 иррационально»: cbrt2_from_test (IrreducibilityQ.v:334): forall r : Q, ~ (r * r * r == 2) — из Q_nth_root_integer (:280), без отдельного спуска. Closed under the global context. Спуском то же — cbrt2_irrational (stdlib/CubicRoleLimit.v:172).",
@@ -463,7 +435,7 @@
    "claim": "Правило-ярус и правило-иррациональность здесь сливаются: тест говорит, что $\\sqrt[3]2$ *иррационально* (у $x^3-2$ нет рационального корня); а поскольку для *кубика* отсутствие рационального корня равносильно неприводимости над $ℚ$, минимальный многочлен имеет *степень 3* (ярус 3)."
   },
   {
-   "line": 99,
+   "line": 102,
    "page_price": "",
    "verdict": "ok",
    "note": "«Минимальный многочлен имеет степень 3 (ярус 3)»: cbrt2_poly_irreducible (IrreducibilityQ.v:385): irreducible_Q cbrt2_poly /\\ poly_degree cbrt2_poly = 3. Цепочка: cbrt2_from_test (:334) ⟹ cbrt2_poly_no_root (:365) ⟹ no_root_irreducible_deg23 (:182). irreducible_Q (IrreducibilityQ.v:153): старший коэффициент не нуль (lead_nz, :145), степень не ниже первой, и нет разложения на два множителя степени не ниже первой (reducible_Q, :148; произведение списков — poly_mul, :97). Closed under the global context. У t нет правила меньшей степени — cbrt2_poly_is_minimal (FieldCbrt2.v:363).",
@@ -473,7 +445,7 @@
    "claim": "Правило-ярус и правило-иррациональность здесь сливаются: тест говорит, что $\\sqrt[3]2$ *иррационально* (у $x^3-2$ нет рационального корня); а поскольку для *кубика* отсутствие рационального корня равносильно неприводимости над $ℚ$, минимальный многочлен имеет *степень 3* (ярус 3)."
   },
   {
-   "line": 109,
+   "line": 112,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 25.11 (Часть XI, шаг 2, слово автора): «фиксирует ярус (∛2 — ярус 3)» при степенях 2 и 3. cbrt2_rung_three (FieldCbrt2.v:390) — конъюнкция: всякий ненулевой элемент Cbrt обратим (Cb_is_field, :289); t·t·t = 2, и нет рационального r с r·r·r = 2; 1, t, t² порождают Cbrt над ℚ и линейно независимы (Cb_basis, :340); cbrt2_poly неприводим, степени 3; многочлен степени не выше второй с рациональными коэффициентами обращается в нуль в t, только если он нулевой (cbrt2_poly_is_minimal, :363). Cbrt (:145) — тройки рациональных чисел с правилом t³ = 2; обратимость — через норму: Cbnorm_zero (:266), спуск norm3_descent (:74). Closed under the global context.",
@@ -603,7 +575,7 @@
    "claim": "Иррациональность $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ и $\\sqrt[3]2$ выведена из одного теста на уровне рациональных чисел (`Q_nth_root_integer`; `sqrt2_from_test`, `sqrt3_from_test`, `sqrt5_from_test`, `cbrt2_from_test`)."
   },
   {
-   "line": 104,
+   "line": 107,
    "page_price": "",
    "verdict": "ok",
    "note": "«В частности ∛2 ∉ ℚ[√2]»: Theorem cbrt2_not_in_Qsqrt2 : ~ (exists x : RQ, req (rcube x) (2, 0)) (CubicRoleLimit.v:211) — первый этаж; из теоремы о башне он получается как cbrt2_first_floor (QuadraticTower.v:418). Closed under the global context.",
@@ -631,6 +603,168 @@
    "file": "src/algebra/QuadraticTower.v",
    "assumptions": "Closed under the global context",
    "claim": "Общая теорема — `cubic_no_root_in_tower`: кубическое уравнение с рациональными коэффициентами без рационального корня не имеет корня ни на одном этаже."
+  },
+  {
+   "line": 173,
+   "theorem": "bezout_phom_identity",
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "claim": "[^4]: Контраст в терминах E/R/R: алгебраическое${}={}$процесс${}+{}$конечное полиномиальное правило $p(x)=0$, $p\\inℚ[x]$; трансцендентное${}={}$процесс *без* такого правила. Для числа Лиувилля $L_n=\\sum_{k=0}^n 2^{-k!}=p_n/q_n$ ($q_n=2^{n!}$) арифметический сверхстепенной зазор $L_{n+1}-L_n=1/q_n^{n+1}<1/q_n^n$ построе",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 173,
+   "theorem": "process_liouville_barrier",
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "claim": "[^4]: Контраст в терминах E/R/R: алгебраическое${}={}$процесс${}+{}$конечное полиномиальное правило $p(x)=0$, $p\\inℚ[x]$; трансцендентное${}={}$процесс *без* такого правила. Для числа Лиувилля $L_n=\\sum_{k=0}^n 2^{-k!}=p_n/q_n$ ($q_n=2^{n!}$) арифметический сверхстепенной зазор $L_{n+1}-L_n=1/q_n^{n+1}<1/q_n^n$ построе",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 173,
+   "theorem": "liouville_class_transcendental",
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "claim": "[^4]: Контраст в терминах E/R/R: алгебраическое${}={}$процесс${}+{}$конечное полиномиальное правило $p(x)=0$, $p\\inℚ[x]$; трансцендентное${}={}$процесс *без* такого правила. Для числа Лиувилля $L_n=\\sum_{k=0}^n 2^{-k!}=p_n/q_n$ ($q_n=2^{n!}$) арифметический сверхстепенной зазор $L_{n+1}-L_n=1/q_n^{n+1}<1/q_n^n$ построе",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 141,
+   "theorem": "zp_prim_part_spec",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "степени $d\\ge 1$ за **0 аксиом** формализованы сведение Гаусса к примитивным целочисленным многочленам и **общий критерий неприводимости Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), тогда как",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 141,
+   "theorem": "eisenstein_irreducible_Q",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "за **0 аксиом** формализованы сведение Гаусса к примитивным целочисленным многочленам и **общий критерий неприводимости Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), тогда как полный алгоритм",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 141,
+   "theorem": "quintic_x5m6x3_irreducible_Q",
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "claim": "Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), тогда как полный алгоритм факторизации произвольного приводимого многочлена остаётся вне формализации. Трансцендентность аналитических констант ($\\pi$, $e$)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 129,
+   "theorem": "alg_root_auto_Cauchy",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "от нуля производной $|p'|\\ge m>0$ затухание $|p(R_n)|\\to 0$ само влечёт фундаментальность `is_Cauchy R` и единственность класса `process_equiv` без постулата предела — `alg_root_auto_Cauchy`, `alg_root_unique_class` в `algebra/SturmClosureAlgebraic.v`). Иррациональность — свойство",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 129,
+   "theorem": "alg_root_unique_class",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "m>0$ затухание $|p(R_n)|\\to 0$ само влечёт фундаментальность `is_Cauchy R` и единственность класса `process_equiv` без постулата предела — `alg_root_auto_Cauchy`, `alg_root_unique_class` в `algebra/SturmClosureAlgebraic.v`). Иррациональность — свойство",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 176,
+   "theorem": "gives_alg_root_iff_squarefree",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "Qed + 9 Defined, 0 аксиом): беспредельная фундаментальность и единственность корневых процессов на наклонных боксах (`alg_root_auto_Cauchy`, `alg_root_unique_class`, `gives_alg_root_iff_squarefree`), конструктивная теорема Штурма без компактности Гейне–Бореля (`sturm_theorem_complete`, 8 сертификатов `vm_compute`), результант-аннулятор и замкнутость",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 134,
+   "theorem": "sturm_theorem_complete",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "процессом: евклидова цепь Штурма конструктивно считает и изолирует все вещественные корни $p$ на $(a,b)$ (`sturm_theorem_complete`), двумерный результант-аннулятор `biv_annihilator_spec` и безмарковский отделитель `alg_real_proc_zero_or_apart` превращают вещественные алгебраические процессы в замкнутое подполе (`algebraic_real_subfield_closure`, в частности",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 134,
+   "theorem": "biv_annihilator_spec",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "процессом: евклидова цепь Штурма конструктивно считает и изолирует все вещественные корни $p$ на $(a,b)$ (`sturm_theorem_complete`), двумерный результант-аннулятор `biv_annihilator_spec` и безмарковский отделитель `alg_real_proc_zero_or_apart` превращают вещественные алгебраические процессы в замкнутое подполе (`algebraic_real_subfield_closure`, в частности",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 176,
+   "theorem": "biv_annihilator_sqrt2_plus_sqrt3",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "(`sturm_theorem_complete`, 8 сертификатов `vm_compute`), результант-аннулятор и замкнутость подполя вещественных алгебраических процессов (`biv_annihilator_spec`, `biv_annihilator_sqrt2_plus_sqrt3`, `alg_real_proc_zero_or_apart`, `algebraic_real_subfield_closure`), а также разрешающий тест неприводимости и полная факторизация Кронекера любого",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 134,
+   "theorem": "alg_real_proc_zero_or_apart",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "считает и изолирует все вещественные корни $p$ на $(a,b)$ (`sturm_theorem_complete`), двумерный результант-аннулятор `biv_annihilator_spec` и безмарковский отделитель `alg_real_proc_zero_or_apart` превращают вещественные алгебраические процессы в замкнутое подполе (`algebraic_real_subfield_closure`, в частности $\\sqrt2+\\sqrt3\\mapsto t^4-10t^2+1$), а",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 134,
+   "theorem": "algebraic_real_subfield_closure",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "`biv_annihilator_spec` и безмарковский отделитель `alg_real_proc_zero_or_apart` превращают вещественные алгебраические процессы в замкнутое подполе (`algebraic_real_subfield_closure`, в частности $\\sqrt2+\\sqrt3\\mapsto t^4-10t^2+1$), а полный факторизатор Кронекера над $ℚ[x]$ разрешает неприводимость и разлагает любой непостоянный",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 176,
+   "theorem": "qp_find_factor_spec",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "`algebraic_real_subfield_closure`), а также разрешающий тест неприводимости и полная факторизация Кронекера любого непостоянного многочлена в $ℚ[x]$ (`qp_find_factor_spec`, `qp_irreducible_dec`, `qp_factor_spec`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 134,
+   "theorem": "qp_irreducible_dec",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "t^4-10t^2+1$), а полный факторизатор Кронекера над $ℚ[x]$ разрешает неприводимость и разлагает любой непостоянный многочлен на неприводимые множители (`qp_irreducible_dec`, `qp_factor_spec` в `algebra/SturmClosureAlgebraic.v`, 429 Qed + 9 Defined, 0 аксиом). Общая лемма Гаусса — единый критерий вместо россыпи спусков. Степень — ярус,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 134,
+   "theorem": "qp_factor_spec",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "а полный факторизатор Кронекера над $ℚ[x]$ разрешает неприводимость и разлагает любой непостоянный многочлен на неприводимые множители (`qp_irreducible_dec`, `qp_factor_spec` в `algebra/SturmClosureAlgebraic.v`, 429 Qed + 9 Defined, 0 аксиом). Общая лемма Гаусса — единый критерий вместо россыпи спусков. Степень — ярус,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 176,
+   "theorem": "vm_compute",
+   "external": true,
+   "claim": "[^7]: `IrreducibilityQ.v`: при степенях 2 и 3 неприводимость над $ℚ$ равносильна отсутствию рационального корня (`quadratic_irreducible_iff_no_root`, `cubic_irreducible_iff_no_root`); при степени 4 это уже неверно — $x^4-4=(x^2-2)(x^2+2)$ не имеет рациональног",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Тактика Rocq, не имя формализации."
   }
  ]
 }
