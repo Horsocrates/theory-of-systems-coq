@@ -209,7 +209,7 @@ Qed.
 (* ========================================================================= *)
 
 (** RH iff reflect preserves every nontrivial zero's equivalence class *)
-Theorem RH_iff_reflect_equiv : RH_zeros <->
+Theorem RH_iff_reflect_equiv : strip_processes_on_line <->
   (forall rho, is_nontrivial_zero rho ->
     forall eps, 0 < eps ->
       exists N, forall n, (N <= n)%nat ->
@@ -264,7 +264,7 @@ Proof.
 Qed.
 
 (** Under RH, the quadruple collapses: all four have re -> 1/2 *)
-Lemma RH_quadruple_collapses : RH_zeros ->
+Lemma RH_quadruple_collapses : strip_processes_on_line ->
   forall rho, is_nontrivial_zero rho ->
   on_critical_line rho /\ on_critical_line (conj_zero rho) /\
   on_critical_line (reflect_zero rho) /\ on_critical_line (conj_zero (reflect_zero rho)).

@@ -47,7 +47,7 @@
    "claim": "В нашем слое Гипотеза Римана формализована в *трёх\nэквивалентных формах*, и эквивалентность машинно проверена",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 4.3. То же, что место 7.1. Три определения гипотезу не формулируют: is_nontrivial_zero rho := is_cauchy_complex rho /\\ in_critical_strip rho — условия обращения дзеты в нуль в нём нет (страница говорит это на стр. 29–30). Поэтому RH_zeros, RH_process, RH_fixed утверждают «всякий процесс Коши в полосе сходится к прямой» и опровергаются ядром без допущений (свидетель — постоянная 1/4; пробный файл RefuteCheck.v). RH_all_equivalent верна как связь трёх ложных утверждений; записана она как RH_zeros <-> (RH_process /\\ (RH_process <-> RH_fixed)). Лечится формализацией: три формы для произвольного предиката нуля и теорема о том, что формальный предикат гипотезу не выражает (набросок собран)."
+   "note": "Место 4.3. Шаг 1 (04.12.2026), доведено формализацией: три формы записаны для произвольного предиката нуля (RH_zeros_of, RH_process_of, RH_fixed_of; src/zeta/RH_Forms.v) и эквивалентны при всяком предикате (RH_forms_equivalent, без допущений). Предикат is_nontrivial_zero rho := is_cauchy_complex rho /\\ in_critical_strip rho условия на дзету не содержит: ему удовлетворяет всякая постоянная открытой полосы (strip_constant_in_predicate), и форма нулей при нём ложна (formal_predicate_is_not_RH, без допущений). Определения RH_Statement.v переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect; каждое опровергнуто (strip_processes_on_line_false, strip_processes_re_to_half_false, strip_processes_re_self_reflect_false; RH_Forms.v, без допущений). RH_all_equivalent (RH_Statement.v) верна как связь трёх ложных утверждений; записана она как strip_processes_on_line <-> (strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect)). Условие обращения дзеты в нуль в полосе — горизонт. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-А), ждёт слова автора."
   },
   {
    "line": 175,
@@ -74,7 +74,7 @@
    "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `RH_iff_reflect_equiv`; само аналитическое уравнение — классическое чтение, не теорема.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение верно и связывает RH_zeros (место 4.3) с формой через отражение; сама RH_zeros опровержима. Формулировка сверена с файлом (zeta/FunctionalEquation.v:212): Theorem RH_iff_reflect_equiv : RH_zeros <-> (forall rho, is_nontrivial_zero rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение верно и связывает strip_processes_on_line (прежде RH_zeros; место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). Формулировка сверена с файлом (zeta/FunctionalEquation.v:212): Theorem RH_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, is_nontrivial_zero rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 176,
@@ -110,7 +110,7 @@
    "claim": "`RH_zeros` (все нетривиальные нули на $\\Re s=1/2$)",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 4.3. RH_zeros := forall rho, is_nontrivial_zero rho -> on_critical_line rho, где «нетривиальный нуль» — всякий процесс Коши в полосе. Опровергается ядром без допущений (RH_zeros_false, пробный файл)."
+   "note": "Место 4.3. Имени RH_zeros в формализации больше нет: определение переименовано в strip_processes_on_line := forall rho, is_nontrivial_zero rho -> on_critical_line rho (решение автора 36-б), где is_nontrivial_zero — всякий процесс Коши в полосе. Опровергнуто без допущений: strip_processes_on_line_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_zeros_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора."
   },
   {
    "line": 177,
@@ -119,7 +119,7 @@
    "claim": "`RH_process` (процессная форма), `RH_fixed` (форма неподвижной точки), и `RH_all_equivalent` — их машинно проверенная эквивалентность. Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 4.3. Опровергается ядром без допущений (RH_process_false, пробный файл); причина та же — предикат нуля без условия на дзету."
+   "note": "Место 4.3. Имени RH_process в формализации больше нет: определение переименовано в strip_processes_re_to_half (решение автора 36-б). Опровергнуто без допущений: strip_processes_re_to_half_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_process_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора."
   },
   {
    "line": 177,
@@ -128,7 +128,7 @@
    "claim": "`RH_fixed` (форма неподвижной точки), и `RH_all_equivalent` — их машинно проверенная эквивалентность. Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 4.3. Опровергается ядром без допущений (RH_fixed_false, пробный файл); причина та же — предикат нуля без условия на дзету."
+   "note": "Место 4.3. Имени RH_fixed в формализации больше нет: определение переименовано в strip_processes_re_self_reflect (решение автора 36-б). Опровергнуто без допущений: strip_processes_re_self_reflect_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_fixed_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора."
   },
   {
    "line": 178,

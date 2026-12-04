@@ -159,9 +159,12 @@ Proof.
   lra.
 Qed.
 
-(** What RH needs: the gap → 0 (NOT proved, this is the open problem!) *)
-(** The current bound gives gap → 1/2 which is NOT sufficient *)
-Definition rh_requires_gap_to_zero : Prop :=
+(** Model statement: the gap of the model width c/(1+|t|) can be made
+    arbitrarily small. Not a statement of RH (no zero of zeta occurs in it);
+    it is FALSE: the gap approaches 1/2 (rh_gap_approaches_half above).
+    Refuted in zeta/RH_ModelStatementsRefuted.v.
+    Renamed 2026-12-04 from rh_requires_gap_to_zero. *)
+Definition model_gap_to_zero : Prop :=
   forall eps, 0 < eps ->
     exists T c, 0 < T /\ 0 < c /\
       forall t, T < Qabs t ->
@@ -287,7 +290,7 @@ Check squeeze.
 Check rh_gap.
 Check rh_gap_approaches_half.
 Check rh_gap_positive.
-Check rh_requires_gap_to_zero.
+Check model_gap_to_zero.
 Check p4_computability.
 Check p4_deterministic.
 Check p4_monotone.

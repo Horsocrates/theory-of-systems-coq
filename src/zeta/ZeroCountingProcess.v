@@ -248,15 +248,18 @@ Proof.
   intros beta. unfold zero_pair_re, critical_line. ring.
 Qed.
 
-(** RH as zero variance: every zero at 1/2 *)
-Definition rh_zero_variance : Prop :=
+(** Model statement: every rational strictly between 0 and 1 equals 1/2.
+    Not a statement of RH (no zero of zeta occurs in it); it is FALSE
+    (witness 1/4). Refuted in zeta/RH_ModelStatementsRefuted.v.
+    Renamed 2026-12-04 from rh_zero_variance. *)
+Definition strip_beta_is_half : Prop :=
   forall beta : Q,
     0 < beta -> beta < 1 ->
     beta == critical_line.
 
-(** RH implies no deviation *)
+(** Consequence of the (refutable) model statement above *)
 Lemma rh_implies_no_deviation : forall beta,
-  rh_zero_variance ->
+  strip_beta_is_half ->
   0 < beta -> beta < 1 ->
   beta - critical_line == 0.
 Proof.
@@ -384,7 +387,7 @@ Check pair_involution.
 Check pair_in_strip.
 Check pair_deviation_symmetric.
 Check average_deviation_zero.
-Check rh_zero_variance.
+Check strip_beta_is_half.
 Check rh_implies_no_deviation.
 Check zero_count_process.
 Check zero_count_process_nonneg.

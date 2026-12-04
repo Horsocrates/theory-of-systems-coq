@@ -261,11 +261,13 @@ Qed.
     We formalize both directions as Prop definitions,
     then prove they are logically connected. *)
 
-(** RH condition: all zeros have real part = 1/2 *)
-Definition rh_holds : Prop :=
+(** Model statement: every rational strictly between 0 and 1 equals 1/2.
+    Not a statement of RH (no zero of zeta occurs in it); it is FALSE
+    (witness 1/4). Refuted in zeta/RH_ModelStatementsRefuted.v.
+    Renamed 2026-12-04 from rh_holds. *)
+Definition strip_sigma_is_half : Prop :=
   forall sigma : Q,
     0 < sigma -> sigma < 1 ->
-    (* Non-trivial zero at σ → σ = 1/2 *)
     sigma == critical_line.
 
 (** PNT-optimal condition: error is bounded by |x| (proxy for √x-type) *)
@@ -275,7 +277,7 @@ Definition pnt_optimal : Prop :=
 
 (** RH implies PNT-optimal (the forward direction) *)
 Theorem rh_implies_pnt_optimal :
-  rh_holds -> pnt_optimal.
+  strip_sigma_is_half -> pnt_optimal.
 Proof.
   intros _Hrh x Hx. apply rh_better_than_dvp. exact Hx.
 Qed.
@@ -328,7 +330,7 @@ Theorem explicit_formula_summary :
   (* 5. Pole correction grows without bound *)
   (forall M, 0 < M -> exists K, M < pole_correction K) /\
   (* 6. RH implies PNT-optimal *)
-  (rh_holds -> pnt_optimal) /\
+  (strip_sigma_is_half -> pnt_optimal) /\
   (* 7. Critical line is the reflection fixed point *)
   (reflect_sigma critical_line == critical_line).
 Proof.
@@ -388,7 +390,7 @@ Check pole_correction_unbounded.
 Check truncated_zero_count.
 Check explicit_formula_step.
 Check explicit_formula_step_bound.
-Check rh_holds.
+Check strip_sigma_is_half.
 Check pnt_optimal.
 Check rh_implies_pnt_optimal.
 Check pnt_optimal_implies_half_line.

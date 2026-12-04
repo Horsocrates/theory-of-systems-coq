@@ -2207,3 +2207,5 @@ src/stdlib/compression/KraftInequality.v
 src/stdlib/compression/CompressionLimit.v
 src/stdlib/compression/NoUniversalCompression.v
 src/stdlib/compression/CompressionLimitExamples.v
+src/zeta/RH_Forms.v
+src/zeta/RH_ModelStatementsRefuted.v

@@ -162,7 +162,7 @@
    "claim": "В файле также введена процессная формулировка `rh_zero_variance` и доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 5.5. rh_zero_variance := forall beta, 0 < beta -> beta < 1 -> beta == critical_line — «всякое рациональное число между 0 и 1 равно 1/2». Опровергается ядром без допущений (zero_variance_false, пробный файл RefuteCheck.v). Нулей и дзеты в определении нет; формулировкой гипотезы оно не является. Сокращённые имена `_pos`, `_mono_K` — это zero_count_bound_pos и zero_count_bound_mono_K. Лечится словами и, вместе с местом 7.1, формализацией."
+   "note": "Место 5.5. Имени rh_zero_variance в формализации больше нет: определение переименовано в strip_beta_is_half := forall beta, 0 < beta -> beta < 1 -> beta == critical_line (решение автора 36-б) — «всякое рациональное число между 0 и 1 равно 1/2». Нулей и дзеты в нём нет; опровергнуто без допущений: strip_beta_is_half_false (src/zeta/RH_ModelStatementsRefuted.v). Сокращённые имена `_pos`, `_mono_K` — это zero_count_bound_pos и zero_count_bound_mono_K. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 5-А), ждёт слова автора."
   },
   {
    "line": 150,
@@ -171,7 +171,7 @@
    "claim": "доказаны базовые следствия (`rh_implies_no_deviation`) — это *не* доказательство RH и не полная эквивалентность для аналитических нулей.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 5.5. rh_implies_no_deviation : forall beta, rh_zero_variance -> 0 < beta -> beta < 1 -> beta - critical_line == 0 — следствие из опровержимой посылки (см. запись о rh_zero_variance)."
+   "note": "Место 5.5. rh_implies_no_deviation : forall beta, strip_beta_is_half -> 0 < beta -> beta < 1 -> beta - critical_line == 0 — следствие из посылки, опровергнутой в RH_ModelStatementsRefuted.v (strip_beta_is_half_false). Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 5-А), ждёт слова автора."
   },
   {
    "line": 150,

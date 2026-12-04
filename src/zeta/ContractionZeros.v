@@ -472,7 +472,7 @@ Proof.
 Qed.
 
 (** RH implies zeros on critical line: reformulation *)
-Lemma RH_zeros_on_line : RH_zeros ->
+Lemma RH_zeros_on_line : strip_processes_on_line ->
   forall rho, is_nontrivial_zero rho -> on_critical_line rho.
 Proof.
   intros HRH rho Hnt. exact (HRH rho Hnt).
@@ -486,7 +486,7 @@ Proof.
 Qed.
 
 (** Under RH, every zero is close to its reflection *)
-Lemma RH_zero_near_reflect : RH_zeros ->
+Lemma RH_zero_near_reflect : strip_processes_on_line ->
   forall rho, is_nontrivial_zero rho ->
   forall eps, 0 < eps ->
   exists N, forall n, (N <= n)%nat ->
@@ -503,7 +503,7 @@ Proof.
 Qed.
 
 (** Critical strip bounds from RH *)
-Lemma RH_critical_strip_symmetric : RH_zeros ->
+Lemma RH_critical_strip_symmetric : strip_processes_on_line ->
   forall rho, is_nontrivial_zero rho ->
   forall eps, 0 < eps ->
   exists N, forall n, (N <= n)%nat ->

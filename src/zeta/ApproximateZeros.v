@@ -429,15 +429,15 @@ Proof.
     rewrite Qabs_pos by lra. rewrite Qabs_pos in HM by lra. lra.
 Qed.
 
-(** RH_zeros implies RH_process (trivial) *)
-Lemma RH_zeros_implies_process : RH_zeros -> RH_process.
+(** strip_processes_on_line implies strip_processes_re_to_half (trivial) *)
+Lemma RH_zeros_implies_process : strip_processes_on_line -> strip_processes_re_to_half.
 Proof.
   intros HRH rho Hnt eps Heps.
   exact (HRH rho Hnt eps Heps).
 Qed.
 
-(** RH_process implies RH_fixed *)
-Lemma RH_process_implies_fixed : RH_process -> RH_fixed.
+(** strip_processes_re_to_half implies strip_processes_re_self_reflect *)
+Lemma RH_process_implies_fixed : strip_processes_re_to_half -> strip_processes_re_self_reflect.
 Proof.
   intros HRP rho Hnt eps Heps.
   destruct (HRP rho Hnt (eps * (1#2)) ltac:(lra)) as [N HN].
@@ -450,8 +450,8 @@ Proof.
   rewrite (Qabs_pos 2) by lra. lra.
 Qed.
 
-(** RH_fixed implies RH_zeros *)
-Lemma RH_fixed_implies_zeros : RH_fixed -> RH_zeros.
+(** strip_processes_re_self_reflect implies strip_processes_on_line *)
+Lemma RH_fixed_implies_zeros : strip_processes_re_self_reflect -> strip_processes_on_line.
 Proof.
   intros HRF rho Hnt eps Heps.
   destruct (HRF rho Hnt eps ltac:(lra)) as [N HN].
@@ -466,7 +466,7 @@ Proof.
 Qed.
 
 (** All three RH formulations are equivalent *)
-Theorem RH_three_equiv : RH_zeros <-> RH_process /\ RH_fixed.
+Theorem RH_three_equiv : strip_processes_on_line <-> strip_processes_re_to_half /\ strip_processes_re_self_reflect.
 Proof.
   split.
   - intro HRH. split.

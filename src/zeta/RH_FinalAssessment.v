@@ -130,10 +130,11 @@ Proof.
   intros n zeros Hn Hall. apply li_nonneg_if_on_line. exact Hall.
 Qed.
 
-(** The gap: actual zeros might not be on the line *)
-(** This is EXACTLY what RH claims, and we don't prove it *)
-Definition the_honest_gap : Prop :=
-  (* We do NOT prove this *)
+(** Model statement: every rational strictly between 0 and 1 equals 1/2.
+    Not a statement of RH (no zero of zeta occurs in it); it is FALSE
+    (witness 1/4). Refuted in zeta/RH_ModelStatementsRefuted.v.
+    Renamed 2026-12-04 from the_honest_gap. *)
+Definition strip_rational_is_half : Prop :=
   forall sigma : Q, 0 < sigma -> sigma < 1 -> sigma == (1#2).
 
 (** What we CAN say: the gap is a question about nature, not logic *)
@@ -323,7 +324,7 @@ Check proved_zeta_converges.
 Check proved_mertens_nonneg.
 Check conditional_rh.
 Check conditional_rh_proved.
-Check the_honest_gap.
+Check strip_rational_is_half.
 Check p4_each_check_passes.
 Check ym_gap_positive.
 Check ns_bound_positive.

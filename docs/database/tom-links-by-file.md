@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 443; записей с файлом: 6331.**
+**Файлов формализации, названных в проверенных главах: 476; записей с файлом: 6532.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -72,9 +72,13 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/EVT_ArgmaxNotCauchy.v` | 4 | 1 | 0 |
 | 135 | `src/EVT_ERR.v` | 17 | 1 | 0 |
 | 136 | `src/EVT_idx.v` | 17 | 5 | 0 |
+| 137 | `src/experimental/AbelRegularization.v` | 1 | 1 | 0 |
+| 139 | `src/experimental/BernoulliNumbers.v` | 2 | 1 | 1 |
+| 140 | `src/experimental/CasimirProcess.v` | 1 | 1 | 0 |
 | 1833 | `src/ExpFunctionalEquation.v` | 1 | 1 | 0 |
-| 159 | `src/FixedPoint.v` | 12 | 2 | 0 |
+| 159 | `src/FixedPoint.v` | 15 | 3 | 0 |
 | 160 | `src/FormationRules.v` | 8 | 2 | 0 |
+| 167 | `src/foundation/AperyConstantERR.v` | 1 | 1 | 0 |
 | 171 | `src/foundation/AsymmetricDistinction.v` | 23 | 1 | 0 |
 | 179 | `src/foundation/Binarity.v` | 20 | 3 | 0 |
 | — | `src/foundation/BinarityVsTotality.v` | 7 | 3 | 0 |
@@ -107,6 +111,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 255 | `src/foundation/EulerProcessRoleLimit.v` | 3 | 1 | 0 |
 | 1879 | `src/foundation/FiniteGameDeterminacy.v` | 8 | 1 | 0 |
 | 1880 | `src/foundation/FiniteWqoPigeonhole.v` | 1 | 1 | 0 |
+| 1849 | `src/foundation/FixedPointTaxonomy.v` | 5 | 1 | 0 |
 | 1881 | `src/foundation/FormerWallsLedger.v` | 4 | 1 | 0 |
 | — | `src/foundation/FourPathsOneSeries.v` | 8 | 1 | 0 |
 | 1841 | `src/foundation/GapPythagoreanBoundary.v` | 6 | 2 | 0 |
@@ -192,12 +197,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 559 | `src/IVT_CauchyReal.v` | 9 | 2 | 0 |
 | 560 | `src/IVT_ERR.v` | 19 | 3 | 0 |
 | 561 | `src/Judgments.v` | 2 | 1 | 0 |
-| 562 | `src/L5Resolution.v` | 6 | 2 | 0 |
+| 562 | `src/L5Resolution.v` | 7 | 3 | 0 |
 | — | `src/LevelForgetFunctor.v` | 4 | 1 | 0 |
 | 608 | `src/LinearAlgebra.v` | 1 | 1 | 0 |
 | 609 | `src/MeanValueTheorem.v` | 51 | 3 | 0 |
 | 610 | `src/Measure.v` | 3 | 1 | 2 |
-| 611 | `src/MonotoneConvergence.v` | 5 | 2 | 2 |
+| 611 | `src/MonotoneConvergence.v` | 7 | 4 | 2 |
 | 612 | `src/navier_stokes/AdvectionEnergyConservation.v` | 2 | 1 | 0 |
 | 613 | `src/navier_stokes/AttackSynthesis.v` | 4 | 1 | 0 |
 | 616 | `src/navier_stokes/ConcentrationBound.v` | 2 | 1 | 0 |
@@ -219,7 +224,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 636 | `src/navier_stokes/PerModeBound.v` | 1 | 1 | 0 |
 | 643 | `src/navier_stokes/TriadicInteraction.v` | 8 | 2 | 0 |
 | 1904 | `src/nonstandard/SeedMeasureBridge.v` | 1 | 1 | 0 |
+| 649 | `src/numbertheory/EuclidInfinitude.v` | 4 | 1 | 1 |
 | 650 | `src/numbertheory/EulerFermat.v` | 3 | 1 | 0 |
+| 653 | `src/numbertheory/PrimeCounting.v` | 4 | 1 | 1 |
+| 654 | `src/numbertheory/PrimeFactorization.v` | 12 | 2 | 1 |
+| 655 | `src/numbertheory/VonMangoldt.v` | 6 | 1 | 2 |
 | 667 | `src/physics/GraphCurvature.v` | 8 | 2 | 0 |
 | 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
 | 674 | `src/physics/Orthogonality.v` | 1 | 1 | 0 |
@@ -345,7 +354,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/process/ProcessWaveConservation.v` | 41 | 2 | 0 |
 | 1019 | `src/process/ProcessWaveEnergy.v` | 22 | 3 | 0 |
 | — | `src/process/ProcessWaveProcess.v` | 18 | 2 | 0 |
-| 1035 | `src/ProcessContinuumHypothesis.v` | 49 | 9 | 0 |
+| 1035 | `src/ProcessContinuumHypothesis.v` | 50 | 10 | 0 |
 | 1036 | `src/ProcessDiagonal.v` | 35 | 5 | 0 |
 | 1834 | `src/ProcessExp.v` | 1 | 1 | 0 |
 | 1037 | `src/ProcessGeneral.v` | 28 | 4 | 0 |
@@ -354,7 +363,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/projective/ProjectiveLimitConstructive.v` | 8 | 2 | 0 |
 | 1045 | `src/projective/ProjectiveSystem.v` | 4 | 2 | 0 |
 | 1867 | `src/QIntervalNotCompact.v` | 9 | 1 | 0 |
-| 1047 | `src/RealField.v` | 6 | 2 | 0 |
+| 1047 | `src/RealField.v` | 7 | 3 | 0 |
 | 1868 | `src/RealFieldApart.v` | 6 | 1 | 0 |
 | — | `src/RealPointComplete.v` | 17 | 4 | 0 |
 | 1048 | `src/RealPointMetric.v` | 16 | 2 | 0 |
@@ -397,8 +406,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/stdlib/CrystallographicOrders.v` | 30 | 6 | 0 |
 | 1166 | `src/stdlib/CrystallographicRestriction.v` | 21 | 5 | 0 |
 | 1170 | `src/stdlib/CubicRoleLimit.v` | 7 | 2 | 0 |
+| 1190 | `src/stdlib/DynamicalZeta.v` | 1 | 1 | 1 |
 | 1194 | `src/stdlib/EisensteinMUB.v` | 8 | 2 | 0 |
 | 1195 | `src/stdlib/EisensteinTriples.v` | 4 | 1 | 0 |
+| 1204 | `src/stdlib/EulerProductQ.v` | 2 | 1 | 1 |
 | 1209 | `src/stdlib/FiniteGroup.v` | 1 | 1 | 0 |
 | 1252 | `src/stdlib/GaussianMUB.v` | 1 | 1 | 0 |
 | 1262 | `src/stdlib/GeneralSqrt.v` | 1 | 1 | 0 |
@@ -421,6 +432,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1442 | `src/stdlib/PellDichotomy.v` | 3 | 1 | 0 |
 | 1453 | `src/stdlib/PickTheorem.v` | 8 | 2 | 0 |
 | 1467 | `src/stdlib/PiSynthesis.v` | 1 | 1 | 0 |
+| 1471 | `src/stdlib/Primes.v` | 9 | 1 | 1 |
 | 1475 | `src/stdlib/ProcessCompactness.v` | 2 | 1 | 0 |
 | 1477 | `src/stdlib/ProcessContinuity.v` | 4 | 1 | 0 |
 | 1484 | `src/stdlib/ProcessIntegration.v` | 4 | 1 | 0 |
@@ -438,6 +450,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1618 | `src/stdlib/RingField.v` | 9 | 3 | 0 |
 | 1640 | `src/stdlib/SimplicialHomology.v` | 8 | 2 | 0 |
 | 1673 | `src/stdlib/SternBrocot.v` | 6 | 2 | 0 |
+| 1686 | `src/stdlib/TComplex.v` | 2 | 2 | 0 |
 | 1699 | `src/stdlib/Topology.v` | 46 | 4 | 0 |
 | 1750 | `src/stdlib/TSet.v` | 1 | 1 | 0 |
 | 1767 | `src/stdlib/WalshHadamardN.v` | 3 | 1 | 1 |
@@ -445,10 +458,30 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1769 | `src/stdlib/WalshQuantum.v` | 2 | 1 | 1 |
 | 1786 | `src/TaylorSeries.v` | 4 | 1 | 0 |
 | 1789 | `src/TheoryOfSystems_Core_ERR.v` | 119 | 29 | 0 |
-| 1793 | `src/ToS_Axioms.v` | 80 | 21 | 0 |
+| 1793 | `src/ToS_Axioms.v` | 81 | 22 | 0 |
 | 1798 | `src/UniformConvergence.v` | 11 | 1 | 0 |
 | — | `src/UnitIntervalUncountableGeneral.v` | 16 | 4 | 3 |
 | 1799 | `src/UniversePolymorphism.v` | 7 | 2 | 0 |
+| 1803 | `src/zeta/ComplexZeta.v` | 7 | 1 | 4 |
+| 1804 | `src/zeta/ContractionZeros.v` | 6 | 1 | 3 |
+| 1806 | `src/zeta/EulerExtension.v` | 2 | 1 | 0 |
+| 1807 | `src/zeta/EulerProduct.v` | 10 | 1 | 2 |
+| 1808 | `src/zeta/ExplicitFormula.v` | 7 | 1 | 3 |
+| 1809 | `src/zeta/FunctionalEquation.v` | 13 | 3 | 5 |
+| 1810 | `src/zeta/LeeYangAnalogy.v` | 1 | 1 | 1 |
+| 1813 | `src/zeta/LogZeta.v` | 7 | 1 | 1 |
+| 1815 | `src/zeta/PartialSumZeros.v` | 3 | 2 | 3 |
+| 1817 | `src/zeta/PrimeSumBounds.v` | 3 | 1 | 1 |
+| 1818 | `src/zeta/RH_FinalAssessment.v` | 11 | 1 | 5 |
+| 1819 | `src/zeta/RH_Phase1_Synthesis.v` | 9 | 2 | 6 |
+| 1820 | `src/zeta/RH_Phase2_Synthesis.v` | 6 | 1 | 2 |
+| 1821 | `src/zeta/RH_Statement.v` | 18 | 2 | 11 |
+| 1822 | `src/zeta/TrigInequality.v` | 8 | 1 | 0 |
+| 1824 | `src/zeta/ZeroCountingProcess.v` | 5 | 1 | 2 |
+| 1825 | `src/zeta/ZeroFreeRegion.v` | 8 | 1 | 2 |
+| 1827 | `src/zeta/ZeroStructure.v` | 2 | 1 | 1 |
+| 1828 | `src/zeta/ZetaProcess.v` | 9 | 2 | 3 |
+| 1829 | `src/zeta/ZetaZeros.v` | 7 | 2 | 2 |
 
 ---
 
@@ -2003,6 +2036,31 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #137 — `src/experimental/AbelRegularization.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.2 Дзета-функция как процесс, стр. 237 | верно | упоминание файла; проверено существование |
+
+---
+
+## #139 — `src/experimental/BernoulliNumbers.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.2 Дзета-функция как процесс, стр. 236 | верно | упоминание файла; проверено существование |
+| `zeta_neg_0` (315) | Theorem | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 236 | расходится формулировка | Место 2.8. zeta_neg_0 (BernoulliNumbers.v:315): zeta_neg 0 == 1#2. Классическое значение ζ(0) = −1/2: формула −B_{k+1}/(k+1) при B₁ = −1/2 верна для k ≥ 1, а при k = 0 даёт противоположный знак. Значения zeta_neg_1 (−1/12), zeta_neg_2 (0), zeta_neg_3 (1/120) классическим отвечают. Лечится формализацией или словами: значение при k = 0 определить отдельно либо убрать из перечня. |
+
+---
+
+## #140 — `src/experimental/CasimirProcess.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.2 Дзета-функция как процесс, стр. 237 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1833 — `src/ExpFunctionalEquation.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -2017,13 +2075,16 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VIII.1 Задача Коши и решение как процесс, стр. 313, 314, 318, 319 | верно | упоминание файла; проверено существование |
 | _файл целиком_ |  |  | VIII.5 Экспонента, линейные уравнения, применения, стр. 217 | верно | Файл src/FixedPoint.v: Definition is_contraction (:47) — предикат сжатия на отрезке рациональных чисел; на него опирается mr_map_is_contraction. |
+| _файл целиком_ | файл |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 74, 212 | верно | упоминание файла; проверено существование |
 | `is_contraction` (48) | Definition | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 318 | верно | Definition is_contraction f a b c (FixedPoint.v:47): 0 <= c, c < 1, f переводит [a, b] в себя, \|f x - f y\| <= c \|x - y\| на [a, b]. Сжатие определено на отрезке рациональных чисел. |
+| `is_contraction` (48) | Definition | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 74 | верно | упоминание имени (Definition); проверено существование |
 | `contraction_unique_fixed` (154) | Lemma | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 319 | верно | contraction_unique_fixed : forall f a b c p q, is_contraction f a b c -> a <= p -> p <= b -> a <= q -> q <= b -> f p == p -> f q == q -> p == q (FixedPoint.v:153). Closed under the global context. |
 | `iterate_is_cauchy` (264) | Lemma | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 313, 314, 318 | верно | исправлено 19.11 (Часть VIII, шаг 3, слово автора): фраза переписана — слова «наследует закон исключённого третьего (L3)» сняты. iterate_is_cauchy : forall f a b c x, is_contraction f a b c -> a <= x -> x <= b -> is_cauchy (fun n => iterate f x n) (FixedPoint.v:263). Closed under the global context. То же для итерации одного шага (euler_picard_cauchy_lip, ProcessPicardLipschitz.v:142) и итераций на сетке (picard_iter_sup_cauchy, ProcessPicardGridSolution.v:611). Теорем о завершённом пределе (числе или функции) в файлах главы нет: во всех теоремах предел либо не упоминается, либо входит посылкой как рациональное число (euler_picard_iterate_limit). Слова об L3 страница относит к тезису § «Где появляется граница» (слово автора). |
 | `iterate_is_cauchy` (264) | Lemma | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 313, 314, 318 | верно | iterate_is_cauchy (:263): is_contraction f a b c -> a <= x -> x <= b -> is_cauchy (fun n => iterate f x n); iterate_step_shrink (:108): \|x_{n+1} - x_n\| <= c^n \|f x - x\|. Оба — Closed under the global context. |
 | `iterate_is_cauchy` (264) | Lemma | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 313, 314, 318 | верно | iterate_is_cauchy : forall f a b c x, is_contraction f a b c -> a <= x -> x <= b -> is_cauchy (fun n => iterate f x n) (FixedPoint.v:263). Closed under the global context. На неё опираются и euler_picard_cauchy (ProcessPicard.v:206), и euler_picard_cauchy_lip (ProcessPicardLipschitz.v:142). |
 | `iterate_is_cauchy` (264) | Lemma | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 313, 314, 318 | верно | исправлено 19.11 (Часть VIII, шаг 3, слово автора): цена названа по компилятору. iterate_is_cauchy : forall f a b c x, is_contraction f a b c -> a <= x -> x <= b -> is_cauchy (fun n => iterate f x n) (FixedPoint.v:263). Closed under the global context. |
 | `iterate_is_cauchy` (264) | Lemma | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 313, 314, 318 | верно | iterate_is_cauchy : forall f a b c x, is_contraction f a b c -> a <= x -> x <= b -> is_cauchy (fun n => iterate f x n) (FixedPoint.v:263). Closed under the global context. |
+| `iterate_is_cauchy` (264) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 74 | верно | Формулировка сверена с файлом (FixedPoint.v:264): Lemma iterate_is_cauchy : forall f a b c x, is_contraction f a b c -> a <= x -> x <= b -> is_cauchy (fun n => iterate f x n). По компилятору: замкнуто (Closed under the global context). |
 | `banach_fixed_point` (387) | Definition | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 314, 319 | верно | исправлено 19.11 (Часть VIII, шаг 3, слово автора): «Банахова теорема о неподвижной точке» заменена на «запись итератов как процесса Коши». Definition banach_fixed_point (f : Q -> Q) (a b c x : Q) (Hc : is_contraction f a b c) (Hxa : a <= x) (Hxb : x <= b) : CauchySeq := mkCauchy (fun n => iterate f x n) (iterate_is_cauchy f a b c x Hc Hxa Hxb) (FixedPoint.v:386). Print Assumptions: Closed under the global context. |
 | `banach_fixed_point` (387) | Definition | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 314, 319 | верно | исправлено 19.11 (Часть VIII, шаг 3, слово автора): `banach_fixed_point` назван определением. Definition banach_fixed_point (f : Q -> Q) (a b c x : Q) (Hc : is_contraction f a b c) (Hxa : a <= x) (Hxb : x <= b) : CauchySeq := mkCauchy (fun n => iterate f x n) (iterate_is_cauchy f a b c x Hc Hxa Hxb) (FixedPoint.v:386). Print Assumptions: Closed under the global context. |
 | `approximate_fixed_point` (394) | Lemma | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 319 | верно | исправлено 19.11 (Часть VIII, шаг 3, слово автора): новая фраза. approximate_fixed_point : forall f a b c x, is_contraction f a b c -> a <= x -> x <= b -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (f (iterate f x n) - iterate f x n) < eps (FixedPoint.v:393). Closed under the global context. |
@@ -2042,6 +2103,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `wf4_check` (43) | Lemma | Closed under the global context | I.4 ERR онтология системы, стр. 2219, 2219 | верно | исправлено 13.11 (Часть I, шаг 5, слово автора): было — «проверка иерархии», «проверка обоснованности ролей», «общая проверка хорошей сформированности». Заключения p1_check и l4_role_principle верны без посылки и совпадают по определению (p1_check_without_premise, l4_role_principle_is_p1_check); заключение wf4_check совпадает с её посылкой (wf4_check_is_identity). |
 | `l5_res_rule` (177) | Lemma | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1401, 1942 | верно | `l5_res_rule : forall (T : Type) (HO : DecTotalOrder T) (l : list T), l <> [] -> exists v, l5_resolve_gen l = Some v` (FormationRules.v:177); доказательство — ссылка на `l5_resolve_gen_some` (L5Resolution.v:160). Closed under the global context. Заключение верно по определению `l5_resolve_gen` для всякого непустого списка: свойства порядка в доказательстве не участвуют (пробный файл: `some_without_order`). |
 | `l5_res_rule` (177) | Lemma | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1401, 1942 | верно | Сноска точна: заключение леммы — `exists v, l5_resolve_gen l = Some v` (FormationRules.v:177); `DecTotalOrder` — разрешимый полный порядок (L5Resolution.v:44). Closed under the global context. |
+
+---
+
+## #167 — `src/foundation/AperyConstantERR.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.2 Дзета-функция как процесс, стр. 238 | верно | упоминание файла; проверено существование |
 
 ---
 
@@ -2730,6 +2799,18 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 178 | верно | FiniteWqoPigeonhole.v:24, bool_pigeonhole3: forall a b c : bool, a = b \/ b = c \/ a = c — Closed. Единственная лемма файла; об упорядочениях и последовательностях она не говорит. |
+
+---
+
+## #1849 — `src/foundation/FixedPointTaxonomy.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 213 | верно | 8 Qed; все 10 объявлений замкнуты. |
+| `half_lipschitz` (64) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 213 | верно | Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:64): Lemma half_lipschitz : forall a b, Qabs (half_map a - half_map b) == (1 # 2) * Qabs (a - b). По компилятору: замкнуто (Closed under the global context). |
+| `reflect_not_contraction` (100) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 213 | верно | Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:100): Lemma reflect_not_contraction : ~ (exists r, 0 <= r /\ r < 1 /\ forall a b, Qabs (reflect a - reflect b) <= r * Qabs (a - b)). По компилятору: замкнуто (Closed under the global context). |
+| `negb_no_fixpoint` (115) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 213 | верно | Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:115): Lemma negb_no_fixpoint : forall b : bool, negb b <> b. По компилятору: замкнуто (Closed under the global context). |
+| `fixed_point_taxonomy` (129) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 213 | верно | Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:129): Theorem fixed_point_taxonomy : (forall a b, Qabs (half_map a - half_map b) == (1 # 2) * Qabs (a - b)) /\ half_map 0 == 0 /\ (forall a b, Qabs (reflect a - reflect b) == Qabs (a - b)) /\ reflect (1 # 2) == 1 # 2 /\ (forall x, reflect (reflect x) == x) /\ (~ exists r, 0 <= r /\ r < 1 /\ forall a b, Qabs (reflect a - reflect b) <= r * Qabs (a - b)) /\ (forall b : bool, negb b <> b). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -4564,6 +4645,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `DecTotalOrder` (44) | Class | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1402 | верно | упоминание имени (Class); проверено существование |
 | `DecTotalOrder` (44) | Class | Closed under the global context | X.1 Множество как Система, а не объект, стр. 183 | верно | упоминание имени (Class); проверено существование |
 | `l5_resolve_gen` (76) | Definition | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1402, 1942 | верно | `l5_resolve_gen l := match l with [] => None \| x :: xs => Some (fold_left l5_min_step xs x) end` (L5Resolution.v:76): наименьший элемент при проходе списка слева направо. |
+| `l5_resolve_gen` (76) | Definition | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 75 | верно | упоминание имени (Definition); проверено существование |
 | `l5_resolve_gen_minimal` (188) | Theorem | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1404 | верно | Названная на странице лемма `l5_res_rule` утверждает только вид результата (`Some v`). Определённость результата доказана в L5Resolution.v: `l5_resolve_gen_in` (:176) — результат лежит в списке; `l5_resolve_gen_minimal` (:188) — он не больше всякого элемента списка; `l5_resolve_gen_deterministic` (:208) — он зависит только от состава списка. Все — Closed under the global context. В `L5_choose` порядок на элементах не участвует: берётся первая позиция списка. |
 | `l5_resolve_gen_deterministic` (208) | Theorem | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1402 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. L5Resolution.v:208: Theorem l5_resolve_gen_deterministic : forall (l1 l2 : list A) (a b : A), l5_resolve_gen l1 = Some a -> l5_resolve_gen l2 = Some b -> (forall x, In x l1 <-> In x l2) -> a = b. |
 
@@ -4662,6 +4744,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ |  |  | V.4 Производная, стр. 985 | верно | Импорты верны: Differentiation.v:26–27; SeriesConvergence.v:27 и GradientDescent.v:26 импортируют MonotoneConvergence; тот получает classic из стандартной библиотеки через ToS_Axioms (своего объявления Axiom в файле нет; пример зависимости — mct_inc_least: Classical_Prop.classic). У ProcessDerivative.v есть и второй путь: ProcessArithmetic.v:22 импортирует Stdlib Classical. Ни одна теорема трёх опорных файлов classic не использует: Closed under the global context у всех 53. |
 | _файл целиком_ | файл |  | VI.2 Мера Лебега на процессном континууме, стр. 252 | верно | упоминание файла; проверено существование |
+| `MonotoneConvergence` | модуль |  | XIII.2 Дзета-функция как процесс, стр. 64, 215, 230, 232 | верно | имя модуля; файл существует |
+| `MonotoneConvergence` | модуль |  | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | верно | имя модуля; файл существует |
 | `mct_inc_upper_bound` (216) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | VI.2 Мера Лебега на процессном континууме, стр. 252 | не проверено | теорема без ручной сверки формулировки |
 | `mct_inc_least` (230) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | V.4 Производная, стр. 1017 | верно | MonotoneConvergence.v:230; Restart на стр. 306, лемма закрыта Qed. Print Assumptions mct_inc_least: Classical_Prop.classic. На теоремы главы не влияет — верно. |
 | `mct_inc_least` (230) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | VI.2 Мера Лебега на процессном континууме, стр. 252 | не проверено | теорема без ручной сверки формулировки |
@@ -4969,6 +5053,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #649 — `src/numbertheory/EuclidInfinitude.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.1 Простые числа в операциональной онтологии, стр. 223, 228 | верно | упоминание файла; проверено существование |
+| `divides_fact` (41) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 228 | верно | Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:41): Lemma divides_fact : forall n p, 1 <= p -> p <= n -> divides p (fact n). По компилятору: замкнуто (Closed under the global context). |
+| `exists_larger_prime` (59) | Theorem | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 228 | расходится формулировка | Место 1.4. exists_larger_prime (EuclidInfinitude.v:59): forall N, exists p, is_prime p /\ N < p — существование, без допущений. Функции, которая по N выдаёт простое число, большее N, в формализации нет; слова «алгоритм неограниченного построения» и «программно строим» (стр. 106–107) описывают ход доказательства. Лечится формализацией: функция next_prime со спецификацией (набросок не собран). |
+| `primes_not_finite` (98) | Theorem | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 228 | верно | Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:98): Theorem primes_not_finite : forall l, ~ (forall p, is_prime p -> In p l). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #650 — `src/numbertheory/EulerFermat.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4976,6 +5071,49 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 186 | верно | упоминание файла; проверено существование |
 | `fermat_little` (174) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 186 | верно | «Малая теорема Ферма»: fermat_little (:174): forall p a, is_prime p -> ~ divides p a -> (a ^ (p - 1)) mod p = 1; в записи сравнимости — Fp_fermat (algebra/PrimeField.v:153). Для p = 5, 7 перебором — fermat5, fermat7 (algebra/FiniteFieldFp.v:53, :59). Closed under the global context. |
 | `fermat_little` (174) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 186 | верно | Theorem fermat_little : forall p a, is_prime p -> ~ divides p a -> (a ^ (p - 1)) mod p = 1 (:174). Closed under the global context. |
+
+---
+
+## #653 — `src/numbertheory/PrimeCounting.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.1 Простые числа в операциональной онтологии, стр. 127 | расходится формулировка | Место 1.5. Монотонность доказана (pi_monotone). Неограниченности счётчика в формализации нет: о росте в PrimeCounting.v есть pi_ge_1 (forall x, 2 <= x -> 1 <= pi x) и одно сравнение pi_grows (pi 10 < pi 1000). Лечится формализацией: forall M, exists x, M <= pi x из exists_larger_prime (набросок не собран). |
+| _файл целиком_ |  |  | XIII.1 Простые числа в операциональной онтологии, стр. 229 | верно | Четыре значения счётчика простых проверены вычислением в файле. |
+| `in_sieve_iff` (64) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 229 | верно | Формулировка сверена с файлом (numbertheory/PrimeCounting.v:64): Lemma in_sieve_iff : forall x p, In p (sieve x) <-> (2 <= p /\ p <= x) /\ is_prime_bool p = true. По компилятору: замкнуто (Closed under the global context). |
+| `pi_monotone` (78) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 229 | верно | Формулировка сверена с файлом (numbertheory/PrimeCounting.v:78): Lemma pi_monotone : forall x y, x <= y -> pi x <= pi y. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #654 — `src/numbertheory/PrimeFactorization.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.1 Простые числа в операциональной онтологии, стр. 223, 224, 225, 226, 227, 228 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XIII.3 Произведение Эйлера и связь с простыми, стр. 179 | верно | упоминание файла; проверено существование |
+| `is_prime_bool_true_is_prime` (87) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 224 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:87): Lemma is_prime_bool_true_is_prime : forall n, is_prime_bool n = true -> is_prime n. По компилятору: замкнуто (Closed under the global context). |
+| `euclid_lemma` (138) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 226 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:138): Lemma euclid_lemma : forall p a b, is_prime p -> divides p (a * b) -> divides p a \/ divides p b. По компилятору: замкнуто (Closed under the global context). |
+| `factor_exists` (160) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 225 | расходится формулировка | Место 1.3. Функции разложения в формализации нет. factor_exists (PrimeFactorization.v:160): forall n, 1 <= n -> exists l, Forall is_prime l /\ prod_list l = n — утверждение о существовании списка, доказанное сильной индукцией; список не вычисляется. Описанная процедура (наименьший делитель, деление, повтор) функцией не определена. Сноска 3 описывает теорему верно («сильная индукция»). Лечится формализацией: функция factorize и её спецификация (набросок не собран). |
+| `exists_prime_divisor` (186) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 228 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:186): Lemma exists_prime_divisor : forall n, 2 <= n -> exists p, is_prime p /\ divides p n. По компилятору: замкнуто (Closed under the global context). |
+| `prime_factorization_unique` (243) | Theorem | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 225 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:243): Theorem prime_factorization_unique : forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = prod_list l2 -> Permutation l1 l2. По компилятору: замкнуто (Closed under the global context). |
+| `prime_factorization_unique` (243) | Theorem | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 179 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:243): Theorem prime_factorization_unique : forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = prod_list l2 -> Permutation l1 l2. По компилятору: замкнуто (Closed under the global context). |
+| `fundamental_theorem_of_arithmetic` (271) | Theorem | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 225 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:271): Theorem fundamental_theorem_of_arithmetic : forall n, 1 <= n -> (exists l, Forall is_prime l /\ prod_list l = n) /\ (forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = n -> prod_list l2 = n -> Permutation l1 l2). По компилятору: замкнуто (Closed under the global context). |
+| `fundamental_theorem_of_arithmetic` (271) | Theorem | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 179 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:271): Theorem fundamental_theorem_of_arithmetic : forall n, 1 <= n -> (exists l, Forall is_prime l /\ prod_list l = n) /\ (forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = n -> prod_list l2 = n -> Permutation l1 l2). По компилятору: замкнуто (Closed under the global context). |
+| `factorization_12` (287) | Example | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 227 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:287): Example factorization_12 : Forall is_prime [2;2;3] /\ prod_list [2;2;3] = 12. По компилятору: замкнуто (Closed under the global context). |
+| `factorization_12_unique` (298) | Example | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 227 | верно | Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:298): Example factorization_12_unique : forall l, Forall is_prime l -> prod_list l = 12 -> Permutation l [2;2;3]. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #655 — `src/numbertheory/VonMangoldt.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 157 | расходится формулировка | Место 6.1. Тождество машинно проверено для n ≤ 20; общей теоремы нет (первая запись места 6.1). |
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 169 | верно | Сноска точна: тождество проверено для n от 1 до 20; все 20 объявлений VonMangoldt.v замкнуты. Lambda_exp n := if is_prime_power_bool n then smallest_factor n else 1. |
+| `Lambda_exp` (56) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 169 | верно | упоминание имени (Definition); проверено существование |
+| `mangoldt_prod` (60) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 169 | верно | упоминание имени (Definition); проверено существование |
+| `psi_exp` (64) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 169 | верно | упоминание имени (Definition); проверено существование |
+| `mangoldt_identity_upto_20` (100) | Example | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 169 | расходится формулировка | Место 6.1. Тождество доказано для n от 1 до 20 вычислением: mangoldt_identity_upto_20 : forall n, In n (seq 1 20) -> mangoldt_prod n = n. Общей теоремы (для всякого n ≥ 1) в формализации нет. Сноска 1 говорит об этом точно («для всех n ≤ 20»); основной текст (стр. 23–30, 128–129, 145, 157–159) и эта строка яруса — как о тождестве вообще. Лечится формализацией: forall n, 1 <= n -> mangoldt_prod n = n (тяжёлое; набросок не собран) — либо словами «проверено до 20». Слова «новый слой, локально» устарели (место 6.6). |
 
 ---
 
@@ -7924,6 +8062,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | IV.5 Процессный континуум, стр. 715 | верно | точный перевод шапки: Elements / Roles / Rules (ProcessContinuumHypothesis.v:11–13) |
 | _файл целиком_ |  |  | IV.5 Процессный континуум, стр. 823 | верно | From Stdlib Require Import Cantor (стр. 28); Cantor.of_nat, Cantor.to_nat, Cantor.cancel_of_to в countable_union_from_fam (стр. 57–68) — эта лемма без допущений |
 | _файл целиком_ | файл |  | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 179 | верно | упоминание файла; проверено существование |
+| `ProcessContinuumHypothesis` | модуль |  | XIII.4 Функциональное уравнение, стр. 178 | верно | имя модуля; файл существует |
 | `is_closed` (44) | Definition | Closed under the global context | IV.5 Процессный континуум, стр. 404 | верно | блок кода (стр. 399) совпадает с ProcessContinuumHypothesis.v:43 |
 | `countable_union_enum` (71) | Lemma | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | IV.5 Процессный континуум, стр. 732, 848 | верно | forall F, (forall n, is_enumerable (F n)) -> is_enumerable (fun p => exists n, F n p) (ProcessContinuumHypothesis.v:70); применена в no_split_implies_enum (стр. 478) |
 | `countable_union_enum` (71) | Lemma | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | IV.5 Процессный континуум, стр. 732, 848 | верно | Print Assumptions countable_union_enum: только ToS_Axioms.L4_witness — совпадает |
@@ -8140,6 +8279,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | IV.2 RealProcess как тип, стр. 318 | верно | упоминание файла; проверено существование |
 | _файл целиком_ |  |  | IV.3 Точка как класс эквивалентности процессов, стр. 565 | верно | Законы коммутативного кольца с точностью до ~~ доказаны: cauchy_add_comm / _assoc / _zero_r / _neg_r (CauchyReal.v:336–370), cauchy_mul_comm / _assoc / _one_l / _one_r, cauchy_distrib_l / _r (RealField.v:240–291); все — Closed under the global context. |
+| `Qabs_Qmult` (47) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 211 | верно | Формулировка сверена с файлом (RealField.v:47): Lemma Qabs_Qmult : forall x y : Q, Qabs (x * y) == Qabs x * Qabs y. По компилятору: замкнуто (Closed under the global context). |
 | `cauchy_mul` (172) | Definition | Closed under the global context | IV.2 RealProcess как тип, стр. 318, 580, 917, 1070 | верно | RealField.v:172; законы: коммутативность :240, ассоциативность :250, единица :261, дистрибутивность :280, обратный для положительных :396; все 17 лемм файла без допущений. |
 | `cauchy_mul` (172) | Definition | Closed under the global context | IV.3 Точка как класс эквивалентности процессов, стр. 569 | верно | RealField.v:172; cauchy_mul_comm (:240), cauchy_mul_assoc (:250), cauchy_mul_one_r / _one_l (:261, :271), cauchy_distrib_l / _r (:280, :291) — все четыре названных закона есть. |
 | `cauchy_mul_compat` (181) | Lemma | Closed under the global context | IV.3 Точка как класс эквивалентности процессов, стр. 572 | верно | RealField.v:181: a ~~ a' -> b ~~ b' -> cauchy_mul a b ~~ cauchy_mul a' b'. |
@@ -9004,6 +9144,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1190 — `src/stdlib/DynamicalZeta.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.3 Произведение Эйлера и связь с простыми, стр. 182 | расходится формулировка | Место 3.3. В DynamicalZeta.v (без допущений) определены для матриц 2×2: zeta_det_2x2 M z := 1 − tr(M)·z + det(M)·z², zeta_eval := 1 / zeta_det_2x2 и сумма zeta_partial M z K := Σ_{n≤K} tr(Mⁿ)·zⁿ; доказаны значения для двух матриц. Формулы страницы exp(Σ N(n)/n · zⁿ) (стр. 115) в файле нет: экспоненты и деления на n нет; связи суммы с определителем и произведения по простым орбитам нет. Ссылка «подробный разбор — Часть VIII» без адреса: на страницах Части VIII дзета не упоминается. Лечится словами. |
+
+---
+
 ## #1194 — `src/stdlib/EisensteinMUB.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -9027,6 +9175,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `enorm` (54) | Definition | Closed under the global context | XII.1 Геометрия как рациональная и решёточная структура, стр. 234 | верно | Definition enorm (a b : Z) : Z := a*a - a*b + b*b (:54) — совпадает со словами сноски. |
 | `eisenstein_norm_mult` (59) | Lemma | Closed under the global context | XII.1 Геометрия как рациональная и решёточная структура, стр. 234 | верно | eisenstein_norm_mult (:59): enorm a b * enorm c d = enorm (a*c - b*d) (a*d + b*c - b*d) — для всех целых. Что форма есть квадрат третьей стороны при угле 60°, в файле сказано в комментарии. Closed under the global context. |
 | `eisenstein_triples` (68) | Lemma | Closed under the global context | XII.1 Геометрия как рациональная и решёточная структура, стр. 234 | верно | eisenstein_triples (:68): три примера — enorm 3 8 = 7·7, enorm 5 8 = 7·7, enorm 5 21 = 19·19; eisenstein_norm_mult (:59) — мультипликативность формы для всех целых. Угол 60° и решётка ℤ[ω] в файле стоят в комментарии (теорема косинусов); описания всех троек нет, страница его и не утверждает. Равносторонний треугольник в координатах ℤ[ω] — equilateral_is_sixty (:73) и пробный файл, eisenstein_lattice_equilateral. |
+
+---
+
+## #1204 — `src/stdlib/EulerProductQ.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | верно | упоминание файла; проверено существование |
+| `pi_sq_from_euler` (129) | Theorem | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | расходится формулировка | Место 3.2. «Сравнение» есть pi_sq_from_euler: три неравенства между первыми частичными произведениями при k = 2 (по простым 2; 2, 3; 2, 3, 5; 2, 3, 5, 7) и одно — «произведение по 2, 3, 5 меньше 1645/1000». Сравнения произведения с суммами дзеты в формализации нет (см. первую запись места 3.2). Сноска 2 описывает теорему верно («конечное сравнение»). |
 
 ---
 
@@ -9287,6 +9444,22 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1471 — `src/stdlib/Primes.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.1 Простые числа в операциональной онтологии, стр. 224 | верно | Значения проверены вычислением в файле; лемма о решете названа sieve_10 и утверждает sieve 8 = [2; 3; 5; 7] (Primes.v:155). |
+| `divides` (26) | Definition | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 224, 226 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл назван в главе) |
+| `divides_bool` (28) | Definition | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 224 | верно | упоминание имени (Definition); проверено существование |
+| `is_prime` (34) | Definition | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 64, 153, 224 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `is_prime_bool` (42) | Definition | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 52, 224, 224 | верно | упоминание имени (Definition); проверено существование |
+| `sieve` (46) | Definition | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 224 | верно | упоминание имени (Definition); проверено существование |
+| `smallest_factor` (59) | Definition | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 54, 224 | расходится формулировка | Место 1.2. О функции доказаны три вычисленных значения: smallest_factor_2 (= 2), smallest_factor_6 (= 2), smallest_factor_7 (= 7). Общих утверждений — что значение делит n, что оно простое, что оно наименьшее среди делителей, больших единицы, — в формализации нет. Определение: smallest_factor n := smallest_factor_aux n n 2; перебор идёт от 2 и прекращается при n < d·d (описание хода на странице верно). Лечится формализацией: три общие леммы о функции (набросок не собран). |
+| `prime_ge_2` (163) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 224 | верно | Формулировка сверена с файлом (stdlib/Primes.v:163): Lemma prime_ge_2 : forall n, is_prime_bool n = true -> 2 <= n. По компилятору: замкнуто (Closed under the global context). |
+| `prime_not_composite` (213) | Lemma | Closed under the global context | XIII.1 Простые числа в операциональной онтологии, стр. 224 | верно | Формулировка сверена с файлом (stdlib/Primes.v:213): Lemma prime_not_composite : forall n, is_prime_bool n = true -> forall d, 2 <= d -> d < n -> divides_bool d n = false. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1475 — `src/stdlib/ProcessCompactness.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -9514,6 +9687,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `mediant_bezout` (111) | Lemma | Closed under the global context | III.3 Счётность рациональных чисел, стр. 991 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/SternBrocot.v:111: Lemma mediant_bezout : forall p q p' q', det2 p q p' q' = 1 -> q * (p + p') - p * (q + q') = 1. |
 | `mediant_lowest_terms` (118) | Lemma | Closed under the global context | III.3 Счётность рациональных чисел, стр. 991 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/SternBrocot.v:118: Lemma mediant_lowest_terms : forall p q p' q' g, det2 p q p' q' = 1 -> (g \| (p + p')) -> (g \| (q + q')) -> (g \| 1). |
 | `sb_node_never_sqrt2` (156) | Theorem | Closed under the global context | III.3 Счётность рациональных чисел, стр. 991 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. stdlib/SternBrocot.v:156: Theorem sb_node_never_sqrt2 : forall p q : Z, ~ ((inject_Z p / inject_Z q) * (inject_Z p / inject_Z q) == 2). |
+
+---
+
+## #1686 — `src/stdlib/TComplex.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `TComplex` (13) | Record | Closed under the global context | XIII.4 Функциональное уравнение, стр. 143, 151, 176 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 2 (по Locate в окружении файлов главы) |
+| `TComplex` (13) | Record | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 146 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 2 (по Locate в окружении файлов главы) |
 
 ---
 
@@ -9813,6 +9995,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175 | верно | упоминание имени (Axiom); проверено существование |
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XI.1 Поле как роль-расширение; степень как ярус, стр. 226 | верно | Print Assumptions Schroeder_Bernstein (src/SchroederBernstein_ERR.v:497): Classical_Prop.classic и ToS_Axioms.L4_witness — совпадает со словами сноски. |
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XI.6 Синтез и карта границ, стр. 40 | верно | упоминание имени (Axiom); проверено существование |
+| `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.4 Функциональное уравнение, стр. 178 | верно | упоминание имени (Axiom); проверено существование |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.2 Акт различия запись Distinction, стр. 1371 | верно | `L3_informative : forall P : Prop, {P} + {~P}` (ToS_Axioms.v:119); Print Assumptions — Classical_Prop.classic и ToS_Axioms.L4_witness. Что одной `classic` недостаточно — метаутверждение, компилятором не проверяется. |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.6 Аксиоматический минимум и механизм статуса, стр. 188, 401, 421, 427 | верно | `Lemma L3_informative : forall P : Prop, {P} + {~P}` (:119), закрыта `Defined`; допущения — `Classical_Prop.classic` и `ToS_Axioms.L4_witness`. Применяется в двух файлах: analysis/BolzanoWeierstrass.v (8 мест) и ProcessContinuumHypothesis.v (3 места). |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.6 Аксиоматический минимум и механизм статуса, стр. 188, 401, 421, 427 | верно | Совпадает с выводом компилятора: `Classical_Prop.classic`, `ToS_Axioms.L4_witness`. Доказательство (:120–130): `classic` даёт `exists b : bool, if b then P else ~P`, `L4_witness` извлекает `b`. Свидетель здесь единствен, так что достаточно определённого описания (`informative_em_from_definite`, Check.v). |
@@ -9881,4 +10064,286 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `forall_levels_induction` (192) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1096 | верно | Принцип Level_ind порождён объявлением типа; леммой записан как forall_levels_induction : P L1 -> (forall l, P l -> P (LS l)) -> ForAllLevels P (UniversePolymorphism.v:192). Closed under the global context. |
 | `L1_minimal` (225) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1191 | верно | исправлено 14.11 (Часть II, шаг 4, слово автора): было «удобно было бы выразить… их добавление в основной файл сделало бы опору прямой». L1_minimal : forall l, ~ (l << L1) (UniversePolymorphism.v:225); level_lt_LS : forall l, l << LS l (:74). Closed under the global context. |
 | `L1_minimal` (225) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1191 | верно | исправлено 14.11 (Часть II, шаг 4, слово автора): сноска 2. Было «нет как отдельных именованных утверждений… предмет будущей синхронизации». L1_minimal (UniversePolymorphism.v:225). Closed under the global context. |
+
+---
+
+## #1803 — `src/zeta/ComplexZeta.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.2 Дзета-функция как процесс, стр. 116 | расходится формулировка | Место 2.5. Областей плоскости в файле нет: показатель — натуральное число k. Формализованы суммы при целых k и дихотомия «k = 1 — не процесс Коши, k ≥ 2 — процесс Коши» (zeta_dichotomy). Лечится словами. |
+| _файл целиком_ |  |  | XIII.2 Дзета-функция как процесс, стр. 234 | верно | Подтверждено: показателя с ненулевой мнимой частью в файле нет; zeta_complex_at_integer k N := mkComplex (zeta_partial k N) 0. |
+| `TComplex` (34) | Record | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 93, 234 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `zeta_complex_at_integer` (141) | Definition | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 94, 234 | верно | упоминание имени (Definition); проверено существование |
+| `pole_unbounded` (245) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.2 Дзета-функция как процесс, стр. 234 | расходится цена | Место 2.3. Неограниченность частичных сумм гармонического ряда доказана в ComplexZeta.v: pole_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N — и стоит на законе исключённого третьего (как и harmonic_diverges, zeta_1_unbounded). Названная в сноске zeta_1_not_cauchy (ZetaProcess.v:479, без допущений) утверждает иное: процесс не есть процесс Коши. Лечится формализацией: неограниченность с выписанным N без classic, из оценки блоков harmonic_block_lower_bound (набросок не собран). |
+| `zeta_dichotomy` (255) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.2 Дзета-функция как процесс, стр. 234 | расходится цена | Место 2.6. Оговорка неполна. В ComplexZeta.v на законе исключённого третьего стоят пять утверждений: harmonic_diverges, pole_unbounded, zeta_dichotomy, zeta_1_unbounded, complex_zeta_summary; два из них названы в сноске 5 без оговорки. В ZetaProcess.v — три: zeta_process_cauchy, zeta_real, zeta_gen_cauchy; остальные 28 объявлений замкнуты. Формулировка zeta_dichotomy странице отвечает: (~ is_cauchy (zeta_process 1)) /\ (forall k, 2 <= k -> is_cauchy (zeta_process k)). Лечится словами; после доведения мест 2.2 и 2.3 цена уменьшится. |
+| `modulus_bound_integer` (320) | Theorem | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 94 | расходится формулировка | Место 2.4. Оценки при ненулевой мнимой части в формализации нет. modulus_bound_integer : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N — равенство квадрата нормы квадрату вещественной суммы в точке с нулевой мнимой частью. Комплексного показателя в файле нет (страница говорит это в сноске 5). Лечится словами; оценка при t ≠ 0 — горизонт (нужны экспонента и логарифм). |
+
+---
+
+## #1804 — `src/zeta/ContractionZeros.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 212 | расходится цена | Место 7.7. Шапка процитирована верно, но по компилятору все 54 объявления ContractionZeros.v замкнуты. Лечится словами (и, по слову автора, правкой шапки). |
+| `reflect_isometry` (130) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 84, 142, 152, 212, 213 | расходится формулировка | Место 7.2. reflect_isometry (ContractionZeros.v:130): forall s t, euclidean_dist (reflect s) (reflect t) == euclidean_dist s t — доказано для s ↦ 1 − s и для суммы модулей разностей координат (имя euclidean_dist; сноска 2 называет расстояние верно — L¹). Для s ↦ 1 − s̄ утверждение тоже верно, но в формализации не записано. Одноимённая лемма в foundation/FixedPointTaxonomy.v:84 — о вещественном отображении σ ↦ 1 − σ; странице (сноска 3) отвечает. |
+| `reflect_not_contraction_euclidean` (144) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 85, 142, 212 | верно | Формулировка сверена с файлом (zeta/ContractionZeros.v:144): Theorem reflect_not_contraction_euclidean : ~ exists c, 0 <= c /\ c < 1 /\ forall s t, euclidean_dist (reflect s) (reflect t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context). |
+| `reflect_not_contractive_isometric` (170) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 86, 212 | верно | Формулировка сверена с файлом (zeta/ContractionZeros.v:170): Theorem reflect_not_contractive_isometric : forall d : CriticalMetric, (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (reflect s) (reflect t) == cm_dist d s t) -> ~ exists c, c < 1 /\ forall s t, cm_dist d (reflect s) (reflect t) <= c * cm_dist d s t. По компилятору: замкнуто (Closed under the global context). |
+| `critical_line_minimizes_reflect_dist` (413) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 212 | расходится формулировка | Место 7.3. critical_line_minimizes_reflect_dist : forall s, tc_re s == 1#2 -> tc_im s == 0 -> euclidean_dist s (reflect s) == 0 — с посылкой Im s = 0, то есть для одной точки s = 1/2. Для точки прямой с ненулевой мнимой частью расстояние до reflect s равно 2·\|Im s\|. О минимальности (слово minimizes в имени) утверждения нет. Для s ↦ 1 − s̄ расстояние нулевое на всей прямой. Лечится формализацией вместе с местом 7.2. |
+| `re_fixed_point_half` (426) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 67, 142, 152, 161, 212 | верно | Странице отвечает: σ = 1 − σ ровно при σ = 1/2 (о вещественной части). Формулировка сверена с файлом (zeta/ContractionZeros.v:426): Lemma re_fixed_point_half : forall sigma : Q, sigma == 1 - sigma <-> sigma == (1#2). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1806 — `src/zeta/EulerExtension.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | верно | упоминание файла; проверено существование |
+| `euler_convergent_k2` (335) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | верно | Цена названа верно: euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) стоит на Classical_Prop.classic. В EulerExtension.v на нём стоят шесть утверждений из 42 (ещё euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). |
+
+---
+
+## #1807 — `src/zeta/EulerProduct.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.3 Произведение Эйлера и связь с простыми, стр. 47 | расходится формулировка | Место 3.2. Связи произведения с суммой в формализации нет: имя zeta_partial не встречается ни в EulerProduct.v, ни в EulerExtension.v; единственность разложения (prime_factorization_unique) в этих файлах не используется. О произведении доказаны положительность, ненулевость, границы множителей и (на classic) свойство Коши. Лечится формализацией: всякая частичная сумма не превосходит частичного произведения, zeta_partial k N <= euler_partial k (S N), — здесь и работает единственность разложения (тяжёлое; набросок не собран). Равенство пределов — горизонт. |
+| _файл целиком_ |  |  | XIII.3 Произведение Эйлера и связь с простыми, стр. 64 | верно | Подтверждено компилятором: все 31 объявление EulerProduct.v замкнуты. Теоремы доказаны при 1 <= k (euler_factor_pos, euler_factor_gt_1, euler_factor_le_2, euler_partial_nonzero); страница говорит о k ≥ 2 — частный случай. |
+| `Qprod` (44) | Definition | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | верно | упоминание имени (Definition); проверено существование |
+| `euler_factor` (109) | Definition | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 180, 181 | верно | упоминание имени (Definition); проверено существование |
+| `euler_factor_pos` (152) | Lemma | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | верно | Формулировка сверена с файлом (zeta/EulerProduct.v:152): Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k. По компилятору: замкнуто (Closed under the global context). |
+| `euler_factor_gt_1` (163) | Lemma | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | верно | Формулировка сверена с файлом (zeta/EulerProduct.v:163): Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k. По компилятору: замкнуто (Closed under the global context). |
+| `euler_factor_le_2` (188) | Lemma | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | верно | Формулировка сверена с файлом (zeta/EulerProduct.v:188): Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2. По компилятору: замкнуто (Closed under the global context). |
+| `euler_partial` (213) | Definition | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 180 | расходится формулировка | Место 3.1. Блок кода не совпадает с файлом. В файле: euler_factor (p k : nat) : Q := nat_power p k / (nat_power p k - 1); euler_partial (k bound : nat) : Q := Qprod (map (fun p => euler_factor p k) (sieve bound)) — второй аргумент есть граница решета (число), а не список простых. Лечится словами (блок — дословно из файла). |
+| `zero_free_partial` (278) | Theorem | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 181 | верно | zero_free_partial : forall k bound, 1 <= k -> 0 < euler_partial k bound; euler_partial_nonzero : forall k bound, 1 <= k -> ~ euler_partial k bound == 0. Без допущений. |
+| `euler_partial_nonzero` (286) | Theorem | Closed under the global context | XIII.3 Произведение Эйлера и связь с простыми, стр. 180, 181 | верно | Формулировка сверена с файлом (zeta/EulerProduct.v:286): Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1808 — `src/zeta/ExplicitFormula.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `ExplicitFormula` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 117 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | XIII.6 Явная формула фон Мангольдта, стр. 172 | верно | упоминание файла; проверено существование |
+| `zero_contribution` (51) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 172 | расходится формулировка | Место 6.4. zero_contribution beta x := Qpow (Qabs x) (Z.to_nat (Qnum beta)) — \|x\| в степени числителя дроби beta: при beta = 1/2 это \|x\|, а не корень из x; значение зависит от записи дроби (1/2 и 2/4 дают разное). В explicit_formula_level определение не участвует. |
+| `explicit_formula_level` (192) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 147, 172 | расходится формулировка | Место 6.4. explicit_formula_level K x := x − zeta_partial 1 K — число x минус частичная сумма гармонического ряда. Нулей, суммы по нулям и функции ψ в определении нет; K — число слагаемых гармонического ряда, а не уровень усечения по нулям. То же на стр. 89–90, 139–140, 147, 159–160 и в сноске 4. Лечится словами; усечённая явная формула с нулями — горизонт (нужны нули дзеты). Рядом доводится содержательное: psi_exp x = НОК(1, …, x) — экспоненцированная функция Чебышёва ψ (набросок не собран). |
+| `explicit_formula_computable` (196) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 172 | расходится формулировка | Место 6.4. explicit_formula_computable : forall K x, exists num den, explicit_formula_level K x = num # den — у всякого рационального числа есть числитель и знаменатель; о вычислимости формулы содержательного утверждения нет. |
+| `pole_correction` (203) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 172 | верно | упоминание имени (Definition); проверено существование |
+| `explicit_formula_step` (236) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 172 | верно | Разность соседних уровней равна слагаемому гармонического ряда со знаком минус (см. место 6.4: уровень есть x минус гармоническая сумма). Формулировка сверена с файлом (zeta/ExplicitFormula.v:236): Lemma explicit_formula_step : forall K x, explicit_formula_level (S K) x - explicit_formula_level K x == -(zeta_term 1 (S K)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1809 — `src/zeta/FunctionalEquation.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.4 Функциональное уравнение, стр. 53 | расходится формулировка | Место 4.1. У отображения s ↦ 1 − s одна неподвижная точка, s = 1/2; линия неподвижных точек — у s ↦ 1 − s̄. См. первую запись места 4.1. |
+| _файл целиком_ |  |  | XIII.4 Функциональное уравнение, стр. 175 | расходится цена | Место 4.2. Шапка файла процитирована верно, но по компилятору все 17 объявлений FunctionalEquation.v замкнуты: закон исключённого третьего в файле не используется. Лечится словами (и, по слову автора, правкой шапки файла). |
+| _файл целиком_ | файл |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 143 | верно | упоминание файла; проверено существование |
+| `reflect` (43) | Definition | Closed under the global context | XIII.4 Функциональное уравнение, стр. 142, 151, 175, 176, 178 | расходится формулировка | Место 4.1. reflect s := mkComplex (1 − tc_re s) (− tc_im s) — это s ↦ 1 − s, центральная симметрия относительно точки 1/2: мнимая часть меняет знак. Отражение относительно прямой Re s = 1/2 есть s ↦ 1 − s̄ (мнимая часть сохраняется); так оно записано в главе 13.7 (стр. 60–71). Ядром проверено (пробный файл Part13Sketch.v, без допущений): tc_eq (reflect s) s <-> tc_re s == 1/2 /\ tc_im s == 0 — неподвижная точка у reflect одна. То же на стр. 35–36, 132, 137–138, 153–154, 161–163. Развилка для автора (формула): лечится формализацией — reflect_line := 1 − s̄ с теоремой «неподвижные точки — в точности прямая» (набросок собран) — и словами. |
+| `reflect_involutive` (51) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 175, 176 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:51): Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s. По компилятору: замкнуто (Closed under the global context). |
+| `reflect_re` (65) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 176 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:65): Lemma reflect_re : forall s : TComplex, tc_re (reflect s) == 1 - tc_re s. По компилятору: замкнуто (Closed under the global context). |
+| `reflect_im` (72) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 176 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:72): Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s. По компилятору: замкнуто (Closed under the global context). |
+| `reflect_fixed_iff` (92) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 175, 176 | расходится формулировка | Место 4.1. reflect_fixed_iff : forall s, tc_re (reflect s) == tc_re s <-> tc_re s == 1#2 — сравниваются только вещественные части s и reflect s; о неподвижности точки (tc_eq (reflect s) s) утверждения нет. Точка прямой с ненулевой мнимой частью отображением reflect сдвигается (ядром проверено: reflect_moves_line_points, пробный файл). Сноска 2 (стр. 176) читает лемму как «s — неподвижная точка отражения». |
+| `reflect_fixed_iff` (92) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 68, 161 | расходится формулировка | Место 7.2. В формализации reflect s := (1 − Re s, − Im s), то есть s ↦ 1 − s, а не s ↦ 1 − s̄; reflect_fixed_iff сравнивает только вещественные части: tc_re (reflect s) == tc_re s <-> tc_re s == 1#2. Отображение s ↦ 1 − s̄ в формализации не определено. Ядром проверено (пробный файл Part13Sketch.v, без допущений): для reflect_line s := (1 − Re s, Im s) неподвижные точки — в точности прямая (reflect_line_fixed_iff), а у reflect неподвижная точка одна, s = 1/2 (reflect_fixed_point_unique). То же на стр. 159–161 и 181. Развилка для автора — вместе с местом 4.1 (глава 13.4 пишет s ↦ 1 − s). |
+| `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 28, 134, 175 | верно | Сказано точно: functional_equation_structure : forall rho, is_nontrivial_zero rho -> is_nontrivial_zero (reflect_zero rho); предикат — процесс Коши в критической полосе, условия на дзету нет. Без допущений. |
+| `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 118 | верно | Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, is_nontrivial_zero rho -> is_nontrivial_zero (reflect_zero rho). По компилятору: замкнуто (Closed under the global context). |
+| `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 143 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, is_nontrivial_zero rho -> is_nontrivial_zero (reflect_zero rho). По компилятору: замкнуто (Closed under the global context). |
+| `RH_iff_reflect_equiv` (212) | Theorem | Closed under the global context | XIII.4 Функциональное уравнение, стр. 175 | верно | Утверждение верно и связывает strip_processes_on_line (прежде RH_zeros; место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). Формулировка сверена с файлом (zeta/FunctionalEquation.v:212): Theorem RH_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, is_nontrivial_zero rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1810 — `src/zeta/LeeYangAnalogy.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.1 Простые числа в операциональной онтологии, стр. 199 | расходится формулировка | Место 1.6. Нулей статистических сумм в файле нет. LeeYangAnalogy.v (12 Qed, без допущений) содержит три перечисления-метки (ZeroLocus := Circle \| Line \| Plane; ProductType; Positivity), утверждения о метках (например, different_geometry : lee_yang_locus <> rh_locus, то есть Circle <> Line) и два положительных рациональных числа ising_Z_1, ising_Z_2. Статистическая сумма как функция и её нули не определены; дзета в файле не участвует. Сноска 8 (стр. 230) называет это «структурной аналогией между нулями дзеты и нулями статистических сумм». Лечится словами: аналогия изложена в комментариях файла, формализованы метки. |
+
+---
+
+## #1813 — `src/zeta/LogZeta.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 66 | расходится формулировка | Место 6.3. Показатель в формализации — натуральное число k: prime_power_sum k N := Σ_{p≤N} 1/pᵏ, log_zeta_approx k M N := Σ_{p≤N} log_series_partial (1/pᵏ) M. Сумм с комплексным s (формула страницы p^{−ms}/m) нет. Остальное верно: частичные суммы ряда Σ xᵐ/m, неотрицательность, монотонность; все 40 объявлений LogZeta.v замкнуты. Лечится словами («при целом показателе k»). |
+| `LogZeta` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 116 | верно | имя модуля; файл существует |
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | Подтверждено компилятором: все 40 объявлений LogZeta.v замкнуты. Оговорка «настоящей функции log в файле нет» точна. |
+| `log_series_term` (111) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | упоминание имени (Definition); проверено существование |
+| `log_series_partial` (117) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | упоминание имени (Definition); проверено существование |
+| `prime_power_sum` (188) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | упоминание имени (Definition); проверено существование |
+| `log_zeta_approx` (244) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | упоминание имени (Definition); проверено существование |
+
+---
+
+## #1815 — `src/zeta/PartialSumZeros.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.5 Нули дзеты и свободная от нулей зона, стр. 94 | расходится формулировка | Место 5.6. Нулей усечённых сумм в файле нет: комплексного аргумента и уравнения ζ_N(s) = 0 в нём нет. Содержимое: no_zeros_re_gt_2 и оценки вещественных сумм при k ≥ 2; crude_zero_count N := N; reflect_sigma σ := 1 − σ, critical_line_fixed (1 − 1/2 = 1/2) и zero_squeeze (если 0 < σ < 1, то 0 < 1 − σ < 1). Страница оговаривает, что «миграция» — чтение. Лечится словами; нули частичных сумм — горизонт. |
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 171 | расходится формулировка | Место 7.8. Нулей частичных сумм в формализации нет: комплексного аргумента и уравнения ζ_N(s) = 0 в PartialSumZeros.v нет (место 5.6). |
+| `zero_squeeze` (308) | Theorem | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 151 | расходится цена | Место 5.2. zero_squeeze : forall sigma, 0 < sigma -> sigma < 1 -> 0 < reflect_sigma sigma /\ reflect_sigma sigma < 1 — замкнута, как и все 29 объявлений PartialSumZeros.v. |
+
+---
+
+## #1817 — `src/zeta/PrimeSumBounds.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `PrimeSumBounds` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 116 | верно | имя модуля; файл существует |
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 170 | верно | Различение θ и ψ названо верно: сумма идёт по простым решета, не по простым степеням. О слове «соответствует» — место 6.2 (слагаемое есть гармоническое число). |
+| `chebyshev_theta` (216) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 147 | расходится формулировка | Место 6.2. chebyshev_theta N := sum_over_primes (fun p => log_approx p) N, где log_approx n := harmonic n (LogZeta.v:50) — гармоническое число H_p = 1 + 1/2 + … + 1/p, а не логарифм: H_p = ln p + 0,577… + малое, так что сумма отличается от θ(N) = Σ ln p примерно на 0,577·π(N). Сноска 2 (стр. 170) пишет «соответствует θ(x) = Σ log p». Связи суммы с логарифмом в формализации нет (логарифма в ней нет). Лечится словами: «сумма гармонических чисел по простым — рациональная замена θ». |
+
+---
+
+## #1818 — `src/zeta/RH_FinalAssessment.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 173 | верно | Оговорка точна: посылка — конечный список пар с β = 1/2; с нулями дзеты список не связан. |
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 215 | верно | Цена названа точно: в RH_FinalAssessment.v (16 Qed) на законе исключённого третьего стоят ровно proved_zeta_converges, rh_grand_summary, tos_rh_verified; остальные 22 объявления замкнуты. |
+| `the_honest_gap` |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 215 | расходится формулировка | Место 7.6. Имени the_honest_gap в формализации больше нет: определение переименовано в strip_rational_is_half := forall sigma, 0 < sigma -> sigma < 1 -> sigma == 1#2 (решение автора 36-б) — «всякое рациональное число между 0 и 1 равно 1/2»; опровергнуто ядром без допущений: strip_rational_is_half_false (src/zeta/RH_ModelStatementsRefuted.v). Нулей и дзеты в определении нет. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Н), ждёт слова автора. |
+| `proved_weil_li_equiv` (75) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 215 | расходится формулировка | Место 7.5. psd_diagonal zeros определено (WeilPositivity.v:96) как forall n, 1 <= n -> 0 <= li_process n zeros — это правая часть эквивалентности слово в слово; теорема раскрывает определение. Формы Вейля и её положительной полуопределённости в формализации нет. |
+| `proved_unbiased` (83) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 215 | верно | Арифметическое тождество (σ + (1 − σ))/2 = 1/2; «миграция» — чтение. Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:83): Theorem proved_unbiased : forall sigma : Q, (sigma + reflect_sigma sigma) / 2 == critical_line. По компилятору: замкнуто (Closed under the global context). |
+| `proved_zeta_converges` (99) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.7 Гипотеза Римана три формы и карта границ, стр. 215 | верно | Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:99): Theorem proved_zeta_converges : forall k, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: Classical_Prop.classic. |
+| `conditional_rh` (121) | Definition | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 110, 142, 173 | расходится формулировка | Место 7.5. conditional_rh := forall n zeros, 1 <= n -> Forall (fun bg => fst bg == 1#2) zeros -> 0 <= li_process n zeros, где li_process — сумма слагаемых li_contribution_bound n β γ := 1 − (li_modulus_sq β γ)ⁿ, li_modulus_sq β γ = ((1 − β)² + γ²)/(β² + γ²). При β = 1/2 каждое слагаемое равно нулю, так что доказанное есть «сумма нулей неотрицательна» (0 ≥ 0). Список zeros — произвольные пары рациональных чисел; с нулями дзеты он не связан (страница оговаривает это на стр. 173–175). Обратного направления нет. Лечится формализацией: для симметричной пары (β, γ), (1 − β, γ) суммарный вклад неположителен и равен нулю ровно при β = 1/2 — модельный критерий в обе стороны (набросок не собран). |
+| `conditional_rh_proved` (128) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 215 | расходится формулировка | Место 7.5. conditional_rh_proved : conditional_rh — при β = 1/2 каждое слагаемое равно нулю; доказано 0 ≥ 0 (см. запись о conditional_rh). |
+| `p4_each_check_passes` (144) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 111, 173 | расходится формулировка | Место 7.5. p4_each_check_passes имеет ту же посылку (все β = 1/2) и то же заключение 0 <= li_process n zeros (0 ≥ 0), к которому добавлены «значение есть дробь num # den» (верно для всякого рационального числа) и psd_diagonal zeros. Уровня K и проверки настоящих нулей в утверждении нет. |
+| `tos_rh_verified` (265) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.7 Гипотеза Римана три формы и карта границ, стр. 215 | верно | Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:265): Theorem tos_rh_verified : tos_rh_elements /\ tos_rh_roles /\ tos_rh_rules. По компилятору: Classical_Prop.classic. |
+| `rh_grand_summary` (281) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.7 Гипотеза Римана три формы и карта границ, стр. 215 | верно | Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:281): Theorem rh_grand_summary : (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\ (forall K, 0 < zeta_partial 2 K) /\ (forall x, 0 <= mertens_f x) /\ (forall n zeros, exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den) /\ (forall n zeros, Forall (fun bg => fst bg == (1#2)) zeros -> 0 <= li_process n zeros) /\ (forall zeros, psd_diagonal zeros <-> (forall n, (1 <= n)%nat -> 0 <= li_process n  По компилятору: Classical_Prop.classic. |
+
+---
+
+## #1819 — `src/zeta/RH_Phase1_Synthesis.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.5 Нули дзеты и свободная от нулей зона, стр. 64 | расходится формулировка | Место 5.3. Сборки свободной зоны в файле нет: дзета при комплексном аргументе и её нули в нём не участвуют. left_wall, right_wall, squeeze — утверждения о модельной ширине dvp_width t c := c / (1 + \|t\|); rh_phase1_complete — конъюнкция ранее доказанных рациональных фактов (на classic). Рациональные куски — неравенство 2(1+x)² ≥ 0 и оценка pole_large — доказаны порознь и в рассуждение о нулях не соединены. То же в сноске 4 (стр. 149). Лечится словами; соединение — горизонт (нужна дзета при комплексном аргументе). |
+| `rh_requires_gap_to_zero` |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 115, 145, 214 | расходится формулировка | Место 7.6. Имени rh_requires_gap_to_zero в формализации больше нет: определение переименовано в model_gap_to_zero := forall eps, 0 < eps -> exists T c, 0 < T /\ 0 < c /\ forall t, T < \|t\| -> rh_gap t c < eps (решение автора 36-б), где rh_gap t c = 1/2 − c/(1 + \|t\|) — число, составленное из модельной ширины; дзета и нули в нём не участвуют, так что гипотезе оно не равносильно. Утверждение ложно, и это доказано ядром без допущений из леммы того же файла rh_gap_approaches_half: model_gap_to_zero_false (src/zeta/RH_ModelStatementsRefuted.v). «Не доказан» следует читать «опровергнут». То же на стр. 145 и в сноске 4 (стр. 214). Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Г, 7-Ж, 7-М), ждёт слова автора. |
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 145 | расходится формулировка | Место 7.6. Определение (теперь model_gap_to_zero) гипотезу не выражает и опровергнуто ядром (model_gap_to_zero_false). Открытой остаётся сама гипотеза: форма RH_zeros_of при предикате «дзета обращается в нуль» — этот предикат горизонт. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Ж), ждёт слова автора. |
+| `left_wall` (54) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 100, 214 | расходится формулировка | Место 7.4. left_wall, right_wall, squeeze — утверждения о модельной функции dvp_width t c := c / (1 + \|t\|) и dvp_boundary := 1 − dvp_width: при большом \|t\| ширина меньше ε, граница больше 1 − ε. «Правая стена» right_wall есть то же стремление ширины к нулю (dvp_width t c < eps); области около Re = 0 и функционального уравнения в ней нет. Дзета и её нули в трёх утверждениях не участвуют. Лечится словами: «модель ширины c/(1 + \|t\|)»; свободная от нулей зона для дзеты — горизонт. |
+| `right_wall` (67) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 100, 214 | расходится формулировка | Место 7.4. right_wall : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\ forall t, T < \|t\| -> dvp_width t c < eps — ширина модели стремится к нулю; «правой стены около Re = 0» в утверждении нет. |
+| `squeeze` (93) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 100, 142, 214 | расходится формулировка | Место 7.4. squeeze — конъюнкция left_wall и right_wall: оба утверждения о модельной ширине c/(1 + \|t\|); нулей дзеты они не сжимают. Замкнута (в строке яруса отнесена к classic — место 7.7). |
+| `rh_gap` (127) | Definition | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 214 | верно | упоминание имени (Definition); проверено существование |
+| `rh_gap_approaches_half` (131) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 104, 214 | верно | Утверждение о модельной ширине c/(1 + \|t\|): rh_gap t c = 1/2 − c/(1 + \|t\|). Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:131): Lemma rh_gap_approaches_half : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context). |
+| `rh_phase1_complete` (260) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.7 Гипотеза Римана три формы и карта границ, стр. 142 | верно | Единственное утверждение RH_Phase1_Synthesis.v на законе исключённого третьего. Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\ (forall x : Q, 0 <= mertens_f x) /\ (forall k N, 0 < zeta_partial k N) /\ (reflect_sigma critical_line == critical_line) /\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: Classical_Prop.classic. |
+
+---
+
+## #1820 — `src/zeta/RH_Phase2_Synthesis.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 214 | верно | упоминание файла; проверено существование |
+| `gap_current_limit` (202) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 105 | верно | Утверждение о модельной ширине c/(1 + \|t\|); совпадает с rh_gap_approaches_half. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:202): Lemma gap_current_limit : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context). |
+| `the_wall` (214) | Definition | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 106, 145, 214 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 4 (файл назван в главе) |
+| `wall_holds` (222) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 106, 214 | верно | Утверждение о модельной ширине: c/(1 + \|t\|) меньше ε при большом \|t\|. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:222): Lemma wall_holds : the_wall. По компилятору: замкнуто (Closed under the global context). |
+| `wall_vs_breaker` (234) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 107, 116, 142, 145, 152, 214 | расходится формулировка | Место 7.6. wall_vs_breaker : the_wall -> ~ wall_breaker, где wall_breaker := exists delta, 0 < delta /\ forall t c, 0 < c -> delta < dvp_width t c: функция c/(1 + \|t\|) не отделена от нуля. Это свойство модельной функции; о методе доказательства и о гипотезе утверждения нет. Замкнута. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Г, 7-Ж), ждёт слова автора. |
+| `rh_phase2_complete` (296) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 142 | расходится цена | Место 7.7. rh_phase2_complete замкнута, как и все 26 объявлений RH_Phase2_Synthesis.v; в RH_Phase1_Synthesis.v на classic одно утверждение — rh_phase1_complete. Счёт Qed (13 и 22) верен. Сверх цены: первая часть rh_phase2_complete есть rh_holds <-> rh_holds, вторая — rh_face2_pnt_error := forall eps, 0 < eps -> critical_line == 1#2 /\ 0 < eps (заключение от содержания не зависит); rh_holds (ExplicitFormula.v) опровергается ядром (rh_holds_false, пробный файл). |
+
+---
+
+## #1821 — `src/zeta/RH_Statement.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.4 Функциональное уравнение, стр. 177 | верно | упоминание файла; проверено существование |
+| `RH_fixed` |  |  | XIII.4 Функциональное уравнение, стр. 177 | расходится формулировка | Место 4.3. Имени RH_fixed в формализации больше нет: определение переименовано в strip_processes_re_self_reflect (решение автора 36-б). Опровергнуто без допущений: strip_processes_re_self_reflect_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_fixed_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора. |
+| `RH_process` |  |  | XIII.4 Функциональное уравнение, стр. 177 | расходится формулировка | Место 4.3. Имени RH_process в формализации больше нет: определение переименовано в strip_processes_re_to_half (решение автора 36-б). Опровергнуто без допущений: strip_processes_re_to_half_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_process_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора. |
+| `RH_zeros` |  |  | XIII.4 Функциональное уравнение, стр. 177 | расходится формулировка | Место 4.3. Имени RH_zeros в формализации больше нет: определение переименовано в strip_processes_on_line := forall rho, is_nontrivial_zero rho -> on_critical_line rho (решение автора 36-б), где is_nontrivial_zero — всякий процесс Коши в полосе. Опровергнуто без допущений: strip_processes_on_line_false (RH_Forms.v). Форма для произвольного предиката нуля — RH_zeros_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-Б), ждёт слова автора. |
+| `RH_zeros` |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 177, 211 | расходится формулировка | Место 7.1. Имени RH_zeros в формализации больше нет: определение переименовано в strip_processes_on_line := forall rho, is_nontrivial_zero rho -> on_critical_line rho (решение автора 36-б), где «нетривиальный нуль» — всякий процесс Коши в полосе. Ядром доказано отрицание: strip_processes_on_line_false (RH_Forms.v, без допущений). Форма для произвольного предиката нуля — RH_zeros_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Б), ждёт слова автора. |
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 54 | расходится формулировка | Место 7.1. Эквивалентность без аксиом доказана теперь для форм при всяком предикате нуля (RH_forms_equivalent, RH_Forms.v: все 32 объявления замкнуты). Три утверждения RH_Statement.v, о которых говорит страница, постановкой гипотезы не являются: каждое опровергнуто (RH_Forms.v). Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Б), ждёт слова автора. |
+| `RH_fixed` |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 70, 133, 211 | расходится формулировка | Место 7.1. Имени RH_fixed в формализации больше нет: определение переименовано в strip_processes_re_self_reflect (решение автора 36-б); оно говорит о всяком процессе Коши в полосе, а не о нулях дзеты, и ядром доказано отрицание: strip_processes_re_self_reflect_false (RH_Forms.v, без допущений). Форма для произвольного предиката нуля — RH_fixed_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-В), ждёт слова автора. |
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 177 | расходится формулировка | Место 7.1. Доказательства нет и быть не может: ядром доказано отрицание формулы (strip_processes_on_line_false, RH_Forms.v, без допущений; прежнее имя формулы — RH_zeros). Объект языка, о котором можно так сказать, — форма RH_zeros_of при предикате «дзета обращается в нуль»; этот предикат — горизонт. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-И), ждёт слова автора. |
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 198 | расходится формулировка | Место 7.1. См. первую запись места 7.1: записаны формы для всякого предиката нуля и доказана их эквивалентность; три прежних определения опровергнуты. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-К), ждёт слова автора. |
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 211 | верно | 8 Qed; по компилятору все 11 объявлений замкнуты. |
+| `RH_process` |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 211 | расходится формулировка | Место 7.1. Имени RH_process в формализации больше нет: определение переименовано в strip_processes_re_to_half (решение автора 36-б). Ядром доказано отрицание: strip_processes_re_to_half_false (RH_Forms.v, без допущений); причина — предикат нуля без условия на дзету. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Л), ждёт слова автора. |
+| `RH_zeros_iff_process` (75) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 211 | верно | Утверждение верно; связывает два опровергнутых определения (место 7.1): strip_processes_on_line <-> strip_processes_re_to_half. Формулировка сверена с файлом (zeta/RH_Statement.v:75): Lemma RH_zeros_iff_process : strip_processes_on_line <-> strip_processes_re_to_half. По компилятору: замкнуто (Closed under the global context). |
+| `RH_process_implies_fixed` (81) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 211 | верно | Утверждение верно; связывает два опровергнутых определения (место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:81): Lemma RH_process_implies_fixed : strip_processes_re_to_half -> strip_processes_re_self_reflect. По компилятору: замкнуто (Closed under the global context). |
+| `RH_fixed_implies_process` (102) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 211 | верно | Утверждение верно; связывает два опровергнутых определения (место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:102): Lemma RH_fixed_implies_process : strip_processes_re_self_reflect -> strip_processes_re_to_half. По компилятору: замкнуто (Closed under the global context). |
+| `RH_all_equivalent` (123) | Theorem | Closed under the global context | XIII.4 Функциональное уравнение, стр. 177 | расходится формулировка | Место 4.3. Шаг 1 (04.12.2026), доведено формализацией: три формы записаны для произвольного предиката нуля (RH_zeros_of, RH_process_of, RH_fixed_of; src/zeta/RH_Forms.v) и эквивалентны при всяком предикате (RH_forms_equivalent, без допущений). Предикат is_nontrivial_zero rho := is_cauchy_complex rho /\ in_critical_strip rho условия на дзету не содержит: ему удовлетворяет всякая постоянная открытой полосы (strip_constant_in_predicate), и форма нулей при нём ложна (formal_predicate_is_not_RH, без допущений). Определения RH_Statement.v переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect; каждое опровергнуто (strip_processes_on_line_false, strip_processes_re_to_half_false, strip_processes_re_self_reflect_false; RH_Forms.v, без допущений). RH_all_equivalent (RH_Statement.v) верна как связь трёх ложных утверждений; записана она как strip_processes_on_line <-> (strip_processes_re_to_half /\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect)). Условие обращения дзеты в нуль в полосе — горизонт. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 4-А), ждёт слова автора. |
+| `RH_all_equivalent` (123) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 141, 167, 211 | расходится формулировка | Место 7.1. Флагман Части. Шаг 1 (04.12.2026), доведено формализацией: три формы записаны для произвольного предиката нуля (RH_zeros_of, RH_process_of, RH_fixed_of; src/zeta/RH_Forms.v) и эквивалентны при всяком предикате (RH_forms_equivalent, без допущений). Предикат is_nontrivial_zero rho := is_cauchy_complex rho /\ in_critical_strip rho условия на дзету не содержит: ему удовлетворяет всякая постоянная открытой полосы (strip_constant_in_predicate), и форма нулей при нём ложна (formal_predicate_is_not_RH, без допущений). Определения RH_Statement.v переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect; каждое опровергнуто (strip_processes_on_line_false, strip_processes_re_to_half_false, strip_processes_re_self_reflect_false; RH_Forms.v, без допущений). RH_all_equivalent (RH_Statement.v) верна как связь трёх ложных утверждений. Среди непустых предикатов внутри полосы есть такой, при котором форма истинна, и такой, при котором ложна (form_alone_decides_nothing): истинность формы несёт предикат нуля. Условие обращения дзеты в нуль в полосе — горизонт. То же на стр. 141, 165–167, 198. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-А, 7-Б, 7-Е, 7-З, 7-К), ждёт слова автора. |
+| `RH_deviation_bound` (154) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 211 | верно | Следствие из опровергнутой посылки strip_processes_on_line (прежде RH_zeros; место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:154): Lemma RH_deviation_bound : strip_processes_on_line -> forall rho, is_nontrivial_zero rho -> forall delta : Q, 0 < delta -> exists N, forall n, (N <= n)%nat -> tc_re (rho n) > (1#2) - delta /\ tc_re (rho n) < (1#2) + delta. По компилятору: замкнуто (Closed under the global context). |
+| `critical_strip_width` (168) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 211 | верно | Формулировка сверена с файлом (zeta/RH_Statement.v:168): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1822 — `src/zeta/TrigInequality.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.5 Нули дзеты и свободная от нулей зона, стр. 133, 148 | верно | упоминание файла; проверено существование |
+| `mertens_f` (45) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 113, 122, 148 | верно | упоминание имени (Definition); проверено существование |
+| `trig_inequality_algebraic` (75) | Theorem | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 148 | верно | Формулировка сверена с файлом (zeta/TrigInequality.v:75): Theorem trig_inequality_algebraic : forall x : Q, 0 <= 3 + 4 * x + (2 * x * x - 1). По компилятору: замкнуто (Closed under the global context). |
+| `mertens_f_nonneg` (87) | Theorem | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 148 | верно | Формулировка сверена с файлом (zeta/TrigInequality.v:87): Theorem mertens_f_nonneg : forall x : Q, 0 <= mertens_f x. По компилятору: замкнуто (Closed under the global context). |
+| `mertens_f_zero_iff` (141) | Theorem | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 148 | верно | Формулировка сверена с файлом (zeta/TrigInequality.v:141): Theorem mertens_f_zero_iff : forall x : Q, mertens_f x == 0 <-> x == -(1). По компилятору: замкнуто (Closed under the global context). |
+| `mertens_f_positive` (150) | Theorem | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 148 | верно | Формулировка сверена с файлом (zeta/TrigInequality.v:150): Theorem mertens_f_positive : forall x : Q, ~ (x == -(1)) -> 0 < mertens_f x. По компилятору: замкнуто (Closed under the global context). |
+| `double_angle_form` (198) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 113, 148 | верно | упоминание имени (Definition); проверено существование |
+| `trig_inequality_double_angle` (210) | Theorem | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 148 | верно | Формулировка сверена с файлом (zeta/TrigInequality.v:210): Theorem trig_inequality_double_angle : forall x : Q, 0 <= 3 + 4 * x + double_angle_form x. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1824 — `src/zeta/ZeroCountingProcess.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.5 Нули дзеты и свободная от нулей зона, стр. 150 | верно | Оговорка точна: zero_count_bound K T := K·(T + 1). |
+| `rh_zero_variance` |  |  | XIII.5 Нули дзеты и свободная от нулей зона, стр. 150 | расходится формулировка | Место 5.5. Имени rh_zero_variance в формализации больше нет: определение переименовано в strip_beta_is_half := forall beta, 0 < beta -> beta < 1 -> beta == critical_line (решение автора 36-б) — «всякое рациональное число между 0 и 1 равно 1/2». Нулей и дзеты в нём нет; опровергнуто без допущений: strip_beta_is_half_false (src/zeta/RH_ModelStatementsRefuted.v). Сокращённые имена `_pos`, `_mono_K` — это zero_count_bound_pos и zero_count_bound_mono_K. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 5-А), ждёт слова автора. |
+| `zero_count_bound` (46) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 114, 122 | верно | упоминание имени (Definition); проверено существование |
+| `zero_count_bound_nonneg` (50) | Lemma | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 150 | верно | Формулировка сверена с файлом (zeta/ZeroCountingProcess.v:50): Lemma zero_count_bound_nonneg : forall K T, 0 <= T -> 0 <= zero_count_bound K T. По компилятору: замкнуто (Closed under the global context). |
+| `rh_implies_no_deviation` (261) | Lemma | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 150 | расходится формулировка | Место 5.5. rh_implies_no_deviation : forall beta, strip_beta_is_half -> 0 < beta -> beta < 1 -> beta - critical_line == 0 — следствие из посылки, опровергнутой в RH_ModelStatementsRefuted.v (strip_beta_is_half_false). Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 5-А), ждёт слова автора. |
+
+---
+
+## #1825 — `src/zeta/ZeroFreeRegion.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.5 Нули дзеты и свободная от нулей зона, стр. 147 | верно | Оговорка точна: dvp_width t c := c / (1 + \|t\|); логарифма в формализации нет. |
+| `pole_lower_bound` (42) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 114, 122, 147 | верно | упоминание имени (Definition); проверено существование |
+| `pole_lower_bound_nonneg` (46) | Lemma | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 147 | верно | Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:46): Lemma pole_lower_bound_nonneg : forall N delta, 0 <= delta -> delta * inject_Z (Z.of_nat (N * N)) <= harmonic_sum N -> 0 <= pole_lower_bound N delta. По компилятору: замкнуто (Closed under the global context). |
+| `pole_lower_bound_monotone` (62) | Lemma | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 147 | верно | Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:62): Lemma pole_lower_bound_monotone : forall N d1 d2, 0 <= d1 -> d1 <= d2 -> pole_lower_bound N d2 <= pole_lower_bound N d1. По компилятору: замкнуто (Closed under the global context). |
+| `pole_large` (77) | Theorem | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 103, 147, 149 | расходится формулировка | Место 5.4. pole_large : forall N, 4 <= N -> 1 < pole_lower_bound N 0, где pole_lower_bound N delta := harmonic_sum N − delta·N²; при delta = 0 это «гармоническая сумма от N = 4 больше 1». Разрыва между k = 1 и k ≥ 2 в ней нет; растущий разрыв — gap_unbounded (на classic). Нули и прямая Re s = 1 в обоих утверждениях не участвуют (страница называет их «рациональным surrogate»). Лечится словами. |
+| `mertens_combination` (102) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 147 | верно | упоминание имени (Definition); проверено существование |
+| `gap_unbounded` (288) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.5 Нули дзеты и свободная от нулей зона, стр. 103, 147 | расходится цена | Место 5.2. gap_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N - zeta_partial 2 N стоит на Classical_Prop.classic (через pole_unbounded). Шапка файла («AXIOMS: none») с компилятором расходится. |
+| `integer_zero_free` (316) | Corollary | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 147 | верно | Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:316): Corollary integer_zero_free : forall k N, ~ (zeta_partial k N == 0). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1827 — `src/zeta/ZeroStructure.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.4 Функциональное уравнение, стр. 178, 178 | верно | упоминание файла; проверено существование |
+| `zero_structure` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.4 Функциональное уравнение, стр. 178 | расходится формулировка | Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, RH_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами. |
+
+---
+
+## #1828 — `src/zeta/ZetaProcess.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.2 Дзета-функция как процесс, стр. 133 | расходится формулировка | Место 2.7. Сходимости «к этому пределу» в формализации нет: числа π в ней нет. Доказано, что частичные суммы при k ≥ 2 образуют процесс Коши (на classic) и не превосходят 2 (zeta_partial_bounded, без допущений). Лечится словами: «свойство Коши и граница». |
+| `zeta_term` (137) | Definition | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 231 | верно | упоминание имени (Definition); проверено существование |
+| `zeta_partial` (141) | Definition | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 231 | расходится формулировка | Место 2.1. Блок кода не совпадает с файлом. В файле: zeta_term (k : nat) (n : nat) : Q := / nat_power (S n) k; zeta_partial (k N : nat) : Q := partial_sum (zeta_term k) N; zeta_process (k : nat) : nat -> Q := zeta_partial k. Сдвиг счёта: partial_sum a N = a 0 + … + a N, поэтому zeta_partial k N есть сумма N+1 слагаемых, от n = 1 до n = N+1; комментарий блока «over n < N» и формула Σ_{n≤N} (стр. 185) дают на одно слагаемое меньше. Лечится словами (блок — дословно из файла). |
+| `zeta_process` (145) | Definition | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 231 | верно | упоминание имени (Definition); проверено существование |
+| `zeta_term_2_le_shifted_tele` (298) | Lemma | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 232 | верно | Формулировка сверена с файлом (zeta/ZetaProcess.v:298): Lemma zeta_term_2_le_shifted_tele : forall n : nat, (1 <= n)%nat -> zeta_term 2 n <= / inject_Z (Z.of_nat n) - / inject_Z (Z.of_nat (S n)). По компилятору: замкнуто (Closed under the global context). |
+| `zeta_partial_bounded` (321) | Lemma | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 232 | верно | Цена названа верно: zeta_term_2_le_shifted_tele и zeta_partial_bounded (forall k N, 2 <= k -> zeta_partial k N <= 2) замкнуты; zeta_process_cauchy стоит на Classical_Prop.classic. |
+| `zeta_process_cauchy` (376) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.2 Дзета-функция как процесс, стр. 232 | расходится формулировка | Место 2.2. Выписанного N(ε) в формализации нет. zeta_process_cauchy (ZetaProcess.v:376): forall k, 2 <= k -> is_cauchy (zeta_process k) — получена через MonotoneConvergence и стоит на законе исключённого третьего (цена на странице названа верно). Леммы zeta_term_2_le_shifted_tele и zeta_partial_bounded дают оценку слагаемого и границу 2, модуля сходимости не дают. То же на стр. 185 («с явным модулем сходимости») и 214–215 («с явной телескопической оценкой»). Лечится формализацией: свойство Коши с выписанным N(ε), без classic (набросок не собран). |
+| `zeta_process_cauchy` (376) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIII.7 Гипотеза Римана три формы и карта границ, стр. 214 | верно | Формулировка сверена с файлом (zeta/ZetaProcess.v:376): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: Classical_Prop.classic. |
+| `zeta_1_not_cauchy` (479) | Theorem | Closed under the global context | XIII.2 Дзета-функция как процесс, стр. 233 | верно | Формулировка сверена с файлом (zeta/ZetaProcess.v:479): Theorem zeta_1_not_cauchy : ~ is_cauchy (partial_sum (zeta_term 1)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1829 — `src/zeta/ZetaZeros.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.5 Нули дзеты и свободная от нулей зона, стр. 146 | верно | упоминание файла; проверено существование |
+| `CauchyComplex` (35) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 146 | верно | упоминание имени (Definition); проверено существование |
+| `in_critical_strip` (130) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 146 | верно | упоминание имени (Definition); проверено существование |
+| `is_nontrivial_zero` (134) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 146 | расходится формулировка | Место 5.1. Условия «значение сходится к нулю» в формализации нет. is_nontrivial_zero rho := is_cauchy_complex rho /\ in_critical_strip rho — процесс Коши, вещественная часть которого на каждой стадии лежит между 0 и 1; дзета в определении не участвует. Этому предикату удовлетворяет, например, постоянная 1/4. Глава 13.4 (стр. 29–30) говорит об этом прямо. Лечится словами; условие обращения дзеты в нуль — горизонт (нужна дзета в полосе). |
+| `on_critical_line` (138) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 146 | верно | упоминание имени (Definition); проверено существование |
+| `nontrivial_zero_cauchy` (144) | Lemma | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 146 | расходится формулировка | Место 5.1. nontrivial_zero_cauchy : forall rho, is_nontrivial_zero rho -> is_cauchy_complex rho — первая половина определения; о значении дзеты и о сходимости к нулю утверждения нет. |
+| `conj_zero` (209) | Definition | Closed under the global context | XIII.4 Функциональное уравнение, стр. 178 | верно | упоминание имени (Definition); проверено существование |
 

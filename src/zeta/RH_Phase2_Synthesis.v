@@ -40,8 +40,9 @@ Open Scope Q_scope.
 (*  Part I: Three Faces of RH  (~5 lemmas)                            *)
 (* ================================================================== *)
 
-(** Face 1: All nontrivial zeros on the critical line.
-    We use rh_holds from ExplicitFormula.v as the statement. *)
+(** Face 1: the model statement strip_sigma_is_half from ExplicitFormula.v
+    ("every rational strictly between 0 and 1 equals 1/2"; refutable,
+    see zeta/RH_ModelStatementsRefuted.v). *)
 
 (** Face 2: Best possible PNT error bound.
     Under RH: pi(x) - li(x) = O(sqrt(x) log x).
@@ -59,8 +60,8 @@ Definition rh_face3_prime_uniformity : Prop :=
        zero-free property, giving uniform distribution *)
     0 < eps /\ critical_line == (1#2).
 
-(** Face 1 is exactly rh_holds *)
-Lemma face1_is_rh : rh_holds <-> rh_holds.
+(** Face 1 is exactly strip_sigma_is_half *)
+Lemma face1_is_rh : strip_sigma_is_half <-> strip_sigma_is_half.
 Proof. split; exact (fun H => H). Qed.
 
 (** Face 2: the critical line value is indeed 1/2 *)
@@ -83,7 +84,7 @@ Qed.
 (** The three faces combined *)
 Theorem rh_three_faces :
   (* Face 1: zero location *)
-  (rh_holds <-> rh_holds) /\
+  (strip_sigma_is_half <-> strip_sigma_is_half) /\
   (* Face 2: PNT error *)
   rh_face2_pnt_error /\
   (* Face 3: prime uniformity *)
@@ -294,7 +295,7 @@ Qed.
 (** Final Phase 2 synthesis theorem *)
 Theorem rh_phase2_complete :
   (* Three faces *)
-  (rh_holds <-> rh_holds) /\
+  (strip_sigma_is_half <-> strip_sigma_is_half) /\
   rh_face2_pnt_error /\
   rh_face3_prime_uniformity /\
   (* Unconditional: zero-free, Mertens, zeta positive *)

@@ -11,7 +11,7 @@
    "claim": "*формализует саму постановку* — три эквивалентные формы гипотезы с машинно\nпроверенной эквивалентностью",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.1. Флагман Части. Три определения постановкой гипотезы не являются: is_nontrivial_zero rho := is_cauchy_complex rho /\\ in_critical_strip rho — условия обращения дзеты в нуль в нём нет (страница говорит это на стр. 143). Поэтому RH_zeros, RH_process, RH_fixed утверждают «всякий процесс Коши в полосе 0 < Re < 1 сходится к прямой Re = 1/2» и опровергаются ядром без допущений (свидетель — постоянная 1/4; RH_zeros_false, RH_process_false, RH_fixed_false в пробном файле RefuteCheck.v). RH_all_equivalent верна как связь трёх ложных утверждений; записана она как RH_zeros <-> (RH_process /\\ (RH_process <-> RH_fixed)). То же на стр. 141, 165–167, 198. Лечится формализацией (набросок собран, Part13Sketch.v, без допущений): три формы для произвольного предиката нуля is_zero и их эквивалентность RH_forms_equivalent; теорема formal_predicate_is_not_RH — формальный предикат гипотезу не выражает. Условие обращения дзеты в нуль в полосе — горизонт."
+   "note": "Место 7.1. Флагман Части. Шаг 1 (04.12.2026), доведено формализацией: три формы записаны для произвольного предиката нуля (RH_zeros_of, RH_process_of, RH_fixed_of; src/zeta/RH_Forms.v) и эквивалентны при всяком предикате (RH_forms_equivalent, без допущений). Предикат is_nontrivial_zero rho := is_cauchy_complex rho /\\ in_critical_strip rho условия на дзету не содержит: ему удовлетворяет всякая постоянная открытой полосы (strip_constant_in_predicate), и форма нулей при нём ложна (formal_predicate_is_not_RH, без допущений). Определения RH_Statement.v переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect; каждое опровергнуто (strip_processes_on_line_false, strip_processes_re_to_half_false, strip_processes_re_self_reflect_false; RH_Forms.v, без допущений). RH_all_equivalent (RH_Statement.v) верна как связь трёх ложных утверждений. Среди непустых предикатов внутри полосы есть такой, при котором форма истинна, и такой, при котором ложна (form_alone_decides_nothing): истинность формы несёт предикат нуля. Условие обращения дзеты в нуль в полосе — горизонт. То же на стр. 141, 165–167, 198. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-А, 7-Б, 7-Е, 7-З, 7-К), ждёт слова автора."
   },
   {
    "line": 25,
@@ -28,7 +28,7 @@
    "claim": "**Форма нулей.** Каждый нетривиальный нуль лежит на критической прямой:",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.1. RH_zeros := forall rho, is_nontrivial_zero rho -> on_critical_line rho, где «нетривиальный нуль» — всякий процесс Коши в полосе. Ядром доказано отрицание: ~ RH_zeros (пробный файл, без допущений)."
+   "note": "Место 7.1. Имени RH_zeros в формализации больше нет: определение переименовано в strip_processes_on_line := forall rho, is_nontrivial_zero rho -> on_critical_line rho (решение автора 36-б), где «нетривиальный нуль» — всякий процесс Коши в полосе. Ядром доказано отрицание: strip_processes_on_line_false (RH_Forms.v, без допущений). Форма для произвольного предиката нуля — RH_zeros_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Б), ждёт слова автора."
   },
   {
    "line": 54,
@@ -37,7 +37,7 @@
    "claim": "Подчеркнём: машинно доказана *эквивалентность постановок*, а не сама гипотеза. Но и это\nсодержательно — три разных языка (геометрия нулей, сходимость процесса, неподвижная точка\nсимметрии) оказываются одним утверждением, и это *доказано без единой аксиомы*.",
    "page_price": "без единой аксиомы (верно)",
    "verdict": "mismatch-statement",
-   "note": "Место 7.1. Цена названа верно: все 11 объявлений RH_Statement.v замкнуты. Но эквивалентны три утверждения, каждое из которых опровергается ядром; постановкой гипотезы они не являются."
+   "note": "Место 7.1. Эквивалентность без аксиом доказана теперь для форм при всяком предикате нуля (RH_forms_equivalent, RH_Forms.v: все 32 объявления замкнуты). Три утверждения RH_Statement.v, о которых говорит страница, постановкой гипотезы не являются: каждое опровергнуто (RH_Forms.v). Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Б), ждёт слова автора."
   },
   {
    "line": 67,
@@ -64,7 +64,7 @@
    "claim": "форма `RH_fixed` говорит буквально: каждый нуль есть неподвижная точка отражения вещественной\nчасти.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.1. RH_fixed говорит это о всяком процессе Коши в полосе, а не о нулях дзеты; ядром доказано отрицание: ~ RH_fixed (пробный файл, без допущений)."
+   "note": "Место 7.1. Имени RH_fixed в формализации больше нет: определение переименовано в strip_processes_re_self_reflect (решение автора 36-б); оно говорит о всяком процессе Коши в полосе, а не о нулях дзеты, и ядром доказано отрицание: strip_processes_re_self_reflect_false (RH_Forms.v, без допущений). Форма для произвольного предиката нуля — RH_fixed_of. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-В), ждёт слова автора."
   },
   {
    "line": 74,
@@ -127,7 +127,7 @@
    "claim": "`gap_current_limit`). ToS формализует это как «стену»: для любой константы $c$ ширина",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение о модельной ширине c/(1 + |t|); совпадает с rh_gap_approaches_half. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:201): Lemma gap_current_limit : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение о модельной ширине c/(1 + |t|); совпадает с rh_gap_approaches_half. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:202): Lemma gap_current_limit : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 106,
@@ -136,7 +136,7 @@
    "claim": "$\\to 0$ (`the_wall`, `wall_holds`), а «пробойник» (ширина, отделённая от нуля) с ней",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение о модельной ширине: c/(1 + |t|) меньше ε при большом |t|. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:221): Lemma wall_holds : the_wall. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение о модельной ширине: c/(1 + |t|) меньше ε при большом |t|. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:222): Lemma wall_holds : the_wall. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 109,
@@ -163,7 +163,7 @@
    "claim": "`rh_requires_gap_to_zero` — предикат «зазор стремится\nк $0$», истинность которого равносильна RH и который не доказан",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.6. rh_requires_gap_to_zero := forall eps, 0 < eps -> exists T c, 0 < T /\\ 0 < c /\\ forall t, T < |t| -> rh_gap t c < eps, где rh_gap t c = 1/2 − c/(1 + |t|) — число, составленное из модельной ширины; дзета и нули в нём не участвуют, так что гипотезе оно не равносильно. Утверждение ложно, и это доказано ядром без допущений из леммы того же файла rh_gap_approaches_half (gap_to_zero_false, пробный файл RefuteCheck.v). «Не доказан» следует читать «опровергнут». То же на стр. 145 и в сноске 4 (стр. 214). Лечится словами и формализацией (вместе с местом 7.1)."
+   "note": "Место 7.6. Имени rh_requires_gap_to_zero в формализации больше нет: определение переименовано в model_gap_to_zero := forall eps, 0 < eps -> exists T c, 0 < T /\\ 0 < c /\\ forall t, T < |t| -> rh_gap t c < eps (решение автора 36-б), где rh_gap t c = 1/2 − c/(1 + |t|) — число, составленное из модельной ширины; дзета и нули в нём не участвуют, так что гипотезе оно не равносильно. Утверждение ложно, и это доказано ядром без допущений из леммы того же файла rh_gap_approaches_half: model_gap_to_zero_false (src/zeta/RH_ModelStatementsRefuted.v). «Не доказан» следует читать «опровергнут». То же на стр. 145 и в сноске 4 (стр. 214). Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Г, 7-Ж, 7-М), ждёт слова автора."
   },
   {
    "line": 116,
@@ -172,7 +172,7 @@
    "claim": "а `wall_vs_breaker`\nдоказывает, что текущий метод тисков его закрыть *не может*.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.6. wall_vs_breaker : the_wall -> ~ wall_breaker, где wall_breaker := exists delta, 0 < delta /\\ forall t c, 0 < c -> delta < dvp_width t c: функция c/(1 + |t|) не отделена от нуля. Это свойство модельной функции; о методе доказательства и о гипотезе утверждения нет. Замкнута."
+   "note": "Место 7.6. wall_vs_breaker : the_wall -> ~ wall_breaker, где wall_breaker := exists delta, 0 < delta /\\ forall t c, 0 < c -> delta < dvp_width t c: функция c/(1 + |t|) не отделена от нуля. Это свойство модельной функции; о методе доказательства и о гипотезе утверждения нет. Замкнута. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Г, 7-Ж), ждёт слова автора."
   },
   {
    "line": 141,
@@ -206,7 +206,7 @@
    "claim": "синтезы `rh_phase1_complete`, `rh_phase2_complete`, шапки «1 axiom (classic)»); условная RH (`conditional_rh`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Единственное утверждение RH_Phase1_Synthesis.v на законе исключённого третьего. Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:257): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: Classical_Prop.classic."
+   "note": "Единственное утверждение RH_Phase1_Synthesis.v на законе исключённого третьего. Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: Classical_Prop.classic."
   },
   {
    "line": 143,
@@ -224,7 +224,7 @@
    "claim": "**сама Гипотеза Римана** — формализована точно как `rh_requires_gap_to_zero` (зазор${}\\to0$); стена (`the_wall`${}+{}$`wall_vs_breaker`) доказывает, что текущий метод её не закрывает.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.6. Определение гипотезу не выражает и опровергается ядром (запись о rh_requires_gap_to_zero). Открытой остаётся сама гипотеза — в классическом чтении."
+   "note": "Место 7.6. Определение (теперь model_gap_to_zero) гипотезу не выражает и опровергнуто ядром (model_gap_to_zero_false). Открытой остаётся сама гипотеза: форма RH_zeros_of при предикате «дзета обращается в нуль» — этот предикат горизонт. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Ж), ждёт слова автора."
   },
   {
    "line": 171,
@@ -251,7 +251,7 @@
    "claim": "(формула `RH_zeros` : Prop как объект языка существует, но её доказательства нет).",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.1. Доказательства нет и быть не может: ядром доказано отрицание формулы, ~ RH_zeros (пробный файл RefuteCheck.v, без допущений)."
+   "note": "Место 7.1. Доказательства нет и быть не может: ядром доказано отрицание формулы (strip_processes_on_line_false, RH_Forms.v, без допущений; прежнее имя формулы — RH_zeros). Объект языка, о котором можно так сказать, — форма RH_zeros_of при предикате «дзета обращается в нуль»; этот предикат — горизонт. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-И), ждёт слова автора."
   },
   {
    "line": 198,
@@ -260,7 +260,7 @@
    "claim": "формализовали постановку RH в трёх эквивалентных формах и доказали их эквивалентность без аксиом;",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.1. См. первую запись места 7.1: три определения опровержимы."
+   "note": "Место 7.1. См. первую запись места 7.1: записаны формы для всякого предиката нуля и доказана их эквивалентность; три прежних определения опровергнуты. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-К), ждёт слова автора."
   },
   {
    "line": 211,
@@ -269,7 +269,7 @@
    "claim": "`RH_zeros`, `RH_process`, `RH_fixed`; `RH_zeros_iff_process` (определительно), `RH_process_implies_fixed` и `RH_fixed_implies_process` (перемасштабирование на $2$, через `Qabs_Qmult`); итог — `RH_all_equivalent`. Следствия: `RH_deviation_bound`, `critical_strip_width` (без RH нули всё равно в полосе $|\\Re-\\tfrac12|<\\tfrac12$).",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.1. Ядром доказано отрицание: ~ RH_process (пробный файл, без допущений); причина — предикат нуля без условия на дзету."
+   "note": "Место 7.1. Имени RH_process в формализации больше нет: определение переименовано в strip_processes_re_to_half (решение автора 36-б). Ядром доказано отрицание: strip_processes_re_to_half_false (RH_Forms.v, без допущений); причина — предикат нуля без условия на дзету. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Л), ждёт слова автора."
   },
   {
    "line": 211,
@@ -287,7 +287,7 @@
    "claim": "`RH_zeros_iff_process` (определительно), `RH_process_implies_fixed` и `RH_fixed_implies_process` (перемасштабирование на $2$, через `Qabs_Qmult`); итог — `RH_all_equivalent`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение верно; связывает два опровержимых определения (место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:64): Lemma RH_zeros_iff_process : RH_zeros <-> RH_process. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение верно; связывает два опровергнутых определения (место 7.1): strip_processes_on_line <-> strip_processes_re_to_half. Формулировка сверена с файлом (zeta/RH_Statement.v:75): Lemma RH_zeros_iff_process : strip_processes_on_line <-> strip_processes_re_to_half. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 211,
@@ -296,7 +296,7 @@
    "claim": "`RH_zeros_iff_process` (определительно), `RH_process_implies_fixed` и `RH_fixed_implies_process` (перемасштабирование на $2$, через `Qabs_Qmult`); итог — `RH_all_equivalent`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение верно; связывает два опровержимых определения (место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:70): Lemma RH_process_implies_fixed : RH_process -> RH_fixed. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение верно; связывает два опровергнутых определения (место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:81): Lemma RH_process_implies_fixed : strip_processes_re_to_half -> strip_processes_re_self_reflect. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 211,
@@ -305,7 +305,7 @@
    "claim": "`RH_zeros_iff_process` (определительно), `RH_process_implies_fixed` и `RH_fixed_implies_process` (перемасштабирование на $2$, через `Qabs_Qmult`); итог — `RH_all_equivalent`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение верно; связывает два опровержимых определения (место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:91): Lemma RH_fixed_implies_process : RH_fixed -> RH_process. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение верно; связывает два опровергнутых определения (место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:102): Lemma RH_fixed_implies_process : strip_processes_re_self_reflect -> strip_processes_re_to_half. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 211,
@@ -323,7 +323,7 @@
    "claim": "Следствия: `RH_deviation_bound`, `critical_strip_width` (без RH нули всё равно в полосе $|\\Re-\\tfrac12|<\\tfrac12$).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Следствие из опровержимой посылки RH_zeros (место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:143): Lemma RH_deviation_bound : RH_zeros -> forall rho, is_nontrivial_zero rho -> forall delta : Q, 0 < delta -> exists N, forall n, (N <= n)%nat -> tc_re (rho n) > (1#2) - delta /\\ tc_re (rho n) < (1#2) + delta. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Следствие из опровергнутой посылки strip_processes_on_line (прежде RH_zeros; место 7.1). Формулировка сверена с файлом (zeta/RH_Statement.v:154): Lemma RH_deviation_bound : strip_processes_on_line -> forall rho, is_nontrivial_zero rho -> forall delta : Q, 0 < delta -> exists N, forall n, (N <= n)%nat -> tc_re (rho n) > (1#2) - delta /\\ tc_re (rho n) < (1#2) + delta. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 211,
@@ -332,7 +332,7 @@
    "claim": "Следствия: `RH_deviation_bound`, `critical_strip_width` (без RH нули всё равно в полосе $|\\Re-\\tfrac12|<\\tfrac12$).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:157): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:168): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 212,
@@ -449,7 +449,7 @@
    "claim": "Определён и `the_honest_gap` — ровно то, что утверждает RH и что *не* доказывается.",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 7.6. the_honest_gap := forall sigma, 0 < sigma -> sigma < 1 -> sigma == 1#2 — «всякое рациональное число между 0 и 1 равно 1/2»; опровергается ядром без допущений (honest_gap_false, пробный файл RefuteCheck.v). Нулей и дзеты в определении нет."
+   "note": "Место 7.6. Имени the_honest_gap в формализации больше нет: определение переименовано в strip_rational_is_half := forall sigma, 0 < sigma -> sigma < 1 -> sigma == 1#2 (решение автора 36-б) — «всякое рациональное число между 0 и 1 равно 1/2»; опровергнуто ядром без допущений: strip_rational_is_half_false (src/zeta/RH_ModelStatementsRefuted.v). Нулей и дзеты в определении нет. Страница говорит прежними словами; правка подготовлена (правки-часть-XIII/шаг-01-главы-XIII7-XIII4-XIII5.txt, правка 7-Н), ждёт слова автора."
   },
   {
    "line": 215,
@@ -485,7 +485,7 @@
    "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:280): Theorem rh_grand_summary : (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall K, 0 < zeta_partial 2 K) /\\ (forall x, 0 <= mertens_f x) /\\ (forall n zeros, exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den) /\\ (forall n zeros, Forall (fun bg => fst bg == (1#2)) zeros -> 0 <= li_process n zeros) /\\ (forall zeros, psd_diagonal zeros <-> (forall n, (1 <= n)%nat -> 0 <= li_process n  По компилятору: Classical_Prop.classic."
+   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:281): Theorem rh_grand_summary : (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall K, 0 < zeta_partial 2 K) /\\ (forall x, 0 <= mertens_f x) /\\ (forall n zeros, exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den) /\\ (forall n zeros, Forall (fun bg => fst bg == (1#2)) zeros -> 0 <= li_process n zeros) /\\ (forall zeros, psd_diagonal zeros <-> (forall n, (1 <= n)%nat -> 0 <= li_process n  По компилятору: Classical_Prop.classic."
   },
   {
    "line": 215,
@@ -494,7 +494,7 @@
    "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:264): Theorem tos_rh_verified : tos_rh_elements /\\ tos_rh_roles /\\ tos_rh_rules. По компилятору: Classical_Prop.classic."
+   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:265): Theorem tos_rh_verified : tos_rh_elements /\\ tos_rh_roles /\\ tos_rh_rules. По компилятору: Classical_Prop.classic."
   }
  ]
 }
