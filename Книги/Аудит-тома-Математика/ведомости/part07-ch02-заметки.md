@@ -524,3 +524,9 @@ Theorem nwalsh_bessel : forall a (f : nat -> Q) (K : nat), (K <= pow2 (a + a))%n
   (`nwalsh_orthonormal`), при нечётном — рациональной нормировки нет.
 - `stdlib/CliffordField.v` (`mH_invol`, $ℚ[\sqrt2]$) и `process/ProcessHadamardGate.v` говорят об одном вентиле
   и между собой не связаны.
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 10; записей снято (фраза убрана или заменена правкой): 0.
+
