@@ -27,6 +27,11 @@
 // Environment: ROCQ_BIN — the folder with coqc (default: the Rocq Platform 9.0 of this machine);
 // TOS_BUILD — the folder of the built corpus whose src/ holds QuantizationTrial.vo (default:
 // C:/Users/abary/tos-audit-build); ROCQLIB — if unset, ROCQ_BIN/../lib/coq.
+//
+// --emit <file> (step C5):  node check-quantization.cjs <task.json> --emit <task.txt>
+// writes the same task in the plain text form read by tools/tosz/qcheck (the same checkers,
+// extracted to OCaml and run as a separate program) and stops; coqc is not run.  The task file is
+// named first.  Without --emit the script works as before.
 
 const fs = require('fs');
 const os = require('os');
@@ -41,6 +46,10 @@ function fail(msg) { console.error('ошибка: ' + msg); process.exit(2); }
 const args = process.argv.slice(2);
 const keep = args.includes('--keep');
 const taskPath = args.find((a) => !a.startsWith('--'));
+const emitAt = args.indexOf('--emit');
+const emitPath = emitAt >= 0 ? args[emitAt + 1] : undefined;
+if (emitAt >= 0 && (emitPath === undefined || emitPath.startsWith('--'))) fail('после --emit укажите файл: node check-quantization.cjs <задача.json> --emit <задача.txt>');
+if (emitAt >= 0 && taskPath === emitPath) fail('файл задачи ставится первым: node check-quantization.cjs <задача.json> --emit <задача.txt>');
 if (!taskPath) fail('укажите файл задачи: node check-quantization.cjs <задача.json> [--keep]');
 let task;
 try { task = JSON.parse(fs.readFileSync(taskPath, 'utf8')); } catch (e) { fail('не читается ' + taskPath + ': ' + e.message); }
@@ -95,6 +104,32 @@ const labels = task.labels === undefined ? null : task.labels.map((y, i) => {
 });
 if (labels && labels.length !== points.length) fail('"labels": меток ' + labels.length + ', точек ' + points.length);
 const dim = points.length > 0 ? points[0].length : net[0][0].w.length;
+
+// ---------------------------------------------------------------------------------------------
+// --emit: the task as plain text for tools/tosz/qcheck (the numbers exactly as above, "p/q")
+// ---------------------------------------------------------------------------------------------
+if (emitAt >= 0) {
+  const t = (r) => (r.q === 1n ? String(r.p) : r.p + '/' + r.q);
+  const row = (key, xs) => [key, String(xs.length)].concat(xs).join(' ');
+  const E = ['qcheck-task 1', 'task ' + taskPath, 'dim ' + dim, 'classes ' + classes, 'layers ' + net.length];
+  for (const L of net) {
+    E.push('layer ' + L.length);
+    for (const nr of L) E.push(row('neuron', nr.w.map(t)) + ' ' + t(nr.b));
+  }
+  E.push(row('steps', steps.map(t)));
+  E.push('R ' + t(R));
+  E.push('points ' + points.length);
+  for (const x of points) E.push(row('point', x.map(t)));
+  if (boxes) {
+    E.push('boxes ' + boxes.length);
+    for (const b of boxes) E.push(['box', String(b.length)].concat(b.map((iv) => t(iv[0]) + ' ' + t(iv[1]))).join(' '));
+  } else E.push('boxes none');
+  E.push(labels ? row('labels', labels.map(String)) : 'labels none');
+  E.push('end');
+  fs.writeFileSync(emitPath, E.join('\n') + '\n');
+  console.log('задача для qcheck записана: ' + emitPath + ' (coqc не запускался)');
+  process.exit(0);
+}
 
 // ---------------------------------------------------------------------------------------------
 // The Rocq file

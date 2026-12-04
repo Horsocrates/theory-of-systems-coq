@@ -2202,3 +2202,4 @@ src/stdlib/compression/QuantizationTrialData.v
 src/stdlib/compression/QuantizationTrialResults.v
 src/stdlib/compression/IrisTrialData.v
 src/stdlib/compression/IrisTrialResults.v
+src/stdlib/compression/FileContainer.v
