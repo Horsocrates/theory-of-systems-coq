@@ -377,14 +377,14 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 ## #1921 - `src/settheory/DicksonGeneral.v` - score 3 (new-framing)
 
-**Constructive general d-dimensional Dickson lemma and Gordan monomial WQO (0 axioms)**
+**Constructive general d-dimensional Dickson lemma, including its monomial form (0 axioms)**
 
-- **Topic.** Inductive Good histories and constructive Bar accessibility trees, finite height-bucket induction (bar_capped_prod), ascending-ceiling spine induction closing Bar(Good) under product with Nat.le, general d-dimensional Dickson lemma for all d : nat, list formulation, and Gordan monomial divisibility theorem.
+- **Topic.** Inductive Good histories and constructive Bar accessibility trees, finite height-bucket induction (bar_capped_prod), ascending-ceiling spine induction closing Bar(Good) under product with Nat.le, general d-dimensional Dickson lemma for all d : nat, list formulation, and Dickson lemma in monomial form.
 - **Role.** Upgrades HigmanLemma.dickson_pair from dimension 2 to ALL dimensions d : nat in Part X.6 (0 axioms), and provides the monomial WQO foundation for multivariate algebra in Part XI.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List Lia PeanoNat; ToS: settheory.HigmanLemma
 - **E/R/R.** _Elements:_ обратные конечные префиксы истории xs : list A, кортежи ntuple d и списки показателей мономов. _Roles:_ Bar (Good R) [] как конечный конструктивный сертификат неизбежности хорошей пары; SpineOrdered как растущий потолок высот. _Rules:_ разбиение высот < S M на верхнюю корзину = M и < M; сброс ограниченного бара при каждом новом рекорде высоты n >= M. _P4:_ бесконечное «минимально-плохое» рассуждение от противного полностью заменено конечным индуктивным деревом останова Bar.
-- **Classical counterpart.** Dickson lemma (1913) and Gordan lemma (1873) for monomial ideals. Classical proofs use non-constructive infinite Ramsey theorem or Nash-Williams minimal bad sequences (Dependent Choice + Excluded Middle); HERE proved 100% constructively via inductive Bar trees for 0 axioms.
+- **Classical counterpart.** Dickson lemma (1913), including its monomial form (no infinite antichain of monomials under divisibility). Classical proofs use non-constructive infinite Ramsey theorem or Nash-Williams minimal bad sequences (Dependent Choice + Excluded Middle); HERE proved 100% constructively via inductive Bar trees for 0 axioms.
 - **Tags.** wqo, dickson, gordan, bar-induction, no-AC, P4, 0-axioms
 - **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
 
@@ -421,15 +421,15 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | `list_to_ntuple_le_iff` | Lemma | Lemma list_to_ntuple_le_iff |
 | `dickson_list_d` | Theorem | координатная формулировка леммы Диксона для последовательностей списков длины d |
 | `monomial_divides` | Definition | Definition monomial_divides |
-| `dickson_no_infinite_monomial_antichain` | Corollary | ★ мономиальная теорема Гордана: нет бесконечной последовательности попарно неделимых одночленов от d переменных |
+| `dickson_no_infinite_monomial_antichain` | Corollary | ★ лемма Диксона в мономиальной форме: нет бесконечной последовательности попарно неделимых одночленов от d переменных |
 
 **Key lemmas (deep):**
 
 - **`bar_good_prod_nat`** - Сердце конструктивного доказательства без теоремы Рамсея: внешняя структурная индукция по Bar (Good R) копит монотонно неубывающий по второй координате хребет SpineOrdered, а внутренняя индукция по ограниченному бару перехватывает все падения ниже потолка M. _(bar-induction, wqo-product, constructive, 0-axioms)_
 - **`dickson_general_d`** - Итерацией bar_good_prod_nat от базы unit даёт is_wqo (ntuple_le d) сразу для всех d : nat за 0 аксиом, закрывая разрыв между парами в HigmanLemma.v и многомерным случаем. _(dickson, wqo, all-dimensions, flagship)_
 
-**Uniqueness - score 3 (new-framing).** Полная d-мерная лемма Диксона и мономиальная делимость Гордана за 0 аксиом через компактную двухуровневую индукцию по ограниченным барам и растущему потолку без леммы Рамсея и без аксиомы выбора.
-> _Caveat:_ Конструктивные bar-доказательства леммы Диксона известны в литературе по теории типов (Fridlender, Coquand); вклад — короткая самодостаточная формализация в связке с HigmanLemma.v корпуса ToS. [Сверка с литературой 04.12.2026, список 27: Л3 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).] [04.12.2026, пятая очередь: по слову автора оценка снижена с 4 до 3 — по сверке (Л3, исход А) то же утверждение в той же bar-форме уже записано в Coq (coq-community/buchberger, Dickson.v); следствие gordan_no_infinite_monomial_antichain переименовано в dickson_no_infinite_monomial_antichain: это лемма Диксона в мономиальной форме, леммой Гордана называют иное утверждение.]
+**Uniqueness - score 3 (new-framing).** Полная d-мерная лемма Диксона, в том числе в мономиальной форме, за 0 аксиом через компактную двухуровневую индукцию по ограниченным барам и растущему потолку без леммы Рамсея и без аксиомы выбора.
+> _Caveat:_ Конструктивные bar-доказательства леммы Диксона известны в литературе по теории типов (Fridlender, Coquand); вклад — короткая самодостаточная формализация в связке с HigmanLemma.v корпуса ToS. [Сверка с литературой 04.12.2026, список 27: Л3 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).] [04.12.2026, пятая очередь: по слову автора оценка снижена с 4 до 3 — по сверке (Л3, исход А) то же утверждение в той же bar-форме уже записано в Coq (coq-community/buchberger, Dickson.v); следствие gordan_no_infinite_monomial_antichain переименовано в dickson_no_infinite_monomial_antichain: это лемма Диксона в мономиальной форме, леммой Гордана называют иное утверждение.] [04.12.2026, шестая очередь: по слову автора в заголовке, теме, роли и утверждении карточки слова о Гордане заменены словами «лемма Диксона в мономиальной форме».]
 
 ---
 

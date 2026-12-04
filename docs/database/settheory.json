@@ -402,9 +402,9 @@
     "num": 1921,
     "path": "src/settheory/DicksonGeneral.v",
     "cluster": "settheory",
-    "classical_counterpart": "Dickson lemma (1913) and Gordan lemma (1873) for monomial ideals. Classical proofs use non-constructive infinite Ramsey theorem or Nash-Williams minimal bad sequences (Dependent Choice + Excluded Middle); HERE proved 100% constructively via inductive Bar trees for 0 axioms.",
-    "title": "Constructive general d-dimensional Dickson lemma and Gordan monomial WQO (0 axioms)",
-    "topic": "Inductive Good histories and constructive Bar accessibility trees, finite height-bucket induction (bar_capped_prod), ascending-ceiling spine induction closing Bar(Good) under product with Nat.le, general d-dimensional Dickson lemma for all d : nat, list formulation, and Gordan monomial divisibility theorem.",
+    "classical_counterpart": "Dickson lemma (1913), including its monomial form (no infinite antichain of monomials under divisibility). Classical proofs use non-constructive infinite Ramsey theorem or Nash-Williams minimal bad sequences (Dependent Choice + Excluded Middle); HERE proved 100% constructively via inductive Bar trees for 0 axioms.",
+    "title": "Constructive general d-dimensional Dickson lemma, including its monomial form (0 axioms)",
+    "topic": "Inductive Good histories and constructive Bar accessibility trees, finite height-bucket induction (bar_capped_prod), ascending-ceiling spine induction closing Bar(Good) under product with Nat.le, general d-dimensional Dickson lemma for all d : nat, list formulation, and Dickson lemma in monomial form.",
     "role": "Upgrades HigmanLemma.dickson_pair from dimension 2 to ALL dimensions d : nat in Part X.6 (0 axioms), and provides the monomial WQO foundation for multivariate algebra in Part XI.",
     "qed": 17,
     "admitted": 0,
@@ -568,7 +568,7 @@
       {
         "name": "dickson_no_infinite_monomial_antichain",
         "kind": "Corollary",
-        "role": "★ мономиальная теорема Гордана: нет бесконечной последовательности попарно неделимых одночленов от d переменных"
+        "role": "★ лемма Диксона в мономиальной форме: нет бесконечной последовательности попарно неделимых одночленов от d переменных"
       }
     ],
     "key_lemmas": [
@@ -596,8 +596,8 @@
     "uniqueness": {
       "score": 3,
       "level": "new-framing",
-      "claim": "Полная d-мерная лемма Диксона и мономиальная делимость Гордана за 0 аксиом через компактную двухуровневую индукцию по ограниченным барам и растущему потолку без леммы Рамсея и без аксиомы выбора.",
-      "caveat": "Конструктивные bar-доказательства леммы Диксона известны в литературе по теории типов (Fridlender, Coquand); вклад — короткая самодостаточная формализация в связке с HigmanLemma.v корпуса ToS. [Сверка с литературой 04.12.2026, список 27: Л3 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).] [04.12.2026, пятая очередь: по слову автора оценка снижена с 4 до 3 — по сверке (Л3, исход А) то же утверждение в той же bar-форме уже записано в Coq (coq-community/buchberger, Dickson.v); следствие gordan_no_infinite_monomial_antichain переименовано в dickson_no_infinite_monomial_antichain: это лемма Диксона в мономиальной форме, леммой Гордана называют иное утверждение.]"
+      "claim": "Полная d-мерная лемма Диксона, в том числе в мономиальной форме, за 0 аксиом через компактную двухуровневую индукцию по ограниченным барам и растущему потолку без леммы Рамсея и без аксиомы выбора.",
+      "caveat": "Конструктивные bar-доказательства леммы Диксона известны в литературе по теории типов (Fridlender, Coquand); вклад — короткая самодостаточная формализация в связке с HigmanLemma.v корпуса ToS. [Сверка с литературой 04.12.2026, список 27: Л3 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).] [04.12.2026, пятая очередь: по слову автора оценка снижена с 4 до 3 — по сверке (Л3, исход А) то же утверждение в той же bar-форме уже записано в Coq (coq-community/buchberger, Dickson.v); следствие gordan_no_infinite_monomial_antichain переименовано в dickson_no_infinite_monomial_antichain: это лемма Диксона в мономиальной форме, леммой Гордана называют иное утверждение.] [04.12.2026, шестая очередь: по слову автора в заголовке, теме, роли и утверждении карточки слова о Гордане заменены словами «лемма Диксона в мономиальной форме».]"
     },
     "tags": [
       "wqo",
