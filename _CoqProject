@@ -2200,3 +2200,5 @@ src/stdlib/compression/AnswerPreservation.v
 src/stdlib/compression/QuantizationTrial.v
 src/stdlib/compression/QuantizationTrialData.v
 src/stdlib/compression/QuantizationTrialResults.v
+src/stdlib/compression/IrisTrialData.v
+src/stdlib/compression/IrisTrialResults.v
