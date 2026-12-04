@@ -976,3 +976,15 @@ Theorem russell_contradiction_without_P1 : forall (member : nat -> nat -> Prop) 
 - `CB_omega_stable` (`CantorBendixsonFull.v:112`) и `P1_blocks_russell` (`P4ProhibitsImpredicative.v:56`) возвращают
   собственную посылку.
 - В `BorelDeterminacy.v` объявлена своя `Axiom classic` (:21) — отдельное объявление того же высказывания.
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 16; записей снято (фраза убрана или заменена правкой): 1.
+- СНЯТА 180 [—]: 16 Qed, 0 аксиом.
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 1; записей снято (фраза убрана или заменена правкой): 0.
+

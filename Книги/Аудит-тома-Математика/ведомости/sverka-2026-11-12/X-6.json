@@ -34,10 +34,10 @@
   {
    "theorem": "higman_synthesis",
    "file": "src/settheory/HigmanLemma.v",
-   "claim": "Хигман (однобуквенный алфавит) и лемма Диксона",
+   "claim": "Хигман (однобуквенный алфавит)",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "закрыто 13.11 (Часть X, шаги 7 и 8): лемма Диксона для пар доказана конструктивно, higman_synthesis — Closed under the global context; на странице «Хигман» перенесён в ярус «0 аксиом». Детерминированность: деревья игры — 0 аксиом (finite_game_strategically_determined), weak_determinacy — classic, zermelo_determinacy — classic + L4_witness; каждая стоит в своём ярусе таблицы.",
+   "note": "закрыто 13.11 (Часть X, шаги 7 и 8): лемма Диксона для пар доказана конструктивно, higman_synthesis — Closed under the global context; на странице «Хигман» перенесён в ярус «0 аксиом». Детерминированность: деревья игры — 0 аксиом (finite_game_strategically_determined), weak_determinacy — classic, zermelo_determinacy — classic + L4_witness; каждая стоит в своём ярусе таблицы. [04.12.2026: фраза страницы расширена правкой Carbon («и общая d-мерная лемма Диксона», `dickson_general_d`); цитата сокращена до уцелевшей части.]",
    "line": 62
   }
  ]

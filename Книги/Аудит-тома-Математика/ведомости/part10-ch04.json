@@ -362,10 +362,10 @@
    "line": 142,
    "theorem": "P4_eliminates_AC",
    "file": "src/foundation/P4_Eliminates_AC.v",
-   "claim": "**Честные границы.** `P4_eliminates_AC` доказана для семейств *конечных списков* (конечных множеств) / как правило-на-запрос — это *не* полная ZFC-AC, которую P4 как раз запрещает.",
+   "claim": "**Честные границы.** `P4_eliminates_AC` доказана для семейств *конечных",
    "page_price": "",
    "verdict": "ok",
-   "note": "P4_eliminates_AC (:201): семейство nat -> list nat непустых списков натуральных чисел; доказательство — exact AC_is_L5. Граница названа честно. Слова о полной ZFC-AC теоремой не закреплены: формализован нат-индексированный случай (глава говорит это на стр. 60–61), и в нём несовместимо чтение графика при мосте."
+   "note": "P4_eliminates_AC (:201): семейство nat -> list nat непустых списков натуральных чисел; доказательство — exact AC_is_L5. Граница названа честно. Слова о полной ZFC-AC теоремой не закреплены: формализован нат-индексированный случай (глава говорит это на стр. 60–61), и в нём несовместимо чтение графика при мосте. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 144,
@@ -465,10 +465,10 @@
    "line": 176,
    "theorem": "P4_eliminates_AC_finite",
    "file": "src/foundation/P4_Eliminates_AC.v",
-   "claim": "`P4_eliminates_AC_finite` (явная версия для конечного фронта $\\{0,\\dots,N-1\\}$). Всё **0 аксиом**.",
+   "claim": "[^1]: `P4_Eliminates_AC.v`: `L5_choose` (голова списка), `finite_choice` (голова непустого списка в нём лежит), `AC_is_L5` (для семейства непустых списков функция выбора — голова), `P4_eliminates_AC_finite` (явная версия для конечного фронта $\\{0,\\dots,N-1\\}$). Над счётным носителем $\\mathbb{N}$ та же схема L5 продолжена в кластере `cs/` (`CountableSelectionFree.v`,",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка (:217) совпадает; L5_choose, finite_choice, AC_is_L5, P4_eliminates_AC_finite — Closed under the global context. В файле 15 Qed, Axiom и Parameter нет."
+   "note": "Формулировка (:217) совпадает; L5_choose, finite_choice, AC_is_L5, P4_eliminates_AC_finite — Closed under the global context. В файле 15 Qed, Axiom и Parameter нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 177,
@@ -562,30 +562,21 @@
   },
   {
    "line": 182,
-   "theorem": null,
-   "file": "src/ToS_Axioms.v",
-   "claim": "`ToS_Axioms.v`, шапка прямо это проговаривает: «This is NOT the Axiom of Choice»",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Слова стоят в строке 72 — в комментарии раздела L4 перед объявлением аксиомы (шапка файла — строки 1–29); там же, :100: «L4_witness and AC are objects of different ontological category»."
-  },
-  {
-   "line": 182,
    "theorem": "L4_witness",
    "file": "src/ToS_Axioms.v",
-   "claim": "`L4_witness` — `(exists x, P x) -> {x | P x}`, не ZFC-AC и не зависимый выбор.",
+   "claim": "[^7]: `ToS_Axioms.v`: `L4_witness` имеет тип `(exists x, P x) -> {x | P x}` (конструктивное неопределённое описание). В зависимой теории типов поточечное применение этой записи без условия единственности даёт выбор функции по семейству (`l4_statement_gives_functional_choice` в `ChoicePriceMap.v`) и переход «сюръекция → вложение» (`surjects_injects_back`, Глава 10.3), тогда как",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка совпадает (:105); «не зависимый выбор» — слова комментария :83–84, верные о записи. По силе зависимый выбор из L4_witness выводится (пробный файл CheckDC.v: dependent_choice_from_L4_axiom, допущения — L4_witness); в формализации такой теоремы нет."
+   "note": "Формулировка совпадает (:105); «не зависимый выбор» — слова комментария :83–84, верные о записи. По силе зависимый выбор из L4_witness выводится (пробный файл CheckDC.v: dependent_choice_from_L4_axiom, допущения — L4_witness); в формализации такой теоремы нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 182,
    "theorem": "l4_statement_gives_functional_choice",
    "file": "src/settheory/ChoicePriceMap.v",
-   "claim": "По силе: из неё выводятся выбор функции по семейству (`l4_statement_gives_functional_choice`) и переход «сюръекция → вложение» (`surjects_injects_back`, Глава 10.3); различие — в категории: правило против завершённого объекта.",
+   "claim": "x, P x) -> {x | P x}` (конструктивное неопределённое описание). В зависимой теории типов поточечное применение этой записи без условия единственности даёт выбор функции по семейству (`l4_statement_gives_functional_choice` в `ChoicePriceMap.v`) и переход «сюръекция → вложение» (`surjects_injects_back`, Глава 10.3), тогда как доказательствам Главы 10.3 хватает",
    "page_price": "",
    "verdict": "ok",
-   "note": "(:164) L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i); Closed (формулировка L4 — посылкой). Доказана одна сторона: L4 не слабее функционального выбора по произвольному семейству."
+   "note": "(:164) L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i); Closed (формулировка L4 — посылкой). Доказана одна сторона: L4 не слабее функционального выбора по произвольному семейству. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 183,
@@ -684,6 +675,42 @@
    "theorem": "P4_preserves_three",
    "file": "src/foundation/P4ProhibitionSynthesis.v",
    "claim": "`P4ProhibitionSynthesis.v` собирает оба уровня в сводках `P4_prohibits_three`, `P4_preserves_three`, `P4_is_prohibition`;"
+  },
+  {
+   "line": 143,
+   "theorem": "nat_least",
+   "file": "src/cs/CountableSelectionFree.v",
+   "claim": "списков* (конечных множеств) / как правило-на-запрос (а для счётных разрешимых семейств и счётного зависимого выбора на $\\mathbb{N}$ — через минимальный селектор `nat_least` в `cs/SelectionWithoutChoiceSynthesis.v`, тоже 0 аксиом) — это *не* полная ZFC-AC",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableSelectionFree.v:49: Lemma nat_least : forall (P : nat -> bool), (exists n, P n = true) -> {n : nat | P n = true /\\ forall m, m < n -> P m = false}."
+  },
+  {
+   "line": 176,
+   "theorem": "dc_chain_step",
+   "file": "src/cs/CountableDependentChoiceFree.v",
+   "claim": "[^1]: `P4_Eliminates_AC.v`: `L5_choose` (голова списка), `finite_choice` (голова непустого списка в нём лежит), `AC_is_L5` (для семейства непустых списков функция выбора — голова), `P4_eliminates_AC_finite` (явная версия для конечного фронта $\\{0,\\dots,N-1\\}$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableDependentChoiceFree.v:72: Theorem dc_chain_step : forall R Htot x0 n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true."
+  },
+  {
+   "line": 176,
+   "theorem": "dc_chain_unique",
+   "file": "src/cs/CountableDependentChoiceFree.v",
+   "claim": "[^1]: `P4_Eliminates_AC.v`: `L5_choose` (голова списка), `finite_choice` (голова непустого списка в нём лежит), `AC_is_L5` (для семейства непустых списков функция выбора — голова), `P4_eliminates_AC_finite` (явная версия для конечного фронта $\\{0,\\dots,N-1\\}$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableDependentChoiceFree.v:77: Lemma dc_chain_unique : forall R Htot x0 (f : nat -> nat), f O = x0 -> (forall n, f (S n) = next R Htot (f n)) -> forall n, f n = dc_chain R Htot x0 n."
+  },
+  {
+   "line": 176,
+   "theorem": "dec_family_choice_canonical",
+   "file": "src/cs/CountableSelectionFree.v",
+   "claim": "[^1]: `P4_Eliminates_AC.v`: `L5_choose` (голова списка), `finite_choice` (голова непустого списка в нём лежит), `AC_is_L5` (для семейства непустых списков функция выбора — голова), `P4_eliminates_AC_finite` (явная версия для конечного фронта $\\{0,\\dots,N-1\\}$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableSelectionFree.v:89: Lemma dec_family_choice_canonical : forall Q Hne (g : nat -> nat) i, Q i (g i) = true -> dec_family_choice Q Hne i <= g i."
   }
  ]
 }
