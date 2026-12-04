@@ -1589,6 +1589,15 @@
    "theorem": "rule_refers_other_rule_ill_formed",
    "file": "src/foundation/ERRStratification.v",
    "claim": "Сам критерий `is_well_formed` слабее и точной границы не даёт: он принимает взаимную ссылку двух компонентов и отклоняет таблицу без самореференции, в которой правило ссылается на другое правило (`two_cycle_well_formed`, `rule_refers_other_rule_ill_formed`)."
+  },
+  {
+   "line": 2235,
+   "theorem": "err_subobject_classifier",
+   "file": "src/foundation/ERRSubobjectClassifier.v",
+   "claim": "[^26]: Категорное и межуровневое развитие E/R/R в кластере `src/foundation/ERR*.v` (обзорная сборка — `ERRGrandTour.v`, 0 аксиом) включает оператор подъёма `fs_lift` («продукты уровня $L$ становятся элементами уровня $L+1$», `ERRActualization.v`), формализацию",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/ERRSubobjectClassifier.v:153: Theorem err_subobject_classifier : (forall (X : FunctionalSystem L2) (P : get_Elements X -> Prop) (Pdec : forall x, {P x} + {~ P x}) (Psat : roles_saturated X P), forall x, P x <-> err_map (char X P Pdec Psat) x = true) * (forall (X : FunctionalSystem L2) (P :"
   }
  ]
 }

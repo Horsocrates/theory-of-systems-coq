@@ -106,12 +106,12 @@
    "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет."
   },
   {
-   "line": 126,
+   "line": 104,
    "theorem": "classic",
-   "claim": "(Технически $L3$ в текущем репозитории зарегистрирован не в одном месте — см. § 6.2; это предмет синхронизации, не расширения аксиоматики.)*",
+   "claim": "Этот слой обсуждается подробно в § 6.2 (`classic`) и § 6.3",
    "page_price": "",
    "verdict": "ok",
-   "note": "Верно: три константы с одним утверждением — `Classical_Prop.classic` (стандартная библиотека), `Distinction.classic` (Distinction.v:36), `BorelDeterminacy.classic` (BorelDeterminacy.v:21). С 13.11.2026 объявление одно — `Classical_Prop.classic` стандартной библиотеки (местное объявление в Distinction.v снято; файл подключает библиотечное).",
+   "note": "Верно: три константы с одним утверждением — `Classical_Prop.classic` (стандартная библиотека), `Distinction.classic` (Distinction.v:36), `BorelDeterminacy.classic` (BorelDeterminacy.v:21). С 13.11.2026 объявление одно — `Classical_Prop.classic` стандартной библиотеки (местное объявление в Distinction.v снято; файл подключает библиотечное). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "external": true
   },
   {
@@ -619,13 +619,13 @@
    "note": "`l5_res_rule : forall (T : Type) (HO : DecTotalOrder T) (l : list T), l <> [] -> exists v, l5_resolve_gen l = Some v` (FormationRules.v:177); доказательство — ссылка на `l5_resolve_gen_some` (L5Resolution.v:160). Closed under the global context. Заключение верно по определению `l5_resolve_gen` для всякого непустого списка: свойства порядка в доказательстве не участвуют (пробный файл: `some_without_order`)."
   },
   {
-   "line": 1402,
+   "line": 1403,
    "theorem": "L5_choose",
    "file": "src/foundation/P4_Eliminates_AC.v",
-   "claim": "выбор первого элемента — функция `L5_choose` в файле `src/foundation/P4_Eliminates_AC.v`.",
+   "claim": "`L5_choose` в файлах `src/foundation/P4_Eliminates_AC.v` и",
    "page_price": "",
    "verdict": "ok",
-   "note": "`L5_choose (l : list nat) (default : nat) := match l with nil => default | x :: _ => x end` (P4_Eliminates_AC.v:25): голова списка; для пустого списка — `default`. Определение с тем же именем и телом — P4ProhibitsAC.v:141. `L5_choose_in_nonempty` (:39): для непустого списка результат лежит в списке. Closed under the global context."
+   "note": "`L5_choose (l : list nat) (default : nat) := match l with nil => default | x :: _ => x end` (P4_Eliminates_AC.v:25): голова списка; для пустого списка — `default`. Определение с тем же именем и телом — P4ProhibitsAC.v:141. `L5_choose_in_nonempty` (:39): для непустого списка результат лежит в списке. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 1404,
@@ -943,10 +943,10 @@
    "line": 1935,
    "theorem": "AC_is_L5",
    "file": "src/foundation/P4_Eliminates_AC.v",
-   "claim": "Формализация механизма — функция `L5_choose` в файле `src/foundation/P4ProhibitsAC.v` и теорема `AC_is_L5` в файле `src/foundation/P4_Eliminates_AC.v`.",
+   "claim": "[^6]: Формализация механизма — функция `L5_choose` (определённая в файлах `src/foundation/P4_Eliminates_AC.v` и `src/foundation/P4ProhibitsAC.v`) и теорема `AC_is_L5` в файле `src/foundation/P4_Eliminates_AC.v`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "`L5_choose` объявлена в обоих файлах одинаково (P4ProhibitsAC.v:141, P4_Eliminates_AC.v:25). `Lemma AC_is_L5 : forall family : nat -> list nat, (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i)` (:139), без допущений. Индекс пробегает всё nat — см. запись стр. 1012."
+   "note": "`L5_choose` объявлена в обоих файлах одинаково (P4ProhibitsAC.v:141, P4_Eliminates_AC.v:25). `Lemma AC_is_L5 : forall family : nat -> list nat, (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i)` (:139), без допущений. Индекс пробегает всё nat — см. запись стр. 1012. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 1936,
@@ -1227,6 +1227,51 @@
    "theorem": "gen_process_stage_extends",
    "file": "src/foundation/StatusMechanism.v",
    "claim": "Процессная природа бесконечности представлена в репозитории теоремами: всякая стадия процесса общего вида продолжается следующей, и никакой конечный список не вмещает всех его стадий (`gen_process_stage_extends`, `gen_process_never_completed`, файл `src/foundation/StatusMechanism.v`)."
+  },
+  {
+   "line": 1060,
+   "theorem": "only_powerset_is_role_limit",
+   "file": "src/foundation/ZFCAxiomLedger.v",
+   "claim": "тотальности. (Сводный реестр всех девяти аксиом $\\mathrm{ZFC}$ по отношению к законам ToS оформлен без аксиом в файле `src/foundation/ZFCAxiomLedger.v`, 9 Qed: восемь аксиом тривиальны в типах либо заменены $P1$, $P4$ и $L5$, и ровно одна аксиома — бесконечный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/ZFCAxiomLedger.v:132: Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset."
+  },
+  {
+   "line": 1402,
+   "theorem": "l5_resolve_gen_deterministic",
+   "file": "src/L5Resolution.v",
+   "claim": "`src/FormationRules.v`[^13] (а также инвариантность разрешения `l5_resolve_gen` относительно перестановок и повторов списка над произвольным разрешимым линейным порядком `DecTotalOrder` — `l5_resolve_gen_deterministic` в `src/L5Resolution.v`, 18 Qed, 0 аксиом)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. L5Resolution.v:208: Theorem l5_resolve_gen_deterministic : forall (l1 l2 : list A) (a b : A), l5_resolve_gen l1 = Some a -> l5_resolve_gen l2 = Some b -> (forall x, In x l1 <-> In x l2) -> a = b."
+  },
+  {
+   "line": 1863,
+   "theorem": "eternalism_refuted",
+   "file": "src/foundation/TotalityNow.v",
+   "claim": "с актом (формально три режима — актуальное `actual_on`, потенциальное `potential_on` и отсутствие различия — и запрет четвёртого, «полуопределённого» состояния `no_partial_distinction` стоят в файле `src/foundation/DistinctionCoDefinition.v`; что разрешённое н",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/TotalityNow.v:161: Theorem eternalism_refuted : ~ eternalism."
+  },
+  {
+   "line": 1863,
+   "theorem": "no_partial_distinction",
+   "file": "src/foundation/DistinctionCoDefinition.v",
+   "claim": "с актом (формально три режима — актуальное `actual_on`, потенциальное `potential_on` и отсутствие различия — и запрет четвёртого, «полуопределённого» состояния `no_partial_distinction` стоят в файле `src/foundation/DistinctionCoDefinition.v`; что разрешённое н",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/DistinctionCoDefinition.v:467: Theorem no_partial_distinction : forall p n : Prop, ~ (potential_on p n /\\ ~ actual_on p n)."
+  },
+  {
+   "line": 1863,
+   "theorem": "potential_expires",
+   "file": "src/foundation/TotalityNow.v",
+   "claim": "с актом (формально три режима — актуальное `actual_on`, потенциальное `potential_on` и отсутствие различия — и запрет четвёртого, «полуопределённого» состояния `no_partial_distinction` стоят в файле `src/foundation/DistinctionCoDefinition.v`; что разрешённое н",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/TotalityNow.v:139: Theorem potential_expires : permitted (rot_run 0) = true /\\ (forall n, realized (rot_run n) = false) /\\ (forall n, permitted (rot_run (S n)) = false)."
   }
  ]
 }

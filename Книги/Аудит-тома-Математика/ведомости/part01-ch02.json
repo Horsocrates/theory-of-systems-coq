@@ -139,13 +139,13 @@
    "note": "Поле `exhaustive : positive \\/ negative` (Distinction.v:71); `L3_totality` (:117) — его проекция."
   },
   {
-   "line": 494,
+   "line": 495,
    "theorem": "Level",
    "file": "src/TheoryOfSystems_Core_ERR.v",
-   "claim": "Он будет введён в последующей главе о структуре уровней — как самостоятельная структура `Level`, формализующая порядок уровней.",
+   "claim": "Главе 6 — как самостоятельная структура `Level`, формализующая порядок",
    "page_price": "",
    "verdict": "ok",
-   "note": "`Inductive Level : Set := L1 | LS : Level -> Level` (TheoryOfSystems_Core_ERR.v:59) с порядком `level_lt` (:68) — этот файл называет глава 3. Closed. Объявлений с именем `Level` в формализации пять (четыре в src, одно в Architecture_of_Reasoning); в запись `Distinction` тип не входит."
+   "note": "`Inductive Level : Set := L1 | LS : Level -> Level` (TheoryOfSystems_Core_ERR.v:59) с порядком `level_lt` (:68) — этот файл называет глава 3. Closed. Объявлений с именем `Level` в формализации пять (четыре в src, одно в Architecture_of_Reasoning); в запись `Distinction` тип не входит. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 517,
@@ -386,7 +386,7 @@
    "note": "`nat -> Q : Set`; сходимость — `is_Cauchy : RealProcess -> Prop` (ProcessCore.v:68) и `is_cauchy` (CauchyReal.v:43). Closed."
   },
   {
-   "line": 1142,
+   "line": 1143,
    "theorem": "is_open",
    "file": "src/stdlib/Topology.v",
    "claim": "Открытость множества, замкнутость, компактность, связность — формальные записи аспектов этой структуры на языке топологии. Они пропозиции в `Prop`, не вычислимые предикаты",
@@ -395,7 +395,7 @@
    "note": "`is_open`, `is_closed : (Q -> Prop) -> Prop` (stdlib/Topology.v:33, :37) — пропозиции. Определения компактности и связности Части V здесь не сверялись."
   },
   {
-   "line": 1150,
+   "line": 1151,
    "theorem": null,
    "claim": "**Часть XIV: категорная теория.**",
    "page_price": "",
@@ -403,7 +403,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): было «Часть XII». Часть XIV — «Категория систем»."
   },
   {
-   "line": 1156,
+   "line": 1157,
    "theorem": null,
    "file": "src/stdlib/Category.v",
    "claim": "Равенство морфизмов, коммутативность диаграмм, существование универсальных конструкций — пропозиции о реальной структуре связей в семействах.",
@@ -412,7 +412,7 @@
    "note": "`cat_mor_eq : forall a b, cat_mor a b -> cat_mor a b -> Prop` (Category.v:26); `is_initial`, `is_terminal` (:105, :110) — со значением в `Prop`."
   },
   {
-   "line": 1162,
+   "line": 1163,
    "theorem": null,
    "claim": "**Части VI и XVII: квантовая теория и информация.**",
    "page_price": "",
@@ -420,7 +420,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): было «Часть XV: квантовая информация» — части с таким предметом в томе нет (Часть XV — «Вычисления и граница финитизации»). Глава 6.6 — операторы и мост в квантовую динамику; глава 17.7 — раздел «Фон-Нейман и квантовая информация: мост к физике»."
   },
   {
-   "line": 1166,
+   "line": 1167,
    "theorem": null,
    "file": "src/physics/Orthogonality.v",
    "claim": "Запись свойств квантовых состояний и операторов в Rocq — пропозиции в `Prop`.",
@@ -429,7 +429,7 @@
    "note": "Пример: `orthogonal : QVec n -> QVec n -> Prop` (physics/Orthogonality.v:33). В тех же разделах есть и булевы предикаты (например, `angular_selection_rule … : bool`, stdlib/qphysics/AngularMomentum.v:55)."
   },
   {
-   "line": 1219,
+   "line": 1220,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "Назовём эту конструкцию `distinction_of`.",
@@ -438,7 +438,7 @@
    "note": "`Definition distinction_of (P : Prop) : Distinction` (Distinction.v:75): стороны `P` и `~P`. Print Assumptions — Distinction.classic."
   },
   {
-   "line": 1262,
+   "line": 1263,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "Definition distinction_of (P : Prop) : Distinction := mkDistinction P (~ P) _ _.",
@@ -447,7 +447,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): подпись блока — «Схема определения distinction_of в Rocq» (было «Формальное определение»). Блок с подчёркиваниями — заготовка: компилятор как определение его не принимает, и страница ниже сама называет подчёркивания обязательствами доказательства."
   },
   {
-   "line": 1276,
+   "line": 1277,
    "theorem": "L2_constructive",
    "file": "src/foundation/BinarityVsTotality.v",
    "claim": "Утверждение $\\neg(P \\wedge \\neg P)$ доказуемо в Rocq *без всяких аксиом*, конструктивно.",
@@ -456,7 +456,7 @@
    "note": "`L2_constructive : forall P : Prop, ~ (P /\\ ~ P)` (BinarityVsTotality.v:85); то же — `Law_of_NonContradiction`, `L2_canonical` (LawsFromDistinction.v:45, :55). Все три — Closed under the global context."
   },
   {
-   "line": 1287,
+   "line": 1288,
    "theorem": "L2_constructive",
    "claim": "Theorem L2_constructive : forall P : Prop, ~ (P /\\ ~ P). Proof. intros P [p np]. exact (np p). Qed.",
    "page_price": "",
@@ -465,7 +465,7 @@
    "file": "src/foundation/BinarityVsTotality.v"
   },
   {
-   "line": 1304,
+   "line": 1305,
    "theorem": null,
    "claim": "В чистой CIC утверждение $P \\vee \\neg P$ — закон исключённого третьего — *не выводимо* для произвольной пропозиции $P$.",
    "page_price": "",
@@ -473,7 +473,7 @@
    "note": "Метаутверждение о CIC без аксиом; изнутри системы не проверяется. В формализации закон принят аксиомой (Distinction.v:36)."
   },
   {
-   "line": 1330,
+   "line": 1331,
    "theorem": "classic",
    "claim": "Чтобы работать с законом исключённого третьего в полной общности, Rocq предоставляет аксиому:",
    "page_price": "аксиома",
@@ -482,7 +482,7 @@
    "external": true
   },
   {
-   "line": 1334,
+   "line": 1335,
    "theorem": "classic",
    "claim": "Axiom classic : forall P : Prop, P \\/ ~ P.",
    "page_price": "аксиома",
@@ -491,7 +491,7 @@
    "external": true
   },
   {
-   "line": 1358,
+   "line": 1364,
    "theorem": null,
    "claim": "Аксиома `classic P` даёт доказательство дизъюнкции $P \\vee \\neg P$ в `Prop` — но *не* даёт вычислимого теста, который возвращал бы `true` или `false` в зависимости от того, какая сторона имеет место.",
    "page_price": "",
@@ -499,7 +499,7 @@
    "note": "`classic P : P \\/ ~ P` — пропозиция; разбор её случаев при построении значения в `Set` правила Rocq не допускают."
   },
   {
-   "line": 1365,
+   "line": 1371,
    "theorem": "L3_informative",
    "file": "src/ToS_Axioms.v",
    "claim": "Но если позже понадобится *информативный* выбор ветви — вычислительное ветвление, зависящее от того, выполнено ли $P$, — одной `classic` мало: нужен дополнительный принцип свидетельствования, обсуждаемый в последующей главе об аксиоматическом слое ToS.",
@@ -508,7 +508,7 @@
    "note": "`L3_informative : forall P : Prop, {P} + {~P}` (ToS_Axioms.v:119); Print Assumptions — Classical_Prop.classic и ToS_Axioms.L4_witness. Что одной `classic` недостаточно — метаутверждение, компилятором не проверяется."
   },
   {
-   "line": 1377,
+   "line": 1383,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "поле `exhaustive` в записи `Distinction`, построенной из произвольной пропозиции $P$, опирается на `classic`.",
@@ -517,7 +517,7 @@
    "note": "`exhaustive (distinction_of P) = classic P` (reflexivity, пробный файл). То же выражает `distinction_of_is_actualization` (BinarityVsTotality.v:191): аксиома входит в конструкцию только на месте поля `exhaustive`."
   },
   {
-   "line": 1380,
+   "line": 1386,
    "theorem": "L4_witness",
    "file": "src/ToS_Axioms.v",
    "claim": "Подробное обсуждение всех технических аксиом, на которые опирается ToS (`classic` и `L4_witness`), и онтологическое прояснение их статуса — предмет последующей главы об аксиоматическом слое ToS.",
@@ -526,7 +526,7 @@
    "note": "Логических допущений в действии два: `classic` и `ToS_Axioms.L4_witness`. Кроме них в src объявлены две аксиомы раздела Навье — Стокса (`C_B_positive`, `B_coeff_bounded`, navier_stokes/TriadicInteraction.v:120, :122) и два параметра (`C_B`, `B_raw`); `classic` объявлена трижды (библиотечная через ToS_Axioms.v:31, Distinction.v:36, settheory/BorelDeterminacy.v:21). Полный перечень — предмет главы 6."
   },
   {
-   "line": 1383,
+   "line": 1389,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "`distinction_of` как универсальная конструкция требует `classic`, и это требование онтологически обосновано.",
@@ -535,7 +535,7 @@
    "note": "Print Assumptions distinction_of — `Distinction.classic : forall P : Prop, P \\/ ~ P`."
   },
   {
-   "line": 1393,
+   "line": 1399,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "Definition distinction_of (P : Prop) : Distinction. Proof. apply (mkDistinction P (~ P)). - (* exclusive : ~(P /\\ ~ P) *) intros [p np]. exact (np p). - (* exhaustive : P \\/ ~ P *) apply classic. Defined.",
@@ -544,7 +544,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): подпись блока — «полное определение можно записать в Rocq по шагам» (было «имеет вид»); после разбора добавлено, что в репозитории тот же объект записан одним термом и что равенство двух записей доказано (distinction_of_by_steps_eq). Print Assumptions distinction_of: Distinction.classic."
   },
   {
-   "line": 1406,
+   "line": 1412,
    "theorem": "mkDistinction",
    "file": "src/foundation/Distinction.v",
    "external": true,
@@ -555,7 +555,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): разбор относится к пошаговой записи; страница теперь называет её пошаговой и говорит, что в репозитории объект записан одним термом."
   },
   {
-   "line": 1409,
+   "line": 1415,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "`Defined.` (а не `Qed.`) — завершает построение, делая определение *прозрачным* для дальнейшей работы",
@@ -564,7 +564,7 @@
    "note": "В исходнике — `Defined` (Distinction.v:80); прозрачность используется: `co_constitution` (:202) доказана `reflexivity`."
   },
   {
-   "line": 1419,
+   "line": 1425,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "где $\\varepsilon_P$ — доказательство $\\neg(P \\wedge \\neg P)$ (конструктивное), а $\\eta_P$ — доказательство $P \\vee \\neg P$ (опирающееся на `classic`).",
@@ -573,7 +573,7 @@
    "note": "Проверено (пробный файл CheckLaws.v): `exclusive (distinction_of P)` — замкнутый терм `fun H => match H with conj p np => np p end`; `exhaustive (distinction_of P) = classic P`."
   },
   {
-   "line": 1430,
+   "line": 1436,
    "theorem": null,
    "file": "src/foundation/Distinction.v",
    "claim": "Что тип `Distinction` не пуст, видно уже на простейшем примере: различение можно построить из `True` и `False`, и для этого никакой классический принцип не нужен — исключительность и исчерпанность пары `True` / `False` доказываются прямо.",
@@ -582,7 +582,7 @@
    "note": "Верно: `mkDistinction True False (fun H => match H with conj _ f => f end) (or_introl I)` — Closed under the global context (пробный файл). В формализации экземпляра из `True` и `False` нет; без аксиом построен `bit_distinction` (KnowledgeDistinctionGrounding.v:141), а леммы о непустоте в Distinction.v (`one_distinction_exists`, :163; `distinction_count_any`, :178) берут `distinction_of True` и по компилятору стоят на `classic`."
   },
   {
-   "line": 1436,
+   "line": 1442,
    "theorem": "every_prop_distinguishes",
    "file": "src/foundation/Distinction.v",
    "claim": "Для *каждой* пропозиции $P$ есть соответствующее различение `distinction_of` $(P)$ — каноническое различение $P$ и $\\neg P$.",
@@ -591,7 +591,7 @@
    "note": "`every_prop_distinguishes : forall P : Prop, exists D : Distinction, positive D = P` (Distinction.v:82); Print Assumptions — Distinction.classic."
   },
   {
-   "line": 1440,
+   "line": 1446,
    "theorem": null,
    "file": "src/foundation/Distinction.v",
    "claim": "И именно эта универсальность, а не простая непустота, требует классического принципа `classic`: чтобы для *произвольной* $P$ предъявить поле `exhaustive` — доказательство $P \\vee \\neg P$.",
@@ -600,7 +600,7 @@
    "note": "Слово «требует» подтверждается: `(forall P : Prop, exists D : Distinction, positive D = P) -> forall P : Prop, P \\/ ~ P` — пробный файл, Closed under the global context. В формализации этой обратной стороны нет."
   },
   {
-   "line": 1463,
+   "line": 1469,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "Из записи `Distinction` будут выведены законы логики $L1, L2, L3, L4$ как теоремы о её свойствах; `distinction_of` приносит эти теоремы к каждой пропозиции.",
@@ -609,7 +609,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): было «Из distinction_of будут выведены законы». Теоремы о законах сформулированы о произвольной записи D; distinction_of в них не участвует."
   },
   {
-   "line": 1466,
+   "line": 1472,
    "theorem": "five_properties_of_distinction",
    "file": "src/foundation/Distinction.v",
    "claim": "Глава 3 покажет конкретно: для любого $D : \\texttt{Distinction}$, в частности для $D = \\texttt{distinction\\_of} (P)$, проверяются формальные утверждения, выражающие классические законы логики.",
@@ -618,7 +618,7 @@
    "note": "`five_properties_of_distinction` (Distinction.v:236) и `five_laws_from_distinction` (LawsFromDistinction.v:139) — для любого `D`, Closed. Для `D = distinction_of P` утверждение L3 возвращает вложенное в запись `classic P`."
   },
   {
-   "line": 1506,
+   "line": 1512,
    "theorem": null,
    "file": "src/foundation/Distinction.v",
    "claim": "Это — не строгое доказательство в формальной системе (минимальность `Distinction` есть метатеоретическое наблюдение о выборе формализма, не теорема внутри Rocq), но конкретный структурный анализ, на котором стоит наш выбор.",
@@ -627,7 +627,7 @@
    "note": "Статус назван честно: теорем о минимальности в формализации нет. Для двух полей-доказательств они возможны: `~ (forall p n : Prop, p \\/ n -> ~ (p /\\ n))` и `~ (forall p n : Prop, ~ (p /\\ n) -> p \\/ n)` — пробный файл, обе Closed."
   },
   {
-   "line": 1531,
+   "line": 1537,
    "theorem": null,
    "claim": "Record Distinction_NoExcl := mkDistinction_NoExcl { positive : Prop; negative : Prop; exhaustive : positive \\/ negative }.",
    "page_price": "",
@@ -635,7 +635,7 @@
    "note": "Иллюстрация; в формализации такого объявления нет. Блок компилируется (пробный файл, модуль NoExcl)."
   },
   {
-   "line": 1546,
+   "line": 1552,
    "theorem": null,
    "claim": "Definition trivial_both : Distinction_NoExcl := mkDistinction_NoExcl True True (or_introl I).",
    "page_price": "",
@@ -643,7 +643,7 @@
    "note": "Иллюстрация; компилируется, обе стороны имеют место (`trivial_both_overlap`, Closed; пробный файл)."
   },
   {
-   "line": 1582,
+   "line": 1588,
    "theorem": null,
    "claim": "Record Distinction_NoExh := mkDistinction_NoExh { positive : Prop; negative : Prop; exclusive : ~(positive /\\ negative) }.",
    "page_price": "",
@@ -651,7 +651,7 @@
    "note": "Иллюстрация; компилируется (модуль NoExh). В формализации есть содержательная запись без поля исчерпанности — `PendingDistinction` (BinarityVsTotality.v:94), но с полем со-определения `p_neg <-> ~ p_pos`; для неё третья область исключена (`pending_binarity`, :104, Closed)."
   },
   {
-   "line": 1597,
+   "line": 1603,
    "theorem": null,
    "claim": "Definition trivial_neither : Distinction_NoExh := mkDistinction_NoExh False False (fun H => match H with conj h _ => h end).",
    "page_price": "",
@@ -659,7 +659,7 @@
    "note": "Иллюстрация; компилируется, ни одна сторона не имеет места (`trivial_neither_gap`, Closed; пробный файл)."
   },
   {
-   "line": 1636,
+   "line": 1642,
    "theorem": null,
    "file": "src/foundation/Distinction.v",
    "claim": "Каждое поле отвечает за одну работу в структуре акта различения; ни одно не дублирует другое; ни одно не может быть выведено из остальных.",
@@ -668,7 +668,7 @@
    "note": "Для полей `exclusive` и `exhaustive` верно и доказуемо (запись стр. 1494). Поле `negative` равенством из остальных не получается, но его содержание ими определено с точностью до равносильности: `negative D <-> ~ positive D` (запись стр. 609). Статус на странице — наблюдение, не теорема."
   },
   {
-   "line": 1641,
+   "line": 1647,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "Можно представить себе и другую запись — например, такую, в которой хранится лишь одна базовая пропозиция, а отрицательная сторона определяется как её отрицание, исключительность доказывается тривиально, а исчерпанность получается применением классического принципа. Такая кодировка была бы беднее по выразительности, но формально возможна.",
@@ -677,7 +677,7 @@
    "note": "Описанная кодировка совпадает с областью значений `distinction_of`. По содержанию сторон она не беднее: всякая запись совпадает с канонической с точностью до равносильности сторон (`every_distinction_canonical_up_to_iff`, пробный файл); беднее она по форме — сторона не хранится отдельным термом."
   },
   {
-   "line": 1688,
+   "line": 1694,
    "theorem": "Level",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "В Главе 3 (Часть I) — тип `Level` как самостоятельная структура для формализации Закона Порядка $L5$.",
@@ -686,7 +686,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): было «В Главе 6». Тип Level вводится в главе 3 (раздел «Формальный аппарат: тип Level»)."
   },
   {
-   "line": 1689,
+   "line": 1695,
    "theorem": "Distinction",
    "file": "src/foundation/Distinction.v",
    "claim": "В Части II — структуры отношений между различениями, опирающиеся на `Distinction` как на базовый объект, но вводящие свою собственную надстройку (счёт как длина списка различений).",
@@ -695,7 +695,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): было «В Части III». Файлы Части III запись Distinction не подключают; надстройка — distinction_count (Distinction.v:157), глава II.2."
   },
   {
-   "line": 1690,
+   "line": 1696,
    "theorem": "Distinction",
    "file": "src/foundation/Distinction.v",
    "claim": "В Части XI — алгебраические структуры (группы, кольца): записи того же вида — носитель и поля-обоснования свойств элементов и операций. Сама запись `Distinction` в них не используется; акт различения присутствует в них опосредованно — каждое поле-свойство есть пропозиция.",
@@ -704,7 +704,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 3, слово автора): было «в которых Distinction используется опосредованно». Файлы Части XI (stdlib/GroupTheory.v, stdlib/RingField.v, src/algebra/*) запись Distinction не подключают ни прямо, ни через зависимости."
   },
   {
-   "line": 1700,
+   "line": 1706,
    "theorem": "L2_exclusivity",
    "file": "src/foundation/Distinction.v",
    "claim": "Минимальность `Distinction` имеет прямое следствие для Главы 3, в которой из этой записи будут *выведены* законы логики $L1, L2, L3, L4$ как теоремы Rocq.",
@@ -713,7 +713,7 @@
    "note": "Источник назван верно: теоремы о произвольной записи — `L1_stability`, `L2_exclusivity`, `L3_totality`, `L4_self_grounding` (Distinction.v:93–130), все Closed under the global context."
   },
   {
-   "line": 1708,
+   "line": 1714,
    "theorem": "L3_totality",
    "file": "src/foundation/Distinction.v",
    "claim": "$L1$ выводится из `positive` и `negative` (тождество сторон); $L2$ — из `exclusive`; $L3$ — из `exhaustive`; $L4$ — как самозаземление различения: из положительной стороны вместе с `exclusive`",
@@ -722,7 +722,7 @@
    "note": "Соответствует доказательствам: `L2_exclusivity` есть `exclusive D`, `L3_totality` есть `exhaustive D` — проекции полей (закон дан полем записи, и страница это называет); `L4_self_grounding` — из `exclusive`; `L1_stability`, `L1_negative_stable` — `reflexivity` (равенство терма самому себе)."
   },
   {
-   "line": 1746,
+   "line": 1752,
    "theorem": null,
    "file": "src/foundation/Distinction.v",
    "claim": "чтобы построить экземпляр `Distinction`, необходимо предъявить *обе* стороны — и `positive`, и `negative`, и обоснования `exclusive` и `exhaustive`, явно связывающие эти стороны.",
@@ -731,7 +731,7 @@
    "note": "Конструктор `mkDistinction` принимает четыре аргумента; типы третьего и четвёртого зависят от обоих первых (Distinction.v:67–72)."
   },
   {
-   "line": 1760,
+   "line": 1766,
    "theorem": "co_constitution",
    "file": "src/foundation/Distinction.v",
    "claim": "Когда мы определяем `positive := P`, мы одновременно определяем структурно `negative` как $\\neg P$ — именно так работает универсальная конструкция `distinction_of` $(P)$",
@@ -740,7 +740,7 @@
    "note": "`co_constitution : forall P : Prop, positive (distinction_of P) = P /\\ negative (distinction_of P) = ~ P` (Distinction.v:202), доказана `split; reflexivity`; по компилятору — Distinction.classic."
   },
   {
-   "line": 1806,
+   "line": 1812,
    "theorem": "Distinction",
    "file": "src/foundation/Distinction.v",
    "claim": "Структурная запись `Record Distinction` с четырьмя полями (`positive`, `negative`, `exclusive`, `exhaustive`) — формальная запись на языке Rocq логической структуры акта различения",
@@ -749,7 +749,7 @@
    "note": "Четыре поля — Distinction.v:67–72. Closed under the global context."
   },
   {
-   "line": 1822,
+   "line": 1828,
    "theorem": "distinction_of",
    "file": "src/foundation/Distinction.v",
    "claim": "Для любой пропозиции $P$ конструкция `distinction_of` $(P)$ строит соответствующее различение с положительной стороной $P$ и отрицательной $\\neg P$.",
@@ -758,7 +758,7 @@
    "note": "Стороны — по `co_constitution` (Distinction.v:202); цена конструкции — Distinction.classic."
   },
   {
-   "line": 1829,
+   "line": 1835,
    "theorem": "classic",
    "claim": "Конструкция `distinction_of` опирается на аксиому `classic` ($\\forall P, P \\vee \\neg P$) для построения поля `exhaustive`. Эта зависимость — техническая: в чистой CIC закон исключённого третьего не выводим.",
    "page_price": "аксиома classic",
@@ -767,7 +767,7 @@
    "external": true
   },
   {
-   "line": 1833,
+   "line": 1839,
    "theorem": "classic",
    "claim": "Онтологически закон производный (от Тождества и Непротиворечия); формально — самостоятельная аксиома",
    "page_price": "аксиома",
@@ -776,7 +776,7 @@
    "external": true
   },
   {
-   "line": 1841,
+   "line": 1847,
    "theorem": null,
    "claim": "Без `exclusive` стороны могут совпасть (запись теряет исключительность); без `exhaustive` стороны могут отсутствовать обе (запись теряет полноту).",
    "page_price": "",
@@ -784,7 +784,7 @@
    "note": "Подтверждается примерами страницы (пробный файл: `trivial_both_overlap`, `trivial_neither_gap`, обе Closed). Статус — структурный анализ, не теорема формализации."
   },
   {
-   "line": 1848,
+   "line": 1854,
    "theorem": null,
    "file": "src/foundation/Distinction.v",
    "claim": "Невозможно построить `Distinction`, имея только одну сторону.",
@@ -793,7 +793,7 @@
    "note": "Конструктор требует обе стороны. Функция `distinction_of : Prop -> Distinction` при этом строит запись по одной пропозиции: вторая сторона вычисляется как её отрицание, исчерпанность даёт `classic`."
   },
   {
-   "line": 1862,
+   "line": 1868,
    "theorem": null,
    "file": "src/foundation/Distinction.v",
    "claim": "$A = \\exists$ остаётся пред-формальным основанием, не формализуется в записях Rocq.",
@@ -802,7 +802,7 @@
    "note": "В Distinction.v «FIRST PRINCIPLE: A = exists» — заголовок-комментарий (стр. 38–40); объявления, выражающего A = ∃, в src не найдено (поиск по именам)."
   },
   {
-   "line": 1863,
+   "line": 1869,
    "theorem": null,
    "claim": "Не вводятся искусственные конструкции, пытающиеся обойти эту границу (как `Axiom A_exists : True` или подобные)",
    "page_price": "",
@@ -810,7 +810,7 @@
    "note": "Объявления `A_exists` в формализации нет. Все объявления `Axiom` в src: `classic` (Distinction.v:36; settheory/BorelDeterminacy.v:21), `L4_witness` (ToS_Axioms.v:105), `C_B_positive`, `B_coeff_bounded` (navier_stokes/TriadicInteraction.v:120, :122)."
   },
   {
-   "line": 1887,
+   "line": 1893,
    "theorem": "every_prop_distinguishes",
    "file": "src/foundation/Distinction.v",
    "claim": "Универсальность `distinction_of` — то, что эта запись применима к любой пропозиции, — отражает универсальность работы Логики",
@@ -828,7 +828,7 @@
    "claim": "Обоснования исключительности и исчерпанности запись тоже хранит, но актов они не различают: при принятой аксиоме `classic` различение определяется своими двумя сторонами (`distinction_determined_by_sides`, файл `DistinctionCoDefinition.v`; цена — `classic`)."
   },
   {
-   "line": 1411,
+   "line": 1417,
    "page_price": "",
    "verdict": "ok",
    "note": "distinction_of_by_steps_eq : forall P, distinction_of_by_steps P = distinction_of P (доказательство — reflexivity). Axioms: Distinction.classic (через distinction_of).",

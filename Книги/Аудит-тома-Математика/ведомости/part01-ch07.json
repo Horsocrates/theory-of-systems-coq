@@ -283,15 +283,6 @@
    "note": "`Record Criterion (L : Level)` (:163) с полем `crit_level_valid : crit_level_witness << L`; область `crit_domain : Type` с уровнем-свидетелем не связана (Check.v, `domain_independent_of_witness`). Об имени файла — отдельная запись этой строки. Исправлено 13.11 (Часть I, шаг 10): на странице теперь полное имя файла."
   },
   {
-   "line": 688,
-   "theorem": null,
-   "file": null,
-   "claim": "| множества как режим | списки, support, слой `src/settheory/` | требует уточнения |",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Статус честный: операции support и перехода «список → мультимножество → множество» в формализации нет (кроме `in_list`, settheory/CantorBendixsonFull.v:519). Расходится со словами стр. 384–388 — см. запись стр. 384."
-  },
-  {
    "line": 689,
    "theorem": null,
    "file": null,
@@ -328,16 +319,7 @@
    "note": "«Незавершённость бесконечности»: `completed_inf_contradicts_P4 : CompletedInfSet S -> P4_stage_bounded actual -> bridge S actual -> False` (:70) — при посылке-мосте `bridge`; `potential_process_compatible_with_P4` (:190). Closed under the global context. Процессные конструкции Core (`Generator`, `Process`) — определения."
   },
   {
-   "line": 699,
-   "theorem": null,
-   "file": null,
-   "claim": "Позиция «множества как режим» опирается на списочный аппарат, но точная связь списка, support и теоретико-множественного слоя ещё требует уточнения.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Статус честный; расходится со словами «отражено прямо» на стр. 384–388 той же главы (запись стр. 384)."
-  },
-  {
-   "line": 702,
+   "line": 701,
    "theorem": null,
    "file": null,
    "claim": "Структурная неизбежность — методологический ориентир, программа чтения, а не машинно-проверенная теорема.",
@@ -346,7 +328,7 @@
    "note": "Статус назван честно."
   },
   {
-   "line": 713,
+   "line": 712,
    "theorem": "Distinction",
    "file": "src/foundation/Distinction.v",
    "claim": "`Distinction` как первый формализуемый след;",
@@ -355,7 +337,7 @@
    "note": "Запись `Distinction` (:67) — определение; слово «след» соответствует."
   },
   {
-   "line": 717,
+   "line": 716,
    "theorem": null,
    "file": null,
    "claim": "Ряд ключевых узлов этой архитектуры имеет прямую машинную проверку в Rocq; часть узлов служит онтологическим и методологическим ориентиром для последующих частей.",
@@ -364,7 +346,7 @@
    "note": "Общая оговорка о статусе; по узлам Глав 1–6 сверка ведётся в ведомостях этих глав."
   },
   {
-   "line": 720,
+   "line": 719,
    "theorem": null,
    "file": null,
    "claim": "Точное распределение того, что уже машинно проверено, а что остаётся ориентиром, сведено в таблицу «Позиции и их формальный статус».",
@@ -373,7 +355,7 @@
    "note": "Таблица стр. 677–683 распределяет пять позиций Главы 7; узлы, перечисленные в этом же абзаце (Законы L1–L5, Принципы P1–P4, E/R/R, аксиомы реализации), в неё не входят. К формализации это замечание не относится — см. заметки, сомнительные места."
   },
   {
-   "line": 744,
+   "line": 743,
    "theorem": null,
    "file": "src/foundation/DistinctionProcess.v",
    "claim": "Файл `DistinctionProcess.v` задаёт модель sharpness/coherence, где измерение понимается как постепенное sharpening различения;",
@@ -382,7 +364,7 @@
    "note": "`distinction_sharpness K := K/(K+1)` (:41), `coherence K := 1/(K+1)` (:81) — две функции номера шага; запись `Distinction` в утверждения файла не входит. Доказано: значения при K = 0, 1, 2, положительность, сумма равна 1 (`coherence_plus_sharpness`, :104), порог 1/5 на шаге 9; общая теорема о завершении для любого eps оставлена под `Abort` (:139–151). 17 Qed, все утверждения — Closed under the global context."
   },
   {
-   "line": 744,
+   "line": 743,
    "theorem": null,
    "file": "src/foundation/MeasurementSynthesis.v",
    "claim": "`MeasurementSynthesis.v` формулирует quantum/classical bridge;",
@@ -391,7 +373,7 @@
    "note": "`is_quantum K := 1/2 < coherence K` (:80), `is_classical K := coherence K <= 1/2` (:83); доказано `is_quantum 0`, `is_classical 2`, `coherence 1 == 1/2`. Слово «формулирует» точно: мост задан порогом 1/2 на функции 1/(K+1). 8 Qed, все утверждения — Closed under the global context."
   },
   {
-   "line": 744,
+   "line": 743,
    "theorem": null,
    "file": "src/foundation/UnistochasticFromGraph.v",
    "claim": "`UnistochasticFromGraph.v` и связанные Cayley-файлы проверяют конкретные унистохастические конструкции (матрицы над $ℚ$, ортогональность, двойную стохастичность, примеры $2\\times2$ и $3\\times3$);",
@@ -400,7 +382,7 @@
    "note": "`Mat := nat -> nat -> Q`; `is_orthogonal` (:27), `is_doubly_stochastic` (:94), `is_unistochastic` (:100); общая теорема `unistochastic_implies_DS` (:312); примеры `Gamma2_unistochastic` (:160), `Gamma3_unistochastic` (:234) с матрицами `U2`, `U3`, вписанными в файл. Графа и преобразования Кэли в этом файле нет: формула Кэли — в GraphUnitary.v (`cayley_2`, :43). 19 Qed, все утверждения — Closed under the global context."
   },
   {
-   "line": 744,
+   "line": 743,
    "theorem": "grand_synthesis",
    "file": "src/foundation/ConnectionClosesGap.v",
    "claim": "`ConnectionClosesGap.v` проверяет на примерах три звена Barandes-style correspondence и сводит проверки в одну теорему; само соответствие между distinction graph, doubly stochastic / unistochastic transitions и path-dependence приведено в нём таблицей в комментарии.",
@@ -409,7 +391,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 10, слово автора): было «собирает Barandes-style correspondence». grand_synthesis — конъюнкция трёх числовых проверок; Closed under the global context."
   },
   {
-   "line": 744,
+   "line": 743,
    "theorem": "Distinction",
    "file": "src/foundation/Distinction.v",
    "claim": "Эти файлы дают формальные *компоненты* физического моста, но не должны читаться как уже завершённый формальный вывод всей квантовой теории из `Distinction`; такой вывод относится к физике.",
@@ -418,7 +400,7 @@
    "note": "Оговорка честная. Точнее: ни одно утверждение четырёх названных файлов не содержит записи `Distinction` — `DistinctionProcess.v` и `MeasurementSynthesis.v` подключают модуль, но его объявлениями не пользуются; два других его не подключают."
   },
   {
-   "line": 745,
+   "line": 744,
    "theorem": null,
    "file": null,
    "claim": "Соответствующие построения — в каталоге `src/settheory/` репозитория `theory-of-systems-coq`.",
@@ -427,7 +409,7 @@
    "note": "Каталог существует: 11 файлов `.v`, 178 строк `Qed.`; `BorelDeterminacy.v` (:21) объявляет `classic` собственной аксиомой. О связи слоя со списками — запись стр. 384."
   },
   {
-   "line": 746,
+   "line": 745,
    "theorem": "Level",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "Формализация уровней — в файле `src/TheoryOfSystems_Core_ERR.v` (тип `Level`, отношение `level_lt` и его иррефлексивность).",
@@ -436,7 +418,7 @@
    "note": "`Inductive Level := L1 | LS : Level -> Level` (:59); `level_lt` (:68); `level_lt_irrefl` (:96) и `P1_no_self_membership` (:126) — `forall L, ~ (L << L)`; Closed under the global context. Одноимённый тип объявлен ещё в четырёх файлах; глава называет этот. Над всяким уровнем есть следующий — `level_lt_succ` (foundation/TransfiniteInductionLevel.v:61)."
   },
   {
-   "line": 746,
+   "line": 745,
    "theorem": "Level",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "Существенная оговорка: тип `Level` задаёт *иерархию* уровней, но не доказывает, что всякий объект непременно имеет дальнейшее внутреннее разложение.",
@@ -445,7 +427,7 @@
    "note": "Оговорка честная. Сверх неё: у `Level` есть нижний уровень `L1` (`level_lt l L1` есть `False` по определению), критериев и систем уровня `L1` не существует (Check.v: `no_criterion_at_L1`, `no_system_at_L1`, Closed under the global context) — см. заметки, сомнительные места."
   },
   {
-   "line": 746,
+   "line": 745,
    "theorem": null,
    "file": null,
    "claim": "Позиция операциональной делимости потому и формулируется как *операциональная* атомарность — утверждение об относительности неделимости к уровню рассмотрения, а не теорема о бесконечной делимости всякого объекта.",
@@ -508,7 +490,7 @@
    "claim": "Позитивная онтология имеет прямой формальный след: запись `Distinction` с её полями задана в Rocq, и о ней доказано, что каждая сторона всякого различения есть в точности отрицание другой и что стороны различны (`sides_codetermined`, `sides_distinct`, без аксиом); канонический экземпляр `distinction_of` построен ценой аксиомы `classic`."
   },
   {
-   "line": 744,
+   "line": 743,
    "page_price": "",
    "verdict": "ok",
    "note": "U (I - M/2) = I + M/2 для всякого рационального theta. Closed under the global context.",
@@ -517,7 +499,7 @@
    "claim": "Для графа из двух узлов цепочка проведена теоремами целиком (`GraphTransitionN2.v`): матрица графа, её преобразование Кэли, ортогональность, унистохастическая и потому дважды стохастическая матрица переходов — при любом весе связи (`cayley_2_is_cayley_transform`, `graph_transition_unistochastic`); и неделимость — переход за два шага не равен произведению переходов за один (`two_step_transition_indivisible`)."
   },
   {
-   "line": 744,
+   "line": 743,
    "page_price": "",
    "verdict": "ok",
    "note": "forall theta, is_unistochastic (Gamma_graph theta) 2. Closed under the global context.",
@@ -526,13 +508,31 @@
    "claim": "Для графа из двух узлов цепочка проведена теоремами целиком (`GraphTransitionN2.v`): матрица графа, её преобразование Кэли, ортогональность, унистохастическая и потому дважды стохастическая матрица переходов — при любом весе связи (`cayley_2_is_cayley_transform`, `graph_transition_unistochastic`); и неделимость — переход за два шага не равен произведению переходов за один (`two_step_transition_indivisible`)."
   },
   {
-   "line": 744,
+   "line": 743,
    "page_price": "",
    "verdict": "ok",
    "note": "49/625 против 337/625 (two_step_values). Closed under the global context.",
    "theorem": "two_step_transition_indivisible",
    "file": "src/foundation/GraphTransitionN2.v",
    "claim": "Для графа из двух узлов цепочка проведена теоремами целиком (`GraphTransitionN2.v`): матрица графа, её преобразование Кэли, ортогональность, унистохастическая и потому дважды стохастическая матрица переходов — при любом весе связи (`cayley_2_is_cayley_transform`, `graph_transition_unistochastic`); и неделимость — переход за два шага не равен произведению переходов за один (`two_step_transition_indivisible`)."
+  },
+  {
+   "line": 700,
+   "theorem": "multiset_mode_cannot_see_order",
+   "file": "src/settheory/ListModes.v",
+   "claim": "«множества как режим» имеет прямое конечное ядро в `ListModes.v` (10 Qed, 0 аксиом: необратимая цепочка забывания порядка и кратности `multiset_mode_cannot_see_order`, `set_mode_cannot_see_multiplicity`), а её развёртывание на бесконечные совокупности и кардин",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. settheory/ListModes.v:134: Theorem multiset_mode_cannot_see_order : forall (B : Type) (g : list nat -> B), (forall l1 l2, same_multiset nat Nat.eq_dec l1 l2 -> g l1 = g l2) -> g [1; 2] = g [2; 1]."
+  },
+  {
+   "line": 700,
+   "theorem": "set_mode_cannot_see_multiplicity",
+   "file": "src/settheory/ListModes.v",
+   "claim": "«множества как режим» имеет прямое конечное ядро в `ListModes.v` (10 Qed, 0 аксиом: необратимая цепочка забывания порядка и кратности `multiset_mode_cannot_see_order`, `set_mode_cannot_see_multiplicity`), а её развёртывание на бесконечные совокупности и кардин",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. settheory/ListModes.v:126: Theorem set_mode_cannot_see_multiplicity : forall (B : Type) (g : list nat -> B), (forall l1 l2, same_set nat l1 l2 -> g l1 = g l2) -> g [1; 1] = g [1]."
   }
  ]
 }
