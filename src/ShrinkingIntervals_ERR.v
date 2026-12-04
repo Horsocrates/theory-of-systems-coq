@@ -3617,8 +3617,8 @@ Print Assumptions bisect_width_n.
  - Trisection ALWAYS works ~ enemy occupies at most 1/3, leaving 2/3 free
  - Synchronized delta ensures 2*delta < width/3 for ALL n
  
- DEPENDENCIES:
- - Classic: Used for excluded middle (derivable from L3)
+ DEPENDENCIES (for unit_interval_uncountable_trisect_v2 & shrinking_interval_Cauchy):
+ - Classic: NOT USED in v2 / shrinking_interval_Cauchy (imported in file header only; Print Assumptions = Closed)
  - Axiom of Infinity: NOT USED (reals are processes, not completed sets)
  - Axiom of Choice: NOT USED (trisection is deterministic)
  

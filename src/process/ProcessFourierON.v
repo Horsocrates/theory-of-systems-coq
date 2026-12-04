@@ -13,9 +13,11 @@
     GENERAL in k (any N = 2ᵏ), over ℚ, 0 axioms — the rational Fourier–Parseval.
 
     HONEST FRONTIER: the unitary normalisation H/√N (giving ‖H f/√N‖² = ‖f‖², the
-    orthonormal-basis Parseval Σ⟨eᵢ,f⟩²=‖f‖²) needs √N, rational only when N is a perfect
-    square (e.g. N=4, √4=2); the complex DFT and the continuous Fourier transform need
-    transcendentals — role-limits.
+    orthonormal-basis Parseval Σ⟨eᵢ,f⟩²=‖f‖²) needs √N over ℚ, rational only when N is a
+    perfect square (e.g. N=4, √4=2; for N=2 over ℚ[√2], see ProcessHadamardGateSqrt2.v).
+    Finite-extension DFT at N=3,4 lives over Element-extensions ℚ[ω], ℚ[i]
+    (ProcessDiscreteCharacters.v); general-N cyclotomic DFT remains unbuilt, and the
+    continuous circle Fourier transform needs transcendentals — role-limits.
 
     ============ E/R/R разбор ============
       Rules (L5): H симметрична; H²=N·I (H(Hf)=N·f); Планшерель ‖Hf‖²=N‖f‖².

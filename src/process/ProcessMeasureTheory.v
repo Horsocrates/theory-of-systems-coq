@@ -3,7 +3,7 @@
     Roles:    increasing (more pieces = better), bounded (by b-a)
     Rules:    step <= indicator -> integral <= measure, monotone convergence
     Status:   complete
-    STATUS: 17 Qed, 0 Admitted, 0 axioms
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -13,7 +13,7 @@
 (*  μ(A) = process of Riemann-sum integrals that approximate 1_A.            *)
 (*  Under P4: the measure IS this process, not its limit.                    *)
 (*                                                                            *)
-(*  STATUS: 17 Qed, 0 Admitted                                               *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

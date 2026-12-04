@@ -40,7 +40,7 @@
         НОВОЕ ядро; неразрешимость квинтика = role-limit на классических мостах (Gal=S_5; A_5 простая; критерий Галуа),
         честно цитируемых (как SolvableGroup для простоты A_5). Уровень: `новая теорема` (порождение S_5) + `сборка`.
 
-    STATUS: 7 Qed, 0 Admitted, 0 axioms  (S_5 by computation; unsolvability engine reused from algebra.SolvableGroup)
+    STATUS: 6 Qed, 0 Admitted, 0 axioms  (S_5 by computation; unsolvability engine reused from algebra.SolvableGroup)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

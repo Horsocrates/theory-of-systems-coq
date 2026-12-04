@@ -3,7 +3,7 @@
     Roles:    pointwise arithmetic preserving Cauchy; monotonicity lemmas
     Rules:    each operation preserves the Cauchy condition
     Status:   complete
-    STATUS: 17 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted (0 own axioms; monotone_bounded_Cauchy uses classic)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -13,7 +13,7 @@
 (*  Pointwise arithmetic on RealProcess. Each operation preserves Cauchy.    *)
 (*                                                                            *)
 (*  STATUS: 17 Qed, 0 Admitted                                               *)
-(*  AXIOMS: none                                                              *)
+(*  AXIOMS: classic (used in monotone_bounded_Cauchy / decreasing_bounded_Cauchy) *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs.

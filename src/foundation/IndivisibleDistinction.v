@@ -3,7 +3,7 @@
     Roles:    Indivisibility — all 4 fields required, no partial distinction
     Rules:    Count by nat (not Q), P4 domain discrete because distinctions are atomic
     Status:   Foundation
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 18 Qed, 0 Admitted, 0 new axioms (uses classic via distinction_of)
     Author: Horsocrates | Date: March 2026
 *)
 

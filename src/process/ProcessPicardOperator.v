@@ -17,9 +17,9 @@
     (picard_op_contraction); (2) the iterates have geometric gap ≤ (L·T)ⁿ·C₀, the sup-Cauchy
     content (picard_iter_gap); (3) the grid solution is UNIQUE — sup-norm Banach uniqueness via
     a finite-grid max gmax + contraction + L·T<1 (picard_unique).
-    HONEST FRONTIER: the explicit is_cauchy/limit wrapper (iterates → completed solution-
-    function) reuses the repo's geometric-series layer, which is L3/classic-based; global
-    continuation, blow-up, and the COMPLETED solution-function as an object remain role-limits.
+    HONEST FRONTIER: grid-solution existence and sup-Cauchy convergence of iterates are
+    proved for 0 axioms in ProcessPicardGridSolution.v; global continuation, blow-up, and the
+    COMPLETED solution-function on [0,T] as an object remain role-limits.
 
     ============ E/R/R разбор ============
       Rules (L5): Φ(y)_k=y₀+h·Σ_{j<k}f(t_j,y_j); Липшиц ⟹ Φ сжатие в sup-метрике, rate L·T;

@@ -33,7 +33,7 @@
       булев тест, доказанные soundness+completeness, вычисляющийся Sumbool. Финитизационная граница сделана эффективной.
       Уровень: `синтез` (алгоритмизация критерия H41 + доказанная корректность; existsh-над-боксом паттерн из H1*-файлов).
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (builds on foundation.H1AlgebraicElement)
+    STATUS: 11 Qed, 1 Defined, 0 Admitted, 0 axioms  (builds on foundation.H1AlgebraicElement)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

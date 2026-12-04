@@ -47,7 +47,7 @@
    Не ассертим ни одной ZFC-аксиомы. ЧЕСТНО: синтез/классификация (не теорема); заменители цитированы;
    конечный powerset доказан Element, бесконечный — role-limit (цитата).
 
-   STATUS: 10 Qed, 0 Admitted, 0 axioms
+   STATUS: 9 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

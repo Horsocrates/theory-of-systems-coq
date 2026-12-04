@@ -15,7 +15,7 @@
 (*  Elements: triad counting, coupling bounds, forcing estimates             *)
 (*  Roles:    L4 causality, selection rules, Cauchy-Schwarz                  *)
 (*  Rules:    each transfer bounded, triad count ≤ 2k                        *)
-(*  STATUS: 40 Qed, 0 Admitted, 2 Axioms (C_B)                              *)
+(*  STATUS: 37 Qed, 0 Admitted, 0 axioms (NSCoupling premise)               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 

@@ -10,7 +10,7 @@
     Q[i] = {a + bi : a, b in Q}. All arithmetic exact over Q.
     No approximation needed. P4 compatible.
 
-    STATUS: 20 Qed, 0 Admitted
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

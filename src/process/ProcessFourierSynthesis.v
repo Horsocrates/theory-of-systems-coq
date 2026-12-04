@@ -13,15 +13,16 @@
     energy-preserving, (2) invertible (Fourier inversion up to 1/N), (3) compresses
     within its energy (captured energy of any K coefficients ≤ ‖Hf‖²). All 0 axioms.
 
-    HONEST FRONTIER (shared): the unitary 1/√N normalisation (rational only for N a
-    square), the complex DFT (roots of unity, i), and the continuous Fourier transform
-    need transcendentals — role-limits.
+    HONEST FRONTIER (shared): the unitary 1/√N normalisation over ℚ (rational only for N a
+    square; N=2 over ℚ[√2] in ProcessHadamardGateSqrt2.v), general-N cyclotomic DFT (beyond
+    the finite Element-extensions ℚ[ω], ℚ[i] at N=3,4 in ProcessDiscreteCharacters.v), and
+    the continuous circle Fourier transform (transcendental role-limits).
 
     ============ E/R/R разбор ============
       Rules (L5): ортогональность→энергия→обратимость→сжатие; три моста.
       Roles (L4): каждый файл = роль; синтез = роль-композиция.
       Elements  : общий субстрат `had`, op_apply, seq_inner над ℚ (L1+P4).
-    ДИАГНОСТИКА: кластер процессно-конечен, 0 акс; 1/√N, комплексный DFT — роль-предел.
+    ДИАГНОСТИКА: кластер процессно-конечен, 0 акс; 1/√N над ℚ, общий DFT и тригонометрия — граница.
 
     STATUS: 3 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026

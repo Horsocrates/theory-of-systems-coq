@@ -12,7 +12,7 @@
     Strategy: bisect [a,b], choose half with infinitely many terms (classic),
     nested intervals -> convergent subsequence via Completeness.v
 
-    STATUS: 32 Qed, 0 Admitted
+    STATUS: 32 Qed, 1 Defined, 0 Admitted
     Axioms: classic (L3), L4_witness (L4) — via ToS_Axioms.v
     Author: Horsocrates | Date: March 2026
 *)

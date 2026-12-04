@@ -3,7 +3,7 @@
     Roles:    qdist as metric, Lipschitz as process regulator
     Rules:    triangle inequality, Lipschitz preserves Cauchy
     Status:   complete
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -13,7 +13,7 @@
 (*  Under P4: the metric on Q is just |x - y| with x, y ∈ Q.              *)
 (*  No real-valued metric needed. Distance IS a rational process.           *)
 (*                                                                           *)
-(*  STATUS: 20 Qed, 0 Admitted                                              *)
+(*  STATUS: 17 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                             *)
 (* ========================================================================= *)
 

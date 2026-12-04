@@ -22,7 +22,7 @@
     ДИАГНОСТИКА: первые-K усечение — точно над ℚ (0 акс); best-K-term по величине = слой
     сортировки (P4-граница, не строим).
 
-    STATUS: 1 Qed, 0 Admitted, 0 axioms
+    STATUS: 2 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 

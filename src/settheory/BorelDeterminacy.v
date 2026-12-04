@@ -5,7 +5,7 @@
 (*  Roles:    Player I (even turns), Player II (odd turns)            *)
 (*  Rules:    Zermelo 1913 — every finite game is determined          *)
 (*                                                                    *)
-(*  STATUS: 15 Qed, 0 Admitted, 1 axiom (classic/LEM)                *)
+(*  STATUS: 19 Qed, 0 Admitted, 0 own axioms (uses Classical_Prop.classic) *)
 (*  Author: Horsocrates | Date: March 2026                           *)
 (* ================================================================= *)
 

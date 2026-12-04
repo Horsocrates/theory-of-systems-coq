@@ -26,7 +26,7 @@
 (*                                                                           *)
 (*  THEOREM: If f(a) < 0 < f(b) and f continuous, then exists c: f(c) = 0    *)
 (*                                                                           *)
-(*  AXIOMS: classic (L3) + Archimedean. NO Axiom of Infinity.                *)
+(*  AXIOMS: none (0 axioms; Print Assumptions = Closed; no Infinity)          *)
 (*                                                                           *)
 (* ========================================================================= *)
 

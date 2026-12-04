@@ -3,7 +3,7 @@
     Roles:    each interval contains infinitely many terms of s
     Rules:    pigeonhole — at least one half has infinitely many terms
     Status:   complete
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 10 Qed, 0 Admitted (uses classic + L4_witness via BolzanoWeierstrass)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -20,7 +20,7 @@
 (*  We use ProcessBridge to convert to RealProcess.                           *)
 (*                                                                            *)
 (*  STATUS: 10 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic (inherited from BolzanoWeierstrass)                      *)
+(*  AXIOMS: classic, L4_witness (inherited from BolzanoWeierstrass)          *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs.

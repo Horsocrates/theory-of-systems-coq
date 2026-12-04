@@ -2,7 +2,7 @@
     Elements: integers, coprimality (rel_prime), divisibility
     Roles:    Gauss's lemma as the rule "coprime divides a power => unit"
     Rules:    rel_prime x y, x | y^n => x = ±1  (any degree n)
-    STATUS:   7 Qed, 0 Admitted, 0 axioms
+    STATUS:   6 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: June 2026
 
     GENERALIZES the cube-specific `coprime_div_cube_unit` (AngleTrisection.v,
@@ -13,9 +13,9 @@
     for the pure-root case.
 
     HONEST SCOPE: this is the rational-root / pure-power criterion (the heart
-    of the rational root theorem). The full RRT for arbitrary integer
-    polynomials, and irreducibility-as-nonfactorability, build on this but are
-    not yet assembled here.
+    of the rational root theorem). The full non-monic RRT for arbitrary integer
+    polynomials and its certified decider are assembled in
+    foundation/H1AlgebraicElement.v and foundation/H1AlgebraicDecider.v.
 *)
 
 From Stdlib Require Import ZArith Znumtheory Lia.

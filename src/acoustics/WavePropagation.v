@@ -2,7 +2,7 @@
     Elements: wave_step, impulse response, wavefront
     Roles:    oscillation (File 1) + graph coupling → traveling wave
     Rules:    delta(v,t+1) = (2-2c^2)*delta(v,t) + c^2*(delta(v-1)+delta(v+1)) - delta(v,t-1)
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 
     OSCILLATION + COUPLING = PROPAGATION = SOUND.

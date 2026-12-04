@@ -109,14 +109,16 @@ Proof. reflexivity. Qed.
 
     Across the whole formalization the logical assumptions in use are two,
     both laws of ToS itself: classic (L3) and L4_witness (L4).
-    L4_witness is in action (Print Assumptions lists it) in theorems of nine
+    L4_witness is in action (Print Assumptions lists it) in theorems of twelve
     files besides ToS_Axioms.v:
       ProcessContinuumHypothesis.v, SchroederBernstein_ERR.v,
+      RealPointComplete.v, UnitIntervalUncountableGeneral.v,
       analysis/BolzanoWeierstrass.v, process/ProcessBW.v,
       physics/SpectralDichotomy.v, physics/MeasurementProcess.v,
       physics/Entanglement.v, settheory/CardinalityWithoutChoice.v,
-      zeta/ZeroStructure.v.
-    It is applied directly only in ProcessContinuumHypothesis.v and inside
+      settheory/ZermeloDeterminacy.v, zeta/ZeroStructure.v.
+    It is applied directly in ProcessContinuumHypothesis.v, RealPointComplete.v,
+    UnitIntervalUncountableGeneral.v, ZermeloDeterminacy.v, and inside
     ToS_Axioms.v; every other dependence is inherited.
     In src/process/ itself: 4376 of 4429 theorems and lemmas have no
     assumption, 48 rest on classic, and 7 of those 48 (all in ProcessBW.v)

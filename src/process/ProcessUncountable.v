@@ -19,7 +19,7 @@
 (*    Rules:    at step n, E(n) is in at most one third → choose another    *)
 (*                                                                            *)
 (*  STATUS: 7 Qed, 0 Admitted                                               *)
-(*  AXIOMS: classic (inherited from ShrinkingIntervals_ERR)                  *)
+(*  AXIOMS: none (0 axioms; Print Assumptions = Closed)                       *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs.

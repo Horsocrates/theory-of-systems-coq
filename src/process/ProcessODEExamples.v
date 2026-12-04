@@ -23,7 +23,7 @@
 (*    Roles:    solution, error bound, convergence witness                    *)
 (*    Rules:    each vector field → contraction → process                    *)
 (*                                                                            *)
-(*  STATUS: 25 Qed, 0 Admitted                                               *)
+(*  STATUS: 20 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

@@ -3,7 +3,7 @@
     Roles:    Cauchy process converging to ODE solution
     Rules:    Lipschitz contraction via FixedPoint.v
     Status:   complete
-    STATUS: 24 Qed, 0 Admitted, 0 axioms
+    STATUS: 32 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -21,7 +21,7 @@
 (*    Roles:    Cauchy process converging to solution                         *)
 (*    Rules:    Lipschitz contraction from FixedPoint.v                      *)
 (*                                                                            *)
-(*  STATUS: 35 Qed, 0 Admitted                                               *)
+(*  STATUS: 32 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

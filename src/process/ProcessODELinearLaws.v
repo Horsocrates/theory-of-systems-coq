@@ -54,7 +54,8 @@
 
     NOT claimed: the numbers e^t, e^{-alpha t} or the functions sin, cos as completed
     objects; convergence of the vector Euler process of the oscillator to a
-    trajectory; conservation of energy by any scheme; Lipschitz/contraction
+    trajectory; conservation of energy by explicit Euler (exact Cayley midpoint
+    conservation is proved in ProcessOperatorSpectrumEvolution.v); Lipschitz/contraction
     estimates for systems.
 
     STATUS: 50 Qed, 0 Admitted, 0 axioms

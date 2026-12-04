@@ -3,7 +3,7 @@
     Roles:    SINGLE source of truth for process definitions; all other files import from here
     Rules:    every mathematical object is a finite process at each stage (P4)
     Status:   complete
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -17,7 +17,7 @@
 (*  This file defines the SINGLE source of truth for process types.          *)
 (*  All other files import from here.                                         *)
 (*                                                                            *)
-(*  STATUS: 25 Qed, 0 Admitted                                               *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -166,7 +166,7 @@ Qed.
 (*  Part III: Process Equivalence  (~6 lemmas)                        *)
 (* ================================================================== *)
 
-(** Two processes are equivalent if they converge to the same limit. *)
+(** Two processes are equivalent if their stagewise difference vanishes (see ProcessEquivLimit.v). *)
 Definition process_equiv (R1 R2 : RealProcess) : Prop :=
   forall eps : Q, 0 < eps ->
     exists N : nat, forall n : nat,

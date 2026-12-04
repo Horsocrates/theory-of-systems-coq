@@ -727,7 +727,7 @@ Qed.
   5. Well-formedness = 4 conditions: category exclusivity + no self-reference +
      no cross-level roles + acyclic dependencies
 
-  AXIOMS: classic (from Classical, inherited via Core_ERR)
+  AXIOMS: none (0 axioms; Classical_Pred_Type is imported unused)
 *)
 
 Print Assumptions circular_dep_is_paradox.

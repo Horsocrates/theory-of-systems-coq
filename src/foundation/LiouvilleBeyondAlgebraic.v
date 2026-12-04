@@ -34,7 +34,7 @@
       Уровень: `новая теорема` (подпись Лиувилля — суперэкспон. зазор + целая конвергента; в репо Liouville не было) +
       `синтез` (P4-слой, трансцендентность — классическая ссылка, не передоказ).
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms  (self-contained: ZArith / QArith / Lqa / Lia / Factorial)
+    STATUS: 11 Qed, 0 Admitted, 0 axioms  (self-contained: ZArith / QArith / Lqa / Lia / Factorial)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

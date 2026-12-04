@@ -3,7 +3,7 @@
     Roles:    co-constitution with structural asymmetry
     Rules:    distinction_asymmetric (D ≠ swap D), direction_stable
     Status:   Foundation File 5 of 9
-    STATUS: 18 Qed, 0 Admitted, 0 axioms
+    STATUS: 18 Qed, 1 Defined, 0 Admitted (summary uses classic via distinction_of)
     Author: Horsocrates | Date: March 2026
 *)
 

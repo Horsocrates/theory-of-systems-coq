@@ -2,7 +2,7 @@
     Elements: L1Process (Cauchy sequence of step functions under ‖·‖₁)
     Roles:    Integral as limit, equivalence, embedding
     Rules:    Cauchy property, linearity, monotonicity
-    STATUS:   25 Qed, 0 Admitted, 0 axioms
+    STATUS:   16 Qed, 1 Defined, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: March 2026
 
     L¹([a,b]) = completion of StepFun under ‖f‖₁ = I(|f|).

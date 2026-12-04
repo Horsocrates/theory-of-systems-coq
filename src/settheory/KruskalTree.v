@@ -10,7 +10,7 @@
     well-quasi-order on finite rooted trees. We prove this for SPECIFIC
     sequence families without requiring new axioms.
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
