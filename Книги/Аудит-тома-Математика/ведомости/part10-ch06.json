@@ -107,10 +107,10 @@
    "line": 39,
    "theorem": null,
    "file": null,
-   "claim": "Крускала имеет большую ординальную силу за пределами $\\varepsilon_0$): для леммы Хигмана над любым конечным алфавитом и $d$-мерной леммы Диксона (вплоть до их гибрида $\\Sigma^*\\times\\mathbb{N}^d$; его ординальная мера, по литературе, лежит ниже $\\varepsilon_0$) ToS достигает *полной общности* без выбора, тогда как для теоремы Крускала проводит *конструктивные ядра конкретных",
+   "claim": "Крускала имеет большую ординальную силу за пределами $\\varepsilon_0$): для леммы Хигмана над любым конечным алфавитом и $d$-мерной леммы Диксона (вплоть до их гибрида $\\Sigma^*\\times\\mathbb{N}^d$: при алфавите из $n\\ge1$ букв его наибольший порядковый тип равен $\\omega^{\\omega^{n-1}+d}$ — это следует из правила произведения де Йонга — Париха (1977) и формулы Шмидт (1979) для",
    "page_price": "без выбора",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): слова прежние, за ними добавлена оговорка об играх с бесконечным числом ходов. dickson_pair доказана конструктивно (dickson_pair_constructive); higman_synthesis, wqo_nat_pair — Closed under the global context. Прежний классический путь (right_min, tail_min_exists, right_min_unbounded) снят по слову автора (вариант А); в файле 16 Qed и ни одного допущения. Крускал (семейства), Кантор — Бендиксон, деревья игры — Closed. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): слова прежние, за ними добавлена оговорка об играх с бесконечным числом ходов. dickson_pair доказана конструктивно (dickson_pair_constructive); higman_synthesis, wqo_nat_pair — Closed under the global context. Прежний классический путь (right_min, tail_min_exists, right_min_unbounded) снят по слову автора (вариант А); в файле 16 Qed и ни одного допущения. Крускал (семейства), Кантор — Бендиксон, деревья игры — Closed. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 175,
@@ -935,10 +935,10 @@
    "line": 29,
    "theorem": "dickson_general_d",
    "file": "src/settheory/DicksonGeneral.v",
-   "claim": "антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `gordan_no_infinite_monomial_antichain`) и **гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и",
+   "claim": "антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `dickson_no_infinite_monomial_antichain`) и **гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 172,
@@ -951,66 +951,66 @@
   },
   {
    "line": 29,
-   "theorem": "gordan_no_infinite_monomial_antichain",
+   "theorem": "dickson_no_infinite_monomial_antichain",
    "file": "src/settheory/DicksonGeneral.v",
-   "claim": "подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `gordan_no_infinite_monomial_antichain`) и **гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и $d$-счётчиковых сетей",
+   "claim": "подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `dickson_no_infinite_monomial_antichain`) и **гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и $d$-счётчиковых сетей",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/settheory/DicksonGeneral.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 176,
    "theorem": "measure_fan_iff_coded_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "Связка с теорией меры Части VI развёрнута в `process/ProcessMeasureWeakKonig.v` (100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, теорема Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и безвыборный вывод `WKL` и",
+   "claim": "по семейству (`l4_statement_gives_functional_choice`). Связка с теорией меры Части VI развёрнута в `process/ProcessMeasureWeakKonig.v` (100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, аналог теоремы Ю–Симпсона в теории типов с посылкой L3 `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и вывод `WKL`",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 176,
    "theorem": "em_wwkl_iff_coded_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "VI развёрнута в `process/ProcessMeasureWeakKonig.v` (100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, теорема Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и безвыборный вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок",
+   "claim": "в `process/ProcessMeasureWeakKonig.v` (100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, аналог теоремы Ю–Симпсона в теории типов с посылкой L3 `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ без произвольного выбора — из",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 176,
    "theorem": "em_bin_rep_wwkl_iff_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "(100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, теорема Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и безвыборный вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`,",
+   "claim": "(100 Qed, 0 аксиом): конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null`, аналог теоремы Ю–Симпсона в теории типов с посылкой L3 `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null` и вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ без произвольного выбора — из посылок `L3_statement` и `UC_bool`",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 176,
    "theorem": "dd_implies_uc_bool",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
+   "claim": "`WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ без произвольного выбора — из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 176,
    "theorem": "em_uc_bool_proves_wkl",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "/ `em_bin_rep_wwkl_iff_segment_not_null` и безвыборный вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
+   "claim": "/ `em_bin_rep_wwkl_iff_segment_not_null` и вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ без произвольного выбора — из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 176,
    "theorem": "em_uc_bool_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "и безвыборный вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
+   "claim": "и вывод `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ без произвольного выбора — из посылок `L3_statement` и `UC_bool` (`em_uc_bool_proves_wkl`, `em_uc_bool_segment_not_null`, `dd_implies_uc_bool`).",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 55,
@@ -1124,10 +1124,10 @@
    "line": 29,
    "theorem": "higman_two_channel_wqo",
    "file": "src/settheory/HigmanGeneralAlphabet.v",
-   "claim": "Нэша-Уильямса); вместе с нею доказаны теорема Хейнса об отсутствии бесконечных антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `gordan_no_infinite_monomial_antichain`) и **гибридная теорема",
+   "claim": "последовательностей Нэша-Уильямса); вместе с нею доказаны теорема Хейнса об отсутствии бесконечных антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона** с мономиальной делимостью Гордана (`dickson_general_d`, `dickson_no_infinite_monomial_antichain`) и **гибридная теорема",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3d, 2026-12-04): Модуль P2.3d HigmanGeneralAlphabet.v (58 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 172,

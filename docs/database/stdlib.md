@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**715 files / 8305 Qed.** Score distribution: s5=1 / s4=28 / s3=99 / s2=247 / s1=318 / s0=22
+**716 files / 8322 Qed.** Score distribution: s5=1 / s4=28 / s3=99 / s2=248 / s1=318 / s0=22
 
 ---
 
@@ -30875,4 +30875,49 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Префиксный код с доказанным круговым ходом и сосчитанной длиной записи: общий слой и коды унарный, Голомба — Райса, зигзаг, поток целых с заголовком — шаг плана сжатия с машинной гарантией.
 > _Caveat:_ Коды известны (Golomb 1966; Rice 1979); машинно проверенные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq; список 27, Л19). Новое — только в корпусе: звено к сквозным теоремам шага С4. Оценка 2 поставлена при приёмке 04.12.2026.
+
+---
+
+## #1937 - `src/stdlib/compression/LosslessCodec.v` - score 2 (methods)
+
+**End-to-end lossless codec for integer series: decompress (compress p d) = Some d for every list of integers, 0 axioms**
+
+- **Topic.** The record: the code parameter p in unary, the length of the data (length code), then the stream of integer Haar coefficients of the data padded with zeros to the nearest power of two, each written by the Rice code after the zigzag map. The reader takes no parameter: p, the length and the number of levels are read off the record. Main theorem decompress_compress — for every list d and every p. Injectivity across parameters; no padding for lengths 2^k; exact length of the record as a formula; worst-case bound of the length through the magnitude of the data; a constant series of 2^k values costs one bit per value besides headers; three executable examples.
+- **Role.** Step S4, lossless half, of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2): the first of the two proved promises of the program. Built on the accepted files of steps S2 and S3 (IntegerHaarLossless.v, PrefixCodeRoundtrip.v). Feeds steps S5 (executable program) and K5 (size of the record of a compressed model).
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool; stdlib/compression/IntegerHaarLossless.v; stdlib/compression/PrefixCodeRoundtrip.v
+- **E/R/R.** _Elements:_ Finite lists of integers (the data); bit strings (the record). _Roles:_ compress p writes the record; decompress reads it back with no knowledge from outside; pad brings the length to a power of two; levels counts the Haar levels. _Rules:_ Reading undoes writing exactly: decompress (compress p d) = Some d for every d and p. P4: only finite lists; the guarantee is an equality of finite objects, no limit and no role-limit enters. _P4:_ 
+- **Classical counterpart.** Lossless transform coding of integer series: reversible integer wavelet (S-transform, lifting) followed by an entropy coder with a self-describing header — the scheme of lossless JPEG 2000 and of scientific lossless compressors. Machine-checked lossless codecs exist elsewhere (DEFLATE in Coq — Senjak, Hofmann 2016; DEFLATE/zlib/gzip in Lean 4, 2026; Huffman in Isabelle and Coq; QOI in Stainless; ANS in Agda).
+- **Tags.** compression, lossless, end-to-end, integer-Haar, Golomb-Rice, plan-C4, 0-axioms
+- **Notes.** Файл написан аудитором 04.12.2026 (шаг С4 плана, половина без потерь) поверх двух принятых файлов шагов С2 и С3. Собран вне дерева; все 21 объявление Closed under the global context (Print Assumptions); 17 Qed.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `levels` | Definition | число уровней Хаара: наименьшее k с n <= 2^k |
+| `pad` | Definition | дополнение данных нулями до длины 2^k |
+| `compress` | Definition | запись: параметр, длина, поток коэффициентов Хаара |
+| `decompress` | Definition | чтение записи без внешних сведений |
+| `le_pow2_levels` | Lemma | n <= 2 ^ levels n |
+| `pad_length` | Lemma | длина дополненных данных — степень двойки |
+| `firstn_pad` | Lemma | отсечение дополнения возвращает данные |
+| `pad_pow2` | Lemma | при длине 2^k дополнения нет |
+| `decompress_compress` | Theorem | ★ сквозной круговой ход: для всякого списка целых и всякого p распаковка возвращает данные |
+| `compress_injective` | Theorem | разные данные дают разные записи, даже при разных параметрах |
+| `compress_pow2` | Theorem | вид записи при длине 2^k |
+| `compress_length` | Theorem | точная длина записи в битах |
+| `compress_length_le` | Theorem | граница длины записи через размах данных |
+| `compress_constant_length` | Theorem | постоянный ряд из 2^k значений: один бит на значение сверх заголовков |
+| `lossless_example` | Example | исполняемый пример: семь значений с отрицательными числами |
+| `lossless_example_constant` | Example | 1024 равных значения записаны в 1083 бита |
+
+**Key lemmas (deep):**
+
+- **`decompress_compress`** - Первое из двух обещаний программы сжатия: распаковка возвращает в точности исходные данные. Доказано для всех списков целых любой длины и всех значений параметра кода; читатель не получает ничего, кроме записи. _(lossless, end-to-end, 0-axioms)_
+- **`compress_length_le`** - Размер записи ограничен явным числом через размах данных: 4M / 2^p + 1 + p бит на место (haar_range и zig_le_twice_abs) плюс заголовки. Основа для таблицы «степень сжатия» шага С5 и для стыка К5. _(length, worst-case)_
+- **`compress_constant_length`** - Исключает пустое исполнение: преобразование действительно сжимает — постоянный ряд из 2^k значений занимает около одного бита на значение. _(compression, sanity)_
+
+**Uniqueness - score 2 (methods).** Сквозная теорема режима без потерь для рядов целых: преобразование Хаара в целых, префиксный код и самоописывающая запись сцеплены в одно равенство decompress (compress p d) = Some d для всех входов.
+> _Caveat:_ Доказанные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq, QOI, ANS; список 27, Л19) — первенства здесь нет. Новое — только в корпусе: первое из двух обещаний плана; второе (режим с границей ошибки), где машинной записи в литературе не найдено, — впереди. Выборы, не вынужденные теоремой: дополнение нулями (до 1 + p бит на добавленное место), один параметр кода на все коэффициенты. О скорости и о степени сжатия на настоящих данных файл не говорит. Оценка 2 поставлена автором файла (аудитором) 04.12.2026.
 

@@ -1935,3 +1935,4 @@ num	path
 1934	src/foundation/PlacesFromDistinction.v
 1935	src/stdlib/compression/IntegerHaarLossless.v
 1936	src/stdlib/compression/PrefixCodeRoundtrip.v
+1937	src/stdlib/compression/LosslessCodec.v

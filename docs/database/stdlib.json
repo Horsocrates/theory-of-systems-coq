@@ -33636,5 +33636,152 @@
       "0-axioms"
     ],
     "notes": "Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 44 объявления Closed under the global context (Print Assumptions, прогон аудитора); 27 Qed."
+  },
+  {
+    "num": 1937,
+    "path": "src/stdlib/compression/LosslessCodec.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Lossless transform coding of integer series: reversible integer wavelet (S-transform, lifting) followed by an entropy coder with a self-describing header — the scheme of lossless JPEG 2000 and of scientific lossless compressors. Machine-checked lossless codecs exist elsewhere (DEFLATE in Coq — Senjak, Hofmann 2016; DEFLATE/zlib/gzip in Lean 4, 2026; Huffman in Isabelle and Coq; QOI in Stainless; ANS in Agda).",
+    "title": "End-to-end lossless codec for integer series: decompress (compress p d) = Some d for every list of integers, 0 axioms",
+    "topic": "The record: the code parameter p in unary, the length of the data (length code), then the stream of integer Haar coefficients of the data padded with zeros to the nearest power of two, each written by the Rice code after the zigzag map. The reader takes no parameter: p, the length and the number of levels are read off the record. Main theorem decompress_compress — for every list d and every p. Injectivity across parameters; no padding for lengths 2^k; exact length of the record as a formula; worst-case bound of the length through the magnitude of the data; a constant series of 2^k values costs one bit per value besides headers; three executable examples.",
+    "role": "Step S4, lossless half, of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2): the first of the two proved promises of the program. Built on the accepted files of steps S2 and S3 (IntegerHaarLossless.v, PrefixCodeRoundtrip.v). Feeds steps S5 (executable program) and K5 (size of the record of a compressed model).",
+    "qed": 17,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ZArith List Lia PeanoNat Bool",
+      "stdlib/compression/IntegerHaarLossless.v",
+      "stdlib/compression/PrefixCodeRoundtrip.v"
+    ],
+    "err": {
+      "elements": "Finite lists of integers (the data); bit strings (the record).",
+      "roles": "compress p writes the record; decompress reads it back with no knowledge from outside; pad brings the length to a power of two; levels counts the Haar levels.",
+      "rules": "Reading undoes writing exactly: decompress (compress p d) = Some d for every d and p. P4: only finite lists; the guarantee is an equality of finite objects, no limit and no role-limit enters."
+    },
+    "lemmas": [
+      {
+        "name": "levels",
+        "kind": "Definition",
+        "role": "число уровней Хаара: наименьшее k с n <= 2^k"
+      },
+      {
+        "name": "pad",
+        "kind": "Definition",
+        "role": "дополнение данных нулями до длины 2^k"
+      },
+      {
+        "name": "compress",
+        "kind": "Definition",
+        "role": "запись: параметр, длина, поток коэффициентов Хаара"
+      },
+      {
+        "name": "decompress",
+        "kind": "Definition",
+        "role": "чтение записи без внешних сведений"
+      },
+      {
+        "name": "le_pow2_levels",
+        "kind": "Lemma",
+        "role": "n <= 2 ^ levels n"
+      },
+      {
+        "name": "pad_length",
+        "kind": "Lemma",
+        "role": "длина дополненных данных — степень двойки"
+      },
+      {
+        "name": "firstn_pad",
+        "kind": "Lemma",
+        "role": "отсечение дополнения возвращает данные"
+      },
+      {
+        "name": "pad_pow2",
+        "kind": "Lemma",
+        "role": "при длине 2^k дополнения нет"
+      },
+      {
+        "name": "decompress_compress",
+        "kind": "Theorem",
+        "role": "★ сквозной круговой ход: для всякого списка целых и всякого p распаковка возвращает данные"
+      },
+      {
+        "name": "compress_injective",
+        "kind": "Theorem",
+        "role": "разные данные дают разные записи, даже при разных параметрах"
+      },
+      {
+        "name": "compress_pow2",
+        "kind": "Theorem",
+        "role": "вид записи при длине 2^k"
+      },
+      {
+        "name": "compress_length",
+        "kind": "Theorem",
+        "role": "точная длина записи в битах"
+      },
+      {
+        "name": "compress_length_le",
+        "kind": "Theorem",
+        "role": "граница длины записи через размах данных"
+      },
+      {
+        "name": "compress_constant_length",
+        "kind": "Theorem",
+        "role": "постоянный ряд из 2^k значений: один бит на значение сверх заголовков"
+      },
+      {
+        "name": "lossless_example",
+        "kind": "Example",
+        "role": "исполняемый пример: семь значений с отрицательными числами"
+      },
+      {
+        "name": "lossless_example_constant",
+        "kind": "Example",
+        "role": "1024 равных значения записаны в 1083 бита"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "decompress_compress",
+        "analysis": "Первое из двух обещаний программы сжатия: распаковка возвращает в точности исходные данные. Доказано для всех списков целых любой длины и всех значений параметра кода; читатель не получает ничего, кроме записи.",
+        "tags": [
+          "lossless",
+          "end-to-end",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "compress_length_le",
+        "analysis": "Размер записи ограничен явным числом через размах данных: 4M / 2^p + 1 + p бит на место (haar_range и zig_le_twice_abs) плюс заголовки. Основа для таблицы «степень сжатия» шага С5 и для стыка К5.",
+        "tags": [
+          "length",
+          "worst-case"
+        ]
+      },
+      {
+        "name": "compress_constant_length",
+        "analysis": "Исключает пустое исполнение: преобразование действительно сжимает — постоянный ряд из 2^k значений занимает около одного бита на значение.",
+        "tags": [
+          "compression",
+          "sanity"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Сквозная теорема режима без потерь для рядов целых: преобразование Хаара в целых, префиксный код и самоописывающая запись сцеплены в одно равенство decompress (compress p d) = Some d для всех входов.",
+      "caveat": "Доказанные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq, QOI, ANS; список 27, Л19) — первенства здесь нет. Новое — только в корпусе: первое из двух обещаний плана; второе (режим с границей ошибки), где машинной записи в литературе не найдено, — впереди. Выборы, не вынужденные теоремой: дополнение нулями (до 1 + p бит на добавленное место), один параметр кода на все коэффициенты. О скорости и о степени сжатия на настоящих данных файл не говорит. Оценка 2 поставлена автором файла (аудитором) 04.12.2026."
+    },
+    "tags": [
+      "compression",
+      "lossless",
+      "end-to-end",
+      "integer-Haar",
+      "Golomb-Rice",
+      "plan-C4",
+      "0-axioms"
+    ],
+    "notes": "Файл написан аудитором 04.12.2026 (шаг С4 плана, половина без потерь) поверх двух принятых файлов шагов С2 и С3. Собран вне дерева; все 21 объявление Closed under the global context (Print Assumptions); 17 Qed."
   }
 ]

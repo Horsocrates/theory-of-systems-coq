@@ -552,10 +552,10 @@
    "line": 256,
    "theorem": "wkl_implies_wwkl",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "в `ProcessNullCovers.v`) и конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4)",
+   "claim": "оговорки `NOT claimed` в `ProcessNullCovers.v`) и конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и аналогом теоремы Ю–Симпсона в теории типов с посылкой L3 `em_wwkl_iff_coded_segment_not_null` /",
    "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 256,
@@ -570,37 +570,37 @@
    "line": 256,
    "theorem": "wwkl_implies_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "и конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) безвыборное",
+   "claim": "в `ProcessNullCovers.v`) и конструктивная эквивалентность `measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и аналогом теоремы Ю–Симпсона в теории типов с посылкой L3 `em_wwkl_iff_coded_segment_not_null` /",
    "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 256,
    "theorem": "wkl_implies_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "`measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) безвыборное доказательство `WKL` и",
+   "claim": "эквивалентность `measure_fan_iff_coded_segment_not_null` вместе с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и аналогом теоремы Ю–Симпсона в теории типов с посылкой L3 `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) доказательство",
    "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 256,
    "theorem": "em_wwkl_iff_coded_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "с цепью `WKL -> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) безвыборное доказательство `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из",
+   "claim": "-> WWKL -> ~ null_set (segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и аналогом теоремы Ю–Симпсона в теории типов с посылкой L3 `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) доказательство `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ без произвольного выбора",
    "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 256,
    "theorem": "em_bin_rep_wwkl_iff_segment_not_null",
    "file": "src/process/ProcessMeasureWeakKonig.v",
-   "claim": "(segment_points c d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и теоремой Ю–Симпсона `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) безвыборное доказательство `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ из `L3_statement` и однозначного булева выбора",
+   "claim": "d)` (`wkl_implies_wwkl`, `wwkl_implies_segment_not_null`, `wkl_implies_segment_not_null`) и аналогом теоремы Ю–Симпсона в теории типов с посылкой L3 `em_wwkl_iff_coded_segment_not_null` / `em_bin_rep_wwkl_iff_segment_not_null`; (4) доказательство `WKL` и $\\neg\\,\\mathrm{null\\_set}(\\mathrm{segment\\_points}\\;c\\;d)$ без произвольного выбора — из `L3_statement` и однозначного",
    "page_price": "0 аксиом (посылки L3 / UC_bool явные)",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 150,
