@@ -7,6 +7,9 @@
      tosz cq  <tolerance> <input.txt> <output>
                                             a series of decimal numbers kept within the tolerance
      tosz d   <input> <output>              decompress; the kind of content is read off the record
+     tosz k8 | k16 | ki <input> <output.txt>, tosz kq <tolerance> <input.txt> <output.txt>
+                                            print what the codec gives to compress: the series of
+                                            integers and its Haar coefficients (no record is made)
 
    The writers and the reader are the extracted definitions of FileContainer.v (module
    Tos_codec): encode_bytes8, encode_bytes16, encode_ints, encode_rationals and decode.  Proved
@@ -198,7 +201,9 @@ let usage () =
     \  tosz c16 <вход> <выход>                 файл 16-битных отсчётов, младший байт первым\n\
     \  tosz ci  <вход.txt> <выход>             ряд целых, по одному в строке\n\
     \  tosz cq  <допуск> <вход.txt> <выход>    ряд десятичных чисел с допуском (например 0.01)\n\
-    \  tosz d   <вход> <выход>                 распаковать\n";
+    \  tosz d   <вход> <выход>                 распаковать\n\
+    \  tosz k8 | k16 | ki <вход> <выход.txt>   ряд, который получает compress, и его коэффициенты Хаара\n\
+    \  tosz kq  <допуск> <вход.txt> <выход.txt> то же для ряда десятичных чисел (номера ступеней сетки)\n";
   exit 2
 
 type kind = C8 | C16 | CI | CQ of q * string
@@ -286,6 +291,39 @@ let compress_cmd kind input output =
   Printf.printf "  проверка распаковкой (извлечённый decode): %s\n" verdict;
   Printf.printf "  время: сжатие %.2f с, проверка %.2f с\n" (t1 -. t0) (t2 -. t1)
 
+(* ------------------------------------------------------------------------------------------ *)
+(* What the codec writes (step "the limit of compression"): the series of integers that the     *)
+(* writer gives to compress, and its Haar coefficients haar_encode (levels n) (pad series), both  *)
+(* computed by the extracted code.  Output, one number per line: n; the n values of the series;  *)
+(* N (the padded length); the N coefficients.  Read by tools/tosz/limit.cjs.                     *)
+(* ------------------------------------------------------------------------------------------ *)
+
+let series_cmd kind input output =
+  let raw = read_file input in
+  let s =
+    match kind with
+    | C8 -> List.map Z.of_nat (nats_of_string raw)
+    | C16 ->
+        if String.length raw mod 2 <> 0 then
+          fail "длина файла %d байт нечётна: 16-битные отсчёты требуют чётного числа байтов" (String.length raw);
+        samples16 (nats_of_string raw)
+    | CI ->
+        List.mapi (fun i l -> match parse_int l with
+            | Some z -> z
+            | None -> fail "строка %d: не целое число: %S" (i + 1) l) (lines_of_string raw)
+    | CQ (eps, _) ->
+        let d = List.mapi (fun i l -> match parse_decimal l with
+            | Some x -> x
+            | None -> fail "строка %d: не десятичное число: %S" (i + 1) l) (lines_of_string raw) in
+        indices (qmult q_two eps) d
+  in
+  let cs = haar_encode (levels (length s)) (pad s) in
+  let n = List.length s and big = List.length cs in
+  let lines = (string_of_int n :: List.map string_of_z s) @ (string_of_int big :: List.map string_of_z cs) in
+  write_file output (text_of_lines lines);
+  let name = match kind with C8 -> "k8" | C16 -> "k16" | CI -> "ki" | CQ _ -> "kq" in
+  Printf.printf "tosz %s: %s -> %s\n  ряд: %d чисел; коэффициентов Хаара: %d\n" name input output n big
+
 let decompress_cmd input output =
   let t0 = Sys.time () in
   let raw = read_file input in
@@ -313,6 +351,13 @@ let () =
          | Some eps when qle_bool eps q_zero = false -> compress_cmd (CQ (qred eps, e)) i o
          | _ -> fail "допуск должен быть положительной десятичной записью, например 0.01: %S" e)
     | ["d"; i; o] -> decompress_cmd i o
+    | ["k8"; i; o] -> series_cmd C8 i o
+    | ["k16"; i; o] -> series_cmd C16 i o
+    | ["ki"; i; o] -> series_cmd CI i o
+    | ["kq"; e; i; o] ->
+        (match parse_decimal e with
+         | Some eps when qle_bool eps q_zero = false -> series_cmd (CQ (qred eps, e)) i o
+         | _ -> fail "допуск должен быть положительной десятичной записью, например 0.01: %S" e)
     | _ -> usage ()
   with Fail m ->
     prerr_endline ("tosz: ошибка: " ^ m);

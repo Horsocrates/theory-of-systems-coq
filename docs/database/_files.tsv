@@ -2149,3 +2149,7 @@ num	path
 2148	src/stdlib/CrystallographicOrders.v
 2149	src/stdlib/ExpectationProcess.v
 2150	src/stdlib/WidthProcessKernel.v
+2151	src/stdlib/compression/KraftInequality.v
+2152	src/stdlib/compression/CompressionLimit.v
+2153	src/stdlib/compression/NoUniversalCompression.v
+2154	src/stdlib/compression/CompressionLimitExamples.v

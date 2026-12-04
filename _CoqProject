@@ -2203,3 +2203,7 @@ src/stdlib/compression/QuantizationTrialResults.v
 src/stdlib/compression/IrisTrialData.v
 src/stdlib/compression/IrisTrialResults.v
 src/stdlib/compression/FileContainer.v
+src/stdlib/compression/KraftInequality.v
+src/stdlib/compression/CompressionLimit.v
+src/stdlib/compression/NoUniversalCompression.v
+src/stdlib/compression/CompressionLimitExamples.v

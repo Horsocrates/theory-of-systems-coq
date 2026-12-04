@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**730 files / 8665 Qed.** Score distribution: s5=1 / s4=28 / s3=102 / s2=254 / s1=321 / s0=24
+**734 files / 8735 Qed.** Score distribution: s5=1 / s4=28 / s3=102 / s2=255 / s1=323 / s0=25
 
 ---
 
@@ -31661,4 +31661,204 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 1 (exposition).** Самодостаточная демонстрация на геометрической сумме Σ_{i<n} (xy)^i строгого роста и недостижимости предела 1/(1 - xy) при конечной ширине n.
 > _Caveat:_ Несмотря на отсылки к NTK/NNGP в заголовке, нейронные сети, случайные веса, нелинейные активации и якобианы не формализованы: доказана только арифметика геометрической прогрессии и exists (S B) в width_unbounded.
+
+---
+
+## #2151 - `src/stdlib/compression/KraftInequality.v` - score 1 (exposition)
+
+**Kraft's inequality in natural numbers: for a prefix-free list of words not longer than N the sum of 2^(N - length) is at most 2^N; every code read by a decoder that returns the rest of the string is prefix-free, 0 axioms**
+
+- **Topic.** A word is a list of bits. prefix_free: no word of the list is a beginning of another one. kraft_sum N cs is the sum of 2^(N - length c): the classical sum of 2^(-length) multiplied by 2^N, so no fractions and no logarithms are needed. kraft_inequality: prefix_free cs and all lengths at most N give kraft_sum N cs <= 2^N (induction on N, the list is split by the first bit). decodable_prefix_free: if dec1 (enc a ++ rest) = Some (a, rest) for all a and rest, the codewords of pairwise different symbols form a prefix-free list. kraft_decodable: the inequality for such a code.
+- **Role.** Door 3 ('the limit of compression') of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.4; brief Книги/Аудит-тома-Математика/34). First of the four files: the inequality that the limit of CompressionLimit.v rests on. The premise of decodable_prefix_free is exactly the form of the roundtrip theorems of PrefixCodeRoundtrip.v, so the proved Rice code falls under it.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Lia PeanoNat Bool
+- **E/R/R.** _Elements:_ Words (finite lists of bits); finite lists of words. _Roles:_ is_prefix — one word begins another; prefix_free — the property of the list; kraft_sum — the integer measure of the list. _Rules:_ The measure of a prefix-free list does not exceed 2^N. P4: finite lists, natural numbers only; the statement holds for every N. _P4:_ 
+- **Classical counterpart.** Kraft's inequality for prefix codes (L. G. Kraft, 1949): the sum of 2^(-length) over the codewords is at most 1.
+- **Tags.** compression, kraft, prefix-code, limit, plan-door3, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `is_prefix` | Definition | слово u — начало слова v |
+| `prefix_free` | Fixpoint | беспрефиксный список слов: ни одно слово не начало другого |
+| `kraft_sum` | Definition | сумма Крафта в целых числах: сумма 2^(N − длина) по словам |
+| `tails` | Fixpoint | хвосты слов, начинающихся с данного бита |
+| `in_tails` | Lemma | хвост лежит в списке хвостов тогда и только тогда, когда слово с этим битом лежит в списке |
+| `is_prefix_cons` | Lemma | начало сохраняется при добавлении общего первого бита |
+| `prefix_free_tails` | Lemma | хвосты беспрефиксного списка беспрефиксны |
+| `kraft_sum_cons` | Lemma | сумма Крафта списка с добавленным словом |
+| `kraft_sum_split` | Lemma | сумма Крафта разбивается по первому биту |
+| `prefix_free_nil` | Lemma | пустое слово в беспрефиксном списке стоит одно |
+| `kraft_inequality` | Theorem | ★ неравенство Крафта в целых числах: сумма 2^(N − длина) не больше 2^N |
+| `decodable_prefix_free` | Theorem | ★ код, читаемый декодером с остатком строки, беспрефиксен на разных символах |
+| `kraft_decodable` | Theorem | ★ неравенство Крафта для всякого читаемого кода |
+
+**Key lemmas (deep):**
+
+- **`kraft_inequality`** - Запись неравенства Крафта без дробей: обе части умножены на 2^N. Индукция по N; список делится по первому биту (tails), пустое слово в беспрефиксном списке может стоять только в одиночку (prefix_free_nil). _(kraft, prefix-code, integer-form)_
+- **`decodable_prefix_free`** - Связь с доказанными кодеками: посылка — теорема о чтении с остатком строки, в том виде, в каком она доказана для кода Райса. Беспрефиксность поэтому не предполагается отдельно, а выводится. _(decoder, prefix-code)_
+
+**Uniqueness - score 1 (exposition).** Неравенство Крафта в целых числах и вывод беспрефиксности из теоремы о чтении с остатком строки.
+> _Caveat:_ Неравенство Крафта (Крафт, 1949; Макмиллан, 1956) и теоремы Шеннона о кодировании источника (1948) классические; машинные формализации теорем Шеннона в других системах известны. Обратное утверждение (беспрефиксный код с заданными длинами существует) и неравенство Макмиллана для всякого однозначно читаемого кода не доказаны. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+---
+
+## #2152 - `src/stdlib/compression/CompressionLimit.v` - score 2 (methods)
+
+**The limit of a symbol code in integers, without logarithms: n^n <= 2^L * prod n_a^(n_a) for every decodable code that writes a series value by value; the proved Rice code and the whole record of compress do not go below it, 0 axioms**
+
+- **Topic.** For a series l of n values, where the value a occurs n_a times, type_weight l is the product of n_a^(n_a) over the different values. symbol_code_limit: if a code enc is read by a decoder that returns the rest of the string, then n^n <= 2^(length of the record) * type_weight l. Taking logarithms this is L >= n*H, the entropy bound; here it is one inequality between natural numbers. The proof: Kraft (KraftInequality.v), an integer Gibbs inequality (gibbs_integer), which rests on an integer inequality between the arithmetic and the geometric mean (am_gm_nat). limit_bits l is the least L with this inequality, computed in Z (limit_bits_spec). limit_attained_dyadic: for frequencies with n_a * 2^l = n the bound is an equality. rice_payload_limit: for every parameter p the Rice record of a list is at least limit_bits of that list. compress_limit: the whole record of compress p d is at least limit_bits of the Haar coefficients of d.
+- **Role.** Door 3 ('the limit of compression') of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.4; brief Книги/Аудит-тома-Математика/34). The main file of the step: it gives the number against which the size of a record is measured (tools/tosz/limit.cjs, table in the plan). The bound concerns codes that write one codeword per value; it says nothing about codes that use the order of the values or a transform.
+- **Counts.** Qed 33 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool Arith; stdlib/compression/IntegerHaarLossless.v; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v; stdlib/compression/KraftInequality.v
+- **E/R/R.** _Elements:_ A finite series of values; its different values with their frequencies; the record of the series (a list of bits). _Roles:_ type_weight — the weight of the type of the series (frequencies only, the order is forgotten); limit_bits — the least length allowed by the inequality; enc, dec1 — the code under the bound. _Rules:_ n^n <= 2^L * type_weight for every decodable symbol code; equality for dyadic frequencies. P4: the bound is an inequality between natural numbers for a given finite series; entropy as a real number is not introduced. _P4:_ 
+- **Classical counterpart.** The converse part of Shannon's source coding theorem for symbol codes: the expected length of a uniquely decodable code is at least the entropy; n*H(empirical distribution) as the lower bound for the length of a symbol-by-symbol record of a series.
+- **Tags.** compression, entropy-bound, kraft, gibbs, am-gm, rice, limit, plan-door3, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+**Lemmas (37):**
+
+| name | kind | role |
+|---|---|---|
+| `prod_list` | Definition | произведение списка натуральных чисел |
+| `prod_list_cons` | Lemma | произведение списка с добавленным числом |
+| `prod_list_app` | Lemma | произведение сцепления списков |
+| `prod_list_repeat` | Lemma | произведение m одинаковых чисел — степень |
+| `list_sum_repeat` | Lemma | сумма m одинаковых чисел |
+| `pow_self_pos` | Lemma | n^n положительно |
+| `two_squares` | Lemma | 2cd не больше c² + d² |
+| `am_gm_two` | Lemma | неравенство о среднем для двух чисел с весами 1 и n |
+| `am_gm_step` | Lemma | шаг индукции неравенства о среднем |
+| `am_gm_nat` | Theorem | ★ среднее арифметическое не меньше среднего геометрического, в целых: k^k · ∏x ≤ (Σx)^k |
+| `gibbs_two` | Lemma | целочисленное неравенство Гиббса для двух слагаемых |
+| `gibbs_integer` | Theorem | ★ целочисленное неравенство Гиббса для списка пар (частота, вес) |
+| `prod_pow2` | Lemma | произведение степеней двойки — степень двойки с суммой показателей |
+| `sum_split_lengths` | Lemma | сумма длин и сумма дополнений до N дают N·n |
+| `kraft_code_limit` | Theorem | ★ из неравенства Крафта: n^n ≤ 2^L · ∏ n_a^(n_a), где L — сумма частота × длина |
+| `limit_attained_dyadic` | Theorem | ★ при частотах вида n_a · 2^l = n граница достигается равенством |
+| `list_sum_map_add` | Lemma | сумма поточечной суммы |
+| `list_sum_map_zero` | Lemma | сумма нулей |
+| `sum_indicator` | Lemma | сумма с индикатором одной точки |
+| `sum_count_occ` | Lemma | сумма по разным значениям с частотами равна сумме по ряду |
+| `length_flat_map_sum` | Lemma | длина записи ряда — сумма длин слов |
+| `length_enc_le` | Lemma | длина слова не больше длины всей записи |
+| `list_sum_ones` | Lemma | сумма единиц — длина |
+| `type_weight` | Definition | вес типа ряда: произведение n_a^(n_a) по разным значениям |
+| `symbol_code_limit` | Theorem | ★ предел знакового кода: n^n ≤ 2^(длина записи) · вес типа — для всякого читаемого кода «значение за значением» |
+| `type_weight_Z` | Definition | вес типа ряда целых, в Z (для вычисления ядром) |
+| `limit_bits` | Definition | предел в битах: наименьшее L с n^n ≤ 2^L · вес типа |
+| `type_weight_Z_spec` | Theorem | вес в Z равен весу в nat |
+| `type_weight_Z_pos` | Lemma | вес типа положителен |
+| `pow_self_pos_Z` | Lemma | n^n положительно в Z |
+| `limit_bits_spec` | Theorem | ★ limit_bits — в точности наименьшее L, при котором выполнено неравенство предела |
+| `symbol_code_limit_bits` | Theorem | ★ запись ряда целых читаемым знаковым кодом не короче limit_bits |
+| `rice_payload_limit` | Theorem | ★ код Райса доказанного кодека при любом параметре не короче предела ряда, который он пишет |
+| `compress_limit` | Theorem | ★ вся запись compress не короче предела своих коэффициентов Хаара |
+| `limit_bits_small` | Example | пример: предел ряда из восьми значений — 14 бит |
+| `limit_bits_const` | Example | пример: предел постоянного ряда — 0 |
+| `limit_bits_empty` | Example | пример: предел пустого ряда — 0 |
+
+**Key lemmas (deep):**
+
+- **`symbol_code_limit`** - Предел без логарифмов и вещественных чисел: n^n ≤ 2^L · ∏ n_a^(n_a). После логарифмирования это L ≥ n·H; здесь энтропия как число не вводится, остаётся одно неравенство между натуральными числами. Посылка — чтение с остатком строки; беспрефиксность выводится (decodable_prefix_free). _(entropy-bound, integer-form, symbol-code)_
+- **`gibbs_integer`** - Целочисленное неравенство Гиббса: n^n · ∏ w^c ≤ (Σw)^n · ∏ c^c. Выводится из неравенства о средних am_gm_nat, которое доказано индукцией в целых числах (am_gm_two, am_gm_step). _(gibbs, am-gm, integer-form)_
+- **`limit_bits_spec`** - limit_bits — не оценка, а в точности наименьшее L, при котором неравенство предела выполнено: (limit_bits l ≤ L) ⟺ n^n ≤ 2^L · вес. Поэтому числа, которые считает ядро в CompressionLimitExamples.v, и есть предел. _(specification, computation)_
+- **`compress_limit`** - Доказанный кодек под пределом не проходит: вся запись compress не короче предела своих коэффициентов Хаара, при любом параметре. О пределе исходного ряда теорема не говорит: преобразование меняет частоты, и на плавных рядах запись короче предела исходных значений. _(codec, rice, haar)_
+
+**Uniqueness - score 2 (methods).** Обратная часть теоремы о кодировании источника для знаковых кодов записана одним неравенством между натуральными числами и связана с доказанным кодеком корпуса: его запись этого предела не нарушает.
+> _Caveat:_ Неравенство Крафта (Крафт, 1949; Макмиллан, 1956) и теоремы Шеннона о кодировании источника (1948) классические; машинные формализации теорем Шеннона в других системах известны. Это предел кода «значение за значением»: коды, которые пользуются порядком значений или преобразованием (словари gzip и xz, код по группам, сам переход к коэффициентам Хаара), под него не подпадают. Не доказано: существование кода, подходящего к пределу ближе чем на бит на значение (прямая часть теоремы Шеннона); предел для кода со своим параметром на каждом уровне разложения. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+---
+
+## #2153 - `src/stdlib/compression/NoUniversalCompression.v` - score 1 (exposition)
+
+**No reversible record shortens all inputs: among the strings of length n there is one with a record not shorter than n; the proved codec is no exception, 0 axioms, the existence by finite search**
+
+- **Topic.** all_strings n is the list of the 2^n strings of bits of length n, without repetitions. short_codes_are_few: for a map into strings that is injective on a list without repetitions, fewer than 2^k elements have an image shorter than k. some_code_is_long: among 2^k different inputs there is one with a record of length at least k. no_universal_compressor: for every injective f on strings and every n there is x of length n with n <= length (f x). few_inputs_shrink: fewer than 2^(n+1-k) inputs of length n are shortened by k bits. compress_some_series_long: for every parameter p and every n there is a series of zeros and ones of length n whose record compress p is not shorter than n bits.
+- **Role.** Door 3 ('the limit of compression') of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.4; brief Книги/Аудит-тома-Математика/34). The third file: the general boundary that no codec crosses, stated for every reversible record and applied to the proved codec.
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool; stdlib/compression/IntegerHaarLossless.v; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v
+- **E/R/R.** _Elements:_ Strings of bits of a given length; a reversible record (an injective map into strings). _Roles:_ all_strings — the finite stock of inputs; shorter_than — the finite stock of short records; f — the record under the bound. _Rules:_ Short records are fewer than the inputs, so some input is not shortened. P4: the witness is found by a finite search over 2^n strings; the law of excluded middle is not used. _P4:_ 
+- **Classical counterpart.** The counting argument: no lossless compressor shortens every input; fewer than 2^(n+1-k) strings of length n can be shortened by k bits.
+- **Tags.** compression, pigeonhole, counting, limit, plan-door3, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `all_strings` | Fixpoint | все строки битов длины n |
+| `all_strings_length` | Theorem | строк длины n ровно 2^n |
+| `all_strings_spec` | Theorem | строка лежит в списке тогда и только тогда, когда её длина n |
+| `NoDup_map_cons` | Lemma | приписывание бита сохраняет отсутствие повторов |
+| `NoDup_app_disjoint` | Lemma | сцепление непересекающихся списков без повторов |
+| `all_strings_NoDup` | Theorem | в списке всех строк длины n повторов нет |
+| `shorter_than` | Definition | все строки короче k |
+| `shorter_than_spec` | Lemma | строка лежит в списке тогда и только тогда, когда она короче k |
+| `shorter_than_length` | Lemma | строк короче k ровно 2^k − 1 |
+| `NoDup_map_inj_on` | Lemma | образ списка без повторов при обратимом на нём отображении — без повторов |
+| `short_codes_are_few` | Theorem | ★ записей короче k у обратимой записи меньше 2^k |
+| `filter_all` | Lemma | фильтр, пропускающий всё, списка не меняет |
+| `some_code_is_long` | Theorem | ★ среди 2^k разных входов есть вход с записью не короче k |
+| `no_universal_compressor` | Theorem | ★ обратимая запись не укорачивает все входы: при каждом n есть вход длины n с записью не короче n |
+| `few_inputs_shrink` | Theorem | ★ укоротить на k бит можно меньше 2^(n+1−k) входов длины n |
+| `bits_as_series` | Definition | строка битов как ряд из нулей и единиц |
+| `bits_as_series_injective` | Lemma | разные строки дают разные ряды |
+| `compress_some_series_long` | Theorem | ★ доказанный кодек не исключение: при каждом n и каждом параметре есть ряд длины n с записью не короче n |
+
+**Key lemmas (deep):**
+
+- **`no_universal_compressor`** - Счётный довод: строк короче n меньше, чем строк длины n, а обратимая запись разные входы пишет по-разному. Свидетель существования получен конечным перебором по списку all_strings n, без закона исключённого третьего. _(pigeonhole, counting, constructive)_
+- **`compress_some_series_long`** - Тот же довод для доказанного кодека: обратимость compress взята из теоремы о восстановлении LosslessCodec.v, строки битов вложены в ряды из нулей и единиц. _(codec, pigeonhole)_
+
+**Uniqueness - score 1 (exposition).** Счётный довод о невозможности записи, укорачивающей все входы, с конструктивным свидетелем и применением к доказанному кодеку.
+> _Caveat:_ Довод классический и входит в учебники. Утверждение говорит о существовании длинной записи при каждой длине входа, а не о доле таких входов сверх оценки few_inputs_shrink. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+---
+
+## #2154 - `src/stdlib/compression/CompressionLimitExamples.v` - score 0 (infrastructure)
+
+**The limit against the record on two real series and one short series, computed by the kernel: Iris petal length (limit of the coefficients 891 bits, Rice record 1151), a wave of 1024 samples (4662 and 5029), a series where the Rice code is one bit above the limit (30 and 31), 0 axioms**
+
+- **Topic.** Three series: iris_petal_x10 (the 150 petal lengths of the Iris data set in tenths of a centimetre), wave_1024 (the first 1024 samples of the test wave of the trial of step C5), halving_series (16 values with frequencies 8, 4, 2, 1, 1). For the first two the kernel computes limit_bits of the series, limit_bits of its Haar coefficients, the length of the Rice record at the chosen parameter and the length of the whole record of compress. For the Iris series the limit of the coefficients (891) is above the limit of the raw values (756): the series is short and padded to 256; for the wave the transform lowers the limit (8084 against 4662).
+- **Role.** Door 3 ('the limit of compression') of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.4; brief Книги/Аудит-тома-Математика/34). The fourth file: the numbers of the plan table that are certified by the kernel; the script tools/tosz/limit.cjs gives the same numbers on these series (17 of 17) and extends the table to the 29 files of the trial of step C5.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool Arith; stdlib/compression/IntegerHaarLossless.v; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v; stdlib/compression/KraftInequality.v; stdlib/compression/CompressionLimit.v
+- **E/R/R.** _Elements:_ Three concrete series of integers and the Haar coefficients of two of them. _Roles:_ The series under measurement; limit_bits — the measure; the Rice record and the record of compress — what is measured. _Rules:_ Each number is an equality computed by the kernel (vm_compute). P4: concrete finite data. _P4:_ 
+- **Classical counterpart.** A table of an empirical comparison of a compressor with the entropy bound of its input. Here the numbers of the table are equalities checked by the kernel.
+- **Tags.** compression, limit, trial, data, iris, kernel-computed, plan-door3
+- **Notes.** Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `iris_petal_x10` | Definition | ряд пробы: длина лепестка ирисов, 150 значений в десятых долях сантиметра |
+| `wave_1024` | Definition | ряд пробы: первые 1024 отсчёта волны wave1k |
+| `iris_petal_coeffs` | Definition | коэффициенты Хаара ряда ирисов (256 чисел) |
+| `iris_petal_length` | Example | в ряде ирисов 150 значений |
+| `iris_petal_coeffs_length` | Example | коэффициентов 256 |
+| `iris_petal_limit_raw` | Example | ирисы: предел исходного ряда — 756 бит |
+| `iris_petal_limit_coeffs` | Example | ирисы: предел коэффициентов — 891 бит |
+| `iris_petal_rice_payload` | Example | ирисы: код Райса при p = 2 — 1151 бит |
+| `iris_petal_record` | Example | ирисы: вся запись compress при p = 2 — 1188 бит |
+| `wave_1024_coeffs` | Definition | коэффициенты Хаара ряда волны |
+| `wave_1024_length` | Example | в ряде волны 1024 значения |
+| `wave_1024_limit_raw` | Example | волна: предел исходного ряда — 8084 бит |
+| `wave_1024_limit_coeffs` | Example | волна: предел коэффициентов — 4662 бит |
+| `wave_1024_rice_payload` | Example | волна: код Райса при p = 3 — 5029 бит |
+| `wave_1024_record` | Example | волна: вся запись compress при p = 3 — 5077 бит |
+| `halving_series` | Definition | ряд с частотами 8, 4, 2, 1, 1 из 16 |
+| `halving_limit` | Example | его предел — 30 бит |
+| `halving_rice_payload` | Example | код Райса при p = 0 — 31 бит: на один бит выше предела |
+
+**Key lemmas (deep):**
+
+- **`iris_petal_limit_coeffs`** - На коротком ряде преобразование предел поднимает: 891 бит у коэффициентов против 756 у исходных значений (150 значений дополняются до 256). Запись кодом Райса — 1151 бит, в 1,29 раза выше предела коэффициентов. _(iris, limit, kernel-computed)_
+- **`halving_rice_payload`** - Ряд, на котором код Райса отстоит от предела на один бит (31 против 30): показывает, что граница rice_payload_limit не грубая. _(tightness, rice)_
+
+**Uniqueness - score 0 (infrastructure).** Числа пробы, посчитанные ядром; общих утверждений нет.
+> _Caveat:_ То, что выбранный параметр кода Райса наименьший по длине среди 0..24, проверено сценарием, а не ядром. Остальная таблица «запись против предела» (29 файлов) посчитана сценарием tools/tosz/limit.cjs — кодом без доказательства; его числа на этих рядах совпали с числами ядра и с независимым расчётом аудитора. Данные ирисов: UCI Machine Learning Repository, Iris, CC BY 4.0. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
 
