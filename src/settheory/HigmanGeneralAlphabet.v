@@ -13,8 +13,8 @@
               MultiBar as finite-product accessibility over active letter slots;
               T a zs ws (Coquand-Fridlender stripping relation) as inductive
               descent reducing head-matched words a :: u to tails u;
-              Fin k as canonical k-letter alphabet resolving PHorizon row
-              RHigmanGeneralAlphabet of ChoicePriceMap.v.
+              Fin k as canonical k-letter alphabet resolving the former PHorizon
+              row RHigmanGeneralAlphabet of ChoicePriceMap.v (PZero since 2026-12-04).
     Rules:    1. Part I (Constructive Algebra of Bar-WQOs, 0 axioms):
                  Bar (Good R) [] is closed under empty types (bar_good_empty),
                  monotonicity/pullbacks (bar_good_pullback, wqo_retraction),
@@ -1118,7 +1118,9 @@ Qed.
 (** Machine-checked resolution certificate for Part X's former PHorizon row
     ChoicePriceMap.RHigmanGeneralAlphabet ("Higman's lemma for an alphabet
     of two or more letters"):
-      1. ChoicePriceMap.v previously recorded RHigmanGeneralAlphabet at PHorizon;
+      1. ChoicePriceMap.v recorded RHigmanGeneralAlphabet at PHorizon until
+         2026-12-04; by the author's word the ledger row now reads PZero, and the
+         first conjunct below states the ledger entry next to the theorems backing it;
       2. Higman's lemma now holds with 0 axioms (PZero: Closed under the global
          context) for bool (2 letters), for Fin k for EVERY k : nat, and for ANY
          finite enumerated alphabet (A, A_eq_dec, alphabet);
@@ -1126,7 +1128,7 @@ Qed.
          hybrid Higman-Dickson configuration space Sigma^* x N^d all hold with
          0 axioms as well. *)
 Theorem higman_horizon_resolved :
-  CPM.price CPM.RHigmanGeneralAlphabet = CPM.PHorizon /\
+  CPM.price CPM.RHigmanGeneralAlphabet = CPM.PZero /\
   is_wqo (list_le (@eq bool)) /\
   (forall k : nat, is_wqo (list_le (@eq (Fin k)))) /\
   (forall (A : Type) (eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A),

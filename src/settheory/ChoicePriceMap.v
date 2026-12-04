@@ -12,9 +12,9 @@
                             theory does not build and P4 excludes.
               PZero lies below PL3 and PL4; PL3 and PL4 are incomparable; both lie below
               PL3_L4 (price_le).  Every PROVEN result stays below PHorizon and PBoundary.
-    STATUS:   20 Qed, 0 Admitted, 0 axioms
+    STATUS:   21 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: June 2026 (tiers corrected October 2026; registry
-              brought to the compiler November 2026)
+              brought to the compiler November 2026; Higman row December 2026)
 
     An AUDIT layer — a CLASSIFICATION, not a theorem about the results: the table below
     is a decidable function written by hand, and each entry is cross-checked against
@@ -58,6 +58,12 @@
                            new rows RCompletedChoiceGraph, RHigmanGeneralAlphabet;
       proven_results_below_boundary used to be a conjunction of ten [True]; it now says
                            which rows of the table are NOT below the boundary.
+    CORRECTION (2026-12-04), by the author's word, after HigmanGeneralAlphabet.v:
+      RHigmanGeneralAlphabet PHorizon -> PZero (higman_general_alphabet: Higman's lemma
+                           for EVERY finite alphabet with decidable equality is closed
+                           under the global context).  The rows not built are now two
+                           (horizon_rows_exactly), the rows not below the boundary four
+                           (proven_results_below_boundary).
 *)
 
 From Stdlib Require Import List.
@@ -93,7 +99,7 @@ Inductive ResultName : Set :=
   | RCountabilityQ | RDiagonal | RCantorGeneral
   | RShrinkingIntervals | RIntervalGivenRate
   | RSchroederBernsteinDefinite
-  | RCantorBendixson | RKruskalFamilies | RHigman
+  | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet
   | RGameTreeDeterminacy
   | ROrdinalInduction | RTransfiniteLevel
   | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes
@@ -104,7 +110,7 @@ Inductive ResultName : Set :=
   (* classic + L4_witness *)
   | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy
   (* not built *)
-  | RFullKruskal | RBorelDeterminacy | RHigmanGeneralAlphabet
+  | RFullKruskal | RBorelDeterminacy
   (* forbidden object *)
   | RPowerSetObject | RCompletedChoiceGraph.
 
@@ -129,6 +135,10 @@ Inductive ResultName : Set :=
                           KruskalFull.depth1_wqo, depth_le1_wqo: closed
     RHigman             — HigmanLemma.higman_unit (one-letter alphabet), dickson_pair,
                           higman_synthesis: closed
+    RHigmanGeneralAlphabet
+                        — HigmanGeneralAlphabet.higman_general_alphabet (every finite
+                          alphabet with decidable equality), higman_fin_k,
+                          haines_no_infinite_antichain, higman_dickson_hybrid_wqo: closed
     RGameTreeDeterminacy— FiniteGameDeterminacy.finite_game_strategically_determined
                           (every position of a finite tree is won by exactly one side;
                           backward induction computes which): closed
@@ -163,8 +173,7 @@ Inductive ResultName : Set :=
     RZermeloDeterminacy — ZermeloDeterminacy.zermelo_determinacy (K rounds, moves in nat,
                           arbitrary winning condition): classic + L4_witness
     PHorizon            — not built: Kruskal in full generality, Borel / Martin
-                          determinacy, Higman's lemma for an alphabet of two or more
-                          letters.
+                          determinacy.
     PBoundary           — forbidden: the completed power-set object; the choice function
                           read as a completed graph (P4ProhibitsAC.
                           completed_graph_contradicts_P4, under the bridge). *)
@@ -173,7 +182,7 @@ Definition price (r : ResultName) : AxiomPrice :=
   | RCountabilityQ | RDiagonal | RCantorGeneral
   | RShrinkingIntervals | RIntervalGivenRate
   | RSchroederBernsteinDefinite
-  | RCantorBendixson | RKruskalFamilies | RHigman
+  | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet
   | RGameTreeDeterminacy
   | ROrdinalInduction | RTransfiniteLevel
   | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero
@@ -181,7 +190,7 @@ Definition price (r : ResultName) : AxiomPrice :=
   | RSurjectionBridge | RIntervalAnyCauchy => PL4
   | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis
   | RZermeloDeterminacy => PL3_L4
-  | RFullKruskal | RBorelDeterminacy | RHigmanGeneralAlphabet => PHorizon
+  | RFullKruskal | RBorelDeterminacy => PHorizon
   | RPowerSetObject | RCompletedChoiceGraph => PBoundary
   end.
 
@@ -203,6 +212,9 @@ Lemma kruskal_families_zero : price RKruskalFamilies = PZero.
 Proof. reflexivity. Qed.
 
 Lemma higman_costs_nothing : price RHigman = PZero.
+Proof. reflexivity. Qed.
+
+Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero.
 Proof. reflexivity. Qed.
 
 Lemma sb_definite_costs_nothing : price RSchroederBernsteinDefinite = PZero.
@@ -289,32 +301,30 @@ Proof.
   - intros [H | H]; subst r; reflexivity.
 Qed.
 
-(** The rows not built yet are exactly three. *)
+(** The rows not built yet are exactly two. *)
 Lemma horizon_rows_exactly : forall r,
   price r = PHorizon <->
-  r = RFullKruskal \/ r = RBorelDeterminacy \/ r = RHigmanGeneralAlphabet.
+  r = RFullKruskal \/ r = RBorelDeterminacy.
 Proof.
   intro r. split.
-  - destruct r; simpl; intro H; try discriminate H;
-      [left | right; left | right; right]; reflexivity.
-  - intros [H | [H | H]]; subst r; reflexivity.
+  - destruct r; simpl; intro H; try discriminate H; [left | right]; reflexivity.
+  - intros [H | H]; subst r; reflexivity.
 Qed.
 
 (** The completed power-set object is the boundary. *)
 Lemma power_set_object_is_boundary : price RPowerSetObject = PBoundary.
 Proof. reflexivity. Qed.
 
-(** Every row of the table other than those five sits below the boundary.  This is a
+(** Every row of the table other than those four sits below the boundary.  This is a
     property of the TABLE; it says nothing about strength relative to choice — see the
     section above. *)
 Lemma proven_results_below_boundary : forall r,
   below_boundary (price r) <->
-  ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet;
-          RPowerSetObject; RCompletedChoiceGraph].
+  ~ In r [RFullKruskal; RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph].
 Proof.
   intro r. split.
   - intros Hb Hin. simpl in Hin.
-    destruct Hin as [H | [H | [H | [H | [H | []]]]]]; subst r; exact Hb.
+    destruct Hin as [H | [H | [H | [H | []]]]]; subst r; exact Hb.
   - intro Hn. destruct r; simpl; try exact I; exfalso; apply Hn; simpl; tauto.
 Qed.
 
@@ -324,4 +334,5 @@ Print Assumptions l3_l4_statements_give_epsilon.
 Print Assumptions ac_on_nat_free.
 Print Assumptions boundary_rows_exactly.
 Print Assumptions horizon_rows_exactly.
+Print Assumptions higman_general_alphabet_costs_nothing.
 Print Assumptions proven_results_below_boundary.

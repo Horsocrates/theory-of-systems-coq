@@ -2189,3 +2189,4 @@ src/algebra/SturmClosureAlgebraic.v
 src/process/ProcessMeasureWeakKonig.v
 src/foundation/SequentialOrderP4.v
 src/settheory/HigmanGeneralAlphabet.v
+src/foundation/PlacesFromDistinction.v

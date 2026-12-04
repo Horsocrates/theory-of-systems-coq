@@ -28,9 +28,14 @@
     otherwise is the shape of the row itself.
 
     WHAT REMAINS A PREMISE (stated, not hidden):
-      - the places of the row are natural numbers: every moment is finitely many steps
-        from the first one ("no infinite past" — the first horn of the argument of
-        Part IV, ch. 1, section 1.3);
+      - in THIS file the places of the row are natural numbers: every moment is finitely
+        many steps from the first one ("no infinite past" — the first horn of the
+        argument of Part IV, ch. 1, section 1.3).  DERIVED since 2026-12-04 in
+        PlacesFromDistinction.v: a row whose places are made by acts of distinction, one
+        after another from the first, has the natural numbers as its places
+        (places_are_numbers), and every system of acts over such a row is a system of
+        this file (sequential_of_row).  What stands in place of the premise is the
+        definition of a place as made by an act;
       - one place holds at most one act (the second horn: infinitely many acts at once
         would have no sequential order — against L5).
     The bound itself uses only the row (L5). L1 is used where acts and elements are counted
