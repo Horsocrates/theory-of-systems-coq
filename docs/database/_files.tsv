@@ -1930,3 +1930,5 @@ num	path
 1929	src/process/ProcessCyclotomicFFTCompression.v
 1930	src/algebra/SturmClosureAlgebraic.v
 1931	src/process/ProcessMeasureWeakKonig.v
+1932	src/settheory/HigmanGeneralAlphabet.v
+1933	src/foundation/SequentialOrderP4.v

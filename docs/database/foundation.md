@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**310 files / 2516 Qed.** Score distribution: s5=0 / s4=25 / s3=103 / s2=151 / s1=31 / s0=0
+**311 files / 2531 Qed.** Score distribution: s5=0 / s4=26 / s3=103 / s2=151 / s1=31 / s0=0
 
 ---
 
@@ -9494,7 +9494,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Role.** Closes named open problem F-18 of Part IV (Chapters IV.1 & IV.6) by turning P4 from an external postulate into a consequence of L1 + L5.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List Lia PeanoNat Wf_nat; ToS: foundation.P4CompletedInfinity
-- **E/R/R.** _Elements:_ акты различения Act с инъективными метками act_id (L1) и конечными срезами одновременности slice n. _Roles:_ причинная стадия n как горизонт актуализации; канонические тактовые часы как носитель потенциальной бесконечности. _Rules:_ строгий рост уровня вдоль причинной зависимости (L5) => фундированность и конечность накопленной истории stage_acts n. _P4:_ сам принцип P4 выведен как теорема L1_and_L5_imply_P4: на любой стадии n все актуализированные идентификаторы ограничены числом M, тогда как часы растут неограниченно.
+- **E/R/R.** _Elements:_ акты различения Act с инъективными метками act_id (L1) и конечными срезами одновременности slice n. _Roles:_ причинная стадия n как горизонт актуализации; канонические тактовые часы как носитель потенциальной бесконечности. _Rules:_ строгий рост уровня вдоль причинной зависимости (L5) => фундированность и конечность накопленной истории stage_acts n. _P4:_ сам принцип P4 выведен как теорема finite_levels_imply_P4: на любой стадии n все актуализированные идентификаторы ограничены числом M, тогда как часы растут неограниченно.
 - **Classical counterpart.** ZFC postulates the Axiom of Infinity (completed infinite omega as a single set). Causal set theory (Bombelli-Lee-Meyer-Sorkin) postulates local finiteness on posets; HERE finite stage-boundedness P4_stage_bounded is derived directly from L1 injectivity + L5 sequential level slices (0 axioms).
 - **Tags.** foundation, P4, L1, L5, causal-history, F-18, 0-axioms
 - **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 4 synthesis+observation.
@@ -9515,7 +9515,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `L1_L5_finite_act_cardinality` | Theorem | конечная мощность и отсутствие дубликатов всех актов до стадии n |
 | `nat_list_max` | Fixpoint | Fixpoint nat_list_max |
 | `in_le_nat_list_max` | Lemma | Lemma in_le_nat_list_max |
-| `L1_and_L5_imply_P4` | Theorem | ★ закрытие F-18: строгий вывод P4CompletedInfinity.P4_stage_bounded из L1 и L5 (0 аксиом) |
+| `finite_levels_imply_P4` | Theorem | ★ закрытие F-18: строгий вывод P4CompletedInfinity.P4_stage_bounded из L1 и L5 (0 аксиом) |
 | `bridge_at_stage` | Definition | Definition bridge_at_stage |
 | `L1_L5_prohibit_completed_infinity_at_any_stage` | Theorem | невозможность актуализировать бесконечное множество на любой конечной стадии |
 | `L1_L5_prohibit_completed_infinity` | Corollary | Corollary L1_L5_prohibit_completed_infinity |
@@ -9524,11 +9524,11 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Key lemmas (deep):**
 
-- **`L1_and_L5_imply_P4`** - Решает открытую задачу F-18 книги: сопоставляя каждой стадии конечный список stage_acts C n и беря максимум инъективных идентификаторов act_id, выводит в точности предикат P4_stage_bounded из P4CompletedInfinity.v. _(P4, L1, L5, open-problem-F18, 0-axioms)_
+- **`finite_levels_imply_P4`** - Решает открытую задачу F-18 книги: сопоставляя каждой стадии конечный список stage_acts C n и беря максимум инъективных идентификаторов act_id, выводит в точности предикат P4_stage_bounded из P4CompletedInfinity.v. _(P4, L1, L5, open-problem-F18, 0-axioms)_
 - **`canonical_clock_realizes_P4_and_potential_infinity`** - Предъявляет явный населённый экземпляр CausalActSystem (канонические часы различий), доказывая непустоту условий теоремы и совместность P4 с неограниченным ростом стадий. _(consistency, potential-infinity, clock)_
 
 **Uniqueness - score 3 (new-framing).** Формальное закрытие открытой задачи F-18: принцип конечной актуальности P4 выведен как 0-аксиомная теорема из инъективности L1 и пошаговой локальной конечности L5.
-> _Caveat:_ Локальная конечность каждого такта заложена в спецификацию L5-среза CausalActSystem (иначе при бесконечном ветвлении за один такт возможна завершённая бесконечность на шаге 1 — это честно оговорено в шапке и прозе). [Сверка 04.12.2026: оценка Carbon 4 снижена до 3 до слова автора: L1_and_L5_imply_P4 — условная теорема; конечность числа актов на уровне (L5_level_listing, L5_level_exhausts) и уровень из nat стоят полями записи CausalActSystem, то есть посылкой; слова «закрытие F-18» — решение автора.]
+> _Caveat:_ Локальная конечность каждого такта заложена в спецификацию L5-среза CausalActSystem (иначе при бесконечном ветвлении за один такт возможна завершённая бесконечность на шаге 1 — это честно оговорено в шапке и прозе). [Сверка 04.12.2026: оценка Carbon 4 снижена до 3 до слова автора: finite_levels_imply_P4 — условная теорема; конечность числа актов на уровне (L5_level_listing, L5_level_exhausts) и уровень из nat стоят полями записи CausalActSystem, то есть посылкой; слова «закрытие F-18» — решение автора.] [04.12.2026, позже: теорема переименована по слову автора (прежнее имя — L1_and_L5_imply_P4); посылка о конечности уровня выведена из ряда актов для завершающихся уровней в foundation/SequentialOrderP4.v (finite_levels_follow_from_sequential_order).]
 
 ---
 
@@ -9578,7 +9578,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `ctree_tower_strict_mono` | Lemma | Lemma ctree_tower_strict_mono |
 | `ctree_tower_mono_le` | Lemma | Lemma ctree_tower_mono_le |
 | `ctree_bounded_by_epsilon_0_tower` | Theorem | всякое дерево CTree строго мажорируется конечным этажом башни omega_tower для epsilon_0 |
-| `hydra_battle_terminates` | Theorem | ★ теорема Кирби-Париса: любая CNF-убывающая битва с гидрой завершается за конечное число шагов |
+| `decreasing_cnf_sequence_terminates` | Theorem | ★ теорема Кирби-Париса: любая CNF-убывающая битва с гидрой завершается за конечное число шагов |
 | `eval_hbase` | Fixpoint | Fixpoint eval_hbase |
 | `valid_hbase` | Fixpoint | Fixpoint valid_hbase |
 | `valid_hbase_is_cnf` | Lemma | Lemma valid_hbase_is_cnf |
@@ -9616,5 +9616,57 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **`goodstein_sequence_terminates`** - Полная числовая теорема Гудстейна за 0 аксиом: несмотря на неэлементарный рост (проверенный vm_compute на 4 -> 26 -> 41), наследственное дерево to_hbase (b0+step) строго убывает в фундированном порядке lt_cnf. _(goodstein, PA-independence, flagship, 0-axioms)_
 
 **Uniqueness - score 4 (synthesis+observation).** Полная конструктивная формализация нормальной формы Кантора до epsilon_0, битвы с гидрой и числовой теоремы Гудстейна за 0 аксиом со стыковкой к OrdinalOrders.v — прямая демонстрация тезиса Части X о ненужности завершённых трансфинитных множеств ZFC.
-> _Caveat:_ Формализация ординалов Кантора и теоремы Гудстейна в зависимых типах известна (Casteran и др.); вклад — минималистичное 0-аксиомное доказательство через отражение наследственной базы eval_hbase_lt_reflect и интеграция с башней epsilon_0 корпуса ToS. [Сверка 04.12.2026: hydra_battle_terminates — обрыв всякой строго убывающей последовательности канонических форм; сама игра с гидрой не формализована; goodstein_sequence_terminates — настоящая теорема Гудстейна.]
+> _Caveat:_ Формализация ординалов Кантора и теоремы Гудстейна в зависимых типах известна (Casteran и др.); вклад — минималистичное 0-аксиомное доказательство через отражение наследственной базы eval_hbase_lt_reflect и интеграция с башней epsilon_0 корпуса ToS. [Сверка 04.12.2026: decreasing_cnf_sequence_terminates — обрыв всякой строго убывающей последовательности канонических форм; сама игра с гидрой не формализована (прежнее имя hydra_battle_terminates обещало больше; теорема переименована по слову автора 04.12.2026); goodstein_sequence_terminates — настоящая теорема Гудстейна.]
+
+---
+
+## #1933 - `src/foundation/SequentialOrderP4.v` - score 4 (synthesis+observation)
+
+**Finiteness from sequential order: P4 derived from L5 (acts stand in a row), 0 axioms**
+
+- **Topic.** Sequential act systems: a row of acts (history : nat -> option SAct, at most one act per place), hierarchy rule (every act of a lower level is performed before every act of a higher level), determinate identity of acts. Finiteness at every moment and finiteness of every completed level are theorems; an open level is unbounded as a process and has no finite listing; identity alone does not give P4; bridge to the level-wise record CausalHistoryP4.
+- **Role.** Machine derivation for task F-18 of Part IV: turns the finiteness premise of CausalHistoryP4.CausalActSystem into a theorem for completed levels and names the single remaining premise (places of the row are natural numbers).
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Lia PeanoNat; ToS: foundation.P4CompletedInfinity foundation.CausalHistoryP4
+- **E/R/R.** _Elements:_ Acts of distinction (SAct) with identifiers sact_id and levels slevel; places of the row (nat); the list performed_upto C t of acts performed by moment t. _Roles:_ history as the row (one place - at most one act); performed_by as 'performed by moment t'; level_completed_by as 'the next level has already begun'; sid_actual_at as the stage-indexed actuality predicate fed to P4_stage_bounded. _Rules:_ L5 as sequence (one act per place) and as hierarchy (SL5_level_before_next); L1 as determinate identity (SL1_determinate_identity); counting along the initial segment of the row gives the bound S t. _P4:_ 
+- **Classical counterpart.** Finitism / potential infinity (Aristotle; strict finitism): at every moment only finitely many steps have been performed. Mathematically: a sequence indexed by natural numbers has finitely many terms before any index (counting along an initial segment). The classical side has no theorem of this name; the content here is the machine record of the six-step derivation of P4 from the law of order (Volume II, IV.1, section 1.3).
+- **Tags.** P4, L5, L1, finite-actuality, potential-infinity, F-18, 0-axioms
+- **Notes.** Файл написан при сверке 04.12.2026 по слову автора «Давай выведем из L5»: собран вне дерева, все 22 объявления Closed under the global context (Print Assumptions); 15 Qed + 2 Defined.
+
+**Lemmas (22):**
+
+| name | kind | role |
+|---|---|---|
+| `SequentialActSystem` | Record | система актов, стоящих в ряд: история, уровень, тождественность, правило «уровень завершается раньше следующего» |
+| `performed_by` | Definition | акт совершён к моменту t |
+| `sid_actual_at` | Definition | элемент с номером n актуален на стадии |
+| `performed_upto` | Fixpoint | список актов, совершённых к моменту t |
+| `performed_upto_complete` | Lemma | всякий совершённый к моменту t акт стоит в списке |
+| `performed_upto_length` | Lemma | длина списка не больше t+1 |
+| `sequential_order_finite_at_moment` | Theorem | ★ к моменту t совершено не больше t+1 различных актов |
+| `map_injective_NoDup` | Lemma | инъективное отображение сохраняет список без повторов |
+| `no_infinite_family_at_moment` | Theorem | никакое бесконечное семейство различных актов к моменту не совершено |
+| `sequential_order_implies_P4` | Theorem | ★ P4_stage_bounded для всякой системы актов, стоящих в ряд |
+| `sequential_order_prohibits_completed_infinity` | Theorem | завершённая бесконечность элементов ни в какой момент не актуальна |
+| `finitely_many_elements_at_moment` | Theorem | элементов, актуальных к моменту, конечное число (счёт по актам) |
+| `SL1_distinct_acts_distinct_elements` | Lemma | L1: разные акты дают разные элементы |
+| `level_completed_by` | Definition | уровень завершён: над ним уже начат следующий |
+| `completed_level_is_finite` | Theorem | ★ завершённый уровень конечен |
+| `causal_of_sequential` | Definition | мост к поуровневой записи CausalActSystem для систем, все уровни которых завершаются |
+| `finite_levels_follow_from_sequential_order` | Theorem | посылка о конечности уровня выводится из ряда для завершающихся уровней |
+| `open_level_clock` | Definition | пример: один незавершаемый уровень, акт на каждом месте ряда |
+| `open_level_is_potential_infinity` | Theorem | незавершённый уровень растёт без границы, оставаясь конечным в каждый момент |
+| `open_level_has_no_finite_listing` | Theorem | у незавершённого уровня нет конечного списка всех актов |
+| `identity_alone_does_not_give_P4` | Theorem | одной тождественности актов для P4 мало: без ряда вывод не проходит |
+| `sequential_order_P4_synthesis` | Theorem | свод |
+
+**Key lemmas (deep):**
+
+- **`sequential_order_implies_P4`** - Конечность получена из самого порядка: на одном месте ряда не больше одного акта, мест до момента t ровно t+1 — значит, и актов к моменту не больше t+1. В оценке использован только L5; L1 входит в счёт элементов через акты и в мост к поуровневой записи. _(P4, L5, finite-actuality, 0-axioms)_
+- **`completed_level_is_finite`** - Иерархическая часть L5: если над уровнем уже начат следующий (акт старшего уровня стоит на месте k), все акты уровня стоят раньше k, поэтому их не больше k. Посылка CausalActSystem о конечном списке уровня становится теоремой. _(L5, hierarchy, completed-level, 0-axioms)_
+- **`open_level_has_no_finite_listing`** - Граница: уровень, который не завершается, конечного списка не имеет, оставаясь конечным в каждый момент. Бесконечность входит как качество процесса; посылка поуровневой записи выполняется ровно для завершённых уровней. _(potential-infinity, process, boundary, 0-axioms)_
+- **`identity_alone_does_not_give_P4`** - Независимость: система с тождественностью актов, но без ряда, допускает бесконечно много актуальных элементов на одной стадии. Вывод держится на порядке, а не на тождестве. _(independence, L1, L5, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Первая в корпусе машинная запись вывода конечности из закона порядка: P4 — теорема для актов, стоящих в ряд; конечность завершённого уровня — теорема; незавершённый уровень — процесс без конечного списка; одной тождественности мало.
+> _Caveat:_ Математически вывод элементарен (счёт по начальному отрезку ряда). Посылкой остаётся одно: места ряда — натуральные числа, то есть до всякого момента от начала конечное число шагов; вывести её из законов — горизонт. Оценка 4 поставлена при сверке 04.12.2026 самим составителем файла и ждёт слова автора.
 

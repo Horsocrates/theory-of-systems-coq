@@ -609,5 +609,453 @@
       "0-axioms"
     ],
     "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions)."
+  },
+  {
+    "num": 1932,
+    "path": "src/settheory/HigmanGeneralAlphabet.v",
+    "cluster": "settheory",
+    "classical_counterpart": "Higman's Lemma (1952) for arbitrary finite alphabets, Haines's finite-basis theorem for subword-closed languages (1969), and Cartesian products of word WQOs with Dickson's N^d (Abdulla-Jonsson lossy channel x Petri counter configuration WQO). Classical ZFC proofs rely on Nash-Williams's minimal bad sequence argument (Dependent Choice + Excluded Middle) and infinite Ramsey's theorem; HERE proved for 0 axioms (Closed under the global context) via Coquand-Fridlender's stripping relation T_strip, multi-slot Bar accessibility MultiBar, unique-delimiter channel encoding, and DicksonGeneral's ascending-ceiling product.",
+    "title": "Constructive Higman's Lemma for arbitrary finite alphabets, Haines's theorem, multi-channel words, and hybrid Higman-Dickson WQO (closes ChoicePriceMap.RHigmanGeneralAlphabet)",
+    "topic": "Algebra of inductive Bar (Good R) WQOs, MultiBar Cartesian slot accessibility, Coquand-Fridlender head-stripping relation T_strip, three-level nested structural induction proving Higman WQO for all finite alphabets (bool, Fin k, enumerated A, bounded nat words), Haines subword antichain theorem, two-channel word products, and Ramsey-free hybrid Higman-Dickson WQO on Sigma^* x N^d.",
+    "role": "Closes former PHorizon row RHigmanGeneralAlphabet ('Higman's lemma for an alphabet of two or more letters') of ChoicePriceMap.v and Chapter X.6 on the PZero (0 axioms) tier.",
+    "qed": 58,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List Lia Bool PeanoNat",
+      "ToS: settheory.HigmanLemma settheory.DicksonGeneral settheory.ChoicePriceMap"
+    ],
+    "err": {
+      "elements": "Finite alphabets (A, A_eq_dec, alphabet), canonical finite types Fin k, words list A, stripped tail slots list (list A), and hybrid configurations list A * ntuple d.",
+      "roles": "Good R xs as finite increasing-pair witness; Bar (Good R) [] and MultiBar as constructive termination certificates; T_strip a zs ws as head-stripping correspondence.",
+      "rules": "Three-level nested structural induction (missing-letter bound m -> MultiBar over active slots -> word induction on w) plus Ramsey-free pullback/product composition with DicksonGeneral.bar_good_prod_nat."
+    },
+    "lemmas": [
+      {
+        "name": "bar_good_empty",
+        "kind": "Lemma",
+        "role": "конструктивный бар пустого типа Empty_set"
+      },
+      {
+        "name": "wqo_empty",
+        "kind": "Theorem",
+        "role": "wqo пустого типа Empty_set"
+      },
+      {
+        "name": "bar_good_mono_rel",
+        "kind": "Lemma",
+        "role": "монотонность Bar (Good R) относительно расширения отношения R -> S"
+      },
+      {
+        "name": "bar_good_pullback",
+        "kind": "Lemma",
+        "role": "перенос Bar (Good RA) вдоль отражающего порядок отображения f : B -> A"
+      },
+      {
+        "name": "wqo_retraction",
+        "kind": "Theorem",
+        "role": "замкнутость is_wqo относительно отражающих порядок отображений"
+      },
+      {
+        "name": "sum_le",
+        "kind": "Definition",
+        "role": "Definition sum_le"
+      },
+      {
+        "name": "bar_good_sum",
+        "kind": "Theorem",
+        "role": "★ замкнутость Bar (Good R) [] относительно дизъюнктной суммы A + B без леммы Рамсея"
+      },
+      {
+        "name": "wqo_sum",
+        "kind": "Corollary",
+        "role": "замкнутость wqo относительно дизъюнктной суммы A + B"
+      },
+      {
+        "name": "option_le",
+        "kind": "Definition",
+        "role": "Definition option_le"
+      },
+      {
+        "name": "bar_good_option",
+        "kind": "Theorem",
+        "role": "замкнутость Bar (Good R) [] относительно option A"
+      },
+      {
+        "name": "list_remove",
+        "kind": "Fixpoint",
+        "role": "Fixpoint list_remove"
+      },
+      {
+        "name": "list_remove_length_le",
+        "kind": "Lemma",
+        "role": "Lemma list_remove_length_le"
+      },
+      {
+        "name": "remove_in_length_lt",
+        "kind": "Lemma",
+        "role": "Lemma remove_in_length_lt"
+      },
+      {
+        "name": "in_list_remove",
+        "kind": "Lemma",
+        "role": "Lemma in_list_remove"
+      },
+      {
+        "name": "bar_good_finite_eq",
+        "kind": "Theorem",
+        "role": "конструктивный принцип Дирихле Bar (Good (@eq A)) [] на любом конечном перечислимом типе"
+      },
+      {
+        "name": "wqo_finite_eq",
+        "kind": "Corollary",
+        "role": "wqo дискретного равенства на любом конечном перечислимом типе"
+      },
+      {
+        "name": "bar_good_cons",
+        "kind": "Lemma",
+        "role": "★ трёхстрочная нерекурсивная монотонность Bar (Good R) zs -> Bar (Good R) (x :: zs)"
+      },
+      {
+        "name": "step_one_slot",
+        "kind": "Inductive",
+        "role": "Inductive step_one_slot"
+      },
+      {
+        "name": "MultiBar",
+        "kind": "Inductive",
+        "role": "индуктивная декартова доступность по списку активных буквенных корзин"
+      },
+      {
+        "name": "mb_nil",
+        "kind": "Lemma",
+        "role": "Lemma mb_nil"
+      },
+      {
+        "name": "mb_cons",
+        "kind": "Lemma",
+        "role": "★ двойная структурная индукция, замыкающая MultiBar под добавлением новой корзины"
+      },
+      {
+        "name": "forall_bar_to_multibar",
+        "kind": "Theorem",
+        "role": "переход Forall (Bar P) slots -> MultiBar P slots"
+      },
+      {
+        "name": "step_one_slot_preserves_forall_bar",
+        "kind": "Lemma",
+        "role": "Lemma step_one_slot_preserves_forall_bar"
+      },
+      {
+        "name": "list_le_refl",
+        "kind": "Lemma",
+        "role": "Lemma list_le_refl"
+      },
+      {
+        "name": "list_le_mono",
+        "kind": "Lemma",
+        "role": "Lemma list_le_mono"
+      },
+      {
+        "name": "list_le_trans",
+        "kind": "Lemma",
+        "role": "Lemma list_le_trans"
+      },
+      {
+        "name": "list_le_eq_iff_subseq",
+        "kind": "Theorem",
+        "role": "точное совпадение list_le (@eq A) и разреженного вложения подслов subseq"
+      },
+      {
+        "name": "T_strip",
+        "kind": "Inductive",
+        "role": "трёхконструкторное отношение отщепления головной буквы Кокана–Фридлендера"
+      },
+      {
+        "name": "T_strip_in_lift",
+        "kind": "Lemma",
+        "role": "Lemma T_strip_in_lift"
+      },
+      {
+        "name": "T_strip_good_lift",
+        "kind": "Lemma",
+        "role": "конструктивный подъём хорошей пары из отщеплённых хвостов zs в полную историю слов ws"
+      },
+      {
+        "name": "forall2_TS_skip",
+        "kind": "Lemma",
+        "role": "Lemma forall2_TS_skip"
+      },
+      {
+        "name": "step_active_slot",
+        "kind": "Lemma",
+        "role": "Lemma step_active_slot"
+      },
+      {
+        "name": "bar_good_nil_word",
+        "kind": "Lemma",
+        "role": "Lemma bar_good_nil_word"
+      },
+      {
+        "name": "exists_good_slots_to_ws",
+        "kind": "Lemma",
+        "role": "Lemma exists_good_slots_to_ws"
+      },
+      {
+        "name": "all_active_bar",
+        "kind": "Lemma",
+        "role": "Lemma all_active_bar"
+      },
+      {
+        "name": "partial_active_bar",
+        "kind": "Lemma",
+        "role": "★★ трёхслойная вложенная структурная индукция (число неактивированных букв -> MultiBar -> слово w)"
+      },
+      {
+        "name": "bar_good_higman_finite",
+        "kind": "Theorem",
+        "role": "★★★ индуктивный бар Хигмана Bar (Good (list_le (@eq A))) [] для любого конечного алфавита"
+      },
+      {
+        "name": "higman_general_alphabet",
+        "kind": "Theorem",
+        "role": "★★★ общая конструктивная лемма Хигмана для любого конечного алфавита произвольного размера (0 аксиом)"
+      },
+      {
+        "name": "bar_good_higman_finite_refl",
+        "kind": "Theorem",
+        "role": "индуктивный бар Хигмана для любого рефлексивного отношения R на конечном алфавите"
+      },
+      {
+        "name": "higman_finite_refl_wqo",
+        "kind": "Corollary",
+        "role": "лемма Хигмана для любого рефлексивного отношения R на конечном алфавите"
+      },
+      {
+        "name": "higman_bool_eq",
+        "kind": "Theorem",
+        "role": "лемма Хигмана для двухбуквенного алфавита bool"
+      },
+      {
+        "name": "higman_bool_implb",
+        "kind": "Corollary",
+        "role": "лемма Хигмана для bool с порядком импликации false <= true"
+      },
+      {
+        "name": "Fin",
+        "kind": "Fixpoint",
+        "role": "канонический k-элементный тип Fin k для всех k : nat (через Empty_set и option, 0 Defined)"
+      },
+      {
+        "name": "fin_eq_dec",
+        "kind": "Lemma",
+        "role": "Lemma fin_eq_dec"
+      },
+      {
+        "name": "all_fin",
+        "kind": "Fixpoint",
+        "role": "Fixpoint all_fin"
+      },
+      {
+        "name": "all_fin_length",
+        "kind": "Lemma",
+        "role": "Lemma all_fin_length"
+      },
+      {
+        "name": "in_all_fin",
+        "kind": "Lemma",
+        "role": "Lemma in_all_fin"
+      },
+      {
+        "name": "bar_good_higman_fin_k",
+        "kind": "Theorem",
+        "role": "индуктивный бар Хигмана для канонического k-буквенного алфавита Fin k"
+      },
+      {
+        "name": "higman_fin_k",
+        "kind": "Theorem",
+        "role": "★★ лемма Хигмана для канонического k-буквенного алфавита Fin k при всех k : nat"
+      },
+      {
+        "name": "nat_to_fin_S",
+        "kind": "Fixpoint",
+        "role": "Fixpoint nat_to_fin_S"
+      },
+      {
+        "name": "nat_to_fin_S_inj_bounded",
+        "kind": "Lemma",
+        "role": "Lemma nat_to_fin_S_inj_bounded"
+      },
+      {
+        "name": "list_le_map_inj_on",
+        "kind": "Lemma",
+        "role": "Lemma list_le_map_inj_on"
+      },
+      {
+        "name": "higman_bounded_nat_words",
+        "kind": "Theorem",
+        "role": "лемма Хигмана для последовательностей слов в list nat с буквами < K"
+      },
+      {
+        "name": "is_subword_antichain",
+        "kind": "Definition",
+        "role": "Definition is_subword_antichain"
+      },
+      {
+        "name": "haines_no_infinite_antichain",
+        "kind": "Theorem",
+        "role": "★ теорема Хейнса (1969): отсутствие бесконечной антицепи подслов над конечным алфавитом"
+      },
+      {
+        "name": "in_subword_upward_closure",
+        "kind": "Definition",
+        "role": "Definition in_subword_upward_closure"
+      },
+      {
+        "name": "upward_closure_redundant_step",
+        "kind": "Theorem",
+        "role": "конечная избыточность любой последовательности образующих вверх-замкнутого языка"
+      },
+      {
+        "name": "prod_le",
+        "kind": "Definition",
+        "role": "Definition prod_le"
+      },
+      {
+        "name": "subseq_sep_split",
+        "kind": "Lemma",
+        "role": "лемма расщепления подслов по уникальному разделителю sep"
+      },
+      {
+        "name": "subseq_map_inj_reflect",
+        "kind": "Lemma",
+        "role": "Lemma subseq_map_inj_reflect"
+      },
+      {
+        "name": "bar_good_higman_pair",
+        "kind": "Theorem",
+        "role": "★ индуктивный бар декартова произведения двух словесных каналов list A * list B без Рамсея"
+      },
+      {
+        "name": "higman_two_channel_wqo",
+        "kind": "Corollary",
+        "role": "двухканальный словесный wqo над конечными алфавитами A и B"
+      },
+      {
+        "name": "iter_prod_nat",
+        "kind": "Fixpoint",
+        "role": "Fixpoint iter_prod_nat"
+      },
+      {
+        "name": "iter_prod_nat_le",
+        "kind": "Fixpoint",
+        "role": "Fixpoint iter_prod_nat_le"
+      },
+      {
+        "name": "bar_good_iter_prod_nat",
+        "kind": "Lemma",
+        "role": "Lemma bar_good_iter_prod_nat"
+      },
+      {
+        "name": "pair_ntuple_to_iter",
+        "kind": "Fixpoint",
+        "role": "Fixpoint pair_ntuple_to_iter"
+      },
+      {
+        "name": "pair_ntuple_to_iter_reflect",
+        "kind": "Lemma",
+        "role": "Lemma pair_ntuple_to_iter_reflect"
+      },
+      {
+        "name": "bar_good_prod_ntuple",
+        "kind": "Theorem",
+        "role": "замыкание любого конструктивного Bar-WQO под умножением на (ntuple d, ntuple_le d)"
+      },
+      {
+        "name": "bar_good_higman_dickson",
+        "kind": "Theorem",
+        "role": "★★★ гибридный индуктивный бар Хигмана–Диксона на Sigma^* x N^d без Рамсея"
+      },
+      {
+        "name": "higman_dickson_hybrid_wqo",
+        "kind": "Theorem",
+        "role": "★★★ гибридная теорема Хигмана–Диксона is_wqo (prod_le (list_le eq) (ntuple_le d)) (0 аксиом)"
+      },
+      {
+        "name": "higman_dickson_words_and_vectors",
+        "kind": "Theorem",
+        "role": "явная списково-векторная форма гибридного wqo слов и d-мерных счётчиков"
+      },
+      {
+        "name": "higman_two_channel_dickson_wqo",
+        "kind": "Corollary",
+        "role": "гибридный wqo двухканальной ненадёжной системы с d-мерными счётчиками Петри"
+      },
+      {
+        "name": "higman_horizon_resolved",
+        "kind": "Theorem",
+        "role": "★ сводный сертификат закрытия позиции горизонта ChoicePriceMap.RHigmanGeneralAlphabet (0 аксиом)"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "higman_general_alphabet",
+        "analysis": "Закрывает открытую позицию PHorizon (RHigmanGeneralAlphabet) в ChoicePriceMap.v: доказывает is_wqo (list_le (@eq A)) для любого конечного перечислимого алфавита произвольного размера k >= 0 (и для всех канонических Fin k в higman_fin_k) за 0 аксиом через тройную структурную индукцию partial_active_bar без минимально-плохих последовательностей Нэша-Уильямса.",
+        "tags": [
+          "higman-lemma",
+          "wqo",
+          "constructive-bar",
+          "choice-free",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "T_strip_good_lift",
+        "analysis": "Ключевой индуктивный инвариант отщепления головной буквы Кокана–Фридлендера: любая хорошая пара в истории хвостов zs слов, начинавшихся на букву a, конструктивно поднимается до хорошей пары подслов в исходной истории ws.",
+        "tags": [
+          "coquand-fridlender",
+          "head-stripping",
+          "subword-embedding",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "bar_good_higman_pair",
+        "analysis": "Безрамсеевское декартово произведение двух словесных пространств list A * list B: кодировка u # v с единственным разделителем # = inr tt и лемма расщепления subseq_sep_split переносят индуктивный бар с одного расширенного конечного алфавита (A + B) + unit сразу на пару каналов.",
+        "tags": [
+          "lossy-channel-systems",
+          "product-wqo",
+          "ramsey-free",
+          "0-axioms"
+        ]
+      },
+      {
+        "name": "higman_dickson_hybrid_wqo",
+        "analysis": "Поскольку для слов доказан именно индуктивный сертификат Bar (Good (list_le eq)) [] (bar_good_higman_finite), d-кратная подача его в DicksonGeneral.bar_good_prod_nat даёт за 0 аксиом и без теоремы Рамсея WQO на пространстве конфигураций Sigma^* x N^d ненадёжных каналов с d-мерными счётчиками Петри.",
+        "tags": [
+          "higman-dickson",
+          "petri-nets",
+          "lossy-channels",
+          "wqo",
+          "0-axioms"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 4,
+      "level": "synthesis+observation",
+      "claim": "Полное 0-аксиомное закрытие бывшей позиции горизонта RHigmanGeneralAlphabet Части X: конструктивная лемма Хигмана для любого конечного алфавита и всех Fin k (0 Defined), теорема Хейнса, двухканальное произведение слов и безрамсеевский гибрид Хигмана–Диксона Sigma^* x N^d.",
+      "caveat": "Конструктивное доказательство леммы Хигмана через индуктивные бары восходит к Мурти и Кокану–Фридлендеру (1994); вклад — самодостаточная безаксиомная формализация без конвойного зависимого паттерн-матчинга с прямым сцеплением с d-мерным баром Диксона и реестром ChoicePriceMap.v. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: лемма Хигмана для конечного алфавита — классика, её конструктивные доказательства и машинные записи известны (Кокан — Фридлендер и др.; сведения о литературе — по памяти, стоят в списке проверки); вклад — самодостаточная запись без аксиом внутри корпуса и сцепление с баром Диксона. Строка реестра ChoicePriceMap.RHigmanGeneralAlphabet = PHorizon после этого модуля устарела; правка существующего файла — за словом автора.]"
+    },
+    "tags": [
+      "set-theory-without-choice",
+      "higman-lemma",
+      "wqo",
+      "haines-theorem",
+      "lossy-channel-systems",
+      "dickson-lemma",
+      "0-axioms"
+    ],
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis."
   }
 ]

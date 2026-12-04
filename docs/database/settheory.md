@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**11 files / 145 Qed.** Score distribution: s5=0 / s4=5 / s3=3 / s2=2 / s1=1 / s0=0
+**12 files / 203 Qed.** Score distribution: s5=0 / s4=6 / s3=3 / s2=2 / s1=1 / s0=0
 
 ---
 
@@ -430,4 +430,107 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 4 (synthesis+observation).** Полная d-мерная лемма Диксона и мономиальная делимость Гордана за 0 аксиом через компактную двухуровневую индукцию по ограниченным барам и растущему потолку без леммы Рамсея и без аксиомы выбора.
 > _Caveat:_ Конструктивные bar-доказательства леммы Диксона известны в литературе по теории типов (Fridlender, Coquand); вклад — короткая самодостаточная формализация в связке с HigmanLemma.v корпуса ToS.
+
+---
+
+## #1932 - `src/settheory/HigmanGeneralAlphabet.v` - score 4 (synthesis+observation)
+
+**Constructive Higman's Lemma for arbitrary finite alphabets, Haines's theorem, multi-channel words, and hybrid Higman-Dickson WQO (closes ChoicePriceMap.RHigmanGeneralAlphabet)**
+
+- **Topic.** Algebra of inductive Bar (Good R) WQOs, MultiBar Cartesian slot accessibility, Coquand-Fridlender head-stripping relation T_strip, three-level nested structural induction proving Higman WQO for all finite alphabets (bool, Fin k, enumerated A, bounded nat words), Haines subword antichain theorem, two-channel word products, and Ramsey-free hybrid Higman-Dickson WQO on Sigma^* x N^d.
+- **Role.** Closes former PHorizon row RHigmanGeneralAlphabet ('Higman's lemma for an alphabet of two or more letters') of ChoicePriceMap.v and Chapter X.6 on the PZero (0 axioms) tier.
+- **Counts.** Qed 58 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Lia Bool PeanoNat; ToS: settheory.HigmanLemma settheory.DicksonGeneral settheory.ChoicePriceMap
+- **E/R/R.** _Elements:_ Finite alphabets (A, A_eq_dec, alphabet), canonical finite types Fin k, words list A, stripped tail slots list (list A), and hybrid configurations list A * ntuple d. _Roles:_ Good R xs as finite increasing-pair witness; Bar (Good R) [] and MultiBar as constructive termination certificates; T_strip a zs ws as head-stripping correspondence. _Rules:_ Three-level nested structural induction (missing-letter bound m -> MultiBar over active slots -> word induction on w) plus Ramsey-free pullback/product composition with DicksonGeneral.bar_good_prod_nat. _P4:_ 
+- **Classical counterpart.** Higman's Lemma (1952) for arbitrary finite alphabets, Haines's finite-basis theorem for subword-closed languages (1969), and Cartesian products of word WQOs with Dickson's N^d (Abdulla-Jonsson lossy channel x Petri counter configuration WQO). Classical ZFC proofs rely on Nash-Williams's minimal bad sequence argument (Dependent Choice + Excluded Middle) and infinite Ramsey's theorem; HERE proved for 0 axioms (Closed under the global context) via Coquand-Fridlender's stripping relation T_strip, multi-slot Bar accessibility MultiBar, unique-delimiter channel encoding, and DicksonGeneral's ascending-ceiling product.
+- **Tags.** set-theory-without-choice, higman-lemma, wqo, haines-theorem, lossy-channel-systems, dickson-lemma, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis.
+
+**Lemmas (73):**
+
+| name | kind | role |
+|---|---|---|
+| `bar_good_empty` | Lemma | конструктивный бар пустого типа Empty_set |
+| `wqo_empty` | Theorem | wqo пустого типа Empty_set |
+| `bar_good_mono_rel` | Lemma | монотонность Bar (Good R) относительно расширения отношения R -> S |
+| `bar_good_pullback` | Lemma | перенос Bar (Good RA) вдоль отражающего порядок отображения f : B -> A |
+| `wqo_retraction` | Theorem | замкнутость is_wqo относительно отражающих порядок отображений |
+| `sum_le` | Definition | Definition sum_le |
+| `bar_good_sum` | Theorem | ★ замкнутость Bar (Good R) [] относительно дизъюнктной суммы A + B без леммы Рамсея |
+| `wqo_sum` | Corollary | замкнутость wqo относительно дизъюнктной суммы A + B |
+| `option_le` | Definition | Definition option_le |
+| `bar_good_option` | Theorem | замкнутость Bar (Good R) [] относительно option A |
+| `list_remove` | Fixpoint | Fixpoint list_remove |
+| `list_remove_length_le` | Lemma | Lemma list_remove_length_le |
+| `remove_in_length_lt` | Lemma | Lemma remove_in_length_lt |
+| `in_list_remove` | Lemma | Lemma in_list_remove |
+| `bar_good_finite_eq` | Theorem | конструктивный принцип Дирихле Bar (Good (@eq A)) [] на любом конечном перечислимом типе |
+| `wqo_finite_eq` | Corollary | wqo дискретного равенства на любом конечном перечислимом типе |
+| `bar_good_cons` | Lemma | ★ трёхстрочная нерекурсивная монотонность Bar (Good R) zs -> Bar (Good R) (x :: zs) |
+| `step_one_slot` | Inductive | Inductive step_one_slot |
+| `MultiBar` | Inductive | индуктивная декартова доступность по списку активных буквенных корзин |
+| `mb_nil` | Lemma | Lemma mb_nil |
+| `mb_cons` | Lemma | ★ двойная структурная индукция, замыкающая MultiBar под добавлением новой корзины |
+| `forall_bar_to_multibar` | Theorem | переход Forall (Bar P) slots -> MultiBar P slots |
+| `step_one_slot_preserves_forall_bar` | Lemma | Lemma step_one_slot_preserves_forall_bar |
+| `list_le_refl` | Lemma | Lemma list_le_refl |
+| `list_le_mono` | Lemma | Lemma list_le_mono |
+| `list_le_trans` | Lemma | Lemma list_le_trans |
+| `list_le_eq_iff_subseq` | Theorem | точное совпадение list_le (@eq A) и разреженного вложения подслов subseq |
+| `T_strip` | Inductive | трёхконструкторное отношение отщепления головной буквы Кокана–Фридлендера |
+| `T_strip_in_lift` | Lemma | Lemma T_strip_in_lift |
+| `T_strip_good_lift` | Lemma | конструктивный подъём хорошей пары из отщеплённых хвостов zs в полную историю слов ws |
+| `forall2_TS_skip` | Lemma | Lemma forall2_TS_skip |
+| `step_active_slot` | Lemma | Lemma step_active_slot |
+| `bar_good_nil_word` | Lemma | Lemma bar_good_nil_word |
+| `exists_good_slots_to_ws` | Lemma | Lemma exists_good_slots_to_ws |
+| `all_active_bar` | Lemma | Lemma all_active_bar |
+| `partial_active_bar` | Lemma | ★★ трёхслойная вложенная структурная индукция (число неактивированных букв -> MultiBar -> слово w) |
+| `bar_good_higman_finite` | Theorem | ★★★ индуктивный бар Хигмана Bar (Good (list_le (@eq A))) [] для любого конечного алфавита |
+| `higman_general_alphabet` | Theorem | ★★★ общая конструктивная лемма Хигмана для любого конечного алфавита произвольного размера (0 аксиом) |
+| `bar_good_higman_finite_refl` | Theorem | индуктивный бар Хигмана для любого рефлексивного отношения R на конечном алфавите |
+| `higman_finite_refl_wqo` | Corollary | лемма Хигмана для любого рефлексивного отношения R на конечном алфавите |
+| `higman_bool_eq` | Theorem | лемма Хигмана для двухбуквенного алфавита bool |
+| `higman_bool_implb` | Corollary | лемма Хигмана для bool с порядком импликации false <= true |
+| `Fin` | Fixpoint | канонический k-элементный тип Fin k для всех k : nat (через Empty_set и option, 0 Defined) |
+| `fin_eq_dec` | Lemma | Lemma fin_eq_dec |
+| `all_fin` | Fixpoint | Fixpoint all_fin |
+| `all_fin_length` | Lemma | Lemma all_fin_length |
+| `in_all_fin` | Lemma | Lemma in_all_fin |
+| `bar_good_higman_fin_k` | Theorem | индуктивный бар Хигмана для канонического k-буквенного алфавита Fin k |
+| `higman_fin_k` | Theorem | ★★ лемма Хигмана для канонического k-буквенного алфавита Fin k при всех k : nat |
+| `nat_to_fin_S` | Fixpoint | Fixpoint nat_to_fin_S |
+| `nat_to_fin_S_inj_bounded` | Lemma | Lemma nat_to_fin_S_inj_bounded |
+| `list_le_map_inj_on` | Lemma | Lemma list_le_map_inj_on |
+| `higman_bounded_nat_words` | Theorem | лемма Хигмана для последовательностей слов в list nat с буквами < K |
+| `is_subword_antichain` | Definition | Definition is_subword_antichain |
+| `haines_no_infinite_antichain` | Theorem | ★ теорема Хейнса (1969): отсутствие бесконечной антицепи подслов над конечным алфавитом |
+| `in_subword_upward_closure` | Definition | Definition in_subword_upward_closure |
+| `upward_closure_redundant_step` | Theorem | конечная избыточность любой последовательности образующих вверх-замкнутого языка |
+| `prod_le` | Definition | Definition prod_le |
+| `subseq_sep_split` | Lemma | лемма расщепления подслов по уникальному разделителю sep |
+| `subseq_map_inj_reflect` | Lemma | Lemma subseq_map_inj_reflect |
+| `bar_good_higman_pair` | Theorem | ★ индуктивный бар декартова произведения двух словесных каналов list A * list B без Рамсея |
+| `higman_two_channel_wqo` | Corollary | двухканальный словесный wqo над конечными алфавитами A и B |
+| `iter_prod_nat` | Fixpoint | Fixpoint iter_prod_nat |
+| `iter_prod_nat_le` | Fixpoint | Fixpoint iter_prod_nat_le |
+| `bar_good_iter_prod_nat` | Lemma | Lemma bar_good_iter_prod_nat |
+| `pair_ntuple_to_iter` | Fixpoint | Fixpoint pair_ntuple_to_iter |
+| `pair_ntuple_to_iter_reflect` | Lemma | Lemma pair_ntuple_to_iter_reflect |
+| `bar_good_prod_ntuple` | Theorem | замыкание любого конструктивного Bar-WQO под умножением на (ntuple d, ntuple_le d) |
+| `bar_good_higman_dickson` | Theorem | ★★★ гибридный индуктивный бар Хигмана–Диксона на Sigma^* x N^d без Рамсея |
+| `higman_dickson_hybrid_wqo` | Theorem | ★★★ гибридная теорема Хигмана–Диксона is_wqo (prod_le (list_le eq) (ntuple_le d)) (0 аксиом) |
+| `higman_dickson_words_and_vectors` | Theorem | явная списково-векторная форма гибридного wqo слов и d-мерных счётчиков |
+| `higman_two_channel_dickson_wqo` | Corollary | гибридный wqo двухканальной ненадёжной системы с d-мерными счётчиками Петри |
+| `higman_horizon_resolved` | Theorem | ★ сводный сертификат закрытия позиции горизонта ChoicePriceMap.RHigmanGeneralAlphabet (0 аксиом) |
+
+**Key lemmas (deep):**
+
+- **`higman_general_alphabet`** - Закрывает открытую позицию PHorizon (RHigmanGeneralAlphabet) в ChoicePriceMap.v: доказывает is_wqo (list_le (@eq A)) для любого конечного перечислимого алфавита произвольного размера k >= 0 (и для всех канонических Fin k в higman_fin_k) за 0 аксиом через тройную структурную индукцию partial_active_bar без минимально-плохих последовательностей Нэша-Уильямса. _(higman-lemma, wqo, constructive-bar, choice-free, 0-axioms)_
+- **`T_strip_good_lift`** - Ключевой индуктивный инвариант отщепления головной буквы Кокана–Фридлендера: любая хорошая пара в истории хвостов zs слов, начинавшихся на букву a, конструктивно поднимается до хорошей пары подслов в исходной истории ws. _(coquand-fridlender, head-stripping, subword-embedding, 0-axioms)_
+- **`bar_good_higman_pair`** - Безрамсеевское декартово произведение двух словесных пространств list A * list B: кодировка u # v с единственным разделителем # = inr tt и лемма расщепления subseq_sep_split переносят индуктивный бар с одного расширенного конечного алфавита (A + B) + unit сразу на пару каналов. _(lossy-channel-systems, product-wqo, ramsey-free, 0-axioms)_
+- **`higman_dickson_hybrid_wqo`** - Поскольку для слов доказан именно индуктивный сертификат Bar (Good (list_le eq)) [] (bar_good_higman_finite), d-кратная подача его в DicksonGeneral.bar_good_prod_nat даёт за 0 аксиом и без теоремы Рамсея WQO на пространстве конфигураций Sigma^* x N^d ненадёжных каналов с d-мерными счётчиками Петри. _(higman-dickson, petri-nets, lossy-channels, wqo, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Полное 0-аксиомное закрытие бывшей позиции горизонта RHigmanGeneralAlphabet Части X: конструктивная лемма Хигмана для любого конечного алфавита и всех Fin k (0 Defined), теорема Хейнса, двухканальное произведение слов и безрамсеевский гибрид Хигмана–Диксона Sigma^* x N^d.
+> _Caveat:_ Конструктивное доказательство леммы Хигмана через индуктивные бары восходит к Мурти и Кокану–Фридлендеру (1994); вклад — самодостаточная безаксиомная формализация без конвойного зависимого паттерн-матчинга с прямым сцеплением с d-мерным баром Диксона и реестром ChoicePriceMap.v. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: лемма Хигмана для конечного алфавита — классика, её конструктивные доказательства и машинные записи известны (Кокан — Фридлендер и др.; сведения о литературе — по памяти, стоят в списке проверки); вклад — самодостаточная запись без аксиом внутри корпуса и сцепление с баром Диксона. Строка реестра ChoicePriceMap.RHigmanGeneralAlphabet = PHorizon после этого модуля устарела; правка существующего файла — за словом автора.]
 

@@ -337,7 +337,7 @@ s1=549 / s0=41) ПОДТВЕРЖДАЕТ главный вывод: genuinely н
 | 4 | `process/ProcessLebesgueHaarRadonNikodym.v` (139) | L¹ как процесс, Лебег = Риман на равномерно непрерывных, Беппо Леви, базис Хаара, мартингальная теорема Радона — Никодима | классика (Даниэль, Бишоп — Чен) |
 | 4 | `process/ProcessMeasureWeakKonig.v` (100) | отрезок не является множеством меры нуль; равносильность со слабой слабой леммой Кёнига | теорема Ю — Симпсона |
 | 4 | `process/ProcessCauchyCylinderODE.v` (49) | Пикар — Линделёф на инвариантном цилиндре над ℚ; ломаные Эйлера сходятся к решению Пикара | классика |
-| 4 | `process/ProcessEulerCayleyUnification.v` (62), `process/ProcessBurgersGodunov.v` (48), `process/ProcessRiemannComplete.v` (40), `process/ProcessTunnelingConnectedness.v` (18), `process/ProcessSignedBinary.v` (18), `foundation/LiouvilleTranscendence.v` (51), `foundation/CantorNormalForm.v` (39), `settheory/DicksonGeneral.v` (17), `navier_stokes/GeometricGalerkinCayleyNS.v` (69) | классические теоремы анализа, теории чисел и теории порядка, доказанные без аксиом над ℚ | каждая карточка называет классический источник; у трёх файлов имена теорем обещают больше утверждений (`hydra_battle_terminates`, `small_data_3d_triad_global_regularity`; мост знаковых потоков требует модуля сходимости) |
+| 4 | `process/ProcessEulerCayleyUnification.v` (62), `process/ProcessBurgersGodunov.v` (48), `process/ProcessRiemannComplete.v` (40), `process/ProcessTunnelingConnectedness.v` (18), `process/ProcessSignedBinary.v` (18), `foundation/LiouvilleTranscendence.v` (51), `foundation/CantorNormalForm.v` (39), `settheory/DicksonGeneral.v` (17), `navier_stokes/GeometricGalerkinCayleyNS.v` (69) | классические теоремы анализа, теории чисел и теории порядка, доказанные без аксиом над ℚ | каждая карточка называет классический источник; у трёх файлов имена теорем обещают больше утверждений (`decreasing_cnf_sequence_terminates`, `small_data_forward_triad_trap_invariant`; мост знаковых потоков требует модуля сходимости) |
 | 3 | `process/ProcessWalshUncertainty.v` (30) | принцип неопределённости Донохо — Старка для преобразования Уолша над ℚ | известная теорема в новой записи |
 | 3 | `foundation/CausalHistoryP4.v` (10) | конечность числа актов к каждому моменту при посылке о конечности каждого уровня | условная теорема; оценка — до решения автора о задаче F-18 |
 
@@ -345,6 +345,18 @@ s1=549 / s0=41) ПОДТВЕРЖДАЕТ главный вывод: genuinely н
 процессной записи. Сильнее всего линию «граница финитизации» и линию «процесс вместо завершённого объекта»
 поддерживает `SturmClosureAlgebraic.v`. В каталог ещё не внесены файлы, добавленные после июня 2026 при аудите тома
 (около 170 файлов): `INDEX.md` насчитывает 1941 запись при 2112 файлах на диске.
+
+### Позже 04.12.2026 — ещё два файла (№ 1932–1933)
+
+| Оценка | Файл | Что даёт | Что известно |
+|---:|---|---|---|
+| 4 | `settheory/HigmanGeneralAlphabet.v` (58 Qed) | лемма Хигмана для всякого конечного алфавита, теорема Хейнса, сцепление с общей леммой Диксона (слова × счётчики) — без аксиом, без выбора и без теоремы Рамсея | классика; конструктивные доказательства и машинные записи известны (по памяти — в списке проверки); строка реестра `ChoicePriceMap.RHigmanGeneralAlphabet` устарела и ждёт слова автора |
+| 4 | `foundation/SequentialOrderP4.v` (15 Qed + 2 Def) | конечность из закона порядка: для актов, стоящих в ряд, `P4_stage_bounded` — теорема; завершённый уровень конечен; незавершённый — процесс без конечного списка; одной тождественности мало | математически элементарно; вес — в корпусе (машинная запись вывода автора); посылка — места ряда суть натуральные числа; оценка ждёт слова автора |
+
+Три теоремы переименованы по слову автора: `finite_levels_imply_P4` (было `L1_and_L5_imply_P4`),
+`decreasing_cnf_sequence_terminates` (было `hydra_battle_terminates`),
+`small_data_forward_triad_trap_invariant` (было `small_data_3d_triad_global_regularity`).
+После пополнения `INDEX.md` насчитывает 1943 записи при 2114 файлах на диске.
 
 ---
 

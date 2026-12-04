@@ -575,9 +575,9 @@
         "role": "Theorem triad_selected_le_forcing_in_region"
       },
       {
-        "name": "small_data_3d_triad_global_regularity",
+        "name": "small_data_forward_triad_trap_invariant",
         "kind": "Theorem",
-        "role": "Theorem small_data_3d_triad_global_regularity"
+        "role": "Theorem small_data_forward_triad_trap_invariant"
       },
       {
         "name": "B_fwd3d",
@@ -864,7 +864,7 @@
         ]
       },
       {
-        "name": "small_data_3d_triad_global_regularity",
+        "name": "small_data_forward_triad_trap_invariant",
         "analysis": "Через точное тождество простых дробей partial_fraction_convolution_exact доказывает triad_selected_le_forcing_in_region при отборе прямых триад l + m = k и замыкает глобальную инвариантность 3D-области малых данных |a_k| <= nu/(C_B k) без внешних гипотез на нелинейный член.",
         "tags": [
           "3d-small-data",
@@ -902,7 +902,7 @@
       "score": 4,
       "level": "synthesis+observation",
       "claim": "Бескорневая рациональная геометризация 2D/3D проекторов Лере, вывод stretch_2D == 0 при любом K, замыкание триадного отбора l+m=k в 3D-ловушке малых данных и беспивотный коэрцитивный интегратор Кранка–Николсона–Кэли с точным равенством энергии при всех dt >= 0 за 0 аксиом.",
-      "caveat": "Открытая проблема тысячелетия (безусловная 3D-регулярность при больших начальных данных и полных обратных триадах), континуальный предел K -> infty, dt -> 0 в пространствах Соболева и пустота сингулярного множества строго и явно отделены от доказанного конечного ядра. [Сверка 04.12.2026: в утверждении small_data_3d_triad_global_regularity размерности нет (скалярные амплитуды, номер моды из nat, прямые триады); имя и слова «3D», «global regularity» обещают больше утверждения.]"
+      "caveat": "Открытая проблема тысячелетия (безусловная 3D-регулярность при больших начальных данных и полных обратных триадах), континуальный предел K -> infty, dt -> 0 в пространствах Соболева и пустота сингулярного множества строго и явно отделены от доказанного конечного ядра. [Сверка 04.12.2026: в утверждении small_data_forward_triad_trap_invariant размерности нет (скалярные амплитуды, номер моды из nat, прямые триады); прежнее имя small_data_3d_triad_global_regularity обещало больше утверждения; теорема переименована по слову автора 04.12.2026.]"
     },
     "tags": [
       "navier-stokes",
