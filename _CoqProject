@@ -2193,3 +2193,5 @@ src/foundation/PlacesFromDistinction.v
 src/stdlib/compression/IntegerHaarLossless.v
 src/stdlib/compression/PrefixCodeRoundtrip.v
 src/stdlib/compression/LosslessCodec.v
+src/stdlib/compression/WeightPerturbationBound.v
+src/stdlib/compression/WeightQuantizationBound.v
