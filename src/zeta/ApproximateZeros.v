@@ -14,7 +14,7 @@
 (*         Rules = PCH classification (constitution)                         *)
 (*                                                                           *)
 (*  STATUS: target ~30 Qed, 0 Admitted                                       *)
-(*  AXIOMS: classic + L4_witness (via PCH)                                   *)
+(*  AXIOMS: none by Print Assumptions (since 2026-12-05)                     *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -36,6 +36,7 @@ From ToS Require Import ProcessContinuumHypothesis.
 From ToS Require Import SeriesConvergence.
 From ToS Require Import MonotoneConvergence.
 From ToS Require Import zeta.ZetaProcess.
+From ToS Require Import zeta.ZetaExplicitModulus.
 From ToS Require Import zeta.ZetaZeros.
 From ToS Require Import zeta.RH_Statement.
 From ToS Require Import zeta.ZeroStructure.
@@ -152,39 +153,13 @@ Proof.
   rewrite Qabs_pos in HN by lra. lra.
 Qed.
 
-(** At k=1, zeta partial sums grow unboundedly *)
+(** At k=1, zeta partial sums grow unboundedly; the stage is written out:
+    harmonic_index B (ZetaExplicitModulus.v). No excluded middle since 2026-12-05. *)
 Lemma zeta_1_unbounded : forall B,
   0 < B ->
   exists N, B < zeta_partial 1%nat N.
 Proof.
-  intros B HB.
-  (* zeta_process 1 diverges, so it's not Cauchy.
-     Since partial sums are increasing and not Cauchy, they're unbounded. *)
-  assert (Hge1 : forall N, 1 <= zeta_partial 1%nat N) by (intro; apply zeta_ge_1).
-  (* Suppose bounded by B. Then the sequence would be monotone increasing
-     and bounded, hence Cauchy. But zeta_process 1 is not Cauchy. *)
-  (* We use classical logic: either exists N with B < zeta_partial 1 N,
-     or all values <= B. *)
-  destruct (classic (exists N, B < zeta_partial 1%nat N)) as [H | H].
-  - exact H.
-  - exfalso. apply zeta_diverges_at_1.
-    (* If bounded by B, process is Cauchy *)
-    (* Actually, we need monotonicity + boundedness -> Cauchy.
-       Use q_inc_bounded_cauchy from MonotoneConvergence. *)
-    (* The zeta_process 1 is monotone increasing: each term adds a positive Q *)
-    assert (Hmon : forall n, zeta_process 1%nat n <= zeta_process 1%nat (S n)).
-    { intro n. unfold zeta_process.
-      assert (Hterm : 0 <= zeta_term 1 (S n)).
-      { apply Qlt_le_weak. apply zeta_term_pos. }
-      unfold zeta_partial, partial_sum.
-      simpl. lra. }
-    assert (Hbnd : forall n, zeta_process 1%nat n <= B).
-    { intro n. unfold zeta_process.
-      assert (Hn := not_ex_all_not _ _ H n).
-      destruct (Qlt_le_dec B (zeta_partial 1%nat n)) as [Hlt | Hle].
-      - exfalso. apply Hn. exact Hlt.
-      - exact Hle. }
-    exact (q_inc_bounded_cauchy (zeta_process 1%nat) B Hmon Hbnd).
+  intros B _. exists (harmonic_index B). apply harmonic_unbounded_explicit.
 Qed.
 
 (** zeta_1 is not an approx zero for any eps *)

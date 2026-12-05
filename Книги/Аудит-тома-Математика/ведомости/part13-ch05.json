@@ -51,10 +51,10 @@
   {
    "line": 133,
    "theorem": null,
-   "claim": "`TrigInequality.v` (алгебраическое $2(1+x)^2\\ge 0$ над $ℚ$), `ZeroFreeRegion.v`\n(полюсная оценка, модельная ширина $c/(1+|t|)$) и `ZeroCountingProcess.v` (грубая оценка\nсчёта $K(T+1)$) — *0 аксиом*; синтез `RH_Phase1_Synthesis.v` и слой\n`PartialSumZeros.v` наследуют `classic`.",
-   "page_price": "ZeroFreeRegion.v — 0 аксиом; RH_Phase1_Synthesis.v и PartialSumZeros.v наследуют classic",
-   "verdict": "mismatch-price",
-   "note": "Место 5.2. По компилятору в двух местах наоборот. ZeroFreeRegion.v: пять утверждений на законе исключённого третьего (остальные 20 замкнуты). PartialSumZeros.v: все 29 объявлений замкнуты. RH_Phase1_Synthesis.v: на classic одно — rh_phase1_complete (остальные 14 замкнуты). TrigInequality.v и ZeroCountingProcess.v замкнуты — верно. Лечится словами; цена ZeroFreeRegion.v уйдёт после доведения места 2.3. [05.12.2026, шаг 3, решение автора 47-а: ZeroFreeRegion.v (25) и RH_Phase1_Synthesis.v (15) по компилятору замкнуты целиком, как и PartialSumZeros.v (29); слова «наследуют classic» о двух последних устарели. Правка страницы подготовлена (правки-часть-XIII/шаг-03-главы-XIII2-XIII1-XIII5.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "`TrigInequality.v` (алгебраическое $2(1+x)^2\\ge 0$ над $ℚ$), `ZeroFreeRegion.v`\n(полюсная оценка, модельная ширина $c/(1+|t|)$) и `ZeroCountingProcess.v` (грубая оценка\nсчёта $K(T+1)$) — *0 аксиом*; синтез `RH_Phase1_Synthesis.v` и слой\n`PartialSumZeros.v` по компилятору тоже стоят без аксиом.",
+   "page_price": "все пять файлов без аксиом",
+   "verdict": "ok",
+   "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). По компилятору замкнуты целиком TrigInequality.v (39 объявлений), ZeroFreeRegion.v (25), ZeroCountingProcess.v (39), RH_Phase1_Synthesis.v (15), PartialSumZeros.v (29). Страница говорит то же."
   },
   {
    "line": 146,
@@ -165,6 +165,15 @@
    "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:210): Theorem trig_inequality_double_angle : forall x : Q, 0 <= 3 + 4 * x + double_angle_form x. По компилятору: замкнуто (Closed under the global context)."
   },
   {
+   "line": 149,
+   "theorem": null,
+   "file": "src/zeta/RH_Phase1_Synthesis.v",
+   "claim": "на рациональном/процессном уровне (по компилятору без аксиом). Полная аналитическая форма с комплексным логарифмом дзеты — классическая.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). По компилятору все 15 объявлений RH_Phase1_Synthesis.v замкнуты (rh_phase1_complete сняла цену 05.12.2026 вместе с pole_unbounded)."
+  },
+  {
    "line": 150,
    "theorem": "strip_beta_is_half",
    "file": "src/zeta/ZeroCountingProcess.v",
@@ -249,10 +258,10 @@
    "line": 151,
    "theorem": "zero_squeeze",
    "file": "src/zeta/PartialSumZeros.v",
-   "claim": "`zero_squeeze`, reflection distance; наследует `classic`. Это процессный каркас, а не доказательство миграции всех нулей $\\zeta_N$ к прямой.",
-   "page_price": "наследует classic",
-   "verdict": "mismatch-price",
-   "note": "Место 5.2. zero_squeeze : forall sigma, 0 < sigma -> sigma < 1 -> 0 < reflect_sigma sigma /\\ reflect_sigma sigma < 1 — замкнута, как и все 29 объявлений PartialSumZeros.v. [05.12.2026, шаг 3: правка слов подготовлена — «по компилятору без аксиом». Правка страницы подготовлена (правки-часть-XIII/шаг-03-главы-XIII2-XIII1-XIII5.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "`zero_squeeze`, reflection distance; по компилятору без аксиом. Это процессный каркас, а не доказательство миграции всех нулей $\\zeta_N$ к прямой.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). zero_squeeze : forall sigma, 0 < sigma -> sigma < 1 -> 0 < reflect_sigma sigma /\\ reflect_sigma sigma < 1 — замкнута, как и все 29 объявлений PartialSumZeros.v."
   }
  ]
 }
