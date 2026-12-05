@@ -2218,3 +2218,4 @@ src/numbertheory/PsiExpLcm.v
 src/zeta/LiSymmetricPair.v
 src/category/LevelEmbeddingEquivalence.v
 src/process/ProcessChainLimit.v
+src/category/ERRCategoryRecord.v

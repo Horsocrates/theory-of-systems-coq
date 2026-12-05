@@ -2,7 +2,7 @@
 
 _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**14 files / 69 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=6 / s0=0
+**15 files / 113 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=7 / s0=0
 
 ---
 
@@ -450,4 +450,49 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 2 (methods).** Точная картина сопряжения уровней: над дном соседние уровни эквивалентны как категории; с точностью до тождества образ embed — ровно забываемая часть; частичность forget — свойство тождества свидетеля, изоморфизм его не различает.
 > _Caveat:_ Внутреннее уточнение иерархии ToS, не результат теории категорий: всё следует из определения морфизма систем (носитель и предикат без свидетеля). [05.12.2026, Часть XIV, шаг 1, решение автора 79-а: файл создан взамен утверждения страницы 14.4 «сопряжение не эквивалентность: embed не существенно сюръективен»; все утверждения замкнуты по компилятору.]
+
+---
+
+## #2176 - `src/category/ERRCategoryRecord.v` - score 1 (exposition)
+
+**E/R/R as an instance of the record Category: arrows between different objects, the forced bound, rigidity of the seeds and symmetry inside one role**
+
+- **Topic.** ERRArrow A B (a map that lands in the carrier of B and preserves roles and rules), arrow_eq (agreement on the carrier of the source), arrow_id, arrow_comp; ERRCat : Category; the bound is forced: two role-preserving maps without it whose composite breaks the roles; the bounded endomorphisms of foundation/ERRCategory.v are the endomorphism monoid of an object of ERRCat, the automorphisms of foundation/ERRAutomorphism.v are its isomorphisms A -> A; arrows between the seeds: reflexive -> primary -> ternary and none back; roles_distinct gives uniqueness of arrows into the object and rigidity; every nd_to_err object has distinct roles; swap of two elements of one role is a non-identity involutive arrow.
+- **Role.** Part XIV, step 3 of the audit (author decision 81-a): gives content to the page claim «E/R/R itself is a category» (foundation/ERRCategory.v had a monoid of bounded endomorphisms per object and two attempts at composition between objects ended by Abort). Also the fact needed for decision 82-a: the number N * N - 1 is not read off from the automorphisms of the seeds.
+- **Counts.** Qed 44 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List PeanoNat Lia Bool; stdlib.Category (Category, is_iso); foundation.ERRCategory (ERRObject, ERRMorphism, ERRBMorphism, err_primary, err_ternary, err_reflexive); foundation.ERRAutomorphism (ERRAutomorphism, aut_generator_count); foundation.NestedDistinction (NestedDistinction); foundation.ERRGaugeFunctorSynthesis (nd_to_err)
+- **E/R/R.** _Elements:_ объекты E/R/R (конечный носитель, назначение ролей, таблица правил); отображения индексов nat -> nat. _Roles:_ стрелка A -> B — отображение, которое попадает в носитель B и сохраняет роли и правила; тождество и композиция; равенство стрелок — совпадение на носителе источника; автоморфизм — обратимая стрелка A -> A. _Rules:_ граница: стрелка попадает в носитель цели — это правило делает композицию возможной; законы категории выполняются с точностью до равенства на носителе. _P4:_ значения отображения вне конечного носителя свободны, поэтому равенство стрелок читает только носитель; попадание в носитель вынуждено — без него композиция двух сохраняющих роли отображений роли нарушает. Есть ли у объекта симметрии, решает назначение ролей: элементы, различённые ролями, переставить нельзя, элементы одной роли — можно.
+- **Classical counterpart.** The category of finite labelled (coloured) structures with label-preserving maps; a structure whose points carry pairwise distinct labels is rigid; automorphisms permute points inside one label class — all classical. NEW: nothing in category theory; the content is that E/R/R is now an instance of the record Category with arrows between different objects, that the bound on arrows is forced by a counterexample, and that the automorphisms of the three seed objects, and of every object built from a nested distinction, are trivial.
+- **Tags.** category, E/R/R, automorphism, rigidity, exposition
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `arrow_id_map/arrow_comp_map` | Lemma | отображения тождества и композиции |
+| `arrow_eq_refl/_sym/_trans` | Lemma | равенство стрелок — отношение эквивалентности |
+| `arrow_comp_compat/arrow_comp_assoc/arrow_id_left/arrow_id_right` | Lemma | композиция уважает равенство; ассоциативность; единичные законы |
+| `ERRCat` | Definition | ★ E/R/R — экземпляр записи Category со стрелками между любыми двумя объектами |
+| `unbounded_composite_breaks_roles/unbounded_morphisms_do_not_compose` | Theorem | ★ граница вынуждена: два морфизма без границы, композиция которых не является морфизмом |
+| `arrow_of_bmor_map/bmor_of_arrow_map/endo_round_trip_bmor/endo_round_trip_arrow` | Lemma | ограниченные эндоморфизмы прежнего файла и стрелки A -> A — одно и то же |
+| `endo_id_agrees/endo_compose_agrees` | Theorem | моноид ограниченных эндоморфизмов — моноид эндоморфизмов объекта в ERRCat |
+| `automorphism_is_iso/iso_gives_automorphism` | Theorem | автоморфизмы прежнего файла — в точности изоморфизмы A -> A категории |
+| `reflexive_into_ternary_map/no_arrow_primary_to_reflexive/no_arrow_ternary_to_primary/seeds_ordered_by_arrows` | Theorem | стрелки между семенами: reflexive -> primary -> ternary, обратных нет |
+| `arrows_into_distinct_roles_unique/distinct_roles_rigid` | Theorem | ★ в объект с попарно различными ролями ведёт не более одной стрелки; такой объект жёсток |
+| `primary_roles_distinct/ternary_roles_distinct/reflexive_roles_distinct/seed_automorphisms_trivial` | Theorem | у трёх семян роли различны; всякий их автоморфизм — тождество на носителе |
+| `identity_roles_distinct/objects_from_distinction_roles_distinct/objects_from_distinction_rigid/automorphisms_of_objects_from_distinction_trivial` | Theorem | ★ всякий объект, построенный из вложенного различения (nd_to_err), назначает каждому элементу свою роль; он жёсток, и всякий его автоморфизм тождествен на носителе |
+| `generator_count_not_read_from_seed_automorphisms` | Theorem | aut_generator_count 3 = 8 по определению, а автоморфизмы тернарного семени тождественны |
+| `swap_left/swap_right/swap_other/swap_involutive/swap_bounded/swap_role` | Lemma | перестановка двух индексов |
+| `shared_role_gives_symmetry/uniform_pair_has_symmetry/symmetry_stays_within_a_role` | Theorem | ★ два элемента одной роли дают симметрию — нетождественную стрелку, обратную самой себе; симметрия не выходит за пределы роли |
+| `err_category_record_synthesis` | Theorem | свод |
+
+**Key lemmas (deep):**
+
+- **`ERRCat`** - Экземпляр записи Category: объекты — ERRObject, стрелки A -> B — отображения, попадающие в носитель B и сохраняющие роли и правила, равенство — совпадение на носителе источника. Композиция между разными объектами определена, потому что граница первой стрелки помещает её значения в носитель, на котором вторая стрелка сохраняет роли и правила. _(category, E/R/R)_
+- **`unbounded_morphisms_do_not_compose`** - Существуют два морфизма без границы (ERRMorphism прежнего файла), композиция отображений которых не является отображением никакого морфизма: первое выводит элемент за носитель, где второе ролей не сохраняет. Граница — вынужденное правило, а не техническая оговорка. _(boundary, counterexample)_
+- **`distinct_roles_rigid`** - Если роли элементов носителя попарно различны, всякая стрелка A -> A равна тождественной. Следствия: группы автоморфизмов err_primary, err_ternary, err_reflexive тривиальны (seed_automorphisms_trivial), и тривиальна группа автоморфизмов всякого объекта, построенного из вложенного различения (automorphisms_of_objects_from_distinction_trivial), так что число N * N - 1 из них не считывается. _(rigidity, automorphism)_
+- **`shared_role_gives_symmetry`** - Два разных элемента одной роли при правилах, допускающих все пары, дают стрелку, меняющую их местами: она обратна самой себе и не равна тождественной. Симметрия объекта живёт внутри роли. _(symmetry, role)_
+
+**Uniqueness - score 1 (exposition).** E/R/R как экземпляр записи Category со стрелками между разными объектами; вынужденность границы; жёсткость объекта с различными ролями и симметрия внутри одной роли.
+> _Caveat:_ Математика классическая (категория конечных размеченных структур; жёсткость при различных метках). Файл закрывает расхождение страницы 14.7 с формализацией: прежний файл давал моноид ограниченных эндоморфизмов на каждом объекте, а не категорию. Группа автоморфизмов семян и всякого объекта, построенного из вложенного различения, тривиальна; связи между группой автоморфизмов и числом N * N - 1 в формализации нет — горизонт. [05.12.2026, Часть XIV, шаг 3, решение автора 81-а; все 63 объявления замкнуты по компилятору.]
 
