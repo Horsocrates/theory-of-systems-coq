@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**33 files / 771 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=16 / s1=12 / s0=1
+**34 files / 792 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=16 / s1=13 / s0=1
 
 ---
 
@@ -995,4 +995,59 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Uniqueness - score 1 (exposition).** Два отображения записаны раздельно: центральная симметрия функционального уравнения и отражение относительно критической прямой; для каждого доказаны неподвижные точки, расстояние до образа, изометрия; форма «нули неподвижны при зеркале в пределе» эквивалентна форме нулей при всяком предикате нуля.
 > _Caveat:_ Обе симметрии классические: функциональное уравнение даёт s ↦ 1 − s, вещественность на вещественной оси — сопряжение; их композиция s ↦ 1 − s̄ есть отражение относительно критической прямой. Изометрия сжатием не является — стандартный факт. Условие «дзета обращается в нуль» в файле не используется. Написано аудитором при вычитке Части XIII (шаг 2, решение автора 42-а, 05.12.2026); все объявления без допущений по Print Assumptions.
+
+---
+
+## #2168 - `src/zeta/ZetaExplicitModulus.v` - score 1 (exposition)
+
+**Zeta as a process with written-out witnesses: Cauchy property for k >= 2 with the modulus N(eps) = denominator of eps; unboundedness of harmonic sums with the stage 2^(2 * numerator) - 1; no excluded middle, 0 axioms**
+
+- **Topic.** inv_succ n = 1/(n+1). zeta_tail_tele: for k >= 2 the tail from stage m to stage m + d is at most 1/(m+1) - 1/(m+d+1). zeta_stage_error: every later stage is closer than 1/(m+1). zeta_modulus eps := denominator of eps; zeta_process_cauchy_explicit: all stages from zeta_modulus eps on differ by less than eps; zeta_process_cauchy_constructive: is_cauchy (zeta_process k) without excluded middle (ZetaProcess.v proves it through monotone convergence, on classic). dyadic_index j = 2^j - 1; harmonic_at_dyadic: zeta_partial 1 (2^j - 1) >= 1 + j/2; harmonic_index M; harmonic_unbounded_explicit: M < zeta_partial 1 (harmonic_index M) for every rational M (ComplexZeta.v proves unboundedness on classic). zeta_dichotomy_constructive.
+- **Role.** Audit of the tome «Математика», Part XIII, step 3 (2026-12-05). Pages 13.2 and 13.5 spoke of an explicit telescoping estimate and an explicit modulus; the formalization proved both statements through excluded middle and named no stage. The file gives the witnesses. The limit itself stays a role-limit.
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith PeanoNat; CauchyReal.v; SeriesConvergence.v; ProcessGeneral.v; zeta/ZetaProcess.v
+- **E/R/R.** _Elements:_ Partial sums zeta_partial k N (rational numbers); the stage N; a rational accuracy eps; a rational bound M; the numbers 1/(n+1). _Roles:_ zeta_modulus eps — the modulus of convergence (a written-out stage for accuracy eps, k >= 2); harmonic_index M — the witness of unboundedness (a written-out stage at which the harmonic sum exceeds M, k = 1); the limit of the process — a role-limit, not built. _Rules:_ For k >= 2 the tail is bounded by the telescoping difference; every doubled block of the harmonic sum adds at least 1/2. P4: the appeal to excluded middle was not forced by the statements — the telescoping bound and the doubling name the stage; the price belonged to the proof, not to the theorem. _P4:_ 
+- **Classical counterpart.** Convergence of sum 1/n^k for k >= 2 (telescoping comparison with 1/(n(n+1))) and divergence of the harmonic series (Oresme grouping). Here both come with explicit witnesses: a modulus of convergence and a stage of exceeding any bound.
+- **Tags.** zeta, process, Cauchy, modulus-of-convergence, harmonic, constructive, audit-part-13, 0-axioms
+- **Notes.** Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions.
+
+**Lemmas (26):**
+
+| name | kind | role |
+|---|---|---|
+| `inv_succ` | Definition | число 1/(n+1) |
+| `inv_succ_pos` | Lemma | служебная: 1/(n+1) положительно |
+| `inv_succ_antitone` | Lemma | служебная: 1/(n+1) убывает с ростом n |
+| `zeta_term_tele` | Lemma | одно слагаемое при k ≥ 2 не превосходит телескопической разности 1/(n+1) − 1/(n+2) |
+| `zeta_tail_tele` | Lemma | хвост суммы от стадии m до стадии m + d не превосходит 1/(m+1) − 1/(m+d+1) |
+| `zeta_tail_nonneg` | Lemma | хвост суммы неотрицателен |
+| `zeta_stage_error` | Theorem | ★ погрешность стадии m: всякая более поздняя стадия ближе, чем 1/(m+1) |
+| `zeta_modulus` | Definition | модуль сходимости: стадия для точности ε — знаменатель ε |
+| `inv_succ_modulus_lt` | Lemma | 1/(N(ε)+1) меньше ε |
+| `zeta_process_cauchy_explicit` | Theorem | ★ свойство Коши с выписанным номером: при k ≥ 2 все стадии, начиная с zeta_modulus ε, отличаются меньше чем на ε |
+| `zeta_process_cauchy_constructive` | Theorem | ★ прежнее утверждение zeta_process_cauchy без закона исключённого третьего |
+| `zeta_real_explicit` | Definition | вещественное число ζ(k) как процесс Коши, с конструктивным доказательством внутри |
+| `zeta_gen_cauchy_constructive` | Lemma | то же для общего процесса (is_cauchy_gen), без закона исключённого третьего |
+| `zeta_modulus_example` | Example | пример: точность 1/1000 достигается со стадии 1000 |
+| `dyadic_index` | Fixpoint | стадии 0, 1, 3, 7, …: каждая следующая удваивает число слагаемых |
+| `dyadic_index_closed` | Lemma | dyadic_index j = 2^j − 1 |
+| `harmonic_block_half` | Lemma | удвоенный блок гармонической суммы прибавляет не меньше 1/2 |
+| `harmonic_at_dyadic` | Theorem | ★ на стадии 2^j − 1 гармоническая сумма не меньше 1 + j/2 |
+| `Q_lt_succ_num` | Lemma | служебная: всякое рациональное число меньше, чем 1 + его числитель (взятый натуральным) |
+| `harmonic_index` | Definition | свидетель неограниченности: стадия, на которой гармоническая сумма превосходит M |
+| `harmonic_unbounded_explicit` | Theorem | ★ неограниченность с выписанным номером: M меньше гармонической суммы на стадии harmonic_index M, для всякого рационального M |
+| `pole_unbounded_constructive` | Corollary | ★ прежнее утверждение pole_unbounded без закона исключённого третьего |
+| `harmonic_index_example` | Example | пример: для M = 3 свидетель — стадия 63 |
+| `harmonic_exceeds_3` | Corollary | пример: гармоническая сумма на стадии 63 больше 3 |
+| `zeta_dichotomy_constructive` | Theorem | ★ дихотомия «k = 1 — не процесс Коши, k ≥ 2 — процесс Коши» без закона исключённого третьего |
+| `zeta_process_witnesses` | Theorem | оба свидетеля вместе: модуль сходимости при k ≥ 2 и стадия неограниченности при k = 1 |
+
+**Key lemmas (deep):**
+
+- **`zeta_process_cauchy_explicit`** - Свойство Коши частичных сумм при k ≥ 2 с выписанным номером стадии: N(ε) — знаменатель ε. Доказательство — телескопическая оценка хвоста (zeta_tail_tele), без закона исключённого третьего. Прежнее доказательство (ZetaProcess.v) шло через монотонную сходимость ограниченной последовательности и номера не называло. _(zeta, Cauchy, modulus, constructive)_
+- **`harmonic_unbounded_explicit`** - Неограниченность гармонических сумм с выписанным номером стадии: на стадии 2^j − 1 сумма не меньше 1 + j/2 (группировка Орема, harmonic_at_dyadic), и для всякого рационального M стадия harmonic_index M даёт сумму больше M. Прежнее доказательство (ComplexZeta.v) брало закон исключённого третьего. _(harmonic, unbounded, witness, constructive)_
+- **`zeta_dichotomy_constructive`** - Дихотомия «k = 1 — не процесс Коши, k ≥ 2 — процесс Коши» без допущений. _(zeta, dichotomy)_
+
+**Uniqueness - score 1 (exposition).** Свойство Коши дзета-процесса при k ≥ 2 с выписанным модулем сходимости и неограниченность гармонических сумм с выписанной стадией — без закона исключённого третьего.
+> _Caveat:_ Оба рассуждения классические: телескопическая оценка хвоста ряда обратных квадратов и группировка Орема для гармонического ряда; явные модули сходимости — обычный приём конструктивного анализа. Своё здесь — что в формализации оба утверждения теперь стоят без закона исключённого третьего и номер стадии выписан. Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions.
 

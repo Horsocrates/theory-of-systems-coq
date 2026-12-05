@@ -2210,3 +2210,4 @@ src/stdlib/compression/CompressionLimitExamples.v
 src/zeta/RH_Forms.v
 src/zeta/RH_ModelStatementsRefuted.v
 src/zeta/LineReflection.v
+src/zeta/ZetaExplicitModulus.v

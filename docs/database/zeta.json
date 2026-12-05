@@ -710,5 +710,208 @@
       "0-axioms"
     ],
     "notes": "Написано аудитором при вычитке Части XIII (шаг 2, решение автора 42-а, 05.12.2026); все объявления без допущений по Print Assumptions."
+  },
+  {
+    "num": 2168,
+    "path": "src/zeta/ZetaExplicitModulus.v",
+    "cluster": "zeta",
+    "classical_counterpart": "Convergence of sum 1/n^k for k >= 2 (telescoping comparison with 1/(n(n+1))) and divergence of the harmonic series (Oresme grouping). Here both come with explicit witnesses: a modulus of convergence and a stage of exceeding any bound.",
+    "title": "Zeta as a process with written-out witnesses: Cauchy property for k >= 2 with the modulus N(eps) = denominator of eps; unboundedness of harmonic sums with the stage 2^(2 * numerator) - 1; no excluded middle, 0 axioms",
+    "topic": "inv_succ n = 1/(n+1). zeta_tail_tele: for k >= 2 the tail from stage m to stage m + d is at most 1/(m+1) - 1/(m+d+1). zeta_stage_error: every later stage is closer than 1/(m+1). zeta_modulus eps := denominator of eps; zeta_process_cauchy_explicit: all stages from zeta_modulus eps on differ by less than eps; zeta_process_cauchy_constructive: is_cauchy (zeta_process k) without excluded middle (ZetaProcess.v proves it through monotone convergence, on classic). dyadic_index j = 2^j - 1; harmonic_at_dyadic: zeta_partial 1 (2^j - 1) >= 1 + j/2; harmonic_index M; harmonic_unbounded_explicit: M < zeta_partial 1 (harmonic_index M) for every rational M (ComplexZeta.v proves unboundedness on classic). zeta_dichotomy_constructive.",
+    "role": "Audit of the tome «Математика», Part XIII, step 3 (2026-12-05). Pages 13.2 and 13.5 spoke of an explicit telescoping estimate and an explicit modulus; the formalization proved both statements through excluded middle and named no stage. The file gives the witnesses. The limit itself stays a role-limit.",
+    "qed": 21,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Lqa Lia ZArith PeanoNat",
+      "CauchyReal.v",
+      "SeriesConvergence.v",
+      "ProcessGeneral.v",
+      "zeta/ZetaProcess.v"
+    ],
+    "err": {
+      "elements": "Partial sums zeta_partial k N (rational numbers); the stage N; a rational accuracy eps; a rational bound M; the numbers 1/(n+1).",
+      "roles": "zeta_modulus eps — the modulus of convergence (a written-out stage for accuracy eps, k >= 2); harmonic_index M — the witness of unboundedness (a written-out stage at which the harmonic sum exceeds M, k = 1); the limit of the process — a role-limit, not built.",
+      "rules": "For k >= 2 the tail is bounded by the telescoping difference; every doubled block of the harmonic sum adds at least 1/2. P4: the appeal to excluded middle was not forced by the statements — the telescoping bound and the doubling name the stage; the price belonged to the proof, not to the theorem."
+    },
+    "lemmas": [
+      {
+        "name": "inv_succ",
+        "kind": "Definition",
+        "role": "число 1/(n+1)"
+      },
+      {
+        "name": "inv_succ_pos",
+        "kind": "Lemma",
+        "role": "служебная: 1/(n+1) положительно"
+      },
+      {
+        "name": "inv_succ_antitone",
+        "kind": "Lemma",
+        "role": "служебная: 1/(n+1) убывает с ростом n"
+      },
+      {
+        "name": "zeta_term_tele",
+        "kind": "Lemma",
+        "role": "одно слагаемое при k ≥ 2 не превосходит телескопической разности 1/(n+1) − 1/(n+2)"
+      },
+      {
+        "name": "zeta_tail_tele",
+        "kind": "Lemma",
+        "role": "хвост суммы от стадии m до стадии m + d не превосходит 1/(m+1) − 1/(m+d+1)"
+      },
+      {
+        "name": "zeta_tail_nonneg",
+        "kind": "Lemma",
+        "role": "хвост суммы неотрицателен"
+      },
+      {
+        "name": "zeta_stage_error",
+        "kind": "Theorem",
+        "role": "★ погрешность стадии m: всякая более поздняя стадия ближе, чем 1/(m+1)"
+      },
+      {
+        "name": "zeta_modulus",
+        "kind": "Definition",
+        "role": "модуль сходимости: стадия для точности ε — знаменатель ε"
+      },
+      {
+        "name": "inv_succ_modulus_lt",
+        "kind": "Lemma",
+        "role": "1/(N(ε)+1) меньше ε"
+      },
+      {
+        "name": "zeta_process_cauchy_explicit",
+        "kind": "Theorem",
+        "role": "★ свойство Коши с выписанным номером: при k ≥ 2 все стадии, начиная с zeta_modulus ε, отличаются меньше чем на ε"
+      },
+      {
+        "name": "zeta_process_cauchy_constructive",
+        "kind": "Theorem",
+        "role": "★ прежнее утверждение zeta_process_cauchy без закона исключённого третьего"
+      },
+      {
+        "name": "zeta_real_explicit",
+        "kind": "Definition",
+        "role": "вещественное число ζ(k) как процесс Коши, с конструктивным доказательством внутри"
+      },
+      {
+        "name": "zeta_gen_cauchy_constructive",
+        "kind": "Lemma",
+        "role": "то же для общего процесса (is_cauchy_gen), без закона исключённого третьего"
+      },
+      {
+        "name": "zeta_modulus_example",
+        "kind": "Example",
+        "role": "пример: точность 1/1000 достигается со стадии 1000"
+      },
+      {
+        "name": "dyadic_index",
+        "kind": "Fixpoint",
+        "role": "стадии 0, 1, 3, 7, …: каждая следующая удваивает число слагаемых"
+      },
+      {
+        "name": "dyadic_index_closed",
+        "kind": "Lemma",
+        "role": "dyadic_index j = 2^j − 1"
+      },
+      {
+        "name": "harmonic_block_half",
+        "kind": "Lemma",
+        "role": "удвоенный блок гармонической суммы прибавляет не меньше 1/2"
+      },
+      {
+        "name": "harmonic_at_dyadic",
+        "kind": "Theorem",
+        "role": "★ на стадии 2^j − 1 гармоническая сумма не меньше 1 + j/2"
+      },
+      {
+        "name": "Q_lt_succ_num",
+        "kind": "Lemma",
+        "role": "служебная: всякое рациональное число меньше, чем 1 + его числитель (взятый натуральным)"
+      },
+      {
+        "name": "harmonic_index",
+        "kind": "Definition",
+        "role": "свидетель неограниченности: стадия, на которой гармоническая сумма превосходит M"
+      },
+      {
+        "name": "harmonic_unbounded_explicit",
+        "kind": "Theorem",
+        "role": "★ неограниченность с выписанным номером: M меньше гармонической суммы на стадии harmonic_index M, для всякого рационального M"
+      },
+      {
+        "name": "pole_unbounded_constructive",
+        "kind": "Corollary",
+        "role": "★ прежнее утверждение pole_unbounded без закона исключённого третьего"
+      },
+      {
+        "name": "harmonic_index_example",
+        "kind": "Example",
+        "role": "пример: для M = 3 свидетель — стадия 63"
+      },
+      {
+        "name": "harmonic_exceeds_3",
+        "kind": "Corollary",
+        "role": "пример: гармоническая сумма на стадии 63 больше 3"
+      },
+      {
+        "name": "zeta_dichotomy_constructive",
+        "kind": "Theorem",
+        "role": "★ дихотомия «k = 1 — не процесс Коши, k ≥ 2 — процесс Коши» без закона исключённого третьего"
+      },
+      {
+        "name": "zeta_process_witnesses",
+        "kind": "Theorem",
+        "role": "оба свидетеля вместе: модуль сходимости при k ≥ 2 и стадия неограниченности при k = 1"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "zeta_process_cauchy_explicit",
+        "analysis": "Свойство Коши частичных сумм при k ≥ 2 с выписанным номером стадии: N(ε) — знаменатель ε. Доказательство — телескопическая оценка хвоста (zeta_tail_tele), без закона исключённого третьего. Прежнее доказательство (ZetaProcess.v) шло через монотонную сходимость ограниченной последовательности и номера не называло.",
+        "tags": [
+          "zeta",
+          "Cauchy",
+          "modulus",
+          "constructive"
+        ]
+      },
+      {
+        "name": "harmonic_unbounded_explicit",
+        "analysis": "Неограниченность гармонических сумм с выписанным номером стадии: на стадии 2^j − 1 сумма не меньше 1 + j/2 (группировка Орема, harmonic_at_dyadic), и для всякого рационального M стадия harmonic_index M даёт сумму больше M. Прежнее доказательство (ComplexZeta.v) брало закон исключённого третьего.",
+        "tags": [
+          "harmonic",
+          "unbounded",
+          "witness",
+          "constructive"
+        ]
+      },
+      {
+        "name": "zeta_dichotomy_constructive",
+        "analysis": "Дихотомия «k = 1 — не процесс Коши, k ≥ 2 — процесс Коши» без допущений.",
+        "tags": [
+          "zeta",
+          "dichotomy"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Свойство Коши дзета-процесса при k ≥ 2 с выписанным модулем сходимости и неограниченность гармонических сумм с выписанной стадией — без закона исключённого третьего.",
+      "caveat": "Оба рассуждения классические: телескопическая оценка хвоста ряда обратных квадратов и группировка Орема для гармонического ряда; явные модули сходимости — обычный приём конструктивного анализа. Своё здесь — что в формализации оба утверждения теперь стоят без закона исключённого третьего и номер стадии выписан. Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions."
+    },
+    "tags": [
+      "zeta",
+      "process",
+      "Cauchy",
+      "modulus-of-convergence",
+      "harmonic",
+      "constructive",
+      "audit-part-13",
+      "0-axioms"
+    ],
+    "notes": "Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions."
   }
 ]
