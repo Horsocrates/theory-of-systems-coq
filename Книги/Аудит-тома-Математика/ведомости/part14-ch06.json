@@ -1,0 +1,357 @@
+{
+ "batch": "audit-part-14",
+ "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+ "checked": "2026-12-05",
+ "auto": true,
+ "records": [
+  {
+   "line": 16,
+   "theorem": null,
+   "claim": "**Ярусы (честно, проверено по зависимостям).**  Процессное прочтение — процессный слой,\n*консервативно относимый* к ярусу `classic` (зависит от `ProcessArithmetic`, который\nимпортирует `Classical`; точный статус конкретных лемм — по `Print Assumptions`); в\n`origin/main`. Сетоидно-топосное прочтение — **0 аксиом по локальному build**, но\n*локальный* слой `src/category/` (коммит `90ebd74`, ожидает `push`). Контраст\nпоучителен: *конкретное* P4-прочтение тащит L3 (аналитика над ℚ), а *абстрактное*\nтопосное — полностью конструктивно.",
+   "page_price": "процессное прочтение — ярус classic; топосное — 0 аксиом по локальному build",
+   "verdict": "mismatch-price",
+   "note": "Место 6.1. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все объявления process/ProcessLimitColimit.v (28) и process/ProcessCategory.v (30) замкнуты; противопоставление «процессное прочтение несёт L3, топосное конструктивно» компилятор не подтверждает — замкнуты обе стороны. Место П10 таблицы: ярус назначает компилятор по утверждению. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 30,
+   "theorem": "product_universal",
+   "file": "src/process/ProcessLimitColimit.v",
+   "claim": "**Произведение — процесс пар.**  $A\\times B$ есть поточечное спаривание\n`process_product`: $n\\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты\n(`product_fst`/`_snd`), спаривание единственно (`product_universal`), и если обе\nкомпоненты Коши, то и произведение (`product_cauchy`).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product)."
+  },
+  {
+   "line": 32,
+   "theorem": "_snd",
+   "claim": "`_snd`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени product_snd (process/ProcessLimitColimit.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 32,
+   "theorem": "product_fst",
+   "file": "src/process/ProcessLimitColimit.v",
+   "claim": "(`product_fst`/`_snd`), спаривание единственно (`product_universal`), и если обе",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:48): Lemma product_fst : forall R1 R2 n, process_fst (process_product R1 R2) n = R1 n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 33,
+   "theorem": "product_cauchy",
+   "file": "src/process/ProcessLimitColimit.v",
+   "claim": "компоненты Коши, то и произведение (`product_cauchy`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:61): Lemma product_cauchy : forall R1 R2, is_Cauchy R1 -> is_Cauchy R2 -> is_Cauchy (process_fst (process_product R1 R2)) /\\ is_Cauchy (process_snd (process_product R1 R2)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 37,
+   "theorem": "equalizer_converges",
+   "file": "src/process/ProcessLimitColimit.v",
+   "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:112): Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 37,
+   "theorem": "equalizer_zero_means_equiv",
+   "file": "src/process/ProcessLimitColimit.v",
+   "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:125): Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 43,
+   "theorem": "_inj2",
+   "claim": "`_inj2`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени coproduct_inj2 (process/ProcessLimitColimit.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 43,
+   "theorem": "coproduct_inj1",
+   "file": "src/process/ProcessLimitColimit.v",
+   "claim": "($R_1(k)$ в позицию $2k$, $R_2(k)$ в $2k+1$ — `coproduct_inj1`/`_inj2`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Утверждение о местах: R1(k) стоит на позиции 2k. Универсального свойства копроизведения процессов страница не заявляет, и в файле его нет. Формулировка сверена с файлом (process/ProcessLimitColimit.v:229): Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 47,
+   "theorem": "colimit_diagonal",
+   "file": "src/process/ProcessLimitColimit.v",
+   "claim": "Высшая точка процессного прочтения — *направленный копредел*. Цепь процессов $a_0,a_1,a_2,…$\nне нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс\n\n$$\n\\texttt{directed\\_colimit}\\ \\mathrm{chain}\\ =\\ \\lambda n. \\mathrm{chain} n n\n$$\n\n(`colimit_diagonal`). Это и есть P4 во плоти: «копредел цепи $a_0,a_1,…$ есть сам\nпроцесс $a$» — никакого завершённого предельного объекта не требуется и не вводится.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80."
+  },
+  {
+   "line": 64,
+   "theorem": null,
+   "claim": "Когда процессы упаковываются в *категорию* (объекты — процессы, морфизмы — согласованные\nотображения), включается L3: формализация процессной категории *импортирует*\n`Classical`.\n[^2] Это честная граница яруса: *элементарные* процессные определения просты, но уже уравнитель-Коши\n(`equalizer_cauchy`) и подобные опираются на аналитику ℚ-Коши, а та импортирует\n`Classical`. Поэтому процессную сторону мы *консервативно* относим к ярусу `classic`, а\nне «0 аксиом» — точный статус конкретных лемм сверяется через `Print Assumptions` (карта\nграниц — 14.7).",
+   "page_price": "процессная сторона — ярус classic",
+   "verdict": "mismatch-price",
+   "note": "Место 6.4. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 30 объявлений process/ProcessCategory.v и все 28 объявлений process/ProcessLimitColimit.v замкнуты, в том числе equalizer_cauchy; импорт Classical в ProcessCategory.v есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 68,
+   "theorem": "equalizer_cauchy",
+   "file": "src/process/ProcessLimitColimit.v",
+   "claim": "(`equalizer_cauchy`) и подобные опираются на аналитику ℚ-Коши, а та импортирует",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:139): Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 79,
+   "theorem": "setoid_terminal",
+   "file": "src/category/SetoidProducts.v",
+   "claim": "**Конечные пределы.**  Терминальный объект — единичный сетоид (`setoid_terminal`);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidProducts.v:35): Lemma setoid_terminal : is_terminal SetoidCat unit_setoid. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 80,
+   "theorem": "_beta2",
+   "claim": "`_beta2`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени setoid_prod_beta2 (category/SetoidProducts.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 80,
+   "theorem": "setoid_prod_beta1",
+   "file": "src/category/SetoidProducts.v",
+   "claim": "бинарные произведения с универсальным свойством (`setoid_prod_beta1`/`_beta2`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidProducts.v:70): Lemma setoid_prod_beta1 : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (prod_setoid A B) A (setoid_fst A B) (setoid_pair C A B f g)) f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 81,
+   "theorem": "setoid_prod_unique",
+   "file": "src/category/SetoidProducts.v",
+   "claim": "`setoid_prod_unique`); уравнители (`eq_equalizes`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidProducts.v:90): Lemma setoid_prod_unique : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B) (m : SetoidMor C (prod_setoid A B)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (prod_setoid A B) A (setoid_fst A B) m) f -> cat_mor_eq SetoidCat C B (cat_comp SetoidCat C (prod_setoid A B) B (setoid_snd A B) m) g -> cat_mor_eq SetoidCat C (prod_setoid A B) m (setoid_pair C A B f g). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 81,
+   "theorem": "eq_equalizes",
+   "file": "src/category/SetoidEqualizers.v",
+   "claim": "`setoid_prod_unique`); уравнители (`eq_equalizes`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:56): Lemma eq_equalizes : forall (A B : Setoid) (f g : SetoidMor A B), cat_mor_eq SetoidCat (eq_setoid A B f g) B (cat_comp SetoidCat (eq_setoid A B f g) A B f (eq_incl A B f g)) (cat_comp SetoidCat (eq_setoid A B f g) A B g (eq_incl A B f g)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 82,
+   "theorem": "eq_univ",
+   "file": "src/category/SetoidEqualizers.v",
+   "claim": "`eq_univ`, `eq_unique`). Математически терминал${}+{}$бинарные произведения${}+{}$уравнители",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:65): Lemma eq_univ : forall (C A B : Setoid) (f g : SetoidMor A B) (m : SetoidMor C A) (H : cat_mor_eq SetoidCat C B (cat_comp SetoidCat C A B f m) (cat_comp SetoidCat C A B g m)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (eq_setoid A B f g) A (eq_incl A B f g) (eq_mediator C A B f g m H)) m. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 82,
+   "theorem": "eq_unique",
+   "file": "src/category/SetoidEqualizers.v",
+   "claim": "`eq_univ`, `eq_unique`). Математически терминал${}+{}$бинарные произведения${}+{}$уравнители",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:77): Lemma eq_unique : forall (C A B : Setoid) (f g : SetoidMor A B) (m : SetoidMor C A) (H : cat_mor_eq SetoidCat C B (cat_comp SetoidCat C A B f m) (cat_comp SetoidCat C A B g m)) (n : SetoidMor C (eq_setoid A B f g)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (eq_setoid A B f g) A (eq_incl A B f g) n) m -> cat_mor_eq SetoidCat C (eq_setoid A B f g) n (eq_mediator C A B f g m H). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 87,
+   "theorem": "setoid_initial",
+   "file": "src/category/SetoidCoproducts.v",
+   "claim": "**Конечные копределы.**  Инициальный объект — пустой сетоид (`setoid_initial`);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:36): Lemma setoid_initial : is_initial SetoidCat empty_setoid. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 88,
+   "theorem": "coprod_beta1",
+   "file": "src/category/SetoidCoproducts.v",
+   "claim": "копроизведения с универсальным свойством (`coprod_beta1`/`_beta2`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:85): Lemma coprod_beta1 : forall (C A B : Setoid) (f : SetoidMor A C) (g : SetoidMor B C), cat_mor_eq SetoidCat A C (cat_comp SetoidCat A (sum_setoid A B) C (sum_copair C A B f g) (inl_mor A B)) f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 89,
+   "theorem": "coprod_unique",
+   "file": "src/category/SetoidCoproducts.v",
+   "claim": "`coprod_unique`). Инициал${}+{}$бинарные копроизведения образуют стандартный базис",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:105): Lemma coprod_unique : forall (C A B : Setoid) (f : SetoidMor A C) (g : SetoidMor B C) (m : SetoidMor (sum_setoid A B) C), cat_mor_eq SetoidCat A C (cat_comp SetoidCat A (sum_setoid A B) C m (inl_mor A B)) f -> cat_mor_eq SetoidCat B C (cat_comp SetoidCat B (sum_setoid A B) C m (inr_mor A B)) g -> cat_mor_eq SetoidCat (sum_setoid A B) C m (sum_copair C A B f g). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 101,
+   "theorem": "exp_beta",
+   "file": "src/category/SetoidExponential.v",
+   "claim": "(`exp_beta`, `exp_unique`). Значит $\\SetoidCat$ *декартово замкнута*.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidExponential.v:75): Lemma exp_beta : forall (C A B : Setoid) (h : SetoidMor (prod_setoid C A) B), cat_mor_eq SetoidCat (prod_setoid C A) B (cat_comp SetoidCat (prod_setoid C A) (prod_setoid (exp_setoid A B) A) B (setoid_eval A B) (setoid_pair (prod_setoid C A) (exp_setoid A B) A (cat_comp SetoidCat (prod_setoid C A) C (exp_setoid A B) (setoid_curry C A B h) (setoid_fst C A)) (setoid_snd C A))) h. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 101,
+   "theorem": "exp_unique",
+   "file": "src/category/SetoidExponential.v",
+   "claim": "(`exp_beta`, `exp_unique`). Значит $\\SetoidCat$ *декартово замкнута*.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidExponential.v:89): Lemma exp_unique : forall (C A B : Setoid) (h : SetoidMor (prod_setoid C A) B) (k : SetoidMor C (exp_setoid A B)), cat_mor_eq SetoidCat (prod_setoid C A) B (cat_comp SetoidCat (prod_setoid C A) (prod_setoid (exp_setoid A B) A) B (setoid_eval A B) (setoid_pair (prod_setoid C A) (exp_setoid A B) A (cat_comp SetoidCat (prod_setoid C A) C (exp_setoid A B) k (setoid_fst C A)) (setoid_snd C A))) h -> cat_mor_eq SetoidCat C По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 107,
+   "theorem": "subobject_commute",
+   "file": "src/category/SetoidClassifier.v",
+   "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:81): Lemma subobject_commute : forall (A : Setoid) (P : st_carrier A -> Prop) (HP : forall a a', st_eq a a' -> (P a <-> P a')) (s : st_carrier (sub_setoid A P)), sm_map (char A P HP) (sm_map (sub_incl A P) s) <-> True. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 107,
+   "theorem": "subobject_univ",
+   "file": "src/category/SetoidClassifier.v",
+   "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:101): Lemma subobject_univ : forall (Z A : Setoid) (P : st_carrier A -> Prop) (z : SetoidMor Z A) (Hz : forall x, P (sm_map z x)), cat_mor_eq SetoidCat Z A (cat_comp SetoidCat Z (sub_setoid A P) A (sub_incl A P) (subobject_mediator Z A P z Hz)) z. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 107,
+   "theorem": "subobject_unique",
+   "file": "src/category/SetoidClassifier.v",
+   "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:112): Lemma subobject_unique : forall (Z A : Setoid) (P : st_carrier A -> Prop) (z : SetoidMor Z A) (Hz : forall x, P (sm_map z x)) (m : SetoidMor Z (sub_setoid A P)), cat_mor_eq SetoidCat Z A (cat_comp SetoidCat Z (sub_setoid A P) A (sub_incl A P) m) z -> cat_mor_eq SetoidCat Z (sub_setoid A P) m (subobject_mediator Z A P z Hz). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 111,
+   "theorem": null,
+   "claim": "целиком 0-аксиомный\n(по локальному build; после `push` — финальная сверка `Print Assumptions`).",
+   "page_price": "0 аксиом по локальному build",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Сверка Print Assumptions, которую страница откладывает, проведена: пять файлов топосного набора замкнуты. Место П11 таблицы."
+  },
+  {
+   "line": 159,
+   "theorem": null,
+   "claim": "**копредел есть сам процесс** (диагональ $\\mathrm{chain} n n$) — флагман P4.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы (итог главы) — см. запись к строке 47."
+  },
+  {
+   "line": 164,
+   "theorem": null,
+   "claim": "**Ярусы (честно).**  Процессная сторона — `ProcessLimitColimit.v` +\n`ProcessCategory.v` — процессный слой, *консервативно* отнесённый к `classic`\n(аналитика ℚ-Коши; `ProcessCategory.v` прямо импортирует `Classical`); в\n`origin/main`. Топосная сторона — пять файлов `src/category/`\n(`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,\n`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом по\nлокальному build**, но *локальный* слой (`90ebd74`, ожидает `push`).",
+   "page_price": "процессная сторона — classic; топосная — 0 аксиом по локальному build",
+   "verdict": "mismatch-price",
+   "note": "Место 6.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все объявления process/ProcessLimitColimit.v (28) и process/ProcessCategory.v (30) замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 4 + 3 + 4 + 2 + 4 = 17 Qed верен. Место П11 таблицы."
+  },
+  {
+   "line": 179,
+   "theorem": null,
+   "claim": "Шапка файла указывает `AXIOMS: none`; но модуль зависит от процессного стека, где `ProcessArithmetic` импортирует `Classical`, поэтому процессную сторону мы *консервативно* относим к ярусу `classic` (точный статус — по `Print Assumptions`).",
+   "page_price": "консервативно — ярус classic",
+   "verdict": "mismatch-price",
+   "note": "Место 6.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 28 объявлений process/ProcessLimitColimit.v замкнуты; шапка файла («AXIOMS: none») права. В шапке же стоит счёт «25 Qed» при 20 в файле — место П12. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 180,
+   "theorem": null,
+   "claim": "наследует `classic` — «inherited from ProcessNoetherian», импортирует `Classical`",
+   "page_price": "наследует classic",
+   "verdict": "mismatch-price",
+   "note": "Место 6.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 30 объявлений process/ProcessCategory.v замкнуты; строка шапки «AXIOMS: classic (inherited from ProcessNoetherian)» расходится с компилятором — место П12. Счёт 20 и 24 Qed верен. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 181,
+   "theorem": null,
+   "claim": "**локальный слой** `src/category/` (`90ebd74`, ожидает `push`)",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 4 и 3 Qed верен. Место П11 таблицы."
+  },
+  {
+   "line": 181,
+   "theorem": "_pair",
+   "claim": "`_pair`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени setoid_pair (category/SetoidProducts.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 181,
+   "theorem": "_unique",
+   "claim": "`_unique`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени setoid_prod_unique (category/SetoidProducts.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 182,
+   "theorem": null,
+   "claim": "(4 Qed, 0 Admitted, 0 аксиом; локальный слой)",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы."
+  },
+  {
+   "line": 183,
+   "theorem": null,
+   "claim": "(2 Qed, 0 Admitted, 0 аксиом; локальный слой)",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы."
+  },
+  {
+   "line": 184,
+   "theorem": null,
+   "claim": "(4 Qed, 0 Admitted, 0 аксиом; локальный слой)",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы."
+  },
+  {
+   "line": 184,
+   "theorem": "_univ",
+   "claim": "`_univ`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени subobject_univ (category/SetoidClassifier.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 184,
+   "theorem": "char_self",
+   "file": "src/category/SetoidClassifier.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:58): Lemma char_self : forall (A : Setoid) (chi : SetoidMor A omega_setoid), cat_mor_eq SetoidCat A omega_setoid (char A (fun a => sm_map chi a) (fun a a' H => sm_resp chi H)) chi. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "batch": "audit-part-14",
+ "chapter": "14 Категория систем/03 Категория систем Sys(L).md",
+ "checked": "2026-12-05",
+ "auto": true,
+ "records": [
+  {
+   "line": 14,
+   "theorem": "P3_strictly_stronger_than_iso",
+   "file": "src/ERR_Categorical.v",
+   "claim": "> но не равные как объекты Rocq (`P3_strictly_stronger_than_iso`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 16,
+   "theorem": null,
+   "claim": "Вложение Йонеды из 14.2 (локальный слой)",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 3.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 39,
+   "theorem": "SystemCat_iso_iff_isomorphism",
+   "file": "src/SystemCategory.v",
+   "claim": "равносилен системному изоморфизму (`SystemCat_iso_iff_isomorphism`); вложение влечёт",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:127): Lemma SystemCat_iso_iff_isomorphism : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f <-> is_isomorphism L f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 41,
+   "theorem": "embedding_implies_SystemCat_mono",
+   "file": "src/SystemCategory.v",
+   "claim": "(`embedding_implies_SystemCat_mono`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:157): Lemma embedding_implies_SystemCat_mono : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_embedding L f -> is_mono (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 42,
+   "theorem": "surjection_implies_SystemCat_epi",
+   "file": "src/SystemCategory.v",
+   "claim": "`surjection_implies_SystemCat_epi`). То есть категорный язык 14.1",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:170): Lemma surjection_implies_SystemCat_epi : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_surjection L f -> is_epi (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 54,
+   "theorem": "no_system_at_L1_with_witness",
+   "file": "src/SystemCategory.v",
+   "claim": "нет (`no_system_at_L1_with_witness`), и `SystemCat` $L1$ вырождена",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:401): Lemma no_system_at_L1_with_witness : forall (w : Level), ~ (w << L1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 55,
+   "theorem": "SystemCat_L1_vacuous",
+   "file": "src/SystemCategory.v",
+   "claim": "(`SystemCat_L1_vacuous`); инициальный и терминальный объекты появляются лишь на уровнях вида",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Утверждение: из любой системы уровня L1 следует что угодно, то есть систем уровня L1 нет. Страница говорит «вырождена». Формулировка сверена с файлом (SystemCategory.v:424): Lemma SystemCat_L1_vacuous : forall (S : System L1) (P : Prop), P. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 56,
+   "theorem": "SystemCat_LS_has_initial_and_terminal",
+   "file": "src/SystemCategory.v",
+   "claim": "$LS L$ (`SystemCat_LS_has_initial_and_terminal`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:431): Lemma SystemCat_LS_has_initial_and_terminal : forall (L : Level), (exists S, is_initial (SystemCat (LS L)) S) /\\ (exists S, is_terminal (SystemCat (LS L)) S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 70,
+   "theorem": "ElementsFunctor_faithful",
+   "file": "src/ERR_Categorical.v",
+   "claim": "*верен* (`ElementsFunctor_faithful`: морфизм определяется своим действием на элементах) и",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:133): Theorem ElementsFunctor_faithful : forall (L : Level) (S1 S2 : System L) (f g : SystemMorphism L S1 S2), (forall e, sm_map L S1 S2 f e = sm_map L S1 S2 g e) -> morphism_eq L f g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 71,
+   "theorem": "ElementsFunctor_preserves_iso",
+   "file": "src/ERR_Categorical.v",
+   "claim": "*сохраняет изоморфизмы* (`ElementsFunctor_preserves_iso`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:143): Theorem ElementsFunctor_preserves_iso : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> is_iso TypeCat (ElemOf L S1) (ElemOf L S2) (sm_map L S1 S2 f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 76,
+   "theorem": "iso_gives_element_bijection",
+   "file": "src/ERR_Categorical.v",
+   "claim": "элементов (`iso_gives_element_bijection`) — но, как мы сейчас увидим, *не* лейбницево",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:343): Theorem iso_gives_element_bijection : forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> exists (h : ElemOf L S1 -> ElemOf L S2), is_iso TypeCat (ElemOf L S1) (ElemOf L S2) h. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 84,
+   "theorem": "P3_eq_implies_iso",
+   "file": "src/ERR_Categorical.v",
+   "claim": "- **Лейбницево равенство влечёт изоморфизм:** равные системы изоморфны (`P3_eq_implies_iso`) — тривиальная сторона.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:50): Lemma P3_eq_implies_iso : forall (L : Level) (S1 S2 : System L), S1 = S2 -> exists f, is_iso (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 85,
+   "theorem": "iso_not_implies_P3",
+   "file": "src/ERR_Categorical.v",
+   "claim": "- **Изоморфизм *не* влечёт лейбницева равенства:** существуют системы, изоморфные в `SystemCat`, но не равные как объекты Rocq (`P3_strictly_stronger_than_iso`, `iso_not_implies_P3`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Утверждение дословно совпадает с P3_strictly_stronger_than_iso; доказательство — ссылка на него. Страница называет оба имени одной строкой. Формулировка сверена с файлом (ERR_Categorical.v:158): Theorem iso_not_implies_P3 : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 87,
+   "theorem": "P3_separation_categorical",
+   "file": "src/ERR_Categorical.v",
+   "claim": "Вместе это и есть `P3_separation_categorical`: *изоморфизм строго слабее лейбницева",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:166): Theorem P3_separation_categorical : ~ (forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> S1 = S2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 89,
+   "theorem": "iso_implies_predicate_equiv",
+   "file": "src/ERR_Categorical.v",
+   "claim": "(`iso_implies_predicate_equiv`), биекцию элементов, корректность, — но *не* всякую",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:59): Theorem iso_implies_predicate_equiv : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e <-> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 91,
+   "theorem": "position_bound_not_iso_invariant",
+   "file": "src/ERR_Categorical.v",
+   "claim": "(`position_bound_not_iso_invariant`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:316): Theorem position_bound_not_iso_invariant : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ sys_pos_bound L3 S1 <> sys_pos_bound L3 S2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 97,
+   "theorem": null,
+   "claim": "вложение Йонеды (локальный слой 14.2)",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 3.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 138,
+   "theorem": "forget",
+   "claim": "`forget`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Общее имя пары forget_obj / forget_mor (LevelFunctors.v); оба определения в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 144,
+   "theorem": "_right",
+   "claim": "`_right`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени compose_id_right (SystemMorphism.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 144,
+   "theorem": "compose_assoc",
+   "file": "src/SystemMorphism.v",
+   "claim": "изоморфизм определён конструктивно, без аксиомы выбора — файл заявляет 0 аксиом): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ рефл./сим./транз.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemMorphism.v:109): Theorem compose_assoc : forall {S1 S2 S3 S4 : System L} (f : SystemMorphism S1 S2) (g : SystemMorphism S2 S3) (h : SystemMorphism S3 S4), morphism_eq (compose_morphism (compose_morphism f g) h) (compose_morphism f (compose_morphism g h)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "compose_id_left",
+   "file": "src/SystemMorphism.v",
+   "claim": "определён конструктивно, без аксиомы выбора — файл заявляет 0 аксиом): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ рефл./сим./транз.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemMorphism.v:117): Theorem compose_id_left : forall {S1 S2 : System L} (f : SystemMorphism S1 S2), morphism_eq (compose_morphism (id_morphism S1) f) f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "iso_symmetric",
+   "file": "src/SystemMorphism.v",
+   "claim": "`is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemMorphism.v:217): Theorem iso_symmetric : forall {S1 S2 : System L} (f : SystemMorphism S1 S2), is_isomorphism f -> exists g : SystemMorphism S2 S1, is_isomorphism g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "iso_pair_predicate_equiv",
+   "file": "src/SystemMorphism.v",
+   "claim": "`is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemMorphism.v:269): Theorem iso_pair_predicate_equiv : forall {S1 S2 : System L} (f : SystemMorphism S1 S2) (g : SystemMorphism S2 S1), is_iso_pair f g -> forall e : ElemOf S1, crit_predicate L (sys_criterion L S1) e <-> crit_predicate L (sys_criterion L S2) (sm_map S1 S2 f e). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "SystemCat_valid",
+   "file": "src/SystemCategory.v",
+   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:91): Lemma SystemCat_valid : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), cat_mor_eq (SystemCat L) S1 S2 (cat_comp (SystemCat L) S1 S2 S2 (cat_id (SystemCat L) S2) f) f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "SystemCat_comp_is_compose",
+   "file": "src/SystemCategory.v",
+   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:104): Lemma SystemCat_comp_is_compose : forall (L : Level) (S1 S2 S3 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S3), cat_comp (SystemCat L) S1 S2 S3 g f = compose_morphism L f g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "SystemCat_id_is_id",
+   "file": "src/SystemCategory.v",
+   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:112): Lemma SystemCat_id_is_id : forall (L : Level) (S : System L), cat_id (SystemCat L) S = id_morphism L S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "SystemCat_iso_compose",
+   "file": "src/SystemCategory.v",
+   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:217): Lemma SystemCat_iso_compose : forall (L : Level) (S1 S2 S3 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S3), is_iso (SystemCat L) S1 S2 f -> is_iso (SystemCat L) S2 S3 g -> is_iso (SystemCat L) S1 S3 (cat_comp (SystemCat L) S1 S2 S3 g f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 146,
+   "theorem": "empty_is_initial",
+   "file": "src/SystemCategory.v",
+   "claim": "[^3]: `SystemCategory.v`: `empty_system`, `empty_is_initial`; `unit_system`, `unit_is_terminal`; `SystemCat_initial_unique`, `SystemCat_terminal_unique`; `SystemCat_LS_has_initial_and_terminal`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:261): Lemma empty_is_initial : forall (L : Level) (w : Level) (Hw : w << L), is_initial (SystemCat L) (empty_system L w Hw). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 146,
+   "theorem": "unit_is_terminal",
+   "file": "src/SystemCategory.v",
+   "claim": "[^3]: `SystemCategory.v`: `empty_system`, `empty_is_initial`; `unit_system`, `unit_is_terminal`; `SystemCat_initial_unique`, `SystemCat_terminal_unique`; `SystemCat_LS_has_initial_and_terminal`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:299): Lemma unit_is_terminal : forall (L : Level) (w : Level) (Hw : w << L), is_terminal (SystemCat L) (unit_system L w Hw). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 146,
+   "theorem": "SystemCat_initial_unique",
+   "file": "src/SystemCategory.v",
+   "claim": "[^3]: `SystemCategory.v`: `empty_system`, `empty_is_initial`; `unit_system`, `unit_is_terminal`; `SystemCat_initial_unique`, `SystemCat_terminal_unique`; `SystemCat_LS_has_initial_and_terminal`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:312): Lemma SystemCat_initial_unique : forall (L : Level) (S1 S2 : System L), is_initial (SystemCat L) S1 -> is_initial (SystemCat L) S2 -> exists f : SystemMorphism L S1 S2, is_iso (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 146,
+   "theorem": "SystemCat_terminal_unique",
+   "file": "src/SystemCategory.v",
+   "claim": "[^3]: `SystemCategory.v`: `empty_system`, `empty_is_initial`; `unit_system`, `unit_is_terminal`; `SystemCat_initial_unique`, `SystemCat_terminal_unique`; `SystemCat_LS_has_initial_and_terminal`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SystemCategory.v:322): Lemma SystemCat_terminal_unique : forall (L : Level) (S1 S2 : System L), is_terminal (SystemCat L) S1 -> is_terminal (SystemCat L) S2 -> exists f : SystemMorphism L S1 S2, is_iso (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
+   "theorem": "_mor",
+   "claim": "`_mor`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени ElementsFunctor_mor (ERR_Categorical.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 147,
+   "theorem": "ElementsFunctor_obj",
+   "file": "src/ERR_Categorical.v",
+   "claim": "[^4]: `src/ERR_Categorical.v` (24 Qed, 0 аксиом; в `origin/main`): `ElementsFunctor`, `ElementsFunctor_obj`/`_mor`, `ElementsFunctor_faithful`, `ElementsFunctor_preserves_iso`; `iso_gives_element_bijection`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:116): Lemma ElementsFunctor_obj : forall (L : Level) (S : System L), fobj (ElementsFunctor L) S = ElemOf L S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "well_formed_iso_invariant",
+   "file": "src/ERR_Categorical.v",
+   "claim": "[^5]: `ERR_Categorical.v`: `P3_eq_implies_iso`, `iso_implies_predicate_equiv`, `P3_strictly_stronger_than_iso`, `iso_not_implies_P3`, `P3_separation_categorical`, `position_bound_not_iso_invariant`, `well_formed_iso_invariant`, `err_decomposition`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:288): Theorem well_formed_iso_invariant : forall (L : Level) (P : System L -> Prop) (Hpres : forall (S1 S2 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S1), is_iso_pair L f g -> P S1 -> P S2), forall (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> P S1 -> P S2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "err_decomposition",
+   "file": "src/ERR_Categorical.v",
+   "claim": "[^5]: `ERR_Categorical.v`: `P3_eq_implies_iso`, `iso_implies_predicate_equiv`, `P3_strictly_stronger_than_iso`, `iso_not_implies_P3`, `P3_separation_categorical`, `position_bound_not_iso_invariant`, `well_formed_iso_invariant`, `err_decomposition`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Первая часть утверждения (у каждого элемента есть образ) верна по определению отображения; содержательна вторая — сохранение критерия. Страница приводит имя в перечне сноски, отдельного тезиса на нём не строит. Формулировка сверена с файлом (ERR_Categorical.v:358): Theorem err_decomposition : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), (forall e : ElemOf L S1, exists e' : ElemOf L S2, sm_map L S1 S2 f e = e') /\\ (forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e -> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e)). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

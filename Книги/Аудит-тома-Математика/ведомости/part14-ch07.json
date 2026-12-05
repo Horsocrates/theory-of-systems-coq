@@ -1,0 +1,249 @@
+{
+ "batch": "audit-part-14",
+ "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
+ "checked": "2026-12-05",
+ "auto": true,
+ "records": [
+  {
+   "line": 11,
+   "theorem": null,
+   "claim": "показать, что **сама E/R/R есть категория** (а не «имеет категорную структуру»);",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 7.1. 05.12.2026, первая вычитка. Место П9 таблицы. В foundation/ERRCategory.v доказаны законы тождества и ассоциативности для ограниченных отображений одного объекта в себя (ERRBMorphism A); это моноид эндоморфизмов у каждого объекта. Стрелок между разными объектами нет (две попытки композиции оставлены под Abort), экземпляра записи Category нет. Страница ниже (строки 31–36) этот объём называет сама; заголовочный тезис «сама E/R/R есть категория» говорит больше файла. Шаг 3 плана: собрать E/R/R как запись Category со стрелками между разными объектами."
+  },
+  {
+   "line": 27,
+   "theorem": "err_category_synthesis",
+   "file": "src/foundation/ERRCategory.v",
+   "claim": "Морфизмы сохраняют роли и правила; законы категории (тождество,\nассоциативность, единичные законы) машинно проверены в `err_category_synthesis`.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 7.1. 05.12.2026, первая вычитка. Место П9 таблицы. err_category_synthesis: тождество действует тождественно, композиция ограниченных эндоморфизмов ассоциативна, левая и правая единицы, размеры трёх объектов (2, 3, 1). Все утверждения — об отображениях одного объекта в себя; «законы категории» проверены как законы моноида эндоморфизмов. По компилятору замкнуто."
+  },
+  {
+   "line": 36,
+   "theorem": null,
+   "claim": "Для нашей цели — *калибровка как группа автоморфизмов* —\nэтого достаточно: **калибровка${}={}\\Aut(\\mathrm{ERR}_N)$** — цепь[^2]\n\n$$\n\\text{Различение}\\to\\text{ERR-категория}\\to\\Aut\\to(N^2{-}1)\\ \\text{образующих}\\to SU(3)\\times SU(2)\\times U(1).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 7.2. 05.12.2026, первая вычитка. Место П7 таблицы. Число образующих N^2 - 1 в формализации задано определением: aut_generator_count n := n * n - 1 (foundation/ERRAutomorphism.v:132), u1_aut_generators := 1 (там же, строка 139); generators_match_sm — арифметика 8 + 3 + 1 = 12 над этими определениями. Доказаны законы группы автоморфизмов одного объекта (тождество, ассоциативность, левый обратный). Связи между группой автоморфизмов конечного объекта и числом N^2 - 1 в формализации нет: слова «счёт образующих доказан» говорят больше файла."
+  },
+  {
+   "line": 44,
+   "theorem": null,
+   "claim": "`classic` входит лишь на шаге к Различению.",
+   "page_price": "classic входит на шаге к Различению",
+   "verdict": "mismatch-price",
+   "note": "Место 7.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 10 объявлений foundation/ERRGaugeFunctorSynthesis.v замкнуты: в названных страницей утверждениях шаг к Различению закона исключённого третьего не использует. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 62,
+   "theorem": null,
+   "claim": "Там, где хочется собрать «всё» в *один* объект. Вложение Йонеды\n(14.2) полно и верно *по содержанию* — это доказано. Но упаковать его как *единый* функтор\n\n$$\nC^{\\mathrm{op}}\\ \\longrightarrow\\ [ C,\\ \\SetoidCat ]\n$$\n\nне удаётся: категория предпучков $[C,\\SetoidCat]$ строго выше по вселенной, чем $C$\n($\\texttt{Setoid.u0} < \\texttt{Category.u1}$ при мономорфной записи `Category`), и упаковка\nтребует обратного неравенства — Rocq его не пропускает.",
+   "page_price": "",
+   "verdict": "not-checked",
+   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится)."
+  },
+  {
+   "line": 95,
+   "theorem": "Mathlib",
+   "claim": "`Mathlib`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Имя внешней библиотеки (Lean). Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 106,
+   "theorem": null,
+   "claim": "*Оговорка:*\nслой `src/category/` — **локальный** (коммит `90ebd74`), 0 аксиом *по локальному\nbuild*; финальная сверка `Print Assumptions` в `origin/main` — после `push`.",
+   "page_price": "0 аксиом по локальному build",
+   "verdict": "mismatch-statement",
+   "note": "Место 7.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт слоя точен: 13 файлов, 49 Qed (на странице «≈49»). Место П11 таблицы."
+  },
+  {
+   "line": 106,
+   "theorem": "P3_strictly_stronger_than_iso",
+   "file": "src/ERR_Categorical.v",
+   "claim": "и `ERRCategory.v`. Плюс P3-разделение (`P3_strictly_stronger_than_iso`). *Оговорка:*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 110,
+   "theorem": null,
+   "claim": "**Ярус `classic` (L3).**  Процессно-категорные пределы и сопряжения (через\n`ProcessArithmetic`, `ProcessCore`); процессная категория; синтез E/R/R${}\\to{}$калибровка\n(через `Distinction`). Это аналитический и фундаментный этажи — они честно наследуют закон\nисключённого третьего.",
+   "page_price": "процессные пределы и сопряжения, процессная категория, синтез E/R/R → калибровка — ярус classic",
+   "verdict": "mismatch-price",
+   "note": "Место 7.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) замкнуты все объявления process/ProcessLimitColimit.v (28), ProcessCategory.v (30), ProcessAdjunction.v (37), ProcessGGGalois.v (17), ProcessUniversalAdjunction.v (19) и foundation/ERRGaugeFunctorSynthesis.v (10). Среди 39 файлов, названных Частью, на classic стоит одно утверждение — L4_equiv_Difference (TheoryOfSystems_Core_ERR.v), страницами Части не названное. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 115,
+   "theorem": "functional_equation_structure",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "**Доменных аксиом — ноль.**  Как и дзета-ветвь Части XIII (где `functional_equation_structure`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": null,
+   "claim": "Это *не*\nозначает «весь слой 0-аксиомен»: процессные и фундаментные файлы наследуют `classic` (логическая\nцена L3), но *новой предметной* аксиомы — ни одной.",
+   "page_price": "процессные и фундаментные файлы наследуют classic",
+   "verdict": "mismatch-price",
+   "note": "Место 7.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) названные Частью процессные и фундаментные файлы замкнуты целиком (см. запись к строке 110). Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 121,
+   "theorem": null,
+   "claim": "**Континуальная цена / роль-предел.**  Непрерывные сопряжения и пределы; отождествление\n$\\Aut(\\mathrm{ERR}_N)\\cong SU(N)$ как *предел* (топология поверх конечной группы образующих).\nДискретная структура доказана; группа Ли — процессный предел (P4).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 7.7. 05.12.2026, первая вычитка. Место П7 таблицы. Число образующих N^2 - 1 в формализации задано определением: aut_generator_count n := n * n - 1 (foundation/ERRAutomorphism.v:132), u1_aut_generators := 1 (там же, строка 139); generators_match_sm — арифметика 8 + 3 + 1 = 12 над этими определениями. Доказаны законы группы автоморфизмов одного объекта (тождество, ассоциативность, левый обратный). Связи между группой автоморфизмов конечного объекта и числом N^2 - 1 в формализации нет: слова «счёт образующих доказан» говорят больше файла."
+  },
+  {
+   "line": 125,
+   "theorem": null,
+   "claim": "**Стены размера (вселенные).**  Вложение-как-функтор $C^{\\mathrm{op}}\\to[C,\\SetoidCat]$;\n$\\Cat$ всех категорий; категория предпучков как объект — все упираются в\n$\\texttt{Setoid.u0}<\\texttt{Category.u1}$ (мономорфная `Category`).",
+   "page_price": "",
+   "verdict": "not-checked",
+   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится)."
+  },
+  {
+   "line": 145,
+   "theorem": "ternary",
+   "claim": "`ternary`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени err_ternary (foundation/ERRCategory.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 168,
+   "theorem": null,
+   "claim": "**Честность как метод.**  Часть оставляет аккуратную карту: 0-аксиомный категорный слой (локально,\nдо `push`) против `classic`-яруса аналитики и фундамента; **ноль доменных аксиом**;",
+   "page_price": "0-аксиомный слой (локально, до push) против classic-яруса аналитики и фундамента",
+   "verdict": "mismatch-price",
+   "note": "Место 7.8. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) названные Частью файлы аналитики и фундамента замкнуты (см. запись к строке 110). Место П10 таблицы: ярус назначает компилятор по утверждению. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 181,
+   "theorem": "_right",
+   "claim": "`_right`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени err_bid_right (foundation/ERRCategory.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 181,
+   "theorem": "Stdlib",
+   "claim": "`Stdlib`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Имя стандартной библиотеки Rocq. Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 181,
+   "theorem": "err_bcompose_assoc",
+   "file": "src/foundation/ERRCategory.v",
+   "claim": "[^1]: `src/foundation/ERRCategory.v` (0 Admitted; **0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`; в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:165): Lemma err_bcompose_assoc : forall A (f g h : ERRBMorphism A) i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 181,
+   "theorem": "err_bid_left",
+   "file": "src/foundation/ERRCategory.v",
+   "claim": "[^1]: `src/foundation/ERRCategory.v` (0 Admitted; **0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`; в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:170): Lemma err_bid_left : forall A (f : ERRBMorphism A) i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 182,
+   "theorem": null,
+   "claim": "наследует `classic` через `NestedDistinction`${}\\to{}$`Distinction`; в `origin/main`)",
+   "page_price": "наследует classic",
+   "verdict": "mismatch-price",
+   "note": "Место 7.9. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 10 объявлений foundation/ERRGaugeFunctorSynthesis.v замкнуты. Счёт «9 Qed» верен; в шапке файла — «12 Qed» (место П12). Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 182,
+   "theorem": "distinction_is_category",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:70): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 182,
+   "theorem": "gauge_is_automorphism",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:82): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 182,
+   "theorem": "generators_match_sm",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:99): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 182,
+   "theorem": "err_gauge_synthesis",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:115): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 183,
+   "theorem": null,
+   "claim": "Это документированная стена: файл-функтор `YonedaEmbeddingFunctor.v` был создан и *удалён* с ошибкой «Cannot enforce `Category.u1` $\\le$ `Setoid.u0` because `Setoid.u0` $<$ `Category.u1`». Мы *не* делали общий `Category` universe-полиморфным (слишком инвазивно для разделяемого файла).",
+   "page_price": "",
+   "verdict": "not-checked",
+   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится)."
+  },
+  {
+   "line": 183,
+   "theorem": "u0",
+   "claim": "u0",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Имя вселенной из сообщения компилятора (Setoid.u0). Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 183,
+   "theorem": "u1",
+   "claim": "u1",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Имя вселенной из сообщения компилятора (Category.u1). Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 183,
+   "theorem": null,
+   "file": "YonedaEmbeddingFunctor.v",
+   "claim": "`YonedaEmbeddingFunctor.v`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Страница называет файл как созданный и удалённый; в src его нет — как страница и говорит. Утверждение о стене вселенных — место П5.",
+   "external": true
+  }
+ ]
+}

@@ -1,0 +1,582 @@
+{
+ "batch": "audit-part-14",
+ "chapter": "14 Категория систем/04 Функторы между уровнями и сопряжение.md",
+ "checked": "2026-12-05",
+ "auto": true,
+ "records": [
+  {
+   "line": 30,
+   "theorem": null,
+   "claim": "Общая рамка «эквивалентность категорий» опирается на новый локальный слой\n`src/category/` (помечаем отдельно).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 35,
+   "theorem": "forget",
+   "claim": "`forget`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Общее имя пары forget_obj / forget_mor (LevelFunctors.v); оба определения в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 55,
+   "theorem": "embed_obj_elem_eq",
+   "file": "src/LevelFunctors.v",
+   "claim": "*дефиниционно* (`embed_obj_elem_eq`, `level_bridge`); морфизм вкладывается той",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:49): Lemma embed_obj_elem_eq : forall (L : Level) (S : System L), ElemOf (LS L) (embed_obj L S) = ElemOf L S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 55,
+   "theorem": "level_bridge",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "*дефиниционно* (`embed_obj_elem_eq`, `level_bridge`); морфизм вкладывается той",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:326): Theorem level_bridge : forall L (S : System L), ElemOf (LS L) (embed_obj L S) = ElemOf L S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 56,
+   "theorem": "embed_preserves_structure",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "же функцией на элементах (`embed_preserves_structure`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:333): Theorem embed_preserves_structure : forall L S1 S2 (f : SystemMorphism L S1 S2) (e : ElemOf L S1), sm_map (LS L) _ _ (embed_mor L S1 S2 f) e = sm_map L S1 S2 f e. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 59,
+   "theorem": "embed_faithful",
+   "file": "src/LevelFunctors.v",
+   "claim": "тождество и композицию, *верен* (`embed_faithful`), сохраняет вложения, сюръекции и",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:95): Lemma embed_faithful : forall (L : Level) (S1 S2 : System L) (f g : SystemMorphism L S1 S2), morphism_eq (LS L) (embed_mor L S1 S2 f) (embed_mor L S1 S2 g) -> morphism_eq L f g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 60,
+   "theorem": "embed_preserves_embedding",
+   "file": "src/LevelFunctors.v",
+   "claim": "изоморфизмы (`embed_preserves_embedding`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:104): Lemma embed_preserves_embedding : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_embedding L f -> is_embedding (LS L) (embed_mor L S1 S2 f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 61,
+   "theorem": "embed_preserves_surjection",
+   "file": "src/LevelFunctors.v",
+   "claim": "`embed_preserves_surjection`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:114): Lemma embed_preserves_surjection : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_surjection L f -> is_surjection (LS L) (embed_mor L S1 S2 f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 62,
+   "theorem": "embed_preserves_iso",
+   "file": "src/LevelFunctors.v",
+   "claim": "`embed_preserves_iso`), а пустую систему переводит в инициальную",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:170): Lemma embed_preserves_iso : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_isomorphism L f -> is_isomorphism (LS L) (embed_mor L S1 S2 f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 63,
+   "theorem": "embed_empty_is_initial",
+   "file": "src/LevelFunctors.v",
+   "claim": "(`embed_empty_is_initial`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:436): Lemma embed_empty_is_initial : forall (L : Level) (w : Level) (Hw : w << L), is_initial (SystemCat (LS L)) (embed_obj L (empty_system L w Hw)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 83,
+   "theorem": "witness_L_not_forgettable",
+   "file": "src/LevelFunctors.v",
+   "claim": "запрещено иррефлексивностью — P1. Поэтому (`witness_L_not_forgettable`)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:344): Lemma witness_L_not_forgettable : forall (L : Level), ~ is_forgettable L (witness_L_system L). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 89,
+   "theorem": "is_forgettable_dec",
+   "file": "src/LevelFunctors.v",
+   "claim": "Сама забываемость *разрешима* (`is_forgettable_dec`): для каждой системы можно",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:360): Lemma is_forgettable_dec : forall (L : Level) (S : System (LS L)), {is_forgettable L S} + {~ is_forgettable L S}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 99,
+   "theorem": "forget_faithful",
+   "file": "src/LevelFunctors.v",
+   "claim": "области определения и сохраняет вложения (`forget_faithful`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:273): Lemma forget_faithful : forall (L : Level) (S1 S2 : System (LS L)) (Hf1 : is_forgettable L S1) (Hf2 : is_forgettable L S2) (f g : SystemMorphism (LS L) S1 S2), morphism_eq L (forget_mor L S1 S2 Hf1 Hf2 f) (forget_mor L S1 S2 Hf1 Hf2 g) -> morphism_eq (LS L) f g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 100,
+   "theorem": "forget_preserves_embedding",
+   "file": "src/LevelFunctors.v",
+   "claim": "`forget_preserves_embedding`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:285): Lemma forget_preserves_embedding : forall (L : Level) (S1 S2 : System (LS L)) (Hf1 : is_forgettable L S1) (Hf2 : is_forgettable L S2) (f : SystemMorphism (LS L) S1 S2), is_embedding (LS L) f -> is_embedding L (forget_mor L S1 S2 Hf1 Hf2 f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 112,
+   "theorem": "level_adjunction",
+   "file": "src/LevelAdjunction.v",
+   "claim": "взаимно обратны (`level_adjunction`) и естественны по $S$ и по $T$ (`adj_natural_S`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:85): Theorem level_adjunction : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T), (forall (f : SystemMorphism (LS L) (embed_obj L S) T), morphism_eq (LS L) (adj_backward L S T Hf (adj_forward L S T Hf f)) f) /\\ (forall (g : SystemMorphism L S (forget_obj L T Hf)), morphism_eq L (adj_forward L S T Hf (adj_backward L S T Hf g)) g). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 112,
+   "theorem": "adj_natural_S",
+   "file": "src/LevelAdjunction.v",
+   "claim": "взаимно обратны (`level_adjunction`) и естественны по $S$ и по $T$ (`adj_natural_S`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:101): Lemma adj_natural_S : forall (L : Level) (S1 S2 : System L) (T : System (LS L)) (Hf : is_forgettable L T) (h : SystemMorphism L S1 S2) (f : SystemMorphism (LS L) (embed_obj L S2) T) (e : ElemOf L S1), sm_map L S1 (forget_obj L T Hf) (adj_forward L S1 T Hf (compose_morphism (LS L) (embed_mor L S1 S2 h) f)) e = sm_map L S1 (forget_obj L T Hf) (compose_morphism L h (adj_forward L S2 T Hf f)) e. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 113,
+   "theorem": "adj_natural_T",
+   "file": "src/LevelAdjunction.v",
+   "claim": "`adj_natural_T`, `adj_naturality_square`). По определению сопряжения это значит:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:117): Lemma adj_natural_T : forall (L : Level) (S : System L) (T1 T2 : System (LS L)) (Hf1 : is_forgettable L T1) (Hf2 : is_forgettable L T2) (k : SystemMorphism (LS L) T1 T2) (f : SystemMorphism (LS L) (embed_obj L S) T1) (e : ElemOf L S), sm_map L S (forget_obj L T2 Hf2) (adj_forward L S T2 Hf2 (compose_morphism (LS L) f k)) e = sm_map L S (forget_obj L T2 Hf2) (compose_morphism L (adj_forward L S T1 Hf1 f) (forget_mor L По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 113,
+   "theorem": "adj_naturality_square",
+   "file": "src/LevelAdjunction.v",
+   "claim": "`adj_natural_T`, `adj_naturality_square`). По определению сопряжения это значит:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:477): Lemma adj_naturality_square : forall (L : Level) (S1 S2 : System L) (T1 T2 : System (LS L)) (Hf1 : is_forgettable L T1) (Hf2 : is_forgettable L T2) (h : SystemMorphism L S1 S2) (k : SystemMorphism (LS L) T1 T2) (f : SystemMorphism (LS L) (embed_obj L S2) T1) (e : ElemOf L S1), sm_map L S1 (forget_obj L T2 Hf2) (adj_forward L S1 T2 Hf2 (compose_morphism (LS L) (embed_mor L S1 S2 h) (compose_morphism (LS L) f k))) e =  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 118,
+   "theorem": "adjunction_unit_is_iso",
+   "file": "src/LevelAdjunction.v",
+   "claim": "*изоморфизм* (`adjunction_unit_is_iso`); более того, $\\texttt{forget}(\\texttt{embed} S)=S$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:181): Lemma adjunction_unit_is_iso : forall (L : Level) (S : System L), is_isomorphism L (adjunction_unit_component L S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
+   "theorem": "forget_embed_roundtrip",
+   "file": "src/LevelFunctors.v",
+   "claim": "*лейбницево* (`forget_embed_roundtrip`). Коединица",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:212): Lemma forget_embed_roundtrip : forall (L : Level) (S : System L), forget_obj L (embed_obj L S) (embed_is_forgettable L S) = S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "adjunction_counit_is_iso_for_forgettable",
+   "file": "src/LevelAdjunction.v",
+   "claim": "(`adjunction_counit_is_iso_for_forgettable`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:225): Lemma adjunction_counit_is_iso_for_forgettable : forall (L : Level) (T : System (LS L)) (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "triangle_identity_1",
+   "file": "src/LevelAdjunction.v",
+   "claim": "Оба треугольных тождества выполнены (`triangle_identity_1`, `triangle_identity_2`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:246): Lemma triangle_identity_1 : forall (L : Level) (S : System L) (e : ElemOf (LS L) (embed_obj L S)), sm_map (LS L) _ _ (compose_morphism (LS L) (embed_mor L S (forget_obj L (embed_obj L S) (embed_is_forgettable L S)) (adjunction_unit_component L S)) (adjunction_counit_component L (embed_obj L S) (embed_is_forgettable L S))) e = e. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "triangle_identity_2",
+   "file": "src/LevelAdjunction.v",
+   "claim": "Оба треугольных тождества выполнены (`triangle_identity_1`, `triangle_identity_2`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:261): Lemma triangle_identity_2 : forall (L : Level) (T : System (LS L)) (Hf : is_forgettable L T) (e : ElemOf L (forget_obj L T Hf)), sm_map L _ _ (compose_morphism L (adjunction_unit_component L (forget_obj L T Hf)) (forget_mor L (embed_obj L (forget_obj L T Hf)) T (embed_is_forgettable L (forget_obj L T Hf)) Hf (adjunction_counit_component L T Hf))) e = e. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "forget_embed_adjunction_tight",
+   "file": "src/LevelAdjunction.v",
+   "claim": "Поскольку единица — изоморфизм, сопряжение «тугое»; категорно это означает, что `embed`\n*вполне верен* (fully faithful). Машинно явно доказана *верность* (`embed_faithful`),\nа *полнота* следует из изоморфности единицы\n(`forget_embed_adjunction_tight`) — это согласуется с\nтем, что мы уже знали про `embed` напрямую.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.2. 05.12.2026, первая вычитка. Место П2 таблицы. Страница говорит: верность доказана явно, полнота «следует из изоморфности единицы». Названное утверждение forget_embed_adjunction_tight говорит: единица есть изоморфизм в SystemCat L. Утверждения о полноте embed в формализации нет. Черновая проверка вне хранилища доказала is_full (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L) в три строки, без допущений. Шаг 1 плана: внести утверждение в формализацию."
+  },
+  {
+   "line": 134,
+   "theorem": "P2_holds",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "Этот тезис собран машинно: `P2_categorical`/`P2_holds` (сопряжение на каждом уровне),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:59): Theorem P2_holds : forall L, P2_categorical L. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "P2_unit_is_iso",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "`P2_unit_is_iso`, `P2_counit_is_iso_forgettable`, и обобщающая",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:65): Theorem P2_unit_is_iso : forall L (S : System L), is_isomorphism L (adjunction_unit_component L S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "P2_counit_is_iso_forgettable",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "`P2_unit_is_iso`, `P2_counit_is_iso_forgettable`, и обобщающая",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:72): Theorem P2_counit_is_iso_forgettable : forall L (T : System (LS L)) (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 136,
+   "theorem": "P2_grand_summary",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "`P2_grand_summary`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:341): Theorem P2_grand_summary : (forall L, P2_categorical L) /\\ (forall L S, is_isomorphism L (adjunction_unit_component L S)) /\\ (forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf)) /\\ (forall L, exists T, ~ is_forgettable L T). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 139,
+   "theorem": "complementarity_not_equivalence",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "**Это *не* эквивалентность.**  Из обструкции P1 следует, что `forget`\n*не* тотален, а значит сопряжение *не* есть эквивалентность категорий\n(`complementarity_not_equivalence`): среди систем уровня $LS L$ есть незабываемые, до\nкоторых снизу не дотянуться. В этом и состоит *асимметрия* дополнительности\n(`complementarity_asymmetry`): вверх-и-вниз возвращает исходное ($\\texttt{forget}\\circ\\texttt{embed}=\\mathrm{id}$),\nно вниз-и-вверх покрывает лишь забываемую часть.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79."
+  },
+  {
+   "line": 143,
+   "theorem": "complementarity_asymmetry",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "(`complementarity_asymmetry`): вверх-и-вниз возвращает исходное ($\\texttt{forget}\\circ\\texttt{embed}=\\mathrm{id}$),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:168): Theorem complementarity_asymmetry : forall L (T : System (LS L)) (Hf : is_forgettable L T), exists eps : SystemMorphism (LS L) (embed_obj L (forget_obj L T Hf)) T, forall e, sm_map (LS L) _ T eps e = e. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "ce_unit_is_nat_iso",
+   "file": "src/category/EquivalenceOfCategories.v",
+   "claim": "естественными изоморфизмами (`ce_unit_is_nat_iso`, `ce_counit_is_nat_iso`), а оба",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:81): Lemma ce_unit_is_nat_iso : forall (C D : Category) (E : CatEquiv C D), NaturalIso C C (id_functor C) (compose_functor C D C (ce_G E) (ce_F E)) (ce_unit E). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "ce_counit_is_nat_iso",
+   "file": "src/category/EquivalenceOfCategories.v",
+   "claim": "естественными изоморфизмами (`ce_unit_is_nat_iso`, `ce_counit_is_nat_iso`), а оба",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:89): Lemma ce_counit_is_nat_iso : forall (C D : Category) (E : CatEquiv C D), NaturalIso D D (compose_functor D C D (ce_F E) (ce_G E)) (id_functor D) (ce_counit E). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 156,
+   "theorem": "equiv_F_ess_surjective",
+   "file": "src/category/EquivalenceOfCategories.v",
+   "claim": "функтора — *существенно сюръективны* (`equiv_F_ess_surjective`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:139): Lemma equiv_F_ess_surjective : forall (C D : Category) (E : CatEquiv C D), is_ess_surjective C D (ce_F E). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 157,
+   "theorem": "equiv_G_ess_surjective",
+   "file": "src/category/EquivalenceOfCategories.v",
+   "claim": "`equiv_G_ess_surjective`): каждый объект цели изоморфен образу некоторого объекта источника.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:147): Lemma equiv_G_ess_surjective : forall (C D : Category) (E : CatEquiv C D), is_ess_surjective D C (ce_G E). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 167,
+   "theorem": null,
+   "claim": "**Контраст с уровнями.**  Сопряжение $\\texttt{embed}\\dashv\\texttt{forget}$ даже *туже*, чем\nнужно для эквивалентности (единица — изоморфизм *всегда*, коединица — изоморфизм *на\nзабываемой части*), — и всё же эквивалентностью *не* является: `embed` не существенно\nсюръективен (незабываемые системы P1). Значит $\\Sys(L)$ сидит в $\\Sys(LS L)$ как полная\nроль-подчасть с частичным возвратом (`forget`) на забываемых объектах, но не исчерпывает её.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79."
+  },
+  {
+   "line": 207,
+   "theorem": "P1_obstructs_total_forget",
+   "file": "src/LevelFunctors.v",
+   "claim": "обструкцией P1 (`P1_obstructs_total_forget`, разрешимо). Их связь — сопряжение",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:353): Theorem P1_obstructs_total_forget : forall (L : Level), exists S : System (LS L), ~ is_forgettable L S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 208,
+   "theorem": null,
+   "claim": "единицей-изоморфизмом (откуда\n`embed` вполне верен)",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.2. 05.12.2026, первая вычитка. Место П2 таблицы. Страница говорит: верность доказана явно, полнота «следует из изоморфности единицы». Названное утверждение forget_embed_adjunction_tight говорит: единица есть изоморфизм в SystemCat L. Утверждения о полноте embed в формализации нет. Черновая проверка вне хранилища доказала is_full (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L) в три строки, без допущений. Шаг 1 плана: внести утверждение в формализацию."
+  },
+  {
+   "line": 209,
+   "theorem": null,
+   "claim": "Сопряжение *не* эквивалентность — ровно из-за P1.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79."
+  },
+  {
+   "line": 214,
+   "theorem": null,
+   "claim": "Имя «дополнительность» и монада/комонада — `ProcessAdjunction.v` (синтетический слой, числит `classic`)",
+   "page_price": "числит classic",
+   "verdict": "mismatch-price",
+   "note": "Место 4.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты; импорт Classical в файле есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 216,
+   "theorem": null,
+   "claim": "но **локальный слой** `src/category/`\n(коммит `90ebd74`), ожидает `git push`.",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 7 и 2 Qed верен. Место П11 таблицы."
+  },
+  {
+   "line": 225,
+   "theorem": "level_lt_trans",
+   "file": "src/TheoryOfSystems_Core_ERR.v",
+   "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:104): Lemma level_lt_trans : forall l1 l2 l3, l1 << l2 -> l2 << l3 -> l1 << l3. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 225,
+   "theorem": "level_lt_LS",
+   "file": "src/UniversePolymorphism.v",
+   "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UniversePolymorphism.v:74): Lemma level_lt_LS : forall l, l << LS l. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 225,
+   "theorem": "level_lt_irrefl",
+   "file": "src/TheoryOfSystems_Core_ERR.v",
+   "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:96): Lemma level_lt_irrefl : forall l, ~ (l << l). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 225,
+   "theorem": "level_lt_dec",
+   "file": "src/UniversePolymorphism.v",
+   "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UniversePolymorphism.v:113): Lemma level_lt_dec : forall (l1 l2 : Level), {l1 << l2} + {~ l1 << l2}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 226,
+   "theorem": "_to_L",
+   "claim": "`_to_L`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени embed_2_forgettable_to_L (LevelFunctors.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 226,
+   "theorem": "embed_is_forgettable",
+   "file": "src/LevelFunctors.v",
+   "claim": "из них 3 закрыты `Defined.` — `embed_is_forgettable`, `embed_2_forgettable_to_LS`/`_to_L`, — остальные `Qed.`): `embed_obj`, `embed_mor`, `EmbedFunctor`, `embed_obj_elem_eq`, `embed_faithful`, `embed_preserves_iso`, `embed_empty_is_initial` и др.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:204): Lemma embed_is_forgettable : forall (L : Level) (S : System L), is_forgettable L (embed_obj L S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 226,
+   "theorem": "embed_2_forgettable_to_LS",
+   "file": "src/LevelFunctors.v",
+   "claim": "из них 3 закрыты `Defined.` — `embed_is_forgettable`, `embed_2_forgettable_to_LS`/`_to_L`, — остальные `Qed.`): `embed_obj`, `embed_mor`, `EmbedFunctor`, `embed_obj_elem_eq`, `embed_faithful`, `embed_preserves_iso`, `embed_empty_is_initial` и др.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelFunctors.v:383): Lemma embed_2_forgettable_to_LS : forall (L : Level) (S : System L), is_forgettable (LS L) (embed_obj_2 L S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 228,
+   "theorem": null,
+   "claim": "В старых *шапках* файлов (`LevelAdjunction.v`, `ProcessAdjunction.v`) может встречаться обратная *словесная* маркировка ролей",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место 4.5. 05.12.2026, первая вычитка. Страница права: направление задаёт хом-биекция, embed — левый сопряжённый. Шапки файлов говорят обратное: LevelAdjunction.v, строки 1, 4, 7 («forget -| embed», «embed -> Right Adjoint, forget -> Left Adjoint»), process/ProcessAdjunction.v, строка 3 («Embed as right adjoint, Forget as left adjoint»). Место П12 таблицы: правка шапок — по слову автора."
+  },
+  {
+   "line": 228,
+   "theorem": "Embed",
+   "claim": "`Embed`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Словесная запись сопряжения «Embed ⊣ Forget» из комментария process/ProcessAdjunction.v; функтор в формализации — EmbedFunctor. Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 228,
+   "theorem": "Forget",
+   "claim": "`Forget`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Словесная запись сопряжения «Embed ⊣ Forget» из комментария process/ProcessAdjunction.v; в формализации — forget_obj / forget_mor. Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 229,
+   "theorem": "_2",
+   "claim": "`_2`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени triangle_identity_2 (LevelAdjunction.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 229,
+   "theorem": "_is_iso",
+   "claim": "`_is_iso`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени adjunction_unit_is_iso (LevelAdjunction.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 229,
+   "theorem": "_T",
+   "claim": "`_T`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени adj_natural_T (LevelAdjunction.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 229,
+   "theorem": "embed_reflects_iso",
+   "file": "src/LevelAdjunction.v",
+   "claim": "в `origin/main`): `adj_forward`/`adj_backward`, `level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:277): Lemma embed_reflects_iso : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_isomorphism (LS L) (embed_mor L S1 S2 f) -> is_isomorphism L f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 229,
+   "theorem": "adj_preserves_iso",
+   "file": "src/LevelAdjunction.v",
+   "claim": "`level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:405): Lemma adj_preserves_iso : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T) (f : SystemMorphism (LS L) (embed_obj L S) T), is_isomorphism (LS L) f -> is_isomorphism L (adj_forward L S T Hf f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 229,
+   "theorem": "adj_reflects_iso",
+   "file": "src/LevelAdjunction.v",
+   "claim": "`level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:426): Lemma adj_reflects_iso : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T) (f : SystemMorphism (LS L) (embed_obj L S) T), is_isomorphism L (adj_forward L S T Hf f) -> is_isomorphism (LS L) f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": null,
+   "claim": "Файл лежит в *процессном* слое и импортирует `Classical`, поэтому наследует `classic` в ярусе",
+   "page_price": "наследует classic",
+   "verdict": "mismatch-price",
+   "note": "Место 4.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты; импорт Classical в файле есть, утверждения его не используют. В шапке файла стоит «AXIOMS: classic» и счёт «35 Qed» при 28 в файле — место П12. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 230,
+   "theorem": "monad_is_identity",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "Здесь же — монада $\\texttt{forget}\\circ\\texttt{embed}$ (которая *есть тождество*, `monad_is_identity`) и комонада $\\texttt{embed}\\circ\\texttt{forget}$ (`comonad_counit_is_iso`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": "comonad_counit_is_iso",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "Здесь же — монада $\\texttt{forget}\\circ\\texttt{embed}$ (которая *есть тождество*, `monad_is_identity`) и комонада $\\texttt{embed}\\circ\\texttt{forget}$ (`comonad_counit_is_iso`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 231,
+   "theorem": null,
+   "claim": "**локальный слой** `src/category/`, коммит `90ebd74`, ожидает `git push`",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 231,
+   "theorem": null,
+   "claim": "В отличие от `LevelFunctors.v`/`LevelAdjunction.v` (в `origin/main`), этот раздел опирается на *локальный* слой `src/category/` — до `push` его статус не смешиваем с подтверждённым `origin/main`.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 231,
+   "theorem": "equiv_F_preserves_iso",
+   "file": "src/category/EquivalenceOfCategories.v",
+   "claim": "**локальный слой** `src/category/`, коммит `90ebd74`, ожидает `git push`): `Record CatEquiv`, `ce_unit_is_nat_iso`, `ce_counit_is_nat_iso`, `equiv_F_ess_surjective`, `equiv_G_ess_surjective`, `equiv_sym`, `equiv_F_preserves_iso`; определения `is_ess_surjective`/`is_faithful`/`is_full`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:172): Lemma equiv_F_preserves_iso : forall (C D : Category) (E : CatEquiv C D) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso D (fobj (ce_F E) a) (fobj (ce_F E) b) (fmor (ce_F E) f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 232,
+   "theorem": null,
+   "claim": "(2 Qed, 0 аксиом; локальный слой)",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 2 Qed верен. Место П11 таблицы."
+  },
+  {
+   "line": 232,
+   "theorem": "id_equiv_unit_components",
+   "file": "src/category/IdentityEquivalence.v",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом; локальный слой): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/IdentityEquivalence.v:77): Lemma id_equiv_unit_components : forall (C : Category) (a : cat_obj C), cat_mor_eq C a a (nt_comp (ce_unit (id_equiv C)) a) (cat_id C a). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 232,
+   "theorem": "id_equiv_ess_surjective",
+   "file": "src/category/IdentityEquivalence.v",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом; локальный слой): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/IdentityEquivalence.v:85): Lemma id_equiv_ess_surjective : forall (C : Category), is_ess_surjective C C (ce_F (id_equiv C)). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "batch": "audit-part-14",
+ "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+ "checked": "2026-12-05",
+ "auto": true,
+ "records": [
+  {
+   "line": 18,
+   "theorem": null,
+   "claim": "Базовый `Functor.v` закрыт без аксиом; новые\nрезультаты слоя `src/category/` заявлены 0-аксиомными по *локальному* build — до\nсинхронизации с основной веткой это пункт чек-листа воспроизводимости.",
+   "page_price": "0 аксиом по локальному build",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 29,
+   "theorem": "fmor_compat",
+   "claim": "`fmor_compat`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 30,
+   "theorem": "cat_mor_eq",
+   "claim": "`cat_mor_eq`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи Category (stdlib/Category.v); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 40,
+   "theorem": "fmor_preserves_iso",
+   "file": "src/stdlib/Functor.v",
+   "claim": "(`fmor_preserves_iso`): роль «обратимость» переносится. Тождественный и композиция функторов",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Functor.v:304): Lemma fmor_preserves_iso : forall (C D : Category) (F : Functor C D) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso D (fobj F a) (fobj F b) (fmor F f). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 41,
+   "theorem": "compose_functor_assoc",
+   "file": "src/stdlib/Functor.v",
+   "claim": "(`id_functor`, `compose_functor`) ассоциативны на объектах (`compose_functor_assoc`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Functor.v:119): Lemma compose_functor_assoc : forall (B C D E : Category) (F : Functor B C) (G : Functor C D) (H : Functor D E), forall a, fobj (compose_functor B C E (compose_functor C D E H G) F) a = fobj (compose_functor B D E H (compose_functor B C D G F)) a. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 43,
+   "theorem": null,
+   "claim": "**Процессное чтение (мост к 14.6).**  В ToS есть и процессная сторона функториальности:\nпроизводные функторы $R^nF$ как процесс приближений с убыванием поправки.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы. Файл stdlib/D1_DerivedFunctor.v (20 Qed, всё замкнуто) определяет число derived_functor_level n c := c / 2^n и доказывает его значения и оценки сумм (1, 1/2, 1/4, 1/8; сумма меньше 2). Функтора, резольвенты и производного функтора R^n F в файле нет: это числовая модель убывания поправки под именем производного функтора."
+  },
+  {
+   "line": 53,
+   "theorem": "nt_comp",
+   "claim": "`nt_comp`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи NatTrans (естественное преобразование); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 53,
+   "theorem": "nt_natural",
+   "claim": "`nt_natural`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи NatTrans (естественное преобразование); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 69,
+   "theorem": "natural_inverse_is_natural",
+   "file": "src/category/NaturalIsomorphism.v",
+   "claim": "Содержательная теорема главы — `natural_inverse_is_natural`:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:101): Lemma natural_inverse_is_natural : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G) (inv : forall a, cat_mor D (fobj G a) (fobj F a)), (forall a, cat_mor_eq D (fobj G a) (fobj G a) (cat_comp D (fobj G a) (fobj F a) (fobj G a) (nt_comp eta a) (inv a)) (cat_id D (fobj G a))) -> (forall a, cat_mor_eq D (fobj F a) (fobj F a) (cat_comp D (fobj F a) (fobj G a) (fobj F a) (inv a) (nt_comp eta a)) (cat_id По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 100,
+   "theorem": "yoneda_to_from",
+   "file": "src/category/YonedaLemma.v",
+   "claim": "- $Y\\circ Y^{-1}=\\mathrm{id}$ (через $F(\\mathrm{id})=\\mathrm{id}$) — `yoneda_to_from`; $Y^{-1}\\circ Y=\\mathrm{id}$ (через естественность $\\alpha$) — `yoneda_from_to`; единственность — `yoneda_unique`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/YonedaLemma.v:90): Lemma yoneda_to_from : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (u : st_carrier (fobj F x)), st_eq (yoneda_to C x F (yoneda_from C x F u)) u. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 100,
+   "theorem": "yoneda_from_to",
+   "file": "src/category/YonedaLemma.v",
+   "claim": "- $Y\\circ Y^{-1}=\\mathrm{id}$ (через $F(\\mathrm{id})=\\mathrm{id}$) — `yoneda_to_from`; $Y^{-1}\\circ Y=\\mathrm{id}$ (через естественность $\\alpha$) — `yoneda_from_to`; единственность — `yoneda_unique`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/YonedaLemma.v:100): Lemma yoneda_from_to : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (alpha : NatTrans C SetoidCat (representable C x) F) (a : cat_obj C) (k : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_from C x F (yoneda_to C x F alpha)) a) k) (sm_map (nt_comp alpha a) k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 100,
+   "theorem": "yoneda_unique",
+   "file": "src/category/YonedaLemma.v",
+   "claim": "- $Y\\circ Y^{-1}=\\mathrm{id}$ (через $F(\\mathrm{id})=\\mathrm{id}$) — `yoneda_to_from`; $Y^{-1}\\circ Y=\\mathrm{id}$ (через естественность $\\alpha$) — `yoneda_from_to`; единственность — `yoneda_unique`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/YonedaLemma.v:115): Lemma yoneda_unique : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (alpha beta : NatTrans C SetoidCat (representable C x) F), st_eq (yoneda_to C x F alpha) (yoneda_to C x F beta) -> forall (a : cat_obj C) (k : cat_mor C x a), st_eq (sm_map (nt_comp alpha a) k) (sm_map (nt_comp beta a) k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "yoneda_faithful",
+   "file": "src/category/YonedaEmbedding.v",
+   "claim": "$h:y\\to x$ даёт преобразование $\\Hom(x,-)\\Rightarrow\\Hom(y,-)$ (в коде — `yoneda_faithful`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/YonedaEmbedding.v:54): Lemma yoneda_faithful : forall (C : Category) (x y : cat_obj C) (h h' : cat_mor C y x), (forall (a : cat_obj C) (g : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_embed_mor C x y h) a) g) (sm_map (nt_comp (yoneda_embed_mor C x y h') a) g)) -> cat_mor_eq C y x h h'. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "cat_mor",
+   "claim": "`cat_mor`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи Category (stdlib/Category.v); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 122,
+   "theorem": "yoneda_full",
+   "file": "src/category/YonedaEmbedding.v",
+   "claim": "`yoneda_full` над `cat_mor` $y x$).[^6] Это и есть точная форма центрального",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/YonedaEmbedding.v:77): Lemma yoneda_full : forall (C : Category) (x y : cat_obj C) (alpha : NatTrans C SetoidCat (representable C x) (representable C y)), exists h : cat_mor C y x, forall (a : cat_obj C) (g : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_embed_mor C x y h) a) g) (sm_map (nt_comp alpha a) g). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": null,
+   "claim": "**Честная стена (важно).**  Полнота и верность доказаны *содержательно* — как биекция\nhom-множества и множества естественных преобразований. Но собрать вложение Йонеды в *единый\nFunctor-объект* $\\mathcal{C}^{\\mathrm{op}}\\to[\\mathcal{C},\\SetoidCat]$ *не удаётся*: запись\n`Category` мономорфна по вселенным, а $[\\mathcal{C},\\SetoidCat]$ строго выше по вселенной, чем\n$\\mathcal{C}$ (объекты $\\mathbf{Setoid}$ уже подняли уровень)  — упаковка требует обратного неравенства.\nЭто классическое «*категория предпучков велика*» — P4-граница *размера*, а не пробел в\nдоказательстве: содержание вложения (полнота+верность) от этого большого объекта не зависит. Поэтому мы\n*не утверждаем* «вложение построено как функтор»; стену размера выносим в карту границ 14.7.",
+   "page_price": "",
+   "verdict": "not-checked",
+   "note": "Место 2.3. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится)."
+  },
+  {
+   "line": 171,
+   "theorem": null,
+   "claim": "(по локальному build — 0 аксиом, `Print Assumptions`${}={}$«Closed under the global\ncontext»; после синхронизации с `main` статус фиксируется)",
+   "page_price": "0 аксиом по локальному build",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 172,
+   "theorem": "main",
+   "claim": "`main`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Имя ветки хранилища. Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 178,
+   "theorem": "P3_strictly_stronger_than_iso",
+   "file": "src/ERR_Categorical.v",
+   "claim": "изначальную, доонтологическую форму — `P3_strictly_stronger_than_iso`: изоморфные системы не",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 183,
+   "theorem": "fmor",
+   "claim": "`fmor`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 183,
+   "theorem": "fmor_comp",
+   "claim": "`fmor_comp`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 183,
+   "theorem": "fmor_id",
+   "claim": "`fmor_id`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 183,
+   "theorem": "fobj",
+   "claim": "`fobj`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+   "external": true
+  },
+  {
+   "line": 184,
+   "theorem": null,
+   "claim": "[^2]: `src/stdlib/ D1_DerivedFunctor.v` (20 Qed; в `origin/main`): $R^nF$ как уровни процесса, каскад поправок $1/2^n$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы (сноска). В пути лишний пробел («src/stdlib/ D1_DerivedFunctor.v»); счёт 20 Qed верен (в шапке файла — 19). Содержание файла — числовой каскад c / 2^n, см. запись к строке 43."
+  },
+  {
+   "line": 185,
+   "theorem": null,
+   "claim": "*Оговорка о воспроизводимости (как в 14.1):* слой `src/category/` (13 файлов, 49 Qed, 0 аксиом, `Print Assumptions`${}={}$«Closed under the global context», commit `90ebd74`) собран и проверен *локально*; синхронизация с основной веткой — пункт чек-листа.",
+   "page_price": "0 аксиом, собрано локально",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 185,
+   "theorem": "FunctorCat_iso_componentwise",
+   "file": "src/category/FunctorCategory.v",
+   "claim": "мост `FunctorCat_iso_componentwise` (изоморфизм в $[\\mathcal{C},\\mathcal{D}]$ = поточечный изоморфизм).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/FunctorCategory.v:108): Lemma FunctorCat_iso_componentwise : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), is_iso (FunctorCat C D) F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 186,
+   "theorem": null,
+   "claim": "(7 Qed, 0 аксиом, тот же локальный слой)",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 7 Qed верен. Место П11 таблицы."
+  },
+  {
+   "line": 186,
+   "theorem": "nat_iso_id",
+   "file": "src/category/NaturalIsomorphism.v",
+   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:40): Lemma nat_iso_id : forall (C D : Category) (F : Functor C D), NaturalIso C D F F (id_nat_trans C D F). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 186,
+   "theorem": "nat_iso_sym",
+   "file": "src/category/NaturalIsomorphism.v",
+   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:47): Lemma nat_iso_sym : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), NaturalIso C D F G eta -> exists delta, NaturalIso C D G F delta. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 186,
+   "theorem": "nat_iso_trans",
+   "file": "src/category/NaturalIsomorphism.v",
+   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:55): Lemma nat_iso_trans : forall (C D : Category) (F G H : Functor C D) (eta : NatTrans C D F G) (theta : NatTrans C D G H), NaturalIso C D F G eta -> NaturalIso C D G H theta -> NaturalIso C D F H (vert_comp_nat_trans C D F G H eta theta). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 186,
+   "theorem": "nat_iso_components",
+   "file": "src/category/NaturalIsomorphism.v",
+   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:67): Lemma nat_iso_components : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), NaturalIso C D F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": null,
+   "claim": "(3 Qed, 0 аксиом, локальный слой)",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы."
+  },
+  {
+   "line": 188,
+   "theorem": null,
+   "claim": "(3 Qed, 0 аксиом, локальный слой)",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы."
+  }
+ ]
+}

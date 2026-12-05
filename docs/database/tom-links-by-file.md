@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 486; записей с файлом: 6657.**
+**Файлов формализации, названных в проверенных главах: 524; записей с файлом: 6992.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -13,11 +13,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 19 | `src/algebra/FieldExtension.v` | 12 | 3 | 0 |
 | — | `src/algebra/FieldQ23.v` | 28 | 3 | 0 |
 | 20 | `src/algebra/FiniteFieldFp.v` | 13 | 2 | 0 |
-| 21 | `src/algebra/GaloisCorrespondence.v` | 10 | 2 | 0 |
+| 21 | `src/algebra/GaloisCorrespondence.v` | 12 | 3 | 0 |
 | — | `src/algebra/GaloisCorrespondenceQ23.v` | 30 | 3 | 0 |
-| 22 | `src/algebra/GaloisDegreeQ23.v` | 5 | 2 | 0 |
+| 22 | `src/algebra/GaloisDegreeQ23.v` | 7 | 3 | 0 |
 | 23 | `src/algebra/GaloisGroup.v` | 9 | 2 | 0 |
-| 24 | `src/algebra/GaloisQ23.v` | 34 | 3 | 0 |
+| 24 | `src/algebra/GaloisQ23.v` | 38 | 4 | 1 |
 | 25 | `src/algebra/IndependenceQ23.v` | 6 | 1 | 0 |
 | — | `src/algebra/IrreducibilityQ.v` | 24 | 3 | 0 |
 | 1925 | `src/algebra/KroneckerTowerQuintic.v` | 32 | 5 | 0 |
@@ -56,6 +56,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 64 | `src/analysis/StepIntegral.v` | 29 | 3 | 0 |
 | 66 | `src/Archimedean_ERR.v` | 15 | 3 | 0 |
 | 1863 | `src/CantorHeineQ.v` | 6 | 1 | 0 |
+| 70 | `src/category/EquivalenceOfCategories.v` | 11 | 1 | 0 |
+| 71 | `src/category/FunctorCategory.v` | 3 | 1 | 0 |
+| 72 | `src/category/IdentityEquivalence.v` | 4 | 1 | 0 |
+| 73 | `src/category/NaturalIsomorphism.v` | 7 | 1 | 0 |
+| 74 | `src/category/RightAdjointPreservesLimits.v` | 5 | 1 | 0 |
+| 75 | `src/category/SetoidCategory.v` | 9 | 2 | 0 |
+| 76 | `src/category/SetoidClassifier.v` | 10 | 1 | 0 |
+| 77 | `src/category/SetoidCoproducts.v` | 10 | 1 | 0 |
+| 78 | `src/category/SetoidEqualizers.v` | 8 | 1 | 0 |
+| 79 | `src/category/SetoidExponential.v` | 8 | 1 | 0 |
+| 80 | `src/category/SetoidProducts.v` | 8 | 1 | 0 |
+| 81 | `src/category/YonedaEmbedding.v` | 4 | 1 | 0 |
+| 82 | `src/category/YonedaLemma.v` | 8 | 1 | 0 |
 | 83 | `src/CauchyProcessBridge.v` | 12 | 4 | 0 |
 | 84 | `src/CauchyReal.v` | 53 | 9 | 0 |
 | 85 | `src/CoinductiveSystems.v` | 3 | 1 | 0 |
@@ -69,6 +82,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 115 | `src/cs/RussellViaLawvere.v` | 1 | 1 | 0 |
 | 117 | `src/cs/SelectionWithoutChoiceSynthesis.v` | 2 | 2 | 0 |
 | 125 | `src/Differentiation.v` | 41 | 3 | 0 |
+| 131 | `src/ERR_Categorical.v` | 17 | 4 | 0 |
+| 134 | `src/Evaluator.v` | 1 | 1 | 0 |
 | — | `src/EVT_ArgmaxNotCauchy.v` | 4 | 1 | 0 |
 | 135 | `src/EVT_ERR.v` | 17 | 1 | 0 |
 | 136 | `src/EVT_idx.v` | 17 | 5 | 0 |
@@ -94,15 +109,18 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 202 | `src/foundation/CountingSideSynthesis.v` | 1 | 1 | 0 |
 | — | `src/foundation/CountingStages.v` | 8 | 1 | 0 |
 | 209 | `src/foundation/DecidableBoundaryQ.v` | 3 | 1 | 0 |
-| 228 | `src/foundation/Distinction.v` | 156 | 12 | 0 |
+| 228 | `src/foundation/Distinction.v` | 157 | 13 | 0 |
 | — | `src/foundation/DistinctionCoDefinition.v` | 48 | 9 | 0 |
 | 229 | `src/foundation/DistinctionProcess.v` | 1 | 1 | 0 |
 | — | `src/foundation/DistinctionSideRole.v` | 11 | 2 | 0 |
 | — | `src/foundation/ERRActualization.v` | 2 | 1 | 0 |
 | — | `src/foundation/ERRBeingAndStatus.v` | 1 | 1 | 0 |
+| 244 | `src/foundation/ERRCategory.v` | 11 | 1 | 1 |
 | — | `src/foundation/ERRDynamicsLyapunov.v` | 3 | 1 | 0 |
 | 246 | `src/foundation/ERRFromDistinction.v` | 17 | 2 | 0 |
+| 247 | `src/foundation/ERRGaugeFunctorSynthesis.v` | 10 | 2 | 0 |
 | — | `src/foundation/ERRGrandTour.v` | 1 | 1 | 0 |
+| 1999 | `src/foundation/ERRLink.v` | 1 | 1 | 0 |
 | 250 | `src/foundation/ERRProcess.v` | 16 | 1 | 0 |
 | — | `src/foundation/ERRStratification.v` | 20 | 1 | 0 |
 | — | `src/foundation/ERRSubobjectClassifier.v` | 3 | 1 | 0 |
@@ -121,20 +139,23 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 278 | `src/foundation/H1AlgebraicElement.v` | 3 | 2 | 1 |
 | 290 | `src/foundation/IndivisibleDistinction.v` | 2 | 1 | 0 |
 | — | `src/foundation/KnowledgeDeterminacy.v` | 1 | 1 | 0 |
+| 2027 | `src/foundation/KnowledgeEgoZone.v` | 1 | 1 | 0 |
 | 298 | `src/foundation/L5_as_Theorem.v` | 1 | 1 | 0 |
 | 302 | `src/foundation/L5_NatFromHierarchy.v` | 14 | 2 | 0 |
 | 1885 | `src/foundation/LandauerFromP4.v` | 1 | 1 | 0 |
 | 313 | `src/foundation/LawsFromDistinction.v` | 77 | 6 | 0 |
 | — | `src/foundation/LevelAscent.v` | 15 | 1 | 0 |
 | — | `src/foundation/LevelNatIso.v` | 14 | 2 | 0 |
+| 315 | `src/foundation/LevelStructure.v` | 1 | 1 | 0 |
 | 316 | `src/foundation/LiouvilleBeyondAlgebraic.v` | 4 | 1 | 2 |
 | 1915 | `src/foundation/LiouvilleTranscendence.v` | 14 | 3 | 2 |
 | 321 | `src/foundation/MeasurementSynthesis.v` | 1 | 1 | 0 |
 | — | `src/foundation/MetaPairStrength.v` | 10 | 4 | 0 |
 | 328 | `src/foundation/MonicRationalRoot.v` | 5 | 3 | 1 |
+| 331 | `src/foundation/NestedDistinction.v` | 1 | 1 | 0 |
 | 1847 | `src/foundation/NormFormTowerBridge.v` | 4 | 1 | 0 |
 | 335 | `src/foundation/NumberIsVolume.v` | 1 | 1 | 0 |
-| 341 | `src/foundation/Ordinal.v` | 11 | 3 | 0 |
+| 341 | `src/foundation/Ordinal.v` | 12 | 4 | 0 |
 | — | `src/foundation/OrdinalOrders.v` | 22 | 3 | 0 |
 | 342 | `src/foundation/P4_Eliminates_AC.v` | 36 | 3 | 0 |
 | 343 | `src/foundation/P4_Eliminates_ATR.v` | 15 | 4 | 0 |
@@ -198,7 +219,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 560 | `src/IVT_ERR.v` | 19 | 3 | 0 |
 | 561 | `src/Judgments.v` | 2 | 1 | 0 |
 | 562 | `src/L5Resolution.v` | 7 | 3 | 0 |
+| 592 | `src/LevelAdjunction.v` | 18 | 2 | 1 |
 | — | `src/LevelForgetFunctor.v` | 4 | 1 | 0 |
+| 593 | `src/LevelFunctors.v` | 22 | 1 | 0 |
 | 608 | `src/LinearAlgebra.v` | 1 | 1 | 0 |
 | 609 | `src/MeanValueTheorem.v` | 51 | 3 | 0 |
 | 610 | `src/Measure.v` | 3 | 1 | 2 |
@@ -238,8 +261,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 689 | `src/PowerSeries.v` | 1 | 1 | 0 |
 | — | `src/process/PriceDynamicsODE.v` | 12 | 1 | 0 |
 | — | `src/process/PriceDynamicsStability.v` | 22 | 1 | 0 |
+| 699 | `src/process/ProcessAdjunction.v` | 18 | 2 | 1 |
 | 701 | `src/process/ProcessAnalysis.v` | 8 | 1 | 0 |
-| 704 | `src/process/ProcessArithmetic.v` | 37 | 8 | 0 |
+| 704 | `src/process/ProcessArithmetic.v` | 39 | 10 | 0 |
 | 706 | `src/process/ProcessAxiomAudit.v` | 16 | 2 | 0 |
 | 709 | `src/process/ProcessBestApproximation.v` | 2 | 2 | 0 |
 | 712 | `src/process/ProcessBinReal.v` | 7 | 2 | 0 |
@@ -250,10 +274,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 719 | `src/process/ProcessBW.v` | 8 | 2 | 0 |
 | 720 | `src/process/ProcessCanonicalCommutator.v` | 9 | 1 | 0 |
 | 721 | `src/process/ProcessCantorMeasure.v` | 4 | 2 | 0 |
+| 723 | `src/process/ProcessCategory.v` | 1 | 1 | 0 |
 | 1928 | `src/process/ProcessCauchyCylinderODE.v` | 28 | 3 | 0 |
 | 728 | `src/process/ProcessCompactSpectral.v` | 6 | 2 | 0 |
 | — | `src/process/ProcessConvergenceTheorems.v` | 42 | 2 | 0 |
-| 734 | `src/process/ProcessCore.v` | 69 | 26 | 0 |
+| 734 | `src/process/ProcessCore.v` | 70 | 27 | 0 |
 | 1929 | `src/process/ProcessCyclotomicFFTCompression.v` | 51 | 3 | 8 |
 | 745 | `src/process/ProcessDCT.v` | 15 | 2 | 0 |
 | 748 | `src/process/ProcessDerivative.v` | 27 | 3 | 0 |
@@ -271,7 +296,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 779 | `src/process/ProcessFastWalsh.v` | 9 | 1 | 0 |
 | — | `src/process/ProcessFastWalshCost.v` | 8 | 1 | 0 |
 | 780 | `src/process/ProcessFatou.v` | 8 | 2 | 0 |
-| 790 | `src/process/ProcessFiniteDim.v` | 1 | 1 | 0 |
+| 790 | `src/process/ProcessFiniteDim.v` | 3 | 3 | 0 |
 | 792 | `src/process/ProcessFourierCompression.v` | 9 | 2 | 0 |
 | — | `src/process/ProcessFourierConvergenceStd.v` | 22 | 1 | 0 |
 | 793 | `src/process/ProcessFourierON.v` | 17 | 3 | 0 |
@@ -282,6 +307,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 799 | `src/process/ProcessFubiniGeneral.v` | 9 | 4 | 0 |
 | 804 | `src/process/ProcessGaussianQ.v` | 2 | 1 | 0 |
 | 805 | `src/process/ProcessGeodesic.v` | 7 | 2 | 0 |
+| 813 | `src/process/ProcessGGGalois.v` | 7 | 1 | 0 |
 | 828 | `src/process/ProcessGronwall.v` | 11 | 1 | 0 |
 | — | `src/process/ProcessGronwallInequality.v` | 43 | 2 | 0 |
 | — | `src/process/ProcessGrowthExponentGap.v` | 8 | 1 | 0 |
@@ -304,6 +330,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/process/ProcessLadderRational.v` | 28 | 1 | 0 |
 | 869 | `src/process/ProcessLebesgue.v` | 8 | 1 | 0 |
 | 1926 | `src/process/ProcessLebesgueHaarRadonNikodym.v` | 52 | 4 | 20 |
+| 872 | `src/process/ProcessLimitColimit.v` | 13 | 1 | 2 |
 | 878 | `src/process/ProcessMCT.v` | 13 | 4 | 0 |
 | — | `src/process/ProcessMeasureIntervals.v` | 24 | 3 | 0 |
 | 880 | `src/process/ProcessMeasureTheory.v` | 6 | 1 | 0 |
@@ -347,6 +374,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/process/ProcessTransportProcess.v` | 27 | 2 | 0 |
 | 1918 | `src/process/ProcessTunnelingConnectedness.v` | 6 | 1 | 0 |
 | 1006 | `src/process/ProcessUncountable.v` | 19 | 3 | 0 |
+| 1009 | `src/process/ProcessUniversalAdjunction.v` | 1 | 1 | 0 |
 | 1013 | `src/process/ProcessWalshCharacter.v` | 9 | 2 | 0 |
 | 1014 | `src/process/ProcessWalshCompaction.v` | 4 | 1 | 0 |
 | 1015 | `src/process/ProcessWalshConvolution.v` | 2 | 1 | 0 |
@@ -362,6 +390,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1834 | `src/ProcessExp.v` | 1 | 1 | 0 |
 | 1037 | `src/ProcessGeneral.v` | 28 | 4 | 0 |
 | 1038 | `src/ProcessTypes.v` | 19 | 2 | 0 |
+| 1039 | `src/Progress.v` | 1 | 1 | 0 |
 | 1043 | `src/projective/ProjectiveLimit.v` | 4 | 2 | 0 |
 | — | `src/projective/ProjectiveLimitConstructive.v` | 8 | 2 | 0 |
 | 1045 | `src/projective/ProjectiveSystem.v` | 4 | 2 | 0 |
@@ -373,7 +402,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1049 | `src/RealPointSetoid.v` | 15 | 9 | 0 |
 | 1050 | `src/RealPointTopology.v` | 11 | 2 | 0 |
 | 1053 | `src/RiemannIntegration.v` | 51 | 2 | 0 |
-| 1054 | `src/Roles.v` | 6 | 1 | 0 |
+| 1054 | `src/Roles.v` | 7 | 2 | 0 |
 | 1056 | `src/SchroederBernstein_ERR.v` | 26 | 5 | 0 |
 | 1057 | `src/SeriesConvergence.v` | 12 | 3 | 0 |
 | 1058 | `src/settheory/BorelDeterminacy.v` | 5 | 2 | 0 |
@@ -393,8 +422,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1068 | `src/ShrinkingIntervals_ERR.v` | 69 | 12 | 0 |
 | 1869 | `src/Sqrt2Approx.v` | 1 | 1 | 0 |
 | — | `src/Sqrt2Processes.v` | 42 | 5 | 7 |
+| 1078 | `src/stdlib/Adjunction.v` | 10 | 1 | 0 |
 | 1081 | `src/stdlib/AngleTrisection.v` | 9 | 2 | 0 |
-| 1098 | `src/stdlib/Category.v` | 2 | 1 | 0 |
+| 1098 | `src/stdlib/Category.v` | 30 | 5 | 0 |
 | 1106 | `src/stdlib/ChebyshevConnection.v` | 1 | 1 | 0 |
 | 1109 | `src/stdlib/CircleRotation.v` | 4 | 1 | 0 |
 | 1113 | `src/stdlib/CliffordCeiling.v` | 4 | 1 | 0 |
@@ -414,6 +444,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1195 | `src/stdlib/EisensteinTriples.v` | 4 | 1 | 0 |
 | 1204 | `src/stdlib/EulerProductQ.v` | 2 | 1 | 0 |
 | 1209 | `src/stdlib/FiniteGroup.v` | 1 | 1 | 0 |
+| 1245 | `src/stdlib/Functor.v` | 11 | 2 | 0 |
 | 1252 | `src/stdlib/GaussianMUB.v` | 1 | 1 | 0 |
 | 1262 | `src/stdlib/GeneralSqrt.v` | 1 | 1 | 0 |
 | 1265 | `src/stdlib/GoldenFibonacci.v` | 4 | 1 | 0 |
@@ -428,6 +459,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1401 | `src/stdlib/MeasureEntropy.v` | 1 | 1 | 0 |
 | 1404 | `src/stdlib/MetallicRatios.v` | 2 | 1 | 0 |
 | 1405 | `src/stdlib/MetricSpace.v` | 43 | 1 | 0 |
+| 1415 | `src/stdlib/Monad.v` | 8 | 1 | 0 |
 | 1421 | `src/stdlib/NivenGeneral.v` | 2 | 1 | 0 |
 | 1422 | `src/stdlib/NivenRationalCosine.v` | 5 | 2 | 0 |
 | 1424 | `src/stdlib/ODE.v` | 2 | 1 | 0 |
@@ -459,19 +491,24 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1767 | `src/stdlib/WalshHadamardN.v` | 3 | 1 | 1 |
 | 1768 | `src/stdlib/WalshOrthogonality.v` | 1 | 1 | 0 |
 | 1769 | `src/stdlib/WalshQuantum.v` | 2 | 1 | 1 |
+| 1780 | `src/SubjectReduction.v` | 1 | 1 | 0 |
+| 1784 | `src/SystemCategory.v` | 18 | 1 | 0 |
+| 1785 | `src/SystemMorphism.v` | 13 | 1 | 0 |
 | 1786 | `src/TaylorSeries.v` | 4 | 1 | 0 |
-| 1789 | `src/TheoryOfSystems_Core_ERR.v` | 119 | 29 | 0 |
+| 1789 | `src/TheoryOfSystems_Core_ERR.v` | 124 | 30 | 0 |
 | 1793 | `src/ToS_Axioms.v` | 84 | 25 | 0 |
+| 1795 | `src/TypeChecker.v` | 1 | 1 | 0 |
+| 1796 | `src/TypeSafety.v` | 1 | 1 | 0 |
 | 1798 | `src/UniformConvergence.v` | 11 | 1 | 0 |
 | — | `src/UnitIntervalUncountableGeneral.v` | 16 | 4 | 3 |
-| 1799 | `src/UniversePolymorphism.v` | 7 | 2 | 0 |
+| 1799 | `src/UniversePolymorphism.v` | 9 | 3 | 0 |
 | 1803 | `src/zeta/ComplexZeta.v` | 8 | 1 | 0 |
 | 1804 | `src/zeta/ContractionZeros.v` | 6 | 1 | 0 |
 | 1806 | `src/zeta/EulerExtension.v` | 4 | 1 | 0 |
 | 1807 | `src/zeta/EulerProduct.v` | 9 | 1 | 0 |
 | 2170 | `src/zeta/EulerSumProduct.v` | 7 | 1 | 0 |
 | 1808 | `src/zeta/ExplicitFormula.v` | 7 | 1 | 0 |
-| 1809 | `src/zeta/FunctionalEquation.v` | 16 | 3 | 0 |
+| 1809 | `src/zeta/FunctionalEquation.v` | 17 | 4 | 0 |
 | 1810 | `src/zeta/LeeYangAnalogy.v` | 4 | 1 | 0 |
 | 2167 | `src/zeta/LineReflection.v` | 18 | 2 | 0 |
 | 2173 | `src/zeta/LiSymmetricPair.v` | 8 | 1 | 0 |
@@ -492,6 +529,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2168 | `src/zeta/ZetaExplicitModulus.v` | 4 | 1 | 0 |
 | 1828 | `src/zeta/ZetaProcess.v` | 13 | 2 | 0 |
 | 1829 | `src/zeta/ZetaZeros.v` | 10 | 3 | 0 |
+| — | `YonedaEmbeddingFunctor.v` | 1 | 1 | 0 |
 
 ---
 
@@ -622,7 +660,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 208, 214 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 207 | верно | упоминание файла; проверено существование |
 | `v4_subgroup_count` (52) | Definition | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 208 | верно | Definition v4_subgroup_count : nat := 5 (:52) — постоянная; страница называет слой числовым. |
+| `klein_four_subgroups` (54) | Lemma | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 109, 207 | верно | Формулировка сверена с файлом (algebra/GaloisCorrespondence.v:54): Lemma klein_four_subgroups : v4_subgroup_count = 5%nat. По компилятору: замкнуто (Closed under the global context). |
 | `biquadratic_field_count` (69) | Definition | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 208 | верно | Definition biquadratic_field_count : nat := 5 (:69) — постоянная; равенство двух постоянных — correspondence_biquadratic (:75). |
 | `s5_order` (127) | Definition | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 214 | верно | Definition s5_order : nat := 120 (:127) — постоянная; страница называет слой числовым. |
 | `a5_order` (133) | Definition | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 214 | верно | Definition a5_order : nat := 60 (:133) — постоянная. |
@@ -678,8 +718,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `GaloisDegreeQ23` | модуль |  | XI.1 Поле как роль-расширение; степень как ярус, стр. 226 | верно | имя модуля; файл существует |
 | _файл целиком_ | файл |  | XI.1 Поле как роль-расширение; степень как ярус, стр. 234 | верно | упоминание файла; проверено существование |
 | _файл целиком_ |  |  | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 76 | верно | Отсылка к главе 11.1. С шага 1 Части XI: degree_and_galois_order_Q23 (algebra/FieldQ23.v:568) — базис из четырёх элементов, поле, четыре попарно различные симметрии и других нет; равенство degree_equals_galois_order (GaloisDegreeQ23.v:65) — равенство двух постоянных. |
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 207 | верно | упоминание файла; проверено существование |
 | `galois_group_four_distinct` (46) | Theorem | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 234 | верно | galois_group_four_distinct (:46) — шесть неравенств на r2 и r3, все шесть пар. Группа из этих четырёх отображений четырёхэлементна; что других автоморфизмов нет, в файлах не доказано (доказано в пробном файле: galois_group_exactly_four). Таблица умножения в GaloisQ23.v дана частично (три инволюции, σ∘τ = τ∘σ = στ); полная — пробный файл, V4_table. Closed under the global context. |
 | `galois_group_four_distinct` (46) | Theorem | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 234 | верно | исправлено 25.11 (Часть XI, шаг 1, слово автора): сноска переписана. galois_group_four_distinct (GaloisDegreeQ23.v:46): шесть отрицаний Eeq — id/σ, id/τ, id/στ, σ/τ, σ/στ, τ/στ, на элементах r2 и r3. Closed under the global context. |
+| `degree_equals_galois_order` (67) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 108, 207 | верно | Формулировка сверена с файлом (algebra/GaloisDegreeQ23.v:67): Theorem degree_equals_galois_order : ext_degree = galois_order. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -711,6 +753,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 79 | верно | Итог раздела; состав доказанного — в записях стр. 14, 46, 49, 60. Об обращении порядка — запись стр. 71. |
 | _файл целиком_ |  | все объявления GaloisQ23.v и SolvableGroup.v: Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 208 | верно | Строк Axiom, Parameter, Admitted в обоих файлах нет; Print Assumptions всех 38 объявлений GaloisQ23.v и всех 32 объявлений SolvableGroup.v — Closed under the global context (PA.v). |
 | _файл целиком_ |  |  | XI.6 Синтез и карта границ, стр. 122 | верно | Соответствует типам: Record E (четыре рациональные координаты), list Q (FieldExtension.v), вычеты nat с операциями mod p, a_sig, a_tau, a_st — формулы на координатах, carrier multiquadratic n = list Q. Перестановки в GaloisGroup.v — функции nat -> nat (Perm), в QuinticUnsolvable.v — списки длины 5. |
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 207 | верно | упоминание файла; проверено существование |
 | `E` (28) | Record | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 234, 234, 234, 234, 234, 235, 235 | верно | Пары: RQ и GQ := (Q * Q)%type (src/stdlib/CliffordField.v:77, :136); запись координат: Record E := mkE { c0 : Q; c1 : Q; c2 : Q; c3 : Q } (GaloisQ23.v:28). Общей модели пар для произвольного d в формализации нет. |
 | `Eeq` (31) | Definition | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 231 | верно | Record E := mkE { c0 : Q; c1 : Q; c2 : Q; c3 : Q } (:28) — на странице запись сокращена (типы полей опущены). Eeq (:31) — четыре равенства Qeq; отношение эквивалентности — Eeq_refl, Eeq_sym, Eeq_trans. Порождение четырьмя элементами — generation (src/algebra/SplittingFieldQ23.v:77); линейная независимость отдельной леммой не записана (пробный файл, E_basis_over_Q). |
 | `Emul` (38) | Definition | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 231 | верно | Record E (:28), Emul (:38). Четыре правила доказаны в src/algebra/SplittingFieldQ23.v: pos2_root (:33), pos3_root (:41), sqrt2_mul_sqrt3 (:49), sqrt6_squared (:52). Автоморфизмы a_sig, a_tau, a_st определены на той же записи. Closed under the global context. |
@@ -728,6 +771,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `sig_invol` (103) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 210 | верно | sig_invol (:103): forall u, Eeq (a_sig (a_sig u)) u; так же tau_invol (:106), st_invol (:109). |
 | `sig_tau_eq_st` (113) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 210 | верно | sig_tau_eq_st (:113): forall u, Eeq (a_sig (a_tau u)) (a_st u). |
 | `V4_abelian` (120) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 210 | верно | V4_abelian (:120): forall u, Eeq (a_sig (a_tau u)) (a_tau (a_sig u)) — перестановочность σ и τ, как и сказано в сноске. |
+| `fixed_by` (129) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 207 | верно | упоминание имени (Definition); проверено существование |
 | `fix_sig_iff` (132) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 211 | верно | fix_sig_iff (:132): fixed_by a_sig u <-> (c1 u == 0 /\ c3 u == 0); так же fix_tau_iff (:140), fix_st_iff (:148), fix_V4_iff (:156). ℚ[√3] здесь — множество четвёрок с c1 = c3 = 0. Что неподвижные множества — подполя (замкнуты относительно сложения, умножения и обратного): Fix_is_subfield (algebra/GaloisCorrespondenceQ23.v:425). Closed under the global context. |
 | `fix_sig_iff` (132) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 211 | верно | fix_sig_iff (:132): fixed_by a_sig u <-> (c1 u == 0 /\ c3 u == 0) — совпадает с формулой сноски. |
 | `fix_sig_iff` (132) | Lemma | Closed under the global context | XI.6 Синтез и карта границ, стр. 94 | верно | Четыре отображения a_id, a_sig, a_tau, a_st сохраняют сложение и умножение, неподвижны на ℚ, инволютивны, перемножаются по таблице V₄ и попарно различны (GaloisDegreeQ23.v: galois_group_four_distinct). Неподвижные множества описаны координатами: fix_sig_iff (:132), fix_tau_iff, fix_st_iff, fix_V4_iff. Слово «таблица» точно. Что строки замкнуты по умножению и что E — поле, в файлах не доказано (Check.v: rows_are_subrings, E_is_a_field). Closed under the global context. |
@@ -736,7 +780,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `fix_st_iff` (148) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 211 | верно | fix_st_iff (:148): fixed_by a_st u <-> (c1 u == 0 /\ c2 u == 0). |
 | `fix_V4_iff` (156) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 211 | верно | fix_V4_iff (:156): (fixed_by a_sig u /\ fixed_by a_tau u) <-> (c1 u == 0 /\ c2 u == 0 /\ c3 u == 0); неподвижность относительно всей четвёрки записана через σ и τ. |
 | `base_fixed_by_all` (179) | Theorem | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 209 | верно | base_fixed_by_all (:179): forall a, fixed_by a_sig (Eofq a) /\ fixed_by a_tau (Eofq a) /\ fixed_by a_st (Eofq a). |
+| `base_fixed_by_all` (179) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 207 | верно | Формулировка сверена с файлом (algebra/GaloisQ23.v:179): Theorem base_fixed_by_all : forall a, fixed_by a_sig (Eofq a) /\ fixed_by a_tau (Eofq a) /\ fixed_by a_st (Eofq a). По компилятору: замкнуто (Closed under the global context). |
 | `correspondence_inclusion_reversing` (187) | Theorem | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 212 | верно | исправлено 01.12 (Часть XI, шаг 6, слово автора): названа как прежняя. correspondence_inclusion_reversing (GaloisQ23.v:187): forall u, (c1 u == 0 /\ c2 u == 0 /\ c3 u == 0) -> (c1 u == 0 /\ c3 u == 0) — одно включение в координатах. Closed under the global context. |
+| `correspondence_inclusion_reversing` (187) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 107, 113, 207 | расходится формулировка | Место 5.4. 05.12.2026, первая вычитка. Место П6 таблицы. Страница опирается на correspondence_inclusion_reversing (одно включение в координатах: forall u, (c1 u == 0 /\ c2 u == 0 /\ c3 u == 0) -> (c1 u == 0 /\ c3 u == 0)) и говорит, что теоремы обо всей решётке в слое Части XI нет. С 01.12.2026 (Часть XI, шаг 6) она есть: algebra/GaloisCorrespondenceQ23.v — galois_inclusion_reversing (включение обращается для всех пар подгрупп и в обе стороны), Stab_Fix, Fix_is_subfield, v4_subgroups_exactly_five, galois_group_is_V4; страница 11.5 на них уже опирается. Здесь правится только текст страницы и сноска 5. |
 
 ---
 
@@ -1627,6 +1673,192 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #70 — `src/category/EquivalenceOfCategories.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 215, 231 | верно | упоминание файла; проверено существование |
+| `CatEquiv` (37) | Record | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 150, 210 | верно | упоминание имени (Record); проверено существование |
+| `ce_unit_is_nat_iso` (81) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 155, 231 | верно | Формулировка сверена с файлом (category/EquivalenceOfCategories.v:81): Lemma ce_unit_is_nat_iso : forall (C D : Category) (E : CatEquiv C D), NaturalIso C C (id_functor C) (compose_functor C D C (ce_G E) (ce_F E)) (ce_unit E). По компилятору: замкнуто (Closed under the global context). |
+| `ce_counit_is_nat_iso` (89) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 155, 231 | верно | Формулировка сверена с файлом (category/EquivalenceOfCategories.v:89): Lemma ce_counit_is_nat_iso : forall (C D : Category) (E : CatEquiv C D), NaturalIso D D (compose_functor D C D (ce_F E) (ce_G E)) (id_functor D) (ce_counit E). По компилятору: замкнуто (Closed under the global context). |
+| `is_ess_surjective` (101) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 231 | верно | упоминание имени (Definition); проверено существование |
+| `is_faithful` (105) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 231 | верно | упоминание имени (Definition); проверено существование |
+| `is_full` (110) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 231 | верно | упоминание имени (Definition); проверено существование |
+| `equiv_F_ess_surjective` (139) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 156, 231 | верно | Формулировка сверена с файлом (category/EquivalenceOfCategories.v:139): Lemma equiv_F_ess_surjective : forall (C D : Category) (E : CatEquiv C D), is_ess_surjective C D (ce_F E). По компилятору: замкнуто (Closed under the global context). |
+| `equiv_G_ess_surjective` (147) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 157, 231 | верно | Формулировка сверена с файлом (category/EquivalenceOfCategories.v:147): Lemma equiv_G_ess_surjective : forall (C D : Category) (E : CatEquiv C D), is_ess_surjective D C (ce_G E). По компилятору: замкнуто (Closed under the global context). |
+| `equiv_sym` (160) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 153, 231, 232 | верно | упоминание имени (Definition); проверено существование |
+| `equiv_F_preserves_iso` (172) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 231 | верно | Формулировка сверена с файлом (category/EquivalenceOfCategories.v:172): Lemma equiv_F_preserves_iso : forall (C D : Category) (E : CatEquiv C D) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso D (fobj (ce_F E) a) (fobj (ce_F E) b) (fmor (ce_F E) f). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #71 — `src/category/FunctorCategory.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `nt_eq` (32) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 185 | верно | упоминание имени (Definition); проверено существование |
+| `FunctorCat` (43) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 185, 186 | верно | упоминание имени (Definition); проверено существование |
+| `FunctorCat_iso_componentwise` (108) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 185 | верно | Формулировка сверена с файлом (category/FunctorCategory.v:108): Lemma FunctorCat_iso_componentwise : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), is_iso (FunctorCat C D) F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #72 — `src/category/IdentityEquivalence.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 216, 232 | верно | упоминание файла; проверено существование |
+| `id_equiv` (61) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 158, 232 | верно | упоминание имени (Definition); проверено существование |
+| `id_equiv_unit_components` (77) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 232 | верно | Формулировка сверена с файлом (category/IdentityEquivalence.v:77): Lemma id_equiv_unit_components : forall (C : Category) (a : cat_obj C), cat_mor_eq C a a (nt_comp (ce_unit (id_equiv C)) a) (cat_id C a). По компилятору: замкнуто (Closed under the global context). |
+| `id_equiv_ess_surjective` (85) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 232 | верно | Формулировка сверена с файлом (category/IdentityEquivalence.v:85): Lemma id_equiv_ess_surjective : forall (C : Category), is_ess_surjective C C (ce_F (id_equiv C)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #73 — `src/category/NaturalIsomorphism.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 186 | верно | упоминание файла; проверено существование |
+| `NaturalIso` (33) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 186 | верно | упоминание имени (Definition); проверено существование |
+| `nat_iso_id` (40) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 186 | верно | Формулировка сверена с файлом (category/NaturalIsomorphism.v:40): Lemma nat_iso_id : forall (C D : Category) (F : Functor C D), NaturalIso C D F F (id_nat_trans C D F). По компилятору: замкнуто (Closed under the global context). |
+| `nat_iso_sym` (47) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 186 | верно | Формулировка сверена с файлом (category/NaturalIsomorphism.v:47): Lemma nat_iso_sym : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), NaturalIso C D F G eta -> exists delta, NaturalIso C D G F delta. По компилятору: замкнуто (Closed under the global context). |
+| `nat_iso_trans` (55) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 186 | верно | Формулировка сверена с файлом (category/NaturalIsomorphism.v:55): Lemma nat_iso_trans : forall (C D : Category) (F G H : Functor C D) (eta : NatTrans C D F G) (theta : NatTrans C D G H), NaturalIso C D F G eta -> NaturalIso C D G H theta -> NaturalIso C D F H (vert_comp_nat_trans C D F G H eta theta). По компилятору: замкнуто (Closed under the global context). |
+| `nat_iso_components` (67) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 186 | верно | Формулировка сверена с файлом (category/NaturalIsomorphism.v:67): Lemma nat_iso_components : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), NaturalIso C D F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context). |
+| `natural_inverse_is_natural` (101) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 69 | верно | Формулировка сверена с файлом (category/NaturalIsomorphism.v:101): Lemma natural_inverse_is_natural : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G) (inv : forall a, cat_mor D (fobj G a) (fobj F a)), (forall a, cat_mor_eq D (fobj G a) (fobj G a) (cat_comp D (fobj G a) (fobj F a) (fobj G a) (nt_comp eta a) (inv a)) (cat_id D (fobj G a))) -> (forall a, cat_mor_eq D (fobj F a) (fobj F a) (cat_comp D (fobj F a) (fobj G a) (fobj F a) (inv a) (nt_comp eta a)) (cat_id По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #74 — `src/category/RightAdjointPreservesLimits.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 191, 204 | верно | упоминание файла; проверено существование |
+| `unit_natural` (38) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 70, 166, 204 | верно | упоминание имени (Definition); проверено существование |
+| `id_adjunction_unit_natural` (48) | Lemma | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 72, 204 | верно | Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:48): Lemma id_adjunction_unit_natural : forall (C : Category), unit_natural (id_adjunction C). По компилятору: замкнуто (Closed under the global context). |
+| `right_adjoint_transpose_roundtrip` (63) | Lemma | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 64, 204 | верно | Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:63): Lemma right_adjoint_transpose_roundtrip : forall (C D : Category) (A : Adjunction C D), unit_natural A -> triangle_right A -> forall c d (h : cat_mor C c (fobj (adj_right A) d)), cat_mor_eq C c (fobj (adj_right A) d) (cat_comp C c (fobj (adj_right A) (fobj (adj_left A) c)) (fobj (adj_right A) d) (fmor (adj_right A) (cat_comp D (fobj (adj_left A) c) (fobj (adj_left A) (fobj (adj_right A) d)) d (adj_counit A d) (fmor ( По компилятору: замкнуто (Closed under the global context). |
+| `right_adjoint_preserves_terminal` (128) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 58, 204 | верно | Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:128): Theorem right_adjoint_preserves_terminal : forall (C D : Category) (A : Adjunction C D), unit_natural A -> triangle_right A -> forall t, is_terminal D t -> is_terminal C (fobj (adj_right A) t). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #75 — `src/category/SetoidCategory.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.1 Категории как метасистемы, стр. 182 | верно | упоминание файла; проверено существование |
+| `Setoid` (31) | Record | Closed under the global context | XIV.1 Категории как метасистемы, стр. 182 | верно | упоминание имени (Record); проверено существование |
+| `SetoidMor` (44) | Record | Closed under the global context | XIV.1 Категории как метасистемы, стр. 182 | верно | упоминание имени (Record); проверено существование |
+| `SetoidCat` (68) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 23, 79, 121, 130, 134, 169, 170, 182 | верно | упоминание имени (Definition); проверено существование |
+| `SetoidCat` (68) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 197 | верно | упоминание имени (Definition); проверено существование |
+| `SetoidCat_mor_eq_iff` (96) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 182 | верно | Формулировка сверена с файлом (category/SetoidCategory.v:96): Lemma SetoidCat_mor_eq_iff : forall (A B : Setoid) (f g : SetoidMor A B), cat_mor_eq SetoidCat A B f g <-> (forall x, st_eq (sm_map f x) (sm_map g x)). По компилятору: замкнуто (Closed under the global context). |
+| `SetoidCat_comp_map` (103) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 182 | верно | Формулировка сверена с файлом (category/SetoidCategory.v:103): Lemma SetoidCat_comp_map : forall (A B C : Setoid) (g : SetoidMor B C) (f : SetoidMor A B) (x : st_carrier A), sm_map (cat_comp SetoidCat A B C g f) x = sm_map g (sm_map f x). По компилятору: замкнуто (Closed under the global context). |
+| `SetoidCat_id_map` (111) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 182 | верно | Формулировка сверена с файлом (category/SetoidCategory.v:111): Lemma SetoidCat_id_map : forall (A : Setoid) (x : st_carrier A), sm_map (cat_id SetoidCat A) x = x. По компилятору: замкнуто (Closed under the global context). |
+| `discrete_setoid` (119) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+
+---
+
+## #76 — `src/category/SetoidClassifier.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `SetoidClassifier` | модуль |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 169 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 184 | верно | упоминание файла; проверено существование |
+| `omega_setoid` (36) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 184 | верно | упоминание имени (Definition); проверено существование |
+| `setoid_true` (43) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 184 | верно | упоминание имени (Definition); проверено существование |
+| `char` (52) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 105, 137, 148, 184 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `char_self` (58) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 184 | верно | Формулировка сверена с файлом (category/SetoidClassifier.v:58): Lemma char_self : forall (A : Setoid) (chi : SetoidMor A omega_setoid), cat_mor_eq SetoidCat A omega_setoid (char A (fun a => sm_map chi a) (fun a a' H => sm_resp chi H)) chi. По компилятору: замкнуто (Closed under the global context). |
+| `sub_setoid` (69) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 184 | верно | упоминание имени (Definition); проверено существование |
+| `subobject_commute` (81) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 107, 184 | верно | Формулировка сверена с файлом (category/SetoidClassifier.v:81): Lemma subobject_commute : forall (A : Setoid) (P : st_carrier A -> Prop) (HP : forall a a', st_eq a a' -> (P a <-> P a')) (s : st_carrier (sub_setoid A P)), sm_map (char A P HP) (sm_map (sub_incl A P) s) <-> True. По компилятору: замкнуто (Closed under the global context). |
+| `subobject_univ` (101) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 107 | верно | Формулировка сверена с файлом (category/SetoidClassifier.v:101): Lemma subobject_univ : forall (Z A : Setoid) (P : st_carrier A -> Prop) (z : SetoidMor Z A) (Hz : forall x, P (sm_map z x)), cat_mor_eq SetoidCat Z A (cat_comp SetoidCat Z (sub_setoid A P) A (sub_incl A P) (subobject_mediator Z A P z Hz)) z. По компилятору: замкнуто (Closed under the global context). |
+| `subobject_unique` (112) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 107 | верно | Формулировка сверена с файлом (category/SetoidClassifier.v:112): Lemma subobject_unique : forall (Z A : Setoid) (P : st_carrier A -> Prop) (z : SetoidMor Z A) (Hz : forall x, P (sm_map z x)) (m : SetoidMor Z (sub_setoid A P)), cat_mor_eq SetoidCat Z A (cat_comp SetoidCat Z (sub_setoid A P) A (sub_incl A P) m) z -> cat_mor_eq SetoidCat Z (sub_setoid A P) m (subobject_mediator Z A P z Hz). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #77 — `src/category/SetoidCoproducts.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `SetoidCoproducts` | модуль |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 168 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 182 | верно | упоминание файла; проверено существование |
+| `empty_setoid` (32) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `setoid_initial` (36) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 87, 182 | верно | Формулировка сверена с файлом (category/SetoidCoproducts.v:36): Lemma setoid_initial : is_initial SetoidCat empty_setoid. По компилятору: замкнуто (Closed under the global context). |
+| `sum_setoid` (56) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `inl_mor` (65) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `inr_mor` (68) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `sum_copair` (72) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `coprod_beta1` (85) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 88, 182 | верно | Формулировка сверена с файлом (category/SetoidCoproducts.v:85): Lemma coprod_beta1 : forall (C A B : Setoid) (f : SetoidMor A C) (g : SetoidMor B C), cat_mor_eq SetoidCat A C (cat_comp SetoidCat A (sum_setoid A B) C (sum_copair C A B f g) (inl_mor A B)) f. По компилятору: замкнуто (Closed under the global context). |
+| `coprod_unique` (105) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 89 | верно | Формулировка сверена с файлом (category/SetoidCoproducts.v:105): Lemma coprod_unique : forall (C A B : Setoid) (f : SetoidMor A C) (g : SetoidMor B C) (m : SetoidMor (sum_setoid A B) C), cat_mor_eq SetoidCat A C (cat_comp SetoidCat A (sum_setoid A B) C m (inl_mor A B)) f -> cat_mor_eq SetoidCat B C (cat_comp SetoidCat B (sum_setoid A B) C m (inr_mor A B)) g -> cat_mor_eq SetoidCat (sum_setoid A B) C m (sum_copair C A B f g). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #78 — `src/category/SetoidEqualizers.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `SetoidEqualizers` | модуль |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 168 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 181 | верно | упоминание файла; проверено существование |
+| `eq_setoid` (30) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 181 | верно | упоминание имени (Definition); проверено существование |
+| `eq_incl` (39) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 181 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `eq_mediator` (45) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 181 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `eq_equalizes` (56) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 81, 181 | верно | Формулировка сверена с файлом (category/SetoidEqualizers.v:56): Lemma eq_equalizes : forall (A B : Setoid) (f g : SetoidMor A B), cat_mor_eq SetoidCat (eq_setoid A B f g) B (cat_comp SetoidCat (eq_setoid A B f g) A B f (eq_incl A B f g)) (cat_comp SetoidCat (eq_setoid A B f g) A B g (eq_incl A B f g)). По компилятору: замкнуто (Closed under the global context). |
+| `eq_univ` (65) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 82, 181 | верно | Формулировка сверена с файлом (category/SetoidEqualizers.v:65): Lemma eq_univ : forall (C A B : Setoid) (f g : SetoidMor A B) (m : SetoidMor C A) (H : cat_mor_eq SetoidCat C B (cat_comp SetoidCat C A B f m) (cat_comp SetoidCat C A B g m)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (eq_setoid A B f g) A (eq_incl A B f g) (eq_mediator C A B f g m H)) m. По компилятору: замкнуто (Closed under the global context). |
+| `eq_unique` (77) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 82, 181 | верно | Формулировка сверена с файлом (category/SetoidEqualizers.v:77): Lemma eq_unique : forall (C A B : Setoid) (f g : SetoidMor A B) (m : SetoidMor C A) (H : cat_mor_eq SetoidCat C B (cat_comp SetoidCat C A B f m) (cat_comp SetoidCat C A B g m)) (n : SetoidMor C (eq_setoid A B f g)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (eq_setoid A B f g) A (eq_incl A B f g) n) m -> cat_mor_eq SetoidCat C (eq_setoid A B f g) n (eq_mediator C A B f g m H). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #79 — `src/category/SetoidExponential.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `SetoidExponential` | модуль |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 169 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 183 | верно | упоминание файла; проверено существование |
+| `exp_setoid` (31) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 183 | верно | упоминание имени (Definition); проверено существование |
+| `setoid_eval` (38) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 94, 183 | верно | упоминание имени (Definition); проверено существование |
+| `curry_app` (50) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 183 | верно | упоминание имени (Definition); проверено существование |
+| `setoid_curry` (60) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 94, 183 | верно | упоминание имени (Definition); проверено существование |
+| `exp_beta` (75) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 101, 183 | верно | Формулировка сверена с файлом (category/SetoidExponential.v:75): Lemma exp_beta : forall (C A B : Setoid) (h : SetoidMor (prod_setoid C A) B), cat_mor_eq SetoidCat (prod_setoid C A) B (cat_comp SetoidCat (prod_setoid C A) (prod_setoid (exp_setoid A B) A) B (setoid_eval A B) (setoid_pair (prod_setoid C A) (exp_setoid A B) A (cat_comp SetoidCat (prod_setoid C A) C (exp_setoid A B) (setoid_curry C A B h) (setoid_fst C A)) (setoid_snd C A))) h. По компилятору: замкнуто (Closed under the global context). |
+| `exp_unique` (89) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 101, 183 | верно | Формулировка сверена с файлом (category/SetoidExponential.v:89): Lemma exp_unique : forall (C A B : Setoid) (h : SetoidMor (prod_setoid C A) B) (k : SetoidMor C (exp_setoid A B)), cat_mor_eq SetoidCat (prod_setoid C A) B (cat_comp SetoidCat (prod_setoid C A) (prod_setoid (exp_setoid A B) A) B (setoid_eval A B) (setoid_pair (prod_setoid C A) (exp_setoid A B) A (cat_comp SetoidCat (prod_setoid C A) C (exp_setoid A B) k (setoid_fst C A)) (setoid_snd C A))) h -> cat_mor_eq SetoidCat C По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #80 — `src/category/SetoidProducts.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `SetoidProducts` | модуль |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 168 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 181 | верно | упоминание файла; проверено существование |
+| `unit_setoid` (31) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 181 | верно | упоминание имени (Definition); проверено существование |
+| `setoid_terminal` (35) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 79, 181 | верно | Формулировка сверена с файлом (category/SetoidProducts.v:35): Lemma setoid_terminal : is_terminal SetoidCat unit_setoid. По компилятору: замкнуто (Closed under the global context). |
+| `prod_setoid` (46) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 181 | верно | упоминание имени (Definition); проверено существование |
+| `setoid_fst` (54) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 181 | верно | упоминание имени (Definition); проверено существование |
+| `setoid_prod_beta1` (70) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 80, 181 | верно | Формулировка сверена с файлом (category/SetoidProducts.v:70): Lemma setoid_prod_beta1 : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (prod_setoid A B) A (setoid_fst A B) (setoid_pair C A B f g)) f. По компилятору: замкнуто (Closed under the global context). |
+| `setoid_prod_unique` (90) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 81 | верно | Формулировка сверена с файлом (category/SetoidProducts.v:90): Lemma setoid_prod_unique : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B) (m : SetoidMor C (prod_setoid A B)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (prod_setoid A B) A (setoid_fst A B) m) f -> cat_mor_eq SetoidCat C B (cat_comp SetoidCat C (prod_setoid A B) B (setoid_snd A B) m) g -> cat_mor_eq SetoidCat C (prod_setoid A B) m (setoid_pair C A B f g). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #81 — `src/category/YonedaEmbedding.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 188 | верно | упоминание файла; проверено существование |
+| `yoneda_embed_mor` (38) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 188 | верно | упоминание имени (Definition); проверено существование |
+| `yoneda_faithful` (54) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 121, 188 | верно | Формулировка сверена с файлом (category/YonedaEmbedding.v:54): Lemma yoneda_faithful : forall (C : Category) (x y : cat_obj C) (h h' : cat_mor C y x), (forall (a : cat_obj C) (g : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_embed_mor C x y h) a) g) (sm_map (nt_comp (yoneda_embed_mor C x y h') a) g)) -> cat_mor_eq C y x h h'. По компилятору: замкнуто (Closed under the global context). |
+| `yoneda_full` (77) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 122, 188 | верно | Формулировка сверена с файлом (category/YonedaEmbedding.v:77): Lemma yoneda_full : forall (C : Category) (x y : cat_obj C) (alpha : NatTrans C SetoidCat (representable C x) (representable C y)), exists h : cat_mor C y x, forall (a : cat_obj C) (g : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_embed_mor C x y h) a) g) (sm_map (nt_comp alpha a) g). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #82 — `src/category/YonedaLemma.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 187 | верно | упоминание файла; проверено существование |
+| `hom_setoid` (38) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 187 | верно | упоминание имени (Definition); проверено существование |
+| `representable` (44) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 187 | верно | упоминание имени (Definition); проверено существование |
+| `yoneda_to` (68) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 98, 187 | верно | упоминание имени (Definition); проверено существование |
+| `yoneda_from` (73) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 99, 187 | верно | упоминание имени (Definition); проверено существование |
+| `yoneda_to_from` (90) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 100, 187 | верно | Формулировка сверена с файлом (category/YonedaLemma.v:90): Lemma yoneda_to_from : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (u : st_carrier (fobj F x)), st_eq (yoneda_to C x F (yoneda_from C x F u)) u. По компилятору: замкнуто (Closed under the global context). |
+| `yoneda_from_to` (100) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 100, 187 | верно | Формулировка сверена с файлом (category/YonedaLemma.v:100): Lemma yoneda_from_to : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (alpha : NatTrans C SetoidCat (representable C x) F) (a : cat_obj C) (k : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_from C x F (yoneda_to C x F alpha)) a) k) (sm_map (nt_comp alpha a) k). По компилятору: замкнуто (Closed under the global context). |
+| `yoneda_unique` (115) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 100, 187 | верно | Формулировка сверена с файлом (category/YonedaLemma.v:115): Lemma yoneda_unique : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (alpha beta : NatTrans C SetoidCat (representable C x) F), st_eq (yoneda_to C x F alpha) (yoneda_to C x F beta) -> forall (a : cat_obj C) (k : cat_mor C x a), st_eq (sm_map (nt_comp alpha a) k) (sm_map (nt_comp beta a) k). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #83 — `src/CauchyProcessBridge.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -1984,6 +2216,38 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `topo_continuous_implies_punctured` (742) | Lemma | Closed under the global context | V.4 Производная, стр. 430 | верно | Новая лемма шага 11: Topology.continuous_at f x -> continuous_at f x. Closed under the global context. |
 | `derivative_does_not_give_topo_continuity` (787) | Theorem | Closed under the global context | V.4 Производная, стр. 433 | верно | Новая теорема шага 11: exists f x L, has_derivative f x L /\ ~ Topology.continuous_at f x; свидетель — rep_fn (различает записи одного числа), точка 2#2, производная 0. Closed under the global context. |
 | `deriv_implies_topo_continuous` (797) | Theorem | Closed under the global context | V.4 Производная, стр. 432 | верно | Новая теорема шага 11: (forall u v, u == v -> f u == f v) -> has_derivative f x L -> Topology.continuous_at f x. Closed under the global context. |
+
+---
+
+## #131 — `src/ERR_Categorical.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.3 Категория систем Sys(L), стр. 147, 148 | верно | упоминание файла; проверено существование |
+| `P3_eq_implies_iso` (50) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 84, 148 | верно | Формулировка сверена с файлом (ERR_Categorical.v:50): Lemma P3_eq_implies_iso : forall (L : Level) (S1 S2 : System L), S1 = S2 -> exists f, is_iso (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context). |
+| `iso_implies_predicate_equiv` (59) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 89, 148 | верно | Формулировка сверена с файлом (ERR_Categorical.v:59): Theorem iso_implies_predicate_equiv : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e <-> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e). По компилятору: замкнуто (Closed under the global context). |
+| `P3_strictly_stronger_than_iso` (75) | Theorem | Closed under the global context | XIV.1 Категории как метасистемы, стр. 46 | верно | Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\ S1 <> S2. По компилятору: замкнуто (Closed under the global context). |
+| `P3_strictly_stronger_than_iso` (75) | Theorem | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 178 | верно | Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\ S1 <> S2. По компилятору: замкнуто (Closed under the global context). |
+| `P3_strictly_stronger_than_iso` (75) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 14, 85, 135, 148 | верно | Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\ S1 <> S2. По компилятору: замкнуто (Closed under the global context). |
+| `P3_strictly_stronger_than_iso` (75) | Theorem | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 106, 163 | верно | Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\ S1 <> S2. По компилятору: замкнуто (Closed under the global context). |
+| `ElementsFunctor` (100) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 110, 134, 147 | верно | упоминание имени (Definition); проверено существование |
+| `ElementsFunctor_obj` (116) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 147 | верно | Формулировка сверена с файлом (ERR_Categorical.v:116): Lemma ElementsFunctor_obj : forall (L : Level) (S : System L), fobj (ElementsFunctor L) S = ElemOf L S. По компилятору: замкнуто (Closed under the global context). |
+| `ElementsFunctor_faithful` (133) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 70, 147 | верно | Формулировка сверена с файлом (ERR_Categorical.v:133): Theorem ElementsFunctor_faithful : forall (L : Level) (S1 S2 : System L) (f g : SystemMorphism L S1 S2), (forall e, sm_map L S1 S2 f e = sm_map L S1 S2 g e) -> morphism_eq L f g. По компилятору: замкнуто (Closed under the global context). |
+| `ElementsFunctor_preserves_iso` (143) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 71, 147 | верно | Формулировка сверена с файлом (ERR_Categorical.v:143): Theorem ElementsFunctor_preserves_iso : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> is_iso TypeCat (ElemOf L S1) (ElemOf L S2) (sm_map L S1 S2 f). По компилятору: замкнуто (Closed under the global context). |
+| `iso_not_implies_P3` (158) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 85, 148 | верно | Утверждение дословно совпадает с P3_strictly_stronger_than_iso; доказательство — ссылка на него. Страница называет оба имени одной строкой. Формулировка сверена с файлом (ERR_Categorical.v:158): Theorem iso_not_implies_P3 : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\ S1 <> S2. По компилятору: замкнуто (Closed under the global context). |
+| `P3_separation_categorical` (166) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 87, 148 | верно | Формулировка сверена с файлом (ERR_Categorical.v:166): Theorem P3_separation_categorical : ~ (forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> S1 = S2). По компилятору: замкнуто (Closed under the global context). |
+| `well_formed_iso_invariant` (288) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 148 | верно | Формулировка сверена с файлом (ERR_Categorical.v:288): Theorem well_formed_iso_invariant : forall (L : Level) (P : System L -> Prop) (Hpres : forall (S1 S2 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S1), is_iso_pair L f g -> P S1 -> P S2), forall (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> P S1 -> P S2. По компилятору: замкнуто (Closed under the global context). |
+| `position_bound_not_iso_invariant` (316) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 91, 148 | верно | Формулировка сверена с файлом (ERR_Categorical.v:316): Theorem position_bound_not_iso_invariant : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\ sys_pos_bound L3 S1 <> sys_pos_bound L3 S2. По компилятору: замкнуто (Closed under the global context). |
+| `iso_gives_element_bijection` (343) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 76, 147 | верно | Формулировка сверена с файлом (ERR_Categorical.v:343): Theorem iso_gives_element_bijection : forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> exists (h : ElemOf L S1 -> ElemOf L S2), is_iso TypeCat (ElemOf L S1) (ElemOf L S2) h. По компилятору: замкнуто (Closed under the global context). |
+| `err_decomposition` (358) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 148 | верно | Первая часть утверждения (у каждого элемента есть образ) верна по определению отображения; содержательна вторая — сохранение критерия. Страница приводит имя в перечне сноски, отдельного тезиса на нём не строит. Формулировка сверена с файлом (ERR_Categorical.v:358): Theorem err_decomposition : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), (forall e : ElemOf L S1, exists e' : ElemOf L S2, sm_map L S1 S2 f e = e') /\ (forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e -> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #134 — `src/Evaluator.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 89 | верно | упоминание файла; проверено существование |
 
 ---
 
@@ -2472,6 +2736,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `Distinction` (71) | Record | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 121, 181, 187, 197, 200, 1006 | верно | Record Distinction := mkDistinction { positive : Prop; negative : Prop; exclusive : ~ (positive /\ negative); exhaustive : positive \/ negative } (Distinction.v:71); Inductive Side := Marked \| Unmarked (Binarity.v:11). Стороны в обоих случаях даны объявлением — глава говорит это прямо. |
 | `Distinction` (71) | Record | Closed under the global context | III.1 Целые числа координатная разметка, стр. 163 | верно | исправлено 14.11 (Часть III, шаг 1, слово автора): номер части и главы. Запись Distinction введена в Главе I.2 (Record, foundation/Distinction.v:71). |
 | `Distinction` (71) | Record | Closed under the global context | V.1 Метрика на процессах, стр. 299 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 5 (файл в главе не назван; объявлений 5) |
+| `Distinction` (71) | Record | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 112, 181, 182 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 5 (по Locate в окружении файлов главы) |
 | `distinction_of` (79) | Definition | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.1 Первоначало A = ∃, стр. 1170, 1187 | верно | `distinction_of P := mkDistinction P (~P) … (classic P)` (Distinction.v:75, `Defined`); `negative (distinction_of P) = ~P` по определению. Print Assumptions: `Distinction.classic`. Цена в этом месте страницей не названа; аксиома названа на стр. 1204–1206. |
 | `distinction_of` (79) | Definition | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.2 Акт различия запись Distinction, стр. 376, 606, 1194, 1197, 1220, 1222, 1232, 1246 | верно | `Definition distinction_of (P : Prop) : Distinction` (Distinction.v:75): стороны `P` и `~P`. Print Assumptions — Distinction.classic. |
 | `distinction_of` (79) | Definition | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.2 Акт различия запись Distinction, стр. 376, 606, 1194, 1197, 1220, 1222, 1232, 1246 | верно | исправлено 13.11 (Часть I, шаг 3, слово автора): подпись блока — «Схема определения distinction_of в Rocq» (было «Формальное определение»). Блок с подчёркиваниями — заготовка: компилятор как определение его не принимает, и страница ниже сама называет подчёркивания обязательствами доказательства. |
@@ -2645,6 +2910,24 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #244 — `src/foundation/ERRCategory.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 44, 106, 181 | верно | упоминание файла; проверено существование |
+| `ERRObject` (22) | Record | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 23, 181 | верно | упоминание имени (Record); проверено существование |
+| `err_primary` (30) | Definition | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 24, 145 | верно | упоминание имени (Definition); проверено существование |
+| `err_ternary` (33) | Definition | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 25 | верно | упоминание имени (Definition); проверено существование |
+| `err_reflexive` (36) | Definition | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 25 | верно | упоминание имени (Definition); проверено существование |
+| `ERRBMorphism` (113) | Record | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 32, 181 | верно | упоминание имени (Record); проверено существование |
+| `err_bid` (126) | Definition | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 181 | верно | упоминание имени (Definition); проверено существование |
+| `err_bcompose` (138) | Definition | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 181 | верно | упоминание имени (Definition); проверено существование |
+| `err_bcompose_assoc` (165) | Lemma | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 181 | верно | Формулировка сверена с файлом (foundation/ERRCategory.v:165): Lemma err_bcompose_assoc : forall A (f g h : ERRBMorphism A) i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i. По компилятору: замкнуто (Closed under the global context). |
+| `err_bid_left` (170) | Lemma | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 181 | верно | Формулировка сверена с файлом (foundation/ERRCategory.v:170): Lemma err_bid_left : forall A (f : ERRBMorphism A) i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i. По компилятору: замкнуто (Closed under the global context). |
+| `err_category_synthesis` (204) | Theorem | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 28, 181 | расходится формулировка | Место 7.1. 05.12.2026, первая вычитка. Место П9 таблицы. err_category_synthesis: тождество действует тождественно, композиция ограниченных эндоморфизмов ассоциативна, левая и правая единицы, размеры трёх объектов (2, 3, 1). Все утверждения — об отображениях одного объекта в себя; «законы категории» проверены как законы моноида эндоморфизмов. По компилятору замкнуто. |
+
+---
+
 ## #— — `src/foundation/ERRDynamicsLyapunov.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -2679,11 +2962,36 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #247 — `src/foundation/ERRGaugeFunctorSynthesis.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 209 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 182 | верно | упоминание файла; проверено существование |
+| `distinction_is_category` (70) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 209 | верно | Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:70): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context). |
+| `distinction_is_category` (70) | Theorem | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 182 | верно | Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:70): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context). |
+| `gauge_is_automorphism` (82) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 209 | верно | Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:82): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context). |
+| `gauge_is_automorphism` (82) | Theorem | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 182 | верно | Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:82): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context). |
+| `generators_match_sm` (99) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 209 | верно | Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:99): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\ aut_generator_count 2 = 3%nat /\ u1_aut_generators = 1%nat /\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context). |
+| `generators_match_sm` (99) | Theorem | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 182 | верно | Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:99): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\ aut_generator_count 2 = 3%nat /\ u1_aut_generators = 1%nat /\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context). |
+| `err_gauge_synthesis` (115) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 209 | верно | Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:115): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\ (forall A i, ebm_map A (err_bid A) i = i) /\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\ (forall n, aut_generator_count n = gauge_generators n) /\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context). |
+| `err_gauge_synthesis` (115) | Theorem | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 182 | верно | Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:115): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\ (forall A i, ebm_map A (err_bid A) i = i) /\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\ (forall n, aut_generator_count n = gauge_generators n) /\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #— — `src/foundation/ERRGrandTour.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | I.4 ERR онтология системы, стр. 2235 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1999 — `src/foundation/ERRLink.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `Result` (164) | Inductive | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 82 | верно | упоминание имени (Inductive); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2) |
 
 ---
 
@@ -2921,6 +3229,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #2027 — `src/foundation/KnowledgeEgoZone.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `Category` (217) | Inductive | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 131, 185 | верно | упоминание имени (Inductive); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2) |
+
+---
+
 ## #298 — `src/foundation/L5_as_Theorem.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -3085,6 +3401,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #315 — `src/foundation/LevelStructure.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 225 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #316 — `src/foundation/LiouvilleBeyondAlgebraic.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -3154,6 +3478,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #331 — `src/foundation/NestedDistinction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `NestedDistinction` (60) | Record | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 182 | верно | упоминание имени (Record); проверено существование |
+
+---
+
 ## #1847 — `src/foundation/NormFormTowerBridge.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -3179,6 +3511,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | II.3 Иерархический путь число как уровень, стр. 1194 | верно | упоминание файла; проверено существование |
 | _файл целиком_ |  |  | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 173 | верно | `Ord` (:20), `nat_to_ord` (:26), `omega` (:30), `omega_tower` (:57), `epsilon_0` (:61) — определения; ответ компилятора — Closed under the global context. Все 24 леммы файла — Closed. |
+| _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 225 | верно | упоминание файла; проверено существование |
 | `Ord` (20) | Inductive | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 49, 50, 63, 66, 125, 139, 173, 175 | верно | `Inductive Ord : Set := OZero \| OSucc : Ord -> Ord \| OLim : (nat -> Ord) -> Ord` (Ordinal.v:20). Closed under the global context. |
 | `Ord` (20) | Inductive | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 128 | верно | Ordinal.v:20: Inductive Ord := OZero \| OSucc \| OLim (nat -> Ord). |
 | `omega` (30) | Definition | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 173 | верно | `omega := OLim nat_to_ord` (Ordinal.v:30); инъективность `nat_to_ord` — `nat_to_ord_injective` (:153). Оба — Closed under the global context. |
@@ -4663,6 +4996,31 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #592 — `src/LevelAdjunction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 29, 214, 227, 228, 229, 230, 231 | верно | упоминание файла; проверено существование |
+| `LevelAdjunction` | модуль |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 128 | верно | имя модуля; файл существует |
+| `adj_forward` (40) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 111, 229 | верно | упоминание имени (Definition); проверено существование |
+| `adj_backward` (51) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 111, 229 | верно | упоминание имени (Definition); проверено существование |
+| `level_adjunction` (85) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 112, 229 | верно | Формулировка сверена с файлом (LevelAdjunction.v:85): Theorem level_adjunction : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T), (forall (f : SystemMorphism (LS L) (embed_obj L S) T), morphism_eq (LS L) (adj_backward L S T Hf (adj_forward L S T Hf f)) f) /\ (forall (g : SystemMorphism L S (forget_obj L T Hf)), morphism_eq L (adj_forward L S T Hf (adj_backward L S T Hf g)) g). По компилятору: замкнуто (Closed under the global context). |
+| `adj_natural_S` (101) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 112, 229 | верно | Формулировка сверена с файлом (LevelAdjunction.v:101): Lemma adj_natural_S : forall (L : Level) (S1 S2 : System L) (T : System (LS L)) (Hf : is_forgettable L T) (h : SystemMorphism L S1 S2) (f : SystemMorphism (LS L) (embed_obj L S2) T) (e : ElemOf L S1), sm_map L S1 (forget_obj L T Hf) (adj_forward L S1 T Hf (compose_morphism (LS L) (embed_mor L S1 S2 h) f)) e = sm_map L S1 (forget_obj L T Hf) (compose_morphism L h (adj_forward L S2 T Hf f)) e. По компилятору: замкнуто (Closed under the global context). |
+| `adj_natural_T` (117) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 113 | верно | Формулировка сверена с файлом (LevelAdjunction.v:117): Lemma adj_natural_T : forall (L : Level) (S : System L) (T1 T2 : System (LS L)) (Hf1 : is_forgettable L T1) (Hf2 : is_forgettable L T2) (k : SystemMorphism (LS L) T1 T2) (f : SystemMorphism (LS L) (embed_obj L S) T1) (e : ElemOf L S), sm_map L S (forget_obj L T2 Hf2) (adj_forward L S T2 Hf2 (compose_morphism (LS L) f k)) e = sm_map L S (forget_obj L T2 Hf2) (compose_morphism L (adj_forward L S T1 Hf1 f) (forget_mor L По компилятору: замкнуто (Closed under the global context). |
+| `adjunction_unit_component` (154) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 229 | верно | упоминание имени (Definition); проверено существование |
+| `adjunction_unit_is_iso` (181) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 118 | верно | Формулировка сверена с файлом (LevelAdjunction.v:181): Lemma adjunction_unit_is_iso : forall (L : Level) (S : System L), is_isomorphism L (adjunction_unit_component L S). По компилятору: замкнуто (Closed under the global context). |
+| `adjunction_counit_component` (198) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 229 | верно | упоминание имени (Definition); проверено существование |
+| `adjunction_counit_is_iso_for_forgettable` (225) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 121 | верно | Формулировка сверена с файлом (LevelAdjunction.v:225): Lemma adjunction_counit_is_iso_for_forgettable : forall (L : Level) (T : System (LS L)) (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf). По компилятору: замкнуто (Closed under the global context). |
+| `triangle_identity_1` (246) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 122, 229 | верно | Формулировка сверена с файлом (LevelAdjunction.v:246): Lemma triangle_identity_1 : forall (L : Level) (S : System L) (e : ElemOf (LS L) (embed_obj L S)), sm_map (LS L) _ _ (compose_morphism (LS L) (embed_mor L S (forget_obj L (embed_obj L S) (embed_is_forgettable L S)) (adjunction_unit_component L S)) (adjunction_counit_component L (embed_obj L S) (embed_is_forgettable L S))) e = e. По компилятору: замкнуто (Closed under the global context). |
+| `triangle_identity_2` (261) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 122 | верно | Формулировка сверена с файлом (LevelAdjunction.v:261): Lemma triangle_identity_2 : forall (L : Level) (T : System (LS L)) (Hf : is_forgettable L T) (e : ElemOf L (forget_obj L T Hf)), sm_map L _ _ (compose_morphism L (adjunction_unit_component L (forget_obj L T Hf)) (forget_mor L (embed_obj L (forget_obj L T Hf)) T (embed_is_forgettable L (forget_obj L T Hf)) Hf (adjunction_counit_component L T Hf))) e = e. По компилятору: замкнуто (Closed under the global context). |
+| `embed_reflects_iso` (277) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 229 | верно | Формулировка сверена с файлом (LevelAdjunction.v:277): Lemma embed_reflects_iso : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_isomorphism (LS L) (embed_mor L S1 S2 f) -> is_isomorphism L f. По компилятору: замкнуто (Closed under the global context). |
+| `forget_embed_adjunction_tight` (318) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 126, 229 | расходится формулировка | Место 4.2. 05.12.2026, первая вычитка. Место П2 таблицы. Страница говорит: верность доказана явно, полнота «следует из изоморфности единицы». Названное утверждение forget_embed_adjunction_tight говорит: единица есть изоморфизм в SystemCat L. Утверждения о полноте embed в формализации нет. Черновая проверка вне хранилища доказала is_full (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L) в три строки, без допущений. Шаг 1 плана: внести утверждение в формализацию. |
+| `adj_preserves_iso` (405) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 229 | верно | Формулировка сверена с файлом (LevelAdjunction.v:405): Lemma adj_preserves_iso : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T) (f : SystemMorphism (LS L) (embed_obj L S) T), is_isomorphism (LS L) f -> is_isomorphism L (adj_forward L S T Hf f). По компилятору: замкнуто (Closed under the global context). |
+| `adj_reflects_iso` (426) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 229 | верно | Формулировка сверена с файлом (LevelAdjunction.v:426): Lemma adj_reflects_iso : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T) (f : SystemMorphism (LS L) (embed_obj L S) T), is_isomorphism L (adj_forward L S T Hf f) -> is_isomorphism (LS L) f. По компилятору: замкнуто (Closed under the global context). |
+| `adj_naturality_square` (477) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 113 | верно | Формулировка сверена с файлом (LevelAdjunction.v:477): Lemma adj_naturality_square : forall (L : Level) (S1 S2 : System L) (T1 T2 : System (LS L)) (Hf1 : is_forgettable L T1) (Hf2 : is_forgettable L T2) (h : SystemMorphism L S1 S2) (k : SystemMorphism (LS L) T1 T2) (f : SystemMorphism (LS L) (embed_obj L S2) T1) (e : ElemOf L S1), sm_map L S1 (forget_obj L T2 Hf2) (adj_forward L S1 T2 Hf2 (compose_morphism (LS L) (embed_mor L S1 S2 h) (compose_morphism (LS L) f k))) e =  По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #— — `src/LevelForgetFunctor.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4671,6 +5029,35 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `EmbedToForgettable` (97) | Definition | Closed under the global context | I.1 Первоначало A = ∃, стр. 1264 | верно | исправлено 13.11 (Часть I, шаг 4, слово автора): было `embed` — под этим именем в формализации другие объекты. EmbedToForgettable (L : Level) : Functor (SystemCat L) (ForgettableCat L). Closed under the global context. |
 | `LevelAdj` (124) | Definition | Closed under the global context | I.1 Первоначало A = ∃, стр. 1264 | верно | исправлено 13.11 (Часть I, шаг 4, слово автора): LevelAdj (L : Level) : Adjunction (SystemCat L) (ForgettableCat L) — вложение слева, забывание справа; оба тождества треугольника — level_adj_is_adjunction. Closed under the global context. |
 | `level_adj_is_adjunction` (132) | Theorem | Closed under the global context | I.1 Первоначало A = ∃, стр. 1264 | верно | level_adj_is_adjunction : forall L, is_adjunction (LevelAdj L). Closed under the global context. Естественность единицы и коединицы: level_adj_unit_natural, level_adj_counit_natural; взаимно обратные отображения морфизмов: embed_forget_hom_bijection. Сужение на забываемые системы вынуждено: no_functor_to_base, forgettable_subcategory_is_proper. |
+
+---
+
+## #593 — `src/LevelFunctors.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 29, 213, 226, 231 | верно | упоминание файла; проверено существование |
+| `embed_obj` (34) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 226 | верно | упоминание имени (Definition); проверено существование |
+| `embed_obj_elem_eq` (49) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 55, 226 | верно | Формулировка сверена с файлом (LevelFunctors.v:49): Lemma embed_obj_elem_eq : forall (L : Level) (S : System L), ElemOf (LS L) (embed_obj L S) = ElemOf L S. По компилятору: замкнуто (Closed under the global context). |
+| `embed_mor` (57) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 226 | верно | упоминание имени (Definition); проверено существование |
+| `embed_faithful` (95) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 59, 124, 226 | верно | Формулировка сверена с файлом (LevelFunctors.v:95): Lemma embed_faithful : forall (L : Level) (S1 S2 : System L) (f g : SystemMorphism L S1 S2), morphism_eq (LS L) (embed_mor L S1 S2 f) (embed_mor L S1 S2 g) -> morphism_eq L f g. По компилятору: замкнуто (Closed under the global context). |
+| `embed_preserves_embedding` (104) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 60 | верно | Формулировка сверена с файлом (LevelFunctors.v:104): Lemma embed_preserves_embedding : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_embedding L f -> is_embedding (LS L) (embed_mor L S1 S2 f). По компилятору: замкнуто (Closed under the global context). |
+| `embed_preserves_surjection` (114) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 61 | верно | Формулировка сверена с файлом (LevelFunctors.v:114): Lemma embed_preserves_surjection : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_surjection L f -> is_surjection (LS L) (embed_mor L S1 S2 f). По компилятору: замкнуто (Closed under the global context). |
+| `EmbedFunctor` (130) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 58, 226 | верно | упоминание имени (Definition); проверено существование |
+| `embed_preserves_iso` (170) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 62, 226 | верно | Формулировка сверена с файлом (LevelFunctors.v:170): Lemma embed_preserves_iso : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_isomorphism L f -> is_isomorphism (LS L) (embed_mor L S1 S2 f). По компилятору: замкнуто (Closed under the global context). |
+| `is_forgettable` (186) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 72, 227 | верно | упоминание имени (Definition); проверено существование |
+| `forget_obj` (192) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 78 | верно | упоминание имени (Definition); проверено существование |
+| `embed_is_forgettable` (204) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 226 | верно | Формулировка сверена с файлом (LevelFunctors.v:204): Lemma embed_is_forgettable : forall (L : Level) (S : System L), is_forgettable L (embed_obj L S). По компилятору: замкнуто (Closed under the global context). |
+| `forget_embed_roundtrip` (212) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 119 | верно | Формулировка сверена с файлом (LevelFunctors.v:212): Lemma forget_embed_roundtrip : forall (L : Level) (S : System L), forget_obj L (embed_obj L S) (embed_is_forgettable L S) = S. По компилятору: замкнуто (Closed under the global context). |
+| `forget_mor` (230) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 98 | верно | упоминание имени (Definition); проверено существование |
+| `forget_faithful` (273) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 99 | верно | Формулировка сверена с файлом (LevelFunctors.v:273): Lemma forget_faithful : forall (L : Level) (S1 S2 : System (LS L)) (Hf1 : is_forgettable L S1) (Hf2 : is_forgettable L S2) (f g : SystemMorphism (LS L) S1 S2), morphism_eq L (forget_mor L S1 S2 Hf1 Hf2 f) (forget_mor L S1 S2 Hf1 Hf2 g) -> morphism_eq (LS L) f g. По компилятору: замкнуто (Closed under the global context). |
+| `forget_preserves_embedding` (285) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 100 | верно | Формулировка сверена с файлом (LevelFunctors.v:285): Lemma forget_preserves_embedding : forall (L : Level) (S1 S2 : System (LS L)) (Hf1 : is_forgettable L S1) (Hf2 : is_forgettable L S2) (f : SystemMorphism (LS L) S1 S2), is_embedding (LS L) f -> is_embedding L (forget_mor L S1 S2 Hf1 Hf2 f). По компилятору: замкнуто (Closed under the global context). |
+| `witness_L_system` (337) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 82, 188, 196 | верно | упоминание имени (Definition); проверено существование |
+| `witness_L_not_forgettable` (344) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 83 | верно | Формулировка сверена с файлом (LevelFunctors.v:344): Lemma witness_L_not_forgettable : forall (L : Level), ~ is_forgettable L (witness_L_system L). По компилятору: замкнуто (Closed under the global context). |
+| `P1_obstructs_total_forget` (353) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 207 | верно | Формулировка сверена с файлом (LevelFunctors.v:353): Theorem P1_obstructs_total_forget : forall (L : Level), exists S : System (LS L), ~ is_forgettable L S. По компилятору: замкнуто (Closed under the global context). |
+| `is_forgettable_dec` (360) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 89 | верно | Формулировка сверена с файлом (LevelFunctors.v:360): Lemma is_forgettable_dec : forall (L : Level) (S : System (LS L)), {is_forgettable L S} + {~ is_forgettable L S}. По компилятору: замкнуто (Closed under the global context). |
+| `embed_2_forgettable_to_LS` (383) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 226 | верно | Формулировка сверена с файлом (LevelFunctors.v:383): Lemma embed_2_forgettable_to_LS : forall (L : Level) (S : System L), is_forgettable (LS L) (embed_obj_2 L S). По компилятору: замкнуто (Closed under the global context). |
+| `embed_empty_is_initial` (436) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 63, 226 | верно | Формулировка сверена с файлом (LevelFunctors.v:436): Lemma embed_empty_is_initial : forall (L : Level) (w : Level) (Hw : w << L), is_initial (SystemCat (LS L)) (embed_obj L (empty_system L w Hw)). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -5263,6 +5650,31 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #699 — `src/process/ProcessAdjunction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 29, 214, 228, 228, 230 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 206 | верно | упоминание файла; проверено существование |
+| `P2_categorical` (49) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 134, 228 | верно | упоминание имени (Definition); проверено существование |
+| `P2_holds` (59) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 134 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:59): Theorem P2_holds : forall L, P2_categorical L. По компилятору: замкнуто (Closed under the global context). |
+| `P2_unit_is_iso` (65) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 135 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:65): Theorem P2_unit_is_iso : forall L (S : System L), is_isomorphism L (adjunction_unit_component L S). По компилятору: замкнуто (Closed under the global context). |
+| `P2_counit_is_iso_forgettable` (72) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 135 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:72): Theorem P2_counit_is_iso_forgettable : forall L (T : System (LS L)) (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf). По компилятору: замкнуто (Closed under the global context). |
+| `complementarity_asymmetry` (168) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 143 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:168): Theorem complementarity_asymmetry : forall L (T : System (LS L)) (Hf : is_forgettable L T), exists eps : SystemMorphism (LS L) (embed_obj L (forget_obj L T Hf)) T, forall e, sm_map (LS L) _ T eps e = e. По компилятору: замкнуто (Closed under the global context). |
+| `complementarity_not_equivalence` (182) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 141 | расходится формулировка | Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. |
+| `level_monad` (247) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 206 | верно | упоминание имени (Definition); проверено существование |
+| `monad_is_identity` (251) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 230 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context). |
+| `monad_is_identity` (251) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 91, 206 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context). |
+| `monad_unit_is_iso` (271) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 206 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:271): Theorem monad_unit_is_iso : forall L S, is_isomorphism L (monad_unit L S). По компилятору: замкнуто (Closed under the global context). |
+| `level_comonad` (278) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 206 | верно | упоминание имени (Definition); проверено существование |
+| `comonad_counit_is_iso` (297) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 230 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context). |
+| `comonad_counit_is_iso` (297) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 206 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context). |
+| `level_bridge` (326) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 55, 187 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:326): Theorem level_bridge : forall L (S : System L), ElemOf (LS L) (embed_obj L S) = ElemOf L S. По компилятору: замкнуто (Closed under the global context). |
+| `embed_preserves_structure` (333) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 56 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:333): Theorem embed_preserves_structure : forall L S1 S2 (f : SystemMorphism L S1 S2) (e : ElemOf L S1), sm_map (LS L) _ _ (embed_mor L S1 S2 f) e = sm_map L S1 S2 f e. По компилятору: замкнуто (Closed under the global context). |
+| `P2_grand_summary` (341) | Theorem | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 136 | верно | Формулировка сверена с файлом (process/ProcessAdjunction.v:341): Theorem P2_grand_summary : (forall L, P2_categorical L) /\ (forall L S, is_isomorphism L (adjunction_unit_component L S)) /\ (forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf)) /\ (forall L, exists T, ~ is_forgettable L T). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #701 — `src/process/ProcessAnalysis.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -5291,6 +5703,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | V.5 Интеграл, стр. 567 | верно | add_, neg_, sub_, scale_preserves_Cauchy (ProcessArithmetic.v:84–134) — Closed under the global context; classic стоит только под monotone_bounded_Cauchy и decreasing_bounded_Cauchy. ProcessIntegral.v ни одного имени из ProcessArithmetic не использует (копия файла без этого импорта компилируется). |
 | `Classical` | внешнее | не применимо (модуль стандартной библиотеки) | V.5 Интеграл, стр. 772 | верно | ProcessArithmetic.v:22: From Stdlib Require Import Classical — модуль стандартной библиотеки Stdlib.Logic.Classical. |
 | _файл целиком_ | файл |  | V.6 Основная теорема анализа, стр. 667 | верно | упоминание файла; проверено существование |
+| `ProcessArithmetic` | модуль |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 17, 179 | верно | имя модуля; файл существует |
+| `ProcessArithmetic` | модуль |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 111 | верно | имя модуля; файл существует |
 | `process_add` (31) | Definition | Closed under the global context | IV.2 RealProcess как тип, стр. 278 | верно | Блок кода (стр. 293) совпадает с ProcessArithmetic.v:31; в файле есть ещё поточечный модуль process_abs (:43), глава его не называет. |
 | `process_neg` (34) | Definition | Closed under the global context | IV.2 RealProcess как тип, стр. 287 | верно | Блок кода совпадает с ProcessArithmetic.v:34. |
 | `process_sub` (37) | Definition | Closed under the global context | IV.2 RealProcess как тип, стр. 290 | верно | Блок кода совпадает с ProcessArithmetic.v:37. |
@@ -5479,6 +5893,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #723 — `src/process/ProcessCategory.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 165, 166, 180 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1928 — `src/process/ProcessCauchyCylinderODE.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -5595,6 +6017,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `ProcessCore` | модуль |  | V.3 Непрерывность, стр. 676, 683, 691, 750, 1017 | верно | имя модуля; файл существует |
 | `ProcessCore` | модуль |  | V.4 Производная, стр. 201 | верно | имя модуля; файл существует |
 | `ProcessCore` | модуль |  | V.5 Интеграл, стр. 790 | верно | имя модуля; файл существует |
+| `ProcessCore` | модуль |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 111 | верно | имя модуля; файл существует |
 | `RealProcess` (34) | Definition | Closed under the global context | I.1 Первоначало A = ∃, стр. 1262 | верно | `Definition RealProcess := nat -> Q` (process/ProcessCore.v:34), Closed under the global context. То же определение повторено ещё в девяти файлах (`ShrinkingIntervals_ERR.v:159`, `EVT_idx.v:25` и др.); все объявления совпадают. |
 | `RealProcess` (34) | Definition | Closed under the global context | I.2 Акт различия запись Distinction, стр. 1123 | верно | `Definition RealProcess := nat -> Q` (ProcessCore.v:34). Closed. То же определение повторено ещё в девяти файлах (Archimedean_ERR.v:150, EVT_idx.v:25, HeineBorel_ERR.v:64, ShrinkingIntervals_ERR.v:159 и др.). |
 | `RealProcess` (34) | Definition | Closed under the global context | I.4 ERR онтология системы, стр. 258, 301 | верно | Definition RealProcess := nat -> Q (process/ProcessCore.v:34; то же определение ещё в девяти файлах). Теоремы P4_* записаны для R : nat -> Q напрямую; PrinciplesFromLaws.v имени RealProcess не подключает. |
@@ -6036,6 +6459,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 306 | верно | упоминание файла; проверено существование |
+| `embed` (310) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 138, 140 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2) |
+| `embed` (310) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 35, 45, 114, 123, 127, 132, 169, 177 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2) |
 
 ---
 
@@ -6226,6 +6651,20 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `freefall_velocity_sq` (26) | Definition | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 156 | верно | Definition freefall_velocity_sq M ell k := 1 - schwarzschild_factor M ell k (:26) — квадрат скорости, 2M/r, по определению. Значения при M = 5, шаге 1: на оболочках 9, 14, 19, 99 — 1, 2/3, 1/2, 1/10 (freefall_at_horizon, freefall_at_15, freefall_at_20, escape_at_100); freefall_increases — сравнение двух значений. Closed under the global context. Заметки, сомнительное место 3. |
 | `kepler_T_sq_over_r3` (52) | Definition | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 156 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): «($T^2/r^3$ как рациональное отношение)» → «(постоянная $4\pi^2/M$ с приближением $\pi\approx22/7$)». Definition kepler_T_sq_over_r3 (M : Q) : Q := 4 * (22#7) * (22#7) / M (ProcessGeodesic.v:52); kepler_constant_uses_22_7 (DiscreteGeodesicsGravity.v:422). Closed under the global context. |
 | `kepler_ratio` (54) | Lemma | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 156 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска называет приближение. Lemma kepler_ratio : kepler_T_sq_over_r3 5 == 1936 # 245 (ProcessGeodesic.v:54) — значение постоянной 4·(22/7)²/5. Closed under the global context. |
+
+---
+
+## #813 — `src/process/ProcessGGGalois.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 193, 208 | верно | упоминание файла; проверено существование |
+| `geom_coarser` (38) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 208 | верно | упоминание имени (Definition); проверено существование |
+| `gauge_more_trivial` (75) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 208 | верно | упоминание имени (Definition); проверено существование |
+| `galois_lower_trivial` (144) | Lemma | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 119, 208 | верно | Формулировка сверена с файлом (process/ProcessGGGalois.v:144): Lemma galois_lower_trivial : forall gc, forall k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> Qabs (gc_nth_link (F_obj (G_obj gc)) k - 1) <= Qabs (gc_nth_link gc k - 1). По компилятору: замкнуто (Closed under the global context). |
+| `galois_upper` (156) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 120, 208 | верно | Утверждение: у G(F(G)) все рёбра длины 1/2 — униформизация геометрии. Страница говорит «прочитывается через униформизацию» — по формуле. Формулировка сверена с файлом (process/ProcessGGGalois.v:156): Theorem galois_upper : forall G, forall e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2. По компилятору: замкнуто (Closed under the global context). |
+| `geom_gauge_galois` (179) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 121, 208 | верно | Формулировка сверена с файлом (process/ProcessGGGalois.v:179): Theorem geom_gauge_galois : (forall G, gc_nvertices (F_obj G) = geom_nvertices G) /\ (forall gc, geom_nvertices (G_obj gc) = gc_nvertices gc) /\ (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> gc_nth_link (F_obj (G_obj gc)) k == 1) /\ (forall G e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2). По компилятору: замкнуто (Closed under the global context). |
+| `galois_physical_meaning` (202) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 123, 208 | верно | Формулировка сверена с файлом (process/ProcessGGGalois.v:202): Theorem galois_physical_meaning : (forall G e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2) /\ (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> gc_nth_link (F_obj (G_obj gc)) k == 1). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -6816,6 +7255,26 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `radon_nikodym_l2_tower` (2689) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90, 307 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `linear_density_rn_is_2x` (2881) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90, 307 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `dirac0_singular_not_radon_nikodym` (2992) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90, 307 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
+
+---
+
+## #872 — `src/process/ProcessLimitColimit.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 164, 179 | верно | упоминание файла; проверено существование |
+| `process_product` (38) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 31, 179 | верно | упоминание имени (Definition); проверено существование |
+| `product_fst` (48) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 32 | верно | Формулировка сверена с файлом (process/ProcessLimitColimit.v:48): Lemma product_fst : forall R1 R2 n, process_fst (process_product R1 R2) n = R1 n. По компилятору: замкнуто (Closed under the global context). |
+| `product_cauchy` (61) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 33 | верно | Формулировка сверена с файлом (process/ProcessLimitColimit.v:61): Lemma product_cauchy : forall R1 R2, is_Cauchy R1 -> is_Cauchy R2 -> is_Cauchy (process_fst (process_product R1 R2)) /\ is_Cauchy (process_snd (process_product R1 R2)). По компилятору: замкнуто (Closed under the global context). |
+| `product_universal` (76) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 32, 179 | расходится формулировка | Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product). |
+| `equalizer_process` (108) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 35, 179 | верно | упоминание имени (Definition); проверено существование |
+| `equalizer_converges` (112) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 37, 179 | верно | Формулировка сверена с файлом (process/ProcessLimitColimit.v:112): Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0). По компилятору: замкнуто (Closed under the global context). |
+| `equalizer_zero_means_equiv` (125) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 37, 179 | верно | Формулировка сверена с файлом (process/ProcessLimitColimit.v:125): Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g. По компилятору: замкнуто (Closed under the global context). |
+| `equalizer_cauchy` (139) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 68 | верно | Формулировка сверена с файлом (process/ProcessLimitColimit.v:139): Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g). По компилятору: замкнуто (Closed under the global context). |
+| `process_coproduct` (225) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 41, 179 | верно | упоминание имени (Definition); проверено существование |
+| `coproduct_inj1` (229) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 43, 179 | верно | Утверждение о местах: R1(k) стоит на позиции 2k. Универсального свойства копроизведения процессов страница не заявляет, и в файле его нет. Формулировка сверена с файлом (process/ProcessLimitColimit.v:229): Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k. По компилятору: замкнуто (Closed under the global context). |
+| `directed_colimit` (253) | Definition | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 179 | верно | упоминание имени (Definition); проверено существование |
+| `colimit_diagonal` (267) | Lemma | Closed under the global context | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 54 | расходится формулировка | Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80. |
 
 ---
 
@@ -7873,6 +8332,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1009 — `src/process/ProcessUniversalAdjunction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 180 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1013 — `src/process/ProcessWalshCharacter.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -8280,6 +8747,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1039 — `src/Progress.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 89 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1043 — `src/projective/ProjectiveLimit.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -8509,6 +8984,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ |  |  | II.5 Структурный путь число как позиция в системе, стр. 880 | верно | Шапка Roles.v:9–12: Elements ← L1, Roles ← L4, Rules ← L5; шапка ERRProcess.v:15: «Rules → determine → Roles → distinguish → Elements». Оба места — комментарии; страница называет их заголовками файлов. |
+| `ElemOf` (48) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 186, 196 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (по Locate в окружении файлов главы) |
 | `resolve_role` (206) | Definition | Closed under the global context | II.5 Структурный путь число как позиция в системе, стр. 1088, 1089 | верно | resolve_role (Roles.v:206) = L5_resolve (role_candidates S decide positions) default — наименьшее из позиций-кандидатов и позиции по умолчанию; разрешение идёт по порядку nat. О том, что итог есть кандидат, см. записи сносок 5 и 6. |
 | `resolve_role` (206) | Definition | Closed under the global context | II.5 Структурный путь число как позиция в системе, стр. 1088, 1089 | верно | исправлено 14.11 (Часть II, шаг 6, слово автора) (формализацией): «выбор одного из подходящих» теперь доказан при названном условии — resolve_role_first_candidate (src/foundation/StructuralPath.v): позиция из списка, занята элементом, прошедшим проверку, не больше всякого кандидата. Без условия итог может не быть кандидатом (resolve_role_may_miss). Closed under the global context. |
 | `resolve_role` (206) | Definition | Closed under the global context | II.5 Структурный путь число как позиция в системе, стр. 1088, 1089 | верно | Верно: Roles.v не подключает ERRProcess.v и StatusFromERR.v; StatusFromERR.v не подключает Roles.v. Запись measured_role_first соединяет меру с разрешением по позиции отдельно, эти два файла не меняя. |
@@ -8985,6 +9461,23 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1078 — `src/stdlib/Adjunction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 183, 189, 203 | верно | упоминание файла; проверено существование |
+| `Adjunction` (13) | Record | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 69, 130, 165 | верно | упоминание имени (Record); проверено существование |
+| `triangle_left` (31) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 34, 203 | верно | упоминание имени (Definition); проверено существование |
+| `triangle_right` (40) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 34 | верно | упоминание имени (Definition); проверено существование |
+| `is_adjunction` (49) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 35, 203 | верно | упоминание имени (Definition); проверено существование |
+| `id_adjunction` (56) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 36, 163, 173, 203 | верно | упоминание имени (Definition); проверено существование |
+| `id_adjunction_triangle_left` (61) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 203 | верно | Формулировка сверена с файлом (stdlib/Adjunction.v:61): Theorem id_adjunction_triangle_left : forall C, triangle_left (id_adjunction C). По компилятору: замкнуто (Closed under the global context). |
+| `id_is_adjunction` (75) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 36, 203 | верно | Формулировка сверена с файлом (stdlib/Adjunction.v:75): Theorem id_is_adjunction : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context). |
+| `id_defect_zero` (92) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 203 | верно | Формулировка сверена с файлом (stdlib/Adjunction.v:92): Theorem id_defect_zero : forall C, adj_defect_type (id_adjunction C). По компилятору: замкнуто (Closed under the global context). |
+| `adjunction_unique_up_to_iso` (102) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 203 | верно | Утверждение: тождественное сопряжение есть сопряжение — то же, что id_is_adjunction. Страница сама называет лемму заглушкой тождественного случая и говорит, что общая единственность не формализована. Имя обещает больше формулы — место П13. Формулировка сверена с файлом (stdlib/Adjunction.v:102): Theorem adjunction_unique_up_to_iso : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1081 — `src/stdlib/AngleTrisection.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -9006,7 +9499,35 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ |  |  | I.2 Акт различия запись Distinction, стр. 1157 | верно | `cat_mor_eq : forall a b, cat_mor a b -> cat_mor a b -> Prop` (Category.v:26); `is_initial`, `is_terminal` (:105, :110) — со значением в `Prop`. |
+| _файл целиком_ | файл |  | XIV.1 Категории как метасистемы, стр. 76, 112, 168, 180, 181 | верно | упоминание файла; проверено существование |
 | `Category` (23) | Record | Closed under the global context | I.2 Акт различия запись Distinction, стр. 718 | верно | исправлено 13.11 (Часть I, шаг 3, слово автора): было «В Части XII». Запись Category (stdlib/Category.v:23) разбирается в главе 14.1. |
+| `Category` (23) | Record | Closed under the global context | XIV.1 Категории как метасистемы, стр. 84, 96, 182 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `Category` (23) | Record | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 145 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 2 (по Locate в окружении файлов главы) |
+| `Category` (23) | Record | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 70, 127, 175, 183 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `TypeCat` (54) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 97, 125, 131, 180 | верно | упоминание имени (Definition); проверено существование |
+| `TypeCat_valid` (76) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 98 | верно | Формулировка сверена с файлом (stdlib/Category.v:76): Lemma TypeCat_valid : forall a b (f : cat_mor TypeCat a b), cat_mor_eq TypeCat a b (cat_comp TypeCat a b b (cat_id TypeCat b) f) f. По компилятору: замкнуто (Closed under the global context). |
+| `is_iso` (87) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 180 | верно | упоминание имени (Definition); проверено существование |
+| `is_iso` (87) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 186 | верно | упоминание имени (Definition); проверено существование |
+| `is_mono` (93) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 180 | верно | упоминание имени (Definition); проверено существование |
+| `is_epi` (99) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 180 | верно | упоминание имени (Definition); проверено существование |
+| `is_initial` (105) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 180 | верно | упоминание имени (Definition); проверено существование |
+| `is_terminal` (110) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 180 | верно | упоминание имени (Definition); проверено существование |
+| `iso_refl` (119) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 67, 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:119): Lemma iso_refl : forall (C : Category) (a : cat_obj C), is_iso C a a (cat_id C a). По компилятору: замкнуто (Closed under the global context). |
+| `iso_sym` (130) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 67, 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:130): Lemma iso_sym : forall (C : Category) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> exists g : cat_mor C b a, is_iso C b a g. По компилятору: замкнуто (Closed under the global context). |
+| `iso_trans` (140) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 67, 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:140): Lemma iso_trans : forall (C : Category) (a b c : cat_obj C) (f : cat_mor C a b) (g : cat_mor C b c), is_iso C a b f -> is_iso C b c g -> is_iso C a c (cat_comp C a b c g f). По компилятору: замкнуто (Closed under the global context). |
+| `iso_inv_unique` (203) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:203): Lemma iso_inv_unique : forall (C : Category) (a b : cat_obj C) (f : cat_mor C a b) (g1 g2 : cat_mor C b a), cat_mor_eq C a a (cat_comp C a b a g1 f) (cat_id C a) -> cat_mor_eq C b b (cat_comp C b a b f g1) (cat_id C b) -> cat_mor_eq C a a (cat_comp C a b a g2 f) (cat_id C a) -> cat_mor_eq C b b (cat_comp C b a b f g2) (cat_id C b) -> cat_mor_eq C b a g1 g2. По компилятору: замкнуто (Closed under the global context). |
+| `cat_id_unique` (231) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:231): Lemma cat_id_unique : forall (C : Category) (a : cat_obj C) (e : cat_mor C a a), (forall b (f : cat_mor C a b), cat_mor_eq C a b (cat_comp C a a b f e) f) -> (forall b (f : cat_mor C b a), cat_mor_eq C b a (cat_comp C b a a e f) f) -> cat_mor_eq C a a e (cat_id C a). По компилятору: замкнуто (Closed under the global context). |
+| `comp_mono` (250) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:250): Lemma comp_mono : forall (C : Category) (a b c : cat_obj C) (f : cat_mor C a b) (g : cat_mor C b c), is_mono C a b f -> is_mono C b c g -> is_mono C a c (cat_comp C a b c g f). По компилятору: замкнуто (Closed under the global context). |
+| `comp_epi` (272) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:272): Lemma comp_epi : forall (C : Category) (a b c : cat_obj C) (f : cat_mor C a b) (g : cat_mor C b c), is_epi C a b f -> is_epi C b c g -> is_epi C a c (cat_comp C a b c g f). По компилятору: замкнуто (Closed under the global context). |
+| `iso_is_mono` (293) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 68, 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:293): Lemma iso_is_mono : forall (C : Category) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_mono C a b f. По компилятору: замкнуто (Closed under the global context). |
+| `iso_is_epi` (329) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 68, 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:329): Lemma iso_is_epi : forall (C : Category) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_epi C a b f. По компилятору: замкнуто (Closed under the global context). |
+| `initial_unique_up_to_iso` (369) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 65, 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:369): Lemma initial_unique_up_to_iso : forall (C : Category) (a b : cat_obj C), is_initial C a -> is_initial C b -> exists f : cat_mor C a b, is_iso C a b f. По компилятору: замкнуто (Closed under the global context). |
+| `terminal_unique_up_to_iso` (395) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 66, 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:395): Lemma terminal_unique_up_to_iso : forall (C : Category) (a b : cat_obj C), is_terminal C a -> is_terminal C b -> exists f : cat_mor C a b, is_iso C a b f. По компилятору: замкнуто (Closed under the global context). |
+| `opposite_cat` (421) | Definition | Closed under the global context | XIV.1 Категории как метасистемы, стр. 180 | верно | упоминание имени (Definition); проверено существование |
+| `opposite_cat` (421) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 35 | верно | упоминание имени (Definition); проверено существование |
+| `iso_in_opposite` (454) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 181 | верно | Формулировка сверена с файлом (stdlib/Category.v:454): Lemma iso_in_opposite : forall (C : Category) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso (opposite_cat C) b a f. По компилятору: замкнуто (Closed under the global context). |
+| `TypeCat_id_is_iso` (489) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 98 | верно | Формулировка сверена с файлом (stdlib/Category.v:489): Lemma TypeCat_id_is_iso : forall (A : Type), is_iso TypeCat A A (cat_id TypeCat A). По компилятору: замкнуто (Closed under the global context). |
+| `TypeCat_comp_iso` (496) | Lemma | Closed under the global context | XIV.1 Категории как метасистемы, стр. 98 | верно | Формулировка сверена с файлом (stdlib/Category.v:496): Lemma TypeCat_comp_iso : forall (A B C : Type) (f : A -> B) (g : B -> C), is_iso TypeCat A B f -> is_iso TypeCat B C g -> is_iso TypeCat A C (cat_comp TypeCat A B C g f). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -9257,6 +9778,24 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1245 — `src/stdlib/Functor.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 18, 55, 183 | верно | упоминание файла; проверено существование |
+| `Functor` (28) | Record | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 92, 94, 227 | верно | упоминание имени (Record); проверено существование |
+| `id_functor` (53) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 41, 183 | верно | упоминание имени (Definition); проверено существование |
+| `compose_functor` (68) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 41, 183 | верно | упоминание имени (Definition); проверено существование |
+| `compose_functor_assoc` (119) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 41, 183 | верно | Формулировка сверена с файлом (stdlib/Functor.v:119): Lemma compose_functor_assoc : forall (B C D E : Category) (F : Functor B C) (G : Functor C D) (H : Functor D E), forall a, fobj (compose_functor B C E (compose_functor C D E H G) F) a = fobj (compose_functor B D E H (compose_functor B C D G F)) a. По компилятору: замкнуто (Closed under the global context). |
+| `id_nat_trans` (145) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 54 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `vert_comp_nat_trans` (168) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 54 | верно | упоминание имени (Definition); проверено существование |
+| `ListFunctor` (229) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 183 | верно | упоминание имени (Definition); проверено существование |
+| `OptionFunctor` (265) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 183 | верно | упоминание имени (Definition); проверено существование |
+| `fmor_preserves_iso` (304) | Lemma | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 40, 183 | верно | Формулировка сверена с файлом (stdlib/Functor.v:304): Lemma fmor_preserves_iso : forall (C D : Category) (F : Functor C D) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso D (fobj F a) (fobj F b) (fmor F f). По компилятору: замкнуто (Closed under the global context). |
+| `const_functor` (332) | Definition | Closed under the global context | XIV.2 Функторы, естественные преобразования, лемма Йонеды, стр. 183 | верно | упоминание имени (Definition); проверено существование |
+
+---
+
 ## #1252 — `src/stdlib/GaussianMUB.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -9432,6 +9971,21 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `QVec_dist_zero` (402) | Lemma | Closed under the global context | V.1 Метрика на процессах, стр. 1075 | верно | Новая лемма шага 7: QVec_dist v v == 0. Closed under the global context. |
 | `QVec_dist_sym` (405) | Lemma | Closed under the global context | V.1 Метрика на процессах, стр. 1075 | верно | Новая лемма шага 7: QVec_dist v1 v2 == QVec_dist v2 v1. Closed under the global context. |
 | `QVec_dist_triangle` (409) | Lemma | Closed under the global context | V.1 Метрика на процессах, стр. 1076 | верно | Новая лемма шага 7: QVec_dist v1 v3 <= QVec_dist v1 v2 + QVec_dist v2 v3 для v1 v2 v3 : QVec n — без условия на длины (у списков оно есть и необходимо). Closed under the global context. |
+
+---
+
+## #1415 — `src/stdlib/Monad.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 89, 185, 190, 205 | верно | упоминание файла; проверено существование |
+| `m_map` (55) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 83 | верно | упоминание имени (Definition); проверено существование |
+| `OptionMonad` (84) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 205 | верно | упоминание имени (Definition); проверено существование |
+| `ListMonad` (130) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 205 | верно | упоминание имени (Definition); проверено существование |
+| `ResultMonad` (169) | Definition | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 205 | верно | упоминание имени (Definition); проверено существование |
+| `kleisli_assoc` (186) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 83, 205 | верно | Формулировка сверена с файлом (stdlib/Monad.v:186): Theorem kleisli_assoc : forall (M : Monad) (A B C D : Type) (f : A -> m_type M B) (g : B -> m_type M C) (h : C -> m_type M D) (x : A), m_eq M D (kleisli M A B D f (kleisli M B C D g h) x) (kleisli M A C D (kleisli M A B C f g) h x). По компилятору: замкнуто (Closed under the global context). |
+| `kleisli_id_left` (197) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 205 | верно | Формулировка сверена с файлом (stdlib/Monad.v:197): Theorem kleisli_id_left : forall (M : Monad) (A B : Type) (f : A -> m_type M B) (x : A), m_eq M B (kleisli M A A B (m_return M A) f x) (f x). По компилятору: замкнуто (Closed under the global context). |
+| `m_map_id` (219) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 205 | верно | Формулировка сверена с файлом (stdlib/Monad.v:219): Theorem m_map_id : forall (M : Monad) (A : Type) (m : m_type M A), m_eq M A (m_map M A A (fun x => x) m) m. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -9849,6 +10403,59 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1780 — `src/SubjectReduction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 88 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1784 — `src/SystemCategory.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.3 Категория систем Sys(L), стр. 145, 146 | верно | упоминание файла; проверено существование |
+| `SystemCat` (57) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 34, 38, 54, 85, 131, 145 | верно | упоминание имени (Definition); проверено существование |
+| `SystemCat_valid` (91) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 145 | верно | Формулировка сверена с файлом (SystemCategory.v:91): Lemma SystemCat_valid : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), cat_mor_eq (SystemCat L) S1 S2 (cat_comp (SystemCat L) S1 S2 S2 (cat_id (SystemCat L) S2) f) f. По компилятору: замкнуто (Closed under the global context). |
+| `SystemCat_comp_is_compose` (104) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 145 | верно | Формулировка сверена с файлом (SystemCategory.v:104): Lemma SystemCat_comp_is_compose : forall (L : Level) (S1 S2 S3 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S3), cat_comp (SystemCat L) S1 S2 S3 g f = compose_morphism L f g. По компилятору: замкнуто (Closed under the global context). |
+| `SystemCat_id_is_id` (112) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 145 | верно | Формулировка сверена с файлом (SystemCategory.v:112): Lemma SystemCat_id_is_id : forall (L : Level) (S : System L), cat_id (SystemCat L) S = id_morphism L S. По компилятору: замкнуто (Closed under the global context). |
+| `SystemCat_iso_iff_isomorphism` (127) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 39, 145 | верно | Формулировка сверена с файлом (SystemCategory.v:127): Lemma SystemCat_iso_iff_isomorphism : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f <-> is_isomorphism L f. По компилятору: замкнуто (Closed under the global context). |
+| `embedding_implies_SystemCat_mono` (157) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 41, 145 | верно | Формулировка сверена с файлом (SystemCategory.v:157): Lemma embedding_implies_SystemCat_mono : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_embedding L f -> is_mono (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context). |
+| `surjection_implies_SystemCat_epi` (170) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 42, 145 | верно | Формулировка сверена с файлом (SystemCategory.v:170): Lemma surjection_implies_SystemCat_epi : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_surjection L f -> is_epi (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context). |
+| `SystemCat_iso_compose` (217) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 145 | верно | Формулировка сверена с файлом (SystemCategory.v:217): Lemma SystemCat_iso_compose : forall (L : Level) (S1 S2 S3 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S3), is_iso (SystemCat L) S1 S2 f -> is_iso (SystemCat L) S2 S3 g -> is_iso (SystemCat L) S1 S3 (cat_comp (SystemCat L) S1 S2 S3 g f). По компилятору: замкнуто (Closed under the global context). |
+| `empty_system` (232) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 48, 52, 107, 146 | верно | упоминание имени (Definition); проверено существование |
+| `unit_system` (239) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 49, 53, 107, 146 | верно | упоминание имени (Definition); проверено существование |
+| `empty_is_initial` (261) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 146 | верно | Формулировка сверена с файлом (SystemCategory.v:261): Lemma empty_is_initial : forall (L : Level) (w : Level) (Hw : w << L), is_initial (SystemCat L) (empty_system L w Hw). По компилятору: замкнуто (Closed under the global context). |
+| `unit_is_terminal` (299) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 146 | верно | Формулировка сверена с файлом (SystemCategory.v:299): Lemma unit_is_terminal : forall (L : Level) (w : Level) (Hw : w << L), is_terminal (SystemCat L) (unit_system L w Hw). По компилятору: замкнуто (Closed under the global context). |
+| `SystemCat_initial_unique` (312) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 146 | верно | Формулировка сверена с файлом (SystemCategory.v:312): Lemma SystemCat_initial_unique : forall (L : Level) (S1 S2 : System L), is_initial (SystemCat L) S1 -> is_initial (SystemCat L) S2 -> exists f : SystemMorphism L S1 S2, is_iso (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context). |
+| `SystemCat_terminal_unique` (322) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 146 | верно | Формулировка сверена с файлом (SystemCategory.v:322): Lemma SystemCat_terminal_unique : forall (L : Level) (S1 S2 : System L), is_terminal (SystemCat L) S1 -> is_terminal (SystemCat L) S2 -> exists f : SystemMorphism L S1 S2, is_iso (SystemCat L) S1 S2 f. По компилятору: замкнуто (Closed under the global context). |
+| `no_system_at_L1_with_witness` (401) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 54 | верно | Формулировка сверена с файлом (SystemCategory.v:401): Lemma no_system_at_L1_with_witness : forall (w : Level), ~ (w << L1). По компилятору: замкнуто (Closed under the global context). |
+| `SystemCat_L1_vacuous` (424) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 55 | верно | Утверждение: из любой системы уровня L1 следует что угодно, то есть систем уровня L1 нет. Страница говорит «вырождена». Формулировка сверена с файлом (SystemCategory.v:424): Lemma SystemCat_L1_vacuous : forall (S : System L1) (P : Prop), P. По компилятору: замкнуто (Closed under the global context). |
+| `SystemCat_LS_has_initial_and_terminal` (431) | Lemma | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 56, 146 | верно | Формулировка сверена с файлом (SystemCategory.v:431): Lemma SystemCat_LS_has_initial_and_terminal : forall (L : Level), (exists S, is_initial (SystemCat (LS L)) S) /\ (exists S, is_terminal (SystemCat (LS L)) S). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1785 — `src/SystemMorphism.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.3 Категория систем Sys(L), стр. 144 | верно | упоминание файла; проверено существование |
+| `ElemOf` (33) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 22, 113, 122, 144 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл назван в главе) |
+| `SystemMorphism` (50) | Record | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 35, 132 | верно | упоминание имени (Record); проверено существование |
+| `id_morphism` (62) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 144 | верно | упоминание имени (Definition); проверено существование |
+| `compose_morphism` (66) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 35, 144 | верно | упоминание имени (Definition); проверено существование |
+| `morphism_eq` (76) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 144 | верно | упоминание имени (Definition); проверено существование |
+| `compose_assoc` (109) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 144 | верно | Формулировка сверена с файлом (SystemMorphism.v:109): Theorem compose_assoc : forall {S1 S2 S3 S4 : System L} (f : SystemMorphism S1 S2) (g : SystemMorphism S2 S3) (h : SystemMorphism S3 S4), morphism_eq (compose_morphism (compose_morphism f g) h) (compose_morphism f (compose_morphism g h)). По компилятору: замкнуто (Closed under the global context). |
+| `compose_id_left` (117) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 144 | верно | Формулировка сверена с файлом (SystemMorphism.v:117): Theorem compose_id_left : forall {S1 S2 : System L} (f : SystemMorphism S1 S2), morphism_eq (compose_morphism (id_morphism S1) f) f. По компилятору: замкнуто (Closed under the global context). |
+| `is_embedding` (133) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 29, 144 | верно | упоминание имени (Definition); проверено существование |
+| `is_surjection` (139) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 30, 144 | верно | упоминание имени (Definition); проверено существование |
+| `is_isomorphism` (203) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 30, 144 | верно | упоминание имени (Definition); проверено существование |
+| `iso_symmetric` (217) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 144 | верно | Формулировка сверена с файлом (SystemMorphism.v:217): Theorem iso_symmetric : forall {S1 S2 : System L} (f : SystemMorphism S1 S2), is_isomorphism f -> exists g : SystemMorphism S2 S1, is_isomorphism g. По компилятору: замкнуто (Closed under the global context). |
+| `iso_pair_predicate_equiv` (269) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 144 | верно | Формулировка сверена с файлом (SystemMorphism.v:269): Theorem iso_pair_predicate_equiv : forall {S1 S2 : System L} (f : SystemMorphism S1 S2) (g : SystemMorphism S2 S1), is_iso_pair f g -> forall e : ElemOf S1, crit_predicate L (sys_criterion L S1) e <-> crit_predicate L (sys_criterion L S2) (sm_map S1 S2 f e). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1786 — `src/TaylorSeries.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -9883,6 +10490,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | II.5 Структурный путь число как позиция в системе, стр. 1090 | верно | Roles.v:9–12 и ERRProcess.v:15–16 — комментарии шапок; StructuredSystem (:567) и Position (:564) объявлены в TheoryOfSystems_Core_ERR.v. |
 | _файл целиком_ |  |  | X.1 Множество как Система, а не объект, стр. 90 | верно | P2 в Rocq — поле crit_level_valid записи Criterion (Core_ERR.v:167); P2_valid и P2_always_holds (Core_ERR.v:171, 174): условие выполнено у всякого критерия по построению. Отдельного свойства «корректна», равносильного P2, нет; имя ERR_WellFormed (Roles.v:290) занято другим условием — заметки, сомнительное место 4. |
 | _файл целиком_ |  |  | X.1 Множество как Система, а не объект, стр. 142 | верно | Равносильность — по определению, теоремы за ней нет: P2 — поле записи Criterion, P2_always_holds (Core_ERR.v:174) — forall L (C : Criterion L), P2_valid L C. Заметки, сомнительное место 4. |
+| _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 225 | верно | упоминание файла; проверено существование |
 | `Level` (59) | Inductive | Closed under the global context | I.1 Первоначало A = ∃, стр. 1204 | верно | `Inductive Level := L1 \| LS` (TheoryOfSystems_Core_ERR.v:59), `level_lt` (:68), нотация `<<` (:74). Теоремы об L5 в `foundation/LawsFromDistinction.v` (`L5_hierarchy`, :111, и следующие) записи `Distinction` не используют — слова страницы соответствуют. Объявлений с именем `Level` в формализации пять. |
 | `Level` (59) | Inductive | Closed under the global context | I.2 Акт различия запись Distinction, стр. 495, 1694, 1694 | верно | `Inductive Level : Set := L1 \| LS : Level -> Level` (TheoryOfSystems_Core_ERR.v:59) с порядком `level_lt` (:68) — этот файл называет глава 3. Closed. Объявлений с именем `Level` в формализации пять (четыре в src, одно в Architecture_of_Reasoning); в запись `Distinction` тип не входит. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `Level` (59) | Inductive | Closed under the global context | I.2 Акт различия запись Distinction, стр. 495, 1694, 1694 | верно | исправлено 13.11 (Часть I, шаг 3, слово автора): было «В Главе 6». Тип Level вводится в главе 3 (раздел «Формальный аппарат: тип Level»). |
@@ -9902,12 +10510,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `Level` (59) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | верно | упоминание имени (Inductive); проверено существование; объявлений с таким именем 5 (по Locate в окружении файлов главы) |
 | `Level` (59) | Inductive | Closed under the global context | X.1 Множество как Система, а не объект, стр. 183 | верно | Inductive Level : Set := L1 \| LS (Core_ERR.v:59); Record Criterion (:163); Record System (:203); Definition element_at (:583). Одноимённый Level объявлен ещё в четырёх файлах; глава называет Core_ERR. |
 | `Level` (59) | Inductive | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 174 | верно | упоминание имени (Inductive); проверено существование; объявлений с таким именем 5 (по Locate в окружении файлов главы) |
+| `Level` (59) | Inductive | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 36, 225, 225 | верно | упоминание имени (Inductive); проверено существование; объявлений с таким именем 5 (файл назван в главе) |
 | `L2` (63) | Definition | Closed under the global context | I.7 Онтологическое ядро сквозные мотивы, стр. 340 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
 | `L4_level` (65) | Definition | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 130, 144, 155, 160 | верно | `Inductive Level : Set := L1 \| LS : Level -> Level` (:59); `Definition L4_level := LS L3` (:65), `L3 := LS L2` (:64), `L2 := LS L1` (:63); равенство `L4_level = LS (LS (LS L1))` закрывается `reflexivity` (Check.v). `Level` — индуктивный тип меток, не универсы CIC. |
 | `level_lt` (68) | Fixpoint | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 967 | верно | `Fixpoint level_lt` (:68), `Notation "l1 << l2"` (:74). Строгость порядка доказана: `level_lt_irrefl` (:96), `level_lt_trans` (:104), обе Closed. |
 | `level_lt` (68) | Fixpoint | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1518, 1943 | верно | `Level` (:59) и `level_lt` (:68) объявлены в названном файле; объявления с теми же именами есть ещё в нескольких файлах (`Level` — в четырёх, `level_lt` — в пяти). |
 | `level_lt` (68) | Fixpoint | Closed under the global context | I.7 Онтологическое ядро сквозные мотивы, стр. 342, 745 | верно | `level_lt` — `Fixpoint` (:68); иррефлексивность — `level_lt_irrefl : forall l, ~ (l << l)` (:96), через ранг `level_depth`; Closed under the global context. Одноимённые объявления есть ещё в пяти файлах; глава называет этот. |
 | `level_lt` (68) | Fixpoint | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 192 | верно | Fixpoint level_lt (TheoryOfSystems_Core_ERR.v:68), запись `l1 << l2` (:74); иррефлексивность (:96) и транзитивность (:104) — леммы. В формализации L5 записан теоремой о заранее объявленном типе Level (L5_hierarchy, LawsFromDistinction.v:125); тип из закона не получен. |
+| `level_lt` (68) | Fixpoint | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 225 | верно | упоминание имени (Fixpoint); проверено существование; объявлений с таким именем 6 (файл назван в главе) |
 | `level_depth` (78) | Fixpoint | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 969 | верно | `Fixpoint level_depth (l : Level) : nat` (:78): `L1` — 1, `LS l'` — `S (level_depth l')`. |
 | `level_depth` (78) | Fixpoint | Closed under the global context | I.4 ERR онтология системы, стр. 1103, 1108 | верно | `Fixpoint level_depth (l : Level) : nat` (:78): `L1` ↦ 1, `LS l'` ↦ `S (level_depth l')`. Closed under the global context. |
 | `level_depth` (78) | Fixpoint | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 287, 518, 524, 537, 547, 603, 1103, 1125 | верно | level_depth L1 = 1 — первая строка определения (TheoryOfSystems_Core_ERR.v:78–82); значение основания задано определением, не получено теоремой. Положительность: level_depth_positive : level_depth l >= 1 (UniversePolymorphism.v:44). |
@@ -9924,7 +10534,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `level_lt_irrefl` (96) | Lemma | Closed under the global context | X.1 Множество как Система, а не объект, стр. 184 | верно | Fixpoint level_lt (Core_ERR.v:68): l1 << L1 := False; l1 << LS l2' := l1 = l2' \/ l1 << l2'. Lemma level_lt_irrefl : forall l, ~ (l << l) (Core_ERR.v:96). Closed under the global context. |
 | `level_lt_irrefl` (96) | Lemma | Closed under the global context | X.1 Множество как Система, а не объект, стр. 184 | верно | Доказательство level_lt_irrefl: apply level_lt_depth in H; lia. level_lt_depth (Core_ERR.v:85): l1 << l2 -> level_depth l1 < level_depth l2. Обе леммы — Closed under the global context. |
 | `level_lt_irrefl` (96) | Lemma | Closed under the global context | X.1 Множество как Система, а не объект, стр. 184 | верно | Lemma level_lt_irrefl : forall l, ~ (l << l) (Core_ERR.v:96); доказательство — через level_lt_depth (:85). Формула страницы совпадает с утверждением. |
+| `level_lt_irrefl` (96) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 225 | верно | Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:96): Lemma level_lt_irrefl : forall l, ~ (l << l). По компилятору: замкнуто (Closed under the global context). |
 | `level_lt_trans` (104) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 181 | верно | level_lt_trans : forall l1 l2 l3, l1 << l2 -> l2 << l3 -> l1 << l3 (TheoryOfSystems_Core_ERR.v:104). Closed under the global context. |
+| `level_lt_trans` (104) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 225 | верно | Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:104): Lemma level_lt_trans : forall l1 l2 l3, l1 << l2 -> l2 << l3 -> l1 << l3. По компилятору: замкнуто (Closed under the global context). |
 | `P1_no_self_membership` (126) | Theorem | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 880, 1519, 1940, 1943 | верно | исправлено 13.11 (Часть I, шаг 8, слово автора): было «Эта стратификация встроена в систему типов CIC через универсную иерархию». Level — индуктивный тип меток (Core_ERR:59), с универсами CIC не связан; P1_no_self_membership : forall L, ~ (L << L) — Closed under the global context. |
 | `P1_no_self_membership` (126) | Theorem | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 880, 1519, 1940, 1943 | верно | Closed under the global context. |
 | `P1_no_self_membership` (126) | Theorem | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 880, 1519, 1940, 1943 | верно | Closed under the global context. |
@@ -10077,6 +10689,22 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1795 — `src/TypeChecker.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 89 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1796 — `src/TypeSafety.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 89 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1798 — `src/UniformConvergence.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -10125,7 +10753,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | II.3 Иерархический путь число как уровень, стр. 1191 | верно | упоминание файла; проверено существование |
 | `level_depth_injective` (59) | Lemma | Closed under the global context | I.4 ERR онтология системы, стр. 1110 | верно | `level_depth : Level -> nat`, `level_depth L1 = 1`; нумерация взаимно однозначна — `level_depth_injective : level_depth l1 = level_depth l2 -> l1 = l2` (:59). «Неограниченно вверх» — `level_no_top` (foundation/TransfiniteInductionLevel.v:75). Closed under the global context. |
 | `level_lt_LS` (74) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1191 | верно | исправлено 14.11 (Часть II, шаг 4, слово автора): сноска 2. Имени level_lt_successor в репозитории не было; лемма называется level_lt_LS (UniversePolymorphism.v:74). Closed under the global context. |
+| `level_lt_LS` (74) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 225 | верно | Формулировка сверена с файлом (UniversePolymorphism.v:74): Lemma level_lt_LS : forall l, l << LS l. По компилятору: замкнуто (Closed under the global context). |
 | `level_eq_dec` (101) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1113 | верно | level_eq_dec : forall l1 l2 : Level, {l1 = l2} + {l1 <> l2} — об основном типе (UniversePolymorphism.v:101) и о копии (L5_NatFromHierarchy.v:102). Closed under the global context. |
+| `level_lt_dec` (113) | Lemma | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 225 | верно | Формулировка сверена с файлом (UniversePolymorphism.v:113): Lemma level_lt_dec : forall (l1 l2 : Level), {l1 << l2} + {~ l1 << l2}. По компилятору: замкнуто (Closed under the global context). |
 | `forall_levels_induction` (192) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1096 | верно | Принцип Level_ind порождён объявлением типа; леммой записан как forall_levels_induction : P L1 -> (forall l, P l -> P (LS l)) -> ForAllLevels P (UniversePolymorphism.v:192). Closed under the global context. |
 | `L1_minimal` (225) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1191 | верно | исправлено 14.11 (Часть II, шаг 4, слово автора): было «удобно было бы выразить… их добавление в основной файл сделало бы опору прямой». L1_minimal : forall l, ~ (l << L1) (UniversePolymorphism.v:225); level_lt_LS : forall l, l << LS l (:74). Closed under the global context. |
 | `L1_minimal` (225) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1191 | верно | исправлено 14.11 (Часть II, шаг 4, слово автора): сноска 2. Было «нет как отдельных именованных утверждений… предмет будущей синхронизации». L1_minimal (UniversePolymorphism.v:225). Closed under the global context. |
@@ -10230,6 +10860,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 28, 144, 185, 185 | верно | Сказано точно: functional_equation_structure : forall rho, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho); предикат — процесс Коши в критической полосе, условия на дзету нет. Без допущений. |
 | `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 125 | верно | Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context). |
 | `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 172 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context). |
+| `functional_equation_structure` (198) | Lemma | Closed under the global context | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 115 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context). |
 | `strip_on_line_iff_reflect_equiv` (214) | Theorem | Closed under the global context | XIII.4 Функциональное уравнение, стр. 185 | верно | Утверждение верно и связывает strip_processes_on_line (место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). До 04.12.2026 теорема называлась RH_iff_reflect_equiv (решение автора 38-а). Формулировка сверена с файлом (zeta/FunctionalEquation.v:214): Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context). |
 | `zero_quadruple` (248) | Definition | Closed under the global context | XIII.4 Функциональное уравнение, стр. 188 | верно | упоминание имени (Definition); проверено существование |
 | `quadruple_all_nontrivial` (253) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 188 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:253): Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\ in_strip_cauchy z2 /\ in_strip_cauchy z3 /\ in_strip_cauchy z4. По компилятору: замкнуто (Closed under the global context). |
@@ -10551,4 +11182,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `on_critical_line` (141) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 153 | верно | упоминание имени (Definition); проверено существование |
 | `nontrivial_zero_cauchy` (147) | Lemma | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 153 | верно | Место 5.1. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 67). Сноска 1 называет лемму как она есть: nontrivial_zero_cauchy : forall rho, in_strip_cauchy rho -> is_cauchy_complex rho — первая половина определения; свидетель того, что условия на дзету в предикате нет: quarter_in_strip_predicate : in_strip_cauchy quarter (RH_Forms.v). |
 | `conj_zero` (212) | Definition | Closed under the global context | XIII.4 Функциональное уравнение, стр. 188 | верно | упоминание имени (Definition); проверено существование |
+
+---
+
+## #— — `YonedaEmbeddingFunctor.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 183 | верно | Страница называет файл как созданный и удалённый; в src его нет — как страница и говорит. Утверждение о стене вселенных — место П5. |
 

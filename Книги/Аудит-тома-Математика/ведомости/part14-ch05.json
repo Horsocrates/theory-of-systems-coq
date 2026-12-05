@@ -1,0 +1,332 @@
+{
+ "batch": "audit-part-14",
+ "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
+ "checked": "2026-12-05",
+ "auto": true,
+ "records": [
+  {
+   "line": 18,
+   "theorem": null,
+   "claim": "**Ярусы главы (смешанные, честно).**  Общее $F\\dashv G$ и монада — `stdlib/` (0 аксиом,\nв `origin/main`); RAPL — *локальный* слой `src/category/` (0 аксиом, ожидает\n`push`); геом-калибровочная связь Галуа — процессный слой (наследует `classic`);\nГалуа полей — Часть XI (0 аксиом). Каждый якорь помечаем явно.",
+   "page_price": "RAPL — локальный слой; геом-калибровочная связь — наследует classic",
+   "verdict": "mismatch-price",
+   "note": "Место 5.1. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
+  },
+  {
+   "line": 36,
+   "theorem": "id_is_adjunction",
+   "file": "src/stdlib/Adjunction.v",
+   "claim": "конкретным свидетелем (`id_adjunction`, `id_is_adjunction`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:75): Theorem id_is_adjunction : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 58,
+   "theorem": "right_adjoint_preserves_terminal",
+   "file": "src/category/RightAdjointPreservesLimits.v",
+   "claim": "(`right_adjoint_preserves_terminal`). В основе — лемма о *биекции транспонирования*:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:128): Theorem right_adjoint_preserves_terminal : forall (C D : Category) (A : Adjunction C D), unit_natural A -> triangle_right A -> forall t, is_terminal D t -> is_terminal C (fobj (adj_right A) t). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 64,
+   "theorem": "right_adjoint_transpose_roundtrip",
+   "file": "src/category/RightAdjointPreservesLimits.v",
+   "claim": "(`right_adjoint_transpose_roundtrip`) — восьмишаговый диаграммный обход",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:63): Lemma right_adjoint_transpose_roundtrip : forall (C D : Category) (A : Adjunction C D), unit_natural A -> triangle_right A -> forall c d (h : cat_mor C c (fobj (adj_right A) d)), cat_mor_eq C c (fobj (adj_right A) d) (cat_comp C c (fobj (adj_right A) (fobj (adj_left A) c)) (fobj (adj_right A) d) (fmor (adj_right A) (cat_comp D (fobj (adj_left A) c) (fobj (adj_left A) (fobj (adj_right A) d)) d (adj_counit A d) (fmor ( По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 72,
+   "theorem": "id_adjunction_unit_natural",
+   "file": "src/category/RightAdjointPreservesLimits.v",
+   "claim": "(`id_adjunction_unit_natural`) и верна для любого сопряжения, чья единица есть настоящее",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:48): Lemma id_adjunction_unit_natural : forall (C : Category), unit_natural (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 81,
+   "theorem": "bind",
+   "claim": "`bind`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Слово образца монады; в записи Monad поле называется m_bind (stdlib/Monad.v). Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 82,
+   "theorem": "Option",
+   "claim": "`Option`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Имя типа стандартной библиотеки; экземпляр в формализации — OptionMonad (stdlib/Monad.v). Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 83,
+   "theorem": "kleisli_assoc",
+   "file": "src/stdlib/Monad.v",
+   "claim": "(`kleisli_assoc`) и `m_map`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Monad.v:186): Theorem kleisli_assoc : forall (M : Monad) (A B C D : Type) (f : A -> m_type M B) (g : B -> m_type M C) (h : C -> m_type M D) (x : A), m_eq M D (kleisli M A B D f (kleisli M B C D g h) x) (kleisli M A C D (kleisli M A B C f g) h x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 89,
+   "theorem": null,
+   "claim": "(2) *конкретная* монада сопряжения уровней — в *процессном*\nслое, наследующем `classic`,",
+   "page_price": "процессный слой, наследующий classic",
+   "verdict": "mismatch-price",
+   "note": "Место 5.2. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты, в том числе monad_is_identity, monad_unit_is_iso, comonad_counit_is_iso. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 91,
+   "theorem": "monad_is_identity",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "(`monad_is_identity`), а двойственная комонада $\\texttt{embed}\\circ\\texttt{forget}$ изоморфна",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 101,
+   "theorem": null,
+   "claim": "**(1) Уровни (Глава 14.4).**  $\\texttt{embed}\\dashv\\texttt{forget}$ — настоящее категорное\nсопряжение между $\\Sys(L)$ и $\\Sys(LS L)$, машинная форма дополнительности; единица-изоморфизм, не\nэквивалентность (из-за P1). Ярус: **0 аксиом, `origin/main`**.",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.3. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79."
+  },
+  {
+   "line": 105,
+   "theorem": "correspondence_inclusion_reversing",
+   "file": "src/algebra/GaloisQ23.v",
+   "claim": "**(2) Галуа полей (Часть XI).**  Соответствие Галуа для $ℚ[\\sqrt2,\\sqrt3]$ — *антитонная\nсвязь Галуа*: решётка подгрупп $\\Gal$ и решётка промежуточных полей соответствуют друг другу\n*обращая включение* (`correspondence_inclusion_reversing`), причём\n$[E:ℚ]=|\\Gal|=4$ (`degree_equals_galois_order`), а у $V_4$ ровно $5$ подгрупп\n(`klein_four_subgroups`).\n[^5]\nАнтитонная связь Галуа *читается* как сопряжение между порядком и *обратным* порядком — тот\nже скелет «$\\dashv$», обращающий направление; в формальном слое XI это *конкретная* таблица\nсоответствия и `correspondence_inclusion_reversing`, а не теорема-объект полного\nposet-сопряжения.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.4. 05.12.2026, первая вычитка. Место П6 таблицы. Страница опирается на correspondence_inclusion_reversing (одно включение в координатах: forall u, (c1 u == 0 /\\ c2 u == 0 /\\ c3 u == 0) -> (c1 u == 0 /\\ c3 u == 0)) и говорит, что теоремы обо всей решётке в слое Части XI нет. С 01.12.2026 (Часть XI, шаг 6) она есть: algebra/GaloisCorrespondenceQ23.v — galois_inclusion_reversing (включение обращается для всех пар подгрупп и в обе стороны), Stab_Fix, Fix_is_subfield, v4_subgroups_exactly_five, galois_group_is_V4; страница 11.5 на них уже опирается. Здесь правится только текст страницы и сноска 5."
+  },
+  {
+   "line": 108,
+   "theorem": "degree_equals_galois_order",
+   "file": "src/algebra/GaloisDegreeQ23.v",
+   "claim": "$[E:ℚ]=|\\Gal|=4$ (`degree_equals_galois_order`), а у $V_4$ ровно $5$ подгрупп",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/GaloisDegreeQ23.v:67): Theorem degree_equals_galois_order : ext_degree = galois_order. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 109,
+   "theorem": "klein_four_subgroups",
+   "file": "src/algebra/GaloisCorrespondence.v",
+   "claim": "(`klein_four_subgroups`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/GaloisCorrespondence.v:54): Lemma klein_four_subgroups : v4_subgroup_count = 5%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
+   "theorem": "galois_lower_trivial",
+   "file": "src/process/ProcessGGGalois.v",
+   "claim": "(`galois_lower_trivial`: $F(G(gc))$ тривиальнее $gc$), а $\\mathrm{id}\\le G\\circ F$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:144): Lemma galois_lower_trivial : forall gc, forall k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> Qabs (gc_nth_link (F_obj (G_obj gc)) k - 1) <= Qabs (gc_nth_link gc k - 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "galois_upper",
+   "file": "src/process/ProcessGGGalois.v",
+   "claim": "прочитывается через униформизацию геометрии (`galois_upper`); теорема",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Утверждение: у G(F(G)) все рёбра длины 1/2 — униформизация геометрии. Страница говорит «прочитывается через униформизацию» — по формуле. Формулировка сверена с файлом (process/ProcessGGGalois.v:156): Theorem galois_upper : forall G, forall e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "geom_gauge_galois",
+   "file": "src/process/ProcessGGGalois.v",
+   "claim": "`geom_gauge_galois` пакует *компоненты* (сохранение вершин, тривиализация связей,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:179): Theorem geom_gauge_galois : (forall G, gc_nvertices (F_obj G) = geom_nvertices G) /\\ (forall gc, geom_nvertices (G_obj gc) = gc_nvertices gc) /\\ (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> gc_nth_link (F_obj (G_obj gc)) k == 1) /\\ (forall G e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "galois_physical_meaning",
+   "file": "src/process/ProcessGGGalois.v",
+   "claim": "(`galois_physical_meaning`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:202): Theorem galois_physical_meaning : (forall G e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2) /\\ (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> gc_nth_link (F_obj (G_obj gc)) k == 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 138,
+   "theorem": null,
+   "claim": "Там калибровочная группа есть *группа автоморфизмов*\nкатегории E/R/R: $\\Aut(\\mathrm{ERR}_N)$ имеет $N^2-1$ образующих, складывающихся в\n$SU(3)\\times SU(2)\\times U(1)$. Это *функтор* плюс *группа автоморфизмов*, а *не*\nсопряжение.\n[^7] Вдобавок отождествление\n$\\Aut(\\mathrm{ERR}_N)\\cong SU(N)$ — *континуальный* мост (требует топологию, которую P4\nотдаёт процессным пределам), а не дискретная машинная теорема: доказана *конечная* структура\n(группа, счёт образующих), а группа Ли — концептуальный мост.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.5. 05.12.2026, первая вычитка. Место П7 таблицы. Число образующих N^2 - 1 в формализации задано определением: aut_generator_count n := n * n - 1 (foundation/ERRAutomorphism.v:132), u1_aut_generators := 1 (там же, строка 139); generators_match_sm — арифметика 8 + 3 + 1 = 12 над этими определениями. Доказаны законы группы автоморфизмов одного объекта (тождество, ассоциативность, левый обратный). Связи между группой автоморфизмов конечного объекта и числом N^2 - 1 в формализации нет: слова «счёт образующих доказан» говорят больше файла."
+  },
+  {
+   "line": 189,
+   "theorem": null,
+   "claim": "**Ярусы (честно).**  Общее сопряжение и монада — `Adjunction.v` (5 Qed) +\n`Monad.v` (20 Qed), **0 аксиом, `origin/main`**. RAPL —\n`RightAdjointPreservesLimits.v` (3 Qed), 0 аксиом, но **локальный слой**\n`src/category/` (`90ebd74`), ожидает `push`. Галуа полей — Часть XI (0 аксиом,\n`origin/main`). Геом-калибровка — `ProcessGGGalois.v` (15 Qed), процессный слой (числит\n`classic`), `origin/main`.",
+   "page_price": "RAPL — локальный слой; ProcessGGGalois.v — числит classic",
+   "verdict": "mismatch-price",
+   "note": "Место 5.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт Qed на странице верен (5, 20, 3, 15). Место П11 таблицы."
+  },
+  {
+   "line": 203,
+   "theorem": "_right",
+   "claim": "`_right`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени id_adjunction_triangle_right (stdlib/Adjunction.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 203,
+   "theorem": "id_adjunction_triangle_left",
+   "file": "src/stdlib/Adjunction.v",
+   "claim": "в `origin/main`): `Record Adjunction` (`mkAdj`), `triangle_left`/`_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`/`_right`, `id_is_adjunction`, `id_defect_zero`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:61): Theorem id_adjunction_triangle_left : forall C, triangle_left (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 203,
+   "theorem": "id_defect_zero",
+   "file": "src/stdlib/Adjunction.v",
+   "claim": "в `origin/main`): `Record Adjunction` (`mkAdj`), `triangle_left`/`_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`/`_right`, `id_is_adjunction`, `id_defect_zero`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:92): Theorem id_defect_zero : forall C, adj_defect_type (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 203,
+   "theorem": "adjunction_unique_up_to_iso",
+   "file": "src/stdlib/Adjunction.v",
+   "claim": "(Лемма `adjunction_unique_up_to_iso` в файле — *placeholder* тождественного случая, а *не* общая теорема единственности правого сопряжённого: последняя не формализована.)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Утверждение: тождественное сопряжение есть сопряжение — то же, что id_is_adjunction. Страница сама называет лемму заглушкой тождественного случая и говорит, что общая единственность не формализована. Имя обещает больше формулы — место П13. Формулировка сверена с файлом (stdlib/Adjunction.v:102): Theorem adjunction_unique_up_to_iso : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 204,
+   "theorem": null,
+   "claim": "**локальный слой** `src/category/`, коммит `90ebd74`, ожидает `git push`",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место 5.7. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы."
+  },
+  {
+   "line": 205,
+   "theorem": "kleisli_id_left",
+   "file": "src/stdlib/Monad.v",
+   "claim": "[^3]: `src/stdlib/Monad.v` (20 Qed, 0 Admitted, 0 аксиом; в `origin/main`): `Record Monad`, `m_left_id`/`m_right_id`/`m_assoc`; `OptionMonad`, `ListMonad`, `ResultMonad`; `kleisli_assoc`, `kleisli_id_left`/`_right`, `m_map_id`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Monad.v:197): Theorem kleisli_id_left : forall (M : Monad) (A B : Type) (f : A -> m_type M B) (x : A), m_eq M B (kleisli M A A B (m_return M A) f x) (f x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 205,
+   "theorem": "m_map_id",
+   "file": "src/stdlib/Monad.v",
+   "claim": "[^3]: `src/stdlib/Monad.v` (20 Qed, 0 Admitted, 0 аксиом; в `origin/main`): `Record Monad`, `m_left_id`/`m_right_id`/`m_assoc`; `OptionMonad`, `ListMonad`, `ResultMonad`; `kleisli_assoc`, `kleisli_id_left`/`_right`, `m_map_id`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/Monad.v:219): Theorem m_map_id : forall (M : Monad) (A : Type) (m : m_type M A), m_eq M A (m_map M A A (fun x => x) m) m. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 206,
+   "theorem": null,
+   "claim": "(процессный слой, наследует `classic`; в `origin/main`)",
+   "page_price": "наследует classic",
+   "verdict": "mismatch-price",
+   "note": "Место 5.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 206,
+   "theorem": "monad_unit_is_iso",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой, наследует `classic`; в `origin/main`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:271): Theorem monad_unit_is_iso : forall L S, is_isomorphism L (monad_unit L S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 206,
+   "theorem": "comonad_counit_is_iso",
+   "file": "src/process/ProcessAdjunction.v",
+   "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой, наследует `classic`; в `origin/main`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 207,
+   "theorem": "base_fixed_by_all",
+   "file": "src/algebra/GaloisQ23.v",
+   "claim": "[^5]: `src/algebra/GaloisQ23.v`, `GaloisDegreeQ23.v`, `GaloisCorrespondence.v` (Часть XI, 0 аксиом; в `origin/main`): `fixed_by`, `base_fixed_by_all`, `correspondence_inclusion_reversing`, `degree_equals_galois_order`, `klein_four_subgroups`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/GaloisQ23.v:179): Theorem base_fixed_by_all : forall a, fixed_by a_sig (Eofq a) /\\ fixed_by a_tau (Eofq a) /\\ fixed_by a_st (Eofq a). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 208,
+   "theorem": null,
+   "claim": "процессный слой, импортирует `Classical` — наследует `classic`",
+   "page_price": "наследует classic",
+   "verdict": "mismatch-price",
+   "note": "Место 5.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты; импорт Classical в файле есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению."
+  },
+  {
+   "line": 209,
+   "theorem": null,
+   "claim": "(9 Qed по грэпу; баннер «12»; 0 Admitted; в `origin/main`)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место 5.8. 05.12.2026, первая вычитка. Счёт страницы верен: в файле 9 Qed. В шапке foundation/ERRGaugeFunctorSynthesis.v стоит «12 Qed» — место П12 таблицы (шапки файлов, по слову автора)."
+  },
+  {
+   "line": 209,
+   "theorem": "distinction_is_category",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted; в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:70): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 209,
+   "theorem": "gauge_is_automorphism",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted; в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:82): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 209,
+   "theorem": "generators_match_sm",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted; в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:99): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 209,
+   "theorem": "err_gauge_synthesis",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted; в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:115): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}
