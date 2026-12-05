@@ -2140,3 +2140,4 @@ num	path
 2170	src/zeta/EulerSumProduct.v
 2171	src/numbertheory/MangoldtIdentity.v
 2172	src/numbertheory/PsiExpLcm.v
+2173	src/zeta/LiSymmetricPair.v

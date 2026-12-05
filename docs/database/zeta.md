@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**35 files / 832 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=16 / s1=15 / s0=1
+**36 files / 874 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=16 / s1=16 / s0=1
 
 ---
 
@@ -1102,4 +1102,79 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Uniqueness - score 1 (exposition).** Мост Эйлера в одну сторону на каждой конечной стадии: частичная сумма дзеты не превосходит частичного произведения по простым до той же границы; доказательство решетом, без закона исключённого третьего.
 > _Caveat:_ Рассуждение классическое: неравенство «частичная сумма не превосходит частичного произведения» — Эйлер, доказательство решетом (умножение на 1 − p^(−k) вычёркивает кратные p) — стандартный учебный ход. Своё здесь — что в этой формализации сумма и произведение связаны утверждением (прежде имя zeta_partial не встречалось в файлах о произведении). Блок о выписанной стадии эйлерова процесса, написанный здесь же, 05.12.2026 перенесён в EulerExtension.v (решение автора 57-а). Написано аудитором при вычитке Части XIII (шаг 5, 05.12.2026); все объявления без допущений по Print Assumptions.
+
+---
+
+## #2173 - `src/zeta/LiSymmetricPair.v` - score 1 (exposition)
+
+**The Li model criterion in both directions: for a symmetric list of rational points of the strip the model Li value at n >= 1 is non-negative exactly when all points are on the line; 0 axioms**
+
+- **Topic.** li_modulus_sq_ratio: the modulus is ((1 - b)^2 + g^2) / (b^2 + g^2); li_modulus_sq_reflect: the reflection b |-> 1 - b inverts it; li_modulus_sq_eq_1_iff / _gt_1_iff / _lt_1_iff: the pointer of the side; pair_sum_identity: (1 - x) + (1 - y) = -(x - 1)^2 y for xy = 1; li_pair_contribution_nonpos, li_pair_contribution_zero_iff; li_pair_criterion, li_pair_off_line_negative; sym_pairs; li_sym_criterion; psd_diagonal_sym_iff.
+- **Role.** Audit of the tome «Математика», Part XIII, step 7 (2026-12-05). Page 13.7 names a "conditional RH" via Li coefficients; RH_FinalAssessment.v had only the direction "all on the line -> li_process >= 0", where every summand is zero. This file proves the converse for symmetric lists, so the model statement becomes a criterion. It is a statement about the model: no zeros of zeta and no classical Li coefficients occur in it.
+- **Counts.** Qed 42 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Lqa Lia List; SeriesConvergence.v; zeta/LiCoefficients.v; zeta/LiProcess.v; zeta/WeilPositivity.v
+- **E/R/R.** _Elements:_ Pairs of rationals (beta, gamma) — model points of the strip 0 < beta < 1; finite lists of them; the rational value li_process n zeros. _Roles:_ li_modulus_sq — the pointer of the side (1 on the line, > 1 to the left, < 1 to the right); the reflection beta \|-> 1 - beta — inverts the modulus; the symmetric pair — the unit of the count. _Rules:_ The contribution of a symmetric pair is -(m^n - 1)^2 / m^n: non-positive, zero exactly at beta = 1/2 (n >= 1). Hence 0 <= li_process n (sym_pairs l) iff all points are on the line. P4: the sign is forced by x + 1/x >= 2 for x > 0, with equality only at x = 1. _P4:_ 
+- **Classical counterpart.** Li's criterion: RH iff lambda_n >= 0 for all n >= 1, lambda_n = sum over zeros of 1 - (1 - 1/rho)^n; the functional equation pairs rho with 1 - rho. The inequality x + 1/x >= 2 for x > 0.
+- **Tags.** zeta, li-criterion, model, symmetric-pair, reflection, audit-part-13, 0-axioms
+- **Notes.** Написано аудитором при вычитке Части XIII (шаг 7, 05.12.2026); все объявления без допущений по Print Assumptions.
+
+**Lemmas (47):**
+
+| name | kind | role |
+|---|---|---|
+| `li_num` | Definition | числитель квадрата модуля: (1 − β)² + γ² |
+| `li_den` | Definition | знаменатель квадрата модуля: β² + γ² |
+| `li_den_pos` | Lemma | знаменатель положителен при β > 0 |
+| `li_num_pos` | Lemma | числитель положителен при β < 1 |
+| `li_num_reflect` | Lemma | отражение β ↦ 1 − β переводит числитель в знаменатель |
+| `li_den_reflect` | Lemma | отражение переводит знаменатель в числитель |
+| `li_modulus_sq_ratio` | Lemma | li_modulus_sq β γ есть отношение числителя к знаменателю |
+| `li_modulus_sq_minus_1` | Lemma | li_modulus_sq β γ − 1 = (1 − 2β) / (β² + γ²) |
+| `li_modulus_sq_pos` | Lemma | модуль положителен в полосе 0 < β < 1 |
+| `li_modulus_sq_reflect` | Theorem | ★ отражение обращает модуль: m(1 − β) · m(β) = 1 |
+| `div_pos_sign` | Lemma | знак частного при положительном знаменателе |
+| `div_zero_iff` | Lemma | частное с положительным знаменателем равно нулю ровно при нулевом числителе |
+| `li_modulus_sq_eq_1_iff` | Theorem | ★ модуль равен 1 в точности на прямой β = 1/2 |
+| `li_modulus_sq_gt_1_iff` | Theorem | слева от прямой модуль больше 1 |
+| `li_modulus_sq_lt_1_iff` | Theorem | справа от прямой модуль меньше 1 |
+| `Qpow_pos_loc` | Lemma | степень положительного числа положительна |
+| `Qpow_of_one` | Lemma | степень числа, равного 1, равна 1 |
+| `Qpow_inverse_pair` | Lemma | степени взаимно обратных чисел взаимно обратны |
+| `Qpow_lt_1` | Lemma | степень числа из (0, 1) с показателем ≥ 1 меньше 1 |
+| `Qpow_gt_1` | Lemma | степень числа, большего 1, с показателем ≥ 1 больше 1 |
+| `Qpow_eq_1_base` | Lemma | положительное основание, степень которого (показатель ≥ 1) равна 1, само равно 1 |
+| `pair_sum_identity` | Lemma | (1 − x) + (1 − y) = −(x − 1)² · y при x · y = 1 |
+| `pair_sum_nonpos` | Lemma | сумма по взаимно обратной паре неположительна |
+| `pair_sum_zero_iff` | Lemma | она равна нулю в точности при x = 1 |
+| `li_pair_powers` | Lemma | степени модулей точки и её отражения взаимно обратны |
+| `li_pair_power_pos` | Lemma | степень модуля отражённой точки положительна |
+| `li_pair_contribution_nonpos` | Theorem | ★ вклад симметричной пары неположителен |
+| `li_pair_contribution_zero_iff` | Theorem | ★ вклад симметричной пары равен нулю в точности при β = 1/2 (показатель ≥ 1) |
+| `li_process_pair` | Lemma | li_process на паре есть сумма двух вкладов |
+| `li_pair_criterion` | Theorem | ★ критерий для пары: значение неотрицательно в точности при β = 1/2 |
+| `li_pair_off_line_negative` | Corollary | ★ пара вне прямой даёт отрицательное значение при всяком n ≥ 1 |
+| `li_pair_criterion_all` | Corollary | критерий для пары с квантором по всем n ≥ 1 |
+| `sym_pairs` | Definition | симметричный список: каждая точка вместе с отражением |
+| `in_strip_pt` | Definition | точка в полосе: 0 < β < 1 |
+| `on_line_pt` | Definition | точка на прямой: β = 1/2 |
+| `li_fold_shift` | Lemma | свёртка с начальным значением есть начальное значение плюс li_process |
+| `li_process_cons` | Lemma | li_process на списке с головой: вклад головы плюс значение на хвосте |
+| `li_process_sym_nil` | Lemma | значение на пустом симметричном списке равно 0 |
+| `li_process_sym_cons` | Lemma | значение на симметричном списке: вклад пары плюс значение на остатке |
+| `li_process_sym_nonpos` | Theorem | ★ значение на симметричном списке неположительно |
+| `li_sym_criterion` | Theorem | ★ модельный критерий в обе стороны: значение при n ≥ 1 неотрицательно в точности тогда, когда все точки на прямой |
+| `li_sym_off_line_negative` | Corollary | симметричный список с точкой вне прямой даёт отрицательное значение при всяком n ≥ 1 |
+| `psd_diagonal_sym_iff` | Theorem | ★ psd_diagonal на симметричном списке выполнено в точности тогда, когда все точки на прямой |
+| `li_modulus_quarter` | Example | пример: модуль в точке β = 1/4, γ = 1 равен 25/17 |
+| `li_pair_quarter` | Example | пример: значение на паре (1/4, 1), (3/4, 1) при n = 1 равно −64/425 |
+| `li_pair_half` | Example | пример: значение на паре на прямой равно 0 |
+| `li_symmetric_summary` | Theorem | ★ сводная теорема: обращение модуля, указатель стороны, критерий для пары и для списка |
+
+**Key lemmas (deep):**
+
+- **`li_sym_criterion`** - Для списка точек полосы и n ≥ 1: значение li_process на симметричном списке неотрицательно в точности тогда, когда все точки лежат на прямой β = 1/2. Индукция по списку: значение есть сумма вкладов пар, каждый вклад неположителен (li_pair_contribution_nonpos), сумма неположительных чисел неотрицательна ровно тогда, когда все они нули, а вклад пары — нуль ровно при β = 1/2 (li_pair_contribution_zero_iff). _(li-criterion, model, both-directions)_
+- **`li_pair_contribution_zero_iff`** - Пусть x = mⁿ, y = m′ⁿ — степени модулей точки и её отражения; x · y = 1 (li_modulus_sq_reflect, Qpow_inverse_pair). Тогда (1 − x) + (1 − y) = −(x − 1)² · y (pair_sum_identity): сумма равна нулю ровно при x = 1, то есть при m = 1 (Qpow_eq_1_base, показатель ≥ 1), то есть при β = 1/2 (li_modulus_sq_eq_1_iff). _(symmetric-pair, am-gm)_
+
+**Uniqueness - score 1 (exposition).** Модельный критерий Ли в обе стороны для симметричных списков рациональных точек полосы; без аксиом.
+> _Caveat:_ Классический фон: критерий Ли (гипотеза Римана равносильна неотрицательности коэффициентов λ_n) и неравенство x + 1/x ≥ 2. Здесь — утверждение о МОДЕЛИ: список есть произвольный конечный список рациональных пар, а не нули дзеты; модельный коэффициент есть 1 − |1 − 1/ρ|^(2n), а не вещественная часть 1 − (1 − 1/ρ)^n. В модели пара вне прямой обнаруживается при всяком n ≥ 1. Своё — что в этой формализации модельный критерий получил обратное направление (прежде было только «все на прямой → значение ≥ 0», где каждое слагаемое равно нулю). Написано аудитором при вычитке Части XIII (шаг 7, 05.12.2026); все объявления без допущений по Print Assumptions.
 
