@@ -2,7 +2,7 @@
 
 _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**13 files / 49 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=7 / s1=6 / s0=0
+**14 files / 69 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=6 / s0=0
 
 ---
 
@@ -412,4 +412,42 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 2 (methods).** Лемма Йонеды (Nat(Hom(x,−),F)≅F x) конструктивно над сетоидами через два транспонирования и roundtrip.
 > _Caveat:_ Лемма Йонеды — фундаментальная классика; вклад — setoid-формализация, не новый результат.
+
+---
+
+## #2174 - `src/category/LevelEmbeddingEquivalence.v` - score 2 (methods)
+
+**Neighbouring levels: embed is full, faithful and (above the bottom) essentially surjective; the P1 obstruction lives at identity of the witness**
+
+- **Topic.** embed is full and faithful at every level; the total way down that replaces the witness (RewitnessFunctor); the two round trips are isomorphisms; CatEquiv between Sys(LS L) and Sys(LS (LS L)); no system and no equivalence at the bottom level; an unforgettable system is isomorphic to an embedded one and equal to none; up to identity the image of embed is exactly the forgettable part.
+- **Role.** Part XIV, step 1 of the audit (author decision 79-a): replaces the page claim «the level adjunction is not an equivalence because embed is not essentially surjective» by what the formalization proves.
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Imports.** LevelFunctors.v (embed, forget, P1 obstruction); SystemCategory.v; category/EquivalenceOfCategories.v (CatEquiv, is_full, is_faithful, is_ess_surjective)
+- **E/R/R.** _Elements:_ системы двух соседних уровней; свидетель уровня в критерии системы; морфизмы систем. _Roles:_ embed поднимает систему и сохраняет свидетеля; смена свидетеля (rewitness) опускает систему и ставит свидетелем уровень под ней; изоморфизм сравнивает носитель и предикат; тождество сравнивает ещё и свидетеля. _Rules:_ морфизм — отображение носителей, сохраняющее предикат; свидетель в нём не участвует; у вложенной системы свидетель строго ниже нижнего уровня (P1). _P4:_ свидетель — свободная метка системы (любой уровень ниже); носитель и предикат морфизм обязан уважать; поэтому свидетеля видит тождество и не видит изоморфизм.
+- **Classical counterpart.** A full, faithful and essentially surjective functor is an equivalence of categories — classical. NEW: nothing in category theory; the content concerns the ToS level hierarchy: a morphism of systems does not mention the level witness, so neighbouring levels above the bottom are equivalent categories, and the P1 obstruction to forgetting holds at the level of identity of the witness.
+- **Tags.** category-theory, levels, equivalence, P1, P3, methods
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `embed_full/embed_faithful_functor` | Theorem | embed полон и верен на каждом уровне |
+| `rewitness_obj/rewitness_mor/RewitnessFunctor` | Definition | спуск со сменой свидетеля, определён на всех системах верхнего уровня |
+| `embed_rewitness_iso/rewitness_embed_iso` | Theorem | оба круговых пути — изоморфизмы |
+| `embed_ess_surjective_above_bottom/rewitness_ess_surjective` | Theorem | ★ над дном embed достигает каждой системы с точностью до изоморфизма |
+| `level_equiv_above_bottom` | Definition | ★ CatEquiv соседних уровней над дном, с явными обратными |
+| `no_system_at_bottom/embed_not_ess_surjective_at_bottom/no_equivalence_at_bottom` | Theorem | на дне систем нет и эквивалентности нет |
+| `embed_obj_witness/embed_never_equals_unforgettable/embed_misses_witness_system` | Theorem | незабываемая система не равна ни одной вложенной |
+| `level_lt_proof_unique/embed_forget_obj_eq/embed_image_is_forgettable_part` | Theorem | доказательство порядка уровней единственно; вниз-и-вверх возвращает забываемую систему саму (равенство Лейбница); образ embed с точностью до тождества — ровно забываемая часть |
+| `forgettable_not_iso_invariant/P1_obstruction_is_identity_level` | Theorem | ★ забываемость меняется при изоморфизме; обструкция P1 стоит на уровне тождества |
+| `level_embedding_synthesis` | Theorem | свод: полон, верен, над дном существенно сюръективен, на дне — нет |
+
+**Key lemmas (deep):**
+
+- **`level_equiv_above_bottom`** - Соседние уровни над дном — эквивалентные категории: embed и спуск со сменой свидетеля образуют CatEquiv, все компоненты — тождественные отображения носителей. Следует из того, что морфизм систем свидетеля не упоминает. _(equivalence, levels)_
+- **`P1_obstruction_is_identity_level`** - Система, свидетель которой равен нижнему уровню, незабываема, не равна ни одной вложенной системе и изоморфна вложенной. Обструкция P1 различима тождеством и неразличима изоморфизмом — то же разделение, что P3_strictly_stronger_than_iso, между уровнями. _(P1, P3, identity-vs-isomorphism)_
+- **`no_equivalence_at_bottom`** - Между дном и следующим уровнем эквивалентности нет никакой: обратный функтор дал бы систему уровня L1, а таких систем нет. _(bottom-level)_
+
+**Uniqueness - score 2 (methods).** Точная картина сопряжения уровней: над дном соседние уровни эквивалентны как категории; с точностью до тождества образ embed — ровно забываемая часть; частичность forget — свойство тождества свидетеля, изоморфизм его не различает.
+> _Caveat:_ Внутреннее уточнение иерархии ToS, не результат теории категорий: всё следует из определения морфизма систем (носитель и предикат без свидетеля). [05.12.2026, Часть XIV, шаг 1, решение автора 79-а: файл создан взамен утверждения страницы 14.4 «сопряжение не эквивалентность: embed не существенно сюръективен»; все утверждения замкнуты по компилятору.]
 

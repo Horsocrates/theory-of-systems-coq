@@ -2216,3 +2216,4 @@ src/zeta/EulerSumProduct.v
 src/numbertheory/MangoldtIdentity.v
 src/numbertheory/PsiExpLcm.v
 src/zeta/LiSymmetricPair.v
+src/category/LevelEmbeddingEquivalence.v
