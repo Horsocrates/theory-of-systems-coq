@@ -463,3 +463,75 @@ s ↦ 1 − s называется центральной симметрией �
 
 - Правки страниц 13.2 (места 2.1–2.9), 13.1 (место 1.1), 13.5 (место 5.2) — после ответов на вопросы 47 и 48.
 - Ведомости глав 13.1, 13.2, 13.5 — вместе с правками страниц.
+
+### Слово автора и исполнение решений 46-а, 47-а, 48-а (05.12.2026)
+
+Слово автора: «46 - а; 47 - а; 48 - а ; делай».
+
+**47-а. Два корневых доказательства заменены; имена и формулировки прежние.**
+
+- `ZetaProcess.v`: перед `zeta_process_cauchy` поставлен блок с выписанным номером стадии — `inv_succ`,
+  `zeta_term_tele`, `zeta_tail_tele`, `zeta_tail_nonneg`, `zeta_stage_error`, `zeta_modulus`,
+  `inv_succ_modulus_lt`, `zeta_process_cauchy_explicit` (перенесён из `ZetaExplicitModulus.v`: доказательство
+  опирается на эти леммы, а новый файл сам импортирует `ZetaProcess.v`). `zeta_process_cauchy` доказана через
+  `zeta_process_cauchy_explicit`. Строка шапки «AXIOMS» приведена к новому состоянию («none»), в «KEY RESULTS»
+  добавлена строка о `zeta_process_cauchy_explicit`. Счёт: 33 `Qed` (было 25).
+- `ComplexZeta.v`: добавлен импорт `zeta.ZetaExplicitModulus`; `harmonic_diverges` доказана через
+  `harmonic_unbounded_explicit` (стадия `harmonic_index M`). Счёт `Qed` прежний (29).
+- `ZetaExplicitModulus.v`: перенесённое убрано; убраны и пять дублей, ставших лишними, — прежние утверждения сами
+  теперь стоят без цены (`zeta_process_cauchy_constructive`, `zeta_real_explicit`,
+  `zeta_gen_cauchy_constructive`, `pole_unbounded_constructive`, `zeta_dichotomy_constructive`). В файле остались
+  свидетель неограниченности (`harmonic_at_dyadic`, `harmonic_index`, `harmonic_unbounded_explicit`), примеры
+  (`zeta_modulus_example`, `harmonic_exceeds_3`) и сводная теорема `zeta_process_witnesses`. Счёт: 9 `Qed`,
+  11 объявлений.
+
+**48-а. Значение при k = 0.** `src/experimental/BernoulliNumbers.v`: формула слоя взята с B₁ = +1/2 —
+`bernoulli_plus` (значение 1/2 при n = 1, иначе `bernoulli n`), `zeta_neg k := −(bernoulli_plus (S k)) / (S k)`;
+`zeta_neg_0 : zeta_neg 0 == −(1#2)` (прежде `1#2`); добавлены `bernoulli_plus_1`, `bernoulli_plus_eq`,
+`zeta_neg_ordinary` (при k ≥ 1 формула читается с обычными числами Бернулли). Счёт: 37 `Qed` (было 34).
+Зависимые файлы (`ZetaNegative.v`, `AbelRegularization.v`, `CasimirProcess.v`, `VacuumEnergy.v`) собраны без
+правок; значения при k ≥ 1 прежние.
+
+**46-а. Слова карточки № 1821 и записи H73.** Карточка `RH_Statement.v`: заголовок, заявление, разбор ключевой
+леммы и роль в перечне приведены к формуле флагмана; оценка 3 → 1 (new-framing → exposition); в оговорку
+дописана датированная заметка. Запись H73 в `Книги/HIGHLIGHTS.md` — в принятой редакции.
+
+**Что проверил компилятор.**
+
+- Корпус: 2136 из 2137 (падает один чужой файл `src/algebra/GaloisBridgeQuinticS5.v`, как прежде).
+- Общая таблица допущений пересчитана (43 777 строк). Цену «закон исключённого третьего» сняли 30 утверждений,
+  новой цены не получило ни одно:
+
+| Файл | Сняли цену |
+|---|---|
+| `zeta/ZetaProcess.v` | 3: `zeta_process_cauchy`, `zeta_real`, `zeta_gen_cauchy` |
+| `zeta/ComplexZeta.v` | 5: `harmonic_diverges`, `pole_unbounded`, `zeta_dichotomy`, `zeta_1_unbounded`, `complex_zeta_summary` |
+| `zeta/ZeroFreeRegion.v` | 5: `pole_bound_unbounded`, `zeta_cube_unbounded`, `pole_drives_repulsion`, `gap_unbounded`, `zero_free_region_summary` |
+| `zeta/ExplicitFormula.v` | 3: `pole_correction_unbounded`, `explicit_formula_summary`, `explicit_formula_axiom_check` |
+| `zeta/RH_FinalAssessment.v` | 3: `proved_zeta_converges`, `tos_rh_verified`, `rh_grand_summary` |
+| `zeta/RH_Phase1_Synthesis.v` | 1: `rh_phase1_complete` |
+| `zeta/LiProcess.v` | 2: `process_cauchy`, `li_process_summary` |
+| `zeta/ZeroMigration.v` | 1: `cumulative_unbounded` |
+| `experimental/ZetaNegative.v` | 2: `zeta_2_converges`, `zeta_3_converges` |
+| `gauge/YMWallBreach.v` | 4: `ns_wall_standing`, `rh_wall_standing`, `three_millennium_updated`, `grand_total` |
+| `gauge/YM3DComplete.v` | 1: `three_millennium_level3` |
+
+- В файлах, названных Частью XIII, на законе исключённого третьего остаются шесть утверждений `EulerExtension.v`
+  (корень — `euler_convergent_k2`, шаг 5) и три утверждения `ZeroStructure.v` (на нём и на `L4_witness`).
+- В каталоге `src/zeta` есть ещё один корень того же рода, страницами Части не названный:
+  `ApproximateZeros.v`, `zeta_1_unbounded` (и следствие `zeta_1_no_approx_zero`) — собственное доказательство
+  неограниченности через закон исключённого третьего. Замена на `harmonic_unbounded_explicit` — по слову автора
+  (вопрос 52).
+
+**Ведомости.** Заметки мест 2.1–2.9, 1.1, 5.2, 5.4, 6.5, 7.7 дополнены (`_p13step3/spec-step3.cjs`, повторяемо).
+Два места закрыла сама формализация: глава 13.5, стр. 10 («всё с 0 аксиом») и сноска 2 (`gap_unbounded`,
+«0 аксиом») — переведены в «сходится». Две записи, прежде верные, устарели словами о цене и переведены в
+расхождение: глава 13.2, стр. 62 («оформление Коши — classic») и глава 13.7, стр. 235 («три сводки наследуют
+classic»). Страж: записей 7248, расхождений с компилятором 0, потерянных цитат 0, незакрытых 128.
+
+**Правки страниц подготовлены, не внесены:** `правки-часть-XIII/шаг-03-главы-XIII2-XIII1-XIII5.txt` — 16 правок
+(глава 13.2 — 12, глава 13.1 — 1, глава 13.5 — 3); пробный прогон прошёл, каждое «было» найдено ровно один раз.
+Вопросы автору: 49 (глава 13.2), 50 (глава 13.1), 51 (глава 13.5), 52 (`ApproximateZeros.v`).
+
+Страницы 13.6 (место 6.5) и 13.7 (место 7.7) в нескольких местах ещё называют прежнюю цену для утверждений,
+которые теперь стоят без аксиом; эти места стоят в своих шагах.

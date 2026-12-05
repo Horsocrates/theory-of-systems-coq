@@ -11,12 +11,13 @@
 (*    - zeta_term / zeta_partial: z partial sums                            *)
 (*    - Telescoping comparison: 1/(n+1)^2 <= 1/(n*(n+1)) for n >= 1        *)
 (*    - zeta_process_cauchy: z(k) converges for k >= 2                      *)
+(*      (zeta_process_cauchy_explicit: from stage zeta_modulus eps on)       *)
 (*    - zeta_1_not_cauchy: harmonic series diverges                         *)
 (*                                                                          *)
 (*  DESIGN: Integer exponents only -- exact Q arithmetic, no approximation. *)
 (*  Over Q we cannot compute n^s for non-integer s (requires roots).        *)
 (*                                                                          *)
-(*  AXIOMS: classic (via MonotoneConvergence -- q_inc_bounded_cauchy)        *)
+(*  AXIOMS: none (since 2026-12-05: the stage N(eps) is written out)         *)
 (*                                                                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -372,15 +373,127 @@ Qed.
 (* SECTION 4: ZETA CONVERGENCE                                               *)
 (* ========================================================================= *)
 
+(* The stage is written out (audit of Part XIII, step 3, 2026-12-05).        *)
+(* For k >= 2 the tail from stage m on is below 1/(m+1), hence the modulus   *)
+(* N(eps) = denominator of eps. No excluded middle. The earlier proof went   *)
+(* through monotone convergence of a bounded sequence and named no stage.    *)
+
+(** 1/(n+1) *)
+Definition inv_succ (n : nat) : Q := / inject_Z (Z.of_nat (S n)).
+
+Lemma inv_succ_pos : forall n : nat, 0 < inv_succ n.
+Proof.
+  intro n. unfold inv_succ. apply Qinv_lt_0_compat. apply inject_Z_Sn_pos.
+Qed.
+
+Lemma inv_succ_antitone : forall m n : nat,
+  (m <= n)%nat -> inv_succ n <= inv_succ m.
+Proof.
+  intros m n H. unfold inv_succ. apply Qinv_le_compat.
+  - apply inject_Z_Sn_pos.
+  - rewrite <- Zle_Qle. lia.
+Qed.
+
+(* --- The telescoping bound of the tail (k >= 2) --- *)
+
+(** One term: 1/(n+2)^k <= 1/(n+1) - 1/(n+2) *)
+Lemma zeta_term_tele : forall k n : nat,
+  (2 <= k)%nat ->
+  zeta_term k (S n) <= inv_succ n - inv_succ (S n).
+Proof.
+  intros k n Hk.
+  apply Qle_trans with (zeta_term 2 (S n)).
+  - apply zeta_term_k_monotone. exact Hk.
+  - unfold inv_succ. apply zeta_term_2_le_shifted_tele. lia.
+Qed.
+
+(** The tail from stage m to stage m + d *)
+Lemma zeta_tail_tele : forall k m d : nat,
+  (2 <= k)%nat ->
+  zeta_partial k (m + d) - zeta_partial k m <= inv_succ m - inv_succ (m + d).
+Proof.
+  intros k m d Hk. induction d as [|d IH].
+  - rewrite Nat.add_0_r. lra.
+  - rewrite Nat.add_succ_r. unfold zeta_partial in *. cbn [partial_sum].
+    assert (Ht := zeta_term_tele k (m + d) Hk). lra.
+Qed.
+
+(** The tail is non-negative (for every k) *)
+Lemma zeta_tail_nonneg : forall k m d : nat,
+  0 <= zeta_partial k (m + d) - zeta_partial k m.
+Proof.
+  intros k m d. induction d as [|d IH].
+  - rewrite Nat.add_0_r. lra.
+  - rewrite Nat.add_succ_r. unfold zeta_partial in *. cbn [partial_sum].
+    assert (Ht := zeta_term_nonneg k (S (m + d))). lra.
+Qed.
+
+(** The error of stage m: every later stage is closer than 1/(m+1) *)
+Theorem zeta_stage_error : forall k m d : nat,
+  (2 <= k)%nat ->
+  Qabs (zeta_partial k (m + d) - zeta_partial k m) < inv_succ m.
+Proof.
+  intros k m d Hk.
+  assert (H1 := zeta_tail_tele k m d Hk).
+  assert (H2 := zeta_tail_nonneg k m d).
+  assert (H3 := inv_succ_pos (m + d)).
+  rewrite Qabs_pos by exact H2. lra.
+Qed.
+
+(* --- The modulus of convergence --- *)
+
+(** The stage for accuracy eps: the denominator of eps *)
+Definition zeta_modulus (eps : Q) : nat := Pos.to_nat (Qden eps).
+
+(** 1/(N(eps)+1) < eps *)
+Lemma inv_succ_modulus_lt : forall eps : Q,
+  0 < eps -> inv_succ (zeta_modulus eps) < eps.
+Proof.
+  intros [p q] Hp. unfold zeta_modulus, inv_succ. cbn [Qden].
+  assert (Hp' : (0 < p)%Z).
+  { unfold Qlt in Hp. cbn [Qnum Qden] in Hp. lia. }
+  apply Qlt_shift_inv_r.
+  - apply inject_Z_Sn_pos.
+  - unfold Qlt, Qmult, inject_Z. cbn [Qnum Qden].
+    rewrite Nat2Z.inj_succ, positive_nat_Z.
+    assert (H0 : (0 <= (p - 1) * Z.succ (Z.pos q))%Z).
+    { apply Z.mul_nonneg_nonneg; lia. }
+    lia.
+Qed.
+
+(** The Cauchy property with the stage written out *)
+Theorem zeta_process_cauchy_explicit : forall k : nat,
+  (2 <= k)%nat ->
+  forall eps : Q, 0 < eps ->
+    forall m n : nat,
+      (zeta_modulus eps <= m)%nat -> (zeta_modulus eps <= n)%nat ->
+      Qabs (zeta_process k m - zeta_process k n) < eps.
+Proof.
+  intros k Hk eps Heps m n Hm Hn. unfold zeta_process.
+  assert (Hmod := inv_succ_modulus_lt eps Heps).
+  destruct (Nat.le_ge_cases m n) as [Hle | Hle].
+  - assert (E : n = (m + (n - m))%nat) by lia.
+    rewrite E. rewrite Qabs_Qminus.
+    assert (H := zeta_stage_error k m (n - m) Hk).
+    assert (Ha := inv_succ_antitone (zeta_modulus eps) m Hm).
+    apply Qlt_le_trans with (inv_succ m); [exact H|].
+    apply Qle_trans with (inv_succ (zeta_modulus eps)); [exact Ha | apply Qlt_le_weak; exact Hmod].
+  - assert (E : m = (n + (m - n))%nat) by lia.
+    rewrite E.
+    assert (H := zeta_stage_error k n (m - n) Hk).
+    assert (Ha := inv_succ_antitone (zeta_modulus eps) n Hn).
+    apply Qlt_le_trans with (inv_succ n); [exact H|].
+    apply Qle_trans with (inv_succ (zeta_modulus eps)); [exact Ha | apply Qlt_le_weak; exact Hmod].
+Qed.
+
 (** z(k) converges for k >= 2: the zeta process is Cauchy *)
+(** Proved with the stage written out: N(eps) = zeta_modulus eps *)
 Theorem zeta_process_cauchy : forall k : nat,
   (2 <= k)%nat ->
   is_cauchy (zeta_process k).
 Proof.
-  intros k Hk. unfold zeta_process.
-  apply partial_sum_nonneg_bound with 2.
-  - intros n. apply zeta_term_nonneg.
-  - intros n. apply zeta_partial_bounded. exact Hk.
+  intros k Hk eps Heps. exists (zeta_modulus eps). intros m n Hm Hn.
+  exact (zeta_process_cauchy_explicit k Hk eps Heps m n Hm Hn).
 Qed.
 
 (** Construct the Cauchy real z(k) for k >= 2 *)

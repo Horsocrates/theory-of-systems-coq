@@ -15,7 +15,8 @@
     B₀ = 1, B₁ = -1/2, B₂ = 1/6, B₃ = 0, B₄ = -1/30,
     B₅ = 0, B₆ = 1/42, B₇ = 0, B₈ = -1/30
 
-  Connection to ζ: ζ(-k) = -B_{k+1}/(k+1) for k ≥ 0.
+  Connection to ζ: ζ(-k) = -B_{k+1}/(k+1) for k ≥ 1, and ζ(0) = -1/2;
+  one formula for all k ≥ 0 with B₁ taken as +1/2 (bernoulli_plus).
   Connection to Casimir: energy involves ζ(-3) = 1/120.
 
   Depends on: stdlib/Combinatorics, SeriesConvergence, CauchyReal
@@ -304,16 +305,49 @@ Qed.
 (* ========================================================================= *)
 
 (**
-  ζ(-k) = -B_{k+1}/(k+1) for k ≥ 0.
+  ζ(-k) = -B⁺_{k+1}/(k+1) for k ≥ 0, where B⁺ is the Bernoulli sequence in the
+  convention B⁺₁ = +1/2 (every other value coincides with B).
+  With B₁ = -1/2 the formula -B_{k+1}/(k+1) holds for k ≥ 1 only and would give
+  +1/2 at k = 0; the classical value is ζ(0) = -1/2.
+  Corrected 2026-12-05 (audit of Part XIII, step 3): before that zeta_neg was
+  defined through B itself and zeta_neg_0 stated +1/2.
   These are EXACT RATIONAL NUMBERS.
 *)
 
-Definition zeta_neg (k : nat) : Q :=
-  -(bernoulli (S k)) / inject_Z (Z.of_nat (S k)).
+(** Bernoulli numbers in the convention B₁ = +1/2 *)
+Definition bernoulli_plus (n : nat) : Q :=
+  match n with
+  | S O => 1#2
+  | _ => bernoulli n
+  end.
 
-(** ζ(0) = -B₁/1 = -(-1/2)/1 = 1/2 *)
-Theorem zeta_neg_0 : zeta_neg 0 == (1#2).
+Lemma bernoulli_plus_1 : bernoulli_plus 1 == (1#2).
+Proof. reflexivity. Qed.
+
+(** Apart from n = 1 the two conventions coincide *)
+Lemma bernoulli_plus_eq : forall n : nat,
+  n <> 1%nat -> bernoulli_plus n = bernoulli n.
+Proof.
+  intros n Hn. destruct n as [|[|n]].
+  - reflexivity.
+  - exfalso. apply Hn. reflexivity.
+  - reflexivity.
+Qed.
+
+Definition zeta_neg (k : nat) : Q :=
+  -(bernoulli_plus (S k)) / inject_Z (Z.of_nat (S k)).
+
+(** ζ(0) = -B⁺₁/1 = -(1/2)/1 = -1/2 *)
+Theorem zeta_neg_0 : zeta_neg 0 == -(1#2).
 Proof. unfold zeta_neg. vm_compute. reflexivity. Qed.
+
+(** For k ≥ 1 the formula reads with the ordinary Bernoulli numbers *)
+Lemma zeta_neg_ordinary : forall k : nat,
+  (1 <= k)%nat ->
+  zeta_neg k = -(bernoulli (S k)) / inject_Z (Z.of_nat (S k)).
+Proof.
+  intros k Hk. unfold zeta_neg. rewrite bernoulli_plus_eq by lia. reflexivity.
+Qed.
 
 (** ★ ζ(-1) = -B₂/2 = -(1/6)/2 = -1/12 ★
     THE Casimir 1D number *)
@@ -351,5 +385,6 @@ Proof. unfold zeta_neg. vm_compute. reflexivity. Qed.
     power_sum_1_example, faulhaber_1, power_sum_diverges
 
   Part VI  — Zeta at negative integers:
-    zeta_neg_0, zeta_neg_1, zeta_neg_2, zeta_neg_3
+    bernoulli_plus_1, bernoulli_plus_eq,
+    zeta_neg_0, zeta_neg_ordinary, zeta_neg_1, zeta_neg_2, zeta_neg_3
 *)

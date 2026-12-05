@@ -287,7 +287,7 @@
    "claim": "- **С `classic` (L3) — наследуется через Cauchy/дзета-слой:** дзета как Cauchy-процесс; эйлерово расширение; нули частичных сумм; усечённая явная формула; структура нулей;",
    "page_price": "classic — по статусу файла-носителя",
    "verdict": "mismatch-price",
-   "note": "Место 7.7. По компилятору в этом ярусе много замкнутого: ContractionZeros.v — все 54 объявления; RH_Phase2_Synthesis.v — все 26 (включая zeta_phase2_complete); PartialSumZeros.v — все 29. На classic: ZetaProcess.v — 3, EulerExtension.v — 6, ExplicitFormula.v — 3, RH_Phase1_Synthesis.v — 1 (rh_phase1_complete), RH_FinalAssessment.v — 3. «Структура нулей» (ZeroStructure.v: zero_dichotomy, zero_structure, zero_classification) стоит на classic и на L4_witness — второй аксиоме, которой в строке нет. Страница оговаривает занижение (стр. 151–155); по компилятору ярусы называются точно. Лечится словами."
+   "note": "Место 7.7. По компилятору в этом ярусе много замкнутого: ContractionZeros.v — все 54 объявления; RH_Phase2_Synthesis.v — все 26 (включая zeta_phase2_complete); PartialSumZeros.v — все 29. На classic: ZetaProcess.v — 3, EulerExtension.v — 6, ExplicitFormula.v — 3, RH_Phase1_Synthesis.v — 1 (rh_phase1_complete), RH_FinalAssessment.v — 3. «Структура нулей» (ZeroStructure.v: zero_dichotomy, zero_structure, zero_classification) стоит на classic и на L4_witness — второй аксиоме, которой в строке нет. Страница оговаривает занижение (стр. 151–155); по компилятору ярусы называются точно. Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: в этом ярусе по компилятору замкнуты целиком также ZetaProcess.v, ExplicitFormula.v, RH_Phase1_Synthesis.v и RH_FinalAssessment.v; на законе исключённого третьего остаётся EulerExtension.v — 6 (и ZeroStructure.v — 3, с L4_witness). К шагу о месте 7.7.]"
   },
   {
    "line": 162,
@@ -305,7 +305,7 @@
    "claim": "синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`), шапки «1 axiom (classic)»); условная RH (`conditional_rh`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Единственное утверждение RH_Phase1_Synthesis.v на законе исключённого третьего. Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: Classical_Prop.classic."
+   "note": "До 05.12.2026 — единственное утверждение RH_Phase1_Synthesis.v на законе исключённого третьего; после решения автора 47-а замкнуто. Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 163,
@@ -602,7 +602,7 @@
    "claim": "Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
    "page_price": "наследует classic; шапка «1 axiom (classic)»",
    "verdict": "mismatch-price",
-   "note": "Место 7.7. zeta_phase2_complete замкнута, как и все 26 объявлений RH_Phase2_Synthesis.v; в RH_Phase1_Synthesis.v на classic одно утверждение — rh_phase1_complete. Счёт Qed (13 и 22) верен. Сверх цены: первая часть zeta_phase2_complete есть strip_sigma_is_half <-> strip_sigma_is_half, вторая — rh_face2_pnt_error := forall eps, 0 < eps -> critical_line == 1#2 /\\ 0 < eps (заключение от содержания не зависит); strip_sigma_is_half (ExplicitFormula.v; до 04.12.2026 — rh_holds) опровергнуто ядром (strip_sigma_is_half_false, RH_ModelStatementsRefuted.v)."
+   "note": "Место 7.7. zeta_phase2_complete замкнута, как и все 26 объявлений RH_Phase2_Synthesis.v; в RH_Phase1_Synthesis.v на classic одно утверждение — rh_phase1_complete. Счёт Qed (13 и 22) верен. Сверх цены: первая часть zeta_phase2_complete есть strip_sigma_is_half <-> strip_sigma_is_half, вторая — rh_face2_pnt_error := forall eps, 0 < eps -> critical_line == 1#2 /\\ 0 < eps (заключение от содержания не зависит); strip_sigma_is_half (ExplicitFormula.v; до 04.12.2026 — rh_holds) опровергнуто ядром (strip_sigma_is_half_false, RH_ModelStatementsRefuted.v). [05.12.2026, шаг 3, решение автора 47-а: rh_phase1_complete по компилятору замкнута, как и все 15 объявлений RH_Phase1_Synthesis.v. К шагу о месте 7.7.]"
   },
   {
    "line": 234,
@@ -620,7 +620,7 @@
    "claim": "Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:376): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: Classical_Prop.classic."
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:491): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 235,
@@ -655,8 +655,8 @@
    "file": "src/zeta/RH_FinalAssessment.v",
    "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
    "page_price": "три сводки наследуют classic",
-   "verdict": "ok",
-   "note": "Цена названа точно: в RH_FinalAssessment.v (16 Qed) на законе исключённого третьего стоят ровно proved_zeta_converges, rh_grand_summary, tos_rh_verified; остальные 22 объявления замкнуты."
+   "verdict": "mismatch-price",
+   "note": "Место 7.7. По компилятору после решения автора 47-а (05.12.2026) все 25 объявлений RH_FinalAssessment.v замкнуты: proved_zeta_converges, rh_grand_summary, tos_rh_verified сняли цену вместе с zeta_process_cauchy. Слова страницы «три сводки наследуют classic» устарели (до 05.12.2026 цена была названа точно). Лечится словами — к шагу о месте 7.7."
   },
   {
    "line": 235,
@@ -683,7 +683,7 @@
    "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:99): Theorem proved_zeta_converges : forall k, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: Classical_Prop.classic."
+   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:99): Theorem proved_zeta_converges : forall k, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 235,
@@ -692,7 +692,7 @@
    "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:281): Theorem rh_grand_summary : (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall K, 0 < zeta_partial 2 K) /\\ (forall x, 0 <= mertens_f x) /\\ (forall n zeros, exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den) /\\ (forall n zeros, Forall (fun bg => fst bg == (1#2)) zeros -> 0 <= li_process n zeros) /\\ (forall zeros, psd_diagonal zeros <-> (forall n, (1 <= n)%nat -> 0 <= li_process n  По компилятору: Classical_Prop.classic."
+   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:281): Theorem rh_grand_summary : (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall K, 0 < zeta_partial 2 K) /\\ (forall x, 0 <= mertens_f x) /\\ (forall n zeros, exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den) /\\ (forall n zeros, Forall (fun bg => fst bg == (1#2)) zeros -> 0 <= li_process n zeros) /\\ (forall zeros, psd_diagonal zeros <-> (forall n, (1 <= n)%nat -> 0 <= li_process n  По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 235,
@@ -701,7 +701,7 @@
    "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:265): Theorem tos_rh_verified : tos_rh_elements /\\ tos_rh_roles /\\ tos_rh_rules. По компилятору: Classical_Prop.classic."
+   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:265): Theorem tos_rh_verified : tos_rh_elements /\\ tos_rh_roles /\\ tos_rh_rules. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 235,

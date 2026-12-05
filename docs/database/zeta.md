@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**34 files / 792 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=16 / s1=13 / s0=1
+**34 files / 788 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=16 / s1=14 / s0=1
 
 ---
 
@@ -110,7 +110,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **`zeta_dichotomy`** - Дзета-дихотомия: при s≠1 процесс частичных сумм ограничен (Element), при s=1 расходится (полюс, role-limit). Дзета как процесс над Q, полюс = role-limit. Вена C в теории чисел. _(zeta, pole, dichotomy, process)_
 
 **Uniqueness - score 2 (new-framing).** Комплексная дзета над Q как процесс с дихотомией ограничен/полюс-в-1 (harmonic_diverges).
-> _Caveat:_ Значения дзеты и полюс классичны; ново — процессная дихотомия.
+> _Caveat:_ Значения дзеты и полюс классичны; ново — процессная дихотомия. [05.12.2026, Часть XIII, шаг 3, решение автора 47-а: доказательство harmonic_diverges заменено — стадия выписана (harmonic_index M и harmonic_unbounded_explicit из ZetaExplicitModulus.v), закон исключённого третьего не используется. По Print Assumptions все объявления файла без допущений (прежде пять — harmonic_diverges, pole_unbounded, zeta_dichotomy, zeta_1_unbounded, complex_zeta_summary — стояли на classic). Имя и формулировка теоремы прежние.]
 
 ---
 
@@ -575,9 +575,9 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 ---
 
-## #1821 - `src/zeta/RH_Statement.v` - score 3 (new-framing)
+## #1821 - `src/zeta/RH_Statement.v` - score 1 (exposition)
 
-**RH statement over Q: zeros <-> process <-> fixed-point**
+**Line statement for the strip predicate in three equivalent forms (not a statement of RH; the forms for any predicate of zero are in RH_Forms.v and LineReflection.v)**
 
 - **Topic.** strip_processes_on_line / strip_processes_re_to_half / strip_processes_re_self_reflect, their equivalences (strip_forms_equivalent), conjugate on the line, Re-Cauchy, the deviation bound, critical strip width.
 - **Role.** Zeta/RH (the statement, P4 form). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
@@ -585,20 +585,20 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ формулировки RH (нули/процесс/неподвижная точка). _Roles:_ RH как тройная эквивалентность. _Rules:_ strip_on_line_iff_re_to_half; strip_re_to_half_implies_self_reflect; strip_forms_equivalent. _P4:_ ★ RH переформулирована как нули⟺процесс⟺неподвижная точка (strip_forms_equivalent), аксиомо-свободно — вена C/E.
 - **Classical counterpart.** The Riemann Hypothesis statement (all nontrivial zeros on Re=1/2) is classical; NEW is only the P4 reformulation: RH as the equivalence zeros <-> process <-> fixed-point (strip_forms_equivalent), axiom-free.
-- **Tags.** zeta, RH, three-equivalence, fixed-point, new-framing
+- **Tags.** zeta, RH, three-equivalence, fixed-point, exposition
 
 **Lemmas (1):**
 
 | name | kind | role |
 |---|---|---|
-| `strip_processes_on_line strip_processes_re_to_half strip_processes_re_self_reflect strip_on_line_iff_re_to_half strip_re_to_half_implies_self_reflect strip_self_reflect_implies_re_to_half strip_forms_equivalent strip_on_line_conj_on_line strip_on_line_re_cauchy strip_on_line_deviation_bound` | Definition/Lemma | ★ три формулировки RH и их эквивалентность |
+| `strip_processes_on_line strip_processes_re_to_half strip_processes_re_self_reflect strip_on_line_iff_re_to_half strip_re_to_half_implies_self_reflect strip_self_reflect_implies_re_to_half strip_forms_equivalent strip_on_line_conj_on_line strip_on_line_re_cauchy strip_on_line_deviation_bound` | Definition/Lemma | три записи утверждения о процессах полосы и их эквивалентность |
 
 **Key lemmas (deep):**
 
-- **`strip_forms_equivalent`** - ★ RH переформулирована как ТРОЙНАЯ эквивалентность: нули-на-линии ⟺ процесс-свойство ⟺ неподвижная-точка-отражения, аксиомо-свободно над Q. Книжный флагман Части XIII: RH как процессный/неподвижно-точечный вопрос (вена C/E). НЕ доказательство — переобрамление. _(RH, three-equivalence, fixed-point, flagship)_
+- **`strip_forms_equivalent`** - Три записи одного утверждения о процессах полосы эквивалентны: все на прямой ⟺ вещественная часть сходится к 1/2 ⟺ вещественная часть сходится к своему отражению; без аксиом над Q. Гипотезой Римана утверждение не является: предикат полосы условия на дзету не содержит, и при нём утверждение ложно (RH_Forms.v). Формы для всякого предиката нуля — RH_forms_equivalent и RH_four_forms_equivalent. _(RH, three-equivalence, fixed-point, strip-predicate)_
 
-**Uniqueness - score 3 (new-framing).** RH как тройная эквивалентность нули⟺процесс⟺неподвижная точка (strip_forms_equivalent), аксиомо-свободно — книжный флагман Части XIII.
-> _Caveat:_ НЕ доказательство RH; переобрамление формулировки как процессного/неподвижно-точечного вопроса (с честной границей в ContractionZeros: отражение — изометрия не сжатие). [04.12.2026, Часть XIII, шаг 1: определения переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect. Постановкой гипотезы Римана они не являются: предикат in_strip_cauchy условия на дзету не содержит, и каждое из трёх утверждений опровергнуто без допущений в zeta/RH_Forms.v (strip_processes_on_line_false и два других); формы для произвольного предиката нуля и их эквивалентность — там же (RH_forms_equivalent). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.] [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — is_nontrivial_zero → in_strip_cauchy; RH_zeros_iff_process → strip_on_line_iff_re_to_half; RH_process_implies_fixed → strip_re_to_half_implies_self_reflect; RH_fixed_implies_process → strip_self_reflect_implies_re_to_half; RH_all_equivalent → strip_forms_equivalent; RH_conj_on_line → strip_on_line_conj_on_line; RH_re_cauchy → strip_on_line_re_cauchy; RH_deviation_bound → strip_on_line_deviation_bound. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
+**Uniqueness - score 1 (exposition).** Три записи одного утверждения о процессах полосы (на прямой ⟺ вещественная часть сходится к 1/2 ⟺ вещественная часть сходится к своему отражению) эквивалентны (strip_forms_equivalent), без аксиом. Гипотезой Римана это утверждение не является: предикат полосы условия на дзету не содержит, и при нём оно ложно (RH_Forms.v). Флагман Части XIII — формы для всякого предиката нуля: RH_Forms.v (RH_forms_equivalent) и LineReflection.v (RH_four_forms_equivalent; гипотеза читается как «каждый нуль — неподвижная точка отражения s ↦ 1 − s̄»).
+> _Caveat:_ Не доказательство и не постановка гипотезы Римана: утверждение о процессах полосы (честная граница — ContractionZeros: отражение есть изометрия, сжатием оно не является). [04.12.2026, Часть XIII, шаг 1: определения переименованы по смыслу (решение автора 36-б): RH_zeros → strip_processes_on_line, RH_process → strip_processes_re_to_half, RH_fixed → strip_processes_re_self_reflect. Постановкой гипотезы Римана они не являются: предикат in_strip_cauchy условия на дзету не содержит, и каждое из трёх утверждений опровергнуто без допущений в zeta/RH_Forms.v (strip_processes_on_line_false и два других); формы для произвольного предиката нуля и их эквивалентность — там же (RH_forms_equivalent). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.] [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — is_nontrivial_zero → in_strip_cauchy; RH_zeros_iff_process → strip_on_line_iff_re_to_half; RH_process_implies_fixed → strip_re_to_half_implies_self_reflect; RH_fixed_implies_process → strip_self_reflect_implies_re_to_half; RH_all_equivalent → strip_forms_equivalent; RH_conj_on_line → strip_on_line_conj_on_line; RH_re_cauchy → strip_on_line_re_cauchy; RH_deviation_bound → strip_on_line_deviation_bound. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.] [05.12.2026, решение автора 46-а: слова карточки (заголовок, заявление, разбор ключевой леммы, роль в перечне) и оценка приведены к формуле флагмана; оценка 3 → 1 (new-framing → exposition).]
 
 ---
 
@@ -770,7 +770,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 - **Topic.** Zeta term/partial/process, terms positive/<=1/monotone, shifted-telescope bound, partial bounded, the process Cauchy, zeta_1 not Cauchy (diverges), the generalized zeta process.
 - **Role.** Zeta (zeta as process, vein C). Self-contained.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Counts.** Qed 33 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ дзета-члены; частичные суммы; процесс. _Roles:_ дзета как Cauchy-процесс; полюс в 1 как role-limit. _Rules:_ zeta_process_cauchy; zeta_diverges_at_1. _P4:_ ★ дзета ЕСТЬ процесс частичных сумм (Element); Cauchy для Re≥2, расходится при s=1 (полюс, role-limit).
 - **Classical counterpart.** Zeta(s) as a Cauchy process of partial sums (convergent for s>=2, divergent at 1) is the constructive view; NEW is only the P4 framing: zeta IS a process, monotone, Cauchy for Re>=2, diverging at 1.
@@ -780,14 +780,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `zeta_term zeta_partial zeta_process zeta_term_le_1 zeta_partial_bounded zeta_process_cauchy zeta_process_monotone_k zeta_1_not_cauchy zeta_diverges_at_1 zeta_gen_cauchy` | Definition/Lemma | ★ дзета-процесс Cauchy, расходимость при 1 |
+| `zeta_term zeta_partial zeta_process zeta_term_le_1 zeta_partial_bounded inv_succ zeta_tail_tele zeta_stage_error zeta_modulus zeta_process_cauchy_explicit zeta_process_cauchy zeta_process_monotone_k zeta_1_not_cauchy zeta_diverges_at_1 zeta_gen_cauchy` | Definition/Lemma | ★ дзета-процесс Cauchy, расходимость при 1 |
 
 **Key lemmas (deep):**
 
 - **`zeta_process_cauchy`** - Дзета(s) ЕСТЬ Cauchy-процесс частичных сумм (через сдвинутый телескоп) для Re≥2 над Q, монотонный; при s=1 расходится (zeta_diverges_at_1, полюс). Вена C в теории чисел: дзета как процесс, полюс = role-limit. _(zeta, process, cauchy, vein-C)_
 
 **Uniqueness - score 2 (new-framing).** Дзета как Cauchy-процесс частичных сумм над Q (сходится Re≥2, расходится при 1=полюс) — вена C.
-> _Caveat:_ Дзета как ряд классична; ново — явное P4/процесс-обрамление.
+> _Caveat:_ Дзета как ряд классична; ново — явное P4/процесс-обрамление. [05.12.2026, Часть XIII, шаг 3, решение автора 47-а: доказательство zeta_process_cauchy заменено — номер стадии выписан (zeta_modulus ε — знаменатель ε; в файл добавлены zeta_tail_tele, zeta_stage_error, zeta_process_cauchy_explicit), закон исключённого третьего не используется. По Print Assumptions все объявления файла без допущений (прежде три — zeta_process_cauchy, zeta_real, zeta_gen_cauchy — стояли на classic). Имя и формулировка теоремы прежние.]
 
 ---
 
@@ -1000,35 +1000,22 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 ## #2168 - `src/zeta/ZetaExplicitModulus.v` - score 1 (exposition)
 
-**Zeta as a process with written-out witnesses: Cauchy property for k >= 2 with the modulus N(eps) = denominator of eps; unboundedness of harmonic sums with the stage 2^(2 * numerator) - 1; no excluded middle, 0 axioms**
+**Witnesses of the zeta process: unboundedness of harmonic sums with the stage 2^(2 * numerator) - 1 written out; both witnesses together; no excluded middle, 0 axioms**
 
-- **Topic.** inv_succ n = 1/(n+1). zeta_tail_tele: for k >= 2 the tail from stage m to stage m + d is at most 1/(m+1) - 1/(m+d+1). zeta_stage_error: every later stage is closer than 1/(m+1). zeta_modulus eps := denominator of eps; zeta_process_cauchy_explicit: all stages from zeta_modulus eps on differ by less than eps; zeta_process_cauchy_constructive: is_cauchy (zeta_process k) without excluded middle (ZetaProcess.v proves it through monotone convergence, on classic). dyadic_index j = 2^j - 1; harmonic_at_dyadic: zeta_partial 1 (2^j - 1) >= 1 + j/2; harmonic_index M; harmonic_unbounded_explicit: M < zeta_partial 1 (harmonic_index M) for every rational M (ComplexZeta.v proves unboundedness on classic). zeta_dichotomy_constructive.
-- **Role.** Audit of the tome «Математика», Part XIII, step 3 (2026-12-05). Pages 13.2 and 13.5 spoke of an explicit telescoping estimate and an explicit modulus; the formalization proved both statements through excluded middle and named no stage. The file gives the witnesses. The limit itself stays a role-limit.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith PeanoNat; CauchyReal.v; SeriesConvergence.v; ProcessGeneral.v; zeta/ZetaProcess.v
-- **E/R/R.** _Elements:_ Partial sums zeta_partial k N (rational numbers); the stage N; a rational accuracy eps; a rational bound M; the numbers 1/(n+1). _Roles:_ zeta_modulus eps — the modulus of convergence (a written-out stage for accuracy eps, k >= 2); harmonic_index M — the witness of unboundedness (a written-out stage at which the harmonic sum exceeds M, k = 1); the limit of the process — a role-limit, not built. _Rules:_ For k >= 2 the tail is bounded by the telescoping difference; every doubled block of the harmonic sum adds at least 1/2. P4: the appeal to excluded middle was not forced by the statements — the telescoping bound and the doubling name the stage; the price belonged to the proof, not to the theorem. _P4:_ 
-- **Classical counterpart.** Convergence of sum 1/n^k for k >= 2 (telescoping comparison with 1/(n(n+1))) and divergence of the harmonic series (Oresme grouping). Here both come with explicit witnesses: a modulus of convergence and a stage of exceeding any bound.
-- **Tags.** zeta, process, Cauchy, modulus-of-convergence, harmonic, constructive, audit-part-13, 0-axioms
-- **Notes.** Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions.
+- **Topic.** dyadic_index j = 2^j - 1; harmonic_at_dyadic: zeta_partial 1 (2^j - 1) >= 1 + j/2; harmonic_index M; harmonic_unbounded_explicit: M < zeta_partial 1 (harmonic_index M) for every rational M. ComplexZeta.v proves harmonic_diverges and pole_unbounded from it (before 2026-12-05: through excluded middle). The modulus of convergence (zeta_modulus, zeta_process_cauchy_explicit) lives in ZetaProcess.v since 2026-12-05; here: zeta_modulus_example and zeta_process_witnesses (both witnesses together).
+- **Role.** Audit of the tome «Математика», Part XIII, step 3 (2026-12-05). Pages 13.2 and 13.5 spoke of an explicit telescoping estimate and an algorithmic statement of divergence; the formalization proved both statements through excluded middle and named no stage. By the decision of the author (47-a) the two root proofs were replaced by proofs with the stage written out; this file holds the witness of unboundedness. The limit itself stays a role-limit.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith PeanoNat; CauchyReal.v; SeriesConvergence.v; zeta/ZetaProcess.v
+- **E/R/R.** _Elements:_ Partial sums zeta_partial k N (rational numbers); the stage N; a rational bound M; a rational accuracy eps. _Roles:_ harmonic_index M — the witness of unboundedness (a written-out stage at which the harmonic sum exceeds M, k = 1); zeta_modulus eps (ZetaProcess.v) — the modulus of convergence (k >= 2); the limit of the process — a role-limit, not built. _Rules:_ Every doubled block of the harmonic sum adds at least 1/2; for k >= 2 the tail is bounded by the telescoping difference (ZetaProcess.v). P4: the appeal to excluded middle was not forced by the statements — the telescoping bound and the doubling name the stage; the price belonged to the proof, not to the theorem. _P4:_ 
+- **Classical counterpart.** Divergence of the harmonic series (Oresme grouping), with an explicit witness: a stage at which the partial sum exceeds any given rational bound.
+- **Tags.** zeta, process, harmonic, witness, modulus-of-convergence, constructive, audit-part-13, 0-axioms
+- **Notes.** Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions. По решению автора 47-а (05.12.2026) модуль сходимости и свойство Коши с выписанным номером перенесены в ZetaProcess.v, а доказательства zeta_process_cauchy (ZetaProcess.v) и harmonic_diverges (ComplexZeta.v) заменены на доказательства с выписанным номером стадии.
 
-**Lemmas (26):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `inv_succ` | Definition | число 1/(n+1) |
-| `inv_succ_pos` | Lemma | служебная: 1/(n+1) положительно |
-| `inv_succ_antitone` | Lemma | служебная: 1/(n+1) убывает с ростом n |
-| `zeta_term_tele` | Lemma | одно слагаемое при k ≥ 2 не превосходит телескопической разности 1/(n+1) − 1/(n+2) |
-| `zeta_tail_tele` | Lemma | хвост суммы от стадии m до стадии m + d не превосходит 1/(m+1) − 1/(m+d+1) |
-| `zeta_tail_nonneg` | Lemma | хвост суммы неотрицателен |
-| `zeta_stage_error` | Theorem | ★ погрешность стадии m: всякая более поздняя стадия ближе, чем 1/(m+1) |
-| `zeta_modulus` | Definition | модуль сходимости: стадия для точности ε — знаменатель ε |
-| `inv_succ_modulus_lt` | Lemma | 1/(N(ε)+1) меньше ε |
-| `zeta_process_cauchy_explicit` | Theorem | ★ свойство Коши с выписанным номером: при k ≥ 2 все стадии, начиная с zeta_modulus ε, отличаются меньше чем на ε |
-| `zeta_process_cauchy_constructive` | Theorem | ★ прежнее утверждение zeta_process_cauchy без закона исключённого третьего |
-| `zeta_real_explicit` | Definition | вещественное число ζ(k) как процесс Коши, с конструктивным доказательством внутри |
-| `zeta_gen_cauchy_constructive` | Lemma | то же для общего процесса (is_cauchy_gen), без закона исключённого третьего |
-| `zeta_modulus_example` | Example | пример: точность 1/1000 достигается со стадии 1000 |
+| `zeta_modulus_example` | Example | пример модуля сходимости (zeta_modulus из ZetaProcess.v): точность 1/1000 достигается со стадии 1000 |
 | `dyadic_index` | Fixpoint | стадии 0, 1, 3, 7, …: каждая следующая удваивает число слагаемых |
 | `dyadic_index_closed` | Lemma | dyadic_index j = 2^j − 1 |
 | `harmonic_block_half` | Lemma | удвоенный блок гармонической суммы прибавляет не меньше 1/2 |
@@ -1036,18 +1023,15 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `Q_lt_succ_num` | Lemma | служебная: всякое рациональное число меньше, чем 1 + его числитель (взятый натуральным) |
 | `harmonic_index` | Definition | свидетель неограниченности: стадия, на которой гармоническая сумма превосходит M |
 | `harmonic_unbounded_explicit` | Theorem | ★ неограниченность с выписанным номером: M меньше гармонической суммы на стадии harmonic_index M, для всякого рационального M |
-| `pole_unbounded_constructive` | Corollary | ★ прежнее утверждение pole_unbounded без закона исключённого третьего |
 | `harmonic_index_example` | Example | пример: для M = 3 свидетель — стадия 63 |
 | `harmonic_exceeds_3` | Corollary | пример: гармоническая сумма на стадии 63 больше 3 |
-| `zeta_dichotomy_constructive` | Theorem | ★ дихотомия «k = 1 — не процесс Коши, k ≥ 2 — процесс Коши» без закона исключённого третьего |
-| `zeta_process_witnesses` | Theorem | оба свидетеля вместе: модуль сходимости при k ≥ 2 и стадия неограниченности при k = 1 |
+| `zeta_process_witnesses` | Theorem | ★ оба свидетеля вместе: модуль сходимости при k ≥ 2 и стадия неограниченности при k = 1 |
 
 **Key lemmas (deep):**
 
-- **`zeta_process_cauchy_explicit`** - Свойство Коши частичных сумм при k ≥ 2 с выписанным номером стадии: N(ε) — знаменатель ε. Доказательство — телескопическая оценка хвоста (zeta_tail_tele), без закона исключённого третьего. Прежнее доказательство (ZetaProcess.v) шло через монотонную сходимость ограниченной последовательности и номера не называло. _(zeta, Cauchy, modulus, constructive)_
-- **`harmonic_unbounded_explicit`** - Неограниченность гармонических сумм с выписанным номером стадии: на стадии 2^j − 1 сумма не меньше 1 + j/2 (группировка Орема, harmonic_at_dyadic), и для всякого рационального M стадия harmonic_index M даёт сумму больше M. Прежнее доказательство (ComplexZeta.v) брало закон исключённого третьего. _(harmonic, unbounded, witness, constructive)_
-- **`zeta_dichotomy_constructive`** - Дихотомия «k = 1 — не процесс Коши, k ≥ 2 — процесс Коши» без допущений. _(zeta, dichotomy)_
+- **`harmonic_unbounded_explicit`** - Неограниченность гармонических сумм с выписанным номером стадии: на стадии 2^j − 1 сумма не меньше 1 + j/2 (группировка Орема, harmonic_at_dyadic), и для всякого рационального M стадия harmonic_index M даёт сумму больше M. До 05.12.2026 доказательство harmonic_diverges в ComplexZeta.v брало закон исключённого третьего; теперь оно идёт через эту теорему. _(harmonic, unbounded, witness, constructive)_
+- **`zeta_process_witnesses`** - Оба свидетеля вместе: при k ≥ 2 все стадии, начиная с zeta_modulus ε, отличаются меньше чем на ε (zeta_process_cauchy_explicit, ZetaProcess.v); при k = 1 гармоническая сумма на стадии harmonic_index M больше M. _(zeta, modulus, witness)_
 
-**Uniqueness - score 1 (exposition).** Свойство Коши дзета-процесса при k ≥ 2 с выписанным модулем сходимости и неограниченность гармонических сумм с выписанной стадией — без закона исключённого третьего.
-> _Caveat:_ Оба рассуждения классические: телескопическая оценка хвоста ряда обратных квадратов и группировка Орема для гармонического ряда; явные модули сходимости — обычный приём конструктивного анализа. Своё здесь — что в формализации оба утверждения теперь стоят без закона исключённого третьего и номер стадии выписан. Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions.
+**Uniqueness - score 1 (exposition).** Неограниченность гармонических сумм с выписанной стадией и сводная теорема о двух свидетелях дзета-процесса (модуль сходимости при k ≥ 2, стадия неограниченности при k = 1) — без закона исключённого третьего.
+> _Caveat:_ Рассуждение классическое: группировка Орема для гармонического ряда; явные свидетели — обычный приём конструктивного анализа. Своё здесь — что в формализации неограниченность гармонических сумм стоит без закона исключённого третьего и номер стадии выписан. Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions. По решению автора 47-а (05.12.2026) модуль сходимости и свойство Коши с выписанным номером перенесены в ZetaProcess.v, а доказательства zeta_process_cauchy (ZetaProcess.v) и harmonic_diverges (ComplexZeta.v) заменены на доказательства с выписанным номером стадии.
 

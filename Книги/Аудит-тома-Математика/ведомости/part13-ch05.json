@@ -9,8 +9,8 @@
    "theorem": null,
    "claim": "в репозитории доказаны *рациональные и алгебраические* куски (тождества,\nоценки, счётные процессы — всё с 0 аксиом)",
    "page_price": "всё с 0 аксиом",
-   "verdict": "mismatch-price",
-   "note": "Место 5.2. По компилятору в ZeroFreeRegion.v пять утверждений из 25 стоят на законе исключённого третьего: pole_bound_unbounded, zeta_cube_unbounded, pole_drives_repulsion, gap_unbounded, zero_free_region_summary. Источник цены — неограниченность гармонических сумм (harmonic_diverges, pole_unbounded; место 2.3). TrigInequality.v (39 объявлений) и ZeroCountingProcess.v (39) замкнуты."
+   "verdict": "ok",
+   "note": "Место 5.2. Исправлено 05.12.2026 формализацией (шаг 3, решение автора 47-а). По компилятору все 25 объявлений ZeroFreeRegion.v замкнуты (прежде пять стояли на законе исключённого третьего через pole_unbounded); TrigInequality.v (39) и ZeroCountingProcess.v (39) замкнуты. Слова страницы «всё с 0 аксиом» отвечают компилятору."
   },
   {
    "line": 14,
@@ -46,7 +46,7 @@
    "claim": "*полюсная оценка*: растущий\nразрыв между $k=1$ (расходимость) и $k\\ge 2$ (`pole_large`, `gap_unbounded`)",
    "page_price": "",
    "verdict": "mismatch-statement",
-   "note": "Место 5.4. pole_large : forall N, 4 <= N -> 1 < pole_lower_bound N 0, где pole_lower_bound N delta := harmonic_sum N − delta·N²; при delta = 0 это «гармоническая сумма от N = 4 больше 1». Разрыва между k = 1 и k ≥ 2 в ней нет; растущий разрыв — gap_unbounded (на classic). Нули и прямая Re s = 1 в обоих утверждениях не участвуют (страница называет их «рациональным surrogate»). Лечится словами."
+   "note": "Место 5.4. pole_large : forall N, 4 <= N -> 1 < pole_lower_bound N 0, где pole_lower_bound N delta := harmonic_sum N − delta·N²; при delta = 0 это «гармоническая сумма от N = 4 больше 1». Разрыва между k = 1 и k ≥ 2 в ней нет; растущий разрыв — gap_unbounded (на classic). Нули и прямая Re s = 1 в обоих утверждениях не участвуют (страница называет их «рациональным surrogate»). Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: gap_unbounded по компилятору замкнута.]"
   },
   {
    "line": 133,
@@ -54,7 +54,7 @@
    "claim": "`TrigInequality.v` (алгебраическое $2(1+x)^2\\ge 0$ над $ℚ$), `ZeroFreeRegion.v`\n(полюсная оценка, модельная ширина $c/(1+|t|)$) и `ZeroCountingProcess.v` (грубая оценка\nсчёта $K(T+1)$) — *0 аксиом*; синтез `RH_Phase1_Synthesis.v` и слой\n`PartialSumZeros.v` наследуют `classic`.",
    "page_price": "ZeroFreeRegion.v — 0 аксиом; RH_Phase1_Synthesis.v и PartialSumZeros.v наследуют classic",
    "verdict": "mismatch-price",
-   "note": "Место 5.2. По компилятору в двух местах наоборот. ZeroFreeRegion.v: пять утверждений на законе исключённого третьего (остальные 20 замкнуты). PartialSumZeros.v: все 29 объявлений замкнуты. RH_Phase1_Synthesis.v: на classic одно — rh_phase1_complete (остальные 14 замкнуты). TrigInequality.v и ZeroCountingProcess.v замкнуты — верно. Лечится словами; цена ZeroFreeRegion.v уйдёт после доведения места 2.3."
+   "note": "Место 5.2. По компилятору в двух местах наоборот. ZeroFreeRegion.v: пять утверждений на законе исключённого третьего (остальные 20 замкнуты). PartialSumZeros.v: все 29 объявлений замкнуты. RH_Phase1_Synthesis.v: на classic одно — rh_phase1_complete (остальные 14 замкнуты). TrigInequality.v и ZeroCountingProcess.v замкнуты — верно. Лечится словами; цена ZeroFreeRegion.v уйдёт после доведения места 2.3. [05.12.2026, шаг 3, решение автора 47-а: ZeroFreeRegion.v (25) и RH_Phase1_Synthesis.v (15) по компилятору замкнуты целиком, как и PartialSumZeros.v (29); слова «наследуют classic» о двух последних устарели. Правка страницы подготовлена (правки-часть-XIII/шаг-03-главы-XIII2-XIII1-XIII5.txt), внесение — по слову автора; до внесения вердикт прежний.]"
   },
   {
    "line": 146,
@@ -80,8 +80,8 @@
    "file": "src/zeta/ZeroFreeRegion.v",
    "claim": "`src/zeta/ZeroFreeRegion.v` (в шапке: «AXIOMS: none», 0 аксиом): `pole_lower_bound`, `pole_lower_bound_nonneg`, `pole_lower_bound_monotone` и `pole_large` — нижняя оценка «полюсного» вклада, выражающая отталкивание нулей от $\\Re s=1$ на рациональном/процессном уровне; также `mertens_combination`, `gap_unbounded`, `integer_zero_free` и *модельная* ширина $\\texttt{dvp\\_width}=c/(1+|t|)$ с $\\texttt{dvp\\_boundary}=1-\\texttt{dvp\\_width}\\to 1$. *Важно:* $c/(1+|t|)$ — рациональный surrogate, а *не* классическая ширина $c/\\log|t|$. Полная *комплексная* зона де ла Валле-Пуссена $\\Re s>1-c/\\log|t|$ — классический результат; в файле формализована его рациональная, оценочная сторона.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-price",
-   "note": "Место 5.2. gap_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N - zeta_partial 2 N стоит на Classical_Prop.classic (через pole_unbounded). Шапка файла («AXIOMS: none») с компилятором расходится."
+   "verdict": "ok",
+   "note": "Место 5.2. Исправлено 05.12.2026 формализацией (шаг 3, решение автора 47-а). gap_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N - zeta_partial 2 N по компилятору замкнута (прежде — на classic через pole_unbounded), как и все 25 объявлений файла. Слова сноски «0 аксиом» отвечают компилятору."
   },
   {
    "line": 147,
@@ -252,7 +252,7 @@
    "claim": "`zero_squeeze`, reflection distance; наследует `classic`. Это процессный каркас, а не доказательство миграции всех нулей $\\zeta_N$ к прямой.",
    "page_price": "наследует classic",
    "verdict": "mismatch-price",
-   "note": "Место 5.2. zero_squeeze : forall sigma, 0 < sigma -> sigma < 1 -> 0 < reflect_sigma sigma /\\ reflect_sigma sigma < 1 — замкнута, как и все 29 объявлений PartialSumZeros.v."
+   "note": "Место 5.2. zero_squeeze : forall sigma, 0 < sigma -> sigma < 1 -> 0 < reflect_sigma sigma /\\ reflect_sigma sigma < 1 — замкнута, как и все 29 объявлений PartialSumZeros.v. [05.12.2026, шаг 3: правка слов подготовлена — «по компилятору без аксиом». Правка страницы подготовлена (правки-часть-XIII/шаг-03-главы-XIII2-XIII1-XIII5.txt), внесение — по слову автора; до внесения вердикт прежний.]"
   }
  ]
 }

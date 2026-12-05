@@ -46,7 +46,7 @@
    "claim": "- **С `classic` (L3):** Cauchy-оформление дзеты/эйлерова процесса; усечённая явная формула (`ExplicitFormula`); синтезы свободной зоны и фаз 1/2.",
    "page_price": "ExplicitFormula и синтезы фаз 1/2 — classic; рациональное ядро свободной зоны — 0 аксиом",
    "verdict": "mismatch-price",
-   "note": "Место 6.5. По компилятору: ExplicitFormula.v — на classic три утверждения из 36 (pole_correction_unbounded, explicit_formula_summary, explicit_formula_axiom_check); названные в сноске 4 explicit_formula_computable и explicit_formula_step замкнуты. RH_Phase1_Synthesis.v — одно из 15; RH_Phase2_Synthesis.v — все 26 замкнуты. В строке «0 аксиом» (стр. 116) названо «рациональное ядро свободной зоны», а в ZeroFreeRegion.v пять утверждений стоят на classic (место 5.2). LogZeta.v (40) и PrimeSumBounds.v (33) замкнуты — верно. Лечится словами."
+   "note": "Место 6.5. По компилятору: ExplicitFormula.v — на classic три утверждения из 36 (pole_correction_unbounded, explicit_formula_summary, explicit_formula_axiom_check); названные в сноске 4 explicit_formula_computable и explicit_formula_step замкнуты. RH_Phase1_Synthesis.v — одно из 15; RH_Phase2_Synthesis.v — все 26 замкнуты. В строке «0 аксиом» (стр. 116) названо «рациональное ядро свободной зоны», а в ZeroFreeRegion.v пять утверждений стоят на classic (место 5.2). LogZeta.v (40) и PrimeSumBounds.v (33) замкнуты — верно. Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: ExplicitFormula.v (36) и RH_Phase1_Synthesis.v (15) по компилятору замкнуты целиком; слова страницы о classic для них устарели — к шагу о месте 6.5.]"
   },
   {
    "line": 118,

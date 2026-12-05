@@ -34,6 +34,7 @@ From ToS Require Import SeriesConvergence.
 Record TComplex := mkComplex { tc_re : Q; tc_im : Q }.
 Definition tc_norm_sq (z : TComplex) : Q := tc_re z * tc_re z + tc_im z * tc_im z.
 From ToS Require Import zeta.ZetaProcess.
+From ToS Require Import zeta.ZetaExplicitModulus.
 
 Open Scope Q_scope.
 
@@ -103,30 +104,13 @@ Proof.
   intros N. rewrite !harmonic_eq_zeta_1. apply zeta_partial_increasing.
 Qed.
 
-(** Harmonic sum diverges (from zeta_1_not_cauchy) *)
+(** Harmonic sums are unbounded; the stage is written out: harmonic_index M
+    (ZetaExplicitModulus.v). No excluded middle since 2026-12-05. *)
 Theorem harmonic_diverges : forall M : Q,
   0 < M -> exists N, M < harmonic_sum N.
 Proof.
-  intros M HM.
-  (* Use zeta_1_unbounded: ζ_1(k) = H_{k+1} grows without bound *)
-  (* From harmonic_eq_zeta_1 and zeta_ge_1 *)
-  assert (Hdiv : ~ is_cauchy (partial_sum (zeta_term 1))).
-  { exact zeta_1_not_cauchy. }
-  (* Non-Cauchy means unbounded (for increasing sequences) *)
-  (* Direct proof: H_N contains blocks that sum to 1/2 *)
-  (* Alternatively: for large enough N, H_N > M *)
-  assert (Hex : exists N, M < zeta_partial 1 N).
-  { destruct (classic (exists N, M < zeta_partial 1 N)) as [Hyes|Hn]; [exact Hyes|].
-    exfalso. apply Hdiv.
-    apply partial_sum_nonneg_bound with (M + 1).
-    - intros n. apply zeta_term_nonneg.
-    - intros n. assert (Hle : zeta_partial 1 n <= M).
-      { destruct (Qlt_le_dec M (zeta_partial 1 n)) as [Hlt|Hle].
-        - exfalso. apply Hn. exists n. exact Hlt.
-        - exact Hle. }
-      unfold zeta_partial in Hle. lra. }
-  destruct Hex as [N HN].
-  exists N. rewrite harmonic_eq_zeta_1. exact HN.
+  intros M HM. exists (harmonic_index M).
+  rewrite harmonic_eq_zeta_1. apply harmonic_unbounded_explicit.
 Qed.
 
 (* ================================================================== *)
