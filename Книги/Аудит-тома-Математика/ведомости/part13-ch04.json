@@ -83,7 +83,7 @@
    "claim": "(в шапке прямо: «AXIOMS: classic only",
    "page_price": "«AXIOMS: classic only» (по шапке файла)",
    "verdict": "mismatch-price",
-   "note": "Место 4.2. Шапка файла процитирована верно, но по компилятору все 17 объявлений FunctionalEquation.v замкнуты: закон исключённого третьего в файле не используется. Лечится словами (и, по слову автора, правкой шапки файла)."
+   "note": "Место 4.2. Шапка файла процитирована верно, но по компилятору все 17 объявлений FunctionalEquation.v замкнуты: закон исключённого третьего в файле не используется. Лечится словами (и, по слову автора, правкой шапки файла). [05.12.2026, шаг 8: по общей таблице Print Assumptions все 17 объявлений src/zeta/FunctionalEquation.v замкнуты (14 Qed). В подготовленной правке сноска 1 называет цену по компилятору вместо цитаты шапки; сама шапка файла — развилка 6 (список замен: правки-часть-XIII/шаг-08-шапки-файлов.md). Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
   },
   {
    "line": 185,
@@ -200,7 +200,7 @@
    "claim": "и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`); сторона, зависящая от самого уравнения, — классическое чтение.",
    "page_price": "classic и L4_witness (названо верно)",
    "verdict": "mismatch-statement",
-   "note": "Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, strip_on_line_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами."
+   "note": "Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, strip_on_line_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами. [05.12.2026, шаг 8: четвёрка формализована в FunctionalEquation.v — zero_quadruple (rho, conj_zero rho, reflect_zero rho, conj_zero (reflect_zero rho)), quadruple_all_nontrivial (все четыре в предикате полосы), reflect_conj_commute, strip_on_line_quadruple_collapses; все четыре замкнуты. conj_zero определён в ZetaZeros.v:212. zero_structure — дихотомия собрания процессов полосы (перечислимо либо содержит совершенное подмножество), цена classic + L4_witness. В подготовленной правке сноска 4 называет каждое утверждение как оно есть. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
   }
  ]
 }
