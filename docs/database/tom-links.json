@@ -151727,8 +151727,8 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    55,
-   227,
-   227
+   231,
+   231
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -151736,8 +151736,8 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 56,
-  "claim": "Отдельная функция\n`smallest_factor` ищет наименьший делитель пробным делением и останавливается уже\nпри $d^2>n$.",
+  "line": 57,
+  "claim": "`smallest_factor` ищет наименьший делитель пробным делением и останавливается уже",
   "theorem": "smallest_factor",
   "file": "src/stdlib/Primes.v",
   "file_line": 59,
@@ -151746,19 +151746,42 @@
   "statement": "Definition smallest_factor (n : nat) : nat := smallest_factor_aux n n 2.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 1.2. О функции доказаны три вычисленных значения: smallest_factor_2 (= 2), smallest_factor_6 (= 2), smallest_factor_7 (= 7). Общих утверждений — что значение делит n, что оно простое, что оно наименьшее среди делителей, больших единицы, — в формализации нет. Определение: smallest_factor n := smallest_factor_aux n n 2; перебор идёт от 2 и прекращается при n < d·d (описание хода на странице верно). Лечится формализацией: три общие леммы о функции (набросок не собран). [05.12.2026, шаг 4: формализация доведена. В src/numbertheory/PrimesAsAlgorithm.v (39 Qed, по компилятору все 44 объявления без допущений) доказаны общие леммы: smallest_factor_divides (значение делит n), smallest_factor_prime (оно просто), smallest_factor_least (оно не превосходит всякого делителя, большего единицы), prime_iff_smallest_factor_self; условие всюду 2 <= n. Правка страницы подготовлена (правки-часть-XIII/шаг-04-глава-XIII1.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    57,
-   227
+   231,
+   231
   ],
+  "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 67,
+  "line": 57,
+  "claim": "`smallest_factor` ищет наименьший делитель пробным делением и останавливается уже\nпри $d^2>n$; для всякого $n\\ge 2$ доказано, что её значение делит $n$, просто и не превосходит\nвсякого делителя, большего единицы.[^2]",
+  "theorem": "smallest_factor_prime",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 159,
+  "file_num": 2169,
+  "kind": "Theorem",
+  "statement": "Theorem smallest_factor_prime : forall n, 2 <= n -> is_prime (smallest_factor n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Место 1.2. Исправлено 05.12.2026 формализацией (шаг 4, PrimesAsAlgorithm.v) и словами (слово автора «Все А; делай», вопрос 53). smallest_factor_prime : forall n, 2 <= n -> is_prime (smallest_factor n); smallest_factor_divides : forall n, 2 <= n -> divides (smallest_factor n) n; smallest_factor_least : forall n e, 2 <= n -> 2 <= e -> divides e n -> smallest_factor n <= e. Страница говорит то же («для всякого n ≥ 2 … делит n, просто и не превосходит всякого делителя, большего единицы»). Замкнуто.",
+  "lines": [
+   231
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 68,
   "claim": "объект-тотальность. Сам предикат `is_prime`, разумеется, вполне законен — запрещена лишь",
   "theorem": "is_prime",
   "file": "src/stdlib/Primes.v",
@@ -151772,9 +151795,9 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
   "lines": [
-   67,
-   156,
-   227
+   68,
+   160,
+   231
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -151782,68 +151805,118 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 79,
-  "claim": "**Существование как алгоритм.**  Разложение не постулируется, а *строится*: для\n$n\\ge 2$ берётся наименьший делитель (он прост), число делится на него, и процедура повторяется.",
-  "theorem": "factor_exists",
-  "file": "src/numbertheory/PrimeFactorization.v",
-  "file_line": 160,
-  "file_num": 654,
-  "kind": "Lemma",
-  "statement": "Lemma factor_exists : forall n, 1 <= n -> exists l, Forall is_prime l /\\ prod_list l = n.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "mismatch-statement",
-  "checked": "2026-12-04",
-  "note": "Место 1.3. Функции разложения в формализации нет. factor_exists (PrimeFactorization.v:160): forall n, 1 <= n -> exists l, Forall is_prime l /\\ prod_list l = n — утверждение о существовании списка, доказанное сильной индукцией; список не вычисляется. Описанная процедура (наименьший делитель, деление, повтор) функцией не определена. Сноска 3 описывает теорему верно («сильная индукция»). Лечится формализацией: функция factorize и её спецификация (набросок не собран). [05.12.2026, шаг 4: формализация доведена. Функция factorize (деление на наименьший делитель с запасом шагов) и её спецификация factorize_spec : forall n, 1 <= n -> Forall is_prime (factorize n) /\\ prod_list (factorize n) = n; factorize_canonical — всякое разложение на простые есть Permutation вычисленного списка; factorize 12 = [2; 2; 3]. Файл: src/numbertheory/PrimesAsAlgorithm.v (39 Qed, по компилятору все 44 объявления без допущений). Правка страницы подготовлена (правки-часть-XIII/шаг-04-глава-XIII1.txt), внесение — по слову автора; до внесения вердикт прежний.]",
-  "lines": [
-   228
-  ],
-  "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
- },
- {
-  "batch": "audit-part-13",
-  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 102,
-  "claim": "не «существует бесконечное множество», а *алгоритм неограниченного\nпостроения*.",
-  "theorem": "exists_larger_prime",
-  "file": "src/numbertheory/EuclidInfinitude.v",
-  "file_line": 59,
-  "file_num": 649,
+  "line": 83,
+  "claim": "Процедура записана функцией\n`factorize`: доказано, что её значение — список простых с произведением $n$ и что всякое\nразложение $n$ на простые есть перестановка этого списка.",
+  "theorem": "factorize_spec",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 228,
+  "file_num": 2169,
   "kind": "Theorem",
-  "statement": "Theorem exists_larger_prime : forall N, exists p, is_prime p /\\ N < p.",
+  "statement": "Theorem factorize_spec : forall n, 1 <= n -> Forall is_prime (factorize n) /\\ prod_list (factorize n) = n.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 1.4. exists_larger_prime (EuclidInfinitude.v:59): forall N, exists p, is_prime p /\\ N < p — существование, без допущений. Функции, которая по N выдаёт простое число, большее N, в формализации нет; слова «алгоритм неограниченного построения» и «программно строим» (стр. 106–107) описывают ход доказательства. Лечится формализацией: функция next_prime со спецификацией (набросок не собран). [05.12.2026, шаг 4: формализация доведена. Функция next_prime N — первое число после N, прошедшее проверку простоты, перебор с запасом N!; next_prime_spec : forall N, is_prime (next_prime N) /\\ N < next_prime N; next_prime_least (между N и значением простых нет); next_prime_le_euclid (значение не больше N! + 1). Файл: src/numbertheory/PrimesAsAlgorithm.v (39 Qed, по компилятору все 44 объявления без допущений). Правка страницы подготовлена (правки-часть-XIII/шаг-04-глава-XIII1.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "Место 1.3. Исправлено 05.12.2026 формализацией (шаг 4, PrimesAsAlgorithm.v) и словами (слово автора «Все А; делай», вопрос 53). factorize n := factorize_aux n n — деление на наименьший делитель с запасом шагов; factorize_spec : forall n, 1 <= n -> Forall is_prime (factorize n) /\\ prod_list (factorize n) = n; factorize_canonical : forall n l, 1 <= n -> Forall is_prime l -> prod_list l = n -> Permutation l (factorize n). Страница говорит то же. Замкнуто. factor_exists (существование сильной индукцией) названа в сноске 3 по-прежнему верно.",
   "lines": [
-   231
+   232
   ],
-  "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 130,
-  "claim": "счётчик монотонно растёт и неограниченно (последнее — прямое\nследствие евклидовой бесконечности",
-  "theorem": null,
-  "file": "src/numbertheory/PrimeCounting.v",
-  "file_line": null,
-  "file_num": 653,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
+  "line": 84,
+  "claim": "`factorize`: доказано, что её значение — список простых с произведением $n$ и что всякое",
+  "theorem": "factorize",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 196,
+  "file_num": 2169,
+  "kind": "Definition",
+  "statement": "Definition factorize (n : nat) : list nat := factorize_aux n n.",
+  "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 1.5. Монотонность доказана (pi_monotone). Неограниченности счётчика в формализации нет: о росте в PrimeCounting.v есть pi_ge_1 (forall x, 2 <= x -> 1 <= pi x) и одно сравнение pi_grows (pi 10 < pi 1000). Лечится формализацией: forall M, exists x, M <= pi x из exists_larger_prime (набросок не собран). [05.12.2026, шаг 4: формализация доведена. nth_prime k — k шагов next_prime от нуля; pi_next_prime : pi (next_prime N) = S (pi N); pi_nth_prime : forall k, pi (nth_prime k) = k; pi_unbounded : forall M, exists x, x = nth_prime M /\\ M <= pi x. Монотонность pi_monotone нестрогая (x <= y -> pi x <= pi y). Файл: src/numbertheory/PrimesAsAlgorithm.v (39 Qed, по компилятору все 44 объявления без допущений). Правка страницы подготовлена (правки-часть-XIII/шаг-04-глава-XIII1.txt), внесение — по слову автора; до внесения вердикт прежний.]",
-  "file_sha": "b8ca341f9cf07e6e861682bea958f12d78bfc47c"
+  "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл назван в главе)",
+  "lines": [
+   84,
+   232
+  ],
+  "auto": true,
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 202,
-  "claim": "Никакой формализации этой связи мы не предъявляем; в\nрепозитории ей соответствует лишь аналогия «нули $\\leftrightarrow$ нули статистических сумм»,\nпроводимая отдельно.[^8]",
+  "line": 113,
+  "claim": "мы *программно строим* новое: функция `next_prime` перебирает числа после $N$ и возвращает",
+  "theorem": "next_prime",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 295,
+  "file_num": 2169,
+  "kind": "Definition",
+  "statement": "Definition next_prime (N : nat) : nat := next_prime_aux (fact N) (S N).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   113,
+   235,
+   236
+  ],
+  "auto": true,
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 113,
+  "claim": "мы *программно строим* новое: функция `next_prime` перебирает числа после $N$ и возвращает\nпервое простое; перебор заканчивается не позже $N!+1$.",
+  "theorem": "next_prime_spec",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 357,
+  "file_num": 2169,
+  "kind": "Theorem",
+  "statement": "Theorem next_prime_spec : forall N, is_prime (next_prime N) /\\ N < next_prime N.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Место 1.4. Исправлено 05.12.2026 формализацией (шаг 4, PrimesAsAlgorithm.v) и словами (слово автора «Все А; делай», вопрос 53). next_prime N := next_prime_aux (fact N) (S N) — первое число после N, прошедшее is_prime_bool; next_prime_spec : forall N, is_prime (next_prime N) /\\ N < next_prime N; next_prime_least : forall N m, N < m -> m < next_prime N -> ~ is_prime m; next_prime_le_euclid : forall N, next_prime N <= fact N + 1. Страница говорит то же. Замкнуто. Теорема страницы «для любого N существует простое, большее N» — exists_larger_prime, как прежде.",
+  "lines": [
+   235
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 134,
+  "claim": "счётчик не убывает и неограничен: на $k$-м простом числе он\nравен в точности $k$ (следствие евклидовой бесконечности",
+  "theorem": "pi_nth_prime",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 449,
+  "file_num": 2169,
+  "kind": "Theorem",
+  "statement": "Theorem pi_nth_prime : forall k, pi (nth_prime k) = k.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Место 1.5. Исправлено 05.12.2026 формализацией (шаг 4, PrimesAsAlgorithm.v) и словами (слово автора «Все А; делай», вопрос 54). pi_nth_prime : forall k, pi (nth_prime k) = k, где nth_prime k — k шагов next_prime от нуля; pi_unbounded : forall M, exists x, x = nth_prime M /\\ M <= pi x; pi_monotone (PrimeCounting.v) : forall x y, x <= y -> pi x <= pi y — нестрогая, страница теперь говорит «не убывает». Замкнуто.",
+  "lines": [
+   236
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 206,
+  "claim": "Никакой формализации этой связи мы не предъявляем; в\nрепозитории ей отвечает лишь таблица сопоставления с теоремой Ли–Янга о нулях статистических\nсумм, записанная метками: место нулей, вид произведения, статус утверждения.[^8]",
   "theorem": null,
   "file": "src/zeta/LeeYangAnalogy.v",
   "file_line": null,
@@ -151852,15 +151925,15 @@
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 1.6. Нулей статистических сумм в файле нет. LeeYangAnalogy.v (12 Qed, без допущений) содержит три перечисления-метки (ZeroLocus := Circle | Line | Plane; ProductType; Positivity), утверждения о метках (например, different_geometry : lee_yang_locus <> rh_locus, то есть Circle <> Line) и два положительных рациональных числа ising_Z_1, ising_Z_2. Статистическая сумма как функция и её нули не определены; дзета в файле не участвует. Сноска 8 (стр. 230) называет это «структурной аналогией между нулями дзеты и нулями статистических сумм». Лечится словами: аналогия изложена в комментариях файла, формализованы метки. [05.12.2026, шаг 4: правка слов подготовлена — «таблица сопоставления с теоремой Ли–Янга, записанная метками: место нулей, вид произведения, статус утверждения»; сноска 8 называет состав файла (три перечисления, утверждения о метках, два рациональных значения суммы цепочки Изинга). Правка страницы подготовлена (правки-часть-XIII/шаг-04-глава-XIII1.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "Место 1.6. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 55). Страница и сноска 8 называют то, что есть в файле (12 Qed, по компилятору все 29 объявлений без допущений): три перечисления-метки (ZeroLocus := Circle | Line | Plane; ProductType := FiniteProduct | InfiniteProduct; Positivity := Proven | Conjectured | Disproven), утверждения о метках (different_geometry : lee_yang_locus <> rh_locus) и два положительных рациональных значения ising_Z_1, ising_Z_2; статистическая сумма как функция и её нули не определены.",
   "file_sha": "71975145e5bd225c503bcf4205b7973c232d669b"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 212,
+  "line": 216,
   "claim": "машинно проверена с\nнуля (0 аксиом, по `Print Assumptions`).",
   "theorem": null,
   "file": null,
@@ -151877,8 +151950,8 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 226,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (9 файлов, 138 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/P",
+  "line": 230,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": "Admitted",
   "file": null,
   "file_line": null,
@@ -151891,32 +151964,15 @@
   "checked": "2026-12-04",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
-   226
+   230
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 226,
-  "claim": "(9 файлов, 138 `Qed`, 0 `Admitted`, 0 аксиом",
-  "theorem": null,
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "wrong-number",
-  "checked": "2026-12-04",
-  "note": "Место 1.7. На 04.12.2026 в src/numbertheory/ 11 файлов и 195 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, VonMangoldt 15); Admitted нет; все 228 объявлений каталога замкнуты. То же устаревшее число — в главе 13.7 (стр. 141). Лечится словами. [05.12.2026, шаг 4: после шага 4 в src/numbertheory/ 12 файлов и 234 Qed (добавлен PrimesAsAlgorithm.v — 39); Admitted нет. Число на странице 13.7 (стр. 161) остаётся к шагу о месте 7.7. Правка страницы подготовлена (правки-часть-XIII/шаг-04-глава-XIII1.txt), внесение — по слову автора; до внесения вердикт прежний.]"
- },
- {
-  "batch": "audit-part-13",
-  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 226,
-  "claim": "Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`) и `PrimeCounting.v` (9 `Qed`).",
+  "line": 230,
+  "claim": "(12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -151927,13 +151983,30 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Счёт Qed сверен с файлами: 21, 21, 5, 9."
+  "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8)."
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 226,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (9 файлов, 138 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/P",
+  "line": 230,
+  "claim": "Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`), `PrimeCounting.v` (9 `Qed`) и `PrimesAsAlgorithm.v` (39 `Qed`).",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Счёт Qed сверен с файлами: 21, 21, 5, 9. [05.12.2026, шаг 4: в перечень добавлен PrimesAsAlgorithm.v (39 Qed) — счёт файла сверен.]"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 230,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": null,
   "file": "src/numbertheory/PrimeFactorization.v",
   "file_line": null,
@@ -151946,12 +152019,12 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   226,
-   227,
-   228,
-   229,
    230,
-   231
+   231,
+   232,
+   233,
+   234,
+   235
   ],
   "auto": true,
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
@@ -151959,8 +152032,8 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 226,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (9 файлов, 138 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/P",
+  "line": 230,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": null,
   "file": "src/numbertheory/EuclidInfinitude.v",
   "file_line": null,
@@ -151973,8 +152046,8 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   226,
-   231
+   230,
+   235
   ],
   "auto": true,
   "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
@@ -151982,8 +152055,34 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 226,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (9 файлов, 138 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/P",
+  "line": 230,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "theorem": null,
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": null,
+  "file_num": 2169,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   230,
+   231,
+   232,
+   235,
+   236
+  ],
+  "auto": true,
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 230,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
@@ -151996,21 +152095,23 @@
   "checked": "2026-12-04",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
-   226,
-   226,
-   226,
-   226,
-   226,
-   228,
-   231,
-   232
+   230,
+   230,
+   230,
+   230,
+   230,
+   230,
+   232,
+   235,
+   236,
+   237
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "divides",
   "file": "src/stdlib/Primes.v",
@@ -152024,8 +152125,8 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл назван в главе)",
   "lines": [
-   227,
-   229
+   231,
+   233
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -152033,7 +152134,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "divides_bool",
   "file": "src/stdlib/Primes.v",
@@ -152047,7 +152148,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   227
+   231
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -152055,7 +152156,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "false",
   "file": null,
@@ -152069,14 +152170,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   227
+   231
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
   "claim": "полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
   "theorem": "is_prime_bool_true_is_prime",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152090,14 +152191,35 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:87): Lemma is_prime_bool_true_is_prime : forall n, is_prime_bool n = true -> is_prime n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   227
+   231
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
+  "claim": "там же обратная рефлексия `is_prime_is_prime_bool` (пропозициональная простота влечёт булев результат).",
+  "theorem": "is_prime_is_prime_bool",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 56,
+  "file_num": 2169,
+  "kind": "Lemma",
+  "statement": "Lemma is_prime_is_prime_bool : forall n, is_prime n -> is_prime_bool n = true.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:56): Lemma is_prime_is_prime_bool : forall n, is_prime n -> is_prime_bool n = true. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   231
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 231,
   "claim": "Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `sieve 8` вычисляется в $[2;3;5;7]$.",
   "theorem": null,
   "file": "src/stdlib/Primes.v",
@@ -152115,7 +152237,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
   "claim": "В самом `Primes.v` имеются частичные reflection-леммы `prime_ge_2` и `prime_not_composite`; полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
   "theorem": "prime_ge_2",
   "file": "src/stdlib/Primes.v",
@@ -152129,14 +152251,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (stdlib/Primes.v:163): Lemma prime_ge_2 : forall n, is_prime_bool n = true -> 2 <= n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   227
+   231
   ],
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
   "claim": "В самом `Primes.v` имеются частичные reflection-леммы `prime_ge_2` и `prime_not_composite`; полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
   "theorem": "prime_not_composite",
   "file": "src/stdlib/Primes.v",
@@ -152150,14 +152272,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (stdlib/Primes.v:213): Lemma prime_not_composite : forall n, is_prime_bool n = true -> forall d, 2 <= d -> d < n -> divides_bool d n = false. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   227
+   231
   ],
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "sieve",
   "file": "src/stdlib/Primes.v",
@@ -152171,7 +152293,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   227
+   231
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -152179,7 +152301,49 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 227,
+  "line": 231,
+  "claim": "Общие леммы о `smallest_factor` — в `PrimesAsAlgorithm.v`: `smallest_factor_divides` (значение делит $n$), `smallest_factor_prime` (оно просто), `smallest_factor_least` (оно не превосходит всякого делителя, большего единицы); там же обратная рефлексия `is_prime_is_prime_bool` (пропозициональная",
+  "theorem": "smallest_factor_divides",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 135,
+  "file_num": 2169,
+  "kind": "Lemma",
+  "statement": "Lemma smallest_factor_divides : forall n, 2 <= n -> divides (smallest_factor n) n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:135): Lemma smallest_factor_divides : forall n, 2 <= n -> divides (smallest_factor n) n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   231
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 231,
+  "claim": "Общие леммы о `smallest_factor` — в `PrimesAsAlgorithm.v`: `smallest_factor_divides` (значение делит $n$), `smallest_factor_prime` (оно просто), `smallest_factor_least` (оно не превосходит всякого делителя, большего единицы); там же обратная рефлексия `is_prime_is_prime_bool` (пропозициональная простота влечёт булев результат).",
+  "theorem": "smallest_factor_least",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 148,
+  "file_num": 2169,
+  "kind": "Lemma",
+  "statement": "Lemma smallest_factor_least : forall n e, 2 <= n -> 2 <= e -> divides e n -> smallest_factor n <= e.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:148): Lemma smallest_factor_least : forall n e, 2 <= n -> 2 <= e -> divides e n -> smallest_factor n <= e. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   231
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 231,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "true",
   "file": null,
@@ -152193,15 +152357,57 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   227
+   231
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 228,
-  "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе. 21 `Qed`, 0 аксиом.",
+  "line": 232,
+  "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе.",
+  "theorem": "factor_exists",
+  "file": "src/numbertheory/PrimeFactorization.v",
+  "file_line": 160,
+  "file_num": 654,
+  "kind": "Lemma",
+  "statement": "Lemma factor_exists : forall n, 1 <= n -> exists l, Forall is_prime l /\\ prod_list l = n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:160): Lemma factor_exists : forall n, 1 <= n -> exists l, Forall is_prime l /\\ prod_list l = n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   232
+  ],
+  "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 232,
+  "claim": "Разложение как функция — `factorize` в `PrimesAsAlgorithm.v`: `factorize_spec` (значение — список простых с произведением $n$), `factorize_canonical` (всякое разложение на простые — перестановка значения); вычислено `factorize 12` $=[2;2;3]$ и `factorize 360` $=[2;2;2;3;3;5]$.",
+  "theorem": "factorize_canonical",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 255,
+  "file_num": 2169,
+  "kind": "Theorem",
+  "statement": "Theorem factorize_canonical : forall n l, 1 <= n -> Forall is_prime l -> prod_list l = n -> Permutation l (factorize n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:255): Theorem factorize_canonical : forall n l, 1 <= n -> Forall is_prime l -> prod_list l = n -> Permutation l (factorize n). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   232
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 232,
+  "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе.",
   "theorem": "fundamental_theorem_of_arithmetic",
   "file": "src/numbertheory/PrimeFactorization.v",
   "file_line": 271,
@@ -152214,14 +152420,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:271): Theorem fundamental_theorem_of_arithmetic : forall n, 1 <= n -> (exists l, Forall is_prime l /\\ prod_list l = n) /\\ (forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = n -> prod_list l2 = n -> Permutation l1 l2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   228
+   232
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 228,
+  "line": 232,
   "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе. 2",
   "theorem": "Permutation",
   "file": null,
@@ -152235,15 +152441,15 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   228
+   232
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 228,
-  "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе. 21 `Qed`, 0 аксиом.",
+  "line": 232,
+  "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе.",
   "theorem": "prime_factorization_unique",
   "file": "src/numbertheory/PrimeFactorization.v",
   "file_line": 243,
@@ -152256,14 +152462,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:243): Theorem prime_factorization_unique : forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = prod_list l2 -> Permutation l1 l2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   228
+   232
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 229,
+  "line": 233,
   "claim": "[^4]: `euclid_lemma` в `PrimeFactorization.v`. Доказана через стандартный теоретико-числовой факт `Nat.gauss` (если $\\gcd(p,a)=1$ и $p\\mid a\\cdot b$, то $p\\mid b$), с мостом между репозиторной делимостью `divides` и библиотечной `Nat.divide`. Из неё индукцией ",
   "theorem": "divide",
   "file": null,
@@ -152277,14 +152483,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   229
+   233
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 229,
+  "line": 233,
   "claim": "[^4]: `euclid_lemma` в `PrimeFactorization.v`.",
   "theorem": "euclid_lemma",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152298,14 +152504,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:138): Lemma euclid_lemma : forall p a b, is_prime p -> divides p (a * b) -> divides p a \\/ divides p b. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   229
+   233
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 229,
+  "line": 233,
   "claim": "[^4]: `euclid_lemma` в `PrimeFactorization.v`. Доказана через стандартный теоретико-числовой факт `Nat.gauss` (если $\\gcd(p,a)=1$ и $p\\mid a\\cdot b$, то $p\\mid b$), с мостом между репозиторной делимостью `divides` и библиотечной `Nat.divide`. Из неё индукцией ",
   "theorem": "gauss",
   "file": null,
@@ -152319,14 +152525,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   229
+   233
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 234,
   "claim": "[^5]: `factorization_12` и `factorization_12_unique` в `PrimeFactorization.v`.",
   "theorem": "factorization_12",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152340,14 +152546,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:287): Example factorization_12 : Forall is_prime [2;2;3] /\\ prod_list [2;2;3] = 12. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   230
+   234
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 234,
   "claim": "[^5]: `factorization_12` и `factorization_12_unique` в `PrimeFactorization.v`.",
   "theorem": "factorization_12_unique",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152361,14 +152567,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:298): Example factorization_12_unique : forall l, Forall is_prime l -> prod_list l = 12 -> Permutation l [2;2;3]. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   230
+   234
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 235,
   "claim": "вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
   "theorem": "divides_fact",
   "file": "src/numbertheory/EuclidInfinitude.v",
@@ -152382,14 +152588,35 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:41): Lemma divides_fact : forall n p, 1 <= p -> p <= n -> divides p (fact n). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   235
   ],
   "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 235,
+  "claim": "[^6]: `EuclidInfinitude.v`: `exists_larger_prime` (для всякого $N$ существует простое $>N$, через простой делитель $N!+1$; вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
+  "theorem": "exists_larger_prime",
+  "file": "src/numbertheory/EuclidInfinitude.v",
+  "file_line": 59,
+  "file_num": 649,
+  "kind": "Theorem",
+  "statement": "Theorem exists_larger_prime : forall N, exists p, is_prime p /\\ N < p.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:59): Theorem exists_larger_prime : forall N, exists p, is_prime p /\\ N < p. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   235
+  ],
+  "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 235,
   "claim": "Опирается на `exists_prime_divisor` из `PrimeFactorization.v`.",
   "theorem": "exists_prime_divisor",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152403,14 +152630,56 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:186): Lemma exists_prime_divisor : forall n, 2 <= n -> exists p, is_prime p /\\ divides p n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   235
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 235,
+  "claim": "Построение как функция — `next_prime` в `PrimesAsAlgorithm.v`: `next_prime_spec` (значение просто и больше $N$), `next_prime_least` (между $N$ и значением простых нет), `next_prime_le_euclid` (значение не превосходит $N!+1$).",
+  "theorem": "next_prime_le_euclid",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 372,
+  "file_num": 2169,
+  "kind": "Lemma",
+  "statement": "Lemma next_prime_le_euclid : forall N, next_prime N <= fact N + 1.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:372): Lemma next_prime_le_euclid : forall N, next_prime N <= fact N + 1. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   235
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 235,
+  "claim": "Построение как функция — `next_prime` в `PrimesAsAlgorithm.v`: `next_prime_spec` (значение просто и больше $N$), `next_prime_least` (между $N$ и значением простых нет), `next_prime_le_euclid` (значение не превосходит $N!+1$).",
+  "theorem": "next_prime_least",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 364,
+  "file_num": 2169,
+  "kind": "Theorem",
+  "statement": "Theorem next_prime_least : forall N m, N < m -> m < next_prime N -> ~ is_prime m.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:364): Theorem next_prime_least : forall N m, N < m -> m < next_prime N -> ~ is_prime m. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   235
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 235,
   "claim": "вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
   "theorem": "primes_not_finite",
   "file": "src/numbertheory/EuclidInfinitude.v",
@@ -152424,15 +152693,15 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:98): Theorem primes_not_finite : forall l, ~ (forall p, is_prime p -> In p l). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   235
   ],
   "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 232,
-  "claim": "[^7]: `PrimeCounting.v`: `pi x := length (sieve x)`; машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$; доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`). 9 `Qed`, 0 аксиом.",
+  "line": 236,
+  "claim": "доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`).",
   "theorem": "in_sieve_iff",
   "file": "src/numbertheory/PrimeCounting.v",
   "file_line": 64,
@@ -152445,14 +152714,36 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeCounting.v:64): Lemma in_sieve_iff : forall x p, In p (sieve x) <-> (2 <= p /\\ p <= x) /\\ is_prime_bool p = true. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   232
+   236
   ],
   "file_sha": "b8ca341f9cf07e6e861682bea958f12d78bfc47c"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 232,
+  "line": 236,
+  "claim": "[^7]: `PrimeCounting.v`: `pi x := length (sieve x)`; машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$; доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`). 9 `Qed`, 0 аксиом. Неограниченность",
+  "theorem": "nth_prime",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 394,
+  "file_num": 2169,
+  "kind": "Fixpoint",
+  "statement": "Fixpoint nth_prime (k : nat) : nat := match k with | O => O | S j => next_prime (nth_prime j) end.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Fixpoint); проверено существование",
+  "lines": [
+   236
+  ],
+  "auto": true,
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 236,
   "claim": "машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$",
   "theorem": null,
   "file": "src/numbertheory/PrimeCounting.v",
@@ -152470,8 +152761,8 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 232,
-  "claim": "[^7]: `PrimeCounting.v`: `pi x := length (sieve x)`; машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$; доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`). 9 `Qed`, 0 аксиом.",
+  "line": 236,
+  "claim": "доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`).",
   "theorem": "pi_monotone",
   "file": "src/numbertheory/PrimeCounting.v",
   "file_line": 78,
@@ -152484,9 +152775,116 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeCounting.v:78): Lemma pi_monotone : forall x y, x <= y -> pi x <= pi y. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   232
+   236
   ],
   "file_sha": "b8ca341f9cf07e6e861682bea958f12d78bfc47c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 236,
+  "claim": "Неограниченность — в `PrimesAsAlgorithm.v`: процесс простых `nth_prime` ($k$ шагов `next_prime` от нуля), `pi_next_prime` (на следующем простом счётчик вырастает ровно на единицу), `pi_nth_prime` (на $k$-м простом счётчик равен $k$), `pi_unbounded`.",
+  "theorem": "pi_next_prime",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 436,
+  "file_num": 2169,
+  "kind": "Theorem",
+  "statement": "Theorem pi_next_prime : forall N, pi (next_prime N) = S (pi N).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:436): Theorem pi_next_prime : forall N, pi (next_prime N) = S (pi N). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   236
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 236,
+  "claim": "— в `PrimesAsAlgorithm.v`: процесс простых `nth_prime` ($k$ шагов `next_prime` от нуля), `pi_next_prime` (на следующем простом счётчик вырастает ровно на единицу), `pi_nth_prime` (на $k$-м простом счётчик равен $k$), `pi_unbounded`.",
+  "theorem": "pi_unbounded",
+  "file": "src/numbertheory/PrimesAsAlgorithm.v",
+  "file_line": 457,
+  "file_num": 2169,
+  "kind": "Theorem",
+  "statement": "Theorem pi_unbounded : forall M, exists x, x = nth_prime M /\\ M <= pi x.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:457): Theorem pi_unbounded : forall M, exists x, x = nth_prime M /\\ M <= pi x. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   236
+  ],
+  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 237,
+  "claim": "Ли–Янга тремя перечислениями-метками: место нулей (окружность, прямая, плоскость), вид произведения (конечное, бесконечное), статус (доказано, гипотеза, опровергнуто) — и доказывает утверждения о метках, например `different_geometry` (окружность и прямая — разные места).",
+  "theorem": "different_geometry",
+  "file": "src/zeta/LeeYangAnalogy.v",
+  "file_line": 53,
+  "file_num": 1810,
+  "kind": "Lemma",
+  "statement": "Lemma different_geometry : lee_yang_locus <> rh_locus.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/LeeYangAnalogy.v:53): Lemma different_geometry : lee_yang_locus <> rh_locus. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   237
+  ],
+  "file_sha": "71975145e5bd225c503bcf4205b7973c232d669b"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 237,
+  "claim": "[^8]: `src/zeta/LeeYangAnalogy.v` (12 `Qed`, 0 аксиом) записывает сопоставление с теоремой Ли–Янга тремя перечислениями-метками: место нулей (окружность, прямая, плоскость), вид произведения (конечное, бесконечное), статус (доказано, гипотеза, опровергнуто) — ",
+  "theorem": "ising_Z_1",
+  "file": "src/zeta/LeeYangAnalogy.v",
+  "file_line": 85,
+  "file_num": 1810,
+  "kind": "Definition",
+  "statement": "Definition ising_Z_1 : Q := ising_lambda_plus + ising_lambda_minus.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   237
+  ],
+  "auto": true,
+  "file_sha": "71975145e5bd225c503bcf4205b7973c232d669b"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 237,
+  "claim": "[^8]: `src/zeta/LeeYangAnalogy.v` (12 `Qed`, 0 аксиом) записывает сопоставление с теоремой Ли–Янга тремя перечислениями-метками: место нулей (окружность, прямая, плоскость), вид произведения (конечное, бесконечное), статус (доказано, гипотеза, опровергнуто) — ",
+  "theorem": "ising_Z_2",
+  "file": "src/zeta/LeeYangAnalogy.v",
+  "file_line": 86,
+  "file_num": 1810,
+  "kind": "Definition",
+  "statement": "Definition ising_Z_2 : Q := ising_lambda_plus * ising_lambda_plus + ising_lambda_minus * ising_lambda_minus.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   237
+  ],
+  "auto": true,
+  "file_sha": "71975145e5bd225c503bcf4205b7973c232d669b"
  },
  {
   "batch": "audit-part-13",
