@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**35 files / 833 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=16 / s1=15 / s0=1
+**35 files / 832 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=16 / s1=15 / s0=1
 
 ---
 
@@ -175,7 +175,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 - **Topic.** Euler factor process, partial products (monotone, bounded, < 2), no real zeros, oscillation vanishing, the generalized Euler process Cauchy.
 - **Role.** Zeta (Euler product process). Self-contained.
-- **Counts.** Qed 36 / Admitted 0 / axioms 0
+- **Counts.** Qed 46 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ эйлеровы множители; частичные произведения. _Roles:_ эйлеров продукт как процесс; нет вещественных нулей. _Rules:_ euler_partial monotone/bounded; no_real_zeros; euler_gen_cauchy. _P4:_ эйлеров продукт — процесс частичных произведений (Element); сходится (Cauchy), нет вещественных нулей.
 - **Classical counterpart.** The Euler product partial sums (factor monotonicity, bounded deviation, no real zeros, oscillation) are classical analytic number theory; NEW: nothing — exact Q Euler-product process with Cauchy generation.
@@ -192,7 +192,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **`no_real_zeros`** - Эйлеров продукт не имеет вещественных нулей (множители > 1) над Q — частичные произведения сходятся как процесс (Cauchy). Element-сторона: дзета через эйлеров продукт как процесс. _(euler-product, no-zeros, process)_
 
 **Uniqueness - score 2 (methods).** Эйлеров продукт над Q как Cauchy-процесс (множители>1, нет вещественных нулей, ограничен).
-> _Caveat:_ Эйлеров продукт классичен; вклад — процессная Q-формализация.
+> _Caveat:_ Эйлеров продукт классичен; вклад — процессная Q-формализация. [05.12.2026, Часть XIII, шаг 5, решение автора 57-а: доказательство euler_convergent_k2 заменено — стадия выписана (euler_modulus eps — удвоенный знаменатель eps; euler_stage_error, euler_process_cauchy_explicit; блок написан при вычитке и перенесён из EulerSumProduct.v), закон исключённого третьего не используется. По Print Assumptions все 53 объявления файла без допущений (прежде шесть стояли на classic: euler_convergent_k2, euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). Имя и формулировка прежние.]
 
 ---
 
@@ -1039,18 +1039,18 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 ## #2170 - `src/zeta/EulerSumProduct.v` - score 1 (exposition)
 
-**The Euler bridge, one direction: zeta_partial k N <= euler_partial k (S N) for k >= 1, proved by the sieve; the Euler process for k >= 2 is Cauchy with the stage 2 * denominator(eps) written out; no excluded middle, 0 axioms**
+**The Euler bridge, one direction: zeta_partial k N <= euler_partial k (S N) for k >= 1, proved by the sieve; no excluded middle, 0 axioms**
 
-- **Topic.** weight k n := / nat_power n k; wsum over lists; sieve_step_ineq: wsum A * (1 - weight k p) <= wsum (strike p A) for a list closed under cofactors; sieve_leaves_one: after striking multiples of all primes up to B only 1 is left (uses smallest_factor_prime); sum_times_defect_le_1; defect_euler: defect * Euler product == 1; zeta_partial_le_euler_partial. Second part: euler_ratio_le_full (cross-multiplied comparison with full_factor_product = 2N/(N+1)), euler_stage_error: (euler_partial k (m + d) - euler_partial k m) * m < 2; euler_modulus eps := 2 * Pos.to_nat (Qden eps); euler_process_cauchy_explicit; euler_convergent_k2_explicit.
-- **Role.** Audit of the tome «Математика», Part XIII, step 5 (2026-12-05). Page 13.3 calls the Euler product the bridge between the sum over all naturals and the product over primes; the formalization had no statement linking the two (zeta_partial did not occur in EulerProduct.v or EulerExtension.v), and the convergence of the Euler process stood on excluded middle. This file proves the bridge in one direction at every finite stage and gives the Euler process a written-out modulus. The opposite inequality in the limit (where uniqueness of factorization works) and the equality of the limits stay beyond the file.
-- **Counts.** Qed 45 / Admitted 0 / axioms 0
+- **Topic.** weight k n := / nat_power n k; wsum over lists; sieve_step_ineq: wsum A * (1 - weight k p) <= wsum (strike p A) for a list closed under cofactors; sieve_leaves_one: after striking multiples of all primes up to B only 1 is left (uses smallest_factor_prime); sum_times_defect_le_1; defect_euler: defect * Euler product == 1; zeta_partial_le_euler_partial. The stage of the Euler process (euler_stage_error, euler_modulus, euler_process_cauchy_explicit) was written here and moved to EulerExtension.v on 2026-12-05 (author's decision 57-a); the summary theorem quotes it.
+- **Role.** Audit of the tome «Математика», Part XIII, step 5 (2026-12-05). Page 13.3 calls the Euler product the bridge between the sum over all naturals and the product over primes; the formalization had no statement linking the two (zeta_partial did not occur in EulerProduct.v or EulerExtension.v). This file proves the bridge in one direction at every finite stage. The opposite inequality in the limit (where uniqueness of factorization works) and the equality of the limits stay beyond the file.
+- **Counts.** Qed 34 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith PeanoNat List; CauchyReal.v; SeriesConvergence.v; stdlib/Primes.v; numbertheory/PrimeCounting.v; numbertheory/PrimesAsAlgorithm.v; zeta/ZetaProcess.v; zeta/EulerProduct.v; zeta/EulerExtension.v
-- **E/R/R.** _Elements:_ Rational numbers at a finite stage: the partial sum zeta_partial k N, the partial product euler_partial k B, the finite list seq 1 B and what the sieve leaves of it. _Roles:_ Sum — the additive reading of the zeta process; product — the multiplicative reading (one factor per atom); sieve — the bridge between them; euler_modulus eps — the written-out stage of the product. The common limit of the two processes is a role-limit, not built. _Rules:_ One sieve step: S(A) * (1 - 1/p^k) <= S(A without multiples of p) for a list closed under cofactors; after all primes up to B only 1 is left; the product of the defects is the inverse of the Euler product. P4: the inequality sum <= product at a finite stage needs one fact about atoms — every n >= 2 has a prime divisor; uniqueness of factorization is what the opposite inequality in the limit would need. _P4:_ 
+- **E/R/R.** _Elements:_ Rational numbers at a finite stage: the partial sum zeta_partial k N, the partial product euler_partial k B, the finite list seq 1 B and what the sieve leaves of it. _Roles:_ Sum — the additive reading of the zeta process; product — the multiplicative reading (one factor per atom); sieve — the bridge between them. The common limit of the two processes is a role-limit, not built. _Rules:_ One sieve step: S(A) * (1 - 1/p^k) <= S(A without multiples of p) for a list closed under cofactors; after all primes up to B only 1 is left; the product of the defects is the inverse of the Euler product. P4: the inequality sum <= product at a finite stage needs one fact about atoms — every n >= 2 has a prime divisor; uniqueness of factorization is what the opposite inequality in the limit would need. _P4:_ 
 - **Classical counterpart.** Euler: the partial sum of the zeta series is bounded by the partial Euler product over the primes up to the same bound (proof by the sieve); convergence of the Euler product for k >= 2 with an explicit rate.
-- **Tags.** zeta, euler-product, sieve, bridge, modulus-of-convergence, constructive, audit-part-13, 0-axioms
+- **Tags.** zeta, euler-product, sieve, bridge, constructive, audit-part-13, 0-axioms
 - **Notes.** Написано аудитором при вычитке Части XIII (шаг 5, 05.12.2026); все объявления без допущений по Print Assumptions.
 
-**Lemmas (52):**
+**Lemmas (40):**
 
 | name | kind | role |
 |---|---|---|
@@ -1092,26 +1092,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `harmonic_le_euler_partial` | Corollary | мост при k = 1: гармоническая сумма не больше произведения Эйлера |
 | `zeta_partial_lt_2_via_euler` | Corollary | при k ≥ 2 граница 2 сумм следует из границы произведения |
 | `euler_bridge_instance` | Example | пример: 49/36 ≤ 3/2 (сумма до 1/9, произведение по простым 2 и 3) |
-| `full_factor_pos` | Lemma | произведение по всем целым положительно |
-| `full_factor_step` | Lemma | шаг произведения по всем целым |
-| `cross_step` | Lemma | служебная: алгебра одного шага сравнения |
-| `euler_ratio_le_full` | Lemma | от стадии m до стадии m + d произведение Эйлера растёт не быстрее произведения по всем целым (в перекрёстной записи) |
-| `euler_partial_nondecreasing` | Lemma | произведение Эйлера не убывает по границе |
-| `stage_gap_algebra` | Lemma | служебная: алгебра ошибки стадии |
-| `euler_stage_error` | Theorem | ★ ошибка стадии m: всякая более поздняя стадия ближе, чем 2/m (в записи без деления) |
-| `euler_modulus` | Definition | модуль сходимости произведения: удвоенный знаменатель ε |
-| `euler_modulus_spec` | Lemma | за модулем 2 ≤ ε · m |
-| `euler_gap_lt` | Lemma | за модулем разность двух стадий меньше ε |
-| `euler_process_cauchy_explicit` | Theorem | ★ свойство Коши эйлерова процесса при k ≥ 2 с выписанным номером стадии |
-| `euler_convergent_k2_explicit` | Theorem | ★ эйлеров процесс при k ≥ 2 — процесс Коши, без закона исключённого третьего |
 | `euler_modulus_example` | Example | пример модуля: точность 1/1000 достигается со стадии 2000 |
-| `euler_bridge_summary` | Theorem | ★ сводная теорема: сумма ≤ произведение при k ≥ 1; при k ≥ 2 обе величины меньше 2 и произведение — процесс Коши с выписанной стадией |
+| `euler_bridge_summary` | Theorem | ★ сводная теорема: сумма ≤ произведение при k ≥ 1; при k ≥ 2 обе величины меньше 2 и произведение — процесс Коши с выписанной стадией (стадия — из EulerExtension.v) |
 
 **Key lemmas (deep):**
 
 - **`zeta_partial_le_euler_partial`** - При k ≥ 1 частичная сумма 1 + 1/2^k + … + 1/(N+1)^k не превосходит произведения Эйлера по простым до N + 1. Доказательство решетом: умножение суммы на дефект 1 − 1/p^k оставляет не больше суммы по числам, не кратным p (sieve_step_ineq); после всех простых до границы остаётся одно число 1 (sieve_leaves_one); произведение дефектов обратно произведению Эйлера (defect_euler). Единственность разложения не используется — нужен простой делитель у всякого n ≥ 2. _(euler-product, sieve, bridge)_
-- **`euler_process_cauchy_explicit`** - При k ≥ 2 все стадии эйлерова процесса, начиная с euler_modulus ε (удвоенный знаменатель ε), отличаются меньше чем на ε: от стадии m произведение растёт не быстрее произведения по всем целым 2N/(N+1) (euler_ratio_le_full), откуда ошибка стадии меньше 2/m (euler_stage_error). Закон исключённого третьего не используется; euler_convergent_k2 в EulerExtension.v берёт то же утверждение из принципа монотонной ограниченной последовательности. _(euler-product, modulus, constructive)_
+- **`sieve_step_ineq`** - Один шаг решета: для списка A без повторов, замкнутого относительно сомножителей, сумма весов по A, умноженная на дефект 1 − 1/p^k, не превосходит суммы весов по числам A, не кратным p. Кратные p в A суть p · m с m из A (замкнутость), их сумма весов есть вес p, умноженный на сумму по частным, а та не больше суммы по всему A. _(sieve, euler-product)_
 
-**Uniqueness - score 1 (exposition).** Мост Эйлера в одну сторону на каждой конечной стадии (сумма не превосходит произведения, доказательство решетом) и сходимость эйлерова процесса при k ≥ 2 с выписанным номером стадии — без закона исключённого третьего.
-> _Caveat:_ Рассуждения классические: неравенство «частичная сумма не превосходит частичного произведения» — Эйлер, доказательство решетом (умножение на 1 − p^(−k) вычёркивает кратные p) — стандартный учебный ход; телескопическая оценка произведения по всем целым — тоже классика. Своё здесь — что в этой формализации сумма и произведение связаны утверждением (прежде имя zeta_partial не встречалось в файлах о произведении) и что сходимость эйлерова процесса получила выписанный номер стадии и стоит без закона исключённого третьего. Написано аудитором при вычитке Части XIII (шаг 5, 05.12.2026); все объявления без допущений по Print Assumptions.
+**Uniqueness - score 1 (exposition).** Мост Эйлера в одну сторону на каждой конечной стадии: частичная сумма дзеты не превосходит частичного произведения по простым до той же границы; доказательство решетом, без закона исключённого третьего.
+> _Caveat:_ Рассуждение классическое: неравенство «частичная сумма не превосходит частичного произведения» — Эйлер, доказательство решетом (умножение на 1 − p^(−k) вычёркивает кратные p) — стандартный учебный ход. Своё здесь — что в этой формализации сумма и произведение связаны утверждением (прежде имя zeta_partial не встречалось в файлах о произведении). Блок о выписанной стадии эйлерова процесса, написанный здесь же, 05.12.2026 перенесён в EulerExtension.v (решение автора 57-а). Написано аудитором при вычитке Части XIII (шаг 5, 05.12.2026); все объявления без допущений по Print Assumptions.
 

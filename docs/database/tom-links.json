@@ -151630,7 +151630,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 19,
-  "claim": "Всё это в ToS проводится *без\nаксиомы выбора*, и почти всё — через явные алгоритмические конструкции, без аксиом вовсе. По\nкомпилятору исключений в части девять: шесть утверждений о сходимости эйлерова произведения берут\nзакон исключённого третьего (`EulerExtension.v`), три утверждения о дихотомии множества нулей —\nзакон исключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).",
+  "claim": "Всё это в ToS проводится *без\nаксиомы выбора*, и почти всё — через явные алгоритмические конструкции, без аксиом вовсе. По\nкомпилятору исключений в части три: три утверждения о дихотомии множества нулей берут закон\nисключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -151638,38 +151638,16 @@
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
-  "page_price": "без аксиомы выбора; девять исключений названы",
+  "page_price": "без аксиомы выбора; три исключения названы",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 1.1. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 50). По компилятору в файлах, названных Частью, на законе исключённого третьего стоят шесть утверждений EulerExtension.v (euler_convergent_k2, euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy) и три утверждения ZeroStructure.v (zero_dichotomy, zero_structure, zero_classification) — на нём и на L4_witness; прочие объявления замкнуты. Страница называет то же. Если шаг 5 снимет цену с эйлерова произведения, число во фразе правится тогда же."
+  "note": "Место 1.1. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 50). По компилятору в файлах, названных Частью, на законе исключённого третьего стоят шесть утверждений EulerExtension.v (euler_convergent_k2, euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy) и три утверждения ZeroStructure.v (zero_dichotomy, zero_structure, zero_classification) — на нём и на L4_witness; прочие объявления замкнуты. Страница называет то же. Если шаг 5 снимет цену с эйлерова произведения, число во фразе правится тогда же. [05.12.2026, шаг 5, решения автора 57-а и 61-а: после замены корневого доказательства все 53 объявления EulerExtension.v без допущений; в файлах, названных Частью, на законе исключённого третьего остаются три утверждения ZeroStructure.v (zero_dichotomy, zero_structure, zero_classification; с L4_witness). Страница говорит «исключений в части три». Сверено по общей таблице допущений.]"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 22,
-  "claim": "закон исключённого третьего (`EulerExtension.v`), три утверждения о дихотомии множества нулей —",
-  "theorem": null,
-  "file": "src/zeta/EulerExtension.v",
-  "file_line": null,
-  "file_num": 1806,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-04",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   22
-  ],
-  "auto": true,
-  "file_sha": "8c7fae4e61a76c1f2334badc007060cd196bc386"
- },
- {
-  "batch": "audit-part-13",
-  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 23,
-  "claim": "закон исключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).",
+  "claim": "исключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
   "file_line": 109,
@@ -151682,7 +151660,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Axiom); проверено существование",
   "lines": [
-   23
+   22
   ],
   "auto": true,
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
@@ -151690,8 +151668,8 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 23,
-  "claim": "закон исключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).",
+  "line": 22,
+  "claim": "исключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).",
   "theorem": null,
   "file": "src/zeta/ZeroStructure.v",
   "file_line": null,
@@ -151704,7 +151682,7 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   23
+   22
   ],
   "auto": true,
   "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
@@ -151712,7 +151690,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 55,
+  "line": 54,
   "claim": "`is_prime_bool`, перебирающая делители в конечном диапазоне $2,…,n-1$; для каждого",
   "theorem": "is_prime_bool",
   "file": "src/stdlib/Primes.v",
@@ -151726,9 +151704,9 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   55,
-   231,
-   231
+   54,
+   230,
+   230
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -151736,7 +151714,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 57,
+  "line": 56,
   "claim": "`smallest_factor` ищет наименьший делитель пробным делением и останавливается уже",
   "theorem": "smallest_factor",
   "file": "src/stdlib/Primes.v",
@@ -151750,9 +151728,9 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   57,
-   231,
-   231
+   56,
+   230,
+   230
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -151760,7 +151738,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 57,
+  "line": 56,
   "claim": "`smallest_factor` ищет наименьший делитель пробным делением и останавливается уже\nпри $d^2>n$; для всякого $n\\ge 2$ доказано, что её значение делит $n$, просто и не превосходит\nвсякого делителя, большего единицы.[^2]",
   "theorem": "smallest_factor_prime",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -151774,14 +151752,14 @@
   "checked": "2026-12-04",
   "note": "Место 1.2. Исправлено 05.12.2026 формализацией (шаг 4, PrimesAsAlgorithm.v) и словами (слово автора «Все А; делай», вопрос 53). smallest_factor_prime : forall n, 2 <= n -> is_prime (smallest_factor n); smallest_factor_divides : forall n, 2 <= n -> divides (smallest_factor n) n; smallest_factor_least : forall n e, 2 <= n -> 2 <= e -> divides e n -> smallest_factor n <= e. Страница говорит то же («для всякого n ≥ 2 … делит n, просто и не превосходит всякого делителя, большего единицы»). Замкнуто.",
   "lines": [
-   231
+   230
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 68,
+  "line": 67,
   "claim": "объект-тотальность. Сам предикат `is_prime`, разумеется, вполне законен — запрещена лишь",
   "theorem": "is_prime",
   "file": "src/stdlib/Primes.v",
@@ -151795,9 +151773,9 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
   "lines": [
-   68,
-   160,
-   231
+   67,
+   159,
+   230
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -151805,7 +151783,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 83,
+  "line": 82,
   "claim": "Процедура записана функцией\n`factorize`: доказано, что её значение — список простых с произведением $n$ и что всякое\nразложение $n$ на простые есть перестановка этого списка.",
   "theorem": "factorize_spec",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -151819,14 +151797,14 @@
   "checked": "2026-12-04",
   "note": "Место 1.3. Исправлено 05.12.2026 формализацией (шаг 4, PrimesAsAlgorithm.v) и словами (слово автора «Все А; делай», вопрос 53). factorize n := factorize_aux n n — деление на наименьший делитель с запасом шагов; factorize_spec : forall n, 1 <= n -> Forall is_prime (factorize n) /\\ prod_list (factorize n) = n; factorize_canonical : forall n l, 1 <= n -> Forall is_prime l -> prod_list l = n -> Permutation l (factorize n). Страница говорит то же. Замкнуто. factor_exists (существование сильной индукцией) названа в сноске 3 по-прежнему верно.",
   "lines": [
-   232
+   231
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 84,
+  "line": 83,
   "claim": "`factorize`: доказано, что её значение — список простых с произведением $n$ и что всякое",
   "theorem": "factorize",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -151840,8 +151818,8 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл назван в главе)",
   "lines": [
-   84,
-   232
+   83,
+   231
   ],
   "auto": true,
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
@@ -151849,7 +151827,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 113,
+  "line": 112,
   "claim": "мы *программно строим* новое: функция `next_prime` перебирает числа после $N$ и возвращает",
   "theorem": "next_prime",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -151863,9 +151841,9 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   113,
-   235,
-   236
+   112,
+   234,
+   235
   ],
   "auto": true,
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
@@ -151873,7 +151851,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 113,
+  "line": 112,
   "claim": "мы *программно строим* новое: функция `next_prime` перебирает числа после $N$ и возвращает\nпервое простое; перебор заканчивается не позже $N!+1$.",
   "theorem": "next_prime_spec",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -151887,14 +151865,14 @@
   "checked": "2026-12-04",
   "note": "Место 1.4. Исправлено 05.12.2026 формализацией (шаг 4, PrimesAsAlgorithm.v) и словами (слово автора «Все А; делай», вопрос 53). next_prime N := next_prime_aux (fact N) (S N) — первое число после N, прошедшее is_prime_bool; next_prime_spec : forall N, is_prime (next_prime N) /\\ N < next_prime N; next_prime_least : forall N m, N < m -> m < next_prime N -> ~ is_prime m; next_prime_le_euclid : forall N, next_prime N <= fact N + 1. Страница говорит то же. Замкнуто. Теорема страницы «для любого N существует простое, большее N» — exists_larger_prime, как прежде.",
   "lines": [
-   235
+   234
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 134,
+  "line": 133,
   "claim": "счётчик не убывает и неограничен: на $k$-м простом числе он\nравен в точности $k$ (следствие евклидовой бесконечности",
   "theorem": "pi_nth_prime",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -151908,14 +151886,14 @@
   "checked": "2026-12-04",
   "note": "Место 1.5. Исправлено 05.12.2026 формализацией (шаг 4, PrimesAsAlgorithm.v) и словами (слово автора «Все А; делай», вопрос 54). pi_nth_prime : forall k, pi (nth_prime k) = k, где nth_prime k — k шагов next_prime от нуля; pi_unbounded : forall M, exists x, x = nth_prime M /\\ M <= pi x; pi_monotone (PrimeCounting.v) : forall x y, x <= y -> pi x <= pi y — нестрогая, страница теперь говорит «не убывает». Замкнуто.",
   "lines": [
-   236
+   235
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 206,
+  "line": 205,
   "claim": "Никакой формализации этой связи мы не предъявляем; в\nрепозитории ей отвечает лишь таблица сопоставления с теоремой Ли–Янга о нулях статистических\nсумм, записанная метками: место нулей, вид произведения, статус утверждения.[^8]",
   "theorem": null,
   "file": "src/zeta/LeeYangAnalogy.v",
@@ -151933,7 +151911,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 216,
+  "line": 215,
   "claim": "машинно проверена с\nнуля (0 аксиом, по `Print Assumptions`).",
   "theorem": null,
   "file": null,
@@ -151950,7 +151928,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 229,
   "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": "Admitted",
   "file": null,
@@ -151964,14 +151942,14 @@
   "checked": "2026-12-04",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
-   230
+   229
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 229,
   "claim": "(12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом",
   "theorem": null,
   "file": null,
@@ -151988,7 +151966,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 229,
   "claim": "Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`), `PrimeCounting.v` (9 `Qed`) и `PrimesAsAlgorithm.v` (39 `Qed`).",
   "theorem": null,
   "file": null,
@@ -152005,7 +151983,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 229,
   "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": null,
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152019,12 +151997,12 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
+   229,
    230,
    231,
    232,
    233,
-   234,
-   235
+   234
   ],
   "auto": true,
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
@@ -152032,7 +152010,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 229,
   "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": null,
   "file": "src/numbertheory/EuclidInfinitude.v",
@@ -152046,8 +152024,8 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   230,
-   235
+   229,
+   234
   ],
   "auto": true,
   "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
@@ -152055,7 +152033,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 229,
   "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": null,
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152069,11 +152047,11 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
+   229,
    230,
    231,
-   232,
-   235,
-   236
+   234,
+   235
   ],
   "auto": true,
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
@@ -152081,7 +152059,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 230,
+  "line": 229,
   "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": "Qed",
   "file": null,
@@ -152095,23 +152073,23 @@
   "checked": "2026-12-04",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
-   230,
-   230,
-   230,
-   230,
-   230,
-   230,
-   232,
+   229,
+   229,
+   229,
+   229,
+   229,
+   229,
+   231,
+   234,
    235,
-   236,
-   237
+   236
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "divides",
   "file": "src/stdlib/Primes.v",
@@ -152125,8 +152103,8 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл назван в главе)",
   "lines": [
-   231,
-   233
+   230,
+   232
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -152134,7 +152112,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "divides_bool",
   "file": "src/stdlib/Primes.v",
@@ -152148,7 +152126,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   231
+   230
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -152156,7 +152134,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "false",
   "file": null,
@@ -152170,14 +152148,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   231
+   230
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
   "theorem": "is_prime_bool_true_is_prime",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152191,14 +152169,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:87): Lemma is_prime_bool_true_is_prime : forall n, is_prime_bool n = true -> is_prime n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   230
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "там же обратная рефлексия `is_prime_is_prime_bool` (пропозициональная простота влечёт булев результат).",
   "theorem": "is_prime_is_prime_bool",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152212,14 +152190,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:56): Lemma is_prime_is_prime_bool : forall n, is_prime n -> is_prime_bool n = true. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   230
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `sieve 8` вычисляется в $[2;3;5;7]$.",
   "theorem": null,
   "file": "src/stdlib/Primes.v",
@@ -152237,7 +152215,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "В самом `Primes.v` имеются частичные reflection-леммы `prime_ge_2` и `prime_not_composite`; полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
   "theorem": "prime_ge_2",
   "file": "src/stdlib/Primes.v",
@@ -152251,14 +152229,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (stdlib/Primes.v:163): Lemma prime_ge_2 : forall n, is_prime_bool n = true -> 2 <= n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   230
   ],
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "В самом `Primes.v` имеются частичные reflection-леммы `prime_ge_2` и `prime_not_composite`; полная лемма *рефлексии* `is_prime_bool_true_is_prime` (булев результат влечёт пропозициональную простоту) доказана в `PrimeFactorization.v` и используется ниже.",
   "theorem": "prime_not_composite",
   "file": "src/stdlib/Primes.v",
@@ -152272,14 +152250,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (stdlib/Primes.v:213): Lemma prime_not_composite : forall n, is_prime_bool n = true -> forall d, 2 <= d -> d < n -> divides_bool d n = false. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   230
   ],
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "sieve",
   "file": "src/stdlib/Primes.v",
@@ -152293,7 +152271,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   231
+   230
   ],
   "auto": true,
   "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
@@ -152301,7 +152279,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "Общие леммы о `smallest_factor` — в `PrimesAsAlgorithm.v`: `smallest_factor_divides` (значение делит $n$), `smallest_factor_prime` (оно просто), `smallest_factor_least` (оно не превосходит всякого делителя, большего единицы); там же обратная рефлексия `is_prime_is_prime_bool` (пропозициональная",
   "theorem": "smallest_factor_divides",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152315,14 +152293,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:135): Lemma smallest_factor_divides : forall n, 2 <= n -> divides (smallest_factor n) n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   230
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "Общие леммы о `smallest_factor` — в `PrimesAsAlgorithm.v`: `smallest_factor_divides` (значение делит $n$), `smallest_factor_prime` (оно просто), `smallest_factor_least` (оно не превосходит всякого делителя, большего единицы); там же обратная рефлексия `is_prime_is_prime_bool` (пропозициональная простота влечёт булев результат).",
   "theorem": "smallest_factor_least",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152336,14 +152314,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:148): Lemma smallest_factor_least : forall n e, 2 <= n -> 2 <= e -> divides e n -> smallest_factor n <= e. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   231
+   230
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 231,
+  "line": 230,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "true",
   "file": null,
@@ -152357,14 +152335,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   231
+   230
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 232,
+  "line": 231,
   "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе.",
   "theorem": "factor_exists",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152378,14 +152356,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:160): Lemma factor_exists : forall n, 1 <= n -> exists l, Forall is_prime l /\\ prod_list l = n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   232
+   231
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 232,
+  "line": 231,
   "claim": "Разложение как функция — `factorize` в `PrimesAsAlgorithm.v`: `factorize_spec` (значение — список простых с произведением $n$), `factorize_canonical` (всякое разложение на простые — перестановка значения); вычислено `factorize 12` $=[2;2;3]$ и `factorize 360` $=[2;2;2;3;3;5]$.",
   "theorem": "factorize_canonical",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152399,14 +152377,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:255): Theorem factorize_canonical : forall n l, 1 <= n -> Forall is_prime l -> prod_list l = n -> Permutation l (factorize n). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   232
+   231
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 232,
+  "line": 231,
   "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе.",
   "theorem": "fundamental_theorem_of_arithmetic",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152420,14 +152398,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:271): Theorem fundamental_theorem_of_arithmetic : forall n, 1 <= n -> (exists l, Forall is_prime l /\\ prod_list l = n) /\\ (forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = n -> prod_list l2 = n -> Permutation l1 l2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   232
+   231
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 232,
+  "line": 231,
   "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе. 2",
   "theorem": "Permutation",
   "file": null,
@@ -152441,14 +152419,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   232
+   231
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 232,
+  "line": 231,
   "claim": "[^3]: `PrimeFactorization.v`: `factor_exists` (существование разложения — сильная индукция по $n$), `prime_factorization_unique` (единственность до *перестановки*, формализованной типом `Permutation`), и `fundamental_theorem_of_arithmetic`, объединяющая обе.",
   "theorem": "prime_factorization_unique",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152462,14 +152440,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:243): Theorem prime_factorization_unique : forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = prod_list l2 -> Permutation l1 l2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   232
+   231
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 233,
+  "line": 232,
   "claim": "[^4]: `euclid_lemma` в `PrimeFactorization.v`. Доказана через стандартный теоретико-числовой факт `Nat.gauss` (если $\\gcd(p,a)=1$ и $p\\mid a\\cdot b$, то $p\\mid b$), с мостом между репозиторной делимостью `divides` и библиотечной `Nat.divide`. Из неё индукцией ",
   "theorem": "divide",
   "file": null,
@@ -152483,14 +152461,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   233
+   232
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 233,
+  "line": 232,
   "claim": "[^4]: `euclid_lemma` в `PrimeFactorization.v`.",
   "theorem": "euclid_lemma",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152504,14 +152482,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:138): Lemma euclid_lemma : forall p a b, is_prime p -> divides p (a * b) -> divides p a \\/ divides p b. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   233
+   232
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 233,
+  "line": 232,
   "claim": "[^4]: `euclid_lemma` в `PrimeFactorization.v`. Доказана через стандартный теоретико-числовой факт `Nat.gauss` (если $\\gcd(p,a)=1$ и $p\\mid a\\cdot b$, то $p\\mid b$), с мостом между репозиторной делимостью `divides` и библиотечной `Nat.divide`. Из неё индукцией ",
   "theorem": "gauss",
   "file": null,
@@ -152525,14 +152503,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   233
+   232
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 234,
+  "line": 233,
   "claim": "[^5]: `factorization_12` и `factorization_12_unique` в `PrimeFactorization.v`.",
   "theorem": "factorization_12",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152546,14 +152524,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:287): Example factorization_12 : Forall is_prime [2;2;3] /\\ prod_list [2;2;3] = 12. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   234
+   233
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 234,
+  "line": 233,
   "claim": "[^5]: `factorization_12` и `factorization_12_unique` в `PrimeFactorization.v`.",
   "theorem": "factorization_12_unique",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152567,14 +152545,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:298): Example factorization_12_unique : forall l, Forall is_prime l -> prod_list l = 12 -> Permutation l [2;2;3]. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   234
+   233
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 235,
+  "line": 234,
   "claim": "вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
   "theorem": "divides_fact",
   "file": "src/numbertheory/EuclidInfinitude.v",
@@ -152588,14 +152566,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:41): Lemma divides_fact : forall n p, 1 <= p -> p <= n -> divides p (fact n). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   235
+   234
   ],
   "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 235,
+  "line": 234,
   "claim": "[^6]: `EuclidInfinitude.v`: `exists_larger_prime` (для всякого $N$ существует простое $>N$, через простой делитель $N!+1$; вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
   "theorem": "exists_larger_prime",
   "file": "src/numbertheory/EuclidInfinitude.v",
@@ -152609,14 +152587,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:59): Theorem exists_larger_prime : forall N, exists p, is_prime p /\\ N < p. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   235
+   234
   ],
   "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 235,
+  "line": 234,
   "claim": "Опирается на `exists_prime_divisor` из `PrimeFactorization.v`.",
   "theorem": "exists_prime_divisor",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -152630,14 +152608,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:186): Lemma exists_prime_divisor : forall n, 2 <= n -> exists p, is_prime p /\\ divides p n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   235
+   234
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 235,
+  "line": 234,
   "claim": "Построение как функция — `next_prime` в `PrimesAsAlgorithm.v`: `next_prime_spec` (значение просто и больше $N$), `next_prime_least` (между $N$ и значением простых нет), `next_prime_le_euclid` (значение не превосходит $N!+1$).",
   "theorem": "next_prime_le_euclid",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152651,14 +152629,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:372): Lemma next_prime_le_euclid : forall N, next_prime N <= fact N + 1. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   235
+   234
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 235,
+  "line": 234,
   "claim": "Построение как функция — `next_prime` в `PrimesAsAlgorithm.v`: `next_prime_spec` (значение просто и больше $N$), `next_prime_least` (между $N$ и значением простых нет), `next_prime_le_euclid` (значение не превосходит $N!+1$).",
   "theorem": "next_prime_least",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152672,14 +152650,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:364): Theorem next_prime_least : forall N m, N < m -> m < next_prime N -> ~ is_prime m. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   235
+   234
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 235,
+  "line": 234,
   "claim": "вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
   "theorem": "primes_not_finite",
   "file": "src/numbertheory/EuclidInfinitude.v",
@@ -152693,14 +152671,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/EuclidInfinitude.v:98): Theorem primes_not_finite : forall l, ~ (forall p, is_prime p -> In p l). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   235
+   234
   ],
   "file_sha": "6e00162ac00f51e6dc9c4202e14d49c0747dad47"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 236,
+  "line": 235,
   "claim": "доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`).",
   "theorem": "in_sieve_iff",
   "file": "src/numbertheory/PrimeCounting.v",
@@ -152714,14 +152692,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeCounting.v:64): Lemma in_sieve_iff : forall x p, In p (sieve x) <-> (2 <= p /\\ p <= x) /\\ is_prime_bool p = true. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   236
+   235
   ],
   "file_sha": "b8ca341f9cf07e6e861682bea958f12d78bfc47c"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 236,
+  "line": 235,
   "claim": "[^7]: `PrimeCounting.v`: `pi x := length (sieve x)`; машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$; доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`). 9 `Qed`, 0 аксиом. Неограниченность",
   "theorem": "nth_prime",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152735,7 +152713,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Fixpoint); проверено существование",
   "lines": [
-   236
+   235
   ],
   "auto": true,
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
@@ -152743,7 +152721,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 236,
+  "line": 235,
   "claim": "машинно проверено $\\pi(10)=4$, $\\pi(30)=10$, $\\pi(100)=25$, $\\pi(1000)=168$",
   "theorem": null,
   "file": "src/numbertheory/PrimeCounting.v",
@@ -152761,7 +152739,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 236,
+  "line": 235,
   "claim": "доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`).",
   "theorem": "pi_monotone",
   "file": "src/numbertheory/PrimeCounting.v",
@@ -152775,14 +152753,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeCounting.v:78): Lemma pi_monotone : forall x y, x <= y -> pi x <= pi y. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   236
+   235
   ],
   "file_sha": "b8ca341f9cf07e6e861682bea958f12d78bfc47c"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 236,
+  "line": 235,
   "claim": "Неограниченность — в `PrimesAsAlgorithm.v`: процесс простых `nth_prime` ($k$ шагов `next_prime` от нуля), `pi_next_prime` (на следующем простом счётчик вырастает ровно на единицу), `pi_nth_prime` (на $k$-м простом счётчик равен $k$), `pi_unbounded`.",
   "theorem": "pi_next_prime",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152796,14 +152774,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:436): Theorem pi_next_prime : forall N, pi (next_prime N) = S (pi N). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   236
+   235
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 236,
+  "line": 235,
   "claim": "— в `PrimesAsAlgorithm.v`: процесс простых `nth_prime` ($k$ шагов `next_prime` от нуля), `pi_next_prime` (на следующем простом счётчик вырастает ровно на единицу), `pi_nth_prime` (на $k$-м простом счётчик равен $k$), `pi_unbounded`.",
   "theorem": "pi_unbounded",
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
@@ -152817,14 +152795,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimesAsAlgorithm.v:457): Theorem pi_unbounded : forall M, exists x, x = nth_prime M /\\ M <= pi x. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   236
+   235
   ],
   "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 237,
+  "line": 236,
   "claim": "Ли–Янга тремя перечислениями-метками: место нулей (окружность, прямая, плоскость), вид произведения (конечное, бесконечное), статус (доказано, гипотеза, опровергнуто) — и доказывает утверждения о метках, например `different_geometry` (окружность и прямая — разные места).",
   "theorem": "different_geometry",
   "file": "src/zeta/LeeYangAnalogy.v",
@@ -152838,14 +152816,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/LeeYangAnalogy.v:53): Lemma different_geometry : lee_yang_locus <> rh_locus. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   237
+   236
   ],
   "file_sha": "71975145e5bd225c503bcf4205b7973c232d669b"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 237,
+  "line": 236,
   "claim": "[^8]: `src/zeta/LeeYangAnalogy.v` (12 `Qed`, 0 аксиом) записывает сопоставление с теоремой Ли–Янга тремя перечислениями-метками: место нулей (окружность, прямая, плоскость), вид произведения (конечное, бесконечное), статус (доказано, гипотеза, опровергнуто) — ",
   "theorem": "ising_Z_1",
   "file": "src/zeta/LeeYangAnalogy.v",
@@ -152859,7 +152837,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   237
+   236
   ],
   "auto": true,
   "file_sha": "71975145e5bd225c503bcf4205b7973c232d669b"
@@ -152867,7 +152845,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
-  "line": 237,
+  "line": 236,
   "claim": "[^8]: `src/zeta/LeeYangAnalogy.v` (12 `Qed`, 0 аксиом) записывает сопоставление с теоремой Ли–Янга тремя перечислениями-метками: место нулей (окружность, прямая, плоскость), вид произведения (конечное, бесконечное), статус (доказано, гипотеза, опровергнуто) — ",
   "theorem": "ising_Z_2",
   "file": "src/zeta/LeeYangAnalogy.v",
@@ -152881,7 +152859,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   237
+   236
   ],
   "auto": true,
   "file_sha": "71975145e5bd225c503bcf4205b7973c232d669b"
@@ -153584,24 +153562,28 @@
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 47,
   "claim": "а мост между ними — единственность факторизации.",
-  "theorem": null,
-  "file": "src/zeta/EulerProduct.v",
-  "file_line": null,
-  "file_num": 1807,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
+  "theorem": "zeta_partial_le_euler_partial",
+  "file": "src/zeta/EulerSumProduct.v",
+  "file_line": 479,
+  "file_num": 2170,
+  "kind": "Theorem",
+  "statement": "Theorem zeta_partial_le_euler_partial : forall k N : nat, (1 <= k)%nat -> zeta_partial k N <= euler_partial k (S N).",
+  "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 3.2. Связи произведения с суммой в формализации нет: имя zeta_partial не встречается ни в EulerProduct.v, ни в EulerExtension.v; единственность разложения (prime_factorization_unique) в этих файлах не используется. О произведении доказаны положительность, ненулевость, границы множителей и (на classic) свойство Коши. Лечится формализацией: всякая частичная сумма не превосходит частичного произведения, zeta_partial k N <= euler_partial k (S N), — здесь и работает единственность разложения (тяжёлое; набросок не собран). Равенство пределов — горизонт. [05.12.2026, шаг 5: формализация доведена в одну сторону. zeta_partial_le_euler_partial : forall k N, 1 <= k -> zeta_partial k N <= euler_partial k (S N) — доказательство решетом (sieve_step_ineq, sieve_leaves_one, sum_times_defect_le_1, defect_euler); используется простой делитель у всякого n >= 2 (smallest_factor_prime), единственность разложения не используется. Обратное неравенство в пределе, где работает единственность, и равенство пределов — горизонт. Файл: src/zeta/EulerSumProduct.v (45 Qed, по компилятору все 52 объявления без допущений). Правка слов подготовлена: абзац «Честная граница» называет доказанную сторону моста и горизонт. Правка страницы подготовлена (правки-часть-XIII/шаг-05-глава-XIII3.txt), внесение — по слову автора; до внесения вердикт прежний.]",
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "note": "Место 3.2. Исправлено 05.12.2026 формализацией (шаг 5, EulerSumProduct.v) и словами (слово автора «Все А; делай», вопрос 59). Фраза автора о равенстве оставлена дословно. Статус назван на той же странице в абзаце «Честная граница»: доказана одна сторона моста — zeta_partial_le_euler_partial : forall k N, 1 <= k -> zeta_partial k N <= euler_partial k (S N) (решетом; нужен простой делитель у всякого n >= 2, smallest_factor_prime); обратная сторона в пределе, где работает единственность разложения, и равенство пределов — горизонт формализации. Замкнуто.",
+  "lines": [
+   74,
+   187
+  ],
+  "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 57,
-  "claim": "Definition euler_factor (p k : nat) : Q := (* p^k / (p^k - 1) *).\nDefinition euler_partial (k : nat) (primes_up_to_N : list nat) : Q :=\n  Qprod (map (fun p => euler_factor p k) primes_up_to_N).",
+  "claim": "Definition euler_factor (p k : nat) : Q :=\n  nat_power p k / (nat_power p k - 1).\nDefinition euler_partial (k bound : nat) : Q :=\n  Qprod (map (fun p => euler_factor p k) (sieve bound)).",
   "theorem": "euler_partial",
   "file": "src/zeta/EulerProduct.v",
   "file_line": 213,
@@ -153610,18 +153592,18 @@
   "statement": "Definition euler_partial (k bound : nat) : Q := Qprod (map (fun p => euler_factor p k) (sieve bound)).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 3.1. Блок кода не совпадает с файлом. В файле: euler_factor (p k : nat) : Q := nat_power p k / (nat_power p k - 1); euler_partial (k bound : nat) : Q := Qprod (map (fun p => euler_factor p k) (sieve bound)) — второй аргумент есть граница решета (число), а не список простых. Лечится словами (блок — дословно из файла). [05.12.2026, шаг 5: правка слов подготовлена — блок кода дословно из файла (второй аргумент euler_partial — граница решета). Правка страницы подготовлена (правки-часть-XIII/шаг-05-глава-XIII3.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "Место 3.1. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 58). Блок кода приведён дословно по файлу: euler_factor (p k : nat) : Q := nat_power p k / (nat_power p k - 1); euler_partial (k bound : nat) : Q := Qprod (map (fun p => euler_factor p k) (sieve bound)) — второй аргумент есть граница решета. Оба определения без допущений.",
   "lines": [
-   180
+   187
   ],
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 64,
+  "line": 65,
   "claim": "Машинно проверены положительность, оценки $>1$ и $\\le 2$ для множителей, а также положительность и\n*ненулевость* каждого конечного частичного произведения; всё — над $ℚ$, для целых $k\\ge 2$,\n*без аксиом*.[^2]",
   "theorem": null,
   "file": "src/zeta/EulerProduct.v",
@@ -153639,28 +153621,29 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 70,
-  "claim": "репозитории формализован процесс частичных произведений и сравнение",
-  "theorem": "pi_sq_from_euler",
-  "file": "src/stdlib/EulerProductQ.v",
-  "file_line": 129,
-  "file_num": 1204,
+  "line": 72,
+  "claim": "репозитории формализованы процесс частичных произведений и одна сторона моста: при всяком целом\n$k\\ge 1$ частичная сумма дзеты не превосходит частичного произведения Эйлера по простым до той же\nграницы (`zeta_partial_le_euler_partial`; сноска 2). Доказательство идёт решетом: умножение суммы\nна $1-p^{-k}$ вычёркивает кратные $p$, и после всех простых до границы остаётся одно слагаемое —\nединица; здесь нужен лишь простой делитель у всякого числа, большего единицы. Обратная сторона —\nпроизведение не превосходит предела сумм, — где и работает единственность разложения, и само\nравенство пределов остаются классическим чтением: это горизонт формализации.",
+  "theorem": "zeta_partial_le_euler_partial",
+  "file": "src/zeta/EulerSumProduct.v",
+  "file_line": 479,
+  "file_num": 2170,
   "kind": "Theorem",
-  "statement": "Theorem pi_sq_from_euler : euler_product_2 [2%nat] < euler_product_2 [2%nat; 3%nat] /\\ euler_product_2 [2%nat; 3%nat] < euler_product_2 [2%nat; 3%nat; 5%nat] /\\ euler_product_2 [2%nat; 3%nat; 5%nat] < euler_product_2 [2%nat; 3%nat; 5%nat; 7%nat] /\\ euler_product_2 [2%nat; 3%nat; 5%nat] < pi_sq_over_6_approx.",
+  "statement": "Theorem zeta_partial_le_euler_partial : forall k N : nat, (1 <= k)%nat -> zeta_partial k N <= euler_partial k (S N).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 3.2. «Сравнение» есть pi_sq_from_euler: три неравенства между первыми частичными произведениями при k = 2 (по простым 2; 2, 3; 2, 3, 5; 2, 3, 5, 7) и одно — «произведение по 2, 3, 5 меньше 1645/1000». Сравнения произведения с суммами дзеты в формализации нет (см. первую запись места 3.2). Сноска 2 описывает теорему верно («конечное сравнение»). [05.12.2026, шаг 5: слово «сравнение» в правке заменено названной стороной моста (zeta_partial_le_euler_partial); файл src/zeta/EulerSumProduct.v (45 Qed, по компилятору все 52 объявления без допущений) назван в сноске 2. Правка страницы подготовлена (правки-часть-XIII/шаг-05-глава-XIII3.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "Место 3.2. Исправлено 05.12.2026 формализацией (шаг 5, EulerSumProduct.v: 34 Qed, по компилятору все 40 объявлений без допущений) и словами (слово автора «Все А; делай», вопрос 59). Слово «сравнение» заменено названной стороной моста: zeta_partial_le_euler_partial : forall k N, 1 <= k -> zeta_partial k N <= euler_partial k (S N); шаг решета sieve_step_ineq, после всех простых до границы остаётся единица (sieve_leaves_one), sum_times_defect_le_1, defect_euler. Страница говорит то же и называет горизонтом обратную сторону и равенство пределов. Сравнение pi_sq_from_euler (EulerProductQ.v) названо в сноске 2 по-прежнему верно.",
   "lines": [
-   180
+   74,
+   187
   ],
-  "file_sha": "8b19fc3e4d3939e6340f26679c4dd26684e35f7d"
+  "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 83,
+  "line": 90,
   "claim": "каждое *частичное* эйлерово\nпроизведение (по простым из решета, при целом $k\\ge 2$) положительно и не равно\nнулю.[^3]",
   "theorem": "zero_free_partial",
   "file": "src/zeta/EulerProduct.v",
@@ -153674,14 +153657,14 @@
   "checked": "2026-12-04",
   "note": "zero_free_partial : forall k bound, 1 <= k -> 0 < euler_partial k bound; euler_partial_nonzero : forall k bound, 1 <= k -> ~ euler_partial k bound == 0. Без допущений.",
   "lines": [
-   181
+   188
   ],
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 179,
+  "line": 186,
   "claim": "[^1]: `prime_factorization_unique` и `fundamental_theorem_of_arithmetic` в новом слое `src/numbertheory/PrimeFactorization.v` (существование${}+{}$единственность до перестановки, лемма Евклида через `Nat.gauss`; 0 аксиом, по `Print Assumptions`).",
   "theorem": "fundamental_theorem_of_arithmetic",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -153695,14 +153678,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:271): Theorem fundamental_theorem_of_arithmetic : forall n, 1 <= n -> (exists l, Forall is_prime l /\\ prod_list l = n) /\\ (forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = n -> prod_list l2 = n -> Permutation l1 l2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   179
+   186
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 179,
+  "line": 186,
   "claim": "[^1]: `prime_factorization_unique` и `fundamental_theorem_of_arithmetic` в новом слое `src/numbertheory/PrimeFactorization.v` (существование${}+{}$единственность до перестановки, лемма Евклида через `Nat.gauss`; 0 аксиом, по `Print Assumptions`). Именно единст",
   "theorem": "gauss",
   "file": null,
@@ -153716,14 +153699,14 @@
   "checked": "2026-12-04",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   179
+   186
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 179,
+  "line": 186,
   "claim": "[^1]: `prime_factorization_unique` и `fundamental_theorem_of_arithmetic` в новом слое `src/numbertheory/PrimeFactorization.v` (существование${}+{}$единственность до перестановки, лемма Евклида через `Nat.gauss`; 0 аксиом, по `Print Assumptions`). Именно единст",
   "theorem": null,
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -153737,7 +153720,7 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   179
+   186
   ],
   "auto": true,
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
@@ -153745,7 +153728,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 179,
+  "line": 186,
   "claim": "[^1]: `prime_factorization_unique` и `fundamental_theorem_of_arithmetic` в новом слое `src/numbertheory/PrimeFactorization.v` (существование${}+{}$единственность до перестановки, лемма Евклида через `Nat.gauss`; 0 аксиом, по `Print Assumptions`).",
   "theorem": "prime_factorization_unique",
   "file": "src/numbertheory/PrimeFactorization.v",
@@ -153759,56 +153742,77 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:243): Theorem prime_factorization_unique : forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = prod_list l2 -> Permutation l1 l2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   179
+   186
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
-  "theorem": "classic",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "внешнее",
-  "statement": "Constant Stdlib.Logic.Classical_Prop.classic (shorter name to refer to it in current context is Classical_Prop.classic)",
-  "assumptions": "not-checked",
+  "line": 187,
+  "claim": "$k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+  "theorem": "defect_euler",
+  "file": "src/zeta/EulerSumProduct.v",
+  "file_line": 427,
+  "file_num": 2170,
+  "kind": "Lemma",
+  "statement": "Lemma defect_euler : forall (k : nat) (ps : list nat), (1 <= k)%nat -> (forall p, In p ps -> (2 <= p)%nat) -> defect k ps * Qprod (map (fun p => euler_factor p k) ps) == 1.",
+  "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
+  "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:427): Lemma defect_euler : forall (k : nat) (ps : list nat), (1 <= k)%nat -> (forall p, In p ps -> (2 <= p)%nat) -> defect k ps * Qprod (map (fun p => euler_factor p k) ps) == 1. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   180
+   187
   ],
-  "auto": true
+  "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
-  "claim": "Cauchy-*сходимость* эйлерова процесса при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`), но она *наследует* `classic` через `MonotoneConvergence`.",
+  "line": 187,
+  "claim": "проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+  "theorem": "euler_bridge_instance",
+  "file": "src/zeta/EulerSumProduct.v",
+  "file_line": 501,
+  "file_num": 2170,
+  "kind": "Example",
+  "statement": "Example euler_bridge_instance : zeta_partial 2 2 == 49 # 36 /\\ euler_partial 2 3 == 3 # 2 /\\ zeta_partial 2 2 <= euler_partial 2 3.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:501): Example euler_bridge_instance : zeta_partial 2 2 == 49 # 36 /\\ euler_partial 2 3 == 3 # 2 /\\ zeta_partial 2 2 <= euler_partial 2 3. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "Cauchy-*сходимость* эйлерова процесса при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
   "theorem": "euler_convergent_k2",
   "file": "src/zeta/EulerExtension.v",
-  "file_line": 335,
+  "file_line": 506,
   "file_num": 1806,
   "kind": "Theorem",
   "statement": "Theorem euler_convergent_k2 : forall k, (2 <= k)%nat -> is_cauchy (euler_process_at k).",
-  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
-  "page_price": "наследует classic",
+  "assumptions": "Closed under the global context",
+  "page_price": "без аксиом; номер стадии назван",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Цена названа верно: euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) стоит на Classical_Prop.classic. В EulerExtension.v на нём стоят шесть утверждений из 42 (ещё euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). [05.12.2026, шаг 5: проба. Свойство Коши эйлерова процесса с выписанным номером стадии доказано без закона исключённого третьего (euler_process_cauchy_explicit, euler_convergent_k2_explicit; euler_modulus eps — удвоенный знаменатель eps). Если доказательство euler_convergent_k2 в EulerExtension.v заменить на это, все шесть утверждений файла становятся замкнутыми (пять зависимых перепроверены компилятором в пробном файле). Замена — правка существующего файла, по слову автора (вопрос 57); до неё цена на странице названа верно.]",
+  "note": "Исправлено 05.12.2026 формализацией и словами (слово автора «Все А; делай», вопросы 57 и 61). Доказательство euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) в EulerExtension.v заменено доказательством с выписанной стадией: euler_modulus eps := 2 * Pos.to_nat (Qden eps), euler_process_cauchy_explicit; имя и формулировка прежние. По компилятору все 53 объявления файла без допущений (прежде шесть стояли на Classical_Prop.classic: сама теорема и euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). Страница говорит то же.",
   "lines": [
-   180
+   187
   ],
-  "file_sha": "8c7fae4e61a76c1f2334badc007060cd196bc386"
+  "file_sha": "d68b777761514c910c1e9726fa8af899ffe3c6ba"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
+  "line": 187,
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
   "theorem": "euler_factor",
   "file": "src/zeta/EulerProduct.v",
@@ -153822,8 +153826,8 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   180,
-   181
+   187,
+   188
   ],
   "auto": true,
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
@@ -153831,7 +153835,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
+  "line": 187,
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
   "theorem": "euler_factor_gt_1",
   "file": "src/zeta/EulerProduct.v",
@@ -153845,14 +153849,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:163): Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   180
+   187
   ],
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
+  "line": 187,
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
   "theorem": "euler_factor_le_2",
   "file": "src/zeta/EulerProduct.v",
@@ -153866,14 +153870,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:188): Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   180
+   187
   ],
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
+  "line": 187,
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
   "theorem": "euler_factor_pos",
   "file": "src/zeta/EulerProduct.v",
@@ -153887,14 +153891,36 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:152): Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   180
+   187
   ],
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
+  "line": 187,
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "theorem": "euler_modulus",
+  "file": "src/zeta/EulerExtension.v",
+  "file_line": 447,
+  "file_num": 1806,
+  "kind": "Definition",
+  "statement": "Definition euler_modulus (eps : Q) : nat := (2 * Pos.to_nat (Qden eps))%nat.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   187
+  ],
+  "auto": true,
+  "file_sha": "d68b777761514c910c1e9726fa8af899ffe3c6ba"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
   "claim": "none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
   "theorem": "euler_partial_nonzero",
   "file": "src/zeta/EulerProduct.v",
@@ -153908,36 +153934,36 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:286): Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   180,
-   181
+   187,
+   188
   ],
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
-  "theorem": "MonotoneConvergence",
-  "file": "src/MonotoneConvergence.v",
-  "file_line": null,
-  "file_num": 611,
-  "kind": "модуль",
-  "statement": null,
-  "assumptions": "not-checked",
+  "line": 187,
+  "claim": "при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
+  "theorem": "euler_process_cauchy_explicit",
+  "file": "src/zeta/EulerExtension.v",
+  "file_line": 483,
+  "file_num": 1806,
+  "kind": "Theorem",
+  "statement": "Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps.",
+  "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "имя модуля; файл существует",
+  "note": "Формулировка сверена с файлом (zeta/EulerExtension.v:483): Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   180
+   187
   ],
-  "auto": true
+  "file_sha": "d68b777761514c910c1e9726fa8af899ffe3c6ba"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
+  "line": 187,
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
   "theorem": null,
   "file": "src/zeta/EulerExtension.v",
@@ -153951,15 +153977,15 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   180
+   187
   ],
   "auto": true,
-  "file_sha": "8c7fae4e61a76c1f2334badc007060cd196bc386"
+  "file_sha": "d68b777761514c910c1e9726fa8af899ffe3c6ba"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
+  "line": 187,
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
   "theorem": null,
   "file": "src/stdlib/EulerProductQ.v",
@@ -153973,7 +153999,7 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   180
+   187
   ],
   "auto": true,
   "file_sha": "8b19fc3e4d3939e6340f26679c4dd26684e35f7d"
@@ -153981,7 +154007,72 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 180,
+  "line": 187,
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "theorem": null,
+  "file": "src/zeta/EulerSumProduct.v",
+  "file_line": null,
+  "file_num": 2170,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   187
+  ],
+  "auto": true,
+  "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "Файл `src/stdlib/EulerProductQ.v` даёт конкретный $ℚ$-слой первых множителей при $k=2$ и сравнение с рациональной аппроксимацией $\\pi^2/6\\approx 1645/1000$ (`pi_sq_from_euler`) — это конечное сравнение, а *не* доказательство $\\zeta(2)=\\pi^2/6$.",
+  "theorem": "pi_sq_from_euler",
+  "file": "src/stdlib/EulerProductQ.v",
+  "file_line": 129,
+  "file_num": 1204,
+  "kind": "Theorem",
+  "statement": "Theorem pi_sq_from_euler : euler_product_2 [2%nat] < euler_product_2 [2%nat; 3%nat] /\\ euler_product_2 [2%nat; 3%nat] < euler_product_2 [2%nat; 3%nat; 5%nat] /\\ euler_product_2 [2%nat; 3%nat; 5%nat] < euler_product_2 [2%nat; 3%nat; 5%nat; 7%nat] /\\ euler_product_2 [2%nat; 3%nat; 5%nat] < pi_sq_over_6_approx.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (stdlib/EulerProductQ.v:129): Theorem pi_sq_from_euler : euler_product_2 [2%nat] < euler_product_2 [2%nat; 3%nat] /\\ euler_product_2 [2%nat; 3%nat] < euler_product_2 [2%nat; 3%nat; 5%nat] /\\ euler_product_2 [2%nat; 3%nat; 5%nat] < euler_product_2 [2%nat; 3%nat; 5%nat; 7%nat] /\\ euler_product_2 [2%nat; 3%nat; 5%nat] < pi_sq_over_6_approx. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "8b19fc3e4d3939e6340f26679c4dd26684e35f7d"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "theorem": "Qed",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "ключевое слово",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "ключевое слово Rocq, не имя",
+  "lines": [
+   187,
+   189
+  ],
+  "auto": true
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
   "theorem": "Qprod",
   "file": "src/zeta/EulerProduct.v",
@@ -153995,7 +154086,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   180
+   187
   ],
   "auto": true,
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
@@ -154003,8 +154094,50 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
-  "line": 182,
-  "claim": "Динамическая дзета формализована отдельно в `src/stdlib/DynamicalZeta.v`; её подробный разбор — в линии о динамических системах (Часть VIII)",
+  "line": 187,
+  "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+  "theorem": "sieve_step_ineq",
+  "file": "src/zeta/EulerSumProduct.v",
+  "file_line": 253,
+  "file_num": 2170,
+  "kind": "Theorem",
+  "statement": "Theorem sieve_step_ineq : forall (k p : nat) (A : list nat), (2 <= p)%nat -> (1 <= k)%nat -> NoDup A -> div_closed A -> wsum k A * (1 - weight k p) <= wsum k (strike p A).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:253): Theorem sieve_step_ineq : forall (k p : nat) (A : list nat), (2 <= p)%nat -> (1 <= k)%nat -> NoDup A -> div_closed A -> wsum k A * (1 - weight k p) <= wsum k (strike p A). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+  "theorem": "sum_times_defect_le_1",
+  "file": "src/zeta/EulerSumProduct.v",
+  "file_line": 393,
+  "file_num": 2170,
+  "kind": "Theorem",
+  "statement": "Theorem sum_times_defect_le_1 : forall k B : nat, (1 <= k)%nat -> wsum k (seq 1 B) * defect k (sieve B) <= 1.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:393): Theorem sum_times_defect_le_1 : forall k B : nat, (1 <= k)%nat -> wsum k (seq 1 B) * defect k (sieve B) <= 1. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 189,
+  "claim": "формализован конечный слой для матриц $2\\times 2$: определитель $1-\\operatorname{tr}(M)\\,z+\\det(M)\\,z^2$ (`zeta_det_2x2`), его обратная величина (`zeta_eval`) и частичные суммы следов $\\sum_{n\\le K}\\operatorname{tr}(M^n)\\,z^n$ (`zeta_partial` этого файла), со значениями для двух матриц. Формулы с экспонентой, связи суммы следов с определителем и произведения по простым орбитам в файле нет.",
   "theorem": null,
   "file": "src/stdlib/DynamicalZeta.v",
   "file_line": null,
@@ -154013,9 +154146,75 @@
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 3.3. В DynamicalZeta.v (без допущений) определены для матриц 2×2: zeta_det_2x2 M z := 1 − tr(M)·z + det(M)·z², zeta_eval := 1 / zeta_det_2x2 и сумма zeta_partial M z K := Σ_{n≤K} tr(Mⁿ)·zⁿ; доказаны значения для двух матриц. Формулы страницы exp(Σ N(n)/n · zⁿ) (стр. 115) в файле нет: экспоненты и деления на n нет; связи суммы с определителем и произведения по простым орбитам нет. Ссылка «подробный разбор — Часть VIII» без адреса: на страницах Части VIII дзета не упоминается. Лечится словами. [05.12.2026, шаг 5: правка слов подготовлена — сноска 4 называет состав DynamicalZeta.v (11 Qed, 14 объявлений без допущений: zeta_det_2x2, zeta_eval, zeta_partial для матриц 2×2, значения для двух матриц), ссылка на Часть VIII снята. Правка страницы подготовлена (правки-часть-XIII/шаг-05-глава-XIII3.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "Место 3.3. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 60). Сноска 4 называет то, что есть в файле (11 Qed, по компилятору все 14 объявлений без допущений): zeta_det_2x2 M z := 1 − tr(M)·z + det(M)·z², zeta_eval := 1 / zeta_det_2x2, zeta_partial M z K := Σ_{n≤K} tr(Mⁿ)·zⁿ и значения для двух матриц; формулы с экспонентой, связи суммы следов с определителем и произведения по простым орбитам в файле нет — страница говорит это. Ссылка на Часть VIII снята (на её страницах дзета не упоминается).",
+  "file_sha": "ffb6a4c305853b6a802bdf77e868d9ee0964c8fe"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 189,
+  "claim": "[^4]: В `src/stdlib/DynamicalZeta.v` (11 `Qed`, 0 аксиом) формализован конечный слой для матриц $2\\times 2$: определитель $1-\\operatorname{tr}(M)\\,z+\\det(M)\\,z^2$ (`zeta_det_2x2`), его обратная величина (`zeta_eval`) и частичные суммы следов $\\sum_{n\\le K}\\ope",
+  "theorem": "zeta_det_2x2",
+  "file": "src/stdlib/DynamicalZeta.v",
+  "file_line": 31,
+  "file_num": 1190,
+  "kind": "Definition",
+  "statement": "Definition zeta_det_2x2 (M : QMat 2 2) (z : Q) : Q := 1 - mat_trace M * z + det_2x2 M * z * z.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   189
+  ],
+  "auto": true,
+  "file_sha": "ffb6a4c305853b6a802bdf77e868d9ee0964c8fe"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 189,
+  "claim": "[^4]: В `src/stdlib/DynamicalZeta.v` (11 `Qed`, 0 аксиом) формализован конечный слой для матриц $2\\times 2$: определитель $1-\\operatorname{tr}(M)\\,z+\\det(M)\\,z^2$ (`zeta_det_2x2`), его обратная величина (`zeta_eval`) и частичные суммы следов $\\sum_{n\\le K}\\ope",
+  "theorem": "zeta_eval",
+  "file": "src/stdlib/DynamicalZeta.v",
+  "file_line": 35,
+  "file_num": 1190,
+  "kind": "Definition",
+  "statement": "Definition zeta_eval (M : QMat 2 2) (z : Q) : Q := 1 / zeta_det_2x2 M z.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   189
+  ],
+  "auto": true,
+  "file_sha": "ffb6a4c305853b6a802bdf77e868d9ee0964c8fe"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 189,
+  "claim": "[^4]: В `src/stdlib/DynamicalZeta.v` (11 `Qed`, 0 аксиом) формализован конечный слой для матриц $2\\times 2$: определитель $1-\\operatorname{tr}(M)\\,z+\\det(M)\\,z^2$ (`zeta_det_2x2`), его обратная величина (`zeta_eval`) и частичные суммы следов $\\sum_{n\\le K}\\ope",
+  "theorem": "zeta_partial",
+  "file": "src/stdlib/DynamicalZeta.v",
+  "file_line": 40,
+  "file_num": 1190,
+  "kind": "Fixpoint",
+  "statement": "Fixpoint zeta_partial (M : QMat 2 2) (z : Q) (K : nat) : Q := match K with | O => tr_pow M O | S j => zeta_partial M z j + tr_pow M K * Qpower z (Z.of_nat K) end.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Fixpoint); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
+  "lines": [
+   189
+  ],
+  "auto": true,
   "file_sha": "ffb6a4c305853b6a802bdf77e868d9ee0964c8fe"
  },
  {
@@ -157019,7 +157218,7 @@
   "page_price": "classic — по статусу файла-носителя",
   "verdict": "mismatch-price",
   "checked": "2026-12-04",
-  "note": "Место 7.7. По компилятору в этом ярусе много замкнутого: ContractionZeros.v — все 54 объявления; RH_Phase2_Synthesis.v — все 26 (включая zeta_phase2_complete); PartialSumZeros.v — все 29. На classic: ZetaProcess.v — 3, EulerExtension.v — 6, ExplicitFormula.v — 3, RH_Phase1_Synthesis.v — 1 (rh_phase1_complete), RH_FinalAssessment.v — 3. «Структура нулей» (ZeroStructure.v: zero_dichotomy, zero_structure, zero_classification) стоит на classic и на L4_witness — второй аксиоме, которой в строке нет. Страница оговаривает занижение (стр. 151–155); по компилятору ярусы называются точно. Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: в этом ярусе по компилятору замкнуты целиком также ZetaProcess.v, ExplicitFormula.v, RH_Phase1_Synthesis.v и RH_FinalAssessment.v; на законе исключённого третьего остаётся EulerExtension.v — 6 (и ZeroStructure.v — 3, с L4_witness). К шагу о месте 7.7.]"
+  "note": "Место 7.7. По компилятору в этом ярусе много замкнутого: ContractionZeros.v — все 54 объявления; RH_Phase2_Synthesis.v — все 26 (включая zeta_phase2_complete); PartialSumZeros.v — все 29. На classic: ZetaProcess.v — 3, EulerExtension.v — 6, ExplicitFormula.v — 3, RH_Phase1_Synthesis.v — 1 (rh_phase1_complete), RH_FinalAssessment.v — 3. «Структура нулей» (ZeroStructure.v: zero_dichotomy, zero_structure, zero_classification) стоит на classic и на L4_witness — второй аксиоме, которой в строке нет. Страница оговаривает занижение (стр. 151–155); по компилятору ярусы называются точно. Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: в этом ярусе по компилятору замкнуты целиком также ZetaProcess.v, ExplicitFormula.v, RH_Phase1_Synthesis.v и RH_FinalAssessment.v; на законе исключённого третьего остаётся EulerExtension.v — 6 (и ZeroStructure.v — 3, с L4_witness). К шагу о месте 7.7.] [05.12.2026, шаг 5, решение автора 57-а: EulerExtension.v теперь замкнут целиком (53 из 53); слова «эйлерово расширение» в этой строке страницы стали неверны вместе с прочими уже отмеченными. В src/zeta на законе исключённого третьего остаются только три утверждения ZeroStructure.v. Правка строки — шаг 8.]"
  },
  {
   "batch": "audit-part-13",

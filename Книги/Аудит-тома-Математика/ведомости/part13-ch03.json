@@ -6,24 +6,24 @@
  "records": [
   {
    "line": 47,
-   "theorem": null,
-   "file": "src/zeta/EulerProduct.v",
+   "theorem": "zeta_partial_le_euler_partial",
+   "file": "src/zeta/EulerSumProduct.v",
    "claim": "а мост между ними — единственность факторизации.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 3.2. Связи произведения с суммой в формализации нет: имя zeta_partial не встречается ни в EulerProduct.v, ни в EulerExtension.v; единственность разложения (prime_factorization_unique) в этих файлах не используется. О произведении доказаны положительность, ненулевость, границы множителей и (на classic) свойство Коши. Лечится формализацией: всякая частичная сумма не превосходит частичного произведения, zeta_partial k N <= euler_partial k (S N), — здесь и работает единственность разложения (тяжёлое; набросок не собран). Равенство пределов — горизонт. [05.12.2026, шаг 5: формализация доведена в одну сторону. zeta_partial_le_euler_partial : forall k N, 1 <= k -> zeta_partial k N <= euler_partial k (S N) — доказательство решетом (sieve_step_ineq, sieve_leaves_one, sum_times_defect_le_1, defect_euler); используется простой делитель у всякого n >= 2 (smallest_factor_prime), единственность разложения не используется. Обратное неравенство в пределе, где работает единственность, и равенство пределов — горизонт. Файл: src/zeta/EulerSumProduct.v (45 Qed, по компилятору все 52 объявления без допущений). Правка слов подготовлена: абзац «Честная граница» называет доказанную сторону моста и горизонт. Правка страницы подготовлена (правки-часть-XIII/шаг-05-глава-XIII3.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 3.2. Исправлено 05.12.2026 формализацией (шаг 5, EulerSumProduct.v) и словами (слово автора «Все А; делай», вопрос 59). Фраза автора о равенстве оставлена дословно. Статус назван на той же странице в абзаце «Честная граница»: доказана одна сторона моста — zeta_partial_le_euler_partial : forall k N, 1 <= k -> zeta_partial k N <= euler_partial k (S N) (решетом; нужен простой делитель у всякого n >= 2, smallest_factor_prime); обратная сторона в пределе, где работает единственность разложения, и равенство пределов — горизонт формализации. Замкнуто."
   },
   {
    "line": 57,
    "theorem": "euler_partial",
    "file": "src/zeta/EulerProduct.v",
-   "claim": "Definition euler_factor (p k : nat) : Q := (* p^k / (p^k - 1) *).\nDefinition euler_partial (k : nat) (primes_up_to_N : list nat) : Q :=\n  Qprod (map (fun p => euler_factor p k) primes_up_to_N).",
+   "claim": "Definition euler_factor (p k : nat) : Q :=\n  nat_power p k / (nat_power p k - 1).\nDefinition euler_partial (k bound : nat) : Q :=\n  Qprod (map (fun p => euler_factor p k) (sieve bound)).",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 3.1. Блок кода не совпадает с файлом. В файле: euler_factor (p k : nat) : Q := nat_power p k / (nat_power p k - 1); euler_partial (k bound : nat) : Q := Qprod (map (fun p => euler_factor p k) (sieve bound)) — второй аргумент есть граница решета (число), а не список простых. Лечится словами (блок — дословно из файла). [05.12.2026, шаг 5: правка слов подготовлена — блок кода дословно из файла (второй аргумент euler_partial — граница решета). Правка страницы подготовлена (правки-часть-XIII/шаг-05-глава-XIII3.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 3.1. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 58). Блок кода приведён дословно по файлу: euler_factor (p k : nat) : Q := nat_power p k / (nat_power p k - 1); euler_partial (k bound : nat) : Q := Qprod (map (fun p => euler_factor p k) (sieve bound)) — второй аргумент есть граница решета. Оба определения без допущений."
   },
   {
-   "line": 64,
+   "line": 65,
    "theorem": null,
    "file": "src/zeta/EulerProduct.v",
    "claim": "Машинно проверены положительность, оценки $>1$ и $\\le 2$ для множителей, а также положительность и\n*ненулевость* каждого конечного частичного произведения; всё — над $ℚ$, для целых $k\\ge 2$,\n*без аксиом*.[^2]",
@@ -32,16 +32,16 @@
    "note": "Подтверждено компилятором: все 31 объявление EulerProduct.v замкнуты. Теоремы доказаны при 1 <= k (euler_factor_pos, euler_factor_gt_1, euler_factor_le_2, euler_partial_nonzero); страница говорит о k ≥ 2 — частный случай."
   },
   {
-   "line": 70,
-   "theorem": "pi_sq_from_euler",
-   "file": "src/stdlib/EulerProductQ.v",
-   "claim": "репозитории формализован процесс частичных произведений и сравнение",
+   "line": 72,
+   "theorem": "zeta_partial_le_euler_partial",
+   "file": "src/zeta/EulerSumProduct.v",
+   "claim": "репозитории формализованы процесс частичных произведений и одна сторона моста: при всяком целом\n$k\\ge 1$ частичная сумма дзеты не превосходит частичного произведения Эйлера по простым до той же\nграницы (`zeta_partial_le_euler_partial`; сноска 2). Доказательство идёт решетом: умножение суммы\nна $1-p^{-k}$ вычёркивает кратные $p$, и после всех простых до границы остаётся одно слагаемое —\nединица; здесь нужен лишь простой делитель у всякого числа, большего единицы. Обратная сторона —\nпроизведение не превосходит предела сумм, — где и работает единственность разложения, и само\nравенство пределов остаются классическим чтением: это горизонт формализации.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 3.2. «Сравнение» есть pi_sq_from_euler: три неравенства между первыми частичными произведениями при k = 2 (по простым 2; 2, 3; 2, 3, 5; 2, 3, 5, 7) и одно — «произведение по 2, 3, 5 меньше 1645/1000». Сравнения произведения с суммами дзеты в формализации нет (см. первую запись места 3.2). Сноска 2 описывает теорему верно («конечное сравнение»). [05.12.2026, шаг 5: слово «сравнение» в правке заменено названной стороной моста (zeta_partial_le_euler_partial); файл src/zeta/EulerSumProduct.v (45 Qed, по компилятору все 52 объявления без допущений) назван в сноске 2. Правка страницы подготовлена (правки-часть-XIII/шаг-05-глава-XIII3.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 3.2. Исправлено 05.12.2026 формализацией (шаг 5, EulerSumProduct.v: 34 Qed, по компилятору все 40 объявлений без допущений) и словами (слово автора «Все А; делай», вопрос 59). Слово «сравнение» заменено названной стороной моста: zeta_partial_le_euler_partial : forall k N, 1 <= k -> zeta_partial k N <= euler_partial k (S N); шаг решета sieve_step_ineq, после всех простых до границы остаётся единица (sieve_leaves_one), sum_times_defect_le_1, defect_euler. Страница говорит то же и называет горизонтом обратную сторону и равенство пределов. Сравнение pi_sq_from_euler (EulerProductQ.v) названо в сноске 2 по-прежнему верно."
   },
   {
-   "line": 83,
+   "line": 90,
    "theorem": "zero_free_partial",
    "file": "src/zeta/EulerProduct.v",
    "claim": "каждое *частичное* эйлерово\nпроизведение (по простым из решета, при целом $k\\ge 2$) положительно и не равно\nнулю.[^3]",
@@ -50,7 +50,7 @@
    "note": "zero_free_partial : forall k bound, 1 <= k -> 0 < euler_partial k bound; euler_partial_nonzero : forall k bound, 1 <= k -> ~ euler_partial k bound == 0. Без допущений."
   },
   {
-   "line": 179,
+   "line": 186,
    "theorem": "prime_factorization_unique",
    "file": "src/numbertheory/PrimeFactorization.v",
    "claim": "[^1]: `prime_factorization_unique` и `fundamental_theorem_of_arithmetic` в новом слое `src/numbertheory/PrimeFactorization.v` (существование${}+{}$единственность до перестановки, лемма Евклида через `Nat.gauss`; 0 аксиом, по `Print Assumptions`).",
@@ -59,7 +59,7 @@
    "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:243): Theorem prime_factorization_unique : forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = prod_list l2 -> Permutation l1 l2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 179,
+   "line": 186,
    "theorem": "fundamental_theorem_of_arithmetic",
    "file": "src/numbertheory/PrimeFactorization.v",
    "claim": "[^1]: `prime_factorization_unique` и `fundamental_theorem_of_arithmetic` в новом слое `src/numbertheory/PrimeFactorization.v` (существование${}+{}$единственность до перестановки, лемма Евклида через `Nat.gauss`; 0 аксиом, по `Print Assumptions`).",
@@ -68,16 +68,16 @@
    "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:271): Theorem fundamental_theorem_of_arithmetic : forall n, 1 <= n -> (exists l, Forall is_prime l /\\ prod_list l = n) /\\ (forall l1 l2, Forall is_prime l1 -> Forall is_prime l2 -> prod_list l1 = n -> prod_list l2 = n -> Permutation l1 l2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 180,
+   "line": 187,
    "theorem": "euler_convergent_k2",
    "file": "src/zeta/EulerExtension.v",
-   "claim": "Cauchy-*сходимость* эйлерова процесса при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`), но она *наследует* `classic` через `MonotoneConvergence`.",
-   "page_price": "наследует classic",
+   "claim": "Cauchy-*сходимость* эйлерова процесса при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
+   "page_price": "без аксиом; номер стадии назван",
    "verdict": "ok",
-   "note": "Цена названа верно: euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) стоит на Classical_Prop.classic. В EulerExtension.v на нём стоят шесть утверждений из 42 (ещё euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). [05.12.2026, шаг 5: проба. Свойство Коши эйлерова процесса с выписанным номером стадии доказано без закона исключённого третьего (euler_process_cauchy_explicit, euler_convergent_k2_explicit; euler_modulus eps — удвоенный знаменатель eps). Если доказательство euler_convergent_k2 в EulerExtension.v заменить на это, все шесть утверждений файла становятся замкнутыми (пять зависимых перепроверены компилятором в пробном файле). Замена — правка существующего файла, по слову автора (вопрос 57); до неё цена на странице названа верно.]"
+   "note": "Исправлено 05.12.2026 формализацией и словами (слово автора «Все А; делай», вопросы 57 и 61). Доказательство euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) в EulerExtension.v заменено доказательством с выписанной стадией: euler_modulus eps := 2 * Pos.to_nat (Qden eps), euler_process_cauchy_explicit; имя и формулировка прежние. По компилятору все 53 объявления файла без допущений (прежде шесть стояли на Classical_Prop.classic: сама теорема и euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). Страница говорит то же."
   },
   {
-   "line": 180,
+   "line": 187,
    "theorem": "euler_factor_pos",
    "file": "src/zeta/EulerProduct.v",
    "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
@@ -86,7 +86,7 @@
    "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:152): Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 180,
+   "line": 187,
    "theorem": "euler_factor_gt_1",
    "file": "src/zeta/EulerProduct.v",
    "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
@@ -95,7 +95,7 @@
    "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:163): Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 180,
+   "line": 187,
    "theorem": "euler_factor_le_2",
    "file": "src/zeta/EulerProduct.v",
    "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
@@ -104,7 +104,7 @@
    "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:188): Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 180,
+   "line": 187,
    "theorem": "euler_partial_nonzero",
    "file": "src/zeta/EulerProduct.v",
    "claim": "none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
@@ -113,13 +113,67 @@
    "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:286): Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 182,
+   "line": 187,
+   "theorem": "euler_process_cauchy_explicit",
+   "file": "src/zeta/EulerExtension.v",
+   "claim": "при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/EulerExtension.v:483): Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "pi_sq_from_euler",
+   "file": "src/stdlib/EulerProductQ.v",
+   "claim": "Файл `src/stdlib/EulerProductQ.v` даёт конкретный $ℚ$-слой первых множителей при $k=2$ и сравнение с рациональной аппроксимацией $\\pi^2/6\\approx 1645/1000$ (`pi_sq_from_euler`) — это конечное сравнение, а *не* доказательство $\\zeta(2)=\\pi^2/6$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/EulerProductQ.v:129): Theorem pi_sq_from_euler : euler_product_2 [2%nat] < euler_product_2 [2%nat; 3%nat] /\\ euler_product_2 [2%nat; 3%nat] < euler_product_2 [2%nat; 3%nat; 5%nat] /\\ euler_product_2 [2%nat; 3%nat; 5%nat] < euler_product_2 [2%nat; 3%nat; 5%nat; 7%nat] /\\ euler_product_2 [2%nat; 3%nat; 5%nat] < pi_sq_over_6_approx. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "sieve_step_ineq",
+   "file": "src/zeta/EulerSumProduct.v",
+   "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:253): Theorem sieve_step_ineq : forall (k p : nat) (A : list nat), (2 <= p)%nat -> (1 <= k)%nat -> NoDup A -> div_closed A -> wsum k A * (1 - weight k p) <= wsum k (strike p A). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "sum_times_defect_le_1",
+   "file": "src/zeta/EulerSumProduct.v",
+   "claim": "0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:393): Theorem sum_times_defect_le_1 : forall k B : nat, (1 <= k)%nat -> wsum k (seq 1 B) * defect k (sieve B) <= 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "defect_euler",
+   "file": "src/zeta/EulerSumProduct.v",
+   "claim": "$k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:427): Lemma defect_euler : forall (k : nat) (ps : list nat), (1 <= k)%nat -> (forall p, In p ps -> (2 <= p)%nat) -> defect k ps * Qprod (map (fun p => euler_factor p k) ps) == 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "euler_bridge_instance",
+   "file": "src/zeta/EulerSumProduct.v",
+   "claim": "проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:501): Example euler_bridge_instance : zeta_partial 2 2 == 49 # 36 /\\ euler_partial 2 3 == 3 # 2 /\\ zeta_partial 2 2 <= euler_partial 2 3. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 189,
    "theorem": null,
    "file": "src/stdlib/DynamicalZeta.v",
-   "claim": "Динамическая дзета формализована отдельно в `src/stdlib/DynamicalZeta.v`; её подробный разбор — в линии о динамических системах (Часть VIII)",
+   "claim": "формализован конечный слой для матриц $2\\times 2$: определитель $1-\\operatorname{tr}(M)\\,z+\\det(M)\\,z^2$ (`zeta_det_2x2`), его обратная величина (`zeta_eval`) и частичные суммы следов $\\sum_{n\\le K}\\operatorname{tr}(M^n)\\,z^n$ (`zeta_partial` этого файла), со значениями для двух матриц. Формулы с экспонентой, связи суммы следов с определителем и произведения по простым орбитам в файле нет.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 3.3. В DynamicalZeta.v (без допущений) определены для матриц 2×2: zeta_det_2x2 M z := 1 − tr(M)·z + det(M)·z², zeta_eval := 1 / zeta_det_2x2 и сумма zeta_partial M z K := Σ_{n≤K} tr(Mⁿ)·zⁿ; доказаны значения для двух матриц. Формулы страницы exp(Σ N(n)/n · zⁿ) (стр. 115) в файле нет: экспоненты и деления на n нет; связи суммы с определителем и произведения по простым орбитам нет. Ссылка «подробный разбор — Часть VIII» без адреса: на страницах Части VIII дзета не упоминается. Лечится словами. [05.12.2026, шаг 5: правка слов подготовлена — сноска 4 называет состав DynamicalZeta.v (11 Qed, 14 объявлений без допущений: zeta_det_2x2, zeta_eval, zeta_partial для матриц 2×2, значения для двух матриц), ссылка на Часть VIII снята. Правка страницы подготовлена (правки-часть-XIII/шаг-05-глава-XIII3.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 3.3. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 60). Сноска 4 называет то, что есть в файле (11 Qed, по компилятору все 14 объявлений без допущений): zeta_det_2x2 M z := 1 − tr(M)·z + det(M)·z², zeta_eval := 1 / zeta_det_2x2, zeta_partial M z K := Σ_{n≤K} tr(Mⁿ)·zⁿ и значения для двух матриц; формулы с экспонентой, связи суммы следов с определителем и произведения по простым орбитам в файле нет — страница говорит это. Ссылка на Часть VIII снята (на её страницах дзета не упоминается)."
   }
  ]
 }

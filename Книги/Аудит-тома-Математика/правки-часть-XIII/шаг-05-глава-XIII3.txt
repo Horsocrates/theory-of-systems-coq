@@ -29,7 +29,7 @@ $k\ge 1$ частичная сумма дзеты не превосходит ч
 @@OLD
 (`pi_sq_from_euler`) — это конечное сравнение, а *не* доказательство $\zeta(2)=\pi^2/6$.
 @@NEW
-(`pi_sq_from_euler`) — это конечное сравнение, а *не* доказательство $\zeta(2)=\pi^2/6$. Мост «сумма — произведение» — в `src/zeta/EulerSumProduct.v` (45 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\ge 1$ частичная сумма со слагаемыми $1,\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\tfrac14+\tfrac19=\tfrac{49}{36}\le\tfrac32$ (`euler_bridge_instance`).
+(`pi_sq_from_euler`) — это конечное сравнение, а *не* доказательство $\zeta(2)=\pi^2/6$. Мост «сумма — произведение» — в `src/zeta/EulerSumProduct.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\ge 1$ частичная сумма со слагаемыми $1,\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\tfrac14+\tfrac19=\tfrac{49}{36}\le\tfrac32$ (`euler_bridge_instance`).
 @@END
 @@FILE Направления/Математика/Том Математика/13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md
 @@OLD
