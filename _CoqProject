@@ -2213,3 +2213,5 @@ src/zeta/LineReflection.v
 src/zeta/ZetaExplicitModulus.v
 src/numbertheory/PrimesAsAlgorithm.v
 src/zeta/EulerSumProduct.v
+src/numbertheory/MangoldtIdentity.v
+src/numbertheory/PsiExpLcm.v

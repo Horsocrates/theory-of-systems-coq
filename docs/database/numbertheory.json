@@ -1098,5 +1098,408 @@
       "0-axioms"
     ],
     "notes": "Написано аудитором при вычитке Части XIII (шаг 4, 05.12.2026); все объявления без допущений по Print Assumptions."
+  },
+  {
+    "num": 2171,
+    "path": "src/numbertheory/MangoldtIdentity.v",
+    "cluster": "numbertheory",
+    "classical_counterpart": "The von Mangoldt identity sum_{d | n} Lambda(d) = log n, in exponentiated form prod_{d | n} e^{Lambda(d)} = n; Lambda(n) = log p on prime powers and 0 elsewhere.",
+    "title": "The von Mangoldt identity for every n >= 1: prod_{d | n} Lambda_exp(d) = n; specification of the selector Lambda_exp (p on p^j, 1 elsewhere); 0 axioms",
+    "topic": "Lambda_exp_pow: Lambda_exp (p ^ j) = p for a prime p and j >= 1; Lambda_exp_cases / Lambda_exp_not_pow: 1 outside prime powers; new_prime_power_unique: among the divisors of p * n that do not divide n the only prime power is p ^ (a + 1), p ^ a the largest power of p dividing n (uses other_prime_pow_divides — Euclid's lemma for powers); mprod_one_point; mangoldt_prod_prime_step: mangoldt_prod (p * n) = p * mangoldt_prod n; mangoldt_identity by descent on smallest_factor; psi_exp_step, psi_exp_at_prime_power, psi_exp_at_other.",
+    "role": "Audit of the tome «Математика», Part XIII, step 6 (2026-12-05). Page 13.6 speaks of the identity prod_{d | n} Lambda_exp(d) = n as of a general one; VonMangoldt.v checked it by computation for n <= 20 and gave Lambda_exp only values. This file proves the identity for every n >= 1 and the specification of Lambda_exp. The classical additive form with log stays a reading: there is no logarithm in the formalization.",
+    "qed": 34,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List PeanoNat Bool Lia Arith",
+      "stdlib/Primes.v",
+      "numbertheory/ArithmeticFunctions.v",
+      "numbertheory/PrimeFactorization.v",
+      "numbertheory/PrimesAsAlgorithm.v",
+      "numbertheory/VonMangoldt.v"
+    ],
+    "err": {
+      "elements": "Natural numbers n >= 1, their divisors d, prime powers p^j.",
+      "roles": "Lambda_exp — the selector of the prime-power skeleton (p on p^j, 1 elsewhere); mangoldt_prod — the product of the selector over the divisors of n; the new prime power p^(a+1) — the one divisor of p * n that does not divide n and on which the selector is not 1.",
+      "rules": "mangoldt_prod (p * n) = p * mangoldt_prod n for a prime p; mangoldt_prod 1 = 1; hence mangoldt_prod n = n by descent on the least factor. P4: passing from n to p * n adds exactly one prime-power divisor — forced by Euclid's lemma (a power of another prime dividing p * n divides n)."
+    },
+    "lemmas": [
+      {
+        "name": "pow_ge_1",
+        "kind": "Lemma",
+        "role": "степень положительного числа не меньше 1"
+      },
+      {
+        "name": "pow_ge_2",
+        "kind": "Lemma",
+        "role": "степень числа p ≥ 2 с показателем j ≥ 1 не меньше 2"
+      },
+      {
+        "name": "divides_pow_le",
+        "kind": "Lemma",
+        "role": "меньшая степень делит большую"
+      },
+      {
+        "name": "prime_divides_pow",
+        "kind": "Lemma",
+        "role": "простое, делящее степень простого p, есть p"
+      },
+      {
+        "name": "smallest_factor_pow",
+        "kind": "Lemma",
+        "role": "наименьший делитель числа p^j есть p"
+      },
+      {
+        "name": "divides_bool_true",
+        "kind": "Lemma",
+        "role": "булева проверка делимости: из делимости — true"
+      },
+      {
+        "name": "divides_bool_true_inv",
+        "kind": "Lemma",
+        "role": "булева проверка делимости: из true — делимость"
+      },
+      {
+        "name": "divides_bool_false",
+        "kind": "Lemma",
+        "role": "булева проверка делимости: из неделимости — false"
+      },
+      {
+        "name": "is_pow_aux_sound",
+        "kind": "Lemma",
+        "role": "проверка is_pow_aux отвечает true только на степенях p"
+      },
+      {
+        "name": "is_pow_aux_complete",
+        "kind": "Lemma",
+        "role": "проверка is_pow_aux отвечает true на всякой степени p при запасе шагов больше показателя"
+      },
+      {
+        "name": "Lambda_exp_pow",
+        "kind": "Theorem",
+        "role": "★ Λ_exp(p^j) = p при простом p и j ≥ 1"
+      },
+      {
+        "name": "Lambda_exp_prime",
+        "kind": "Corollary",
+        "role": "Λ_exp(p) = p при простом p"
+      },
+      {
+        "name": "Lambda_exp_cases",
+        "kind": "Theorem",
+        "role": "★ всякое число либо отправляется в 1, либо есть степень простого и отправляется в это простое"
+      },
+      {
+        "name": "Lambda_exp_not_pow",
+        "kind": "Corollary",
+        "role": "★ Λ_exp(n) = 1 для всякого n, не равного степени простого"
+      },
+      {
+        "name": "max_pow_below",
+        "kind": "Lemma",
+        "role": "служебная: если p^b не делит n, то есть наибольшая степень p, делящая n, с показателем меньше b"
+      },
+      {
+        "name": "max_pow_exists",
+        "kind": "Lemma",
+        "role": "наибольшая степень p, делящая n ≥ 1"
+      },
+      {
+        "name": "divides_mul_cancel_l",
+        "kind": "Lemma",
+        "role": "сокращение общего множителя в делимости"
+      },
+      {
+        "name": "divides_mul_mono_l",
+        "kind": "Lemma",
+        "role": "умножение обеих сторон делимости на общий множитель"
+      },
+      {
+        "name": "other_prime_pow_divides",
+        "kind": "Lemma",
+        "role": "★ лемма Евклида для степеней: степень другого простого, делящая p · n, делит n"
+      },
+      {
+        "name": "new_prime_power_unique",
+        "kind": "Theorem",
+        "role": "★ среди делителей p · n, не делящих n, степень простого ровно одна — p^(a+1)"
+      },
+      {
+        "name": "mprod",
+        "kind": "Definition",
+        "role": "произведение значений функции по списку"
+      },
+      {
+        "name": "mangoldt_prod_mprod",
+        "kind": "Lemma",
+        "role": "mangoldt_prod n есть произведение Λ_exp по делителям n"
+      },
+      {
+        "name": "mprod_filter",
+        "kind": "Lemma",
+        "role": "произведение по отфильтрованному списку есть произведение по всему списку с единицами на отброшенных"
+      },
+      {
+        "name": "mprod_ones",
+        "kind": "Lemma",
+        "role": "произведение единиц равно 1"
+      },
+      {
+        "name": "mprod_app",
+        "kind": "Lemma",
+        "role": "произведение по склейке списков"
+      },
+      {
+        "name": "mprod_one_point",
+        "kind": "Lemma",
+        "role": "две функции, совпадающие на списке без повторов всюду, кроме одной точки, где первая в c раз больше: произведения отличаются в c раз"
+      },
+      {
+        "name": "mangoldt_sel",
+        "kind": "Definition",
+        "role": "селектор, суженный на делители n: Λ_exp(d) при d ∣ n, иначе 1"
+      },
+      {
+        "name": "mangoldt_prod_range",
+        "kind": "Lemma",
+        "role": "произведение по делителям n, записанное по любому отрезку 1..B, B ≥ n"
+      },
+      {
+        "name": "mangoldt_prod_prime_step",
+        "kind": "Theorem",
+        "role": "★ шаг: mangoldt_prod (p · n) = p · mangoldt_prod n при простом p"
+      },
+      {
+        "name": "mangoldt_identity",
+        "kind": "Theorem",
+        "role": "★ тождество фон Мангольдта при всяком n ≥ 1: произведение Λ_exp по делителям n равно n"
+      },
+      {
+        "name": "mangoldt_prod_360",
+        "kind": "Example",
+        "role": "пример из теоремы: 360"
+      },
+      {
+        "name": "mangoldt_prod_2310",
+        "kind": "Example",
+        "role": "пример из теоремы: 2310"
+      },
+      {
+        "name": "psi_exp_step",
+        "kind": "Lemma",
+        "role": "шаг суммарного произведения: psi_exp (x + 1) = psi_exp x · Λ_exp(x + 1)"
+      },
+      {
+        "name": "psi_exp_at_prime_power",
+        "kind": "Corollary",
+        "role": "на степени простого psi_exp умножается на это простое"
+      },
+      {
+        "name": "psi_exp_at_other",
+        "kind": "Corollary",
+        "role": "вне степеней простых psi_exp не меняется"
+      },
+      {
+        "name": "mangoldt_summary",
+        "kind": "Theorem",
+        "role": "★ сводная теорема: спецификация Λ_exp, шаг и тождество"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "mangoldt_identity",
+        "analysis": "При всяком n ≥ 1 произведение Λ_exp(d) по делителям d числа n равно n. Спуск по наименьшему делителю: n = p · m, где p = smallest_factor n — простое, m < n; шаг mangoldt_prod_prime_step даёт mangoldt_prod (p · m) = p · mangoldt_prod m, предположение индукции — mangoldt_prod m = m.",
+        "tags": [
+          "von-mangoldt",
+          "identity",
+          "descent"
+        ]
+      },
+      {
+        "name": "new_prime_power_unique",
+        "analysis": "Пусть p — простое, p^a делит n, p^(a+1) не делит n. Если d делит p · n, не делит n и d есть степень простого q^j (j ≥ 1), то d = p^(a+1). При q ≠ p степень q^j, деля p · n, делила бы n (other_prime_pow_divides); при q = p показатель j не может быть ни меньше a + 1 (тогда p^j делит n), ни больше (тогда p^(a+1) делит n после сокращения на p).",
+        "tags": [
+          "prime-power",
+          "euclid-lemma"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Тождество фон Мангольдта в экспоненцированной форме над натуральными числами — теоремой при всяком n ≥ 1, со спецификацией селектора Λ_exp; без аксиом.",
+      "caveat": "Тождество классическое: сумма Λ(d) по делителям n равна log n (фон Мангольдт); здесь — его экспоненцированная форма над натуральными числами, доказательство элементарное (лемма Евклида и спуск по наименьшему делителю). Своё — что в этой формализации тождество стало теоремой при всяком n (прежде оно было проверено вычислением до 20) и что селектор Λ_exp получил спецификацию. Написано аудитором при вычитке Части XIII (шаг 6, 05.12.2026); все объявления без допущений по Print Assumptions."
+    },
+    "tags": [
+      "numbertheory",
+      "von-mangoldt",
+      "prime-powers",
+      "identity",
+      "audit-part-13",
+      "0-axioms"
+    ],
+    "notes": "Написано аудитором при вычитке Части XIII (шаг 6, 05.12.2026); все объявления без допущений по Print Assumptions."
+  },
+  {
+    "num": 2172,
+    "path": "src/numbertheory/PsiExpLcm.v",
+    "cluster": "numbertheory",
+    "classical_counterpart": "The Chebyshev function: e^psi(x) = lcm(1, ..., x), psi(x) = sum of Lambda(n) over n <= x.",
+    "title": "The exponentiated Chebyshev psi is the least common multiple: psi_exp x = lcm(1, ..., x) for every x; 0 axioms",
+    "topic": "lcm_upto x := lcm(1..x) by Nat.lcm; lcm_upto_divisible, lcm_upto_least; prime_pow_divides_lcm: a prime power dividing lcm(a, b) divides a or b; prime_pow_in_lcm_upto: a prime power dividing lcm(1..x) is at most x; not_pow_divides_lcm_upto: a number that is not a prime power splits into coprime smaller factors and already divides lcm(1..x); lcm_upto_step: lcm_upto (S x) = lcm_upto x * Lambda_exp (S x); psi_exp_is_lcm; psi_exp_divisible, psi_exp_least.",
+    "role": "Audit of the tome «Математика», Part XIII, step 6 (2026-12-05). Page 13.6 speaks of the summatory function psi; the formalization had the product psi_exp with three computed values. This file proves what psi_exp is: the least common multiple of 1, ..., x. It is the arithmetic side of the explicit formula; the sum over zeros stays a classical reading.",
+    "qed": 19,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List PeanoNat Bool Lia Arith",
+      "stdlib/Primes.v",
+      "numbertheory/PrimeFactorization.v",
+      "numbertheory/PrimesAsAlgorithm.v",
+      "numbertheory/VonMangoldt.v",
+      "numbertheory/MangoldtIdentity.v"
+    ],
+    "err": {
+      "elements": "Natural numbers; the finite range 1..x; the number psi_exp x.",
+      "roles": "psi_exp — the counter of the prime-power skeleton up to x (exponentiated Chebyshev function); lcm_upto — the least common multiple of 1, ..., x; a prime power p^k = x + 1 — the one event at which both grow.",
+      "rules": "lcm_upto (x + 1) = lcm_upto x * Lambda_exp (x + 1): at a prime power the least common multiple gains exactly one factor p, at any other number it does not change. P4: a number that is not a prime power splits into two coprime smaller factors already dividing lcm(1..x); a prime power p^k adds one p because p^(k-1) is there and p^k is not — both forced by Euclid's lemma."
+    },
+    "lemmas": [
+      {
+        "name": "lcm_divides_l",
+        "kind": "Lemma",
+        "role": "первое число делит наименьшее общее кратное (в делимости проекта)"
+      },
+      {
+        "name": "lcm_divides_r",
+        "kind": "Lemma",
+        "role": "второе число делит наименьшее общее кратное"
+      },
+      {
+        "name": "lcm_divides_least",
+        "kind": "Lemma",
+        "role": "наименьшее общее кратное делит всякое общее кратное"
+      },
+      {
+        "name": "divides_antisym",
+        "kind": "Lemma",
+        "role": "взаимная делимость даёт равенство"
+      },
+      {
+        "name": "lcm_upto",
+        "kind": "Fixpoint",
+        "role": "наименьшее общее кратное чисел 1, …, x"
+      },
+      {
+        "name": "lcm_upto_pos",
+        "kind": "Lemma",
+        "role": "оно положительно"
+      },
+      {
+        "name": "lcm_upto_divisible",
+        "kind": "Lemma",
+        "role": "всякое число от 1 до x делит его"
+      },
+      {
+        "name": "lcm_upto_least",
+        "kind": "Lemma",
+        "role": "оно делит всякое общее кратное чисел 1, …, x"
+      },
+      {
+        "name": "pow_cofactor",
+        "kind": "Lemma",
+        "role": "разложение n = p^a · m, где p не делит m"
+      },
+      {
+        "name": "coprime_pow_divides",
+        "kind": "Lemma",
+        "role": "лемма Евклида для степени: q^j делит m · n, q не делит m — значит, q^j делит n"
+      },
+      {
+        "name": "prime_pow_divides_lcm",
+        "kind": "Lemma",
+        "role": "★ степень простого, делящая НОК(a, b), делит a либо b"
+      },
+      {
+        "name": "prime_pow_in_lcm_upto",
+        "kind": "Lemma",
+        "role": "★ степень простого, делящая НОК(1..x), не превосходит x"
+      },
+      {
+        "name": "not_pow_divides_lcm_upto",
+        "kind": "Lemma",
+        "role": "★ число, не равное степени простого, уже делит НОК меньших чисел"
+      },
+      {
+        "name": "lcm_upto_step",
+        "kind": "Theorem",
+        "role": "★ шаг: НОК(1..x+1) = НОК(1..x) · Λ_exp(x + 1)"
+      },
+      {
+        "name": "psi_exp_is_lcm",
+        "kind": "Theorem",
+        "role": "★ psi_exp x = НОК(1, …, x) при всяком x"
+      },
+      {
+        "name": "psi_exp_divisible",
+        "kind": "Corollary",
+        "role": "всякое число от 1 до x делит psi_exp x"
+      },
+      {
+        "name": "psi_exp_least",
+        "kind": "Corollary",
+        "role": "psi_exp x делит всякое общее кратное чисел 1, …, x"
+      },
+      {
+        "name": "lcm_upto_10",
+        "kind": "Example",
+        "role": "пример: НОК(1..10) = 2520"
+      },
+      {
+        "name": "psi_exp_10_value",
+        "kind": "Example",
+        "role": "пример: psi_exp 10 = 2520"
+      },
+      {
+        "name": "psi_exp_lcm_summary",
+        "kind": "Theorem",
+        "role": "★ сводная теорема: значение и два определяющих свойства"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "psi_exp_is_lcm",
+        "analysis": "При всяком x произведение Λ_exp(n) по n ≤ x равно наименьшему общему кратному чисел 1, …, x. Индукция по x: шаг psi_exp (x + 1) = psi_exp x · Λ_exp(x + 1) (psi_exp_step) совпадает с шагом lcm_upto (x + 1) = lcm_upto x · Λ_exp(x + 1) (lcm_upto_step).",
+        "tags": [
+          "chebyshev-psi",
+          "lcm"
+        ]
+      },
+      {
+        "name": "lcm_upto_step",
+        "analysis": "Если x + 1 = p^k (k ≥ 1), то p^(k−1) уже делит НОК(1..x), а p^k не делит (prime_pow_in_lcm_upto), и НОК умножается ровно на p. Если x + 1 не степень простого, то x + 1 = p^a · m с m ≥ 2 и p, не делящим m; оба множителя меньше x + 1, оба делят НОК(1..x), и по лемме Евклида для степени (coprime_pow_divides) их произведение тоже его делит — НОК не меняется.",
+        "tags": [
+          "lcm",
+          "prime-power",
+          "euclid-lemma"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Экспоненцированная функция Чебышёва над натуральными числами: psi_exp x = НОК(1, …, x) при всяком x, без логарифма и без аксиом.",
+      "caveat": "Равенство классическое: e^ψ(x) = НОК(1, …, x), где ψ — функция Чебышёва; доказательство элементарное (лемма Евклида). Своё — что в этой формализации суммарное произведение psi_exp получило общую теорему (прежде были три значения) и что оно доказано без логарифма, над натуральными числами. Написано аудитором при вычитке Части XIII (шаг 6, 05.12.2026); все объявления без допущений по Print Assumptions."
+    },
+    "tags": [
+      "numbertheory",
+      "chebyshev-psi",
+      "lcm",
+      "von-mangoldt",
+      "prime-powers",
+      "audit-part-13",
+      "0-axioms"
+    ],
+    "notes": "Написано аудитором при вычитке Части XIII (шаг 6, 05.12.2026); все объявления без допущений по Print Assumptions."
   }
 ]
