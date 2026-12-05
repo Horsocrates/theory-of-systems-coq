@@ -828,5 +828,332 @@
       "0-axioms"
     ],
     "notes": "Написано аудитором при вычитке Части XIII (шаг 3, 05.12.2026); все объявления без допущений по Print Assumptions. По решению автора 47-а (05.12.2026) модуль сходимости и свойство Коши с выписанным номером перенесены в ZetaProcess.v, а доказательства zeta_process_cauchy (ZetaProcess.v) и harmonic_diverges (ComplexZeta.v) заменены на доказательства с выписанным номером стадии."
+  },
+  {
+    "num": 2170,
+    "path": "src/zeta/EulerSumProduct.v",
+    "cluster": "zeta",
+    "classical_counterpart": "Euler: the partial sum of the zeta series is bounded by the partial Euler product over the primes up to the same bound (proof by the sieve); convergence of the Euler product for k >= 2 with an explicit rate.",
+    "title": "The Euler bridge, one direction: zeta_partial k N <= euler_partial k (S N) for k >= 1, proved by the sieve; the Euler process for k >= 2 is Cauchy with the stage 2 * denominator(eps) written out; no excluded middle, 0 axioms",
+    "topic": "weight k n := / nat_power n k; wsum over lists; sieve_step_ineq: wsum A * (1 - weight k p) <= wsum (strike p A) for a list closed under cofactors; sieve_leaves_one: after striking multiples of all primes up to B only 1 is left (uses smallest_factor_prime); sum_times_defect_le_1; defect_euler: defect * Euler product == 1; zeta_partial_le_euler_partial. Second part: euler_ratio_le_full (cross-multiplied comparison with full_factor_product = 2N/(N+1)), euler_stage_error: (euler_partial k (m + d) - euler_partial k m) * m < 2; euler_modulus eps := 2 * Pos.to_nat (Qden eps); euler_process_cauchy_explicit; euler_convergent_k2_explicit.",
+    "role": "Audit of the tome «Математика», Part XIII, step 5 (2026-12-05). Page 13.3 calls the Euler product the bridge between the sum over all naturals and the product over primes; the formalization had no statement linking the two (zeta_partial did not occur in EulerProduct.v or EulerExtension.v), and the convergence of the Euler process stood on excluded middle. This file proves the bridge in one direction at every finite stage and gives the Euler process a written-out modulus. The opposite inequality in the limit (where uniqueness of factorization works) and the equality of the limits stay beyond the file.",
+    "qed": 45,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Lqa Lia ZArith PeanoNat List",
+      "CauchyReal.v",
+      "SeriesConvergence.v",
+      "stdlib/Primes.v",
+      "numbertheory/PrimeCounting.v",
+      "numbertheory/PrimesAsAlgorithm.v",
+      "zeta/ZetaProcess.v",
+      "zeta/EulerProduct.v",
+      "zeta/EulerExtension.v"
+    ],
+    "err": {
+      "elements": "Rational numbers at a finite stage: the partial sum zeta_partial k N, the partial product euler_partial k B, the finite list seq 1 B and what the sieve leaves of it.",
+      "roles": "Sum — the additive reading of the zeta process; product — the multiplicative reading (one factor per atom); sieve — the bridge between them; euler_modulus eps — the written-out stage of the product. The common limit of the two processes is a role-limit, not built.",
+      "rules": "One sieve step: S(A) * (1 - 1/p^k) <= S(A without multiples of p) for a list closed under cofactors; after all primes up to B only 1 is left; the product of the defects is the inverse of the Euler product. P4: the inequality sum <= product at a finite stage needs one fact about atoms — every n >= 2 has a prime divisor; uniqueness of factorization is what the opposite inequality in the limit would need."
+    },
+    "lemmas": [
+      {
+        "name": "weight",
+        "kind": "Definition",
+        "role": "вес числа n: 1/n^k"
+      },
+      {
+        "name": "weight_zeta_term",
+        "kind": "Lemma",
+        "role": "слагаемое дзета-процесса есть вес числа n + 1"
+      },
+      {
+        "name": "weight_nonneg",
+        "kind": "Lemma",
+        "role": "вес неотрицателен"
+      },
+      {
+        "name": "weight_1",
+        "kind": "Lemma",
+        "role": "вес единицы равен 1"
+      },
+      {
+        "name": "weight_mult",
+        "kind": "Lemma",
+        "role": "вес мультипликативен: вес произведения есть произведение весов"
+      },
+      {
+        "name": "defect_factor_pos",
+        "kind": "Lemma",
+        "role": "дефект 1 − 1/p^k положителен при p ≥ 2, k ≥ 1"
+      },
+      {
+        "name": "euler_factor_defect",
+        "kind": "Lemma",
+        "role": "дефект обратен множителю Эйлера: (1 − 1/p^k) · p^k/(p^k − 1) = 1"
+      },
+      {
+        "name": "wsum",
+        "kind": "Fixpoint",
+        "role": "сумма весов по списку чисел"
+      },
+      {
+        "name": "wsum_nonneg",
+        "kind": "Lemma",
+        "role": "сумма весов неотрицательна"
+      },
+      {
+        "name": "wsum_app",
+        "kind": "Lemma",
+        "role": "сумма по склейке списков"
+      },
+      {
+        "name": "wsum_filter_split",
+        "kind": "Lemma",
+        "role": "сумма расщепляется по булевой проверке"
+      },
+      {
+        "name": "wsum_incl_le",
+        "kind": "Lemma",
+        "role": "список без повторов внутри другого списка даёт меньшую сумму"
+      },
+      {
+        "name": "wsum_scale_div",
+        "kind": "Lemma",
+        "role": "сумма по кратным p: вес p выносится"
+      },
+      {
+        "name": "NoDup_map_div",
+        "kind": "Lemma",
+        "role": "деление на p инъективно на кратных p"
+      },
+      {
+        "name": "div_closed",
+        "kind": "Definition",
+        "role": "список замкнут относительно сомножителей: вместе с n = d · m содержит m"
+      },
+      {
+        "name": "strike",
+        "kind": "Definition",
+        "role": "вычеркнуть кратные p"
+      },
+      {
+        "name": "strike_In",
+        "kind": "Lemma",
+        "role": "состав списка после вычёркивания"
+      },
+      {
+        "name": "strike_NoDup",
+        "kind": "Lemma",
+        "role": "вычёркивание сохраняет отсутствие повторов"
+      },
+      {
+        "name": "strike_div_closed",
+        "kind": "Lemma",
+        "role": "вычёркивание сохраняет замкнутость относительно сомножителей"
+      },
+      {
+        "name": "sieve_step_ineq",
+        "kind": "Theorem",
+        "role": "★ один шаг решета: сумма, умноженная на дефект p, не превосходит суммы по числам, не кратным p"
+      },
+      {
+        "name": "strike_all",
+        "kind": "Fixpoint",
+        "role": "вычеркнуть кратные всех членов списка"
+      },
+      {
+        "name": "defect",
+        "kind": "Fixpoint",
+        "role": "произведение дефектов по списку"
+      },
+      {
+        "name": "defect_nonneg",
+        "kind": "Lemma",
+        "role": "произведение дефектов неотрицательно"
+      },
+      {
+        "name": "strike_all_In",
+        "kind": "Lemma",
+        "role": "состав списка после всего решета"
+      },
+      {
+        "name": "strike_all_NoDup",
+        "kind": "Lemma",
+        "role": "решето сохраняет отсутствие повторов"
+      },
+      {
+        "name": "sieve_ineq",
+        "kind": "Theorem",
+        "role": "★ неравенство решета: сумма, умноженная на произведение дефектов, не превосходит суммы по остатку решета"
+      },
+      {
+        "name": "seq_div_closed",
+        "kind": "Lemma",
+        "role": "числа 1..B замкнуты относительно сомножителей"
+      },
+      {
+        "name": "sieve_leaves_one",
+        "kind": "Lemma",
+        "role": "★ после вычёркивания кратных всех простых до B остаётся только 1 (нужен простой делитель у всякого n ≥ 2)"
+      },
+      {
+        "name": "sum_times_defect_le_1",
+        "kind": "Theorem",
+        "role": "★ сумма 1 + 1/2^k + … + 1/B^k, умноженная на дефекты простых до B, не больше 1"
+      },
+      {
+        "name": "fold_left_Qmult_acc",
+        "kind": "Lemma",
+        "role": "служебная: вынос накопителя из свёртки произведения"
+      },
+      {
+        "name": "Qprod_cons",
+        "kind": "Lemma",
+        "role": "служебная: Qprod (x :: l) == x * Qprod l"
+      },
+      {
+        "name": "defect_euler",
+        "kind": "Lemma",
+        "role": "произведение дефектов, умноженное на произведение Эйлера, равно 1"
+      },
+      {
+        "name": "wsum_le_euler_partial",
+        "kind": "Theorem",
+        "role": "сумма весов по 1..B не превосходит произведения Эйлера по простым до B"
+      },
+      {
+        "name": "zeta_partial_wsum",
+        "kind": "Lemma",
+        "role": "частичная сумма дзета-процесса есть сумма весов по 1..N+1"
+      },
+      {
+        "name": "zeta_partial_le_euler_partial",
+        "kind": "Theorem",
+        "role": "★ мост в одну сторону: zeta_partial k N <= euler_partial k (S N) при k ≥ 1"
+      },
+      {
+        "name": "harmonic_le_euler_partial",
+        "kind": "Corollary",
+        "role": "мост при k = 1: гармоническая сумма не больше произведения Эйлера"
+      },
+      {
+        "name": "zeta_partial_lt_2_via_euler",
+        "kind": "Corollary",
+        "role": "при k ≥ 2 граница 2 сумм следует из границы произведения"
+      },
+      {
+        "name": "euler_bridge_instance",
+        "kind": "Example",
+        "role": "пример: 49/36 ≤ 3/2 (сумма до 1/9, произведение по простым 2 и 3)"
+      },
+      {
+        "name": "full_factor_pos",
+        "kind": "Lemma",
+        "role": "произведение по всем целым положительно"
+      },
+      {
+        "name": "full_factor_step",
+        "kind": "Lemma",
+        "role": "шаг произведения по всем целым"
+      },
+      {
+        "name": "cross_step",
+        "kind": "Lemma",
+        "role": "служебная: алгебра одного шага сравнения"
+      },
+      {
+        "name": "euler_ratio_le_full",
+        "kind": "Lemma",
+        "role": "от стадии m до стадии m + d произведение Эйлера растёт не быстрее произведения по всем целым (в перекрёстной записи)"
+      },
+      {
+        "name": "euler_partial_nondecreasing",
+        "kind": "Lemma",
+        "role": "произведение Эйлера не убывает по границе"
+      },
+      {
+        "name": "stage_gap_algebra",
+        "kind": "Lemma",
+        "role": "служебная: алгебра ошибки стадии"
+      },
+      {
+        "name": "euler_stage_error",
+        "kind": "Theorem",
+        "role": "★ ошибка стадии m: всякая более поздняя стадия ближе, чем 2/m (в записи без деления)"
+      },
+      {
+        "name": "euler_modulus",
+        "kind": "Definition",
+        "role": "модуль сходимости произведения: удвоенный знаменатель ε"
+      },
+      {
+        "name": "euler_modulus_spec",
+        "kind": "Lemma",
+        "role": "за модулем 2 ≤ ε · m"
+      },
+      {
+        "name": "euler_gap_lt",
+        "kind": "Lemma",
+        "role": "за модулем разность двух стадий меньше ε"
+      },
+      {
+        "name": "euler_process_cauchy_explicit",
+        "kind": "Theorem",
+        "role": "★ свойство Коши эйлерова процесса при k ≥ 2 с выписанным номером стадии"
+      },
+      {
+        "name": "euler_convergent_k2_explicit",
+        "kind": "Theorem",
+        "role": "★ эйлеров процесс при k ≥ 2 — процесс Коши, без закона исключённого третьего"
+      },
+      {
+        "name": "euler_modulus_example",
+        "kind": "Example",
+        "role": "пример модуля: точность 1/1000 достигается со стадии 2000"
+      },
+      {
+        "name": "euler_bridge_summary",
+        "kind": "Theorem",
+        "role": "★ сводная теорема: сумма ≤ произведение при k ≥ 1; при k ≥ 2 обе величины меньше 2 и произведение — процесс Коши с выписанной стадией"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "zeta_partial_le_euler_partial",
+        "analysis": "При k ≥ 1 частичная сумма 1 + 1/2^k + … + 1/(N+1)^k не превосходит произведения Эйлера по простым до N + 1. Доказательство решетом: умножение суммы на дефект 1 − 1/p^k оставляет не больше суммы по числам, не кратным p (sieve_step_ineq); после всех простых до границы остаётся одно число 1 (sieve_leaves_one); произведение дефектов обратно произведению Эйлера (defect_euler). Единственность разложения не используется — нужен простой делитель у всякого n ≥ 2.",
+        "tags": [
+          "euler-product",
+          "sieve",
+          "bridge"
+        ]
+      },
+      {
+        "name": "euler_process_cauchy_explicit",
+        "analysis": "При k ≥ 2 все стадии эйлерова процесса, начиная с euler_modulus ε (удвоенный знаменатель ε), отличаются меньше чем на ε: от стадии m произведение растёт не быстрее произведения по всем целым 2N/(N+1) (euler_ratio_le_full), откуда ошибка стадии меньше 2/m (euler_stage_error). Закон исключённого третьего не используется; euler_convergent_k2 в EulerExtension.v берёт то же утверждение из принципа монотонной ограниченной последовательности.",
+        "tags": [
+          "euler-product",
+          "modulus",
+          "constructive"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Мост Эйлера в одну сторону на каждой конечной стадии (сумма не превосходит произведения, доказательство решетом) и сходимость эйлерова процесса при k ≥ 2 с выписанным номером стадии — без закона исключённого третьего.",
+      "caveat": "Рассуждения классические: неравенство «частичная сумма не превосходит частичного произведения» — Эйлер, доказательство решетом (умножение на 1 − p^(−k) вычёркивает кратные p) — стандартный учебный ход; телескопическая оценка произведения по всем целым — тоже классика. Своё здесь — что в этой формализации сумма и произведение связаны утверждением (прежде имя zeta_partial не встречалось в файлах о произведении) и что сходимость эйлерова процесса получила выписанный номер стадии и стоит без закона исключённого третьего. Написано аудитором при вычитке Части XIII (шаг 5, 05.12.2026); все объявления без допущений по Print Assumptions."
+    },
+    "tags": [
+      "zeta",
+      "euler-product",
+      "sieve",
+      "bridge",
+      "modulus-of-convergence",
+      "constructive",
+      "audit-part-13",
+      "0-axioms"
+    ],
+    "notes": "Написано аудитором при вычитке Части XIII (шаг 5, 05.12.2026); все объявления без допущений по Print Assumptions."
   }
 ]

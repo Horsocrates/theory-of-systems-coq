@@ -2137,3 +2137,4 @@ num	path
 2167	src/zeta/LineReflection.v
 2168	src/zeta/ZetaExplicitModulus.v
 2169	src/numbertheory/PrimesAsAlgorithm.v
+2170	src/zeta/EulerSumProduct.v
