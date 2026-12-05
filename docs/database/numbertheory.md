@@ -2,7 +2,7 @@
 
 _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**11 files / 195 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=3 / s0=0
+**12 files / 234 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=4 / s0=0
 
 ---
 
@@ -437,4 +437,78 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 
 **Uniqueness - score 2 (methods).** Вычислимая без-аксиомная реализация существования факторизации через канонический выбор наименьшего делителя mu_le.
 > _Caveat:_ Доказана только половина ОТА (существование, о чём честно сказано в шапке); единственность и лемма Евклида отложены, а is_prime_b не связан теоремой эквивалентности с is_prime.
+
+---
+
+## #2169 - `src/numbertheory/PrimesAsAlgorithm.v` - score 1 (exposition)
+
+**Primes as an algorithm: least factor (divides, prime, least), factorize with specification and canonicity, next_prime inside Euclid's bound, pi(nth_prime k) = k; 0 axioms**
+
+- **Topic.** General lemmas about smallest_factor (stdlib/Primes.v had three computed values only): smallest_factor_divides, smallest_factor_prime, smallest_factor_least. factorize n := repeated division by the least factor; factorize_spec: Forall is_prime (factorize n) and prod_list (factorize n) = n; factorize_canonical: any prime factorization is a Permutation of factorize n. next_prime N := first number above N passing is_prime_bool, search bounded by N!; next_prime_spec, next_prime_least, next_prime_le_euclid. nth_prime k := k steps of next_prime from 0; pi_next_prime: pi (next_prime N) = S (pi N); pi_nth_prime: pi (nth_prime k) = k; pi_unbounded.
+- **Role.** Audit of the tome «Математика», Part XIII, step 4 (2026-12-05). Page 13.1 called the existence of a factorization and the infinitude of primes an algorithm and said the counter grows without bound; the formalization had existence statements (factor_exists, exists_larger_prime) and no statement of unboundedness of pi. This file writes the elements out as functions and proves the specifications about the functions.
+- **Counts.** Qed 39 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List PeanoNat Bool Lia Arith Factorial Permutation; stdlib/Primes.v; numbertheory/PrimeFactorization.v; numbertheory/EuclidInfinitude.v; numbertheory/PrimeCounting.v
+- **E/R/R.** _Elements:_ For a concrete n: the number smallest_factor n, the finite list factorize n, the number next_prime n, the number nth_prime k, the value pi x. Each is computed at a finite stage. _Roles:_ Atom of n — the least divisor above 1 (it is prime); decomposition — the list of atoms with product n; next atom — the least prime above a bound; counter — pi. _Rules:_ Trial division with the stop at d*d > n; divide by the least factor and repeat; bounded search above N with Euclid's bound N! + 1; iteration of next_prime from 0. P4: an existence statement names the rule and leaves the element unnamed; here the element is a function and the specification is proved about it. The infinitude of primes is a property of the process k \|-> nth_prime k: the counter equals k at the stage nth_prime k. _P4:_ 
+- **Classical counterpart.** Trial division; factorization by repeated division by the least factor; the next prime found inside Euclid's bound N! + 1; pi(p_k) = k and unboundedness of the prime counting function.
+- **Tags.** primes, factorization, next-prime, prime-counting, algorithm, witness, audit-part-13, 0-axioms
+- **Notes.** Написано аудитором при вычитке Части XIII (шаг 4, 05.12.2026); все объявления без допущений по Print Assumptions.
+
+**Lemmas (44):**
+
+| name | kind | role |
+|---|---|---|
+| `is_prime_is_prime_bool` | Lemma | обратная рефлексия: пропозициональная простота влечёт булев результат true |
+| `is_prime_bool_iff` | Lemma | булева проверка решает простоту: is_prime_bool n = true <-> is_prime n |
+| `is_prime_bool_false_not_prime` | Lemma | результат false опровергает простоту |
+| `smallest_factor_aux_spec` | Lemma | инвариант пробного деления: если в [2, d) делителей нет и запаса шагов хватает, результат делит n, лежит в [2, n] и меньших делителей нет |
+| `smallest_factor_spec` | Lemma | спецификация smallest_factor при n ≥ 2 (четыре свойства вместе) |
+| `smallest_factor_divides` | Lemma | ★ значение smallest_factor делит n |
+| `smallest_factor_ge_2` | Lemma | значение не меньше 2 |
+| `smallest_factor_le` | Lemma | значение не больше n |
+| `smallest_factor_least` | Lemma | ★ значение — наименьший делитель, больший единицы |
+| `smallest_factor_prime` | Theorem | ★ значение простое |
+| `prime_iff_smallest_factor_self` | Theorem | n простое тогда и только тогда, когда smallest_factor n = n |
+| `factorize_aux` | Fixpoint | цикл разложения с запасом шагов: взять наименьший делитель, разделить, повторить |
+| `factorize` | Definition | функция разложения: factorize n := factorize_aux n n |
+| `smallest_factor_quotient` | Lemma | деление на наименьший делитель: частное точное, положительное, строго меньше n |
+| `factorize_aux_spec` | Lemma | инвариант цикла разложения |
+| `factorize_spec` | Theorem | ★ спецификация: factorize n — список простых с произведением n (n ≥ 1) |
+| `factorize_primes` | Corollary | все члены вычисленного списка просты |
+| `factorize_prod` | Corollary | произведение вычисленного списка равно n |
+| `factorize_head` | Lemma | список начинается с наименьшего делителя |
+| `factorize_canonical` | Theorem | ★ всякое разложение n на простые — перестановка вычисленного списка |
+| `factor_exists_explicit` | Corollary | factor_exists с выписанным свидетелем |
+| `factorize_1` | Example | пример: factorize 1 = [] |
+| `factorize_12` | Example | пример: factorize 12 = [2; 2; 3] |
+| `factorize_360` | Example | пример: factorize 360 = [2; 2; 2; 3; 3; 5] |
+| `next_prime_aux` | Fixpoint | перебор c, c+1, … с запасом шагов: первое число, прошедшее проверку простоты |
+| `next_prime` | Definition | следующее простое: перебор от N+1 с запасом N! (граница Евклида) |
+| `next_prime_aux_spec` | Lemma | инвариант перебора: если в [c, c + запас] есть простое, возвращается наименьшее простое, не меньшее c |
+| `prime_in_euclid_range` | Lemma | Евклид с границей: в (N, N! + 1] есть простое |
+| `next_prime_bool_spec` | Lemma | полная спецификация next_prime в булевой форме (простота, N < значение ≤ N! + 1, минимальность) |
+| `next_prime_spec` | Theorem | ★ спецификация: next_prime N — простое число, большее N |
+| `next_prime_least` | Theorem | ★ между N и next_prime N простых нет |
+| `next_prime_le_euclid` | Lemma | значение не превосходит N! + 1 |
+| `exists_larger_prime_explicit` | Corollary | exists_larger_prime с выписанным свидетелем |
+| `next_prime_values` | Example | примеры: next_prime 0, 2, 3, 5, 7 = 2, 3, 5, 7, 11 |
+| `nth_prime` | Fixpoint | процесс простых: k шагов next_prime от нуля (nth_prime 0 = 0, nth_prime 1 = 2, …) |
+| `nth_prime_is_prime` | Lemma | всякая стадия после нулевой — простое число |
+| `nth_prime_increasing` | Lemma | процесс строго возрастает |
+| `pi_succ` | Lemma | один шаг счётчика: pi (S x) = pi x + (1, если S x простое, иначе 0) |
+| `pi_const_on_gap` | Lemma | счётчик стоит на отрезке без простых |
+| `pi_next_prime` | Theorem | ★ на следующем простом счётчик вырастает ровно на единицу |
+| `pi_nth_prime` | Theorem | ★ точное значение: pi (nth_prime k) = k |
+| `pi_unbounded` | Theorem | ★ неограниченность счётчика с выписанной стадией: M ≤ pi (nth_prime M) |
+| `nth_prime_values` | Example | примеры: nth_prime 1..5 = 2, 3, 5, 7, 11 |
+| `primes_as_algorithm` | Theorem | ★ сводная теорема: четыре выписанных элемента со спецификациями |
+
+**Key lemmas (deep):**
+
+- **`smallest_factor_prime`** - Для всякого n ≥ 2 значение smallest_factor n простое: оно делит n (smallest_factor_divides), а меньших делителей, больших единицы, у n нет (smallest_factor_least); делитель значения был бы делителем n. До 05.12.2026 о функции были доказаны три вычисленных значения. _(primes, trial-division, specification)_
+- **`factorize_canonical`** - Функция factorize выдаёт список простых с произведением n (factorize_spec), и всякое разложение n на простые есть перестановка этого списка: единственность из PrimeFactorization.v получает выписанного представителя. _(factorization, function, uniqueness)_
+- **`next_prime_spec`** - next_prime N — простое число, большее N; перебор от N + 1 находит его не позже N! + 1 (prime_in_euclid_range, next_prime_le_euclid), и между N и значением простых нет (next_prime_least). _(euclid, next-prime, bounded-search)_
+- **`pi_nth_prime`** - Счётчик простых на k-м простом равен в точности k: на следующем простом он вырастает ровно на единицу (pi_next_prime), на отрезке без простых стоит (pi_const_on_gap). Отсюда неограниченность счётчика с выписанной стадией (pi_unbounded). _(prime-counting, unbounded, witness)_
+
+**Uniqueness - score 1 (exposition).** Простые как алгоритм: наименьший делитель, разложение, следующее простое и k-е простое записаны функциями со спецификациями; счётчик простых на k-м простом равен k.
+> _Caveat:_ Рассуждения классические: пробное деление, разложение делением на наименьший делитель, поиск следующего простого в границе Евклида N! + 1, равенство π(p_k) = k. Проверенные функции разложения и следующего простого есть в других библиотеках доказательств. Своё здесь — что в этой формализации прежние утверждения о существовании (factor_exists, exists_larger_prime) получили выписанный элемент, а неограниченность счётчика — выписанную стадию. Написано аудитором при вычитке Части XIII (шаг 4, 05.12.2026); все объявления без допущений по Print Assumptions.
 
