@@ -8,7 +8,7 @@
    "line": 28,
    "theorem": "functional_equation_structure",
    "file": "src/zeta/FunctionalEquation.v",
-   "claim": "лемма `functional_equation_structure` (до июня 2026 — аксиома)\nдоказывает только, что отражение $\\rho\\mapsto 1-\\rho$ сохраняет формальный предикат нетривиального\nнуля (Коши-процесс в критической полосе; условия обращения дзеты в нуль в нём нет)",
+   "claim": "лемма `functional_equation_structure` (до июня 2026 — аксиома)\nдоказывает только, что центральная симметрия $\\rho\\mapsto 1-\\rho$ сохраняет формальный предикат нетривиального\nнуля (Коши-процесс в критической полосе; условия обращения дзеты в нуль в нём нет)",
    "page_price": "",
    "verdict": "ok",
    "note": "Сказано точно: functional_equation_structure : forall rho, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho); предикат — процесс Коши в критической полосе, условия на дзету нет. Без допущений."
@@ -17,31 +17,58 @@
    "line": 48,
    "theorem": "reflect",
    "file": "src/zeta/FunctionalEquation.v",
-   "claim": "есть отражение комплексной плоскости относительно прямой $\\Re s=1/2$.",
+   "claim": "есть *центральная симметрия* комплексной плоскости относительно точки $1/2$ — симметрия функционального уравнения.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.1. reflect s := mkComplex (1 − tc_re s) (− tc_im s) — это s ↦ 1 − s, центральная симметрия относительно точки 1/2: мнимая часть меняет знак. Отражение относительно прямой Re s = 1/2 есть s ↦ 1 − s̄ (мнимая часть сохраняется); так оно записано в главе 13.7 (стр. 60–71). Ядром проверено (пробный файл Part13Sketch.v, без допущений): tc_eq (reflect s) s <-> tc_re s == 1/2 /\\ tc_im s == 0 — неподвижная точка у reflect одна. То же на стр. 35–36, 132, 137–138, 153–154, 161–163. Развилка для автора (формула): лечится формализацией — reflect_line := 1 − s̄ с теоремой «неподвижные точки — в точности прямая» (набросок собран) — и словами. [05.12.2026, шаг 2, решение автора 42-а: оба отображения записаны раздельно: reflect — центральная симметрия s ↦ 1 − s, reflect_line — отражение относительно прямой s ↦ 1 − s̄ (reflect_line_is_conj_reflect); reflect_line_fixed_iff — неподвижные точки отражения в точности прямая; reflect_fixed_point_unique — у центральной симметрии неподвижная точка одна. Файл src/zeta/LineReflection.v — 45 Qed, все объявления без допущений по Print Assumptions. Правки страницы подготовлены (правки-часть-XIII/шаг-02-главы-XIII4-XIII7.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). Страница называет reflect центральной симметрией относительно точки 1/2. reflect s := mkComplex (1 − tc_re s) (− tc_im s) — это s ↦ 1 − s; мнимая часть меняет знак. Отражение относительно прямой записано отдельно (reflect_line, LineReflection.v)."
+  },
+  {
+   "line": 50,
+   "theorem": "reflect_fixed_point_unique",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "и неподвижная точка у неё одна — $s=1/2$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_fixed_point_unique : forall s, tc_eq (reflect s) s <-> (tc_re s == 1#2 /\\ tc_im s == 0) — у центральной симметрии неподвижная точка одна, 1/2."
   },
   {
    "line": 51,
-   "theorem": "reflect_fixed_iff",
-   "file": "src/zeta/FunctionalEquation.v",
-   "claim": "*неподвижные точки отражения — это в точности прямая $\\Re s=1/2$*.[^2]",
+   "theorem": "reflect_on_line_is_conj",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "на прямой она действует как сопряжение.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.1. reflect_fixed_iff : forall s, tc_re (reflect s) == tc_re s <-> tc_re s == 1#2 — сравниваются только вещественные части s и reflect s; о неподвижности точки (tc_eq (reflect s) s) утверждения нет. Точка прямой с ненулевой мнимой частью отображением reflect сдвигается (ядром проверено: reflect_moves_line_points, пробный файл). Сноска 2 (стр. 176) читает лемму как «s — неподвижная точка отражения». [05.12.2026, шаг 2, решение автора 42-а: о неподвижности точки теперь есть утверждения: reflect_fixed_point_unique (tc_eq (reflect s) s в точности при s = 1/2), reflect_moves_line_points, reflect_on_line_is_conj (на прямой центральная симметрия действует как сопряжение), reflect_line_fixed_iff (для s ↦ 1 − s̄ — вся прямая). Файл src/zeta/LineReflection.v — 45 Qed, все объявления без допущений по Print Assumptions. Правки страницы подготовлены (правки-часть-XIII/шаг-02-главы-XIII4-XIII7.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_on_line_is_conj : forall s, tc_re s == 1#2 -> tc_eq (reflect s) (tc_conj s) — на прямой центральная симметрия совпадает с сопряжением, то есть меняет местами точки 1/2 + iγ и 1/2 − iγ."
   },
   {
    "line": 53,
-   "theorem": null,
-   "file": "src/zeta/FunctionalEquation.v",
-   "claim": "$\\Re s=1/2$ — это линия неподвижных точек отражения $s\\mapsto 1-s$.",
+   "theorem": "reflect_line",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "центральная симметрия даёт второе преобразование —",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.1. У отображения s ↦ 1 − s одна неподвижная точка, s = 1/2; линия неподвижных точек — у s ↦ 1 − s̄. См. первую запись места 4.1."
+   "verdict": "ok",
+   "note": "Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line s := mkComplex (1 − tc_re s) (tc_im s) — отражение s ↦ 1 − s̄; reflect_line_is_conj_reflect : tc_eq (reflect_line s) (tc_conj (reflect s)) — сопряжение после центральной симметрии."
   },
   {
-   "line": 91,
+   "line": 60,
+   "theorem": "reflect_line_involutive",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "Оно тоже инволютивно, и — ключевое —",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_involutive : forall s, tc_eq (reflect_line (reflect_line s)) s."
+  },
+  {
+   "line": 63,
+   "theorem": "reflect_line_fixed_iff",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "это линия неподвижных точек отражения $s\\mapsto 1-\\bar s$. Центральная симметрия $s\\mapsto 1-s$ оставляет на месте одну её точку",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_fixed_iff : forall s, tc_eq (reflect_line s) s <-> tc_re s == 1#2 — неподвижные точки отражения s ↦ 1 − s̄ в точности прямая. Вторая фраза врезки (центральная симметрия оставляет на месте одну точку) — reflect_fixed_point_unique."
+  },
+  {
+   "line": 101,
    "theorem": "RH_forms_equivalent",
    "file": "src/zeta/RH_Forms.v",
    "claim": "В нашем слое записаны *три эквивалентные формы* гипотезы —\nдля всякого предиката «быть нулём», — и их эквивалентность машинно проверена; содержание\nгипотезы несёт сам предикат нуля, а он для дзеты в полосе — горизонт формализации.[^3]",
@@ -50,7 +77,7 @@
    "note": "Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-А). RH_forms_equivalent — эквивалентность трёх форм при произвольном предикате нуля; замкнута. Содержание гипотезы несёт предикат нуля; при предикате полосы форма ложна (formal_predicate_is_not_RH). Условие обращения дзеты в нуль в полосе — горизонт."
   },
   {
-   "line": 175,
+   "line": 185,
    "theorem": null,
    "file": "src/zeta/FunctionalEquation.v",
    "claim": "(в шапке прямо: «AXIOMS: classic only",
@@ -59,7 +86,7 @@
    "note": "Место 4.2. Шапка файла процитирована верно, но по компилятору все 17 объявлений FunctionalEquation.v замкнуты: закон исключённого третьего в файле не используется. Лечится словами (и, по слову автора, правкой шапки файла)."
   },
   {
-   "line": 175,
+   "line": 185,
    "theorem": "RH_iff_reflect_equiv",
    "claim": "(до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
    "page_price": "",
@@ -68,7 +95,7 @@
    "external": true
   },
   {
-   "line": 175,
+   "line": 185,
    "theorem": "reflect_involutive",
    "file": "src/zeta/FunctionalEquation.v",
    "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
@@ -77,7 +104,7 @@
    "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:51): Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 175,
+   "line": 185,
    "theorem": "strip_on_line_iff_reflect_equiv",
    "file": "src/zeta/FunctionalEquation.v",
    "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
@@ -86,34 +113,52 @@
    "note": "Утверждение верно и связывает strip_processes_on_line (место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). До 04.12.2026 теорема называлась RH_iff_reflect_equiv (решение автора 38-а). Формулировка сверена с файлом (zeta/FunctionalEquation.v:214): Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 176,
+   "line": 186,
+   "theorem": "reflect_fixed_iff",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "`reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). Сноска 2 читает лемму точно: reflect_fixed_iff : forall s, tc_re (reflect s) == tc_re s <-> tc_re s == 1#2 — сравниваются вещественные части. О неподвижных точках — reflect_fixed_point_unique и reflect_line_fixed_iff (LineReflection.v)."
+  },
+  {
+   "line": 186,
    "theorem": "ring",
-   "claim": "(доказываются `ring`/`lra`), и они *не* зависят от функционального уравнения — лишь от определения отражения.",
+   "claim": "(доказываются `ring`/`lra`), и они *не* зависят от функционального уравнения — лишь от определений двух отображений.",
    "page_price": "",
    "verdict": "ok",
    "note": "Тактика Rocq, не имя утверждения.",
    "external": true
   },
   {
-   "line": 176,
+   "line": 186,
    "theorem": "reflect_re",
    "file": "src/zeta/FunctionalEquation.v",
-   "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` ($\\Re s=\\tfrac12 \\Leftrightarrow s$ — неподвижная точка отражения).",
+   "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при $\\Re s=\\tfrac12$).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:65): Lemma reflect_re : forall s : TComplex, tc_re (reflect s) == 1 - tc_re s. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 176,
+   "line": 186,
    "theorem": "reflect_im",
    "file": "src/zeta/FunctionalEquation.v",
-   "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` ($\\Re s=\\tfrac12 \\Leftrightarrow s$ — неподвижная точка отражения).",
+   "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при $\\Re s=\\tfrac12$).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:72): Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 177,
+   "line": 186,
+   "theorem": "reflect_line_is_conj_reflect",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "`src/zeta/LineReflection.v` (45 `Qed`, 0 аксиом по `Print Assumptions`): `reflect_line` ($s\\mapsto 1-\\bar s$), `reflect_line_is_conj_reflect` (отражение есть сопряжение после центральной симметрии), `reflect_line_fixed_iff` (неподвижные точки отражения — в точности прямая $\\Re s=\\tfrac12$), `reflect_fixed_point_unique` (у центральной симметрии",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/LineReflection.v:86): Lemma reflect_line_is_conj_reflect : forall s, tc_eq (reflect_line s) (tc_conj (reflect s)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
    "theorem": "RH_zeros_of",
    "file": "src/zeta/RH_Forms.v",
    "claim": "`RH_zeros_of` (все нули на $\\Re s=1/2$)",
@@ -122,7 +167,7 @@
    "note": "Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-Б). RH_zeros_of := forall rho, is_zero rho -> on_critical_line rho при произвольном предикате is_zero (Definition, RH_Forms.v)."
   },
   {
-   "line": 177,
+   "line": 187,
    "theorem": "RH_process_of",
    "file": "src/zeta/RH_Forms.v",
    "claim": "`RH_process_of` (процессная форма), `RH_fixed_of` (форма неподвижной точки) — для произвольного предиката нуля, и `RH_forms_equivalent` — их машинно проверенная эквивалентность (0 аксиом). При формальном предикате полосы форма ложна (`formal_predicate_is_not_RH`). Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
@@ -131,7 +176,7 @@
    "note": "Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-Б). RH_process_of — процессная форма при произвольном предикате нуля (Definition, RH_Forms.v)."
   },
   {
-   "line": 177,
+   "line": 187,
    "theorem": "RH_fixed_of",
    "file": "src/zeta/RH_Forms.v",
    "claim": "`RH_fixed_of` (форма неподвижной точки) — для произвольного предиката нуля, и `RH_forms_equivalent` — их машинно проверенная эквивалентность (0 аксиом). При формальном предикате полосы форма ложна (`formal_predicate_is_not_RH`). Подробно — Глава 13.7. Истинность Гипотезы Римана не доказывается.",
@@ -140,7 +185,7 @@
    "note": "Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-Б). RH_fixed_of — форма неподвижной точки при произвольном предикате нуля (Definition, RH_Forms.v)."
   },
   {
-   "line": 177,
+   "line": 187,
    "theorem": "formal_predicate_is_not_RH",
    "file": "src/zeta/RH_Forms.v",
    "claim": "При формальном предикате полосы форма ложна (`formal_predicate_is_not_RH`).",
@@ -149,7 +194,7 @@
    "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:211): Theorem formal_predicate_is_not_RH : ~ RH_zeros_of in_strip_cauchy. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 178,
+   "line": 188,
    "theorem": "zero_structure",
    "file": "src/zeta/ZeroStructure.v",
    "claim": "и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`); сторона, зависящая от самого уравнения, — классическое чтение.",
