@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 482; записей с файлом: 6605.**
+**Файлов формализации, названных в проверенных главах: 484; записей с файлом: 6621.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -226,10 +226,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1904 | `src/nonstandard/SeedMeasureBridge.v` | 1 | 1 | 0 |
 | 649 | `src/numbertheory/EuclidInfinitude.v` | 4 | 1 | 0 |
 | 650 | `src/numbertheory/EulerFermat.v` | 3 | 1 | 0 |
+| 2171 | `src/numbertheory/MangoldtIdentity.v` | 9 | 1 | 0 |
 | 653 | `src/numbertheory/PrimeCounting.v` | 3 | 1 | 0 |
 | 654 | `src/numbertheory/PrimeFactorization.v` | 12 | 2 | 0 |
 | 2169 | `src/numbertheory/PrimesAsAlgorithm.v` | 16 | 1 | 0 |
-| 655 | `src/numbertheory/VonMangoldt.v` | 6 | 1 | 2 |
+| 2172 | `src/numbertheory/PsiExpLcm.v` | 5 | 1 | 0 |
+| 655 | `src/numbertheory/VonMangoldt.v` | 5 | 1 | 0 |
 | 667 | `src/physics/GraphCurvature.v` | 8 | 2 | 0 |
 | 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
 | 674 | `src/physics/Orthogonality.v` | 1 | 1 | 0 |
@@ -459,7 +461,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1769 | `src/stdlib/WalshQuantum.v` | 2 | 1 | 1 |
 | 1786 | `src/TaylorSeries.v` | 4 | 1 | 0 |
 | 1789 | `src/TheoryOfSystems_Core_ERR.v` | 119 | 29 | 0 |
-| 1793 | `src/ToS_Axioms.v` | 82 | 23 | 0 |
+| 1793 | `src/ToS_Axioms.v` | 83 | 24 | 0 |
 | 1798 | `src/UniformConvergence.v` | 11 | 1 | 0 |
 | — | `src/UnitIntervalUncountableGeneral.v` | 16 | 4 | 3 |
 | 1799 | `src/UniversePolymorphism.v` | 7 | 2 | 0 |
@@ -468,13 +470,13 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1806 | `src/zeta/EulerExtension.v` | 4 | 1 | 0 |
 | 1807 | `src/zeta/EulerProduct.v` | 9 | 1 | 0 |
 | 2170 | `src/zeta/EulerSumProduct.v` | 7 | 1 | 0 |
-| 1808 | `src/zeta/ExplicitFormula.v` | 7 | 1 | 3 |
+| 1808 | `src/zeta/ExplicitFormula.v` | 7 | 1 | 0 |
 | 1809 | `src/zeta/FunctionalEquation.v` | 11 | 3 | 1 |
 | 1810 | `src/zeta/LeeYangAnalogy.v` | 4 | 1 | 0 |
 | 2167 | `src/zeta/LineReflection.v` | 18 | 2 | 0 |
-| 1813 | `src/zeta/LogZeta.v` | 7 | 1 | 1 |
+| 1813 | `src/zeta/LogZeta.v` | 8 | 1 | 0 |
 | 1815 | `src/zeta/PartialSumZeros.v` | 3 | 2 | 2 |
-| 1817 | `src/zeta/PrimeSumBounds.v` | 3 | 1 | 1 |
+| 1817 | `src/zeta/PrimeSumBounds.v` | 3 | 1 | 0 |
 | 1818 | `src/zeta/RH_FinalAssessment.v` | 11 | 1 | 5 |
 | 2165 | `src/zeta/RH_Forms.v` | 23 | 2 | 0 |
 | 2166 | `src/zeta/RH_ModelStatementsRefuted.v` | 5 | 2 | 0 |
@@ -484,7 +486,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1822 | `src/zeta/TrigInequality.v` | 8 | 1 | 0 |
 | 1824 | `src/zeta/ZeroCountingProcess.v` | 5 | 1 | 0 |
 | 1825 | `src/zeta/ZeroFreeRegion.v` | 8 | 1 | 1 |
-| 1827 | `src/zeta/ZeroStructure.v` | 3 | 2 | 1 |
+| 1827 | `src/zeta/ZeroStructure.v` | 4 | 3 | 1 |
 | 2168 | `src/zeta/ZetaExplicitModulus.v` | 4 | 1 | 0 |
 | 1828 | `src/zeta/ZetaProcess.v` | 13 | 2 | 0 |
 | 1829 | `src/zeta/ZetaZeros.v` | 8 | 3 | 2 |
@@ -5080,6 +5082,22 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #2171 — `src/numbertheory/MangoldtIdentity.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | Место 6.6. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 62). Оговорка «слой ещё не вошёл в основную ветку» снята из сноски 1 (слой src/numbertheory/ есть в origin/main, проверено 04.12.2026). Сноска называет новый файл и его цену: 34 Qed, по компилятору все 36 объявлений без допущений. |
+| `Lambda_exp_pow` (158) | Theorem | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:158): Theorem Lambda_exp_pow : forall p j, is_prime p -> 1 <= j -> Lambda_exp (p ^ j) = p. По компилятору: замкнуто (Closed under the global context). |
+| `Lambda_exp_not_pow` (200) | Corollary | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:200): Corollary Lambda_exp_not_pow : forall d, (forall p j, is_prime p -> 1 <= j -> d <> p ^ j) -> Lambda_exp d = 1. По компилятору: замкнуто (Closed under the global context). |
+| `new_prime_power_unique` (284) | Theorem | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:284): Theorem new_prime_power_unique : forall p n a d, is_prime p -> 1 <= n -> divides (p ^ a) n -> ~ divides (p ^ S a) n -> divides d (p * n) -> ~ divides d n -> (exists q j, is_prime q /\ 1 <= j /\ d = q ^ j) -> d = p ^ S a. По компилятору: замкнуто (Closed under the global context). |
+| `mangoldt_prod_prime_step` (397) | Theorem | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:397): Theorem mangoldt_prod_prime_step : forall p n, is_prime p -> 1 <= n -> mangoldt_prod (p * n) = p * mangoldt_prod n. По компилятору: замкнуто (Closed under the global context). |
+| `mangoldt_identity` (440) | Theorem | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 123, 176 | верно | Место 6.1. Исправлено 05.12.2026 формализацией (шаг 6, MangoldtIdentity.v: 34 Qed, по компилятору все 36 объявлений без допущений) и словами (слово автора «Все А - делай», вопрос 62). Строка яруса называет общую теорему: mangoldt_identity : forall n, 1 <= n -> mangoldt_prod n = n. Слова «новый слой, локально» сняты. |
+| `mangoldt_identity` (440) | Theorem | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 123, 176 | верно | Место 6.1. Исправлено 05.12.2026 формализацией (шаг 6): mangoldt_identity : forall n, 1 <= n -> mangoldt_prod n = n — тождество доказано при всяком n ≥ 1; слова страницы о тождестве вообще верны. Замкнуто. |
+| `psi_exp_at_prime_power` (477) | Corollary | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 91 | верно | Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:477): Corollary psi_exp_at_prime_power : forall x p j, is_prime p -> 1 <= j -> S x = p ^ j -> psi_exp (S x) = psi_exp x * p. По компилятору: замкнуто (Closed under the global context). |
+| `psi_exp_at_other` (484) | Corollary | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 91 | верно | Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:484): Corollary psi_exp_at_other : forall x, (forall p j, is_prime p -> 1 <= j -> S x <> p ^ j) -> psi_exp (S x) = psi_exp x. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #653 — `src/numbertheory/PrimeCounting.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -5132,16 +5150,27 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #2172 — `src/numbertheory/PsiExpLcm.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | упоминание файла; проверено существование |
+| `lcm_upto_step` (250) | Theorem | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | Формулировка сверена с файлом (numbertheory/PsiExpLcm.v:250): Theorem lcm_upto_step : forall x, lcm_upto (S x) = lcm_upto x * Lambda_exp (S x). По компилятору: замкнуто (Closed under the global context). |
+| `psi_exp_is_lcm` (305) | Theorem | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 92, 179 | верно | Место 6.4. Исправлено 05.12.2026 формализацией (шаг 6: MangoldtIdentity.v и PsiExpLcm.v — 19 Qed, по компилятору все 20 объявлений без допущений) и словами (слово автора «Все А - делай», вопрос 65). Абзац называет доказанную арифметическую сторону: psi_exp растёт ровно на степенях простых и там умножается на простое (psi_exp_at_prime_power, psi_exp_at_other), psi_exp_is_lcm : forall x, psi_exp x = lcm_upto x; говорит, что сумма по нулям — классическое чтение и что усечённой суммы вкладов нулей в репозитории нет. Тезис автора о чтении формулы как процесса оставлен дословно. То же внесено в разбор E/R/R (Элементы, строка таблицы), «Что снимает разбор» и «Что глава подготовила». |
+| `psi_exp_divisible` (312) | Corollary | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | Формулировка сверена с файлом (numbertheory/PsiExpLcm.v:312): Corollary psi_exp_divisible : forall x m, 1 <= m -> m <= x -> divides m (psi_exp x). По компилятору: замкнуто (Closed under the global context). |
+| `psi_exp_least` (320) | Corollary | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | Формулировка сверена с файлом (numbertheory/PsiExpLcm.v:320): Corollary psi_exp_least : forall x c, (forall m, 1 <= m -> m <= x -> divides m c) -> divides (psi_exp x) c. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #655 — `src/numbertheory/VonMangoldt.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
-| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 157 | расходится формулировка | Место 6.1. Тождество машинно проверено для n ≤ 20; общей теоремы нет (первая запись места 6.1). [05.12.2026, шаг 6: общая теорема доказана (mangoldt_identity; src/numbertheory/MangoldtIdentity.v (34 Qed, по компилятору все 36 объявлений без допущений)); слова страницы теперь верны. Вердикт переводится при закрытии шага вместе со сноской 1.] |
-| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 169 | верно | Сноска точна: тождество проверено для n от 1 до 20; все 20 объявлений VonMangoldt.v замкнуты. Lambda_exp n := if is_prime_power_bool n then smallest_factor n else 1. |
-| `Lambda_exp` (56) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 169 | верно | упоминание имени (Definition); проверено существование |
-| `mangoldt_prod` (60) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 169 | верно | упоминание имени (Definition); проверено существование |
-| `psi_exp` (64) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 169 | верно | упоминание имени (Definition); проверено существование |
-| `mangoldt_identity_upto_20` (100) | Example | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 169 | расходится формулировка | Место 6.1. Тождество доказано для n от 1 до 20 вычислением: mangoldt_identity_upto_20 : forall n, In n (seq 1 20) -> mangoldt_prod n = n. Общей теоремы (для всякого n ≥ 1) в формализации нет. Сноска 1 говорит об этом точно («для всех n ≤ 20»); основной текст (стр. 23–30, 128–129, 145, 157–159) и эта строка яруса — как о тождестве вообще. Лечится формализацией: forall n, 1 <= n -> mangoldt_prod n = n (тяжёлое; набросок не собран) — либо словами «проверено до 20». Слова «новый слой, локально» устарели (место 6.6). [05.12.2026, шаг 6: формализация доведена. mangoldt_identity : forall n, 1 <= n -> mangoldt_prod n = n — тождество при всяком n; спецификация селектора: Lambda_exp_pow : forall p j, is_prime p -> 1 <= j -> Lambda_exp (p ^ j) = p и Lambda_exp_not_pow (1 вне степеней простых); шаг mangoldt_prod_prime_step : forall p n, is_prime p -> 1 <= n -> mangoldt_prod (p * n) = p * mangoldt_prod n; new_prime_power_unique. Файл: src/numbertheory/MangoldtIdentity.v (34 Qed, по компилятору все 36 объявлений без допущений). Основной текст страницы, говорящий о тождестве вообще, теперь верен; правка называет общую теорему в сноске 1 и в строке яруса и снимает слова «новый слой, локально». Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.] |
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | Сноска точна: тождество проверено для n от 1 до 20; все 20 объявлений VonMangoldt.v замкнуты. Lambda_exp n := if is_prime_power_bool n then smallest_factor n else 1. |
+| `Lambda_exp` (56) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | упоминание имени (Definition); проверено существование |
+| `mangoldt_prod` (60) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | упоминание имени (Definition); проверено существование |
+| `psi_exp` (64) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 154, 176, 177 | верно | упоминание имени (Definition); проверено существование |
+| `mangoldt_identity_upto_20` (100) | Example | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 176 | верно | Формулировка сверена с файлом (numbertheory/VonMangoldt.v:100): Example mangoldt_identity_upto_20 : forall n, In n (seq 1 20) -> mangoldt_prod n = n. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -10027,6 +10056,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XI.6 Синтез и карта границ, стр. 40 | верно | упоминание имени (Axiom); проверено существование |
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.1 Простые числа в операциональной онтологии, стр. 22 | верно | упоминание имени (Axiom); проверено существование |
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.4 Функциональное уравнение, стр. 188 | верно | упоминание имени (Axiom); проверено существование |
+| `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.6 Явная формула фон Мангольдта, стр. 124 | верно | упоминание имени (Axiom); проверено существование |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.2 Акт различия запись Distinction, стр. 1371 | верно | `L3_informative : forall P : Prop, {P} + {~P}` (ToS_Axioms.v:119); Print Assumptions — Classical_Prop.classic и ToS_Axioms.L4_witness. Что одной `classic` недостаточно — метаутверждение, компилятором не проверяется. |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.6 Аксиоматический минимум и механизм статуса, стр. 188, 401, 421, 427 | верно | `Lemma L3_informative : forall P : Prop, {P} + {~P}` (:119), закрыта `Defined`; допущения — `Classical_Prop.classic` и `ToS_Axioms.L4_witness`. Применяется в двух файлах: analysis/BolzanoWeierstrass.v (8 мест) и ProcessContinuumHypothesis.v (3 места). |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.6 Аксиоматический минимум и механизм статуса, стр. 188, 401, 421, 427 | верно | Совпадает с выводом компилятора: `Classical_Prop.classic`, `ToS_Axioms.L4_witness`. Доказательство (:120–130): `classic` даёт `exists b : bool, if b then P else ~P`, `L4_witness` извлекает `b`. Свидетель здесь единствен, так что достаточно определённого описания (`informative_em_from_definite`, Check.v). |
@@ -10171,13 +10201,13 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
-| `ExplicitFormula` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 117 | верно | имя модуля; файл существует |
-| _файл целиком_ | файл |  | XIII.6 Явная формула фон Мангольдта, стр. 172 | верно | упоминание файла; проверено существование |
-| `zero_contribution` (51) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 172 | расходится формулировка | Место 6.4. zero_contribution beta x := Qpow (Qabs x) (Z.to_nat (Qnum beta)) — \|x\| в степени числителя дроби beta: при beta = 1/2 это \|x\|, а не корень из x; значение зависит от записи дроби (1/2 и 2/4 дают разное). В explicit_formula_level определение не участвует. [05.12.2026, шаг 6: сноска 4 в подготовленной правке называет определение как оно есть (\|x\| в степени числителя дроби). Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.] |
-| `explicit_formula_level` (192) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 147, 172 | расходится формулировка | Место 6.4. explicit_formula_level K x := x − zeta_partial 1 K — число x минус частичная сумма гармонического ряда. Нулей, суммы по нулям и функции ψ в определении нет; K — число слагаемых гармонического ряда, а не уровень усечения по нулям. То же на стр. 89–90, 139–140, 147, 159–160 и в сноске 4. Лечится словами; усечённая явная формула с нулями — горизонт (нужны нули дзеты). Рядом доводится содержательное: psi_exp x = НОК(1, …, x) — экспоненцированная функция Чебышёва ψ (набросок не собран). [05.12.2026, шаг 6: правка слов подготовлена — абзац называет доказанную арифметическую сторону (psi_exp растёт ровно на степенях простых и там умножается на простое: psi_exp_at_prime_power, psi_exp_at_other; src/numbertheory/MangoldtIdentity.v (34 Qed, по компилятору все 36 объявлений без допущений)) и говорит, что усечённой суммы вкладов нулей в репозитории нет; сноска 4 описывает определения ExplicitFormula.v как они есть; то же в разборе E/R/R, таблице и итоге главы. Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.] [05.12.2026, шаг 6, дополнение: доказано и значение суммарного произведения — psi_exp_is_lcm : forall x, psi_exp x = lcm_upto x (наименьшее общее кратное чисел 1, …, x; классическое e^ψ(x) = НОК(1..x)); шаг lcm_upto_step : forall x, lcm_upto (S x) = lcm_upto x * Lambda_exp (S x); свойства psi_exp_divisible, psi_exp_least. Файл: src/numbertheory/PsiExpLcm.v (19 Qed, по компилятору все 20 объявлений без допущений). Подготовленная правка абзаца и сноски 4 называет это равенство.] |
-| `explicit_formula_computable` (196) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 172 | расходится формулировка | Место 6.4. explicit_formula_computable : forall K x, exists num den, explicit_formula_level K x = num # den — у всякого рационального числа есть числитель и знаменатель; о вычислимости формулы содержательного утверждения нет. [05.12.2026, шаг 6: сноска 4 в подготовленной правке называет утверждение как оно есть (значение есть рациональное число). Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.] |
-| `pole_correction` (203) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 172 | верно | упоминание имени (Definition); проверено существование |
-| `explicit_formula_step` (236) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 172 | верно | Разность соседних уровней равна слагаемому гармонического ряда со знаком минус (см. место 6.4: уровень есть x минус гармоническая сумма). Формулировка сверена с файлом (zeta/ExplicitFormula.v:236): Lemma explicit_formula_step : forall K x, explicit_formula_level (S K) x - explicit_formula_level K x == -(zeta_term 1 (S K)). По компилятору: замкнуто (Closed under the global context). |
+| `ExplicitFormula` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 124 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | упоминание файла; проверено существование |
+| `zero_contribution` (51) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | Место 6.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 65). Сноска 4 называет определение как оно есть: zero_contribution beta x := Qpow (Qabs x) (Z.to_nat (Qnum beta)) — \|x\| в степени числителя дроби (при 1/2 это \|x\|, а не корень из x). |
+| `explicit_formula_level` (192) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | упоминание имени (Definition); проверено существование |
+| `explicit_formula_computable` (196) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | Место 6.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 65). Сноска 4 называет утверждение как оно есть: explicit_formula_computable : forall K x, exists num den, explicit_formula_level K x = num # den. Там же: explicit_formula_level K x := x - zeta_partial 1 K — число минус частичная сумма гармонического ряда; нулей дзеты и функции ψ в определениях файла нет. По компилятору все 36 объявлений файла без допущений. |
+| `pole_correction` (203) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | упоминание имени (Definition); проверено существование |
+| `explicit_formula_step` (236) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 179 | верно | Разность соседних уровней равна слагаемому гармонического ряда со знаком минус (см. место 6.4: уровень есть x минус гармоническая сумма). Формулировка сверена с файлом (zeta/ExplicitFormula.v:236): Lemma explicit_formula_step : forall K x, explicit_formula_level (S K) x - explicit_formula_level K x == -(zeta_term 1 (S K)). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -10193,7 +10223,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `reflect_im` (72) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 186 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:72): Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s. По компилятору: замкнуто (Closed under the global context). |
 | `reflect_fixed_iff` (92) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 185, 186 | верно | Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). Сноска 2 читает лемму точно: reflect_fixed_iff : forall s, tc_re (reflect s) == tc_re s <-> tc_re s == 1#2 — сравниваются вещественные части. О неподвижных точках — reflect_fixed_point_unique и reflect_line_fixed_iff (LineReflection.v). |
 | `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 28, 144, 185 | верно | Сказано точно: functional_equation_structure : forall rho, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho); предикат — процесс Коши в критической полосе, условия на дзету нет. Без допущений. |
-| `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 118 | верно | Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context). |
+| `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 125 | верно | Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context). |
 | `functional_equation_structure` (198) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 163 | верно | Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context). |
 | `strip_on_line_iff_reflect_equiv` (214) | Theorem | Closed under the global context | XIII.4 Функциональное уравнение, стр. 185 | верно | Утверждение верно и связывает strip_processes_on_line (место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). До 04.12.2026 теорема называлась RH_iff_reflect_equiv (решение автора 38-а). Формулировка сверена с файлом (zeta/FunctionalEquation.v:214): Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context). |
 
@@ -10239,13 +10269,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
-| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 66 | расходится формулировка | Место 6.3. Показатель в формализации — натуральное число k: prime_power_sum k N := Σ_{p≤N} 1/pᵏ, log_zeta_approx k M N := Σ_{p≤N} log_series_partial (1/pᵏ) M. Сумм с комплексным s (формула страницы p^{−ms}/m) нет. Остальное верно: частичные суммы ряда Σ xᵐ/m, неотрицательность, монотонность; все 40 объявлений LogZeta.v замкнуты. Лечится словами («при целом показателе k»). [05.12.2026, шаг 6: правка слов подготовлена — «при целом показателе k», «с неотрицательностью и монотонностью». Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.] |
-| `LogZeta` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 116 | верно | имя модуля; файл существует |
-| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | Подтверждено компилятором: все 40 объявлений LogZeta.v замкнуты. Оговорка «настоящей функции log в файле нет» точна. |
-| `log_series_term` (111) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | упоминание имени (Definition); проверено существование |
-| `log_series_partial` (117) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | упоминание имени (Definition); проверено существование |
-| `prime_power_sum` (188) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | упоминание имени (Definition); проверено существование |
-| `log_zeta_approx` (244) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 171 | верно | упоминание имени (Definition); проверено существование |
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 67 | верно | Место 6.3. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 64). Страница говорит о конечных двойных суммах при целом показателе k (по простым до границы N и по m до границы M): log_zeta_approx k M N := sum_over_primes (fun p => log_series_partial (1 / nat_power p k) M) N; неотрицательность и монотонность доказаны. Все 40 объявлений LogZeta.v без допущений. |
+| `LogZeta` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 123 | верно | имя модуля; файл существует |
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 178 | верно | Подтверждено компилятором: все 40 объявлений LogZeta.v замкнуты. Оговорка «настоящей функции log в файле нет» точна. |
+| `log_approx` (50) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 177 | верно | упоминание имени (Definition); проверено существование |
+| `log_series_term` (111) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 178 | верно | упоминание имени (Definition); проверено существование |
+| `log_series_partial` (117) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 178 | верно | упоминание имени (Definition); проверено существование |
+| `prime_power_sum` (188) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 178 | верно | упоминание имени (Definition); проверено существование |
+| `log_zeta_approx` (244) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 178 | верно | упоминание имени (Definition); проверено существование |
 
 ---
 
@@ -10263,9 +10294,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
-| `PrimeSumBounds` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 116 | верно | имя модуля; файл существует |
-| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 170 | верно | Различение θ и ψ названо верно: сумма идёт по простым решета, не по простым степеням. О слове «соответствует» — место 6.2 (слагаемое есть гармоническое число). |
-| `chebyshev_theta` (216) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 147 | расходится формулировка | Место 6.2. chebyshev_theta N := sum_over_primes (fun p => log_approx p) N, где log_approx n := harmonic n (LogZeta.v:50) — гармоническое число H_p = 1 + 1/2 + … + 1/p, а не логарифм: H_p = ln p + 0,577… + малое, так что сумма отличается от θ(N) = Σ ln p примерно на 0,577·π(N). Сноска 2 (стр. 170) пишет «соответствует θ(x) = Σ log p». Связи суммы с логарифмом в формализации нет (логарифма в ней нет). Лечится словами: «сумма гармонических чисел по простым — рациональная замена θ». [05.12.2026, шаг 6: правка слов подготовлена — «рациональная замена чебышёвской суммы», слагаемое названо гармоническим числом H_p; сноска 2 называет log_approx n = H_n и относит близость H_n к log n к классическому чтению. Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.] |
+| `PrimeSumBounds` | модуль |  | XIII.6 Явная формула фон Мангольдта, стр. 123 | верно | имя модуля; файл существует |
+| _файл целиком_ |  |  | XIII.6 Явная формула фон Мангольдта, стр. 177 | верно | Различение θ и ψ названо верно: сумма идёт по простым решета, не по простым степеням. О слове «соответствует» — место 6.2 (слагаемое есть гармоническое число). |
+| `chebyshev_theta` (216) | Definition | Closed under the global context | XIII.6 Явная формула фон Мангольдта, стр. 154 | верно | Место 6.2. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 63). Страница называет слагаемое как оно есть: chebyshev_theta N := sum_over_primes (fun p => log_approx p) N, log_approx n := harmonic n (LogZeta.v) — гармоническое число H_p на месте log p. Сноска 2 относит близость H_n к log n к классическому чтению и говорит, что логарифма в формализации нет. |
 
 ---
 
@@ -10420,6 +10451,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XIII.1 Простые числа в операциональной онтологии, стр. 22 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XIII.4 Функциональное уравнение, стр. 188, 188 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XIII.6 Явная формула фон Мангольдта, стр. 124 | верно | упоминание файла; проверено существование |
 | `zero_structure` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.4 Функциональное уравнение, стр. 188 | расходится формулировка | Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, strip_on_line_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами. |
 
 ---

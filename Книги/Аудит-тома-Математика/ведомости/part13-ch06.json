@@ -8,48 +8,66 @@
    "line": 44,
    "theorem": "chebyshev_theta",
    "file": "src/zeta/PrimeSumBounds.v",
-   "claim": "чебышёвская сумма $\\texttt{chebyshev\\_theta} N=\n\\sum_{p\\le N}\\log_{\\text{прибл}}(p)$.[^2]",
+   "claim": "рациональная замена чебышёвской суммы\n$\\texttt{chebyshev\\_theta} N=\\sum_{p\\le N}H_p$, где гармоническое число $H_p=1+\\tfrac12+\\dots+\\tfrac1p$\nстоит на месте $\\log p$.[^2]",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.2. chebyshev_theta N := sum_over_primes (fun p => log_approx p) N, где log_approx n := harmonic n (LogZeta.v:50) — гармоническое число H_p = 1 + 1/2 + … + 1/p, а не логарифм: H_p = ln p + 0,577… + малое, так что сумма отличается от θ(N) = Σ ln p примерно на 0,577·π(N). Сноска 2 (стр. 170) пишет «соответствует θ(x) = Σ log p». Связи суммы с логарифмом в формализации нет (логарифма в ней нет). Лечится словами: «сумма гармонических чисел по простым — рациональная замена θ». [05.12.2026, шаг 6: правка слов подготовлена — «рациональная замена чебышёвской суммы», слагаемое названо гармоническим числом H_p; сноска 2 называет log_approx n = H_n и относит близость H_n к log n к классическому чтению. Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 6.2. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 63). Страница называет слагаемое как оно есть: chebyshev_theta N := sum_over_primes (fun p => log_approx p) N, log_approx n := harmonic n (LogZeta.v) — гармоническое число H_p на месте log p. Сноска 2 относит близость H_n к log n к классическому чтению и говорит, что логарифма в формализации нет."
   },
   {
-   "line": 66,
+   "line": 67,
    "theorem": null,
    "file": "src/zeta/LogZeta.v",
-   "claim": "В ToS машинно проверена *рациональная* сторона логарифмирования произведения Эйлера:\nконечные частичные суммы ряда $\\sum_{m\\ge 1}\\frac{x^{m}}{m}$ (который классически представляет\n$\\log\\frac{1}{1-x}$) и сумм $\\sum_p\\sum_m p^{-ms}/m$, с положительностью и монотонностью.[^3]",
+   "claim": "В ToS машинно проверена *рациональная* сторона логарифмирования произведения Эйлера:\nконечные частичные суммы ряда $\\sum_{m\\ge 1}\\frac{x^{m}}{m}$ (который классически представляет\n$\\log\\frac{1}{1-x}$) и конечных двойных сумм $\\sum_p\\sum_m p^{-mk}/m$ при целом показателе $k$ (по простым\nдо границы $N$ и по $m$ до границы $M$), с неотрицательностью и монотонностью.[^3]",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.3. Показатель в формализации — натуральное число k: prime_power_sum k N := Σ_{p≤N} 1/pᵏ, log_zeta_approx k M N := Σ_{p≤N} log_series_partial (1/pᵏ) M. Сумм с комплексным s (формула страницы p^{−ms}/m) нет. Остальное верно: частичные суммы ряда Σ xᵐ/m, неотрицательность, монотонность; все 40 объявлений LogZeta.v замкнуты. Лечится словами («при целом показателе k»). [05.12.2026, шаг 6: правка слов подготовлена — «при целом показателе k», «с неотрицательностью и монотонностью». Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 6.3. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 64). Страница говорит о конечных двойных суммах при целом показателе k (по простым до границы N и по m до границы M): log_zeta_approx k M N := sum_over_primes (fun p => log_series_partial (1 / nat_power p k) M) N; неотрицательность и монотонность доказаны. Все 40 объявлений LogZeta.v без допущений."
   },
   {
-   "line": 87,
-   "theorem": "explicit_formula_level",
-   "file": "src/zeta/ExplicitFormula.v",
-   "claim": "В ToS формализована *усечённая, вычислимая* форма явной формулы: на каждом уровне $K$ сумма\nвкладов нулей конечна, рациональна и вычислима.[^4]",
+   "line": 89,
+   "theorem": "psi_exp_is_lcm",
+   "file": "src/numbertheory/PsiExpLcm.v",
+   "claim": "В ToS машинно проверена арифметическая сторона формулы — её левая часть в экспоненцированном виде:\n$\\texttt{psi\\_exp} x=\\prod_{n\\le x}\\Lambda_{\\exp}(n)$ растёт ровно на степенях простых и на каждой\nумножается на своё простое (`psi_exp_at_prime_power`, `psi_exp_at_other`), а её значение есть наименьшее\nобщее кратное чисел от $1$ до $x$ (`psi_exp_is_lcm`) — классическое $e^{\\psi(x)}=\\text{НОК}(1,\\dots,x)$.\nПравая часть — сумма по\nнулям — остаётся классическим чтением: нули дзеты как объекты суть горизонт формализации\n(Глава 13.5), и усечённой суммы вкладов нулей в репозитории нет.[^4] Операциональная суть при этом\nпрежняя: явную формулу мы читаем как *процесс* приближения — конечную сумму вкладов нулей до\nуровня $K$, а не как завершённое суммирование по всем $\\rho$.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.4. explicit_formula_level K x := x − zeta_partial 1 K — число x минус частичная сумма гармонического ряда. Нулей, суммы по нулям и функции ψ в определении нет; K — число слагаемых гармонического ряда, а не уровень усечения по нулям. То же на стр. 89–90, 139–140, 147, 159–160 и в сноске 4. Лечится словами; усечённая явная формула с нулями — горизонт (нужны нули дзеты). Рядом доводится содержательное: psi_exp x = НОК(1, …, x) — экспоненцированная функция Чебышёва ψ (набросок не собран). [05.12.2026, шаг 6: правка слов подготовлена — абзац называет доказанную арифметическую сторону (psi_exp растёт ровно на степенях простых и там умножается на простое: psi_exp_at_prime_power, psi_exp_at_other; src/numbertheory/MangoldtIdentity.v (34 Qed, по компилятору все 36 объявлений без допущений)) и говорит, что усечённой суммы вкладов нулей в репозитории нет; сноска 4 описывает определения ExplicitFormula.v как они есть; то же в разборе E/R/R, таблице и итоге главы. Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.] [05.12.2026, шаг 6, дополнение: доказано и значение суммарного произведения — psi_exp_is_lcm : forall x, psi_exp x = lcm_upto x (наименьшее общее кратное чисел 1, …, x; классическое e^ψ(x) = НОК(1..x)); шаг lcm_upto_step : forall x, lcm_upto (S x) = lcm_upto x * Lambda_exp (S x); свойства psi_exp_divisible, psi_exp_least. Файл: src/numbertheory/PsiExpLcm.v (19 Qed, по компилятору все 20 объявлений без допущений). Подготовленная правка абзаца и сноски 4 называет это равенство.]"
+   "verdict": "ok",
+   "note": "Место 6.4. Исправлено 05.12.2026 формализацией (шаг 6: MangoldtIdentity.v и PsiExpLcm.v — 19 Qed, по компилятору все 20 объявлений без допущений) и словами (слово автора «Все А - делай», вопрос 65). Абзац называет доказанную арифметическую сторону: psi_exp растёт ровно на степенях простых и там умножается на простое (psi_exp_at_prime_power, psi_exp_at_other), psi_exp_is_lcm : forall x, psi_exp x = lcm_upto x; говорит, что сумма по нулям — классическое чтение и что усечённой суммы вкладов нулей в репозитории нет. Тезис автора о чтении формулы как процесса оставлен дословно. То же внесено в разбор E/R/R (Элементы, строка таблицы), «Что снимает разбор» и «Что глава подготовила»."
   },
   {
-   "line": 116,
-   "theorem": "mangoldt_identity_upto_20",
-   "file": "src/numbertheory/VonMangoldt.v",
-   "claim": "экспоненцированная von Mangoldt и тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ (новый слой, локально)",
+   "line": 91,
+   "theorem": "psi_exp_at_prime_power",
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "claim": "умножается на своё простое (`psi_exp_at_prime_power`, `psi_exp_at_other`), а её значение есть наименьшее",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.1. Тождество доказано для n от 1 до 20 вычислением: mangoldt_identity_upto_20 : forall n, In n (seq 1 20) -> mangoldt_prod n = n. Общей теоремы (для всякого n ≥ 1) в формализации нет. Сноска 1 говорит об этом точно («для всех n ≤ 20»); основной текст (стр. 23–30, 128–129, 145, 157–159) и эта строка яруса — как о тождестве вообще. Лечится формализацией: forall n, 1 <= n -> mangoldt_prod n = n (тяжёлое; набросок не собран) — либо словами «проверено до 20». Слова «новый слой, локально» устарели (место 6.6). [05.12.2026, шаг 6: формализация доведена. mangoldt_identity : forall n, 1 <= n -> mangoldt_prod n = n — тождество при всяком n; спецификация селектора: Lambda_exp_pow : forall p j, is_prime p -> 1 <= j -> Lambda_exp (p ^ j) = p и Lambda_exp_not_pow (1 вне степеней простых); шаг mangoldt_prod_prime_step : forall p n, is_prime p -> 1 <= n -> mangoldt_prod (p * n) = p * mangoldt_prod n; new_prime_power_unique. Файл: src/numbertheory/MangoldtIdentity.v (34 Qed, по компилятору все 36 объявлений без допущений). Основной текст страницы, говорящий о тождестве вообще, теперь верен; правка называет общую теорему в сноске 1 и в строке яруса и снимает слова «новый слой, локально». Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:477): Corollary psi_exp_at_prime_power : forall x p j, is_prime p -> 1 <= j -> S x = p ^ j -> psi_exp (S x) = psi_exp x * p. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 117,
+   "line": 91,
+   "theorem": "psi_exp_at_other",
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "claim": "умножается на своё простое (`psi_exp_at_prime_power`, `psi_exp_at_other`), а её значение есть наименьшее",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:484): Corollary psi_exp_at_other : forall x, (forall p j, is_prime p -> 1 <= j -> S x <> p ^ j) -> psi_exp (S x) = psi_exp x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "mangoldt_identity",
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "claim": "экспоненцированная von Mangoldt и тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ для всякого $n\\ge 1$ (`mangoldt_identity`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 6.1. Исправлено 05.12.2026 формализацией (шаг 6, MangoldtIdentity.v: 34 Qed, по компилятору все 36 объявлений без допущений) и словами (слово автора «Все А - делай», вопрос 62). Строка яруса называет общую теорему: mangoldt_identity : forall n, 1 <= n -> mangoldt_prod n = n. Слова «новый слой, локально» сняты."
+  },
+  {
+   "line": 124,
    "theorem": null,
-   "claim": "- **С `classic` (L3):** Cauchy-оформление дзеты/эйлерова процесса; усечённая явная формула (`ExplicitFormula`); синтезы свободной зоны и фаз 1/2.",
-   "page_price": "ExplicitFormula и синтезы фаз 1/2 — classic; рациональное ядро свободной зоны — 0 аксиом",
-   "verdict": "mismatch-price",
-   "note": "Место 6.5. По компилятору: ExplicitFormula.v — на classic три утверждения из 36 (pole_correction_unbounded, explicit_formula_summary, explicit_formula_axiom_check); названные в сноске 4 explicit_formula_computable и explicit_formula_step замкнуты. RH_Phase1_Synthesis.v — одно из 15; RH_Phase2_Synthesis.v — все 26 замкнуты. В строке «0 аксиом» (стр. 116) названо «рациональное ядро свободной зоны», а в ZeroFreeRegion.v пять утверждений стоят на classic (место 5.2). LogZeta.v (40) и PrimeSumBounds.v (33) замкнуты — верно. Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: ExplicitFormula.v (36) и RH_Phase1_Synthesis.v (15) по компилятору замкнуты целиком; слова страницы о classic для них устарели — к шагу о месте 6.5.] [05.12.2026, шаг 6: на 05.12.2026 по компилятору в src/zeta на допущениях остаются только три утверждения ZeroStructure.v (classic и L4_witness); EulerExtension.v замкнут целиком (решение автора 57-а); ZeroFreeRegion.v (25 объявлений) замкнут целиком, так что строка «0 аксиом» о рациональном ядре свободной зоны теперь верна. Правка строки «С classic» подготовлена. Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия множества нулей (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом: номера стадий выписаны (Главы 13.2 и 13.3).",
+   "page_price": "classic и L4_witness — три утверждения ZeroStructure.v; прочее названное — без аксиом",
+   "verdict": "ok",
+   "note": "Место 6.5. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 66). Строка яруса приведена к компилятору: в src/zeta и src/numbertheory на допущениях стоят три утверждения ZeroStructure.v (zero_dichotomy, zero_structure, zero_classification: Classical_Prop.classic и ToS_Axioms.L4_witness); ZetaProcess.v (41), EulerExtension.v (53), ExplicitFormula.v (36), ZeroFreeRegion.v (25), RH_Phase1_Synthesis.v (15), RH_Phase2_Synthesis.v (26) — все объявления без допущений. Сверено по общей таблице допущений (43 928 строк)."
   },
   {
-   "line": 118,
+   "line": 125,
    "theorem": "functional_equation_structure",
    "file": "src/zeta/FunctionalEquation.v",
    "claim": "- **Лемма:** симметрия формального предиката нуля при отражении (`functional_equation_structure`); аналитическое уравнение — в классическом чтении.",
@@ -58,51 +76,88 @@
    "note": "Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 157,
-   "theorem": null,
-   "file": "src/numbertheory/VonMangoldt.v",
+   "line": 164,
+   "theorem": "mangoldt_identity",
+   "file": "src/numbertheory/MangoldtIdentity.v",
    "claim": "(машинно — её\nэкспоненцированная форма с тождеством $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.1. Тождество машинно проверено для n ≤ 20; общей теоремы нет (первая запись места 6.1). [05.12.2026, шаг 6: общая теорема доказана (mangoldt_identity; src/numbertheory/MangoldtIdentity.v (34 Qed, по компилятору все 36 объявлений без допущений)); слова страницы теперь верны. Вердикт переводится при закрытии шага вместе со сноской 1.]"
+   "verdict": "ok",
+   "note": "Место 6.1. Исправлено 05.12.2026 формализацией (шаг 6): mangoldt_identity : forall n, 1 <= n -> mangoldt_prod n = n — тождество доказано при всяком n ≥ 1; слова страницы о тождестве вообще верны. Замкнуто."
   },
   {
-   "line": 169,
+   "line": 176,
    "theorem": null,
-   "claim": "*Оговорка о воспроизводимости:* слой `src/numbertheory/` ещё не вошёл в основную ветку — он собран и проверен локально (входит в `_CoqProject`); классическая *аддитивная* $\\Lambda$ с $\\log p$ при этом — стандартное математическое чтение, а машинно проверена её экспоненцированная форма.",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.6. Устарело: слой src/numbertheory/ находится в origin/main (проверено 04.12.2026: VonMangoldt.v есть в origin/main). Лечится словами. [05.12.2026, шаг 6: правка подготовлена — оговорка о ветке снята из сноски 1, слова «новый слой, локально» — из строки яруса. Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "claim": "`src/numbertheory/MangoldtIdentity.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): спецификация селектора — $\\Lambda_{\\exp}(p^k)=p$ при простом $p$ и $k\\ge 1$ (`Lambda_exp_pow`), $\\Lambda_{\\exp}(n)=1$ для всякого $n$, не равного степени простого (`Lambda_exp_not_pow`), — и тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ для всякого $n\\ge 1$ (`mangoldt_identity`). Ход доказательства: среди делителей $p\\cdot n$, не делящих $n$, степень простого ровно одна — $p^{a+1}$, где $p^{a}$ — наибольшая степень простого $p$, делящая $n$ (`new_prime_power_unique`); поэтому умножение $n$ на $p$ умножает произведение на $p$ (`mangoldt_prod_prime_step`), и остаётся спуск по наименьшему делителю. Это связывает арифметическую основу Главы 13.1 (делители, факторизация) с аналитической формулой ниже. Классическая *аддитивная* $\\Lambda$ с $\\log p$ — стандартное математическое чтение; машинно проверена её экспоненцированная форма.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 6.6. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 62). Оговорка «слой ещё не вошёл в основную ветку» снята из сноски 1 (слой src/numbertheory/ есть в origin/main, проверено 04.12.2026). Сноска называет новый файл и его цену: 34 Qed, по компилятору все 36 объявлений без допущений."
   },
   {
-   "line": 169,
+   "line": 176,
    "theorem": null,
    "file": "src/numbertheory/VonMangoldt.v",
-   "claim": "`mangoldt_identity_upto_20` — тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ для всех $n\\le 20$ (0 аксиом, по `Print Assumptions`)",
-   "page_price": "0 аксиом",
+   "claim": "проверка тождества вычислением для всех $n\\le 20$ (`mangoldt_identity_upto_20`). `src/numbertheory/MangoldtIdentity.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): спецификация селектора — $\\Lambda_{\\exp}(p^k)=p$ при простом $p$ и $k\\ge 1$ (`Lambda_exp_pow`), $\\Lambda_{\\exp}(n)=1$ для всякого $n$, не равного степени простого (`Lambda_exp_not_pow`), — и тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ для всякого $n\\ge 1$ (`mangoldt_identity`). Ход доказательства: среди делителей $p\\cdot n$, не делящих $n$, степень простого ровно одна — $p^{a+1}$, где $p^{a}$ — наибольшая степень простого $p$, делящая $n$ (`new_prime_power_unique`); поэтому умножение $n$ на $p$ умножает произведение на $p$ (`mangoldt_prod_prime_step`), и остаётся спуск по наименьшему делителю. Это связывает арифметическую основу Главы 13.1 (делители, факторизация) с аналитической формулой ниже. Классическая *аддитивная* $\\Lambda$ с $\\log p$ — стандартное математическое чтение; машинно проверена её экспоненцированная форма.",
+   "page_price": "",
    "verdict": "ok",
    "note": "Сноска точна: тождество проверено для n от 1 до 20; все 20 объявлений VonMangoldt.v замкнуты. Lambda_exp n := if is_prime_power_bool n then smallest_factor n else 1."
   },
   {
-   "line": 169,
-   "theorem": "_CoqProject",
-   "claim": "(входит в `_CoqProject`); классическая *аддитивная* $\\Lambda$ с $\\log p$ при этом — стандартное математическое чтение, а машинно проверена её экспоненцированная форма.",
+   "line": 176,
+   "theorem": "mangoldt_identity_upto_20",
+   "file": "src/numbertheory/VonMangoldt.v",
+   "claim": "[^1]: `src/numbertheory/VonMangoldt.v`: определения `Lambda_exp`, `mangoldt_prod`, `psi_exp` и проверка тождества вычислением для всех $n\\le 20$ (`mangoldt_identity_upto_20`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Имя файла проекта, не имя утверждения; файлы слоя src/numbertheory/ в _CoqProject записаны.",
-   "external": true
+   "note": "Формулировка сверена с файлом (numbertheory/VonMangoldt.v:100): Example mangoldt_identity_upto_20 : forall n, In n (seq 1 20) -> mangoldt_prod n = n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 170,
+   "line": 176,
+   "theorem": "Lambda_exp_pow",
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "claim": "`src/numbertheory/MangoldtIdentity.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): спецификация селектора — $\\Lambda_{\\exp}(p^k)=p$ при простом $p$ и $k\\ge 1$ (`Lambda_exp_pow`), $\\Lambda_{\\exp}(n)=1$ для всякого $n$, не равного степени простого (`Lambda_exp_not_pow`), — и тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ для всякого $n\\ge 1$ (`mangoldt_identity`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:158): Theorem Lambda_exp_pow : forall p j, is_prime p -> 1 <= j -> Lambda_exp (p ^ j) = p. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 176,
+   "theorem": "Lambda_exp_not_pow",
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): спецификация селектора — $\\Lambda_{\\exp}(p^k)=p$ при простом $p$ и $k\\ge 1$ (`Lambda_exp_pow`), $\\Lambda_{\\exp}(n)=1$ для всякого $n$, не равного степени простого (`Lambda_exp_not_pow`), — и тождество $\\prod_{d\\mid n}\\Lambda_{\\exp}(d)=n$ для всякого $n\\ge 1$ (`mangoldt_identity`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:200): Corollary Lambda_exp_not_pow : forall d, (forall p j, is_prime p -> 1 <= j -> d <> p ^ j) -> Lambda_exp d = 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 176,
+   "theorem": "new_prime_power_unique",
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "claim": "Ход доказательства: среди делителей $p\\cdot n$, не делящих $n$, степень простого ровно одна — $p^{a+1}$, где $p^{a}$ — наибольшая степень простого $p$, делящая $n$ (`new_prime_power_unique`); поэтому умножение $n$ на $p$ умножает произведение на $p$ (`mangoldt_prod_prime_step`), и остаётся спуск по наименьшему делителю.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:284): Theorem new_prime_power_unique : forall p n a d, is_prime p -> 1 <= n -> divides (p ^ a) n -> ~ divides (p ^ S a) n -> divides d (p * n) -> ~ divides d n -> (exists q j, is_prime q /\\ 1 <= j /\\ d = q ^ j) -> d = p ^ S a. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 176,
+   "theorem": "mangoldt_prod_prime_step",
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "claim": "поэтому умножение $n$ на $p$ умножает произведение на $p$ (`mangoldt_prod_prime_step`), и остаётся спуск по наименьшему делителю.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/MangoldtIdentity.v:397): Theorem mangoldt_prod_prime_step : forall p n, is_prime p -> 1 <= n -> mangoldt_prod (p * n) = p * mangoldt_prod n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 177,
    "theorem": null,
    "file": "src/zeta/PrimeSumBounds.v",
-   "claim": "что соответствует $\\theta(x)=\\sum_{p\\le x}\\log p$ (по *простым*), а *не* полной $\\psi(x)=\\sum_{p^k\\le x}\\log p$ (по простым *степеням*)",
+   "claim": "Сумма идёт по *простым*, как $\\theta(x)=\\sum_{p\\le x}\\log p$, а *не* по простым *степеням*, как полная $\\psi(x)=\\sum_{p^k\\le x}\\log p$",
    "page_price": "",
    "verdict": "ok",
    "note": "Различение θ и ψ названо верно: сумма идёт по простым решета, не по простым степеням. О слове «соответствует» — место 6.2 (слагаемое есть гармоническое число)."
   },
   {
-   "line": 171,
+   "line": 178,
    "theorem": null,
    "file": "src/zeta/LogZeta.v",
    "claim": "`src/zeta/LogZeta.v` (в шапке: «AXIOMS: none», 0 аксиом): `log_series_term`, `log_series_partial`, `prime_power_sum`, `log_zeta_approx` — рациональные частичные суммы ряда, классически представляющего $\\log(1/(1-x))$, с неотрицательностью и монотонностью (настоящей функции `log` в файле нет). Переход к *комплексной* формуле $-\\zeta'(s)/\\zeta(s)=\\sum_n\\Lambda(n)/n^s$ требует дифференцирования, комплексного логарифма и аддитивной $\\Lambda$ — это классический аналитический слой, здесь не формализованный.",
@@ -111,7 +166,7 @@
    "note": "Подтверждено компилятором: все 40 объявлений LogZeta.v замкнуты. Оговорка «настоящей функции log в файле нет» точна."
   },
   {
-   "line": 171,
+   "line": 178,
    "theorem": "log",
    "claim": "(настоящей функции `log` в файле нет). Переход к *комплексной* формуле $-\\zeta'(s)/\\zeta(s)=\\sum_n\\Lambda(n)/n^s$ требует дифференцирования, комплексного логарифма и аддитивной $\\Lambda$ — это классический аналитический слой, здесь не формализованный.",
    "page_price": "",
@@ -120,31 +175,58 @@
    "external": true
   },
   {
-   "line": 172,
+   "line": 179,
    "theorem": "zero_contribution",
    "file": "src/zeta/ExplicitFormula.v",
-   "claim": "`zero_contribution`$(\\beta,x)$ — рациональный вклад $x^{\\beta}$, `explicit_formula_level`$(K,x)$ — усечение явной формулы на уровне $K$ (вычислимо: `explicit_formula_computable`), `pole_correction`, `explicit_formula_step`. Это *усечённый процессный* вариант, наследующий `classic`; полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение поверх него.",
+   "claim": "`zero_contribution`$(\\beta,x)$ есть $|x|^{m}$, где $m$ — числитель дроби $\\beta$ (при $\\beta=\\tfrac12$ это $|x|$, а не $\\sqrt{x}$); `explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.4. zero_contribution beta x := Qpow (Qabs x) (Z.to_nat (Qnum beta)) — |x| в степени числителя дроби beta: при beta = 1/2 это |x|, а не корень из x; значение зависит от записи дроби (1/2 и 2/4 дают разное). В explicit_formula_level определение не участвует. [05.12.2026, шаг 6: сноска 4 в подготовленной правке называет определение как оно есть (|x| в степени числителя дроби). Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 6.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 65). Сноска 4 называет определение как оно есть: zero_contribution beta x := Qpow (Qabs x) (Z.to_nat (Qnum beta)) — |x| в степени числителя дроби (при 1/2 это |x|, а не корень из x)."
   },
   {
-   "line": 172,
+   "line": 179,
    "theorem": "explicit_formula_computable",
    "file": "src/zeta/ExplicitFormula.v",
-   "claim": "(вычислимо: `explicit_formula_computable`), `pole_correction`, `explicit_formula_step`. Это *усечённый процессный* вариант, наследующий `classic`; полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение поверх него.",
+   "claim": "`explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.4. explicit_formula_computable : forall K x, exists num den, explicit_formula_level K x = num # den — у всякого рационального числа есть числитель и знаменатель; о вычислимости формулы содержательного утверждения нет. [05.12.2026, шаг 6: сноска 4 в подготовленной правке называет утверждение как оно есть (значение есть рациональное число). Правка страницы подготовлена (правки-часть-XIII/шаг-06-глава-XIII6.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 6.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 65). Сноска 4 называет утверждение как оно есть: explicit_formula_computable : forall K x, exists num den, explicit_formula_level K x = num # den. Там же: explicit_formula_level K x := x - zeta_partial 1 K — число минус частичная сумма гармонического ряда; нулей дзеты и функции ψ в определениях файла нет. По компилятору все 36 объявлений файла без допущений."
   },
   {
-   "line": 172,
+   "line": 179,
    "theorem": "explicit_formula_step",
    "file": "src/zeta/ExplicitFormula.v",
-   "claim": "ZetaProcess»): `zero_contribution`$(\\beta,x)$ — рациональный вклад $x^{\\beta}$, `explicit_formula_level`$(K,x)$ — усечение явной формулы на уровне $K$ (вычислимо: `explicit_formula_computable`), `pole_correction`, `explicit_formula_step`.",
+   "claim": "шаг между уровнями — `explicit_formula_step`); `zero_contribution`$(\\beta,x)$ есть $|x|^{m}$, где $m$ — числитель дроби $\\beta$ (при $\\beta=\\tfrac12$ это $|x|$, а не $\\sqrt{x}$); `explicit_formula_computable` говорит, что значение есть рациональное число.",
    "page_price": "",
    "verdict": "ok",
    "note": "Разность соседних уровней равна слагаемому гармонического ряда со знаком минус (см. место 6.4: уровень есть x минус гармоническая сумма). Формулировка сверена с файлом (zeta/ExplicitFormula.v:236): Lemma explicit_formula_step : forall K x, explicit_formula_level (S K) x - explicit_formula_level K x == -(zeta_term 1 (S K)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "lcm_upto_step",
+   "file": "src/numbertheory/PsiExpLcm.v",
+   "claim": "равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PsiExpLcm.v:250): Theorem lcm_upto_step : forall x, lcm_upto (S x) = lcm_upto x * Lambda_exp (S x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "psi_exp_divisible",
+   "file": "src/numbertheory/PsiExpLcm.v",
+   "claim": "равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PsiExpLcm.v:312): Corollary psi_exp_divisible : forall x m, 1 <= m -> m <= x -> divides m (psi_exp x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "psi_exp_least",
+   "file": "src/numbertheory/PsiExpLcm.v",
+   "claim": "равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PsiExpLcm.v:320): Corollary psi_exp_least : forall x c, (forall m, 1 <= m -> m <= x -> divides m c) -> divides (psi_exp x) c. По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }
