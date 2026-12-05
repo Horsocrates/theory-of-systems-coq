@@ -151929,7 +151929,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": "Admitted",
   "file": null,
   "file_line": null,
@@ -151950,7 +151950,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "(12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом",
+  "claim": "(14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`), `PrimeCounting.v` (9 `Qed`) и `PrimesAsAlgorithm.v` (39 `Qed`).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -151961,7 +151961,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8)."
+  "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8). [05.12.2026, закрытие Части XIII, решение автора 56-а: счёт каталога на странице приведён к действительному — 14 файлов, 287 Qed.]"
  },
  {
   "batch": "audit-part-13",
@@ -151984,7 +151984,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": null,
   "file": "src/numbertheory/PrimeFactorization.v",
   "file_line": null,
@@ -152011,7 +152011,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": null,
   "file": "src/numbertheory/EuclidInfinitude.v",
   "file_line": null,
@@ -152034,7 +152034,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": null,
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
   "file_line": null,
@@ -152060,7 +152060,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
@@ -152948,7 +152948,7 @@
    239
   ],
   "auto": true,
-  "file_sha": "160ff8b74d081fe0c56660b23e521c8cf8678ff2"
+  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
  },
  {
   "batch": "audit-part-13",
@@ -152969,7 +152969,7 @@
   "lines": [
    239
   ],
-  "file_sha": "160ff8b74d081fe0c56660b23e521c8cf8678ff2"
+  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
  },
  {
   "batch": "audit-part-13",
@@ -152992,7 +152992,7 @@
    239
   ],
   "auto": true,
-  "file_sha": "160ff8b74d081fe0c56660b23e521c8cf8678ff2"
+  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
  },
  {
   "batch": "audit-part-13",
@@ -153010,7 +153010,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 2.5. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 49). Страница называет то, что есть в файле: частичные суммы при целых показателях k и дихотомию zeta_dichotomy.",
-  "file_sha": "160ff8b74d081fe0c56660b23e521c8cf8678ff2"
+  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
  },
  {
   "batch": "audit-part-13",
@@ -153092,7 +153092,7 @@
   "lines": [
    239
   ],
-  "file_sha": "160ff8b74d081fe0c56660b23e521c8cf8678ff2"
+  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
  },
  {
   "batch": "audit-part-13",
@@ -153346,7 +153346,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Подтверждено: показателя с ненулевой мнимой частью в файле нет; zeta_complex_at_integer k N := mkComplex (zeta_partial k N) 0.",
-  "file_sha": "160ff8b74d081fe0c56660b23e521c8cf8678ff2"
+  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
  },
  {
   "batch": "audit-part-13",
@@ -153367,7 +153367,7 @@
   "lines": [
    239
   ],
-  "file_sha": "160ff8b74d081fe0c56660b23e521c8cf8678ff2"
+  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
  },
  {
   "batch": "audit-part-13",
@@ -153388,7 +153388,7 @@
   "lines": [
    239
   ],
-  "file_sha": "160ff8b74d081fe0c56660b23e521c8cf8678ff2"
+  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
  },
  {
   "batch": "audit-part-13",
@@ -153807,7 +153807,7 @@
   "lines": [
    187
   ],
-  "file_sha": "d68b777761514c910c1e9726fa8af899ffe3c6ba"
+  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
  },
  {
   "batch": "audit-part-13",
@@ -153915,7 +153915,7 @@
    187
   ],
   "auto": true,
-  "file_sha": "d68b777761514c910c1e9726fa8af899ffe3c6ba"
+  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
  },
  {
   "batch": "audit-part-13",
@@ -153958,7 +153958,7 @@
   "lines": [
    187
   ],
-  "file_sha": "d68b777761514c910c1e9726fa8af899ffe3c6ba"
+  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
  },
  {
   "batch": "audit-part-13",
@@ -153980,7 +153980,7 @@
    187
   ],
   "auto": true,
-  "file_sha": "d68b777761514c910c1e9726fa8af899ffe3c6ba"
+  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
  },
  {
   "batch": "audit-part-13",
@@ -154236,9 +154236,10 @@
   "lines": [
    28,
    144,
+   185,
    185
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -154260,10 +154261,9 @@
    152,
    161,
    185,
-   186,
-   188
+   186
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -154419,7 +154419,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
   "line": 185,
-  "claim": "(в шапке прямо: «AXIOMS: classic only",
+  "claim": "`src/zeta/FunctionalEquation.v` (14 `Qed`; по `Print Assumptions` все 17 объявлений без допущений; с июня 2026 года `functional_equation_structure` — лемма в две строки, а аналитическое уравнение об обращении дзеты в нуль остаётся неформализованным). Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
   "theorem": null,
   "file": "src/zeta/FunctionalEquation.v",
   "file_line": null,
@@ -154427,11 +154427,33 @@
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
-  "page_price": "«AXIOMS: classic only» (по шапке файла)",
-  "verdict": "mismatch-price",
+  "page_price": "0 аксиом по Print Assumptions",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 4.2. Шапка файла процитирована верно, но по компилятору все 17 объявлений FunctionalEquation.v замкнуты: закон исключённого третьего в файле не используется. Лечится словами (и, по слову автора, правкой шапки файла). [05.12.2026, шаг 8: по общей таблице Print Assumptions все 17 объявлений src/zeta/FunctionalEquation.v замкнуты (14 Qed). В подготовленной правке сноска 1 называет цену по компилятору вместо цитаты шапки; сама шапка файла — развилка 6 (список замен: правки-часть-XIII/шаг-08-шапки-файлов.md). Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]",
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "note": "Место 4.2. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 75). Сноска 1 называет цену по компилятору вместо цитаты шапки: 14 Qed, все 17 объявлений FunctionalEquation.v без допущений. Шапка файла исправлена тем же днём (решение 76-а).",
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+  "line": 185,
+  "claim": "[^1]: `src/zeta/FunctionalEquation.v` (14 `Qed`; по `Print Assumptions` все 17 объявлений без допущений; с июня 2026 года `functional_equation_structure` — лемма в две строки, а аналитическое уравнение об обращении дзеты в нуль остаётся неформализованным). Маш",
+  "theorem": "Qed",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "ключевое слово",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "ключевое слово Rocq, не имя",
+  "lines": [
+   185,
+   186
+  ],
+  "auto": true
  },
  {
   "batch": "audit-part-13",
@@ -154453,7 +154475,7 @@
    185,
    186
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -154494,7 +154516,7 @@
   "lines": [
    185
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -154543,27 +154565,6 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
   "line": 186,
-  "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при $\\Re",
-  "theorem": "Qed",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "ключевое слово",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-04",
-  "note": "ключевое слово Rocq, не имя",
-  "lines": [
-   186
-  ],
-  "auto": true
- },
- {
-  "batch": "audit-part-13",
-  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
-  "line": 186,
   "claim": "`reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при",
   "theorem": "reflect_fixed_iff",
   "file": "src/zeta/FunctionalEquation.v",
@@ -154580,7 +154581,7 @@
    185,
    186
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -154601,7 +154602,7 @@
   "lines": [
    186
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -154643,7 +154644,7 @@
   "lines": [
    186
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -154775,7 +154776,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
   "line": 188,
-  "claim": "[^4]: Структуру четвёрки кодируют `FunctionalEquation.v` (через `reflect` и сопряжение: $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\text{reflect} \\bar\\rho$) и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` на",
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": "classic",
   "file": null,
   "file_line": null,
@@ -154796,7 +154797,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
   "line": 188,
-  "claim": "[^4]: Структуру четвёрки кодируют `FunctionalEquation.v` (через `reflect` и сопряжение: $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\text{reflect} \\bar\\rho$) и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` на",
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": "conj_zero",
   "file": "src/zeta/ZetaZeros.v",
   "file_line": 212,
@@ -154818,7 +154819,29 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
   "line": 188,
-  "claim": "[^4]: Структуру четвёрки кодируют `FunctionalEquation.v` (через `reflect` и сопряжение: $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\text{reflect} \\bar\\rho$) и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` на",
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
+  "theorem": "in_strip_cauchy",
+  "file": "src/zeta/ZetaZeros.v",
+  "file_line": 137,
+  "file_num": 1829,
+  "kind": "Definition",
+  "statement": "Definition in_strip_cauchy (rho : CauchyComplex) : Prop := is_cauchy_complex rho /\\ in_critical_strip rho.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   188
+  ],
+  "auto": true,
+  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+  "line": 188,
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
   "file_line": 109,
@@ -154840,7 +154863,29 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
   "line": 188,
-  "claim": "[^4]: Структуру четвёрки кодируют `FunctionalEquation.v` (через `reflect` и сопряжение: $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\text{reflect} \\bar\\rho$) и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` на",
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
+  "theorem": null,
+  "file": "src/zeta/ZetaZeros.v",
+  "file_line": null,
+  "file_num": 1829,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   188
+  ],
+  "auto": true,
+  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+  "line": 188,
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": null,
   "file": "src/zeta/ZeroStructure.v",
   "file_line": null,
@@ -154853,7 +154898,6 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   188,
    188
   ],
   "auto": true,
@@ -154863,7 +154907,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
   "line": 188,
-  "claim": "[^4]: Структуру четвёрки кодируют `FunctionalEquation.v` (через `reflect` и сопряжение: $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\text{reflect} \\bar\\rho$) и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` на",
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": "ProcessContinuumHypothesis",
   "file": "src/ProcessContinuumHypothesis.v",
   "file_line": null,
@@ -154884,7 +154928,114 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
   "line": 188,
-  "claim": "и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`); сторона, зависящая от самого уравнения, — классическое чтение.",
+  "claim": "`quadruple_all_nontrivial` — все четыре удовлетворяют предикату полосы `in_strip_cauchy`; `reflect_conj_commute` — отражение и сопряжение перестановочны; `strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат",
+  "theorem": "quadruple_all_nontrivial",
+  "file": "src/zeta/FunctionalEquation.v",
+  "file_line": 253,
+  "file_num": 1809,
+  "kind": "Lemma",
+  "statement": "Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\\ in_strip_cauchy z2 /\\ in_strip_cauchy z3 /\\ in_strip_cauchy z4.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:253): Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\\ in_strip_cauchy z2 /\\ in_strip_cauchy z3 /\\ in_strip_cauchy z4. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   188
+  ],
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+  "line": 188,
+  "claim": "`reflect_conj_commute` — отражение и сопряжение перестановочны; `strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат на прямой» на прямой лежат все четыре (посылка говорит о процессах полосы, она опровержима",
+  "theorem": "reflect_conj_commute",
+  "file": "src/zeta/FunctionalEquation.v",
+  "file_line": 283,
+  "file_num": 1809,
+  "kind": "Lemma",
+  "statement": "Lemma reflect_conj_commute : forall rho : CauchyComplex, forall n, tc_eq (reflect_zero (conj_zero rho) n) (conj_zero (reflect_zero rho) n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:283): Lemma reflect_conj_commute : forall rho : CauchyComplex, forall n, tc_eq (reflect_zero (conj_zero rho) n) (conj_zero (reflect_zero rho) n). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   188
+  ],
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+  "line": 188,
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
+  "theorem": "reflect_zero",
+  "file": "src/zeta/FunctionalEquation.v",
+  "file_line": 47,
+  "file_num": 1809,
+  "kind": "Definition",
+  "statement": "Definition reflect_zero (rho : CauchyComplex) : CauchyComplex := fun n => reflect (rho n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   188
+  ],
+  "auto": true,
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+  "line": 188,
+  "claim": "`strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат на прямой» на прямой лежат все четыре (посылка говорит о процессах полосы, она опровержима и Гипотезой Римана не является — Глава 13.7).",
+  "theorem": "strip_on_line_quadruple_collapses",
+  "file": "src/zeta/FunctionalEquation.v",
+  "file_line": 270,
+  "file_num": 1809,
+  "kind": "Lemma",
+  "statement": "Lemma strip_on_line_quadruple_collapses : strip_processes_on_line -> forall rho, in_strip_cauchy rho -> on_critical_line rho /\\ on_critical_line (conj_zero rho) /\\ on_critical_line (reflect_zero rho) /\\ on_critical_line (conj_zero (reflect_zero rho)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:270): Lemma strip_on_line_quadruple_collapses : strip_processes_on_line -> forall rho, in_strip_cauchy rho -> on_critical_line rho /\\ on_critical_line (conj_zero rho) /\\ on_critical_line (reflect_zero rho) /\\ on_critical_line (conj_zero (reflect_zero rho)). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   188
+  ],
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+  "line": 188,
+  "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
+  "theorem": "zero_quadruple",
+  "file": "src/zeta/FunctionalEquation.v",
+  "file_line": 248,
+  "file_num": 1809,
+  "kind": "Definition",
+  "statement": "Definition zero_quadruple (rho : CauchyComplex) : CauchyComplex * CauchyComplex * CauchyComplex * CauchyComplex := (rho, conj_zero rho, reflect_zero rho, conj_zero (reflect_zero rho)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   188
+  ],
+  "auto": true,
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/04 Функциональное уравнение.md",
+  "line": 188,
+  "claim": "Теорема `zero_structure` (`src/zeta/ZeroStructure.v`) говорит о собрании процессов полосы в целом: замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; она наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`). Сторона, зависящая от самого уравнения, — классическое чтение.",
   "theorem": "zero_structure",
   "file": "src/zeta/ZeroStructure.v",
   "file_line": 146,
@@ -154892,10 +155043,10 @@
   "kind": "Theorem",
   "statement": "Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode).",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
-  "page_price": "classic и L4_witness (названо верно)",
-  "verdict": "mismatch-statement",
+  "page_price": "classic и L4_witness",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, strip_on_line_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами. [05.12.2026, шаг 8: четвёрка формализована в FunctionalEquation.v — zero_quadruple (rho, conj_zero rho, reflect_zero rho, conj_zero (reflect_zero rho)), quadruple_all_nontrivial (все четыре в предикате полосы), reflect_conj_commute, strip_on_line_quadruple_collapses; все четыре замкнуты. conj_zero определён в ZetaZeros.v:212. zero_structure — дихотомия собрания процессов полосы (перечислимо либо содержит совершенное подмножество), цена classic + L4_witness. В подготовленной правке сноска 4 называет каждое утверждение как оно есть. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "Место 4.4. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 75). Сноска 4 называет четвёрку по утверждениям FunctionalEquation.v — zero_quadruple (rho, conj_zero rho, reflect_zero rho, conj_zero (reflect_zero rho)), quadruple_all_nontrivial, reflect_conj_commute, strip_on_line_quadruple_collapses (все четыре замкнуты) — и говорит, что zero_structure есть дихотомия собрания процессов полосы: is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode); цена classic + L4_witness по компилятору. conj_zero назван по файлу ZetaZeros.v.",
   "lines": [
    188
   ],
@@ -154957,7 +155108,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 5.3. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 68). Страница говорит, что неравенство и полюсная оценка проверены порознь, а их соединение в рассуждение о нулях — классическое чтение. Сноска 4 называет шесть частей rh_phase1_complete (расходимость при k = 1, сходимость при k ≥ 2, 0 <= mertens_f x, 0 < zeta_partial k N, неподвижность 1/2 при отражении, dvp_boundary t c < 1) и модельную ширину у left_wall, right_wall, squeeze. По компилятору все 15 объявлений файла без допущений.",
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -154975,7 +155126,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 5.6. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 70). Страница говорит о рациональных заготовках (оценки вещественных частичных сумм при k ≥ 2, грубый счётчик, отражение σ ↦ 1 − σ) и о том, что комплексного аргумента и уравнения ζ_N(s) = 0 в формализации нет; миграция нулей — классическое чтение и горизонт. Сноска 6 называет утверждения PartialSumZeros.v как они есть (23 Qed, по компилятору все 29 объявлений без допущений).",
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -154997,7 +155148,7 @@
    108,
    154
   ],
-  "file_sha": "c07a5d6b970a2988b9a86c5710790ca4f32a16ea"
+  "file_sha": "982c9613dca8d529b49aec0dfaae2de41afb1578"
  },
  {
   "batch": "audit-part-13",
@@ -155020,7 +155171,7 @@
    155
   ],
   "auto": true,
-  "file_sha": "127a2ca174119d846a63cf34556defff1494476c"
+  "file_sha": "16687bbfe5b2bc0318b58c76d13d5bd751310be4"
  },
  {
   "batch": "audit-part-13",
@@ -155044,7 +155195,7 @@
    155
   ],
   "auto": true,
-  "file_sha": "127a2ca174119d846a63cf34556defff1494476c"
+  "file_sha": "16687bbfe5b2bc0318b58c76d13d5bd751310be4"
  },
  {
   "batch": "audit-part-13",
@@ -155068,7 +155219,7 @@
    154
   ],
   "auto": true,
-  "file_sha": "c07a5d6b970a2988b9a86c5710790ca4f32a16ea"
+  "file_sha": "982c9613dca8d529b49aec0dfaae2de41afb1578"
  },
  {
   "batch": "audit-part-13",
@@ -155091,7 +155242,7 @@
    129
   ],
   "auto": true,
-  "file_sha": "483874194bd927b057a8595844ad67f9b622ef54"
+  "file_sha": "ea39258410da5fcf77453e5276bca8676bcb0aa9"
  },
  {
   "batch": "audit-part-13",
@@ -155131,7 +155282,7 @@
    155
   ],
   "auto": true,
-  "file_sha": "127a2ca174119d846a63cf34556defff1494476c"
+  "file_sha": "16687bbfe5b2bc0318b58c76d13d5bd751310be4"
  },
  {
   "batch": "audit-part-13",
@@ -155347,7 +155498,7 @@
    109,
    154
   ],
-  "file_sha": "c07a5d6b970a2988b9a86c5710790ca4f32a16ea"
+  "file_sha": "982c9613dca8d529b49aec0dfaae2de41afb1578"
  },
  {
   "batch": "audit-part-13",
@@ -155368,7 +155519,7 @@
   "lines": [
    154
   ],
-  "file_sha": "c07a5d6b970a2988b9a86c5710790ca4f32a16ea"
+  "file_sha": "982c9613dca8d529b49aec0dfaae2de41afb1578"
  },
  {
   "batch": "audit-part-13",
@@ -155390,7 +155541,7 @@
    154
   ],
   "auto": true,
-  "file_sha": "c07a5d6b970a2988b9a86c5710790ca4f32a16ea"
+  "file_sha": "982c9613dca8d529b49aec0dfaae2de41afb1578"
  },
  {
   "batch": "audit-part-13",
@@ -155408,7 +155559,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Оговорка точна: dvp_width t c := c / (1 + |t|); логарифма в формализации нет.",
-  "file_sha": "c07a5d6b970a2988b9a86c5710790ca4f32a16ea"
+  "file_sha": "982c9613dca8d529b49aec0dfaae2de41afb1578"
  },
  {
   "batch": "audit-part-13",
@@ -155429,7 +155580,7 @@
   "lines": [
    154
   ],
-  "file_sha": "c07a5d6b970a2988b9a86c5710790ca4f32a16ea"
+  "file_sha": "982c9613dca8d529b49aec0dfaae2de41afb1578"
  },
  {
   "batch": "audit-part-13",
@@ -155450,7 +155601,7 @@
   "lines": [
    154
   ],
-  "file_sha": "c07a5d6b970a2988b9a86c5710790ca4f32a16ea"
+  "file_sha": "982c9613dca8d529b49aec0dfaae2de41afb1578"
  },
  {
   "batch": "audit-part-13",
@@ -155471,7 +155622,7 @@
   "lines": [
    155
   ],
-  "file_sha": "127a2ca174119d846a63cf34556defff1494476c"
+  "file_sha": "16687bbfe5b2bc0318b58c76d13d5bd751310be4"
  },
  {
   "batch": "audit-part-13",
@@ -155492,7 +155643,7 @@
   "lines": [
    155
   ],
-  "file_sha": "127a2ca174119d846a63cf34556defff1494476c"
+  "file_sha": "16687bbfe5b2bc0318b58c76d13d5bd751310be4"
  },
  {
   "batch": "audit-part-13",
@@ -155513,7 +155664,7 @@
   "lines": [
    155
   ],
-  "file_sha": "127a2ca174119d846a63cf34556defff1494476c"
+  "file_sha": "16687bbfe5b2bc0318b58c76d13d5bd751310be4"
  },
  {
   "batch": "audit-part-13",
@@ -155534,7 +155685,7 @@
   "lines": [
    155
   ],
-  "file_sha": "127a2ca174119d846a63cf34556defff1494476c"
+  "file_sha": "16687bbfe5b2bc0318b58c76d13d5bd751310be4"
  },
  {
   "batch": "audit-part-13",
@@ -155555,7 +155706,7 @@
   "lines": [
    155
   ],
-  "file_sha": "127a2ca174119d846a63cf34556defff1494476c"
+  "file_sha": "16687bbfe5b2bc0318b58c76d13d5bd751310be4"
  },
  {
   "batch": "audit-part-13",
@@ -155576,7 +155727,7 @@
   "lines": [
    156
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -155594,7 +155745,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). По компилятору все 15 объявлений RH_Phase1_Synthesis.v замкнуты (rh_phase1_complete сняла цену 05.12.2026 вместе с pole_unbounded).",
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -155637,7 +155788,7 @@
   "lines": [
    156
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -155658,7 +155809,7 @@
   "lines": [
    156
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -155679,7 +155830,7 @@
   "lines": [
    156
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -155737,7 +155888,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Оговорка точна: zero_count_bound K T := K·(T + 1).",
-  "file_sha": "483874194bd927b057a8595844ad67f9b622ef54"
+  "file_sha": "ea39258410da5fcf77453e5276bca8676bcb0aa9"
  },
  {
   "batch": "audit-part-13",
@@ -155820,7 +155971,7 @@
   "lines": [
    157
   ],
-  "file_sha": "483874194bd927b057a8595844ad67f9b622ef54"
+  "file_sha": "ea39258410da5fcf77453e5276bca8676bcb0aa9"
  },
  {
   "batch": "audit-part-13",
@@ -155841,7 +155992,7 @@
   "lines": [
    157
   ],
-  "file_sha": "483874194bd927b057a8595844ad67f9b622ef54"
+  "file_sha": "ea39258410da5fcf77453e5276bca8676bcb0aa9"
  },
  {
   "batch": "audit-part-13",
@@ -155883,7 +156034,7 @@
   "lines": [
    157
   ],
-  "file_sha": "483874194bd927b057a8595844ad67f9b622ef54"
+  "file_sha": "ea39258410da5fcf77453e5276bca8676bcb0aa9"
  },
  {
   "batch": "audit-part-13",
@@ -155904,7 +156055,7 @@
   "lines": [
    158
   ],
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -155926,7 +156077,7 @@
    158
   ],
   "auto": true,
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -155947,7 +156098,7 @@
   "lines": [
    158
   ],
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -155968,7 +156119,7 @@
   "lines": [
    158
   ],
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -155990,7 +156141,7 @@
    158
   ],
   "auto": true,
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -156011,7 +156162,7 @@
   "lines": [
    158
   ],
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -156032,7 +156183,7 @@
   "lines": [
    158
   ],
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -156053,7 +156204,7 @@
   "lines": [
    158
   ],
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -156074,7 +156225,7 @@
   "lines": [
    158
   ],
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
@@ -156095,7 +156246,7 @@
   "lines": [
    154
   ],
-  "file_sha": "a85341340fb3f7281d8fb5f7c59f6a0e6fa2a1f3"
+  "file_sha": "804031d03d1019dd1d18684fe3153807ee90d17c"
  },
  {
   "batch": "audit-part-13",
@@ -156113,7 +156264,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 6.3. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 64). Страница говорит о конечных двойных суммах при целом показателе k (по простым до границы N и по m до границы M): log_zeta_approx k M N := sum_over_primes (fun p => log_series_partial (1 / nat_power p k) M) N; неотрицательность и монотонность доказаны. Все 40 объявлений LogZeta.v без допущений.",
-  "file_sha": "ef46d668864af711083d305af3a2f70c19352d19"
+  "file_sha": "83e01708e5053ee59ced92151df0a74a11bc68ac"
  },
  {
   "batch": "audit-part-13",
@@ -156365,7 +156516,7 @@
   "lines": [
    125
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -156641,7 +156792,7 @@
    177
   ],
   "auto": true,
-  "file_sha": "ef46d668864af711083d305af3a2f70c19352d19"
+  "file_sha": "83e01708e5053ee59ced92151df0a74a11bc68ac"
  },
  {
   "batch": "audit-part-13",
@@ -156659,7 +156810,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Различение θ и ψ названо верно: сумма идёт по простым решета, не по простым степеням. О слове «соответствует» — место 6.2 (слагаемое есть гармоническое число).",
-  "file_sha": "a85341340fb3f7281d8fb5f7c59f6a0e6fa2a1f3"
+  "file_sha": "804031d03d1019dd1d18684fe3153807ee90d17c"
  },
  {
   "batch": "audit-part-13",
@@ -156701,7 +156852,7 @@
    178
   ],
   "auto": true,
-  "file_sha": "ef46d668864af711083d305af3a2f70c19352d19"
+  "file_sha": "83e01708e5053ee59ced92151df0a74a11bc68ac"
  },
  {
   "batch": "audit-part-13",
@@ -156723,7 +156874,7 @@
    178
   ],
   "auto": true,
-  "file_sha": "ef46d668864af711083d305af3a2f70c19352d19"
+  "file_sha": "83e01708e5053ee59ced92151df0a74a11bc68ac"
  },
  {
   "batch": "audit-part-13",
@@ -156745,7 +156896,7 @@
    178
   ],
   "auto": true,
-  "file_sha": "ef46d668864af711083d305af3a2f70c19352d19"
+  "file_sha": "83e01708e5053ee59ced92151df0a74a11bc68ac"
  },
  {
   "batch": "audit-part-13",
@@ -156763,7 +156914,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Подтверждено компилятором: все 40 объявлений LogZeta.v замкнуты. Оговорка «настоящей функции log в файле нет» точна.",
-  "file_sha": "ef46d668864af711083d305af3a2f70c19352d19"
+  "file_sha": "83e01708e5053ee59ced92151df0a74a11bc68ac"
  },
  {
   "batch": "audit-part-13",
@@ -156785,7 +156936,7 @@
    178
   ],
   "auto": true,
-  "file_sha": "ef46d668864af711083d305af3a2f70c19352d19"
+  "file_sha": "83e01708e5053ee59ced92151df0a74a11bc68ac"
  },
  {
   "batch": "audit-part-13",
@@ -156806,7 +156957,7 @@
   "lines": [
    179
   ],
-  "file_sha": "f34dd5da892fb2469c7f09c89cda9c0b405f1a12"
+  "file_sha": "e983cdac420862d9869f470d4c3a3a32372e9b8e"
  },
  {
   "batch": "audit-part-13",
@@ -156828,7 +156979,7 @@
    179
   ],
   "auto": true,
-  "file_sha": "f34dd5da892fb2469c7f09c89cda9c0b405f1a12"
+  "file_sha": "e983cdac420862d9869f470d4c3a3a32372e9b8e"
  },
  {
   "batch": "audit-part-13",
@@ -156849,7 +157000,7 @@
   "lines": [
    179
   ],
-  "file_sha": "f34dd5da892fb2469c7f09c89cda9c0b405f1a12"
+  "file_sha": "e983cdac420862d9869f470d4c3a3a32372e9b8e"
  },
  {
   "batch": "audit-part-13",
@@ -156892,7 +157043,7 @@
    179
   ],
   "auto": true,
-  "file_sha": "f34dd5da892fb2469c7f09c89cda9c0b405f1a12"
+  "file_sha": "e983cdac420862d9869f470d4c3a3a32372e9b8e"
  },
  {
   "batch": "audit-part-13",
@@ -156936,7 +157087,7 @@
    179
   ],
   "auto": true,
-  "file_sha": "f34dd5da892fb2469c7f09c89cda9c0b405f1a12"
+  "file_sha": "e983cdac420862d9869f470d4c3a3a32372e9b8e"
  },
  {
   "batch": "audit-part-13",
@@ -156999,7 +157150,7 @@
   "lines": [
    179
   ],
-  "file_sha": "f34dd5da892fb2469c7f09c89cda9c0b405f1a12"
+  "file_sha": "e983cdac420862d9869f470d4c3a3a32372e9b8e"
  },
  {
   "batch": "audit-part-13",
@@ -157019,8 +157170,8 @@
   "note": "Место 7.1. Флагман Части. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-А). Страница говорит о форме постановки для всякого предиката нуля. RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\\ (RH_process_of <-> RH_fixed_of) /\\ (RH_zeros_of <-> RH_fixed_of) при произвольном предикате is_zero; замкнута. Содержание гипотезы несёт предикат нуля: при предикате полосы in_strip_cauchy форма ложна (formal_predicate_is_not_RH), и одной формой истинность не решается (form_alone_decides_nothing). Предикат «дзета обращается в нуль» в полосе — горизонт. То же в рамке (стр. 51–53), на карте границ, в разборе E/R/R и в итоге главы (правки 7-Б, 7-Е, 7-З, 7-К).",
   "lines": [
    170,
-   196,
-   240
+   195,
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
@@ -157028,7 +157179,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 26,
-  "claim": "в духе «$ℝ={}$процесс» Части III). Три формы гипотезы записаны для",
+  "claim": "в духе «$ℝ={}$процесс» Части IV). Три формы гипотезы записаны для",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -157037,9 +157188,9 @@
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.9. Неверная ссылка: вещественное число как процесс — Часть IV «Процессные вещественные числа» (глава 13.2 ссылается на Часть IV); Часть III — «От натуральных к рациональным». То же на стр. 76 («Cauchy-пополнение (Часть III)»). Лечится словами. [05.12.2026, шаг 8: «ℝ = процесс» и пополнение Коши — Часть IV «Процессные действительные числа» (Часть III — «От натуральных к рациональным»). В подготовленной правке обе отсылки (стр. 26 и 93) ведут к Части IV. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+  "note": "Место 7.9. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 74). Обе отсылки (начало страницы и абзац «Примитив неподвижной точки через весь том») ведут к Части IV «Процессные действительные числа»."
  },
  {
   "batch": "audit-part-13",
@@ -157060,8 +157211,8 @@
   "lines": [
    143,
    174,
-   206,
-   240
+   205,
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
@@ -157101,7 +157252,7 @@
   "note": "Место 7.1. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-Б). in_strip_cauchy rho := is_cauchy_complex rho /\\ in_critical_strip rho (Definition, ZetaZeros.v; до 04.12.2026 — is_nontrivial_zero, решение автора 38-а): процесс Коши, вещественная часть которого на каждой стадии лежит между 0 и 1; дзета в определении не участвует.",
   "lines": [
    63,
-   240
+   239
   ],
   "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
  },
@@ -157123,7 +157274,7 @@
   "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:159): Lemma strip_constant_in_predicate : forall a b : Q, 0 < a -> a < 1 -> in_strip_cauchy (cc_const (mkComplex a b)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    65,
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
@@ -157146,7 +157297,7 @@
   "lines": [
    67,
    170,
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
@@ -157168,7 +157319,7 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    67,
-   240
+   239
   ],
   "auto": true,
   "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
@@ -157191,7 +157342,7 @@
   "note": "Среди непустых предикатов внутри полосы есть такой, при котором форма истинна, и такой, при котором ложна. Формулировка сверена с файлом (zeta/RH_Forms.v:287): Theorem form_alone_decides_nothing : (exists P : CauchyComplex -> Prop, (forall rho, P rho -> in_strip_cauchy rho) /\\ (exists rho, P rho) /\\ RH_zeros_of P) /\\ (exists P : CauchyComplex -> Prop, (forall rho, P rho -> in_strip_cauchy rho) /\\ (exists rho, P rho) /\\ ~ RH_zeros_of P). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    70,
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
@@ -157213,12 +157364,12 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «45 - а»). re_fixed_point_half : forall sigma : Q, sigma == 1 − sigma <-> sigma == 1#2 — о вещественной части: число 1/2 есть неподвижная точка отображения σ ↦ 1 − σ, и им задаётся прямая Re s = 1/2.",
   "lines": [
    81,
-   171,
-   181,
-   190,
-   241
+   170,
+   182,
+   189,
+   240
   ],
-  "file_sha": "1bfa63ed1152704b6642bd04657d03a8286e4737"
+  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
  },
  {
   "batch": "audit-part-13",
@@ -157259,8 +157410,8 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_fixed_iff : forall s, tc_eq (reflect_line s) s <-> tc_re s == 1#2, где reflect_line s := mkComplex (1 − tc_re s) (tc_im s) — отражение s ↦ 1 − s̄. Страница говорит то же и отделяет его от центральной симметрии s ↦ 1 − s.",
   "lines": [
    83,
-   190,
-   241
+   189,
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
@@ -157283,7 +157434,7 @@
   "lines": [
    85,
    162,
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
@@ -157305,7 +157456,7 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). on_line_iff_line_reflection_fixes : forall rho, on_critical_line rho <-> line_reflection_fixes rho, где line_reflection_fixes — расстояние от стадии процесса до её образа при reflect_line стремится к нулю.",
   "lines": [
    87,
-   241
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
@@ -157327,7 +157478,7 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). RH_four_forms_equivalent : forall is_zero, (RH_zeros_of is_zero <-> RH_process_of is_zero) /\\ (RH_zeros_of is_zero <-> RH_fixed_of is_zero) /\\ (RH_zeros_of is_zero <-> RH_mirror_fixed_of is_zero) — при произвольном предикате нуля; о нулях дзеты утверждение не говорит.",
   "lines": [
    88,
-   241
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
@@ -157392,7 +157543,7 @@
   "note": "упоминание файла; проверено существование",
   "lines": [
    91,
-   241
+   240
   ],
   "auto": true,
   "file_sha": "ee28e836dd2ea8b244517b9d91f8ea5e253c0aef"
@@ -157437,7 +157588,7 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_isometry : forall s t, euclidean_dist (reflect_line s) (reflect_line t) == euclidean_dist s t — для отражения s ↦ 1 − s̄ и суммы модулей разностей координат (сноска 2 называет расстояние верно — L¹). Для центральной симметрии страница называет reflect_isometry отдельно.",
   "lines": [
    101,
-   241
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
@@ -157459,7 +157610,7 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_not_contraction_euclidean : ~ exists c, c < 1 /\\ forall s t, euclidean_dist (reflect_line s) (reflect_line t) <= c * euclidean_dist s t.",
   "lines": [
    102,
-   241
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
@@ -157481,12 +157632,12 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). Страница относит reflect_isometry и reflect_not_contraction_euclidean к центральной симметрии s ↦ 1 − s — так они и доказаны (ContractionZeros.v). Одноимённая лемма в foundation/FixedPointTaxonomy.v — о вещественном отображении σ ↦ 1 − σ (сноска 3).",
   "lines": [
    103,
-   171,
-   181,
-   241,
-   242
+   170,
+   182,
+   240,
+   241
   ],
-  "file_sha": "1bfa63ed1152704b6642bd04657d03a8286e4737"
+  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
  },
  {
   "batch": "audit-part-13",
@@ -157506,10 +157657,10 @@
   "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:144): Theorem reflect_not_contraction_euclidean : ~ exists c, 0 <= c /\\ c < 1 /\\ forall s t, euclidean_dist (reflect s) (reflect t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    103,
-   171,
-   241
+   170,
+   240
   ],
-  "file_sha": "1bfa63ed1152704b6642bd04657d03a8286e4737"
+  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
  },
  {
   "batch": "audit-part-13",
@@ -157529,7 +157680,7 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). isometry_is_not_contraction : forall (d : CriticalMetric) (f : TComplex -> TComplex), (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (f s) (f t) == cm_dist d s t) -> ~ exists c, c < 1 /\\ forall s t, cm_dist d (f s) (f t) <= c * cm_dist d s t — для произвольного отображения.",
   "lines": [
    104,
-   241
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
@@ -157551,9 +157702,9 @@
   "note": "Место 7.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 71). Две стены названы классическим чтением; в формализации названа модель — ширина dvp_width t c := c / (1 + |t|): left_wall (граница 1 − ширина больше 1 − ε при большом |t|), right_wall (ширина меньше ε), squeeze (конъюнкция). Страница говорит, что дзета и её нули в три утверждения не входят.",
   "lines": [
    119,
-   243
+   242
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -157573,9 +157724,9 @@
   "note": "Утверждение о модельной ширине c/(1 + |t|): rh_gap t c = 1/2 − c/(1 + |t|). Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:131): Lemma rh_gap_approaches_half : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    125,
-   243
+   242
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -157596,7 +157747,7 @@
   "lines": [
    126
   ],
-  "file_sha": "3b0a305e3bfbe010f3727d09a5415014405479dd"
+  "file_sha": "7cee39708a873f90ed8aee8aac56c2edf74ad785"
  },
  {
   "batch": "audit-part-13",
@@ -157617,10 +157768,10 @@
   "lines": [
    127,
    174,
-   243
+   242
   ],
   "auto": true,
-  "file_sha": "3b0a305e3bfbe010f3727d09a5415014405479dd"
+  "file_sha": "7cee39708a873f90ed8aee8aac56c2edf74ad785"
  },
  {
   "batch": "audit-part-13",
@@ -157640,9 +157791,9 @@
   "note": "Утверждение о модельной ширине: c/(1 + |t|) меньше ε при большом |t|. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:222): Lemma wall_holds : the_wall. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    127,
-   243
+   242
   ],
-  "file_sha": "3b0a305e3bfbe010f3727d09a5415014405479dd"
+  "file_sha": "7cee39708a873f90ed8aee8aac56c2edf74ad785"
  },
  {
   "batch": "audit-part-13",
@@ -157662,7 +157813,8 @@
   "note": "Место 7.5. Исправлено 05.12.2026 формализацией (шаг 7, LiSymmetricPair.v: 42 Qed, по компилятору все 47 объявлений без допущений) и словами (слово автора «Все А - делай», вопрос 72). Страница называет модель (конечный список рациональных пар, слагаемое 1 − |1 − 1/ρ|^(2n)), прямое направление (conditional_rh: при β = 1/2 каждое слагаемое равно нулю) и доказанное обратное: li_sym_criterion : forall n l, Forall in_strip_pt l -> (0 <= li_process (S n) (sym_pairs l) <-> Forall on_line_pt l); li_pair_off_line_negative — пара вне прямой даёт отрицательное значение при всяком n ≥ 1. Сказано, что с нулями дзеты список не связан и что классические коэффициенты Ли — горизонт. Фраза автора «Это не RH — это «всё согласуется с RH на каждом вычислимом шаге»» оставлена дословно.",
   "lines": [
    136,
-   244
+   170,
+   243
   ],
   "file_sha": "a96f975fcabc0b4b069241022c588c909d20ea7e"
  },
@@ -157684,11 +157836,10 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    133,
-   171,
-   202
+   201
   ],
   "auto": true,
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
@@ -157708,9 +157859,9 @@
   "note": "Место 7.5. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 72). Утверждение названо рядом с conditional_rh как то же прямое направление (посылка — все β = 1/2, заключение — 0 <= li_process n zeros); слова «каждая конечная проверка на уровне K проходит» сняты.",
   "lines": [
    133,
-   202
+   201
   ],
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
@@ -157752,9 +157903,9 @@
   "lines": [
    144,
    174,
-   243
+   242
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
@@ -157775,7 +157926,7 @@
   "lines": [
    145,
    174,
-   243
+   242
   ],
   "file_sha": "93f4eb18eec97e90ab542fbe16d97cab463759d2"
  },
@@ -157798,18 +157949,18 @@
   "lines": [
    128,
    146,
-   171,
+   170,
    174,
-   181,
-   243
+   182,
+   242
   ],
-  "file_sha": "3b0a305e3bfbe010f3727d09a5415014405479dd"
+  "file_sha": "7cee39708a873f90ed8aee8aac56c2edf74ad785"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 170,
-  "claim": "(слой `src/numbertheory/`, 9 файлов, 138 `Qed`, собран и проверен локально — при публикации подлежит синхронизации с основной веткой)",
+  "claim": "(слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизации, бесконечность простых ($N!+1$), функции $\\varphi/\\tau/\\sigma/\\mu$, коммутативность свёртки Дирихле, малая теорема Ферма, теорема Эйлера, китайская теорема об остатках, мультипликативность $\\varphi$. *Формы гипотезы:* эквивалентность трёх форм при всяком предикате нуля (`RH_forms_equivalent`; файл `RH_Forms.v`, 0 аксиом по `Print Assumptions`) и граница — предикат полосы шире нулей дзеты, форма при нём ложна (`formal_predicate_is_not_RH`). *Две симметрии плоскости:* центральная симметрия $s\\mapsto 1-s$ и отражение $s\\mapsto 1-\\bar s$ — неподвижные точки, расстояние до образа, изометрия (`LineReflection.v`, 0 аксиом по `Print Assumptions`). *Рациональные ядра аналитики:* конечные эйлеровы произведения ненулевые, тригонеравенство $2(1+x)^2\\ge0$, счётчики простых и чебышёвская сумма, рациональность Ли, лог-ряд, грубая оценка счёта нулей, экспоненцированная фон Мангольдт. *Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$, `re_fixed_point_half`); метрический анализ центральной симметрии $s\\mapsto 1-s$ — изометрия, не сжатие (`reflect_isometry`, `reflect_not_contraction_euclidean`); модель стен — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -157817,16 +157968,16 @@
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "wrong-number",
+  "page_price": "0 аксиом по Print Assumptions",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. На 04.12.2026: 11 файлов, 195 Qed; слой находится в origin/main (место 1.7). [05.12.2026, шаг 8: действительный счёт слоя src/numbertheory — 14 файлов, 287 Qed, 328 объявлений, все замкнуты. В подготовленной правке счёт исправлен, слова о местной сборке сняты. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Счёт слоя src/numbertheory: 14 файлов, 287 Qed, 328 объявлений, все замкнуты; слова о местной сборке сняты."
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 170,
-  "claim": "- **Доказано, 0 аксиом** (на уровне отдельных рациональных, алгебраических и конструктивных лемм). *Элементарная теория чисел* (слой `src/numbertheory/`, 9 файлов, 138 `Qed`, собран и проверен локально — при публикации подлежит синхронизации с основной веткой)",
+  "claim": "- **Доказано, 0 аксиом** (на уровне отдельных рациональных, алгебраических и конструктивных лемм). *Элементарная теория чисел* (слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизаци",
   "theorem": null,
   "file": "src/zeta/LineReflection.v",
   "file_line": null,
@@ -157840,7 +157991,7 @@
   "note": "упоминание файла; проверено существование",
   "lines": [
    170,
-   241
+   240
   ],
   "auto": true,
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
@@ -157849,7 +158000,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 170,
-  "claim": "- **Доказано, 0 аксиом** (на уровне отдельных рациональных, алгебраических и конструктивных лемм). *Элементарная теория чисел* (слой `src/numbertheory/`, 9 файлов, 138 `Qed`, собран и проверен локально — при публикации подлежит синхронизации с основной веткой)",
+  "claim": "- **Доказано, 0 аксиом** (на уровне отдельных рациональных, алгебраических и конструктивных лемм). *Элементарная теория чисел* (слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизаци",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
@@ -157863,20 +158014,107 @@
   "note": "ключевое слово Rocq, не имя",
   "lines": [
    170,
+   239,
    240,
-   241,
+   240,
+   242,
+   242,
    243,
-   243,
-   244,
-   244
+   243
   ],
   "auto": true
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 170,
+  "claim": "синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).",
+  "theorem": "rh_phase1_complete",
+  "file": "src/zeta/RH_Phase1_Synthesis.v",
+  "file_line": 260,
+  "file_num": 1819,
+  "kind": "Theorem",
+  "statement": "Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "До 05.12.2026 — единственное утверждение RH_Phase1_Synthesis.v на законе исключённого третьего; после решения автора 47-а замкнуто. Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   170
+  ],
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 170,
+  "claim": "(до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).",
+  "theorem": "rh_phase2_complete",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — zeta_phase2_complete.",
+  "lines": [
+   170
+  ]
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 170,
+  "claim": "модель стен — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).",
+  "theorem": "squeeze",
+  "file": "src/zeta/RH_Phase1_Synthesis.v",
+  "file_line": 93,
+  "file_num": 1819,
+  "kind": "Theorem",
+  "statement": "Theorem squeeze : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> 1 - eps < dvp_boundary t c /\\ dvp_width t c < eps.",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Место 7.4. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). squeeze и wall_vs_breaker стоят в ярусе «0 аксиом» как модель стен; оба замкнуты по компилятору.",
+  "lines": [
+   119,
+   170,
+   242
+  ],
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 170,
+  "claim": "*Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$,",
+  "theorem": "zeta_process_cauchy",
+  "file": "src/zeta/ZetaProcess.v",
+  "file_line": 491,
+  "file_num": 1828,
+  "kind": "Theorem",
+  "statement": "Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:491): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   170,
+   242
+  ],
+  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 171,
-  "claim": "- **С `classic` (L3) — наследуется через Cauchy/дзета-слой:** дзета как Cauchy-процесс; эйлерово расширение; нули частичных сумм; усечённая явная формула; структура нулей; геометрия неподвижной точки ($1/2$ как неподвижная точка отражения, `re_fixed_point_half",
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; тре",
   "theorem": "classic",
   "file": null,
   "file_line": null,
@@ -157890,11 +158128,7 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    171,
-   180,
-   182,
-   182,
-   243,
-   244
+   183
   ],
   "auto": true
  },
@@ -157902,82 +158136,125 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 171,
-  "claim": "- **С `classic` (L3) — наследуется через Cauchy/дзета-слой:** дзета как Cauchy-процесс; эйлерово расширение; нули частичных сумм; усечённая явная формула; структура нулей;",
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; тре",
+  "theorem": "L4_witness",
+  "file": "src/ToS_Axioms.v",
+  "file_line": 109,
+  "file_num": 1793,
+  "kind": "Axiom",
+  "statement": "Axiom L4_witness : forall (A : Type) (P : A -> Prop), (exists x, P x) -> {x : A | P x}.",
+  "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Axiom); проверено существование",
+  "lines": [
+   171
+  ],
+  "auto": true,
+  "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 171,
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1085 в `src/zeta/`, 328 в `src/numbertheory/`).",
   "theorem": null,
-  "file": null,
+  "file": "src/zeta/ZeroStructure.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1827,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
-  "page_price": "classic — по статусу файла-носителя",
-  "verdict": "mismatch-price",
+  "page_price": "classic и L4_witness — три утверждения ZeroStructure.v; остальное замкнуто",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. По компилятору в этом ярусе много замкнутого: ContractionZeros.v — все 54 объявления; RH_Phase2_Synthesis.v — все 26 (включая zeta_phase2_complete); PartialSumZeros.v — все 29. На classic: ZetaProcess.v — 3, EulerExtension.v — 6, ExplicitFormula.v — 3, RH_Phase1_Synthesis.v — 1 (rh_phase1_complete), RH_FinalAssessment.v — 3. «Структура нулей» (ZeroStructure.v: zero_dichotomy, zero_structure, zero_classification) стоит на classic и на L4_witness — второй аксиоме, которой в строке нет. Страница оговаривает занижение (стр. 151–155); по компилятору ярусы называются точно. Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: в этом ярусе по компилятору замкнуты целиком также ZetaProcess.v, ExplicitFormula.v, RH_Phase1_Synthesis.v и RH_FinalAssessment.v; на законе исключённого третьего остаётся EulerExtension.v — 6 (и ZeroStructure.v — 3, с L4_witness). К шагу о месте 7.7.] [05.12.2026, шаг 5, решение автора 57-а: EulerExtension.v теперь замкнут целиком (53 из 53); слова «эйлерово расширение» в этой строке страницы стали неверны вместе с прочими уже отмеченными. В src/zeta на законе исключённого третьего остаются только три утверждения ZeroStructure.v. Правка строки — шаг 8.] [05.12.2026, шаг 8: по общей таблице в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. В подготовленной правке ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом»; абзац «Замечание о точности яруса» говорит о назначении яруса по Print Assumptions. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению.",
+  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 171,
-  "claim": "синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`), шапки «1 axiom (classic)»); условная RH (`conditional_rh`).",
-  "theorem": "rh_phase1_complete",
-  "file": "src/zeta/RH_Phase1_Synthesis.v",
-  "file_line": 260,
-  "file_num": 1819,
+  "claim": "Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV).",
+  "theorem": "process_continuum_hypothesis",
+  "file": "src/ProcessContinuumHypothesis.v",
+  "file_line": 620,
+  "file_num": 1035,
   "kind": "Theorem",
-  "statement": "Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1).",
-  "assumptions": "Closed under the global context",
+  "statement": "Theorem process_continuum_hypothesis : forall C : BinCollection, is_closed C -> is_enumerable C \\/ has_perfect_subset C.",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "До 05.12.2026 — единственное утверждение RH_Phase1_Synthesis.v на законе исключённого третьего; после решения автора 47-а замкнуто. Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (ProcessContinuumHypothesis.v:620): Theorem process_continuum_hypothesis : forall C : BinCollection, is_closed C -> is_enumerable C \\/ has_perfect_subset C. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
   "lines": [
    171
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "eced7252e40a8b71905fd9d58832e627c41cac8b"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 171,
-  "claim": "(до декабря 2026 года — `rh_phase2_complete`), шапки «1 axiom (classic)»); условная RH (`conditional_rh`).",
-  "theorem": "rh_phase2_complete",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "внешнее",
-  "statement": null,
-  "assumptions": "not-checked",
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество.",
+  "theorem": "zero_classification",
+  "file": "src/zeta/ZeroStructure.v",
+  "file_line": 167,
+  "file_num": 1827,
+  "kind": "Theorem",
+  "statement": "Theorem zero_classification : forall (encode : CauchyComplex -> BinProcess), is_closed (zero_collection encode) -> ZC_Empty_prop \\/ ZC_Discrete_prop encode \\/ ZC_Continuum_prop encode.",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — zeta_phase2_complete.",
+  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:167): Theorem zero_classification : forall (encode : CauchyComplex -> BinProcess), is_closed (zero_collection encode) -> ZC_Empty_prop \\/ ZC_Discrete_prop encode \\/ ZC_Continuum_prop encode. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
   "lines": [
    171
-  ]
+  ],
+  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 171,
-  "claim": "тиски и предел метода — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`), шапки «1 axiom (classic)»); условная RH (`conditional_rh`).",
-  "theorem": "squeeze",
-  "file": "src/zeta/RH_Phase1_Synthesis.v",
-  "file_line": 93,
-  "file_num": 1819,
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто,",
+  "theorem": "zero_dichotomy",
+  "file": "src/zeta/ZeroStructure.v",
+  "file_line": 60,
+  "file_num": 1827,
   "kind": "Theorem",
-  "statement": "Theorem squeeze : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> 1 - eps < dvp_boundary t c /\\ dvp_width t c < eps.",
-  "assumptions": "Closed under the global context",
+  "statement": "Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \\/ has_perfect_subset zero_collection.",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.4. squeeze — конъюнкция left_wall и right_wall: оба утверждения о модельной ширине c/(1 + |t|); нулей дзеты они не сжимают. Замкнута (в строке яруса отнесена к classic — место 7.7). [05.12.2026, шаг 7: слова «тиски» в строке яруса «С classic» правятся вместе со всей строкой — место 7.7, шаг 8; вердикт прежний.] [05.12.2026, шаг 8: в подготовленной правке squeeze и wall_vs_breaker перенесены в ярус «0 аксиом» как модель стен (оба замкнуты по компилятору). Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:60): Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \\/ has_perfect_subset zero_collection. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
   "lines": [
-   119,
-   171,
-   243
+   171
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 171,
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество.",
+  "theorem": "zero_structure",
+  "file": "src/zeta/ZeroStructure.v",
+  "file_line": 146,
+  "file_num": 1827,
+  "kind": "Theorem",
+  "statement": "Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode).",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:146): Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode). По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
+  "lines": [
+   171
+  ],
+  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
  },
  {
   "batch": "audit-part-13",
@@ -157998,7 +158275,7 @@
   "lines": [
    172
   ],
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -158020,7 +158297,7 @@
    172
   ],
   "auto": true,
-  "file_sha": "892e197f60770c8c669780b027c2b15a932b597b"
+  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-13",
@@ -158043,7 +158320,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 200,
+  "line": 199,
   "claim": "Конкретные вычислимые данные: значения частичных сумм\n$\\zeta_N(k)$ при целом $k$ (нули частичных сумм — горизонт, Глава 13.5)",
   "theorem": null,
   "file": "src/zeta/PartialSumZeros.v",
@@ -158056,12 +158333,12 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 7.8. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 70). Строка «Элементы» называет значения частичных сумм ζ_N(k) при целом k; нули частичных сумм названы горизонтом (комплексного аргумента и уравнения ζ_N(s) = 0 в PartialSumZeros.v нет).",
-  "file_sha": "db6413e9cec68a6ccc72096bef172f280cd73e04"
+  "file_sha": "4dde3da37e6e26b04c91c3095ab7bd4340e8bc99"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 202,
+  "line": 201,
   "claim": "`conditional_rh`, `p4_each_check_passes` — *при\nпредпосылке*, что конечный список нулей уже лежит на прямой (это conditional-ярус, не проверка\nнастоящих нулей $\\zeta$).",
   "theorem": null,
   "file": "src/zeta/RH_FinalAssessment.v",
@@ -158074,12 +158351,12 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Оговорка точна: посылка — конечный список пар с β = 1/2; с нулями дзеты список не связан.",
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 206,
+  "line": 205,
   "claim": "(форма `RH_zeros_of` как объект языка существует; предикат «дзета обращается в нуль», при котором она становится гипотезой Римана, — горизонт формализации)",
   "theorem": null,
   "file": "src/zeta/RH_Forms.v",
@@ -158097,7 +158374,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 227,
+  "line": 226,
   "claim": "записали три формы RH для всякого предиката нуля, доказали их эквивалентность без аксиом и указали, что содержание гипотезы несёт предикат нуля;",
   "theorem": null,
   "file": "src/zeta/RH_Forms.v",
@@ -158115,7 +158392,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 228,
+  "line": 227,
   "claim": "показали, что критическая прямая — неподвижное множество отражения $s\\mapsto 1-\\bar s$ и что гипотеза читается так: каждый нуль — неподвижная точка этого отражения;",
   "theorem": "reflect_line_fixed_iff",
   "file": "src/zeta/LineReflection.v",
@@ -158130,15 +158407,15 @@
   "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «45 - а»). Флагманская формула Части в точном чтении: критическая прямая — неподвижное множество отражения s ↦ 1 − s̄ (reflect_line_fixed_iff); «каждый нуль — неподвижная точка этого отражения» есть чтение гипотезы (RH_zeros_of_iff_mirror_fixed_of: форма нулей эквивалентна зеркальной форме при всяком предикате нуля). Истинность гипотезы не утверждается.",
   "lines": [
    83,
-   190,
-   241
+   189,
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "Граница: `strip_constant_in_predicate` (предикату `in_strip_cauchy` — до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`.",
   "theorem": "constant_on_line_iff",
   "file": "src/zeta/RH_Forms.v",
@@ -158152,14 +158429,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:168): Lemma constant_on_line_iff : forall a b : Q, on_critical_line (cc_const (mkComplex a b)) <-> a == (1#2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "critical_strip_width",
   "file": "src/zeta/RH_Statement.v",
@@ -158173,14 +158450,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:177): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   240
+   239
   ],
   "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "is_nontrivial_zero",
   "file": null,
@@ -158194,13 +158471,13 @@
   "checked": "2026-12-04",
   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — in_strip_cauchy.",
   "lines": [
-   240
+   239
   ]
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "`src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`. Граница: `strip_constant_in_predicate` (предикату `in_strip_cauchy` — до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": null,
   "file": "src/zeta/RH_Forms.v",
@@ -158218,7 +158495,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implie",
   "theorem": null,
   "file": "src/zeta/RH_Statement.v",
@@ -158232,7 +158509,7 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   240
+   239
   ],
   "auto": true,
   "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
@@ -158240,7 +158517,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "(до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "RH_all_equivalent",
   "file": null,
@@ -158254,13 +158531,13 @@
   "checked": "2026-12-04",
   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — strip_forms_equivalent.",
   "lines": [
-   240
+   239
   ]
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "(до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "RH_fixed",
   "file": null,
@@ -158274,13 +158551,13 @@
   "checked": "2026-12-04",
   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — strip_processes_re_self_reflect.",
   "lines": [
-   240
+   239
   ]
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "`RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`.",
   "theorem": "RH_fixed_of_implies_process_of",
   "file": "src/zeta/RH_Forms.v",
@@ -158294,14 +158571,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:102): Lemma RH_fixed_of_implies_process_of : RH_fixed_of -> RH_process_of. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "(до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "RH_process",
   "file": null,
@@ -158315,13 +158592,13 @@
   "checked": "2026-12-04",
   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — strip_processes_re_to_half.",
   "lines": [
-   240
+   239
   ]
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "`RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`. Граница: `strip_constant_in_predicate` (предикату `in_strip_cauchy` — до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "RH_process_of",
   "file": "src/zeta/RH_Forms.v",
@@ -158335,14 +158612,14 @@
   "checked": "2026-12-04",
   "note": "Место 7.1. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-Л). RH_process_of := forall rho, is_zero rho -> forall eps, 0 < eps -> exists N, forall n, N <= n -> |Re(rho n) − 1/2| < eps (Definition, RH_Forms.v). Прежнее определение при предикате полосы — strip_processes_re_to_half, опровергнуто (strip_processes_re_to_half_false).",
   "lines": [
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "`RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`.",
   "theorem": "RH_process_of_implies_fixed_of",
   "file": "src/zeta/RH_Forms.v",
@@ -158356,14 +158633,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:92): Lemma RH_process_of_implies_fixed_of : RH_process_of -> RH_fixed_of. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "(до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "RH_zeros",
   "file": null,
@@ -158377,13 +158654,13 @@
   "checked": "2026-12-04",
   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — strip_processes_on_line.",
   "lines": [
-   240
+   239
   ]
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "`RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`.",
   "theorem": "RH_zeros_of_iff_process_of",
   "file": "src/zeta/RH_Forms.v",
@@ -158397,14 +158674,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:85): Lemma RH_zeros_of_iff_process_of : RH_zeros_of <-> RH_process_of. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`).",
   "theorem": "strip_forms_equivalent",
   "file": "src/zeta/RH_Statement.v",
@@ -158418,14 +158695,14 @@
   "checked": "2026-12-04",
   "note": "Эквивалентность трёх утверждений при предикате полосы (RH_Statement.v); каждое из трёх опровергнуто (RH_Forms.v). До 04.12.2026 — RH_all_equivalent (решение автора 38-а). Формулировка сверена с файлом (zeta/RH_Statement.v:128): Theorem strip_forms_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   240
+   239
   ],
   "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`).",
   "theorem": "strip_processes_on_line_false",
   "file": "src/zeta/RH_Forms.v",
@@ -158439,14 +158716,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:249): Theorem strip_processes_on_line_false : ~ strip_processes_on_line. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   240
+   239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implie",
   "theorem": "strip_processes_re_self_reflect",
   "file": "src/zeta/RH_Statement.v",
@@ -158460,7 +158737,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   240
+   239
   ],
   "auto": true,
   "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
@@ -158468,7 +158745,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 240,
+  "line": 239,
   "claim": "[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implie",
   "theorem": "strip_processes_re_to_half",
   "file": "src/zeta/RH_Statement.v",
@@ -158482,7 +158759,7 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   240
+   239
   ],
   "auto": true,
   "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
@@ -158490,7 +158767,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 241,
+  "line": 240,
   "claim": "`critical_line_minimizes_reflect_dist` (в точке $1/2$ расстояние до образа нулевое)",
   "theorem": "critical_line_minimizes_reflect_dist",
   "file": "src/zeta/ContractionZeros.v",
@@ -158504,15 +158781,15 @@
   "checked": "2026-12-04",
   "note": "Место 7.3. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). critical_line_minimizes_reflect_dist : forall s, tc_re s == 1#2 -> tc_im s == 0 -> euclidean_dist s (reflect s) == 0 — посылки задают точку 1/2; страница так и говорит. О минимальности утверждения нет (слово minimizes — только в имени). Расстояния до образа для обоих отображений — в LineReflection.v (reflect_line_dist_zero_iff, reflect_dist_zero_iff).",
   "lines": [
-   241
+   240
   ],
-  "file_sha": "1bfa63ed1152704b6642bd04657d03a8286e4737"
+  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 241,
-  "claim": "`src/zeta/ContractionZeros.v` (в шапке «AXIOMS: classic (inherited)»): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist` (в точке $1/2$ расстояние до образа нулевое). Импортирует `FixedPoint.v` — то самое сжатие Банаха, неприменимость которого здесь и доказывается. Об отражении $s\\mapsto 1-\\bar s$ — `src/zeta/LineReflection.v` (45 `Qed`, 0 аксиом по `Print Assumptions`): `reflect_line_fixed_iff` (неподвижные точки — в точности прямая), `reflect_line_isometry`, `reflect_line_not_contraction_euclidean`, `isometry_is_not_contraction` (для произвольного отображения), `reflect_line_dist_zero_iff` (расстояние до зеркального образа нулевое в точности на прямой), `reflect_dist_zero_iff` (расстояние до центрально-симметричного образа нулевое только в точке $1/2$), `on_line_iff_line_reflection_fixes`, `RH_four_forms_equivalent`.",
+  "line": 240,
+  "claim": "`src/zeta/ContractionZeros.v` (43 `Qed`; по `Print Assumptions` все 54 объявления без допущений): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist` (в точке $1/2$ расстояние до образа нулевое). Импортирует `FixedPoint.v` — то самое сжатие Банаха, неприменимость которого здесь и доказывается. Об отражении $s\\mapsto 1-\\bar s$ — `src/zeta/LineReflection.v` (45 `Qed`, 0 аксиом по `Print Assumptions`): `reflect_line_fixed_iff` (неподвижные точки — в точности прямая), `reflect_line_isometry`, `reflect_line_not_contraction_euclidean`, `isometry_is_not_contraction` (для произвольного отображения), `reflect_line_dist_zero_iff` (расстояние до зеркального образа нулевое в точности на прямой), `reflect_dist_zero_iff` (расстояние до центрально-симметричного образа нулевое только в точке $1/2$), `on_line_iff_line_reflection_fixes`, `RH_four_forms_equivalent`.",
   "theorem": null,
   "file": "src/zeta/ContractionZeros.v",
   "file_line": null,
@@ -158520,16 +158797,16 @@
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
-  "page_price": "classic (inherited), по шапке файла",
-  "verdict": "mismatch-price",
+  "page_price": "0 аксиом по Print Assumptions",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. Шапка процитирована верно, но по компилятору все 54 объявления ContractionZeros.v замкнуты. Лечится словами (и, по слову автора, правкой шапки). [05.12.2026, шаг 8: все 54 объявления ContractionZeros.v замкнуты (43 Qed). В подготовленной правке сноска 2 называет цену по компилятору; в сноске 3 снято слово «классически-ярусного». Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]",
-  "file_sha": "1bfa63ed1152704b6642bd04657d03a8286e4737"
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 2 называет цену по компилятору: 43 Qed, все 54 объявления ContractionZeros.v замкнуты; в сноске 3 снято слово «классически-ярусного».",
+  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 241,
+  "line": 240,
   "claim": "`reflect_line_not_contraction_euclidean`, `isometry_is_not_contraction` (для произвольного отображения), `reflect_line_dist_zero_iff` (расстояние до зеркального образа нулевое в точности на прямой), `reflect_dist_zero_iff` (расстояние до центрально-симметричного образа нулевое только в точке $1/2$), `on_line_iff_line_reflection_fixes`, `RH_four_forms_equivalent`.",
   "theorem": "reflect_dist_zero_iff",
   "file": "src/zeta/LineReflection.v",
@@ -158543,14 +158820,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/LineReflection.v:224): Theorem reflect_dist_zero_iff : forall s, euclidean_dist s (reflect s) == 0 <-> (tc_re s == (1#2) /\\ tc_im s == 0). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   241
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 241,
+  "line": 240,
   "claim": "`Print Assumptions`): `reflect_line_fixed_iff` (неподвижные точки — в точности прямая), `reflect_line_isometry`, `reflect_line_not_contraction_euclidean`, `isometry_is_not_contraction` (для произвольного отображения), `reflect_line_dist_zero_iff` (расстояние до зеркального образа нулевое в точности на прямой), `reflect_dist_zero_iff` (расстояние до центрально-симметричного образа нулевое только в точке $1/2$), `on_line_iff_line_reflection_fixes`, `RH_four_forms_equivalent`.",
   "theorem": "reflect_line_dist_zero_iff",
   "file": "src/zeta/LineReflection.v",
@@ -158564,15 +158841,15 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/LineReflection.v:215): Theorem reflect_line_dist_zero_iff : forall s, euclidean_dist s (reflect_line s) == 0 <-> tc_re s == (1#2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   241
+   240
   ],
   "file_sha": "6bda7af31efb53c9b4812c236b90acd39ddc2d15"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 241,
-  "claim": "classic (inherited)»): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist`",
+  "line": 240,
+  "claim": "54 объявления без допущений): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist`",
   "theorem": "reflect_not_contractive_isometric",
   "file": "src/zeta/ContractionZeros.v",
   "file_line": 170,
@@ -158585,14 +158862,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:170): Theorem reflect_not_contractive_isometric : forall d : CriticalMetric, (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (reflect s) (reflect t) == cm_dist d s t) -> ~ exists c, c < 1 /\\ forall s t, cm_dist d (reflect s) (reflect t) <= c * cm_dist d s t. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   241
+   240
   ],
-  "file_sha": "1bfa63ed1152704b6642bd04657d03a8286e4737"
+  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 242,
+  "line": 241,
   "claim": "капстоун `fixed_point_taxonomy`.",
   "theorem": "fixed_point_taxonomy",
   "file": "src/foundation/FixedPointTaxonomy.v",
@@ -158606,14 +158883,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:129): Theorem fixed_point_taxonomy : (forall a b, Qabs (half_map a - half_map b) == (1 # 2) * Qabs (a - b)) /\\ half_map 0 == 0 /\\ (forall a b, Qabs (reflect a - reflect b) == Qabs (a - b)) /\\ reflect (1 # 2) == 1 # 2 /\\ (forall x, reflect (reflect x) == x) /\\ (~ exists r, 0 <= r /\\ r < 1 /\\ forall a b, Qabs (reflect a - reflect b) <= r * Qabs (a - b)) /\\ (forall b : bool, negb b <> b). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   242
+   241
   ],
   "file_sha": "c877533460ca415e2784a297f0a2c972670ea83a"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 242,
+  "line": 241,
   "claim": "[^3]: Три режима неподвижной точки сведены в одну *0-аксиомную* таксономию: `foundation/FixedPointTaxonomy.v` (8 Qed, 0 аксиом, Stdlib-only) — *сжатие* $r<1$ (`half_lipschitz`: множитель $1/2$, единственная притягивающая точка); *изометрия* $r=1$ (`reflect_isometry` ${}+{}$ `reflect_not_contraction`: неподвижное множество есть, но *не* аттрактор — режим RH); и *отсутствие*",
   "theorem": "half_lipschitz",
   "file": "src/foundation/FixedPointTaxonomy.v",
@@ -158627,14 +158904,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:64): Lemma half_lipschitz : forall a b, Qabs (half_map a - half_map b) == (1 # 2) * Qabs (a - b). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   242
+   241
   ],
   "file_sha": "c877533460ca415e2784a297f0a2c972670ea83a"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 242,
+  "line": 241,
   "claim": "и *отсутствие* точки вовсе (`negb_no_fixpoint`); капстоун `fixed_point_taxonomy`.",
   "theorem": "negb_no_fixpoint",
   "file": "src/foundation/FixedPointTaxonomy.v",
@@ -158648,15 +158925,15 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:115): Lemma negb_no_fixpoint : forall b : bool, negb b <> b. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   242
+   241
   ],
   "file_sha": "c877533460ca415e2784a297f0a2c972670ea83a"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 242,
-  "claim": "`foundation/FixedPointTaxonomy.v` (8 Qed, 0 аксиом, Stdlib-only) — *сжатие* $r<1$ (`half_lipschitz`: множитель $1/2$, единственная притягивающая точка); *изометрия* $r=1$ (`reflect_isometry` ${}+{}$ `reflect_not_contraction`: неподвижное множество есть, но *не* аттрактор — режим RH); и *отсутствие* точки вовсе (`negb_no_fixpoint`); капстоун `fixed_point_taxonomy`. Здесь это абстрактный, самосодержащий аналог классически-ярусного `ContractionZeros.v` выше. Наблюдение/классификация, не новая теорема; машинно проверено.",
+  "line": 241,
+  "claim": "`foundation/FixedPointTaxonomy.v` (8 Qed, 0 аксиом, Stdlib-only) — *сжатие* $r<1$ (`half_lipschitz`: множитель $1/2$, единственная притягивающая точка); *изометрия* $r=1$ (`reflect_isometry` ${}+{}$ `reflect_not_contraction`: неподвижное множество есть, но *не* аттрактор — режим RH); и *отсутствие* точки вовсе (`negb_no_fixpoint`); капстоун `fixed_point_taxonomy`. Здесь это абстрактный, самосодержащий аналог `ContractionZeros.v` выше. Наблюдение/классификация, не новая теорема; машинно проверено.",
   "theorem": null,
   "file": "src/foundation/FixedPointTaxonomy.v",
   "file_line": null,
@@ -158673,7 +158950,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 242,
+  "line": 241,
   "claim": "*изометрия* $r=1$ (`reflect_isometry` ${}+{}$ `reflect_not_contraction`: неподвижное множество есть, но *не* аттрактор — режим RH); и *отсутствие* точки вовсе (`negb_no_fixpoint`); капстоун `fixed_point_taxonomy`.",
   "theorem": "reflect_not_contraction",
   "file": "src/foundation/FixedPointTaxonomy.v",
@@ -158687,15 +158964,15 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:100): Lemma reflect_not_contraction : ~ (exists r, 0 <= r /\\ r < 1 /\\ forall a b, Qabs (reflect a - reflect b) <= r * Qabs (a - b)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   242
+   241
   ],
   "file_sha": "c877533460ca415e2784a297f0a2c972670ea83a"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 243,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`, в шапке «1 axiom (classic)») и `RH_Phase2_Synthesis.v` (22 `Qed`, «1 axiom (classic)»): `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого ",
+  "line": 242,
+  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
   "theorem": null,
   "file": "src/zeta/RH_Phase1_Synthesis.v",
   "file_line": null,
@@ -158708,16 +158985,16 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   243
+   242
   ],
   "auto": true,
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 243,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`, в шапке «1 axiom (classic)») и `RH_Phase2_Synthesis.v` (22 `Qed`, «1 axiom (classic)»): `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого ",
+  "line": 242,
+  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
   "theorem": null,
   "file": "src/zeta/RH_Phase2_Synthesis.v",
   "file_line": null,
@@ -158730,16 +159007,16 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   243
+   242
   ],
   "auto": true,
-  "file_sha": "3b0a305e3bfbe010f3727d09a5415014405479dd"
+  "file_sha": "7cee39708a873f90ed8aee8aac56c2edf74ad785"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 243,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`, в шапке «1 axiom (classic)») и `RH_Phase2_Synthesis.v` (22 `Qed`, «1 axiom (classic)»): `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого ",
+  "line": 242,
+  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
   "theorem": null,
   "file": "src/zeta/RH_ModelStatementsRefuted.v",
   "file_line": null,
@@ -158752,8 +159029,8 @@
   "checked": "2026-12-04",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   243,
-   244
+   242,
+   243
   ],
   "auto": true,
   "file_sha": "93f4eb18eec97e90ab542fbe16d97cab463759d2"
@@ -158761,8 +159038,8 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 243,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`, в шапке «1 axiom (classic)») и `RH_Phase2_Synthesis.v` (22 `Qed`, «1 axiom (classic)»): `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого ",
+  "line": 242,
+  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
   "theorem": "rh_gap",
   "file": "src/zeta/RH_Phase1_Synthesis.v",
   "file_line": 127,
@@ -158775,16 +159052,16 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   243
+   242
   ],
   "auto": true,
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 243,
-  "claim": "до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
+  "line": 242,
+  "claim": "до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
   "theorem": "rh_requires_gap_to_zero",
   "file": null,
   "file_line": null,
@@ -158797,14 +159074,14 @@
   "checked": "2026-12-04",
   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — model_gap_to_zero.",
   "lines": [
-   243
+   242
   ]
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 243,
-  "claim": "`left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
+  "line": 242,
+  "claim": "`left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
   "theorem": "right_wall",
   "file": "src/zeta/RH_Phase1_Synthesis.v",
   "file_line": 67,
@@ -158818,15 +159095,15 @@
   "note": "Место 7.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 71). Сноска 4 называет три утверждения как утверждения о модельной ширине c/(1 + |t|): right_wall : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < |t| -> dvp_width t c < eps.",
   "lines": [
    119,
-   243
+   242
   ],
-  "file_sha": "f39cdf60f6e183ecdd2b084809710b84bda0199d"
+  "file_sha": "a1201853b6fd9f93ac864b565af607e9399c6a10"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 243,
-  "claim": "Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
+  "line": 242,
+  "claim": "по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
   "theorem": "zeta_phase2_complete",
   "file": "src/zeta/RH_Phase2_Synthesis.v",
   "file_line": 296,
@@ -158834,41 +159111,20 @@
   "kind": "Theorem",
   "statement": "Theorem zeta_phase2_complete : (strip_sigma_is_half <-> strip_sigma_is_half) /\\ rh_face2_pnt_error /\\ rh_face3_prime_uniformity /\\ (forall t c, 0 < c -> dvp_boundary t c < 1) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (forall k N, 0 <= prime_power_sum k N) /\\ (forall k M N, (2 <= k)%nat -> 0 <= log_zeta_approx k M N) /\\ the_wall /\\ ~ wall_breaker /\\ (forall k N, exists (num : Z) (den : BinNums.positive), zeta_partial k N = num # den) /\\ (forall k N, zeta_partial k N <= zeta_partial k (S N)).",
   "assumptions": "Closed under the global context",
-  "page_price": "наследует classic; шапка «1 axiom (classic)»",
-  "verdict": "mismatch-price",
+  "page_price": "0 аксиом по Print Assumptions",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. zeta_phase2_complete замкнута, как и все 26 объявлений RH_Phase2_Synthesis.v; в RH_Phase1_Synthesis.v на classic одно утверждение — rh_phase1_complete. Счёт Qed (13 и 22) верен. Сверх цены: первая часть zeta_phase2_complete есть strip_sigma_is_half <-> strip_sigma_is_half, вторая — rh_face2_pnt_error := forall eps, 0 < eps -> critical_line == 1#2 /\\ 0 < eps (заключение от содержания не зависит); strip_sigma_is_half (ExplicitFormula.v; до 04.12.2026 — rh_holds) опровергнуто ядром (strip_sigma_is_half_false, RH_ModelStatementsRefuted.v). [05.12.2026, шаг 3, решение автора 47-а: rh_phase1_complete по компилятору замкнута, как и все 15 объявлений RH_Phase1_Synthesis.v. К шагу о месте 7.7.] [05.12.2026, шаг 8: все объявления RH_Phase1_Synthesis.v (15) и RH_Phase2_Synthesis.v (26) замкнуты, zeta_process_cauchy тоже. В подготовленной правке сноска 4 называет цену по компилятору. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]",
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 4 называет цену по компилятору: все объявления RH_Phase1_Synthesis.v (15) и RH_Phase2_Synthesis.v (26) замкнуты; zeta_process_cauchy тоже.",
   "lines": [
-   171
+   170
   ],
-  "file_sha": "3b0a305e3bfbe010f3727d09a5415014405479dd"
+  "file_sha": "7cee39708a873f90ed8aee8aac56c2edf74ad785"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 243,
-  "claim": "Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
-  "theorem": "zeta_process_cauchy",
-  "file": "src/zeta/ZetaProcess.v",
-  "file_line": 491,
-  "file_num": 1828,
-  "kind": "Theorem",
-  "statement": "Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k).",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:491): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context).",
-  "lines": [
-   243
-  ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
- },
- {
-  "batch": "audit-part-13",
-  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
-  "claim": "`conditional_rh_proved`: если все точки списка на прямой, то модельный коэффициент Ли неотрицателен — каждое слагаемое при $\\beta=\\tfrac12$ равно нулю; `proved_weil_li_equiv`: раскрытие определения `psd_diagonal`, которое и есть неотрицательность модельных коэффициентов при всех $n\\ge 1$ (формы Вейля в формализации нет); `proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии). Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
+  "claim": "`conditional_rh_proved`: если все точки списка на прямой, то модельный коэффициент Ли неотрицателен — каждое слагаемое при $\\beta=\\tfrac12$ равно нулю; `proved_weil_li_equiv`: раскрытие определения `psd_diagonal`, которое и есть неотрицательность модельных коэффициентов при всех $n\\ge 1$ (формы Вейля в формализации нет); `proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии). Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
   "theorem": "conditional_rh_proved",
   "file": "src/zeta/RH_FinalAssessment.v",
   "file_line": 128,
@@ -158881,14 +159137,15 @@
   "checked": "2026-12-04",
   "note": "Место 7.5. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 72). Сноска 5 говорит, что при β = 1/2 каждое слагаемое равно нулю, и называет файл с обратным направлением (LiSymmetricPair.v).",
   "lines": [
-   244
+   170,
+   243
   ],
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`)",
   "theorem": "li_modulus_sq_eq_1_iff",
   "file": "src/zeta/LiSymmetricPair.v",
@@ -158902,14 +159159,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:142): Theorem li_modulus_sq_eq_1_iff : forall beta gamma, 0 < li_den beta gamma -> (li_modulus_sq beta gamma == 1 <-> beta == 1 # 2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
   "file_sha": "a96f975fcabc0b4b069241022c588c909d20ea7e"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`);",
   "theorem": "li_modulus_sq_reflect",
   "file": "src/zeta/LiSymmetricPair.v",
@@ -158923,14 +159180,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:107): Theorem li_modulus_sq_reflect : forall beta gamma, 0 < beta -> beta < 1 -> li_modulus_sq (1 - beta) gamma * li_modulus_sq beta gamma == 1. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
   "file_sha": "a96f975fcabc0b4b069241022c588c909d20ea7e"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`).",
   "theorem": "li_pair_contribution_nonpos",
   "file": "src/zeta/LiSymmetricPair.v",
@@ -158944,14 +159201,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:314): Theorem li_pair_contribution_nonpos : forall n beta gamma, 0 < beta -> beta < 1 -> li_contribution_bound n beta gamma + li_contribution_bound n (1 - beta) gamma <= 0. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
   "file_sha": "a96f975fcabc0b4b069241022c588c909d20ea7e"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`).",
   "theorem": "li_pair_contribution_zero_iff",
   "file": "src/zeta/LiSymmetricPair.v",
@@ -158965,15 +159222,15 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:324): Theorem li_pair_contribution_zero_iff : forall n beta gamma, 0 < beta -> beta < 1 -> (li_contribution_bound (S n) beta gamma + li_contribution_bound (S n) (1 - beta) gamma == 0 <-> beta == 1 # 2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
   "file_sha": "a96f975fcabc0b4b069241022c588c909d20ea7e"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
-  "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
+  "line": 243,
+  "claim": "по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
   "theorem": null,
   "file": "src/zeta/RH_FinalAssessment.v",
   "file_line": null,
@@ -158981,17 +159238,17 @@
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
-  "page_price": "три сводки наследуют classic",
-  "verdict": "mismatch-price",
+  "page_price": "0 аксиом по Print Assumptions",
+  "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. По компилятору после решения автора 47-а (05.12.2026) все 25 объявлений RH_FinalAssessment.v замкнуты: proved_zeta_converges, rh_grand_summary, tos_rh_verified сняли цену вместе с zeta_process_cauchy. Слова страницы «три сводки наследуют classic» устарели (до 05.12.2026 цена была названа точно). Лечится словами — к шагу о месте 7.7. [05.12.2026, шаг 8: все 25 объявлений RH_FinalAssessment.v замкнуты, включая proved_zeta_converges, rh_grand_summary, tos_rh_verified. В подготовленной правке сноска 5 называет цену по компилятору. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]",
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 5 называет цену по компилятору: все 25 объявлений RH_FinalAssessment.v замкнуты, включая proved_zeta_converges, rh_grand_summary, tos_rh_verified.",
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
-  "claim": "`src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
+  "line": 243,
+  "claim": "`src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
   "theorem": null,
   "file": "src/zeta/LiSymmetricPair.v",
   "file_line": null,
@@ -159008,7 +159265,7 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "`proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии).",
   "theorem": "proved_unbiased",
   "file": "src/zeta/RH_FinalAssessment.v",
@@ -159022,15 +159279,15 @@
   "checked": "2026-12-04",
   "note": "Арифметическое тождество (σ + (1 − σ))/2 = 1/2; «миграция» — чтение. Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:83): Theorem proved_unbiased : forall sigma : Q, (sigma + reflect_sigma sigma) / 2 == critical_line. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
-  "claim": "`proved_weil_li_equiv`: раскрытие определения `psd_diagonal`, которое и есть неотрицательность модельных коэффициентов при всех $n\\ge 1$ (формы Вейля в формализации нет); `proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии). Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
+  "line": 243,
+  "claim": "`proved_weil_li_equiv`: раскрытие определения `psd_diagonal`, которое и есть неотрицательность модельных коэффициентов при всех $n\\ge 1$ (формы Вейля в формализации нет); `proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии). Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
   "theorem": "proved_weil_li_equiv",
   "file": "src/zeta/RH_FinalAssessment.v",
   "file_line": 75,
@@ -159043,15 +159300,15 @@
   "checked": "2026-12-04",
   "note": "Место 7.5. Исправлено 05.12.2026 формализацией и словами (слово автора «Все А - делай», вопрос 72). Сноска 5 называет теорему раскрытием определения psd_diagonal zeros := forall n, 1 <= n -> 0 <= li_process n zeros и говорит, что формы Вейля в формализации нет; содержательное утверждение о psd_diagonal — psd_diagonal_sym_iff : forall l, Forall in_strip_pt l -> (psd_diagonal (sym_pairs l) <-> Forall on_line_pt l) — названо там же.",
   "lines": [
-   244
+   243
   ],
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
-  "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
+  "line": 243,
+  "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты.",
   "theorem": "proved_zeta_converges",
   "file": "src/zeta/RH_FinalAssessment.v",
   "file_line": 99,
@@ -159064,14 +159321,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:99): Theorem proved_zeta_converges : forall k, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "[^5]: `src/zeta/RH_FinalAssessment.v` (16 `Qed`): рациональные ядра 0 аксиом (`conditional_rh_proved`: если все точки списка на прямой, то модельный коэффициент Ли неотрицателен — каждое слагаемое при $\\beta=\\tfrac12$ равно нулю; `proved_weil_li_equiv`: раскры",
   "theorem": "psd_diagonal",
   "file": "src/zeta/WeilPositivity.v",
@@ -159085,16 +159342,16 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   244,
-   244
+   243,
+   243
   ],
   "auto": true,
-  "file_sha": "c59963fcc1accee5cf0f3e289a7d35878a8918b3"
+  "file_sha": "12ad9cefed4207ea48e007ff505fa0cbf06a8a0f"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`).",
   "theorem": "psd_diagonal_sym_iff",
   "file": "src/zeta/LiSymmetricPair.v",
@@ -159108,15 +159365,15 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:485): Theorem psd_diagonal_sym_iff : forall l, Forall in_strip_pt l -> (psd_diagonal (sym_pairs l) <-> Forall on_line_pt l). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
   "file_sha": "a96f975fcabc0b4b069241022c588c909d20ea7e"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
-  "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
+  "line": 243,
+  "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты.",
   "theorem": "rh_grand_summary",
   "file": "src/zeta/RH_FinalAssessment.v",
   "file_line": 281,
@@ -159129,14 +159386,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:281): Theorem rh_grand_summary : (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall K, 0 < zeta_partial 2 K) /\\ (forall x, 0 <= mertens_f x) /\\ (forall n zeros, exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den) /\\ (forall n zeros, Forall (fun bg => fst bg == (1#2)) zeros -> 0 <= li_process n zeros) /\\ (forall zeros, psd_diagonal zeros <-> (forall n, (1 <= n)%nat -> 0 <= li_process n  По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
   "theorem": "strip_rational_is_half",
   "file": "src/zeta/RH_FinalAssessment.v",
@@ -159150,14 +159407,14 @@
   "checked": "2026-12-04",
   "note": "Место 7.6. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-Н). strip_rational_is_half := forall sigma, 0 < sigma -> sigma < 1 -> sigma == 1#2; опровергнуто без допущений: strip_rational_is_half_false (RH_ModelStatementsRefuted.v).",
   "lines": [
-   244
+   243
   ],
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
   "theorem": "strip_rational_is_half_false",
   "file": "src/zeta/RH_ModelStatementsRefuted.v",
@@ -159171,14 +159428,14 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_ModelStatementsRefuted.v:57): Theorem strip_rational_is_half_false : ~ strip_rational_is_half. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
   "file_sha": "93f4eb18eec97e90ab542fbe16d97cab463759d2"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
+  "line": 243,
   "claim": "(до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
   "theorem": "the_honest_gap",
   "file": null,
@@ -159192,14 +159449,14 @@
   "checked": "2026-12-04",
   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — strip_rational_is_half.",
   "lines": [
-   244
+   243
   ]
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
-  "line": 244,
-  "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
+  "line": 243,
+  "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты.",
   "theorem": "tos_rh_verified",
   "file": "src/zeta/RH_FinalAssessment.v",
   "file_line": 265,
@@ -159212,8 +159469,8 @@
   "checked": "2026-12-04",
   "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:265): Theorem tos_rh_verified : tos_rh_elements /\\ tos_rh_roles /\\ tos_rh_rules. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   244
+   243
   ],
-  "file_sha": "ea2d84610f50f310179a8dfeb3e06324202d0611"
+  "file_sha": "d5ef7afa97cecea7a6b2e608826c1133a2419ee5"
  }
 ]

@@ -3,7 +3,7 @@
     Roles:    argument principle → counting, reflection → average Re = 1/2
     Rules:    N(T) ~ T·log(T)/(2π), density bounds, RH ⟺ zero variance = 0
     Status:   complete
-    STATUS: 35 Qed, 0 Admitted, 0 axioms
+    STATUS: 33 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -17,7 +17,7 @@
 (*  Process version: N_K(T) = #{zeros of ζ_K with Im ≤ T}                   *)
 (*  As K → ∞: N_K(T) → N(T)                                                *)
 (*                                                                            *)
-(*  STATUS: 35 Qed, 0 Admitted                                                *)
+(*  STATUS: 33 Qed, 0 Admitted                                                *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

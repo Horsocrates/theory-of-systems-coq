@@ -13,8 +13,8 @@
 (*  E/R/R: Elements = TComplex points, Roles = zero/nonzero,               *)
 (*         Rules = metric contraction (constitution)                        *)
 (*                                                                          *)
-(*  STATUS: target ~35 Qed, 0 Admitted                                     *)
-(*  AXIOMS: classic (inherited)                                             *)
+(*  STATUS: 43 Qed, 0 Admitted                                             *)
+(*  AXIOMS: none (Print Assumptions, 2026-12-05: all 54 closed)             *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 

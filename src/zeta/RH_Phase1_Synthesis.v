@@ -1,9 +1,9 @@
 (** * RH_Phase1_Synthesis.v — What We Have Toward RH as ToS System
     Elements: zero-free region, squeeze, P4 constructive RH
     Roles:    Mertens -> repulsion from Re=1, symmetry -> repulsion from Re=0
-    Rules:    squeeze + concentration → zeros at Re=1/2 (process)
+    Rules:    model walls: width c/(1+|t|) < eps for large |t|; the gap to 1/2 tends to 1/2, not to 0 (zeros of zeta: horizon)
     Status:   complete
-    STATUS: 13 Qed, 0 Admitted, 1 axiom (classic)
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -23,8 +23,8 @@
 (*    8. Zero-free Re=1 + symmetry → zeros pushed to Re=1/2                *)
 (*    9. Resolution-based: at each N, zeros are COMPUTABLE                  *)
 (*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                               *)
-(*  AXIOMS: classic                                                           *)
+(*  STATUS: 13 Qed, 0 Admitted                                                *)
+(*  AXIOMS: none (Print Assumptions, 2026-12-05: all 15 closed)               *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith.QArith.

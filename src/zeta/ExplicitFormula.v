@@ -1,9 +1,9 @@
 (** * ExplicitFormula.v — Connecting Zeros to Primes as ToS System
     Elements: zero contribution x^β, PNT error, explicit formula
     Roles:    each zero → prime deviation, β=1/2 → optimal √x error
-    Rules:    RH ⟺ best PNT error, process convergence
+    Rules:    proxy comparison |x| <= |x|^2 for |x| >= 1; "RH <=> best PNT error" is the classical reading, not formalized here
     Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 28 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -19,8 +19,8 @@
 (*  Process version: at level K, ζ_K has finitely many zeros →              *)
 (*    truncated explicit formula is computable.                               *)
 (*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                               *)
-(*  AXIOMS: classic (inherited from ZetaProcess)                              *)
+(*  STATUS: 28 Qed, 0 Admitted                                                *)
+(*  AXIOMS: none (Print Assumptions, 2026-12-05: all 36 closed)               *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith.QArith.

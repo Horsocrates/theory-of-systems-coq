@@ -8,14 +8,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 ## #1800 - `src/zeta/ApproximateZeros.v` - score 3 (new-framing)
 
-**Approximate zeros over Q: RH as a three-way equivalence**
+**Approximate zeros over Q: three equivalent forms of a statement about strip processes**
 
 - **Topic.** is_approx_zero of partial zeta, an approx-zero tree (decidable, monotone, thin), margins decreasing, and strip_three_forms_equiv (zeros <-> process <-> fixed-point).
 - **Role.** Zeta/RH (epsilon framing). Self-contained. Book Part XIII.
 - **Counts.** Qed 34 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ частичные суммы дзеты; приближённые нули. _Roles:_ RH как тройная эквивалентность (нули/процесс/неподвижная точка). _Rules:_ approx_zero_tree decidable/monotone; strip_three_forms_equiv. _P4:_ RH переформулирована как РАЗРЕШИМОЕ дерево приближённых нулей + тройная эквивалентность (вена C/E); margins убывают как процесс.
-- **Classical counterpart.** Approximate zeros of partial zeta sums and an epsilon-RH are an analytic-number-theory device; NEW is only the P4 framing: RH recast as a THREE-WAY equivalence (zeros / process / fixed-point), strip_three_forms_equiv, axiom-free.
+- **E/R/R.** _Elements:_ частичные суммы дзеты; приближённые нули. _Roles:_ Три эквивалентные формы утверждения о процессах полосы (нули/процесс/неподвижная точка). _Rules:_ approx_zero_tree decidable/monotone; strip_three_forms_equiv. _P4:_ Разрешимое дерево приближённых нулей частичных сумм + три эквивалентные формы утверждения о процессах полосы; margins убывают как процесс.
+- **Classical counterpart.** Approximate zeros of partial zeta sums and an epsilon-RH are an analytic-number-theory device; NEW is only the P4 framing: a decidable tree of approximate zeros and three equivalent forms (zeros / process / fixed-point) of a statement about strip processes, strip_three_forms_equiv, axiom-free.
 - **Tags.** zeta, RH, three-equivalence, fixed-point, new-framing
 
 **Lemmas (1):**
@@ -28,8 +28,8 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 - **`strip_three_forms_equiv`** - RH переформулирована как ТРОЙНАЯ эквивалентность: нули-на-линии ⟺ процесс ⟺ неподвижная точка отражения. Не доказательство RH, а её переобрамление как разрешимого/процессного вопроса (вена C/E). Margins убывают как процесс. _(RH, three-equivalence, fixed-point, P4)_
 
-**Uniqueness - score 3 (new-framing).** RH как тройная эквивалентность (нули/процесс/неподвижная точка) + разрешимое дерево приближённых нулей, аксиомо-свободно.
-> _Caveat:_ НЕ доказательство RH; переобрамление как процессный/неподвижно-точечный вопрос. RH остаётся open. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — RH_three_equiv → strip_three_forms_equiv. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.] [05.12.2026, Часть XIII, шаг 3, решение автора 52-а: доказательство zeta_1_unbounded заменено — стадия выписана (harmonic_index B, harmonic_unbounded_explicit из ZetaExplicitModulus.v), закон исключённого третьего не используется. По Print Assumptions все 41 объявление файла без допущений (прежде zeta_1_unbounded и zeta_1_no_approx_zero стояли на classic). Имя и формулировка прежние.]
+**Uniqueness - score 3 (new-framing).** Разрешимое дерево приближённых нулей + три эквивалентные формы утверждения о процессах полосы, без аксиом.
+> _Caveat:_ НЕ доказательство RH; переобрамление как процессный/неподвижно-точечный вопрос. RH остаётся open. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — RH_three_equiv → strip_three_forms_equiv. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.] [05.12.2026, Часть XIII, шаг 3, решение автора 52-а: доказательство zeta_1_unbounded заменено — стадия выписана (harmonic_index B, harmonic_unbounded_explicit из ZetaExplicitModulus.v), закон исключённого третьего не используется. По Print Assumptions все 41 объявление файла без допущений (прежде zeta_1_unbounded и zeta_1_no_approx_zero стояли на classic). Имя и формулировка прежние.] [05.12.2026, Часть XIII, шаг 8, решение автора 78-а: заголовок, роли, P4, заявка и классический аналог названы по смыслу — три эквивалентные формы утверждения о процессах полосы, а не «RH как тройная эквивалентность». Оценка прежняя.]
 
 ---
 

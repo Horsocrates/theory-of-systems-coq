@@ -14,7 +14,7 @@
 (*    - strip_on_line_iff_reflect_equiv: strip statement iff re close to re of reflection *)
 (*    - Zero quadruple structure: rho, conj, reflect, reflect-conj         *)
 (*                                                                          *)
-(*  AXIOMS: classic only (June 2026: the mathematical axiom ELIMINATED —    *)
+(*  AXIOMS: none, all 17 closed (June 2026: the axiom ELIMINATED —          *)
 (*    functional_equation_structure is a 2-line Lemma; the analytic FE      *)
 (*    about actual zeta vanishing remains unformalized, in prose)           *)
 (*                                                                          *)

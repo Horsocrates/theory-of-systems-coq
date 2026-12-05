@@ -3,7 +3,7 @@
     Roles:    Euler product → log decomposition, primes → individual terms
     Rules:    log(1/(1-x)) = Σ x^m/m, positivity, monotonicity
     Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    STATUS: 30 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -16,7 +16,7 @@
 (*  Over Q: we work with finite partial products and sums.                   *)
 (*  log(1/(1-x)) ≈ x + x²/2 + x³/3 + ... for |x| < 1                    *)
 (*                                                                            *)
-(*  STATUS: ~35 Qed, 0 Admitted                                               *)
+(*  STATUS: 30 Qed, 0 Admitted                                                *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

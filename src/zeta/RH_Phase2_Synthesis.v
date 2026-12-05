@@ -1,9 +1,9 @@
 (** * RH_Phase2_Synthesis.v — Phase 2 Synthesis: Prime-Zero Duality as ToS System
     Elements: three faces of RH, unconditional results, gap analysis
     Roles:    Phase 1 squeeze + Phase 2 prime connection → RH picture
-    Rules:    zeros encode prime deviations, RH = optimal uniformity
+    Rules:    the model wall is incompatible with a breaker (wall_vs_breaker); "RH = optimal uniformity" is the classical reading
     Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 1 axiom (classic)
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

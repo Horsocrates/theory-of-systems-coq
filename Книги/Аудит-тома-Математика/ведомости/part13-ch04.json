@@ -80,10 +80,10 @@
    "line": 185,
    "theorem": null,
    "file": "src/zeta/FunctionalEquation.v",
-   "claim": "(в шапке прямо: «AXIOMS: classic only",
-   "page_price": "«AXIOMS: classic only» (по шапке файла)",
-   "verdict": "mismatch-price",
-   "note": "Место 4.2. Шапка файла процитирована верно, но по компилятору все 17 объявлений FunctionalEquation.v замкнуты: закон исключённого третьего в файле не используется. Лечится словами (и, по слову автора, правкой шапки файла). [05.12.2026, шаг 8: по общей таблице Print Assumptions все 17 объявлений src/zeta/FunctionalEquation.v замкнуты (14 Qed). В подготовленной правке сноска 1 называет цену по компилятору вместо цитаты шапки; сама шапка файла — развилка 6 (список замен: правки-часть-XIII/шаг-08-шапки-файлов.md). Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "`src/zeta/FunctionalEquation.v` (14 `Qed`; по `Print Assumptions` все 17 объявлений без допущений; с июня 2026 года `functional_equation_structure` — лемма в две строки, а аналитическое уравнение об обращении дзеты в нуль остаётся неформализованным). Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
+   "page_price": "0 аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "Место 4.2. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 75). Сноска 1 называет цену по компилятору вместо цитаты шапки: 14 Qed, все 17 объявлений FunctionalEquation.v без допущений. Шапка файла исправлена тем же днём (решение 76-а)."
   },
   {
    "line": 185,
@@ -197,10 +197,37 @@
    "line": 188,
    "theorem": "zero_structure",
    "file": "src/zeta/ZeroStructure.v",
-   "claim": "и `src/zeta/ZeroStructure.v` (`conj_zero`, `zero_structure`). Внимание к статусу: `ZeroStructure.v` наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`); сторона, зависящая от самого уравнения, — классическое чтение.",
-   "page_price": "classic и L4_witness (названо верно)",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.4. zero_structure (ZeroStructure.v:146) — не о четвёрке: это дихотомия «замкнутое собрание zero_collection encode перечислимо либо содержит совершенное подмножество» (на classic и L4_witness; цена на странице названа верно). conj_zero определён в ZetaZeros.v:209, а не в ZeroStructure.v. Четвёрку формализуют zero_quadruple, quadruple_all_nontrivial, strip_on_line_quadruple_collapses, reflect_conj_commute в FunctionalEquation.v (без допущений). Лечится словами. [05.12.2026, шаг 8: четвёрка формализована в FunctionalEquation.v — zero_quadruple (rho, conj_zero rho, reflect_zero rho, conj_zero (reflect_zero rho)), quadruple_all_nontrivial (все четыре в предикате полосы), reflect_conj_commute, strip_on_line_quadruple_collapses; все четыре замкнуты. conj_zero определён в ZetaZeros.v:212. zero_structure — дихотомия собрания процессов полосы (перечислимо либо содержит совершенное подмножество), цена classic + L4_witness. В подготовленной правке сноска 4 называет каждое утверждение как оно есть. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "Теорема `zero_structure` (`src/zeta/ZeroStructure.v`) говорит о собрании процессов полосы в целом: замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; она наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`). Сторона, зависящая от самого уравнения, — классическое чтение.",
+   "page_price": "classic и L4_witness",
+   "verdict": "ok",
+   "note": "Место 4.4. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 75). Сноска 4 называет четвёрку по утверждениям FunctionalEquation.v — zero_quadruple (rho, conj_zero rho, reflect_zero rho, conj_zero (reflect_zero rho)), quadruple_all_nontrivial, reflect_conj_commute, strip_on_line_quadruple_collapses (все четыре замкнуты) — и говорит, что zero_structure есть дихотомия собрания процессов полосы: is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode); цена classic + L4_witness по компилятору. conj_zero назван по файлу ZetaZeros.v."
+  },
+  {
+   "line": 188,
+   "theorem": "quadruple_all_nontrivial",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "`quadruple_all_nontrivial` — все четыре удовлетворяют предикату полосы `in_strip_cauchy`; `reflect_conj_commute` — отражение и сопряжение перестановочны; `strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:253): Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\\ in_strip_cauchy z2 /\\ in_strip_cauchy z3 /\\ in_strip_cauchy z4. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 188,
+   "theorem": "reflect_conj_commute",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "`reflect_conj_commute` — отражение и сопряжение перестановочны; `strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат на прямой» на прямой лежат все четыре (посылка говорит о процессах полосы, она опровержима",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:283): Lemma reflect_conj_commute : forall rho : CauchyComplex, forall n, tc_eq (reflect_zero (conj_zero rho) n) (conj_zero (reflect_zero rho) n). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 188,
+   "theorem": "strip_on_line_quadruple_collapses",
+   "file": "src/zeta/FunctionalEquation.v",
+   "claim": "`strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат на прямой» на прямой лежат все четыре (посылка говорит о процессах полосы, она опровержима и Гипотезой Римана не является — Глава 13.7).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:270): Lemma strip_on_line_quadruple_collapses : strip_processes_on_line -> forall rho, in_strip_cauchy rho -> on_critical_line rho /\\ on_critical_line (conj_zero rho) /\\ on_critical_line (reflect_zero rho) /\\ on_critical_line (conj_zero (reflect_zero rho)). По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

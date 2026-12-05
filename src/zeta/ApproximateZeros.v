@@ -13,7 +13,7 @@
 (*  E/R/R: Elements = ε-zero paths, Roles = discrete/continuum,              *)
 (*         Rules = PCH classification (constitution)                         *)
 (*                                                                           *)
-(*  STATUS: target ~30 Qed, 0 Admitted                                       *)
+(*  STATUS: 34 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none by Print Assumptions (since 2026-12-05)                     *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)

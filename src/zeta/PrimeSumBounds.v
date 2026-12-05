@@ -3,7 +3,7 @@
     Roles:    primes → distribution, log → density measurement
     Rules:    Σ1/p diverges (Euler), θ(x)∼x (PNT), deviation bounds
     Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 27 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -15,7 +15,7 @@
 (*  Part 3: chebyshev_theta N = Σ_{p≤N} log_approx(p), PNT deviation       *)
 (*  Part 4: Prime-zero connection: RH error bound, duality statement         *)
 (*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                               *)
+(*  STATUS: 27 Qed, 0 Admitted                                                *)
 (*  AXIOMS: none (beyond inherited from dependencies)                         *)
 (* ========================================================================= *)
 

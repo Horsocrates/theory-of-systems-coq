@@ -3,7 +3,7 @@
     Roles:    finite sum over zeros of ζ_K, computable at each level
     Rules:    on-line zeros → λ ≥ 0, P4 process version of Li criterion
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -20,7 +20,7 @@
 (*  The process: {λ_n^{(K)}}_{K=1,2,...} for each fixed n                   *)
 (*  RH (under P4): this process is ≥ 0 at every stage                       *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

@@ -3,7 +3,7 @@
     Roles:    σ -> convergence control, N -> truncation level
     Rules:    |ζ_N(s)| ≤ ζ_N(σ), pole at s=1, convergence for σ>1
     Status:   complete
-    STATUS: ~45 Qed, 0 Admitted, 0 axioms
+    STATUS: 29 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -16,7 +16,7 @@
 (*  Key: |n^{-s}| = n^{-σ} (modulus depends only on real part)              *)
 (*  This gives: |ζ_N(s)| ≤ ζ_N(σ) for σ = Re(s)                           *)
 (*                                                                            *)
-(*  STATUS: ~45 Qed, 0 Admitted                                               *)
+(*  STATUS: 29 Qed, 0 Admitted                                                *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

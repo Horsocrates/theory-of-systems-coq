@@ -68,10 +68,10 @@
   {
    "line": 229,
    "theorem": null,
-   "claim": "(12 файлов, 234 `Qed`, 0 `Admitted`, 0 аксиом",
+   "claim": "(14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`), `PrimeCounting.v` (9 `Qed`) и `PrimesAsAlgorithm.v` (39 `Qed`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8)."
+   "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8). [05.12.2026, закрытие Части XIII, решение автора 56-а: счёт каталога на странице приведён к действительному — 14 файлов, 287 Qed.]"
   },
   {
    "line": 229,

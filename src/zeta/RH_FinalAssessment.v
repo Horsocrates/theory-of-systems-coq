@@ -3,7 +3,7 @@
     Roles:    three problems under one framework, P4 process perspective
     Rules:    computable checks at each K, honest about limitations
     Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -24,7 +24,7 @@
 (*                                                                            *)
 (*  The honest gap: P4 computable checks ≠ completed infinity              *)
 (*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*  STATUS: 16 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

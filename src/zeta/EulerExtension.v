@@ -13,7 +13,7 @@
 (*  E/R/R: Elements = partial products, Roles = convergent/divergent,        *)
 (*         Rules = growth-rate bound (constitution)                          *)
 (*                                                                           *)
-(*  STATUS: target ~30 Qed, 0 Admitted                                       *)
+(*  STATUS: 46 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none (all declarations closed by Print Assumptions, 2026-12-05)  *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)

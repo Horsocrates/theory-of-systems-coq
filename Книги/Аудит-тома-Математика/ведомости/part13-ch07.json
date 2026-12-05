@@ -16,10 +16,10 @@
   {
    "line": 26,
    "theorem": null,
-   "claim": "в духе «$ℝ={}$процесс» Части III). Три формы гипотезы записаны для",
+   "claim": "в духе «$ℝ={}$процесс» Части IV). Три формы гипотезы записаны для",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 7.9. Неверная ссылка: вещественное число как процесс — Часть IV «Процессные вещественные числа» (глава 13.2 ссылается на Часть IV); Часть III — «От натуральных к рациональным». То же на стр. 76 («Cauchy-пополнение (Часть III)»). Лечится словами. [05.12.2026, шаг 8: «ℝ = процесс» и пополнение Коши — Часть IV «Процессные действительные числа» (Часть III — «От натуральных к рациональным»). В подготовленной правке обе отсылки (стр. 26 и 93) ведут к Части IV. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 7.9. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 74). Обе отсылки (начало страницы и абзац «Примитив неподвижной точки через весь том») ведут к Части IV «Процессные действительные числа»."
   },
   {
    "line": 30,
@@ -275,46 +275,92 @@
   },
   {
    "line": 170,
-   "theorem": null,
-   "claim": "(слой `src/numbertheory/`, 9 файлов, 138 `Qed`, собран и проверен локально — при публикации подлежит синхронизации с основной веткой)",
-   "page_price": "",
-   "verdict": "wrong-number",
-   "note": "Место 7.7. На 04.12.2026: 11 файлов, 195 Qed; слой находится в origin/main (место 1.7). [05.12.2026, шаг 8: действительный счёт слоя src/numbertheory — 14 файлов, 287 Qed, 328 объявлений, все замкнуты. В подготовленной правке счёт исправлен, слова о местной сборке сняты. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
-  },
-  {
-   "line": 171,
    "theorem": "squeeze",
    "file": "src/zeta/RH_Phase1_Synthesis.v",
-   "claim": "тиски и предел метода — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`), шапки «1 axiom (classic)»); условная RH (`conditional_rh`).",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 7.4. squeeze — конъюнкция left_wall и right_wall: оба утверждения о модельной ширине c/(1 + |t|); нулей дзеты они не сжимают. Замкнута (в строке яруса отнесена к classic — место 7.7). [05.12.2026, шаг 7: слова «тиски» в строке яруса «С classic» правятся вместе со всей строкой — место 7.7, шаг 8; вердикт прежний.] [05.12.2026, шаг 8: в подготовленной правке squeeze и wall_vs_breaker перенесены в ярус «0 аксиом» как модель стен (оба замкнуты по компилятору). Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "модель стен — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 7.4. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). squeeze и wall_vs_breaker стоят в ярусе «0 аксиом» как модель стен; оба замкнуты по компилятору."
   },
   {
-   "line": 171,
+   "line": 170,
    "theorem": null,
-   "claim": "- **С `classic` (L3) — наследуется через Cauchy/дзета-слой:** дзета как Cauchy-процесс; эйлерово расширение; нули частичных сумм; усечённая явная формула; структура нулей;",
-   "page_price": "classic — по статусу файла-носителя",
-   "verdict": "mismatch-price",
-   "note": "Место 7.7. По компилятору в этом ярусе много замкнутого: ContractionZeros.v — все 54 объявления; RH_Phase2_Synthesis.v — все 26 (включая zeta_phase2_complete); PartialSumZeros.v — все 29. На classic: ZetaProcess.v — 3, EulerExtension.v — 6, ExplicitFormula.v — 3, RH_Phase1_Synthesis.v — 1 (rh_phase1_complete), RH_FinalAssessment.v — 3. «Структура нулей» (ZeroStructure.v: zero_dichotomy, zero_structure, zero_classification) стоит на classic и на L4_witness — второй аксиоме, которой в строке нет. Страница оговаривает занижение (стр. 151–155); по компилятору ярусы называются точно. Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: в этом ярусе по компилятору замкнуты целиком также ZetaProcess.v, ExplicitFormula.v, RH_Phase1_Synthesis.v и RH_FinalAssessment.v; на законе исключённого третьего остаётся EulerExtension.v — 6 (и ZeroStructure.v — 3, с L4_witness). К шагу о месте 7.7.] [05.12.2026, шаг 5, решение автора 57-а: EulerExtension.v теперь замкнут целиком (53 из 53); слова «эйлерово расширение» в этой строке страницы стали неверны вместе с прочими уже отмеченными. В src/zeta на законе исключённого третьего остаются только три утверждения ZeroStructure.v. Правка строки — шаг 8.] [05.12.2026, шаг 8: по общей таблице в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. В подготовленной правке ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом»; абзац «Замечание о точности яруса» говорит о назначении яруса по Print Assumptions. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "(слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизации, бесконечность простых ($N!+1$), функции $\\varphi/\\tau/\\sigma/\\mu$, коммутативность свёртки Дирихле, малая теорема Ферма, теорема Эйлера, китайская теорема об остатках, мультипликативность $\\varphi$. *Формы гипотезы:* эквивалентность трёх форм при всяком предикате нуля (`RH_forms_equivalent`; файл `RH_Forms.v`, 0 аксиом по `Print Assumptions`) и граница — предикат полосы шире нулей дзеты, форма при нём ложна (`formal_predicate_is_not_RH`). *Две симметрии плоскости:* центральная симметрия $s\\mapsto 1-s$ и отражение $s\\mapsto 1-\\bar s$ — неподвижные точки, расстояние до образа, изометрия (`LineReflection.v`, 0 аксиом по `Print Assumptions`). *Рациональные ядра аналитики:* конечные эйлеровы произведения ненулевые, тригонеравенство $2(1+x)^2\\ge0$, счётчики простых и чебышёвская сумма, рациональность Ли, лог-ряд, грубая оценка счёта нулей, экспоненцированная фон Мангольдт. *Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$, `re_fixed_point_half`); метрический анализ центральной симметрии $s\\mapsto 1-s$ — изометрия, не сжатие (`reflect_isometry`, `reflect_not_contraction_euclidean`); модель стен — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).",
+   "page_price": "0 аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Счёт слоя src/numbertheory: 14 файлов, 287 Qed, 328 объявлений, все замкнуты; слова о местной сборке сняты."
   },
   {
-   "line": 171,
+   "line": 170,
    "theorem": "rh_phase2_complete",
-   "claim": "(до декабря 2026 года — `rh_phase2_complete`), шапки «1 axiom (classic)»); условная RH (`conditional_rh`).",
+   "claim": "(до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — zeta_phase2_complete.",
    "external": true
   },
   {
-   "line": 171,
+   "line": 170,
+   "theorem": "zeta_process_cauchy",
+   "file": "src/zeta/ZetaProcess.v",
+   "claim": "*Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:491): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 170,
    "theorem": "rh_phase1_complete",
    "file": "src/zeta/RH_Phase1_Synthesis.v",
-   "claim": "синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`), шапки «1 axiom (classic)»); условная RH (`conditional_rh`).",
+   "claim": "синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).",
    "page_price": "",
    "verdict": "ok",
    "note": "До 05.12.2026 — единственное утверждение RH_Phase1_Synthesis.v на законе исключённого третьего; после решения автора 47-а замкнуто. Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 171,
+   "theorem": null,
+   "file": "src/zeta/ZeroStructure.v",
+   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1085 в `src/zeta/`, 328 в `src/numbertheory/`).",
+   "page_price": "classic и L4_witness — три утверждения ZeroStructure.v; остальное замкнуто",
+   "verdict": "ok",
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению."
+  },
+  {
+   "line": 171,
+   "theorem": "zero_dichotomy",
+   "file": "src/zeta/ZeroStructure.v",
+   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:60): Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \\/ has_perfect_subset zero_collection. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
+  },
+  {
+   "line": 171,
+   "theorem": "zero_structure",
+   "file": "src/zeta/ZeroStructure.v",
+   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:146): Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode). По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
+  },
+  {
+   "line": 171,
+   "theorem": "zero_classification",
+   "file": "src/zeta/ZeroStructure.v",
+   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:167): Theorem zero_classification : forall (encode : CauchyComplex -> BinProcess), is_closed (zero_collection encode) -> ZC_Empty_prop \\/ ZC_Discrete_prop encode \\/ ZC_Continuum_prop encode. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
+  },
+  {
+   "line": 171,
+   "theorem": "process_continuum_hypothesis",
+   "file": "src/ProcessContinuumHypothesis.v",
+   "claim": "Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessContinuumHypothesis.v:620): Theorem process_continuum_hypothesis : forall C : BinCollection, is_closed C -> is_enumerable C \\/ has_perfect_subset C. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
   },
   {
    "line": 172,
@@ -335,7 +381,7 @@
    "note": "Место 7.6. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-Ж). Открытой названа сама гипотеза: форма RH_zeros_of при предикате «дзета обращается в нуль» (горизонт). Модельное утверждение model_gap_to_zero названо опровергнутым (model_gap_to_zero_false); стена — свойство модельной ширины."
   },
   {
-   "line": 200,
+   "line": 199,
    "theorem": null,
    "file": "src/zeta/PartialSumZeros.v",
    "claim": "Конкретные вычислимые данные: значения частичных сумм\n$\\zeta_N(k)$ при целом $k$ (нули частичных сумм — горизонт, Глава 13.5)",
@@ -344,7 +390,7 @@
    "note": "Место 7.8. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 70). Строка «Элементы» называет значения частичных сумм ζ_N(k) при целом k; нули частичных сумм названы горизонтом (комплексного аргумента и уравнения ζ_N(s) = 0 в PartialSumZeros.v нет)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": null,
    "file": "src/zeta/RH_FinalAssessment.v",
    "claim": "`conditional_rh`, `p4_each_check_passes` — *при\nпредпосылке*, что конечный список нулей уже лежит на прямой (это conditional-ярус, не проверка\nнастоящих нулей $\\zeta$).",
@@ -353,7 +399,7 @@
    "note": "Оговорка точна: посылка — конечный список пар с β = 1/2; с нулями дзеты список не связан."
   },
   {
-   "line": 206,
+   "line": 205,
    "theorem": null,
    "file": "src/zeta/RH_Forms.v",
    "claim": "(форма `RH_zeros_of` как объект языка существует; предикат «дзета обращается в нуль», при котором она становится гипотезой Римана, — горизонт формализации)",
@@ -362,7 +408,7 @@
    "note": "Место 7.1. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-И). Объект языка — форма RH_zeros_of (определение есть); предикат «дзета обращается в нуль», при котором она становится гипотезой Римана, в формализации не записан — горизонт."
   },
   {
-   "line": 227,
+   "line": 226,
    "theorem": null,
    "file": "src/zeta/RH_Forms.v",
    "claim": "записали три формы RH для всякого предиката нуля, доказали их эквивалентность без аксиом и указали, что содержание гипотезы несёт предикат нуля;",
@@ -371,7 +417,7 @@
    "note": "Место 7.1. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-К). См. первую запись места 7.1: RH_forms_equivalent (замкнута), formal_predicate_is_not_RH, form_alone_decides_nothing."
   },
   {
-   "line": 228,
+   "line": 227,
    "theorem": "reflect_line_fixed_iff",
    "file": "src/zeta/LineReflection.v",
    "claim": "показали, что критическая прямая — неподвижное множество отражения $s\\mapsto 1-\\bar s$ и что гипотеза читается так: каждый нуль — неподвижная точка этого отражения;",
@@ -380,7 +426,7 @@
    "note": "Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «45 - а»). Флагманская формула Части в точном чтении: критическая прямая — неподвижное множество отражения s ↦ 1 − s̄ (reflect_line_fixed_iff); «каждый нуль — неподвижная точка этого отражения» есть чтение гипотезы (RH_zeros_of_iff_mirror_fixed_of: форма нулей эквивалентна зеркальной форме при всяком предикате нуля). Истинность гипотезы не утверждается."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "RH_process_of",
    "file": "src/zeta/RH_Forms.v",
    "claim": "`RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`. Граница: `strip_constant_in_predicate` (предикату `in_strip_cauchy` — до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
@@ -389,7 +435,7 @@
    "note": "Место 7.1. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-Л). RH_process_of := forall rho, is_zero rho -> forall eps, 0 < eps -> exists N, forall n, N <= n -> |Re(rho n) − 1/2| < eps (Definition, RH_Forms.v). Прежнее определение при предикате полосы — strip_processes_re_to_half, опровергнуто (strip_processes_re_to_half_false)."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": null,
    "file": "src/zeta/RH_Forms.v",
    "claim": "`src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`. Граница: `strip_constant_in_predicate` (предикату `in_strip_cauchy` — до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
@@ -398,7 +444,7 @@
    "note": "Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-Л). Сверено: в RH_Forms.v 26 Qed; по Print Assumptions все 32 объявления замкнуты."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "RH_zeros",
    "claim": "(до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
    "page_price": "",
@@ -407,7 +453,7 @@
    "external": true
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "RH_process",
    "claim": "(до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
    "page_price": "",
@@ -416,7 +462,7 @@
    "external": true
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "RH_fixed",
    "claim": "(до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
    "page_price": "",
@@ -425,7 +471,7 @@
    "external": true
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "is_nontrivial_zero",
    "claim": "до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
    "page_price": "",
@@ -434,7 +480,7 @@
    "external": true
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "RH_all_equivalent",
    "claim": "(до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
    "page_price": "",
@@ -443,7 +489,7 @@
    "external": true
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "RH_zeros_of_iff_process_of",
    "file": "src/zeta/RH_Forms.v",
    "claim": "`RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`.",
@@ -452,7 +498,7 @@
    "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:85): Lemma RH_zeros_of_iff_process_of : RH_zeros_of <-> RH_process_of. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "RH_process_of_implies_fixed_of",
    "file": "src/zeta/RH_Forms.v",
    "claim": "`RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`.",
@@ -461,7 +507,7 @@
    "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:92): Lemma RH_process_of_implies_fixed_of : RH_process_of -> RH_fixed_of. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "RH_fixed_of_implies_process_of",
    "file": "src/zeta/RH_Forms.v",
    "claim": "`RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implies_process_of` (перемасштабирование на $2$); итог — `RH_forms_equivalent`.",
@@ -470,7 +516,7 @@
    "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:102): Lemma RH_fixed_of_implies_process_of : RH_fixed_of -> RH_process_of. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "constant_on_line_iff",
    "file": "src/zeta/RH_Forms.v",
    "claim": "Граница: `strip_constant_in_predicate` (предикату `in_strip_cauchy` — до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`.",
@@ -479,7 +525,7 @@
    "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:168): Lemma constant_on_line_iff : forall a b : Q, on_critical_line (cc_const (mkComplex a b)) <-> a == (1#2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "strip_processes_on_line_false",
    "file": "src/zeta/RH_Forms.v",
    "claim": "каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`).",
@@ -488,7 +534,7 @@
    "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:249): Theorem strip_processes_on_line_false : ~ strip_processes_on_line. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "strip_forms_equivalent",
    "file": "src/zeta/RH_Statement.v",
    "claim": "каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`).",
@@ -497,7 +543,7 @@
    "note": "Эквивалентность трёх утверждений при предикате полосы (RH_Statement.v); каждое из трёх опровергнуто (RH_Forms.v). До 04.12.2026 — RH_all_equivalent (решение автора 38-а). Формулировка сверена с файлом (zeta/RH_Statement.v:128): Theorem strip_forms_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 240,
+   "line": 239,
    "theorem": "critical_strip_width",
    "file": "src/zeta/RH_Statement.v",
    "claim": "Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
@@ -506,7 +552,7 @@
    "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:177): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": "critical_line_minimizes_reflect_dist",
    "file": "src/zeta/ContractionZeros.v",
    "claim": "`critical_line_minimizes_reflect_dist` (в точке $1/2$ расстояние до образа нулевое)",
@@ -515,25 +561,25 @@
    "note": "Место 7.3. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). critical_line_minimizes_reflect_dist : forall s, tc_re s == 1#2 -> tc_im s == 0 -> euclidean_dist s (reflect s) == 0 — посылки задают точку 1/2; страница так и говорит. О минимальности утверждения нет (слово minimizes — только в имени). Расстояния до образа для обоих отображений — в LineReflection.v (reflect_line_dist_zero_iff, reflect_dist_zero_iff)."
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": null,
    "file": "src/zeta/ContractionZeros.v",
-   "claim": "`src/zeta/ContractionZeros.v` (в шапке «AXIOMS: classic (inherited)»): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist` (в точке $1/2$ расстояние до образа нулевое). Импортирует `FixedPoint.v` — то самое сжатие Банаха, неприменимость которого здесь и доказывается. Об отражении $s\\mapsto 1-\\bar s$ — `src/zeta/LineReflection.v` (45 `Qed`, 0 аксиом по `Print Assumptions`): `reflect_line_fixed_iff` (неподвижные точки — в точности прямая), `reflect_line_isometry`, `reflect_line_not_contraction_euclidean`, `isometry_is_not_contraction` (для произвольного отображения), `reflect_line_dist_zero_iff` (расстояние до зеркального образа нулевое в точности на прямой), `reflect_dist_zero_iff` (расстояние до центрально-симметричного образа нулевое только в точке $1/2$), `on_line_iff_line_reflection_fixes`, `RH_four_forms_equivalent`.",
-   "page_price": "classic (inherited), по шапке файла",
-   "verdict": "mismatch-price",
-   "note": "Место 7.7. Шапка процитирована верно, но по компилятору все 54 объявления ContractionZeros.v замкнуты. Лечится словами (и, по слову автора, правкой шапки). [05.12.2026, шаг 8: все 54 объявления ContractionZeros.v замкнуты (43 Qed). В подготовленной правке сноска 2 называет цену по компилятору; в сноске 3 снято слово «классически-ярусного». Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "`src/zeta/ContractionZeros.v` (43 `Qed`; по `Print Assumptions` все 54 объявления без допущений): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist` (в точке $1/2$ расстояние до образа нулевое). Импортирует `FixedPoint.v` — то самое сжатие Банаха, неприменимость которого здесь и доказывается. Об отражении $s\\mapsto 1-\\bar s$ — `src/zeta/LineReflection.v` (45 `Qed`, 0 аксиом по `Print Assumptions`): `reflect_line_fixed_iff` (неподвижные точки — в точности прямая), `reflect_line_isometry`, `reflect_line_not_contraction_euclidean`, `isometry_is_not_contraction` (для произвольного отображения), `reflect_line_dist_zero_iff` (расстояние до зеркального образа нулевое в точности на прямой), `reflect_dist_zero_iff` (расстояние до центрально-симметричного образа нулевое только в точке $1/2$), `on_line_iff_line_reflection_fixes`, `RH_four_forms_equivalent`.",
+   "page_price": "0 аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 2 называет цену по компилятору: 43 Qed, все 54 объявления ContractionZeros.v замкнуты; в сноске 3 снято слово «классически-ярусного»."
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": "reflect_not_contractive_isometric",
    "file": "src/zeta/ContractionZeros.v",
-   "claim": "classic (inherited)»): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist`",
+   "claim": "54 объявления без допущений): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist`",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:170): Theorem reflect_not_contractive_isometric : forall d : CriticalMetric, (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (reflect s) (reflect t) == cm_dist d s t) -> ~ exists c, c < 1 /\\ forall s t, cm_dist d (reflect s) (reflect t) <= c * cm_dist d s t. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": "reflect_line_dist_zero_iff",
    "file": "src/zeta/LineReflection.v",
    "claim": "`Print Assumptions`): `reflect_line_fixed_iff` (неподвижные точки — в точности прямая), `reflect_line_isometry`, `reflect_line_not_contraction_euclidean`, `isometry_is_not_contraction` (для произвольного отображения), `reflect_line_dist_zero_iff` (расстояние до зеркального образа нулевое в точности на прямой), `reflect_dist_zero_iff` (расстояние до центрально-симметричного образа нулевое только в точке $1/2$), `on_line_iff_line_reflection_fixes`, `RH_four_forms_equivalent`.",
@@ -542,7 +588,7 @@
    "note": "Формулировка сверена с файлом (zeta/LineReflection.v:215): Theorem reflect_line_dist_zero_iff : forall s, euclidean_dist s (reflect_line s) == 0 <-> tc_re s == (1#2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": "reflect_dist_zero_iff",
    "file": "src/zeta/LineReflection.v",
    "claim": "`reflect_line_not_contraction_euclidean`, `isometry_is_not_contraction` (для произвольного отображения), `reflect_line_dist_zero_iff` (расстояние до зеркального образа нулевое в точности на прямой), `reflect_dist_zero_iff` (расстояние до центрально-симметричного образа нулевое только в точке $1/2$), `on_line_iff_line_reflection_fixes`, `RH_four_forms_equivalent`.",
@@ -551,16 +597,16 @@
    "note": "Формулировка сверена с файлом (zeta/LineReflection.v:224): Theorem reflect_dist_zero_iff : forall s, euclidean_dist s (reflect s) == 0 <-> (tc_re s == (1#2) /\\ tc_im s == 0). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": null,
    "file": "src/foundation/FixedPointTaxonomy.v",
-   "claim": "`foundation/FixedPointTaxonomy.v` (8 Qed, 0 аксиом, Stdlib-only) — *сжатие* $r<1$ (`half_lipschitz`: множитель $1/2$, единственная притягивающая точка); *изометрия* $r=1$ (`reflect_isometry` ${}+{}$ `reflect_not_contraction`: неподвижное множество есть, но *не* аттрактор — режим RH); и *отсутствие* точки вовсе (`negb_no_fixpoint`); капстоун `fixed_point_taxonomy`. Здесь это абстрактный, самосодержащий аналог классически-ярусного `ContractionZeros.v` выше. Наблюдение/классификация, не новая теорема; машинно проверено.",
+   "claim": "`foundation/FixedPointTaxonomy.v` (8 Qed, 0 аксиом, Stdlib-only) — *сжатие* $r<1$ (`half_lipschitz`: множитель $1/2$, единственная притягивающая точка); *изометрия* $r=1$ (`reflect_isometry` ${}+{}$ `reflect_not_contraction`: неподвижное множество есть, но *не* аттрактор — режим RH); и *отсутствие* точки вовсе (`negb_no_fixpoint`); капстоун `fixed_point_taxonomy`. Здесь это абстрактный, самосодержащий аналог `ContractionZeros.v` выше. Наблюдение/классификация, не новая теорема; машинно проверено.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "8 Qed; все 10 объявлений замкнуты."
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": "half_lipschitz",
    "file": "src/foundation/FixedPointTaxonomy.v",
    "claim": "[^3]: Три режима неподвижной точки сведены в одну *0-аксиомную* таксономию: `foundation/FixedPointTaxonomy.v` (8 Qed, 0 аксиом, Stdlib-only) — *сжатие* $r<1$ (`half_lipschitz`: множитель $1/2$, единственная притягивающая точка); *изометрия* $r=1$ (`reflect_isometry` ${}+{}$ `reflect_not_contraction`: неподвижное множество есть, но *не* аттрактор — режим RH); и *отсутствие*",
@@ -569,7 +615,7 @@
    "note": "Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:64): Lemma half_lipschitz : forall a b, Qabs (half_map a - half_map b) == (1 # 2) * Qabs (a - b). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": "reflect_not_contraction",
    "file": "src/foundation/FixedPointTaxonomy.v",
    "claim": "*изометрия* $r=1$ (`reflect_isometry` ${}+{}$ `reflect_not_contraction`: неподвижное множество есть, но *не* аттрактор — режим RH); и *отсутствие* точки вовсе (`negb_no_fixpoint`); капстоун `fixed_point_taxonomy`.",
@@ -578,7 +624,7 @@
    "note": "Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:100): Lemma reflect_not_contraction : ~ (exists r, 0 <= r /\\ r < 1 /\\ forall a b, Qabs (reflect a - reflect b) <= r * Qabs (a - b)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": "negb_no_fixpoint",
    "file": "src/foundation/FixedPointTaxonomy.v",
    "claim": "и *отсутствие* точки вовсе (`negb_no_fixpoint`); капстоун `fixed_point_taxonomy`.",
@@ -587,7 +633,7 @@
    "note": "Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:115): Lemma negb_no_fixpoint : forall b : bool, negb b <> b. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": "fixed_point_taxonomy",
    "file": "src/foundation/FixedPointTaxonomy.v",
    "claim": "капстоун `fixed_point_taxonomy`.",
@@ -596,27 +642,27 @@
    "note": "Формулировка сверена с файлом (foundation/FixedPointTaxonomy.v:129): Theorem fixed_point_taxonomy : (forall a b, Qabs (half_map a - half_map b) == (1 # 2) * Qabs (a - b)) /\\ half_map 0 == 0 /\\ (forall a b, Qabs (reflect a - reflect b) == Qabs (a - b)) /\\ reflect (1 # 2) == 1 # 2 /\\ (forall x, reflect (reflect x) == x) /\\ (~ exists r, 0 <= r /\\ r < 1 /\\ forall a b, Qabs (reflect a - reflect b) <= r * Qabs (a - b)) /\\ (forall b : bool, negb b <> b). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 243,
+   "line": 242,
    "theorem": "right_wall",
    "file": "src/zeta/RH_Phase1_Synthesis.v",
-   "claim": "`left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
+   "claim": "`left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
    "page_price": "",
    "verdict": "ok",
    "note": "Место 7.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 71). Сноска 4 называет три утверждения как утверждения о модельной ширине c/(1 + |t|): right_wall : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < |t| -> dvp_width t c < eps."
   },
   {
-   "line": 243,
+   "line": 242,
    "theorem": "zeta_phase2_complete",
    "file": "src/zeta/RH_Phase2_Synthesis.v",
-   "claim": "Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
-   "page_price": "наследует classic; шапка «1 axiom (classic)»",
-   "verdict": "mismatch-price",
-   "note": "Место 7.7. zeta_phase2_complete замкнута, как и все 26 объявлений RH_Phase2_Synthesis.v; в RH_Phase1_Synthesis.v на classic одно утверждение — rh_phase1_complete. Счёт Qed (13 и 22) верен. Сверх цены: первая часть zeta_phase2_complete есть strip_sigma_is_half <-> strip_sigma_is_half, вторая — rh_face2_pnt_error := forall eps, 0 < eps -> critical_line == 1#2 /\\ 0 < eps (заключение от содержания не зависит); strip_sigma_is_half (ExplicitFormula.v; до 04.12.2026 — rh_holds) опровергнуто ядром (strip_sigma_is_half_false, RH_ModelStatementsRefuted.v). [05.12.2026, шаг 3, решение автора 47-а: rh_phase1_complete по компилятору замкнута, как и все 15 объявлений RH_Phase1_Synthesis.v. К шагу о месте 7.7.] [05.12.2026, шаг 8: все объявления RH_Phase1_Synthesis.v (15) и RH_Phase2_Synthesis.v (26) замкнуты, zeta_process_cauchy тоже. В подготовленной правке сноска 4 называет цену по компилятору. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
+   "page_price": "0 аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 4 называет цену по компилятору: все объявления RH_Phase1_Synthesis.v (15) и RH_Phase2_Synthesis.v (26) замкнуты; zeta_process_cauchy тоже."
   },
   {
-   "line": 243,
+   "line": 242,
    "theorem": "rh_requires_gap_to_zero",
-   "claim": "до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
+   "claim": "до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
    "page_price": "",
    "verdict": "ok",
    "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — model_gap_to_zero.",
@@ -624,33 +670,24 @@
   },
   {
    "line": 243,
-   "theorem": "zeta_process_cauchy",
-   "file": "src/zeta/ZetaProcess.v",
-   "claim": "Эти синтезы наследуют `classic` через Cauchy-оформление дзеты (`zeta_process_cauchy`).",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:491): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 244,
    "theorem": "conditional_rh_proved",
    "file": "src/zeta/RH_FinalAssessment.v",
-   "claim": "`conditional_rh_proved`: если все точки списка на прямой, то модельный коэффициент Ли неотрицателен — каждое слагаемое при $\\beta=\\tfrac12$ равно нулю; `proved_weil_li_equiv`: раскрытие определения `psd_diagonal`, которое и есть неотрицательность модельных коэффициентов при всех $n\\ge 1$ (формы Вейля в формализации нет); `proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии). Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
+   "claim": "`conditional_rh_proved`: если все точки списка на прямой, то модельный коэффициент Ли неотрицателен — каждое слагаемое при $\\beta=\\tfrac12$ равно нулю; `proved_weil_li_equiv`: раскрытие определения `psd_diagonal`, которое и есть неотрицательность модельных коэффициентов при всех $n\\ge 1$ (формы Вейля в формализации нет); `proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии). Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
    "page_price": "",
    "verdict": "ok",
    "note": "Место 7.5. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 72). Сноска 5 говорит, что при β = 1/2 каждое слагаемое равно нулю, и называет файл с обратным направлением (LiSymmetricPair.v)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "proved_weil_li_equiv",
    "file": "src/zeta/RH_FinalAssessment.v",
-   "claim": "`proved_weil_li_equiv`: раскрытие определения `psd_diagonal`, которое и есть неотрицательность модельных коэффициентов при всех $n\\ge 1$ (формы Вейля в формализации нет); `proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии). Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
+   "claim": "`proved_weil_li_equiv`: раскрытие определения `psd_diagonal`, которое и есть неотрицательность модельных коэффициентов при всех $n\\ge 1$ (формы Вейля в формализации нет); `proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии). Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
    "page_price": "",
    "verdict": "ok",
    "note": "Место 7.5. Исправлено 05.12.2026 формализацией и словами (слово автора «Все А - делай», вопрос 72). Сноска 5 называет теорему раскрытием определения psd_diagonal zeros := forall n, 1 <= n -> 0 <= li_process n zeros и говорит, что формы Вейля в формализации нет; содержательное утверждение о psd_diagonal — psd_diagonal_sym_iff : forall l, Forall in_strip_pt l -> (psd_diagonal (sym_pairs l) <-> Forall on_line_pt l) — названо там же."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "strip_rational_is_half",
    "file": "src/zeta/RH_FinalAssessment.v",
    "claim": "Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
@@ -659,16 +696,16 @@
    "note": "Место 7.6. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-Н). strip_rational_is_half := forall sigma, 0 < sigma -> sigma < 1 -> sigma == 1#2; опровергнуто без допущений: strip_rational_is_half_false (RH_ModelStatementsRefuted.v)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": null,
    "file": "src/zeta/RH_FinalAssessment.v",
-   "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
-   "page_price": "три сводки наследуют classic",
-   "verdict": "mismatch-price",
-   "note": "Место 7.7. По компилятору после решения автора 47-а (05.12.2026) все 25 объявлений RH_FinalAssessment.v замкнуты: proved_zeta_converges, rh_grand_summary, tos_rh_verified сняли цену вместе с zeta_process_cauchy. Слова страницы «три сводки наследуют classic» устарели (до 05.12.2026 цена была названа точно). Лечится словами — к шагу о месте 7.7. [05.12.2026, шаг 8: все 25 объявлений RH_FinalAssessment.v замкнуты, включая proved_zeta_converges, rh_grand_summary, tos_rh_verified. В подготовленной правке сноска 5 называет цену по компилятору. Правка страницы подготовлена (правки-часть-XIII/шаг-08-карта-границ-и-цена.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "claim": "по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
+   "page_price": "0 аксиом по Print Assumptions",
+   "verdict": "ok",
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 5 называет цену по компилятору: все 25 объявлений RH_FinalAssessment.v замкнуты, включая proved_zeta_converges, rh_grand_summary, tos_rh_verified."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "the_honest_gap",
    "claim": "(до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
    "page_price": "",
@@ -677,16 +714,16 @@
    "external": true
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": null,
    "file": "src/zeta/LiSymmetricPair.v",
-   "claim": "`src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
+   "claim": "`src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`). Знак вынужден неравенством $x+1/x\\ge 2$ при $x>0$. Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты. Определение `strip_rational_is_half` (до декабря 2026 года — `the_honest_gap`) читается «всякое рациональное число между $0$ и $1$ равно $1/2$»; о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Место 7.5. Внесено 05.12.2026 (слово автора «Все А - делай», вопрос 72). Сноска 5 называет новый файл и его цену: 42 Qed, по компилятору все 47 объявлений без допущений."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "proved_unbiased",
    "file": "src/zeta/RH_FinalAssessment.v",
    "claim": "`proved_unbiased`: среднее миграции${}={}1/2$; границы дисперсии).",
@@ -695,7 +732,7 @@
    "note": "Арифметическое тождество (σ + (1 − σ))/2 = 1/2; «миграция» — чтение. Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:83): Theorem proved_unbiased : forall sigma : Q, (sigma + reflect_sigma sigma) / 2 == critical_line. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "li_modulus_sq_reflect",
    "file": "src/zeta/LiSymmetricPair.v",
    "claim": "Обратное направление — в `src/zeta/LiSymmetricPair.v` (42 `Qed`, 0 аксиом по `Print Assumptions`): отражение $\\beta\\mapsto 1-\\beta$ обращает модуль (`li_modulus_sq_reflect`); модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`);",
@@ -704,7 +741,7 @@
    "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:107): Theorem li_modulus_sq_reflect : forall beta gamma, 0 < beta -> beta < 1 -> li_modulus_sq (1 - beta) gamma * li_modulus_sq beta gamma == 1. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "li_modulus_sq_eq_1_iff",
    "file": "src/zeta/LiSymmetricPair.v",
    "claim": "модуль равен единице в точности на прямой (`li_modulus_sq_eq_1_iff`); вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`)",
@@ -713,7 +750,7 @@
    "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:142): Theorem li_modulus_sq_eq_1_iff : forall beta gamma, 0 < li_den beta gamma -> (li_modulus_sq beta gamma == 1 <-> beta == 1 # 2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "li_pair_contribution_nonpos",
    "file": "src/zeta/LiSymmetricPair.v",
    "claim": "вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`).",
@@ -722,7 +759,7 @@
    "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:314): Theorem li_pair_contribution_nonpos : forall n beta gamma, 0 < beta -> beta < 1 -> li_contribution_bound n beta gamma + li_contribution_bound n (1 - beta) gamma <= 0. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "li_pair_contribution_zero_iff",
    "file": "src/zeta/LiSymmetricPair.v",
    "claim": "вклад симметричной пары неположителен и равен нулю в точности при $\\beta=\\tfrac12$ (`li_pair_contribution_nonpos`, `li_pair_contribution_zero_iff`); критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`).",
@@ -731,7 +768,7 @@
    "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:324): Theorem li_pair_contribution_zero_iff : forall n beta gamma, 0 < beta -> beta < 1 -> (li_contribution_bound (S n) beta gamma + li_contribution_bound (S n) (1 - beta) gamma == 0 <-> beta == 1 # 2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "psd_diagonal_sym_iff",
    "file": "src/zeta/LiSymmetricPair.v",
    "claim": "критерий для симметричного списка (`li_sym_criterion`) и для `psd_diagonal` (`psd_diagonal_sym_iff`).",
@@ -740,34 +777,34 @@
    "note": "Формулировка сверена с файлом (zeta/LiSymmetricPair.v:485): Theorem psd_diagonal_sym_iff : forall l, Forall in_strip_pt l -> (psd_diagonal (sym_pairs l) <-> Forall on_line_pt l). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "proved_zeta_converges",
    "file": "src/zeta/RH_FinalAssessment.v",
-   "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
+   "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:99): Theorem proved_zeta_converges : forall k, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "rh_grand_summary",
    "file": "src/zeta/RH_FinalAssessment.v",
-   "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
+   "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:281): Theorem rh_grand_summary : (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall K, 0 < zeta_partial 2 K) /\\ (forall x, 0 <= mertens_f x) /\\ (forall n zeros, exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den) /\\ (forall n zeros, Forall (fun bg => fst bg == (1#2)) zeros -> 0 <= li_process n zeros) /\\ (forall zeros, psd_diagonal zeros <-> (forall n, (1 <= n)%nat -> 0 <= li_process n  По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "tos_rh_verified",
    "file": "src/zeta/RH_FinalAssessment.v",
-   "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), наследуют `classic`.",
+   "claim": "Сводки, проходящие через сходимость дзеты (`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`), по `Print Assumptions` тоже без допущений: все 25 объявлений файла замкнуты.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/RH_FinalAssessment.v:265): Theorem tos_rh_verified : tos_rh_elements /\\ tos_rh_roles /\\ tos_rh_rules. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "strip_rational_is_half_false",
    "file": "src/zeta/RH_ModelStatementsRefuted.v",
    "claim": "о нулях дзеты оно не говорит и опровергнуто (`strip_rational_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом).",
