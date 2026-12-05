@@ -360,5 +360,355 @@
       "0-axioms"
     ],
     "notes": "Написано аудитором при вычитке Части XIII (шаг 1, решения автора 35-а и 36-б, 04.12.2026); все объявления без допущений по Print Assumptions."
+  },
+  {
+    "num": 2167,
+    "path": "src/zeta/LineReflection.v",
+    "cluster": "zeta",
+    "classical_counterpart": "The two symmetries of the completed zeta function: xi(s) = xi(1 - s) (central symmetry about 1/2) and xi(conj s) = conj xi(s); their composition s -> 1 - conj s is the reflection about the critical line, whose fixed set is the line. The file is about the maps of the plane only; no zeta is involved.",
+    "title": "Central symmetry s -> 1 - s versus line reflection s -> 1 - conj s: fixed points (the point 1/2 versus the whole critical line), distance to the image, isometry, and the mirror form of the hypothesis for an arbitrary predicate of zero, 0 axioms",
+    "topic": "reflect (FunctionalEquation.v) is s -> 1 - s, the central symmetry about 1/2; reflect_line is s -> 1 - conj s, the mirror about Re = 1/2; mirror = conjugation after central symmetry. reflect_line_fixed_iff: the mirror fixes exactly the line. reflect_fixed_point_unique: the central symmetry fixes exactly 1/2; on the line it acts as conjugation. Distances for the coordinate-sum distance euclidean_dist: |2 re - 1| to the mirror image, |2 re - 1| + |2 im| to the centrally symmetric image; exact conditions of vanishing. reflect_line_isometry and reflect_line_not_contraction_euclidean; isometry_is_not_contraction for an arbitrary map. On processes: on_line_iff_line_reflection_fixes (on the critical line = fixed by the mirror in the limit); central_symmetry_fixes_iff (fixed by the central symmetry in the limit = on the line and height tends to 0); witness (1/2, 1). RH_four_forms_equivalent: the mirror form joins the three forms of RH_Forms.v for every predicate of zero; center_fixed_form_strictly_stronger.",
+    "role": "Audit of the tome «Математика», Part XIII, step 2 (2026-12-05). Pages 13.4 and 13.7 called reflect a reflection about the line and the line its set of fixed points; the formalization had only the central symmetry, and reflect_fixed_iff compares real parts only. The file writes down both maps and proves for each what the pages say: the line is the fixed set of the mirror s -> 1 - conj s; the functional equation gives the central symmetry s -> 1 - s.",
+    "qed": 45,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith Qabs Lqa Lia ZArith",
+      "CauchyReal.v",
+      "stdlib/TComplex.v",
+      "zeta/ZetaZeros.v",
+      "zeta/FunctionalEquation.v",
+      "zeta/RH_Statement.v",
+      "zeta/ContractionZeros.v",
+      "zeta/RH_Forms.v"
+    ],
+    "err": {
+      "elements": "Points s = (re, im) of the rational complex plane; processes rho : nat -> TComplex; the constant process (1/2, 1) as a witness.",
+      "roles": "reflect — the central symmetry about the point 1/2 (the symmetry of the functional equation); reflect_line — the mirror about the line; the critical line — the fixed set of the mirror and an invariant, not pointwise fixed, set of the central symmetry; the point 1/2 — the only fixed point of the central symmetry.",
+      "rules": "Mirror = conjugation after central symmetry; both are involutions and isometries, neither is a contraction; the mirror fixes exactly the line, the central symmetry exactly 1/2; a process is on the line exactly when the distance to its mirror image tends to 0. P4: the functional equation forces the central symmetry; the mirror appears only together with conjugation; the line as a fixed set is forced for the mirror and impossible for the central symmetry; \"on the line\" for a process is a role-limit."
+    },
+    "lemmas": [
+      {
+        "name": "reflect_line",
+        "kind": "Definition",
+        "role": "зеркало: отражение относительно прямой Re = 1/2, s ↦ 1 − s̄"
+      },
+      {
+        "name": "reflect_line_re",
+        "kind": "Lemma",
+        "role": "вещественная часть образа: 1 − Re s"
+      },
+      {
+        "name": "reflect_line_im",
+        "kind": "Lemma",
+        "role": "мнимая часть образа сохраняется"
+      },
+      {
+        "name": "reflect_line_is_conj_reflect",
+        "kind": "Lemma",
+        "role": "зеркало — сопряжение после центральной симметрии"
+      },
+      {
+        "name": "reflect_line_is_reflect_conj",
+        "kind": "Lemma",
+        "role": "зеркало — центральная симметрия после сопряжения (отображения перестановочны)"
+      },
+      {
+        "name": "reflect_is_conj_reflect_line",
+        "kind": "Lemma",
+        "role": "центральная симметрия — сопряжение после зеркала"
+      },
+      {
+        "name": "reflect_line_involutive",
+        "kind": "Lemma",
+        "role": "зеркало — инволюция"
+      },
+      {
+        "name": "reflect_line_fixed_iff",
+        "kind": "Theorem",
+        "role": "★ неподвижные точки зеркала — в точности критическая прямая"
+      },
+      {
+        "name": "reflect_fixed_point_unique",
+        "kind": "Theorem",
+        "role": "★ у центральной симметрии s ↦ 1 − s одна неподвижная точка: 1/2"
+      },
+      {
+        "name": "reflect_fixes_half",
+        "kind": "Lemma",
+        "role": "точка 1/2 неподвижна при центральной симметрии"
+      },
+      {
+        "name": "reflect_moves_line_points",
+        "kind": "Theorem",
+        "role": "точку прямой с ненулевой мнимой частью центральная симметрия сдвигает"
+      },
+      {
+        "name": "reflect_on_line_is_conj",
+        "kind": "Lemma",
+        "role": "на прямой центральная симметрия действует как сопряжение"
+      },
+      {
+        "name": "reflect_line_preserves_line",
+        "kind": "Lemma",
+        "role": "зеркало оставляет прямую на месте"
+      },
+      {
+        "name": "line_point_moved_by_central_symmetry",
+        "kind": "Theorem",
+        "role": "свидетель: точка (1/2, 1) лежит на прямой и сдвигается центральной симметрией"
+      },
+      {
+        "name": "qabs_zero_iff",
+        "kind": "Lemma",
+        "role": "служебная: модуль равен нулю в точности у нуля"
+      },
+      {
+        "name": "sum_nonneg_zero",
+        "kind": "Lemma",
+        "role": "служебная: сумма двух неотрицательных равна нулю — оба нули"
+      },
+      {
+        "name": "sum_zero",
+        "kind": "Lemma",
+        "role": "служебная: сумма двух нулей"
+      },
+      {
+        "name": "sum_lt_parts",
+        "kind": "Lemma",
+        "role": "служебная: каждое из двух неотрицательных слагаемых меньше границы суммы"
+      },
+      {
+        "name": "sum_of_halves_lt",
+        "kind": "Lemma",
+        "role": "служебная: два слагаемых меньше половины границы"
+      },
+      {
+        "name": "dist_to_reflect_line",
+        "kind": "Lemma",
+        "role": "расстояние от точки до зеркального образа равно |2·Re s − 1|"
+      },
+      {
+        "name": "reflect_line_dist_zero_iff",
+        "kind": "Theorem",
+        "role": "★ расстояние до зеркального образа равно нулю в точности на прямой"
+      },
+      {
+        "name": "reflect_dist_zero_iff",
+        "kind": "Theorem",
+        "role": "★ расстояние до центрально-симметричного образа равно нулю только в точке 1/2"
+      },
+      {
+        "name": "reflect_dist_on_line",
+        "kind": "Lemma",
+        "role": "на прямой расстояние до центрально-симметричного образа равно 2·|Im s|"
+      },
+      {
+        "name": "reflect_line_dist_le_reflect_dist",
+        "kind": "Lemma",
+        "role": "зеркальный образ не дальше центрально-симметричного"
+      },
+      {
+        "name": "reflect_line_isometry",
+        "kind": "Theorem",
+        "role": "★ зеркало сохраняет расстояние"
+      },
+      {
+        "name": "isometry_is_not_contraction",
+        "kind": "Theorem",
+        "role": "всякая изометрия метрики с двумя различимыми точками сжатием не является (отображение произвольно)"
+      },
+      {
+        "name": "reflect_line_not_contraction_euclidean",
+        "kind": "Theorem",
+        "role": "★ зеркало сжатием не является"
+      },
+      {
+        "name": "reflect_not_contraction_any_factor",
+        "kind": "Theorem",
+        "role": "центральная симметрия сжатием не является (без условия 0 ≤ c)"
+      },
+      {
+        "name": "reflect_line_zero",
+        "kind": "Definition",
+        "role": "зеркало, применённое к процессу по стадиям"
+      },
+      {
+        "name": "reflect_line_zero_cauchy",
+        "kind": "Lemma",
+        "role": "зеркало сохраняет процессы Коши"
+      },
+      {
+        "name": "reflect_line_zero_critical_strip",
+        "kind": "Lemma",
+        "role": "зеркало сохраняет критическую полосу"
+      },
+      {
+        "name": "reflect_line_zero_in_strip_cauchy",
+        "kind": "Lemma",
+        "role": "зеркало сохраняет предикат полосы in_strip_cauchy"
+      },
+      {
+        "name": "reflect_line_zero_on_line",
+        "kind": "Lemma",
+        "role": "зеркало сохраняет процессы прямой"
+      },
+      {
+        "name": "line_reflection_fixes",
+        "kind": "Definition",
+        "role": "процесс неподвижен при зеркале в пределе: расстояние от стадии до её зеркального образа стремится к нулю"
+      },
+      {
+        "name": "central_symmetry_fixes",
+        "kind": "Definition",
+        "role": "то же для центральной симметрии"
+      },
+      {
+        "name": "height_to_zero",
+        "kind": "Definition",
+        "role": "мнимая часть процесса стремится к нулю"
+      },
+      {
+        "name": "on_line_iff_line_reflection_fixes",
+        "kind": "Theorem",
+        "role": "★ процесс лежит на критической прямой в точности тогда, когда он неподвижен при зеркале в пределе"
+      },
+      {
+        "name": "central_symmetry_fixes_iff",
+        "kind": "Theorem",
+        "role": "★ неподвижность при центральной симметрии в пределе — это прямая и мнимая часть, стремящаяся к нулю"
+      },
+      {
+        "name": "central_symmetry_fixes_implies_line_fixes",
+        "kind": "Corollary",
+        "role": "из неподвижности при центральной симметрии — неподвижность при зеркале"
+      },
+      {
+        "name": "half_plus_i",
+        "kind": "Definition",
+        "role": "свидетель: постоянный процесс (1/2, 1)"
+      },
+      {
+        "name": "half_plus_i_in_strip_cauchy",
+        "kind": "Lemma",
+        "role": "свидетель удовлетворяет предикату полосы"
+      },
+      {
+        "name": "half_plus_i_on_line",
+        "kind": "Lemma",
+        "role": "свидетель лежит на прямой"
+      },
+      {
+        "name": "half_plus_i_line_fixed",
+        "kind": "Lemma",
+        "role": "свидетель неподвижен при зеркале в пределе"
+      },
+      {
+        "name": "half_plus_i_reflect_dist",
+        "kind": "Lemma",
+        "role": "расстояние от стадии свидетеля до её центрально-симметричного образа равно 2"
+      },
+      {
+        "name": "half_plus_i_not_center_fixed",
+        "kind": "Theorem",
+        "role": "свидетель при центральной симметрии в пределе не неподвижен"
+      },
+      {
+        "name": "mirror_and_central_symmetry_differ",
+        "kind": "Theorem",
+        "role": "★ на процессе Коши полосы, лежащем на прямой, два понятия неподвижности расходятся"
+      },
+      {
+        "name": "RH_mirror_fixed_of",
+        "kind": "Definition",
+        "role": "зеркальная форма для произвольного предиката нуля: всякий нуль неподвижен при зеркале в пределе"
+      },
+      {
+        "name": "center_fixed_of",
+        "kind": "Definition",
+        "role": "та же запись с центральной симметрией на месте зеркала"
+      },
+      {
+        "name": "RH_zeros_of_iff_mirror_fixed_of",
+        "kind": "Theorem",
+        "role": "★ форма нулей и зеркальная форма эквивалентны при всяком предикате нуля"
+      },
+      {
+        "name": "center_fixed_of_implies_zeros_of",
+        "kind": "Theorem",
+        "role": "из записи с центральной симметрией следует форма нулей"
+      },
+      {
+        "name": "zero_of_height_refutes_center_fixed",
+        "kind": "Theorem",
+        "role": "один нуль, чья мнимая часть не стремится к нулю, опровергает запись с центральной симметрией"
+      },
+      {
+        "name": "RH_four_forms_equivalent",
+        "kind": "Theorem",
+        "role": "★ четыре формы (прямая, сходимость к 1/2, самоотражение вещественной части, неподвижность при зеркале) эквивалентны при всяком предикате нуля"
+      },
+      {
+        "name": "center_fixed_form_strictly_stronger",
+        "kind": "Theorem",
+        "role": "★ запись с центральной симметрией строго сильнее формы нулей: при предикате полосы, суженном на прямую, форма нулей верна, а эта запись ложна"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "reflect_line_fixed_iff",
+        "analysis": "Неподвижное множество зеркала s ↦ 1 − s̄ — в точности критическая прямая. Рядом доказано, что у центральной симметрии s ↦ 1 − s неподвижная точка одна (reflect_fixed_point_unique), а на прямой она действует как сопряжение. Этим разведены два отображения, которые на страницах назывались одним словом.",
+        "tags": [
+          "reflection",
+          "fixed-points",
+          "critical-line"
+        ]
+      },
+      {
+        "name": "on_line_iff_line_reflection_fixes",
+        "analysis": "На уровне процесса: «лежит на критической прямой» равносильно «расстояние от стадии до её зеркального образа стремится к нулю». То же с центральной симметрией строго сильнее — требует ещё, чтобы мнимая часть стремилась к нулю (central_symmetry_fixes_iff); свидетель расхождения — постоянный процесс (1/2, 1).",
+        "tags": [
+          "process",
+          "role-limit",
+          "critical-line"
+        ]
+      },
+      {
+        "name": "RH_four_forms_equivalent",
+        "analysis": "Зеркальная форма (всякий нуль неподвижен при зеркале в пределе) эквивалентна форме нулей при всяком предикате нуля и встаёт четвёртой к трём формам RH_Forms.v. Запись с центральной симметрией на месте зеркала строго сильнее (center_fixed_form_strictly_stronger).",
+        "tags": [
+          "RH",
+          "forms",
+          "equivalence",
+          "predicate-of-zero"
+        ]
+      },
+      {
+        "name": "reflect_line_isometry",
+        "analysis": "Зеркало сохраняет расстояние (сумму модулей разностей координат) и потому сжатием не является (reflect_line_not_contraction_euclidean). Общая лемма isometry_is_not_contraction на отображение не смотрит.",
+        "tags": [
+          "isometry",
+          "contraction"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Два отображения записаны раздельно: центральная симметрия функционального уравнения и отражение относительно критической прямой; для каждого доказаны неподвижные точки, расстояние до образа, изометрия; форма «нули неподвижны при зеркале в пределе» эквивалентна форме нулей при всяком предикате нуля.",
+      "caveat": "Обе симметрии классические: функциональное уравнение даёт s ↦ 1 − s, вещественность на вещественной оси — сопряжение; их композиция s ↦ 1 − s̄ есть отражение относительно критической прямой. Изометрия сжатием не является — стандартный факт. Условие «дзета обращается в нуль» в файле не используется. Написано аудитором при вычитке Части XIII (шаг 2, решение автора 42-а, 05.12.2026); все объявления без допущений по Print Assumptions."
+    },
+    "tags": [
+      "zeta",
+      "RH",
+      "reflection",
+      "central-symmetry",
+      "fixed-points",
+      "isometry",
+      "forms",
+      "audit-part-13",
+      "0-axioms"
+    ],
+    "notes": "Написано аудитором при вычитке Части XIII (шаг 2, решение автора 42-а, 05.12.2026); все объявления без допущений по Print Assumptions."
   }
 ]
