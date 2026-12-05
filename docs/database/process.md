@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**381 files / 6132 Qed.** Score distribution: s5=0 / s4=19 / s3=177 / s2=137 / s1=35 / s0=13
+**382 files / 6166 Qed.** Score distribution: s5=0 / s4=19 / s3=177 / s2=137 / s1=36 / s0=13
 
 ---
 
@@ -18836,4 +18836,45 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 2 (methods).** Формально выводит многошаговый дискретный световой конус [j - n, j + n], его точную достижимость и бездисперсионный перенос периодических бегущих профилей при s = 1 для трёхслойной схемы чехарды над Q.
 > _Caveat:_ Точечные следствия о конусе зависимости (wave_quiet_n, wave_value_depends_on_cone) требуют условия n <= j, исключающего периодический переброс ppred N 0 = N - 1 через левый край нумерации; при произвольном s конус зависимости верен алгебраически даже вне режима устойчивости s <= 1.
+
+---
+
+## #2175 - `src/process/ProcessChainLimit.v` - score 1 (exposition)
+
+**The diagonal as the limit of a coherent chain; uniqueness of the pairing; a process is the limit of its own stages exactly when it is Cauchy**
+
+- **Topic.** pair_process_eq and uniqueness of the pairing (setoid and Leibniz form), the universal property of the product; coherent_chain (double Cauchy condition), chain_tends_to (far members eventually within eps); the limit of a chain is unique up to process equivalence; for a coherent chain the diagonal is Cauchy and is the limit; stage_chain: coherence of the chain of stages is the Cauchy condition; spike_chain: a chain with a limit whose diagonal is not a limit; step_chain: coherence is sufficient, not necessary.
+- **Role.** Part XIV, step 2 of the audit (author decision 80-a): gives content to the page claims «the pairing is unique» and «the colimit of a chain is the process itself» (process/ProcessLimitColimit.v had the diagonal as a bare definition).
+- **Counts.** Qed 34 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa PeanoNat; process.ProcessCore (RealProcess, is_Cauchy, process_equiv); process.ProcessLimitColimit (process_product, directed_colimit)
+- **E/R/R.** _Elements:_ процессы nat -> Q; процессы пар nat -> Q * Q; цепи процессов (таблица chain k n: член k, стадия n). _Roles:_ проекция читает компоненту процесса пар; спаривание — процесс пар с двумя данными компонентами; диагональ n \|-> chain n n — кандидат в пределы цепи; предел цепи — процесс, к которому дальние члены подходят, начиная с некоторой стадии, ближе любого eps. _Rules:_ процесс пар определён двумя проекциями постадийно; согласованность цепи — дальние члены согласуются на дальних стадиях (двойное условие Коши); расстояние между процессами читается на дальних стадиях, поэтому предел определён с точностью до эквивалентности процессов. _P4:_ для произвольной цепи диагональ — только определение: игольчатая цепь стремится к нулевому процессу, а её диагональ постоянно равна 1. Согласованность — правило, которое делает диагональ пределом; оно достаточно и не необходимо (ступенчатая цепь). Завершённого предельного объекта нет нигде: предел цепи сам есть процесс.
+- **Classical counterpart.** Uniqueness of the mediating map into a product; a uniformly Cauchy double sequence has its diagonal as limit; limits in a pseudometric space are unique up to distance zero — all classical. NEW: nothing in analysis; the content is the exact condition under which the page thesis «the colimit of a chain is the process itself (the diagonal)» is a theorem, and a counterexample outside it.
+- **Tags.** process, limit, colimit, product, Cauchy, exposition
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `Qabs_dist_triangle/Qabs_dist_sym` | Lemma | неравенство треугольника и симметрия для расстояния \|a - b\| |
+| `pair_process_eq_refl/_sym/_trans` | Lemma | постадийное равенство процессов пар — отношение эквивалентности |
+| `pairing_unique/pairing_unique_leibniz/two_pairings_agree` | Theorem | ★ спаривание единственно: процесс пар с данными проекциями постадийно совпадает с process_product |
+| `product_universal_property` | Theorem | универсальное свойство произведения: существование и единственность |
+| `pairing_respects_equiv` | Theorem | спаривание уважает эквивалентность процессов в обеих компонентах |
+| `process_equiv_eventually` | Lemma | эквивалентность процессов — «в конце концов ближе любого eps» |
+| `coherent_diagonal_cauchy/coherent_members_near_diagonal/coherent_chain_tends_to_diagonal` | Theorem | диагональ согласованной цепи — процесс Коши; дальние члены близки к ней; цепь к ней стремится |
+| `chain_limit_unique/chain_limit_respects_equiv` | Theorem | предел любой цепи единствен с точностью до эквивалентности; эквивалентный пределу — предел |
+| `diagonal_is_the_limit/coherent_limit_is_cauchy` | Theorem | ★ пределы согласованной цепи — ровно процессы, эквивалентные диагонали; всякий предел — Коши |
+| `stage_chain_diagonal/stage_chain_coherent_iff_cauchy/stages_tend_to_process_iff_cauchy` | Theorem | ★ процесс есть предел цепи своих стадий ровно тогда, когда он Коши |
+| `spike_chain_off_diagonal/spike_chain_diagonal/spike_chain_tends_to_zero/spike_diagonal_not_zero/spike_chain_not_coherent/diagonal_not_limit_without_coherence` | Theorem | граница: цепь с пределом, диагональ которой пределом не является |
+| `step_chain_late/step_chain_early/step_chain_diagonal/step_chain_tends_to_diagonal/step_chain_not_coherent/coherence_sufficient_not_necessary` | Theorem | согласованность достаточна и не необходима |
+| `process_chain_limit_synthesis` | Theorem | свод |
+
+**Key lemmas (deep):**
+
+- **`diagonal_is_the_limit`** - Для согласованной цепи: цепь стремится к L тогда и только тогда, когда L эквивалентен диагонали. Диагональ — предел, и предел единствен с точностью до эквивалентности процессов. _(limit, diagonal, coherence)_
+- **`stages_tend_to_process_iff_cauchy`** - Цепь стадий процесса R (член k — постоянный процесс со значением R k) стремится к R тогда и только тогда, когда R — процесс Коши; согласованность этой цепи и есть условие Коши. _(stages, Cauchy)_
+- **`diagonal_not_limit_without_coherence`** - Игольчатая цепь (член k равен 1 на стадии k и 0 на остальных) стремится к нулевому процессу; её диагональ постоянно равна 1 и пределом цепи не является. Без правила согласованности диагональ — только определение. _(boundary, counterexample)_
+
+**Uniqueness - score 1 (exposition).** Точное условие, при котором диагональ цепи процессов есть её предел, и контрпример вне этого условия; единственность спаривания для процесса пар.
+> _Caveat:_ Математика классическая (двойная последовательность Коши и её диагональ; единственность предела с точностью до нулевого расстояния). Файл закрывает расхождение страницы 14.6 с формализацией: directed_colimit был голым определением. [05.12.2026, Часть XIV, шаг 2, решение автора 80-а; все 34 утверждения замкнуты по компилятору.]
 

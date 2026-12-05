@@ -1,0 +1,52 @@
+@@FILE Направления/Математика/Том Математика/14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md
+@@OLD
+(`product_fst`/`_snd`), спаривание единственно (`product_universal`), и если обе
+компоненты Коши, то и произведение (`product_cauchy`).
+@@NEW
+(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно
+(`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;
+вместе с существованием это универсальное свойство произведения — `product_universal_property`),
+и если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]
+@@END
+@@FILE Направления/Математика/Том Математика/14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md
+@@OLD
+(`colimit_diagonal`). Это и есть P4 во плоти: «копредел цепи $a_0,a_1,…$ есть сам
+процесс $a$» — никакого завершённого предельного объекта не требуется и не вводится.
+@@NEW
+(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ
+делает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних
+стадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней
+стремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные
+диагонали (`diagonal_is_the_limit`); предел любой цепи единствен с точностью до эквивалентности
+процессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):
+её согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел
+своих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во
+плоти: «копредел цепи $a_0,a_1,…$ есть сам процесс $a$» — никакого завершённого предельного объекта
+не требуется и не вводится.
+
+Правило здесь несущее: игольчатая цепь (член $k$ равен 1 на стадии $k$ и 0 на остальных) стремится
+к нулевому процессу, а её диагональ постоянно равна 1 — предел у цепи есть, и это другой процесс
+(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь
+стремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел
+цепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.
+Универсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]
+@@END
+@@FILE Направления/Математика/Том Математика/14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md
+@@OLD
+Коши-сохранение; сетоидное равенство
+@@NEW
+Коши-сохранение; согласованность цепи; сетоидное равенство
+@@END
+@@FILE Направления/Математика/Том Математика/14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md
+@@OLD
+**копредел есть сам процесс** (диагональ $\mathrm{chain} n n$) — флагман P4.
+@@NEW
+**копредел есть сам процесс** (диагональ $\mathrm{chain} n n$; для согласованной цепи она — предел цепи, единственный с точностью до эквивалентности процессов: `diagonal_is_the_limit`) — флагман P4.
+@@END
+@@FILE Направления/Математика/Том Математика/14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md
+@@OLD
+`sub_setoid`, `subobject_commute`/`_univ`/`_unique`.
+@@NEW
+`sub_setoid`, `subobject_commute`/`_univ`/`_unique`.
+[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`.
+@@END
