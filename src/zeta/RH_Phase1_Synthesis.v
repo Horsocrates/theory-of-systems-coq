@@ -256,8 +256,8 @@ Proof.
   - intros k N. apply zeta_partial_positive.
 Qed.
 
-(** The complete Phase 1 synthesis *)
-Theorem rh_phase1_complete :
+(** The complete Phase 1 synthesis. Renamed 2026-12-05 from rh_phase1_complete. *)
+Theorem zeta_phase1_complete :
   (* 1. Pole at s=1 *)
   (~ is_cauchy (zeta_process 1)) /\
   (* 2. Convergence for k ≥ 2 *)
@@ -299,6 +299,6 @@ Check ym_elementary_inequality.
 Check ns_uses_mertens.
 Check rh_uses_mertens.
 Check three_millennium.
-Check rh_phase1_complete.
+Check zeta_phase1_complete.
 
-Print Assumptions rh_phase1_complete.
+Print Assumptions zeta_phase1_complete.

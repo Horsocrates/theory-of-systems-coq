@@ -115,13 +115,13 @@ Record ZeroTheorem := mk_zero_thm {
 }.
 
 Definition lee_yang_theorem := mk_zero_thm Circle FiniteProduct Proven.
-Definition rh_theorem := mk_zero_thm Line InfiniteProduct Conjectured.
+Definition riemann_zero_statement := mk_zero_thm Line InfiniteProduct Conjectured. (* Renamed 2026-12-05 from rh_theorem: the status is Conjectured. *)
 
 Lemma analogy_structure :
   zt_locus lee_yang_theorem <> random_locus /\
-  zt_locus rh_theorem <> random_locus /\
-  zt_locus lee_yang_theorem <> zt_locus rh_theorem /\
-  zt_product lee_yang_theorem <> zt_product rh_theorem.
+  zt_locus riemann_zero_statement <> random_locus /\
+  zt_locus lee_yang_theorem <> zt_locus riemann_zero_statement /\
+  zt_product lee_yang_theorem <> zt_product riemann_zero_statement.
 Proof.
   repeat split; discriminate.
 Qed.

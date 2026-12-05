@@ -175,8 +175,8 @@ Lemma ym_decidable : forall K,
 Proof.
   intros K. apply zeta_partial_positive.
 Qed.
-
-Lemma rh_decidable : forall n zeros,
+(** The value of li_process is a rational number. Renamed 2026-12-05 from rh_decidable. *)
+Lemma li_process_value_rational : forall n zeros,
   exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den.
 Proof.
   intros n zeros. exact (li_process_rational n zeros).
@@ -315,7 +315,7 @@ Check rh_check.
 Check ym_check_passes.
 Check rh_check_on_line.
 Check ym_decidable.
-Check rh_decidable.
+Check li_process_value_rational.
 Check process_zeta_grows.
 Check process_bounded.
 Check process_zero_count.

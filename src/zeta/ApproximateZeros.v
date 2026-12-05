@@ -7,7 +7,7 @@
 (*  Main results:                                                            *)
 (*    - ε-zero tree: decidable tree of approximate zeros                     *)
 (*    - PCH dichotomy: enumerable or has perfect subset                      *)
-(*    - RH_epsilon: fourth reformulation of RH                               *)
+(*    - approx_zeros_enumerable (until 2026-12-05: RH_epsilon)             *)
 (*    - Concrete bounds for k >= 2                                           *)
 (*                                                                           *)
 (*  E/R/R: Elements = ε-zero paths, Roles = discrete/continuum,              *)
@@ -246,14 +246,14 @@ Qed.
 (*  PART III: RH REFORMULATION                                               *)
 (* ========================================================================= *)
 
-(** Fourth formulation of RH: ε-zeros are enumerable *)
-Definition RH_epsilon : Prop :=
+(** The collection of ε-zeros is enumerable: a statement about approximate zeros, not the Riemann Hypothesis. Renamed 2026-12-05 from RH_epsilon. *)
+Definition approx_zeros_enumerable : Prop :=
   forall k, (2 <= k)%nat ->
   forall eps, 0 < eps ->
   is_enumerable (approx_zero_collection eps k).
 
-(** RH_epsilon is equivalent to saying zeros are "isolated" *)
-Lemma RH_epsilon_structural : RH_epsilon ->
+(** approx_zeros_enumerable is equivalent to saying zeros are "isolated". Renamed 2026-12-05 from RH_epsilon_structural. *)
+Lemma approx_zeros_enumerable_structural : approx_zeros_enumerable ->
   forall k, (2 <= k)%nat ->
   forall eps, 0 < eps ->
   exists f : nat -> BinProcess,
@@ -265,12 +265,12 @@ Proof.
   exists f. exact Hf.
 Qed.
 
-(** RH_epsilon is closed under larger epsilon *)
+(** approx_zeros_enumerable is closed under larger epsilon *)
 (* RH_epsilon_larger_eps: wrong direction (larger eps has more paths,
    so enumeration of smaller eps doesn't transfer upward).
    The correct direction is approx_collection_thin below. *)
 
-(** RH_epsilon thinning: if collection with eps is enumerable,
+(** approx_zeros_enumerable thinning: if collection with eps is enumerable,
     collection with smaller eps is also enumerable *)
 Lemma approx_collection_thin : forall eps1 eps2 k,
   eps1 <= eps2 ->
@@ -547,8 +547,8 @@ Check approx_tree_root_alive.
 Check approx_collection_well_defined.
 Check approx_tree_monotone.
 Check approx_collection_monotone.
-Check RH_epsilon.
-Check RH_epsilon_structural.
+Check approx_zeros_enumerable.
+Check approx_zeros_enumerable_structural.
 Check approx_collection_thin.
 Check zeta_partial_0.
 Check zeta_lower_bound.

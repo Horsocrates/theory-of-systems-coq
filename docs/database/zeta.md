@@ -22,14 +22,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `is_approx_zero approx_zero_tree_decidable RH_epsilon strip_three_forms_equiv margin_decreasing/vanishes zeta_partial_positive integer_zeta_not_zero` | Definition/Lemma | приближённые нули, дерево, RH-эквивалентность |
+| `is_approx_zero approx_zero_tree_decidable approx_zeros_enumerable strip_three_forms_equiv margin_decreasing/vanishes zeta_partial_positive integer_zeta_not_zero` | Definition/Lemma | приближённые нули, дерево, RH-эквивалентность |
 
 **Key lemmas (deep):**
 
 - **`strip_three_forms_equiv`** - RH переформулирована как ТРОЙНАЯ эквивалентность: нули-на-линии ⟺ процесс ⟺ неподвижная точка отражения. Не доказательство RH, а её переобрамление как разрешимого/процессного вопроса (вена C/E). Margins убывают как процесс. _(RH, three-equivalence, fixed-point, P4)_
 
 **Uniqueness - score 3 (new-framing).** Разрешимое дерево приближённых нулей + три эквивалентные формы утверждения о процессах полосы, без аксиом.
-> _Caveat:_ НЕ доказательство RH; переобрамление как процессный/неподвижно-точечный вопрос. RH остаётся open. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — RH_three_equiv → strip_three_forms_equiv. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.] [05.12.2026, Часть XIII, шаг 3, решение автора 52-а: доказательство zeta_1_unbounded заменено — стадия выписана (harmonic_index B, harmonic_unbounded_explicit из ZetaExplicitModulus.v), закон исключённого третьего не используется. По Print Assumptions все 41 объявление файла без допущений (прежде zeta_1_unbounded и zeta_1_no_approx_zero стояли на classic). Имя и формулировка прежние.] [05.12.2026, Часть XIII, шаг 8, решение автора 78-а: заголовок, роли, P4, заявка и классический аналог названы по смыслу — три эквивалентные формы утверждения о процессах полосы, а не «RH как тройная эквивалентность». Оценка прежняя.]
+> _Caveat:_ НЕ доказательство RH; переобрамление как процессный/неподвижно-точечный вопрос. RH остаётся open. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — RH_three_equiv → strip_three_forms_equiv. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.] [05.12.2026, Часть XIII, шаг 3, решение автора 52-а: доказательство zeta_1_unbounded заменено — стадия выписана (harmonic_index B, harmonic_unbounded_explicit из ZetaExplicitModulus.v), закон исключённого третьего не используется. По Print Assumptions все 41 объявление файла без допущений (прежде zeta_1_unbounded и zeta_1_no_approx_zero стояли на classic). Имя и формулировка прежние.] [05.12.2026, Часть XIII, шаг 8, решение автора 78-а: заголовок, роли, P4, заявка и классический аналог названы по смыслу — три эквивалентные формы утверждения о процессах полосы, а не «RH как тройная эквивалентность». Оценка прежняя.] [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — RH_epsilon → approx_zeros_enumerable, RH_epsilon_structural → approx_zeros_enumerable_structural. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.]
 
 ---
 
@@ -294,14 +294,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `ZeroLocus lee_yang_locus rh_locus ly_product rh_product both_codim_1 ly_proven rh_open different_geometry ising_Z lee_yang_theorem rh_theorem analogy_structure` | Definition/Lemma | Lee-Yang vs RH, геометрия, статус |
+| `ZeroLocus lee_yang_locus rh_locus ly_product rh_product both_codim_1 ly_proven rh_open different_geometry ising_Z lee_yang_theorem riemann_zero_statement analogy_structure` | Definition/Lemma | Lee-Yang vs RH, геометрия, статус |
 
 **Key lemmas (deep):**
 
 - **`different_geometry`** - Lee-Yang (нули Изинга на окружности, конечное произведение, ДОКАЗАН) vs RH (нули на линии, бесконечное произведение, OPEN) — аналогия точна, но геометрия и статус РАЗНЫЕ над Q. Честное разделение: аналогия не доказательство. _(lee-yang, RH, analogy, honest)_
 
 **Uniqueness - score 2 (new-framing).** Аналогия Lee-Yang↔RH над Q (оба codim-1), с ЧЕСТНЫМ различием (Lee-Yang доказан/конечен, RH open/бесконечен).
-> _Caveat:_ Lee-Yang↔RH аналогия известна (эвристика); ново — формальное Q-сравнение с честным различием статуса.
+> _Caveat:_ Lee-Yang↔RH аналогия известна (эвристика); ново — формальное Q-сравнение с честным различием статуса. [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — rh_theorem → riemann_zero_statement. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.]
 
 ---
 
@@ -340,7 +340,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Role.** Zeta/RH (Li as process). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ li_process; RH/YM проверки. _Roles:_ Li как процесс; разрешимые проверки. _Rules:_ rh_decidable; ym_decidable; process_cauchy. _P4:_ Li как Cauchy-процесс с РАЗРЕШИМЫМИ RH/YM проверками (Element).
+- **E/R/R.** _Elements:_ li_process; RH/YM проверки. _Roles:_ Li как процесс; разрешимые проверки. _Rules:_ li_process_value_rational; ym_decidable; process_cauchy. _P4:_ Li как Cauchy-процесс с РАЗРЕШИМЫМИ RH/YM проверками (Element).
 - **Classical counterpart.** Li coefficients as a process (nonneg on the line, decidable RH/YM checks) is the P4 view; NEW: only the framing: li_process as a Cauchy process with decidable RH/YM checks.
 - **Tags.** zeta, li-process, RH, decidable, new-framing
 
@@ -348,14 +348,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `li_process li_nonneg_if_on_line ym_check rh_check ym/rh_decidable process_cauchy p4_li_computable/verified li_process_summary` | Definition/Lemma | Li-процесс, разрешимые проверки, Cauchy June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `li_process li_nonneg_if_on_line ym_check rh_check ym/li_process_value_rational process_cauchy p4_li_computable/verified li_process_summary` | Definition/Lemma | Li-процесс, разрешимые проверки, Cauchy June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 
 **Key lemmas (deep):**
 
-- **`rh_decidable`** - RH-проверка на конечной стадии РАЗРЕШИМА (li_process нонотрицателен на линии), процесс Cauchy над Q. P4: RH как разрешимый процессный вопрос на каждой стадии (не доказательство полной RH). _(li-process, RH, decidable, P4)_
+- **`li_process_value_rational`** - RH-проверка на конечной стадии РАЗРЕШИМА (li_process нонотрицателен на линии), процесс Cauchy над Q. P4: RH как разрешимый процессный вопрос на каждой стадии (не доказательство полной RH). _(li-process, RH, decidable, P4)_
 
 **Uniqueness - score 2 (new-framing).** Li как Cauchy-процесс над Q с разрешимыми RH/YM проверками на стадиях.
-> _Caveat:_ Переобрамление; RH-проверка стадийна, не полное доказательство.
+> _Caveat:_ Переобрамление; RH-проверка стадийна, не полное доказательство. [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — rh_decidable → li_process_value_rational. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.]
 
 ---
 
@@ -502,7 +502,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Role.** Zeta/RH (honest meta-assessment). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** ToS zeta files
-- **E/R/R.** _Elements:_ доказанные пункты к RH; честный пробел. _Roles:_ оценка как честная роль (что доказано/не доказано). _Rules:_ conditional_rh_proved; strip_rational_is_half. _P4:_ ★ честный реестр: доказано (Li-вычислимость, неотрицательность на линии), conditional RH, strip_rational_is_half явно назван.
+- **E/R/R.** _Elements:_ доказанные пункты к RH; честный пробел. _Roles:_ оценка как честная роль (что доказано/не доказано). _Rules:_ li_nonneg_on_line_proved; strip_rational_is_half. _P4:_ ★ честный реестр: доказано (Li-вычислимость, неотрицательность на линии), conditional RH, strip_rational_is_half явно назван.
 - **Classical counterpart.** An honest assessment of what is and isn't proven toward RH (with YM/NS as siblings) is meta-commentary; NEW is only the explicit honest ledger: what is proved (Li computable, nonneg on line, ...), the conditional RH, and strip_rational_is_half.
 - **Tags.** zeta, RH, honest-gap, assessment, synthesis
 
@@ -510,14 +510,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `proved_li_computable/nonneg_on_line proved_weil_li_equiv proved_variance_bounded conditional_rh strip_rational_is_half three_problems_one_framework rh_grand_summary` | Definition/Lemma | ★ честный реестр доказанного и пробела June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `proved_li_computable/nonneg_on_line proved_weil_li_equiv proved_variance_bounded li_nonneg_on_line strip_rational_is_half three_problems_one_framework zeta_grand_summary` | Definition/Lemma | ★ честный реестр доказанного и пробела June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 
 **Key lemmas (deep):**
 
 - **`strip_rational_is_half`** - ★ Явно назван ЧЕСТНЫЙ ПРОБЕЛ: доказаны Li-вычислимость, неотрицательность на линии, ограниченность дисперсии, но НЕ полная RH (conditional только). Образец честности проекта — RH остаётся open, что доказано перечислено точно. _(RH, honest-gap, conditional)_
 
 **Uniqueness - score 3 (synthesis+observation).** Честный реестр к RH над Q: что ДОКАЗАНО (Li-вычислимость/неотрицательность/Weil-Li-эквив./дисперсия) vs strip_rational_is_half (полная RH не доказана, conditional).
-> _Caveat:_ НЕ доказательство RH; ценность — машинно-точная честная самооценка + единая рамка с YM/NS. [04.12.2026, Часть XIII, шаг 1: определение переименовано по смыслу (решение автора 36-б): the_honest_gap → strip_rational_is_half. Оно читается «всякое рациональное число между 0 и 1 равно 1/2», о нулях дзеты не говорит и опровергнуто без допущений (strip_rational_is_half_false, zeta/RH_ModelStatementsRefuted.v). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.]
+> _Caveat:_ НЕ доказательство RH; ценность — машинно-точная честная самооценка + единая рамка с YM/NS. [04.12.2026, Часть XIII, шаг 1: определение переименовано по смыслу (решение автора 36-б): the_honest_gap → strip_rational_is_half. Оно читается «всякое рациональное число между 0 и 1 равно 1/2», о нулях дзеты не говорит и опровергнуто без допущений (strip_rational_is_half_false, zeta/RH_ModelStatementsRefuted.v). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.] [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — conditional_rh → li_nonneg_on_line, conditional_rh_proved → li_nonneg_on_line_proved, tos_rh_verified → tos_zeta_err_verified, rh_grand_summary → zeta_grand_summary. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.]
 
 ---
 
@@ -537,14 +537,14 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `left_wall right_wall squeeze rh_gap rh_gap_approaches_half model_gap_to_zero p4_computability three_millennium rh_phase1_complete` | Definition/Lemma | зажатие, зазор, честное требование June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `left_wall right_wall squeeze rh_gap rh_gap_approaches_half model_gap_to_zero p4_computability three_millennium zeta_phase1_complete` | Definition/Lemma | зажатие, зазор, честное требование June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 
 **Key lemmas (deep):**
 
 - **`model_gap_to_zero`** - Зажатие к Re=1/2 (стены) приближает зазор, но RH ТРЕБУЕТ зазор→0 — честно помечено, что зажатие не замыкает. Образец честности: процесс приближается, но не достигает. _(RH, squeeze, honest)_
 
 **Uniqueness - score 2 (new-framing).** Фаза-1 зажатие к критической линии над Q (стены, зазор) с честным model_gap_to_zero.
-> _Caveat:_ Не доказательство RH; зажатие не замыкает (честно). [04.12.2026, Часть XIII, шаг 1: определение переименовано по смыслу (решение автора 36-б): rh_requires_gap_to_zero → model_gap_to_zero. Оно говорит о модельной ширине c/(1+|t|), а не о нулях дзеты, и опровергнуто без допущений (model_gap_to_zero_false, zeta/RH_ModelStatementsRefuted.v). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.]
+> _Caveat:_ Не доказательство RH; зажатие не замыкает (честно). [04.12.2026, Часть XIII, шаг 1: определение переименовано по смыслу (решение автора 36-б): rh_requires_gap_to_zero → model_gap_to_zero. Оно говорит о модельной ширине c/(1+|t|), а не о нулях дзеты, и опровергнуто без допущений (model_gap_to_zero_false, zeta/RH_ModelStatementsRefuted.v). Слова карточки о формулировке гипотезы и оценка оставлены прежними до слова автора.] [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — rh_phase1_complete → zeta_phase1_complete. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.]
 
 ---
 
@@ -571,7 +571,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **`the_wall`** - ★ Явно назван the_wall — остаток RH за безусловными результатами (zero-free Re=1, Мертенс, log-zeta нонотр.). Честное разделение: что доказано безусловно vs где стена. Три грани RH (ошибка ТРПЧ/критич. значение/симметрия). _(RH, unconditional, wall, honest)_
 
 **Uniqueness - score 2 (new-framing).** Фаза-2 над Q: безусловные результаты (zero-free Re=1, Мертенс, log-zeta≥0) отделены от the_wall (RH-остаток); три грани RH.
-> _Caveat:_ Не доказательство RH; честное разделение безусловное/стена. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — rh_three_faces → three_faces_combined; rh_phase2_complete → zeta_phase2_complete. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
+> _Caveat:_ Не доказательство RH; честное разделение безусловное/стена. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — rh_three_faces → three_faces_combined; rh_phase2_complete → zeta_phase2_complete. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.] [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — rh_phase2_unconditional → zeta_phase2_unconditional. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.]
 
 ---
 

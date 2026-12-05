@@ -177,7 +177,7 @@
    "line": 156,
    "theorem": null,
    "file": "src/zeta/RH_Phase1_Synthesis.v",
-   "claim": "`src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`; по `Print Assumptions` все 15 объявлений без допущений): `rh_phase1_complete` сводит в одну конъюнкцию шесть ранее доказанных фактов — расходимость при $k=1$, сходимость при $k\\ge 2$, неравенство $2(1+x)^2\\ge 0$, положительность частичных сумм, неподвижность $\\tfrac12$ при отражении $\\sigma\\mapsto 1-\\sigma$ и неравенство $\\texttt{dvp\\_boundary}<1$ для модельной границы; `left_wall`, `right_wall`, `squeeze` говорят о модельной ширине $\\texttt{dvp\\_width}=c/(1+|t|)$ (Глава 13.7). Дзета при комплексном аргументе и её нули в файл не входят: соединения неравенства и полюсной оценки в рассуждение о нулях в формализации нет. Полная аналитическая форма с комплексным логарифмом дзеты — классическая.",
+   "claim": "`src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`; по `Print Assumptions` все 15 объявлений без допущений): `zeta_phase1_complete` (до декабря 2026 года — `rh_phase1_complete`) сводит в одну конъюнкцию шесть ранее доказанных фактов — расходимость при $k=1$, сходимость при $k\\ge 2$, неравенство $2(1+x)^2\\ge 0$, положительность частичных сумм, неподвижность $\\tfrac12$ при отражении $\\sigma\\mapsto 1-\\sigma$ и неравенство $\\texttt{dvp\\_boundary}<1$ для модельной границы; `left_wall`, `right_wall`, `squeeze` говорят о модельной ширине $\\texttt{dvp\\_width}=c/(1+|t|)$ (Глава 13.7). Дзета при комплексном аргументе и её нули в файл не входят: соединения неравенства и полюсной оценки в рассуждение о нулях в формализации нет. Полная аналитическая форма с комплексным логарифмом дзеты — классическая.",
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). По компилятору все 15 объявлений RH_Phase1_Synthesis.v замкнуты (rh_phase1_complete сняла цену 05.12.2026 вместе с pole_unbounded)."
@@ -185,11 +185,20 @@
   {
    "line": 156,
    "theorem": "rh_phase1_complete",
-   "file": "src/zeta/RH_Phase1_Synthesis.v",
-   "claim": "по `Print Assumptions` все 15 объявлений без допущений): `rh_phase1_complete` сводит в одну конъюнкцию шесть ранее доказанных фактов — расходимость при $k=1$, сходимость при $k\\ge 2$, неравенство $2(1+x)^2\\ge 0$, положительность частичных сумм, неподвижность $\\tfrac12$ при отражении",
+   "claim": "(до декабря 2026 года — `rh_phase1_complete`) сводит в одну конъюнкцию шесть ранее доказанных фактов — расходимость при $k=1$, сходимость при $k\\ge 2$, неравенство $2(1+x)^2\\ge 0$, положительность частичных сумм, неподвижность $\\tfrac12$ при отражении $\\sigma\\mapsto 1-\\sigma$ и неравенство $\\texttt{dvp\\_boundary}<1$ для модельной границы; `left_wall`, `right_wall`, `squeeze` говорят о модельной ширине $\\texttt{dvp\\_width}=c/(1+|t|)$ (Глава 13.7). Дзета при комплексном аргументе и её нули в файл не входят: соединения неравенства и полюсной оценки в рассуждение о нулях в формализации нет. Полная аналитическая форма с комплексным логарифмом дзеты — классическая.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 05.12.2026 — zeta_phase1_complete (решение автора 77-а).",
+   "external": true
+  },
+  {
+   "line": 156,
+   "theorem": "zeta_phase1_complete",
+   "file": "src/zeta/RH_Phase1_Synthesis.v",
+   "claim": "по `Print Assumptions` все 15 объявлений без допущений): `zeta_phase1_complete` (до декабря 2026 года — `rh_phase1_complete`) сводит в одну конъюнкцию шесть ранее доказанных фактов — расходимость при $k=1$, сходимость при $k\\ge 2$, неравенство $2(1+x)^2\\ge 0$, положительность частичных",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem zeta_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 156,

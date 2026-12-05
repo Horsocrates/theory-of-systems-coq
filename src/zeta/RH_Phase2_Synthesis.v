@@ -157,8 +157,8 @@ Proof.
   intros k N. apply zeta_partial_positive.
 Qed.
 
-(** All unconditional results combined *)
-Theorem rh_phase2_unconditional :
+(** All unconditional results combined. Renamed 2026-12-05 from rh_phase2_unconditional. *)
+Theorem zeta_phase2_unconditional :
   (* Phase 1 results *)
   (forall t c, 0 < c -> dvp_boundary t c < 1) /\
   (forall x : Q, 0 <= mertens_f x) /\
@@ -332,7 +332,7 @@ Qed.
 (* ================================================================== *)
 
 Check three_faces_combined.
-Check rh_phase2_unconditional.
+Check zeta_phase2_unconditional.
 Check gap_what_we_proved.
 Check gap_current_limit.
 Check the_wall.
