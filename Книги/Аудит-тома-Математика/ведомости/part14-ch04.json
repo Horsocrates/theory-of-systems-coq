@@ -212,15 +212,24 @@
   },
   {
    "line": 123,
-   "theorem": "forget_embed_adjunction_tight",
-   "file": "src/LevelAdjunction.v",
-   "claim": "Поскольку единица — изоморфизм, сопряжение «тугое»; категорно это означает, что `embed`\n*вполне верен* (fully faithful). Машинно явно доказана *верность* (`embed_faithful`),\nа *полнота* следует из изоморфности единицы\n(`forget_embed_adjunction_tight`) — это согласуется с\nтем, что мы уже знали про `embed` напрямую.",
+   "theorem": "embed_full",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "Поскольку единица — изоморфизм (`forget_embed_adjunction_tight`), сопряжение «тугое»; категорно\nэто означает, что `embed` *вполне верен* (fully faithful). Обе половины доказаны машинно:\n*верность* (`embed_faithful`) и *полнота* (`embed_full`) — всякий морфизм между вложенными\nсистемами приходит снизу.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.2. 05.12.2026, первая вычитка. Место П2 таблицы. Страница говорит: верность доказана явно, полнота «следует из изоморфности единицы». Названное утверждение forget_embed_adjunction_tight говорит: единица есть изоморфизм в SystemCat L. Утверждения о полноте embed в формализации нет. Черновая проверка вне хранилища доказала is_full (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L) в три строки, без допущений. Шаг 1 плана: внести утверждение в формализацию. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Правки страниц подготовлены (правки-часть-XIV/шаг-01-уровни.txt, 7 правок), ждут слова автора — вопрос 84.]"
+   "verdict": "ok",
+   "note": "Место 4.2. 05.12.2026, первая вычитка. Место П2 таблицы. Страница говорит: верность доказана явно, полнота «следует из изоморфности единицы». Названное утверждение forget_embed_adjunction_tight говорит: единица есть изоморфизм в SystemCat L. Утверждения о полноте embed в формализации нет. Черновая проверка вне хранилища доказала is_full (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L) в три строки, без допущений. Шаг 1 плана: внести утверждение в формализацию. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
   },
   {
-   "line": 134,
+   "line": 123,
+   "theorem": "forget_embed_adjunction_tight",
+   "file": "src/LevelAdjunction.v",
+   "claim": "Поскольку единица — изоморфизм (`forget_embed_adjunction_tight`), сопряжение «тугое»; категорно",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelAdjunction.v:318): Lemma forget_embed_adjunction_tight : forall (L : Level) (S : System L), is_iso (SystemCat L) S (forget_obj L (embed_obj L S) (embed_is_forgettable L S)) (adjunction_unit_component L S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
    "theorem": "P2_holds",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "Этот тезис собран машинно: `P2_categorical`/`P2_holds` (сопряжение на каждом уровне),",
@@ -229,7 +238,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:59): Theorem P2_holds : forall L, P2_categorical L. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 135,
+   "line": 134,
    "theorem": "P2_unit_is_iso",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "`P2_unit_is_iso`, `P2_counit_is_iso_forgettable`, и обобщающая",
@@ -238,7 +247,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:65): Theorem P2_unit_is_iso : forall L (S : System L), is_isomorphism L (adjunction_unit_component L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 135,
+   "line": 134,
    "theorem": "P2_counit_is_iso_forgettable",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "`P2_unit_is_iso`, `P2_counit_is_iso_forgettable`, и обобщающая",
@@ -247,7 +256,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:72): Theorem P2_counit_is_iso_forgettable : forall L (T : System (LS L)) (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 136,
+   "line": 135,
    "theorem": "P2_grand_summary",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "`P2_grand_summary`.",
@@ -256,13 +265,40 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:341): Theorem P2_grand_summary : (forall L, P2_categorical L) /\\ (forall L S, is_isomorphism L (adjunction_unit_component L S)) /\\ (forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf)) /\\ (forall L, exists T, ~ is_forgettable L T). По компилятору: замкнуто (Closed under the global context)."
   },
   {
+   "line": 138,
+   "theorem": "P1_obstruction_is_identity_level",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "**Что видит тождество и что видит изоморфизм.**  Из обструкции P1 следует, что `forget`\nчастичен: среди систем уровня $LS L$ есть незабываемые (`complementarity_not_equivalence`), и\nни одна из них не равна вложенной системе (`embed_never_equals_unforgettable`,\n`embed_misses_witness_system`) — `embed` сохраняет свидетеля, а у незабываемой системы\nсвидетель лежит не ниже $L$. В этом и состоит *асимметрия* дополнительности\n(`complementarity_asymmetry`): вверх-и-вниз возвращает исходное ($\\texttt{forget}\\circ\\texttt{embed}=\\mathrm{id}$),\nвниз-и-вверх определён на забываемой части и возвращает там исходную систему\n(`embed_forget_obj_eq`). Образ `embed` с точностью до тождества — ровно забываемая часть\n(`embed_image_is_forgettable_part`).\n\nМорфизм систем задан на носителе и предикате; свидетель в него не входит. Поэтому изоморфизм\nобструкцию P1 не различает: выше дна иерархии каждая система верхнего уровня изоморфна вложенной\n(`embed_ess_surjective_above_bottom`); незабываемая система изоморфна вложенной и не равна ни\nодной (`P1_obstruction_is_identity_level`); сама забываемость меняется при изоморфизме\n(`forgettable_not_iso_invariant`). Спуск со сменой свидетеля определён на всех системах\n(`RewitnessFunctor`) и вместе с `embed` даёт эквивалентность категорий соседних уровней выше дна\n(`level_equiv_above_bottom`). На дне систем нет (`no_system_at_bottom`), и эквивалентности там\nнет (`no_equivalence_at_bottom`). Асимметрия, таким образом, стоит на уровне тождества свидетеля:\nэто P3 из 14.3 — изоморфизм строго слабее лейбницева равенства, — теперь между уровнями.[^9]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
+  },
+  {
    "line": 139,
    "theorem": "complementarity_not_equivalence",
    "file": "src/process/ProcessAdjunction.v",
-   "claim": "**Это *не* эквивалентность.**  Из обструкции P1 следует, что `forget`\n*не* тотален, а значит сопряжение *не* есть эквивалентность категорий\n(`complementarity_not_equivalence`): среди систем уровня $LS L$ есть незабываемые, до\nкоторых снизу не дотянуться. В этом и состоит *асимметрия* дополнительности\n(`complementarity_asymmetry`): вверх-и-вниз возвращает исходное ($\\texttt{forget}\\circ\\texttt{embed}=\\mathrm{id}$),\nно вниз-и-вверх покрывает лишь забываемую часть.",
+   "claim": "частичен: среди систем уровня $LS L$ есть незабываемые (`complementarity_not_equivalence`), и",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Правки страниц подготовлены (правки-часть-XIV/шаг-01-уровни.txt, 7 правок), ждут слова автора — вопрос 84.]"
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:182): Theorem complementarity_not_equivalence : forall L, exists T : System (LS L), ~ is_forgettable L T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 140,
+   "theorem": "embed_never_equals_unforgettable",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "ни одна из них не равна вложенной системе (`embed_never_equals_unforgettable`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:259): Theorem embed_never_equals_unforgettable : forall (L : Level) (S : System L) (T : System (LS L)), ~ is_forgettable L T -> embed_obj L S <> T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 141,
+   "theorem": "embed_misses_witness_system",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "`embed_misses_witness_system`) — `embed` сохраняет свидетеля, а у незабываемой системы",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:267): Theorem embed_misses_witness_system : forall (L : Level) (S : System L), embed_obj L S <> witness_L_system L. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 143,
@@ -274,7 +310,61 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:168): Theorem complementarity_asymmetry : forall L (T : System (LS L)) (Hf : is_forgettable L T), exists eps : SystemMorphism (LS L) (embed_obj L (forget_obj L T Hf)) T, forall e, sm_map (LS L) _ T eps e = e. По компилятору: замкнуто (Closed under the global context)."
   },
   {
+   "line": 145,
+   "theorem": "embed_forget_obj_eq",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "(`embed_forget_obj_eq`). Образ `embed` с точностью до тождества — ровно забываемая часть",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:290): Theorem embed_forget_obj_eq : forall (L : Level) (T : System (LS L)) (Hf : is_forgettable L T), embed_obj L (forget_obj L T Hf) = T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 146,
+   "theorem": "embed_image_is_forgettable_part",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "(`embed_image_is_forgettable_part`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:300): Theorem embed_image_is_forgettable_part : forall (L : Level) (T : System (LS L)), is_forgettable L T <-> exists S : System L, embed_obj L S = T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "embed_ess_surjective_above_bottom",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "(`embed_ess_surjective_above_bottom`); незабываемая система изоморфна вложенной и не равна ни",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:160): Theorem embed_ess_surjective_above_bottom : forall (L : Level), is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 152,
+   "theorem": "forgettable_not_iso_invariant",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "(`forgettable_not_iso_invariant`). Спуск со сменой свидетеля определён на всех системах",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:311): Theorem forgettable_not_iso_invariant : forall (L : Level), exists (T1 T2 : System (LS (LS L))) (f : SystemMorphism (LS (LS L)) T1 T2), is_isomorphism (LS (LS L)) f /\\ is_forgettable (LS L) T1 /\\ ~ is_forgettable (LS L) T2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 154,
+   "theorem": "no_system_at_bottom",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "(`level_equiv_above_bottom`). На дне систем нет (`no_system_at_bottom`), и эквивалентности там",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:224): Theorem no_system_at_bottom : System L1 -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
    "line": 155,
+   "theorem": "no_equivalence_at_bottom",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "нет (`no_equivalence_at_bottom`). Асимметрия, таким образом, стоит на уровне тождества свидетеля:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:239): Theorem no_equivalence_at_bottom : CatEquiv (SystemCat L1) (SystemCat (LS L1)) -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 167,
    "theorem": "ce_unit_is_nat_iso",
    "file": "src/category/EquivalenceOfCategories.v",
    "claim": "естественными изоморфизмами (`ce_unit_is_nat_iso`, `ce_counit_is_nat_iso`), а оба",
@@ -283,7 +373,7 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:81): Lemma ce_unit_is_nat_iso : forall (C D : Category) (E : CatEquiv C D), NaturalIso C C (id_functor C) (compose_functor C D C (ce_G E) (ce_F E)) (ce_unit E). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 155,
+   "line": 167,
    "theorem": "ce_counit_is_nat_iso",
    "file": "src/category/EquivalenceOfCategories.v",
    "claim": "естественными изоморфизмами (`ce_unit_is_nat_iso`, `ce_counit_is_nat_iso`), а оба",
@@ -292,7 +382,7 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:89): Lemma ce_counit_is_nat_iso : forall (C D : Category) (E : CatEquiv C D), NaturalIso D D (compose_functor D C D (ce_F E) (ce_G E)) (id_functor D) (ce_counit E). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 156,
+   "line": 168,
    "theorem": "equiv_F_ess_surjective",
    "file": "src/category/EquivalenceOfCategories.v",
    "claim": "функтора — *существенно сюръективны* (`equiv_F_ess_surjective`,",
@@ -301,7 +391,7 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:139): Lemma equiv_F_ess_surjective : forall (C D : Category) (E : CatEquiv C D), is_ess_surjective C D (ce_F E). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 157,
+   "line": 169,
    "theorem": "equiv_G_ess_surjective",
    "file": "src/category/EquivalenceOfCategories.v",
    "claim": "`equiv_G_ess_surjective`): каждый объект цели изоморфен образу некоторого объекта источника.",
@@ -310,15 +400,16 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:147): Lemma equiv_G_ess_surjective : forall (C D : Category) (E : CatEquiv C D), is_ess_surjective D C (ce_G E). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 167,
-   "theorem": null,
-   "claim": "**Контраст с уровнями.**  Сопряжение $\\texttt{embed}\\dashv\\texttt{forget}$ даже *туже*, чем\nнужно для эквивалентности (единица — изоморфизм *всегда*, коединица — изоморфизм *на\nзабываемой части*), — и всё же эквивалентностью *не* является: `embed` не существенно\nсюръективен (незабываемые системы P1). Значит $\\Sys(L)$ сидит в $\\Sys(LS L)$ как полная\nроль-подчасть с частичным возвратом (`forget`) на забываемых объектах, но не исчерпывает её.",
+   "line": 179,
+   "theorem": "level_equiv_above_bottom",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "**Уровни в этой рамке.**  У сопряжения $\\texttt{embed}\\dashv\\texttt{forget}$ единица —\nизоморфизм *всегда*, коединица — изоморфизм *на забываемой части*; `forget` сохраняет свидетеля и\nпотому частичен. Мерой `CatEquiv` соседние уровни выше дна *эквивалентны*: `embed` полон, верен\nи существенно сюръективен, обратным ходом служит спуск со сменой свидетеля\n(`level_equiv_above_bottom`). Значит $\\Sys(L)$ сидит в $\\Sys(LS L)$ как полная роль-подчасть:\nс точностью до изоморфизма она исчерпывает верхний уровень, с точностью до тождества — его\nзабываемую часть. На дне иерархии нижний уровень пуст, и эквивалентности там нет\n(`no_equivalence_at_bottom`).",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Правки страниц подготовлены (правки-часть-XIV/шаг-01-уровни.txt, 7 правок), ждут слова автора — вопрос 84.]"
+   "verdict": "ok",
+   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
   },
   {
-   "line": 207,
+   "line": 223,
    "theorem": "P1_obstructs_total_forget",
    "file": "src/LevelFunctors.v",
    "claim": "обструкцией P1 (`P1_obstructs_total_forget`, разрешимо). Их связь — сопряжение",
@@ -327,23 +418,23 @@
    "note": "Формулировка сверена с файлом (LevelFunctors.v:353): Theorem P1_obstructs_total_forget : forall (L : Level), exists S : System (LS L), ~ is_forgettable L S. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 208,
+   "line": 224,
    "theorem": null,
-   "claim": "единицей-изоморфизмом (откуда\n`embed` вполне верен)",
+   "claim": "единицей-изоморфизмом\n(`embed` вполне верен: `embed_faithful`, `embed_full`)",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.2. 05.12.2026, первая вычитка. Место П2 таблицы. Страница говорит: верность доказана явно, полнота «следует из изоморфности единицы». Названное утверждение forget_embed_adjunction_tight говорит: единица есть изоморфизм в SystemCat L. Утверждения о полноте embed в формализации нет. Черновая проверка вне хранилища доказала is_full (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L) в три строки, без допущений. Шаг 1 плана: внести утверждение в формализацию. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Правки страниц подготовлены (правки-часть-XIV/шаг-01-уровни.txt, 7 правок), ждут слова автора — вопрос 84.]"
+   "verdict": "ok",
+   "note": "Место 4.2. 05.12.2026, первая вычитка. Место П2 таблицы. Страница говорит: верность доказана явно, полнота «следует из изоморфности единицы». Названное утверждение forget_embed_adjunction_tight говорит: единица есть изоморфизм в SystemCat L. Утверждения о полноте embed в формализации нет. Черновая проверка вне хранилища доказала is_full (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L) в три строки, без допущений. Шаг 1 плана: внести утверждение в формализацию. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
   },
   {
-   "line": 209,
+   "line": 225,
    "theorem": null,
-   "claim": "Сопряжение *не* эквивалентность — ровно из-за P1.",
+   "claim": "Обструкция P1 стоит на уровне тождества свидетеля; с точностью до изоморфизма соседние уровни выше дна эквивалентны (`level_equiv_above_bottom`).",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Правки страниц подготовлены (правки-часть-XIV/шаг-01-уровни.txt, 7 правок), ждут слова автора — вопрос 84.]"
+   "verdict": "ok",
+   "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
   },
   {
-   "line": 214,
+   "line": 230,
    "theorem": null,
    "claim": "Имя «дополнительность» и монада/комонада — `ProcessAdjunction.v` (синтетический слой, числит `classic`)",
    "page_price": "числит classic",
@@ -351,7 +442,7 @@
    "note": "Место 4.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты; импорт Classical в файле есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению."
   },
   {
-   "line": 216,
+   "line": 232,
    "theorem": null,
    "claim": "но **локальный слой** `src/category/`\n(коммит `90ebd74`), ожидает `git push`.",
    "page_price": "0 аксиом",
@@ -359,7 +450,7 @@
    "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 7 и 2 Qed верен. Место П11 таблицы."
   },
   {
-   "line": 225,
+   "line": 241,
    "theorem": "level_lt_trans",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
@@ -368,7 +459,7 @@
    "note": "Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:104): Lemma level_lt_trans : forall l1 l2 l3, l1 << l2 -> l2 << l3 -> l1 << l3. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 225,
+   "line": 241,
    "theorem": "level_lt_LS",
    "file": "src/UniversePolymorphism.v",
    "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
@@ -377,7 +468,7 @@
    "note": "Формулировка сверена с файлом (UniversePolymorphism.v:74): Lemma level_lt_LS : forall l, l << LS l. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 225,
+   "line": 241,
    "theorem": "level_lt_irrefl",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
@@ -386,7 +477,7 @@
    "note": "Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:96): Lemma level_lt_irrefl : forall l, ~ (l << l). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 225,
+   "line": 241,
    "theorem": "level_lt_dec",
    "file": "src/UniversePolymorphism.v",
    "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
@@ -395,7 +486,7 @@
    "note": "Формулировка сверена с файлом (UniversePolymorphism.v:113): Lemma level_lt_dec : forall (l1 l2 : Level), {l1 << l2} + {~ l1 << l2}. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 226,
+   "line": 242,
    "theorem": "_to_L",
    "claim": "`_to_L`",
    "page_price": "",
@@ -404,7 +495,7 @@
    "external": true
   },
   {
-   "line": 226,
+   "line": 242,
    "theorem": "embed_is_forgettable",
    "file": "src/LevelFunctors.v",
    "claim": "из них 3 закрыты `Defined.` — `embed_is_forgettable`, `embed_2_forgettable_to_LS`/`_to_L`, — остальные `Qed.`): `embed_obj`, `embed_mor`, `EmbedFunctor`, `embed_obj_elem_eq`, `embed_faithful`, `embed_preserves_iso`, `embed_empty_is_initial` и др.",
@@ -413,7 +504,7 @@
    "note": "Формулировка сверена с файлом (LevelFunctors.v:204): Lemma embed_is_forgettable : forall (L : Level) (S : System L), is_forgettable L (embed_obj L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 226,
+   "line": 242,
    "theorem": "embed_2_forgettable_to_LS",
    "file": "src/LevelFunctors.v",
    "claim": "из них 3 закрыты `Defined.` — `embed_is_forgettable`, `embed_2_forgettable_to_LS`/`_to_L`, — остальные `Qed.`): `embed_obj`, `embed_mor`, `EmbedFunctor`, `embed_obj_elem_eq`, `embed_faithful`, `embed_preserves_iso`, `embed_empty_is_initial` и др.",
@@ -422,7 +513,7 @@
    "note": "Формулировка сверена с файлом (LevelFunctors.v:383): Lemma embed_2_forgettable_to_LS : forall (L : Level) (S : System L), is_forgettable (LS L) (embed_obj_2 L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 228,
+   "line": 244,
    "theorem": null,
    "claim": "В старых *шапках* файлов (`LevelAdjunction.v`, `ProcessAdjunction.v`) может встречаться обратная *словесная* маркировка ролей",
    "page_price": "",
@@ -430,7 +521,7 @@
    "note": "Место 4.5. 05.12.2026, первая вычитка. Страница права: направление задаёт хом-биекция, embed — левый сопряжённый. Шапки файлов говорят обратное: LevelAdjunction.v, строки 1, 4, 7 («forget -| embed», «embed -> Right Adjoint, forget -> Left Adjoint»), process/ProcessAdjunction.v, строка 3 («Embed as right adjoint, Forget as left adjoint»). Место П12 таблицы: правка шапок — по слову автора."
   },
   {
-   "line": 228,
+   "line": 244,
    "theorem": "Embed",
    "claim": "`Embed`",
    "page_price": "",
@@ -439,7 +530,7 @@
    "external": true
   },
   {
-   "line": 228,
+   "line": 244,
    "theorem": "Forget",
    "claim": "`Forget`",
    "page_price": "",
@@ -448,7 +539,7 @@
    "external": true
   },
   {
-   "line": 229,
+   "line": 245,
    "theorem": "_2",
    "claim": "`_2`",
    "page_price": "",
@@ -457,7 +548,7 @@
    "external": true
   },
   {
-   "line": 229,
+   "line": 245,
    "theorem": "_is_iso",
    "claim": "`_is_iso`",
    "page_price": "",
@@ -466,7 +557,7 @@
    "external": true
   },
   {
-   "line": 229,
+   "line": 245,
    "theorem": "_T",
    "claim": "`_T`",
    "page_price": "",
@@ -475,7 +566,7 @@
    "external": true
   },
   {
-   "line": 229,
+   "line": 245,
    "theorem": "embed_reflects_iso",
    "file": "src/LevelAdjunction.v",
    "claim": "в `origin/main`): `adj_forward`/`adj_backward`, `level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
@@ -484,7 +575,7 @@
    "note": "Формулировка сверена с файлом (LevelAdjunction.v:277): Lemma embed_reflects_iso : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_isomorphism (LS L) (embed_mor L S1 S2 f) -> is_isomorphism L f. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 229,
+   "line": 245,
    "theorem": "adj_preserves_iso",
    "file": "src/LevelAdjunction.v",
    "claim": "`level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
@@ -493,7 +584,7 @@
    "note": "Формулировка сверена с файлом (LevelAdjunction.v:405): Lemma adj_preserves_iso : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T) (f : SystemMorphism (LS L) (embed_obj L S) T), is_isomorphism (LS L) f -> is_isomorphism L (adj_forward L S T Hf f). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 229,
+   "line": 245,
    "theorem": "adj_reflects_iso",
    "file": "src/LevelAdjunction.v",
    "claim": "`level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
@@ -502,7 +593,7 @@
    "note": "Формулировка сверена с файлом (LevelAdjunction.v:426): Lemma adj_reflects_iso : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T) (f : SystemMorphism (LS L) (embed_obj L S) T), is_isomorphism L (adj_forward L S T Hf f) -> is_isomorphism (LS L) f. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 230,
+   "line": 246,
    "theorem": null,
    "claim": "Файл лежит в *процессном* слое и импортирует `Classical`, поэтому наследует `classic` в ярусе",
    "page_price": "наследует classic",
@@ -510,7 +601,7 @@
    "note": "Место 4.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты; импорт Classical в файле есть, утверждения его не используют. В шапке файла стоит «AXIOMS: classic» и счёт «35 Qed» при 28 в файле — место П12. Место П10 таблицы: ярус назначает компилятор по утверждению."
   },
   {
-   "line": 230,
+   "line": 246,
    "theorem": "monad_is_identity",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "Здесь же — монада $\\texttt{forget}\\circ\\texttt{embed}$ (которая *есть тождество*, `monad_is_identity`) и комонада $\\texttt{embed}\\circ\\texttt{forget}$ (`comonad_counit_is_iso`).",
@@ -519,7 +610,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 230,
+   "line": 246,
    "theorem": "comonad_counit_is_iso",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "Здесь же — монада $\\texttt{forget}\\circ\\texttt{embed}$ (которая *есть тождество*, `monad_is_identity`) и комонада $\\texttt{embed}\\circ\\texttt{forget}$ (`comonad_counit_is_iso`).",
@@ -528,7 +619,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 231,
+   "line": 247,
    "theorem": null,
    "claim": "**локальный слой** `src/category/`, коммит `90ebd74`, ожидает `git push`",
    "page_price": "0 аксиом",
@@ -536,7 +627,7 @@
    "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
   },
   {
-   "line": 231,
+   "line": 247,
    "theorem": null,
    "claim": "В отличие от `LevelFunctors.v`/`LevelAdjunction.v` (в `origin/main`), этот раздел опирается на *локальный* слой `src/category/` — до `push` его статус не смешиваем с подтверждённым `origin/main`.",
    "page_price": "",
@@ -544,7 +635,7 @@
    "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы."
   },
   {
-   "line": 231,
+   "line": 247,
    "theorem": "equiv_F_preserves_iso",
    "file": "src/category/EquivalenceOfCategories.v",
    "claim": "**локальный слой** `src/category/`, коммит `90ebd74`, ожидает `git push`): `Record CatEquiv`, `ce_unit_is_nat_iso`, `ce_counit_is_nat_iso`, `equiv_F_ess_surjective`, `equiv_G_ess_surjective`, `equiv_sym`, `equiv_F_preserves_iso`; определения `is_ess_surjective`/`is_faithful`/`is_full`.",
@@ -553,7 +644,7 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:172): Lemma equiv_F_preserves_iso : forall (C D : Category) (E : CatEquiv C D) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso D (fobj (ce_F E) a) (fobj (ce_F E) b) (fmor (ce_F E) f). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 232,
+   "line": 248,
    "theorem": null,
    "claim": "(2 Qed, 0 аксиом; локальный слой)",
    "page_price": "0 аксиом",
@@ -561,7 +652,7 @@
    "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 2 Qed верен. Место П11 таблицы."
   },
   {
-   "line": 232,
+   "line": 248,
    "theorem": "id_equiv_unit_components",
    "file": "src/category/IdentityEquivalence.v",
    "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом; локальный слой): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
@@ -570,13 +661,67 @@
    "note": "Формулировка сверена с файлом (category/IdentityEquivalence.v:77): Lemma id_equiv_unit_components : forall (C : Category) (a : cat_obj C), cat_mor_eq C a a (nt_comp (ce_unit (id_equiv C)) a) (cat_id C a). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 232,
+   "line": 248,
    "theorem": "id_equiv_ess_surjective",
    "file": "src/category/IdentityEquivalence.v",
    "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом; локальный слой): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/IdentityEquivalence.v:85): Lemma id_equiv_ess_surjective : forall (C : Category), is_ess_surjective C C (ce_F (id_equiv C)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 249,
+   "theorem": "embed_faithful_functor",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "[^9]: `src/category/LevelEmbeddingEquivalence.v` (20 Qed, 0 аксиом): `embed_full`, `embed_faithful_functor`; спуск со сменой свидетеля — `rewitness_obj`, `RewitnessFunctor`, `embed_rewitness_iso`, `rewitness_embed_iso`; `embed_ess_surjective_above_bottom`, `level_equiv_above_bottom`; дно — `no_system_at_bottom`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:64): Theorem embed_faithful_functor : forall (L : Level), is_faithful (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 249,
+   "theorem": "embed_rewitness_iso",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "спуск со сменой свидетеля — `rewitness_obj`, `RewitnessFunctor`, `embed_rewitness_iso`, `rewitness_embed_iso`; `embed_ess_surjective_above_bottom`, `level_equiv_above_bottom`; дно — `no_system_at_bottom`, `embed_not_ess_surjective_at_bottom`, `no_equivalence_at_bottom`; тождество свидетеля",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:136): Theorem embed_rewitness_iso : forall (L : Level) (T : System (LS (LS L))), is_isomorphism (LS (LS L)) (up_down_mor L T). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 249,
+   "theorem": "rewitness_embed_iso",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "спуск со сменой свидетеля — `rewitness_obj`, `RewitnessFunctor`, `embed_rewitness_iso`, `rewitness_embed_iso`; `embed_ess_surjective_above_bottom`, `level_equiv_above_bottom`; дно — `no_system_at_bottom`, `embed_not_ess_surjective_at_bottom`, `no_equivalence_at_bottom`; тождество свидетеля — `embed_never_equals_unforgettable`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:153): Theorem rewitness_embed_iso : forall (L : Level) (S : System (LS L)), is_isomorphism (LS L) (down_up_mor L S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 249,
+   "theorem": "embed_not_ess_surjective_at_bottom",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "дно — `no_system_at_bottom`, `embed_not_ess_surjective_at_bottom`, `no_equivalence_at_bottom`; тождество свидетеля — `embed_never_equals_unforgettable`, `embed_misses_witness_system`, `level_lt_proof_unique`, `embed_forget_obj_eq`, `embed_image_is_forgettable_part`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:230): Theorem embed_not_ess_surjective_at_bottom : ~ is_ess_surjective (SystemCat L1) (SystemCat (LS L1)) (EmbedFunctor L1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 249,
+   "theorem": "level_lt_proof_unique",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "тождество свидетеля — `embed_never_equals_unforgettable`, `embed_misses_witness_system`, `level_lt_proof_unique`, `embed_forget_obj_eq`, `embed_image_is_forgettable_part`, `forgettable_not_iso_invariant`, `P1_obstruction_is_identity_level`; свод — `level_embedding_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:277): Lemma level_lt_proof_unique : forall (a b : Level) (p q : a << b), p = q. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 249,
+   "theorem": "level_embedding_synthesis",
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "claim": "свод — `level_embedding_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:346): Theorem level_embedding_synthesis : (forall L, is_full (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L)) /\\ (forall L, is_faithful (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L)) /\\ (forall L, is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L))) /\\ (~ is_ess_surjective (SystemCat L1) (SystemCat (LS L1)) (EmbedFunctor L1)). По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }
