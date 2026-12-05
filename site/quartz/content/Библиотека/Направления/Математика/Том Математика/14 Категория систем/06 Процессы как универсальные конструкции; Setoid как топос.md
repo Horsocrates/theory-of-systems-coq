@@ -29,8 +29,10 @@ ToS понимает *универсальные конструкции*: пре
 
 **Произведение — процесс пар.**  $A\times B$ есть поточечное спаривание
 `process_product`: $n\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты
-(`product_fst`/`_snd`), спаривание единственно (`product_universal`), и если обе
-компоненты Коши, то и произведение (`product_cauchy`).
+(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно
+(`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;
+вместе с существованием это универсальное свойство произведения — `product_universal_property`),
+и если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]
 
 **Уравнитель — процесс разностей.**  $\mathrm{eq}(f,g)$ есть `equalizer_process` $f g
 = \lambda n. f n - g n$. Он сходится к нулю ровно тогда, когда $f$ и $g$ эквивалентны как процессы
@@ -51,8 +53,23 @@ $$
 \texttt{directed\_colimit}\ \mathrm{chain}\ =\ \lambda n. \mathrm{chain} n n
 $$
 
-(`colimit_diagonal`). Это и есть P4 во плоти: «копредел цепи $a_0,a_1,…$ есть сам
-процесс $a$» — никакого завершённого предельного объекта не требуется и не вводится.
+(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ
+делает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних
+стадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней
+стремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные
+диагонали (`diagonal_is_the_limit`); предел любой цепи единствен с точностью до эквивалентности
+процессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):
+её согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел
+своих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во
+плоти: «копредел цепи $a_0,a_1,…$ есть сам процесс $a$» — никакого завершённого предельного объекта
+не требуется и не вводится.
+
+Правило здесь несущее: игольчатая цепь (член $k$ равен 1 на стадии $k$ и 0 на остальных) стремится
+к нулевому процессу, а её диагональ постоянно равна 1 — предел у цепи есть, и это другой процесс
+(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь
+стремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел
+цепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.
+Универсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]
 
 Тот же урок проходит через весь том: $ℝ$ — процесс (Часть IV), $\overline{ℚ}$ — башня без
 максимальной ступени (Часть XI), многообразие — процесс (Часть XII). Категорно он называется одним
@@ -144,7 +161,7 @@ P4.
 
 | **Компонент** | **Что фиксирует** | **E/R/R-категория** |
 |---|---|---|
-| универсальные свойства ($\beta$/$\eta$); Коши-сохранение; сетоидное равенство | конституцию конструкций | Правило (L5) |
+| универсальные свойства ($\beta$/$\eta$); Коши-сохранение; согласованность цепи; сетоидное равенство | конституцию конструкций | Правило (L5) |
 | проекции/медиаторы; eval/curry; `char`; процесс-как-копредел | статус универсальных стрелок | Роль (L4) |
 | пары, разности, диагональ; сетоиды, $Prop$ | финитно актуальные носители | Элемент (L1${}+{}$P4) |
 
@@ -156,7 +173,7 @@ P4.
 
 Универсальные конструкции получили два согласных прочтения. *Процессное* (P4 буквально):
 произведение — процесс пар, уравнитель — процесс разностей, копроизведение — переплетение, а
-**копредел есть сам процесс** (диагональ $\mathrm{chain} n n$) — флагман P4. *Сетоидно-топосное*:
+**копредел есть сам процесс** (диагональ $\mathrm{chain} n n$; для согласованной цепи она — предел цепи, единственный с точностью до эквивалентности процессов: `diagonal_is_the_limit`) — флагман P4. *Сетоидно-топосное*:
 $\SetoidCat$ несёт конечные (ко)пределы, декартову замкнутость и предикатный классификатор подобъектов —
 конструктивный предикатный топос-слой. Оба прочтения суть одно P4-движение: потенциальное вместо
 завершённого.
@@ -182,6 +199,7 @@ $\SetoidCat$ несёт конечные (ко)пределы, декартов�
 [^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.
 [^5]: `src/category/SetoidExponential.v` (2 Qed, 0 Admitted, 0 аксиом; локальный слой): `exp_setoid`, `setoid_eval`, `curry_app`, `setoid_curry`, `exp_beta`, `exp_unique`.
 [^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.
+[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`.
 
 ---
 

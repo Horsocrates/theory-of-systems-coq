@@ -167359,11 +167359,11 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    17,
-   69,
-   165,
-   175,
-   179,
-   180
+   86,
+   182,
+   192,
+   196,
+   197
   ],
   "auto": true
  },
@@ -167385,7 +167385,7 @@
   "note": "имя модуля; файл существует",
   "lines": [
    17,
-   179
+   196
   ],
   "auto": true
  },
@@ -167407,11 +167407,11 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    18,
-   66,
-   69,
-   166,
-   179,
-   180
+   83,
+   86,
+   183,
+   196,
+   197
   ],
   "auto": true
  },
@@ -167433,9 +167433,9 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    20,
-   112,
-   170,
-   181
+   129,
+   187,
+   198
   ],
   "auto": true
  },
@@ -167443,23 +167443,23 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
   "line": 30,
-  "claim": "**Произведение — процесс пар.**  $A\\times B$ есть поточечное спаривание\n`process_product`: $n\\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты\n(`product_fst`/`_snd`), спаривание единственно (`product_universal`), и если обе\nкомпоненты Коши, то и произведение (`product_cauchy`).",
-  "theorem": "product_universal",
-  "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 76,
-  "file_num": 872,
-  "kind": "Lemma",
-  "statement": "Lemma product_universal : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n.",
+  "claim": "**Произведение — процесс пар.**  $A\\times B$ есть поточечное спаривание\n`process_product`: $n\\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты\n(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно\n(`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;\nвместе с существованием это универсальное свойство произведения — `product_universal_property`),\nи если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]",
+  "theorem": "pairing_unique",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 101,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem pairing_unique : forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product). Доказано: pairing_unique, pairing_unique_leibniz, two_pairings_agree, product_universal_property. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Правки страницы подготовлены (правки-часть-XIV/шаг-02-процессы.txt, 5 правок), ждут слова автора — вопрос 85.]",
+  "note": "Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product). Доказано: pairing_unique, pairing_unique_leibniz, two_pairings_agree, product_universal_property. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]",
   "lines": [
-   32,
-   179
+   33,
+   202
   ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
  },
  {
   "batch": "audit-part-14",
@@ -167479,7 +167479,8 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    31,
-   179
+   33,
+   196
   ],
   "auto": true,
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
@@ -167502,14 +167503,14 @@
   "note": "Сокращённая запись имени product_snd (process/ProcessLimitColimit.v); полное имя в формализации есть.",
   "lines": [
    32,
-   181
+   198
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
   "line": 32,
-  "claim": "(`product_fst`/`_snd`), спаривание единственно (`product_universal`), и если обе",
+  "claim": "(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно",
   "theorem": "product_fst",
   "file": "src/process/ProcessLimitColimit.v",
   "file_line": 48,
@@ -167529,8 +167530,52 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 33,
-  "claim": "компоненты Коши, то и произведение (`product_cauchy`).",
+  "line": 32,
+  "claim": "(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно",
+  "theorem": "product_universal",
+  "file": "src/process/ProcessLimitColimit.v",
+  "file_line": 76,
+  "file_num": 872,
+  "kind": "Lemma",
+  "statement": "Lemma product_universal : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:76): Lemma product_universal : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   32,
+   196
+  ],
+  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 34,
+  "claim": "вместе с существованием это универсальное свойство произведения — `product_universal_property`),",
+  "theorem": "product_universal_property",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 135,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem product_universal_property : forall R1 R2 : RealProcess, (exists p : nat -> Q * Q, (forall n, process_fst p n == R1 n) /\\ (forall n, process_snd p n == R2 n)) /\\ (forall p q : nat -> Q * Q, (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> (forall n, process_fst q n == R1 n) -> (forall n, process_snd q n == R2 n) -> pair_process_eq p q).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:135): Theorem product_universal_property : forall R1 R2 : RealProcess, (exists p : nat -> Q * Q, (forall n, process_fst p n == R1 n) /\\ (forall n, process_snd p n == R2 n)) /\\ (forall p q : nat -> Q * Q, (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> (forall n, process_fst q n == R1 n) -> (forall n, process_snd q n == R2 n) -> pair_process_eq p q). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   34,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 35,
+  "claim": "и если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]",
   "theorem": "product_cauchy",
   "file": "src/process/ProcessLimitColimit.v",
   "file_line": 61,
@@ -167543,14 +167588,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:61): Lemma product_cauchy : forall R1 R2, is_Cauchy R1 -> is_Cauchy R2 -> is_Cauchy (process_fst (process_product R1 R2)) /\\ is_Cauchy (process_snd (process_product R1 R2)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   33
+   35
   ],
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 35,
+  "line": 37,
   "claim": "**Уравнитель — процесс разностей.**  $\\mathrm{eq}(f,g)$ есть `equalizer_process` $f g",
   "theorem": "equalizer_process",
   "file": "src/process/ProcessLimitColimit.v",
@@ -167564,8 +167609,8 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   35,
-   179
+   37,
+   196
   ],
   "auto": true,
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
@@ -167573,7 +167618,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 37,
+  "line": 39,
   "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
   "theorem": "equalizer_converges",
   "file": "src/process/ProcessLimitColimit.v",
@@ -167587,15 +167632,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:112): Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   37,
-   179
+   39,
+   196
   ],
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 37,
+  "line": 39,
   "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
   "theorem": "equalizer_zero_means_equiv",
   "file": "src/process/ProcessLimitColimit.v",
@@ -167609,15 +167654,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:125): Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   37,
-   179
+   39,
+   196
   ],
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 41,
+  "line": 43,
   "claim": "**Копроизведение — переплетение.**  $A+B$ есть чередование (`process_coproduct`): чётные",
   "theorem": "process_coproduct",
   "file": "src/process/ProcessLimitColimit.v",
@@ -167631,8 +167676,8 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   41,
-   179
+   43,
+   196
   ],
   "auto": true,
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
@@ -167640,7 +167685,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 43,
+  "line": 45,
   "claim": "`_inj2`",
   "theorem": "_inj2",
   "file": null,
@@ -167654,14 +167699,14 @@
   "checked": "2026-12-05",
   "note": "Сокращённая запись имени coproduct_inj2 (process/ProcessLimitColimit.v); полное имя в формализации есть.",
   "lines": [
-   43,
-   179
+   45,
+   196
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 43,
+  "line": 45,
   "claim": "($R_1(k)$ в позицию $2k$, $R_2(k)$ в $2k+1$ — `coproduct_inj1`/`_inj2`).",
   "theorem": "coproduct_inj1",
   "file": "src/process/ProcessLimitColimit.v",
@@ -167675,16 +167720,39 @@
   "checked": "2026-12-05",
   "note": "Утверждение о местах: R1(k) стоит на позиции 2k. Универсального свойства копроизведения процессов страница не заявляет, и в файле его нет. Формулировка сверена с файлом (process/ProcessLimitColimit.v:229): Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   43,
-   179
+   45,
+   196
   ],
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 47,
-  "claim": "Высшая точка процессного прочтения — *направленный копредел*. Цепь процессов $a_0,a_1,a_2,…$\nне нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс\n\n$$\n\\texttt{directed\\_colimit}\\ \\mathrm{chain}\\ =\\ \\lambda n. \\mathrm{chain} n n\n$$\n\n(`colimit_diagonal`). Это и есть P4 во плоти: «копредел цепи $a_0,a_1,…$ есть сам\nпроцесс $a$» — никакого завершённого предельного объекта не требуется и не вводится.",
+  "line": 49,
+  "claim": "Высшая точка процессного прочтения — *направленный копредел*. Цепь процессов $a_0,a_1,a_2,…$\nне нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс\n\n$$\n\\texttt{directed\\_colimit}\\ \\mathrm{chain}\\ =\\ \\lambda n. \\mathrm{chain} n n\n$$\n\n(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ\nделает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних\nстадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней\nстремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные\nдиагонали (`diagonal_is_the_limit`); предел любой цепи единствен с точностью до эквивалентности\nпроцессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):\nеё согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел\nсвоих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во\nплоти: «копредел цепи $a_0,a_1,…$ есть сам процесс $a$» — никакого завершённого предельного объекта\nне требуется и не вводится.\n\nПравило здесь несущее: игольчатая цепь (член $k$ равен 1 на стадии $k$ и 0 на остальных) стремится\nк нулевому процессу, а её диагональ постоянно равна 1 — предел у цепи есть, и это другой процесс\n(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь\nстремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел\nцепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.\nУниверсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]",
+  "theorem": "diagonal_is_the_limit",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 270,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem diagonal_is_the_limit : forall chain : nat -> RealProcess, coherent_chain chain -> forall L : RealProcess, chain_tends_to chain L <-> L ~~ directed_colimit chain.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80. Доказано: для согласованной цепи (coherent_chain — двойное условие Коши) диагональ — процесс Коши и предел цепи, пределы цепи — ровно процессы, эквивалентные диагонали (diagonal_is_the_limit); предел любой цепи единствен с точностью до эквивалентности (chain_limit_unique); процесс есть предел цепи своих стадий ровно тогда, когда он Коши (stages_tend_to_process_iff_cauchy); без согласованности диагональ пределом быть не обязана (diagonal_not_limit_without_coherence). Стрелок между членами цепи в формализации по-прежнему нет: доказан предел по близости процессов, категорное универсальное свойство копредела — горизонт. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]",
+  "lines": [
+   60,
+   176,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 56,
+  "claim": "(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ",
   "theorem": "colimit_diagonal",
   "file": "src/process/ProcessLimitColimit.v",
   "file_line": 267,
@@ -167693,18 +167761,241 @@
   "statement": "Lemma colimit_diagonal : forall chain n, directed_colimit chain n = chain n n.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80. Доказано: для согласованной цепи (coherent_chain — двойное условие Коши) диагональ — процесс Коши и предел цепи, пределы цепи — ровно процессы, эквивалентные диагонали (diagonal_is_the_limit); предел любой цепи единствен с точностью до эквивалентности (chain_limit_unique); процесс есть предел цепи своих стадий ровно тогда, когда он Коши (stages_tend_to_process_iff_cauchy); без согласованности диагональ пределом быть не обязана (diagonal_not_limit_without_coherence). Стрелок между членами цепи в формализации по-прежнему нет: доказан предел по близости процессов, категорное универсальное свойство копредела — горизонт. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Правки страницы подготовлены (правки-часть-XIV/шаг-02-процессы.txt, 5 правок), ждут слова автора — вопрос 85.]",
+  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:267): Lemma colimit_diagonal : forall chain n, directed_colimit chain n = chain n n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   54
+   56
   ],
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 64,
+  "line": 56,
+  "claim": "(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ",
+  "theorem": "directed_colimit",
+  "file": "src/process/ProcessLimitColimit.v",
+  "file_line": 253,
+  "file_num": 872,
+  "kind": "Definition",
+  "statement": "Definition directed_colimit (chain : nat -> RealProcess) : RealProcess := fun n => chain n n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   56,
+   196
+  ],
+  "auto": true,
+  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 57,
+  "claim": "делает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних",
+  "theorem": "coherent_chain",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 170,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition coherent_chain (chain : nat -> RealProcess) : Prop := forall eps : Q, 0 < eps -> exists N : nat, forall j k m n : nat, (N <= j)%nat -> (N <= k)%nat -> (N <= m)%nat -> (N <= n)%nat -> Qabs (chain j m - chain k n) < eps.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   57,
+   202
+  ],
+  "auto": true,
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 58,
+  "claim": "стадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней",
+  "theorem": "coherent_diagonal_cauchy",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 196,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:196): Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   58,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 59,
+  "claim": "стремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные",
+  "theorem": "coherent_chain_tends_to_diagonal",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 218,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (directed_colimit chain).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:218): Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (directed_colimit chain). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   59,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 61,
+  "claim": "процессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):",
+  "theorem": "chain_limit_unique",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 227,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem chain_limit_unique : forall (chain : nat -> RealProcess) (L1 L2 : RealProcess), chain_tends_to chain L1 -> chain_tends_to chain L2 -> L1 ~~ L2.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:227): Theorem chain_limit_unique : forall (chain : nat -> RealProcess) (L1 L2 : RealProcess), chain_tends_to chain L1 -> chain_tends_to chain L2 -> L1 ~~ L2. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   61,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 61,
+  "claim": "процессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):",
+  "theorem": "stage_chain",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 301,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition stage_chain (R : RealProcess) : nat -> RealProcess := fun k => const_process (R k).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   61,
+   202
+  ],
+  "auto": true,
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 62,
+  "claim": "её согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел",
+  "theorem": "stage_chain_coherent_iff_cauchy",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 311,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem stage_chain_coherent_iff_cauchy : forall R : RealProcess, coherent_chain (stage_chain R) <-> is_Cauchy R.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:311): Theorem stage_chain_coherent_iff_cauchy : forall R : RealProcess, coherent_chain (stage_chain R) <-> is_Cauchy R. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   62,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 63,
+  "claim": "своих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во",
+  "theorem": "stages_tend_to_process_iff_cauchy",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 324,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem stages_tend_to_process_iff_cauchy : forall R : RealProcess, chain_tends_to (stage_chain R) R <-> is_Cauchy R.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:324): Theorem stages_tend_to_process_iff_cauchy : forall R : RealProcess, chain_tends_to (stage_chain R) R <-> is_Cauchy R. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   63,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 69,
+  "claim": "(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь",
+  "theorem": "diagonal_not_limit_without_coherence",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 395,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ directed_colimit chain) /\\ ~ chain_tends_to chain (directed_colimit chain).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:395): Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ directed_colimit chain) /\\ ~ chain_tends_to chain (directed_colimit chain). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   69,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 70,
+  "claim": "стремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел",
+  "theorem": "coherence_sufficient_not_necessary",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 453,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (directed_colimit step_chain) /\\ is_Cauchy (directed_colimit step_chain) /\\ ~ coherent_chain step_chain.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:453): Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (directed_colimit step_chain) /\\ is_Cauchy (directed_colimit step_chain) /\\ ~ coherent_chain step_chain. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   70,
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 81,
   "claim": "Когда процессы упаковываются в *категорию* (объекты — процессы, морфизмы — согласованные\nотображения), включается L3: формализация процессной категории *импортирует*\n`Classical`.\n[^2] Это честная граница яруса: *элементарные* процессные определения просты, но уже уравнитель-Коши\n(`equalizer_cauchy`) и подобные опираются на аналитику ℚ-Коши, а та импортирует\n`Classical`. Поэтому процессную сторону мы *консервативно* относим к ярусу `classic`, а\nне «0 аксиом» — точный статус конкретных лемм сверяется через `Print Assumptions` (карта\nграниц — 14.7).",
   "theorem": null,
   "file": null,
@@ -167721,7 +168012,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 68,
+  "line": 85,
   "claim": "(`equalizer_cauchy`) и подобные опираются на аналитику ℚ-Коши, а та импортирует",
   "theorem": "equalizer_cauchy",
   "file": "src/process/ProcessLimitColimit.v",
@@ -167735,14 +168026,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:139): Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   68
+   85
   ],
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 79,
+  "line": 96,
   "claim": "**Конечные пределы.**  Терминальный объект — единичный сетоид (`setoid_terminal`);",
   "theorem": "setoid_terminal",
   "file": "src/category/SetoidProducts.v",
@@ -167756,15 +168047,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidProducts.v:35): Lemma setoid_terminal : is_terminal SetoidCat unit_setoid. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   79,
-   181
+   96,
+   198
   ],
   "file_sha": "3dcb568a8d9dd2f5d051fa0af9a693186a4f4d62"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 80,
+  "line": 97,
   "claim": "`_beta2`",
   "theorem": "_beta2",
   "file": null,
@@ -167778,16 +168069,16 @@
   "checked": "2026-12-05",
   "note": "Сокращённая запись имени setoid_prod_beta2 (category/SetoidProducts.v); полное имя в формализации есть.",
   "lines": [
-   80,
-   88,
-   181,
-   182
+   97,
+   105,
+   198,
+   199
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 80,
+  "line": 97,
   "claim": "бинарные произведения с универсальным свойством (`setoid_prod_beta1`/`_beta2`,",
   "theorem": "setoid_prod_beta1",
   "file": "src/category/SetoidProducts.v",
@@ -167801,15 +168092,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidProducts.v:70): Lemma setoid_prod_beta1 : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (prod_setoid A B) A (setoid_fst A B) (setoid_pair C A B f g)) f. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   80,
-   181
+   97,
+   198
   ],
   "file_sha": "3dcb568a8d9dd2f5d051fa0af9a693186a4f4d62"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 81,
+  "line": 98,
   "claim": "`setoid_prod_unique`); уравнители (`eq_equalizes`,",
   "theorem": "eq_equalizes",
   "file": "src/category/SetoidEqualizers.v",
@@ -167823,15 +168114,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:56): Lemma eq_equalizes : forall (A B : Setoid) (f g : SetoidMor A B), cat_mor_eq SetoidCat (eq_setoid A B f g) B (cat_comp SetoidCat (eq_setoid A B f g) A B f (eq_incl A B f g)) (cat_comp SetoidCat (eq_setoid A B f g) A B g (eq_incl A B f g)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   81,
-   181
+   98,
+   198
   ],
   "file_sha": "02e4f8fa56bab4f5a7a48f3fb79b081e18c895d6"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 81,
+  "line": 98,
   "claim": "`setoid_prod_unique`); уравнители (`eq_equalizes`,",
   "theorem": "setoid_prod_unique",
   "file": "src/category/SetoidProducts.v",
@@ -167845,14 +168136,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidProducts.v:90): Lemma setoid_prod_unique : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B) (m : SetoidMor C (prod_setoid A B)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (prod_setoid A B) A (setoid_fst A B) m) f -> cat_mor_eq SetoidCat C B (cat_comp SetoidCat C (prod_setoid A B) B (setoid_snd A B) m) g -> cat_mor_eq SetoidCat C (prod_setoid A B) m (setoid_pair C A B f g). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   81
+   98
   ],
   "file_sha": "3dcb568a8d9dd2f5d051fa0af9a693186a4f4d62"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 82,
+  "line": 99,
   "claim": "`eq_univ`, `eq_unique`). Математически терминал${}+{}$бинарные произведения${}+{}$уравнители",
   "theorem": "eq_unique",
   "file": "src/category/SetoidEqualizers.v",
@@ -167866,15 +168157,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:77): Lemma eq_unique : forall (C A B : Setoid) (f g : SetoidMor A B) (m : SetoidMor C A) (H : cat_mor_eq SetoidCat C B (cat_comp SetoidCat C A B f m) (cat_comp SetoidCat C A B g m)) (n : SetoidMor C (eq_setoid A B f g)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (eq_setoid A B f g) A (eq_incl A B f g) n) m -> cat_mor_eq SetoidCat C (eq_setoid A B f g) n (eq_mediator C A B f g m H). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   82,
-   181
+   99,
+   198
   ],
   "file_sha": "02e4f8fa56bab4f5a7a48f3fb79b081e18c895d6"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 82,
+  "line": 99,
   "claim": "`eq_univ`, `eq_unique`). Математически терминал${}+{}$бинарные произведения${}+{}$уравнители",
   "theorem": "eq_univ",
   "file": "src/category/SetoidEqualizers.v",
@@ -167888,15 +168179,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:65): Lemma eq_univ : forall (C A B : Setoid) (f g : SetoidMor A B) (m : SetoidMor C A) (H : cat_mor_eq SetoidCat C B (cat_comp SetoidCat C A B f m) (cat_comp SetoidCat C A B g m)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (eq_setoid A B f g) A (eq_incl A B f g) (eq_mediator C A B f g m H)) m. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   82,
-   181
+   99,
+   198
   ],
   "file_sha": "02e4f8fa56bab4f5a7a48f3fb79b081e18c895d6"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 87,
+  "line": 104,
   "claim": "**Конечные копределы.**  Инициальный объект — пустой сетоид (`setoid_initial`);",
   "theorem": "setoid_initial",
   "file": "src/category/SetoidCoproducts.v",
@@ -167910,15 +168201,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:36): Lemma setoid_initial : is_initial SetoidCat empty_setoid. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   87,
-   182
+   104,
+   199
   ],
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 88,
+  "line": 105,
   "claim": "копроизведения с универсальным свойством (`coprod_beta1`/`_beta2`,",
   "theorem": "coprod_beta1",
   "file": "src/category/SetoidCoproducts.v",
@@ -167932,15 +168223,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:85): Lemma coprod_beta1 : forall (C A B : Setoid) (f : SetoidMor A C) (g : SetoidMor B C), cat_mor_eq SetoidCat A C (cat_comp SetoidCat A (sum_setoid A B) C (sum_copair C A B f g) (inl_mor A B)) f. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   88,
-   182
+   105,
+   199
   ],
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 89,
+  "line": 106,
   "claim": "`coprod_unique`). Инициал${}+{}$бинарные копроизведения образуют стандартный базис",
   "theorem": "coprod_unique",
   "file": "src/category/SetoidCoproducts.v",
@@ -167954,14 +168245,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:105): Lemma coprod_unique : forall (C A B : Setoid) (f : SetoidMor A C) (g : SetoidMor B C) (m : SetoidMor (sum_setoid A B) C), cat_mor_eq SetoidCat A C (cat_comp SetoidCat A (sum_setoid A B) C m (inl_mor A B)) f -> cat_mor_eq SetoidCat B C (cat_comp SetoidCat B (sum_setoid A B) C m (inr_mor A B)) g -> cat_mor_eq SetoidCat (sum_setoid A B) C m (sum_copair C A B f g). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   89
+   106
   ],
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 94,
+  "line": 111,
   "claim": "равенством, с применением (`setoid_eval`) и каррированием (`setoid_curry`); универсальное",
   "theorem": "setoid_curry",
   "file": "src/category/SetoidExponential.v",
@@ -167975,8 +168266,8 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   94,
-   183
+   111,
+   200
   ],
   "auto": true,
   "file_sha": "ec18eac722eeed96421e699fbda82fd837826600"
@@ -167984,7 +168275,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 94,
+  "line": 111,
   "claim": "равенством, с применением (`setoid_eval`) и каррированием (`setoid_curry`); универсальное",
   "theorem": "setoid_eval",
   "file": "src/category/SetoidExponential.v",
@@ -167998,8 +168289,8 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   94,
-   183
+   111,
+   200
   ],
   "auto": true,
   "file_sha": "ec18eac722eeed96421e699fbda82fd837826600"
@@ -168007,7 +168298,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 101,
+  "line": 118,
   "claim": "(`exp_beta`, `exp_unique`). Значит $\\SetoidCat$ *декартово замкнута*.",
   "theorem": "exp_beta",
   "file": "src/category/SetoidExponential.v",
@@ -168021,15 +168312,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidExponential.v:75): Lemma exp_beta : forall (C A B : Setoid) (h : SetoidMor (prod_setoid C A) B), cat_mor_eq SetoidCat (prod_setoid C A) B (cat_comp SetoidCat (prod_setoid C A) (prod_setoid (exp_setoid A B) A) B (setoid_eval A B) (setoid_pair (prod_setoid C A) (exp_setoid A B) A (cat_comp SetoidCat (prod_setoid C A) C (exp_setoid A B) (setoid_curry C A B h) (setoid_fst C A)) (setoid_snd C A))) h. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   101,
-   183
+   118,
+   200
   ],
   "file_sha": "ec18eac722eeed96421e699fbda82fd837826600"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 101,
+  "line": 118,
   "claim": "(`exp_beta`, `exp_unique`). Значит $\\SetoidCat$ *декартово замкнута*.",
   "theorem": "exp_unique",
   "file": "src/category/SetoidExponential.v",
@@ -168043,15 +168334,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidExponential.v:89): Lemma exp_unique : forall (C A B : Setoid) (h : SetoidMor (prod_setoid C A) B) (k : SetoidMor C (exp_setoid A B)), cat_mor_eq SetoidCat (prod_setoid C A) B (cat_comp SetoidCat (prod_setoid C A) (prod_setoid (exp_setoid A B) A) B (setoid_eval A B) (setoid_pair (prod_setoid C A) (exp_setoid A B) A (cat_comp SetoidCat (prod_setoid C A) C (exp_setoid A B) k (setoid_fst C A)) (setoid_snd C A))) h -> cat_mor_eq SetoidCat C По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   101,
-   183
+   118,
+   200
   ],
   "file_sha": "ec18eac722eeed96421e699fbda82fd837826600"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 105,
+  "line": 122,
   "claim": "истиной `true` и характеристической стрелкой `char`: уважающий предикат соответствует",
   "theorem": "char",
   "file": "src/category/SetoidClassifier.v",
@@ -168065,10 +168356,10 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
   "lines": [
-   105,
-   137,
-   148,
-   184
+   122,
+   154,
+   165,
+   201
   ],
   "auto": true,
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
@@ -168076,7 +168367,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 105,
+  "line": 122,
   "claim": "истиной `true` и характеристической стрелкой `char`: уважающий предикат соответствует",
   "theorem": "true",
   "file": null,
@@ -168090,14 +168381,14 @@
   "checked": "2026-12-05",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   105
+   122
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 107,
+  "line": 124,
   "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
   "theorem": "subobject_commute",
   "file": "src/category/SetoidClassifier.v",
@@ -168111,15 +168402,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:81): Lemma subobject_commute : forall (A : Setoid) (P : st_carrier A -> Prop) (HP : forall a a', st_eq a a' -> (P a <-> P a')) (s : st_carrier (sub_setoid A P)), sm_map (char A P HP) (sm_map (sub_incl A P) s) <-> True. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   107,
-   184
+   124,
+   201
   ],
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 107,
+  "line": 124,
   "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
   "theorem": "subobject_unique",
   "file": "src/category/SetoidClassifier.v",
@@ -168133,14 +168424,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:112): Lemma subobject_unique : forall (Z A : Setoid) (P : st_carrier A -> Prop) (z : SetoidMor Z A) (Hz : forall x, P (sm_map z x)) (m : SetoidMor Z (sub_setoid A P)), cat_mor_eq SetoidCat Z A (cat_comp SetoidCat Z (sub_setoid A P) A (sub_incl A P) m) z -> cat_mor_eq SetoidCat Z (sub_setoid A P) m (subobject_mediator Z A P z Hz). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   107
+   124
   ],
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 107,
+  "line": 124,
   "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
   "theorem": "subobject_univ",
   "file": "src/category/SetoidClassifier.v",
@@ -168154,14 +168445,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:101): Lemma subobject_univ : forall (Z A : Setoid) (P : st_carrier A -> Prop) (z : SetoidMor Z A) (Hz : forall x, P (sm_map z x)), cat_mor_eq SetoidCat Z A (cat_comp SetoidCat Z (sub_setoid A P) A (sub_incl A P) (subobject_mediator Z A P z Hz)) z. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   107
+   124
   ],
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 111,
+  "line": 128,
   "claim": "целиком 0-аксиомный\n(по локальному build; после `push` — финальная сверка `Print Assumptions`).",
   "theorem": null,
   "file": null,
@@ -168178,8 +168469,8 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 159,
-  "claim": "**копредел есть сам процесс** (диагональ $\\mathrm{chain} n n$) — флагман P4.",
+  "line": 176,
+  "claim": "**копредел есть сам процесс** (диагональ $\\mathrm{chain} n n$; для согласованной цепи она — предел цепи, единственный с точностью до эквивалентности процессов: `diagonal_is_the_limit`) — флагман P4.",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -168188,14 +168479,14 @@
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
-  "verdict": "mismatch-statement",
+  "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы (итог главы) — см. запись к строке 47. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Правки страницы подготовлены (правки-часть-XIV/шаг-02-процессы.txt, 5 правок), ждут слова автора — вопрос 85.]"
+  "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы (итог главы) — см. запись к строке 47. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 164,
+  "line": 181,
   "claim": "**Ярусы (честно).**  Процессная сторона — `ProcessLimitColimit.v` +\n`ProcessCategory.v` — процессный слой, *консервативно* отнесённый к `classic`\n(аналитика ℚ-Коши; `ProcessCategory.v` прямо импортирует `Classical`); в\n`origin/main`. Топосная сторона — пять файлов `src/category/`\n(`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,\n`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом по\nлокальному build**, но *локальный* слой (`90ebd74`, ожидает `push`).",
   "theorem": null,
   "file": null,
@@ -168212,7 +168503,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 164,
+  "line": 181,
   "claim": "**Ярусы (честно).**  Процессная сторона — `ProcessLimitColimit.v` +",
   "theorem": null,
   "file": "src/process/ProcessLimitColimit.v",
@@ -168226,8 +168517,8 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   164,
-   179
+   181,
+   196
   ],
   "auto": true,
   "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
@@ -168235,7 +168526,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 165,
+  "line": 182,
   "claim": "`ProcessCategory.v` — процессный слой, *консервативно* отнесённый к `classic`",
   "theorem": null,
   "file": "src/process/ProcessCategory.v",
@@ -168249,9 +168540,9 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   165,
-   166,
-   180
+   182,
+   183,
+   197
   ],
   "auto": true,
   "file_sha": "b4d37db4ba0e77b316ffb11c03ed701847b3f7ea"
@@ -168259,7 +168550,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 168,
+  "line": 185,
   "claim": "(`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,",
   "theorem": "SetoidCoproducts",
   "file": "src/category/SetoidCoproducts.v",
@@ -168273,14 +168564,14 @@
   "checked": "2026-12-05",
   "note": "имя модуля; файл существует",
   "lines": [
-   168
+   185
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 168,
+  "line": 185,
   "claim": "(`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,",
   "theorem": "SetoidEqualizers",
   "file": "src/category/SetoidEqualizers.v",
@@ -168294,14 +168585,14 @@
   "checked": "2026-12-05",
   "note": "имя модуля; файл существует",
   "lines": [
-   168
+   185
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 168,
+  "line": 185,
   "claim": "(`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,",
   "theorem": "SetoidProducts",
   "file": "src/category/SetoidProducts.v",
@@ -168315,14 +168606,14 @@
   "checked": "2026-12-05",
   "note": "имя модуля; файл существует",
   "lines": [
-   168
+   185
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 169,
+  "line": 186,
   "claim": "`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом по",
   "theorem": "SetoidClassifier",
   "file": "src/category/SetoidClassifier.v",
@@ -168336,14 +168627,14 @@
   "checked": "2026-12-05",
   "note": "имя модуля; файл существует",
   "lines": [
-   169
+   186
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 169,
+  "line": 186,
   "claim": "`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом по",
   "theorem": "SetoidExponential",
   "file": "src/category/SetoidExponential.v",
@@ -168357,36 +168648,14 @@
   "checked": "2026-12-05",
   "note": "имя модуля; файл существует",
   "lines": [
-   169
+   186
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 179,
-  "claim": "[^1]: `src/process/ProcessLimitColimit.v` (0 Admitted; в `origin/main`). Шапка файла указывает `AXIOMS: none`; но модуль зависит от процессного стека, где `ProcessArithmetic` импортирует `Classical`, поэтому процессную сторону мы *консервативно* относим к ярус",
-  "theorem": "directed_colimit",
-  "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 253,
-  "file_num": 872,
-  "kind": "Definition",
-  "statement": "Definition directed_colimit (chain : nat -> RealProcess) : RealProcess := fun n => chain n n.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "упоминание имени (Definition); проверено существование",
-  "lines": [
-   179
-  ],
-  "auto": true,
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 179,
+  "line": 196,
   "claim": "Шапка файла указывает `AXIOMS: none`; но модуль зависит от процессного стека, где `ProcessArithmetic` импортирует `Classical`, поэтому процессную сторону мы *консервативно* относим к ярусу `classic` (точный статус — по `Print Assumptions`).",
   "theorem": null,
   "file": null,
@@ -168403,7 +168672,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 180,
+  "line": 197,
   "claim": "наследует `classic` — «inherited from ProcessNoetherian», импортирует `Classical`",
   "theorem": null,
   "file": null,
@@ -168420,7 +168689,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 180,
+  "line": 197,
   "claim": "[^2]: `src/process/ProcessCategory.v` (20 Qed, 0 Admitted; наследует `classic` — «inherited from ProcessNoetherian», импортирует `Classical`; в `origin/main`). Рядом — `src/process/ProcessUniversalAdjunction.v` (24 Qed; процессный слой; в `origin/main`): униве",
   "theorem": null,
   "file": "src/process/ProcessUniversalAdjunction.v",
@@ -168434,7 +168703,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   180
+   197
   ],
   "auto": true,
   "file_sha": "c47cde7bccc65fb521d5ad65ace460dc203d75b2"
@@ -168442,7 +168711,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "`_pair`",
   "theorem": "_pair",
   "file": null,
@@ -168456,13 +168725,13 @@
   "checked": "2026-12-05",
   "note": "Сокращённая запись имени setoid_pair (category/SetoidProducts.v); полное имя в формализации есть.",
   "lines": [
-   181
+   198
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "`_unique`",
   "theorem": "_unique",
   "file": null,
@@ -168476,15 +168745,15 @@
   "checked": "2026-12-05",
   "note": "Сокращённая запись имени setoid_prod_unique (category/SetoidProducts.v); полное имя в формализации есть.",
   "lines": [
-   181,
-   182,
-   184
+   198,
+   199,
+   201
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/",
   "theorem": "eq_incl",
   "file": "src/category/SetoidEqualizers.v",
@@ -168498,7 +168767,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
   "lines": [
-   181
+   198
   ],
   "auto": true,
   "file_sha": "02e4f8fa56bab4f5a7a48f3fb79b081e18c895d6"
@@ -168506,7 +168775,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/",
   "theorem": "eq_mediator",
   "file": "src/category/SetoidEqualizers.v",
@@ -168520,7 +168789,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
   "lines": [
-   181
+   198
   ],
   "auto": true,
   "file_sha": "02e4f8fa56bab4f5a7a48f3fb79b081e18c895d6"
@@ -168528,7 +168797,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/",
   "theorem": "eq_setoid",
   "file": "src/category/SetoidEqualizers.v",
@@ -168542,7 +168811,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   181
+   198
   ],
   "auto": true,
   "file_sha": "02e4f8fa56bab4f5a7a48f3fb79b081e18c895d6"
@@ -168550,7 +168819,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "**локальный слой** `src/category/` (`90ebd74`, ожидает `push`)",
   "theorem": null,
   "file": null,
@@ -168567,7 +168836,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/",
   "theorem": null,
   "file": "src/category/SetoidProducts.v",
@@ -168581,7 +168850,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   181
+   198
   ],
   "auto": true,
   "file_sha": "3dcb568a8d9dd2f5d051fa0af9a693186a4f4d62"
@@ -168589,7 +168858,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/",
   "theorem": null,
   "file": "src/category/SetoidEqualizers.v",
@@ -168603,7 +168872,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   181
+   198
   ],
   "auto": true,
   "file_sha": "02e4f8fa56bab4f5a7a48f3fb79b081e18c895d6"
@@ -168611,7 +168880,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/",
   "theorem": "prod_setoid",
   "file": "src/category/SetoidProducts.v",
@@ -168625,7 +168894,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   181
+   198
   ],
   "auto": true,
   "file_sha": "3dcb568a8d9dd2f5d051fa0af9a693186a4f4d62"
@@ -168633,7 +168902,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/",
   "theorem": "setoid_fst",
   "file": "src/category/SetoidProducts.v",
@@ -168647,7 +168916,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   181
+   198
   ],
   "auto": true,
   "file_sha": "3dcb568a8d9dd2f5d051fa0af9a693186a4f4d62"
@@ -168655,7 +168924,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 181,
+  "line": 198,
   "claim": "[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/",
   "theorem": "unit_setoid",
   "file": "src/category/SetoidProducts.v",
@@ -168669,7 +168938,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   181
+   198
   ],
   "auto": true,
   "file_sha": "3dcb568a8d9dd2f5d051fa0af9a693186a4f4d62"
@@ -168677,7 +168946,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 182,
+  "line": 199,
   "claim": "[^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.",
   "theorem": "empty_setoid",
   "file": "src/category/SetoidCoproducts.v",
@@ -168691,7 +168960,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   182
+   199
   ],
   "auto": true,
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
@@ -168699,7 +168968,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 182,
+  "line": 199,
   "claim": "[^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.",
   "theorem": "inl_mor",
   "file": "src/category/SetoidCoproducts.v",
@@ -168713,7 +168982,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   182
+   199
   ],
   "auto": true,
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
@@ -168721,7 +168990,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 182,
+  "line": 199,
   "claim": "[^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.",
   "theorem": "inr_mor",
   "file": "src/category/SetoidCoproducts.v",
@@ -168735,7 +169004,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   182
+   199
   ],
   "auto": true,
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
@@ -168743,7 +169012,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 182,
+  "line": 199,
   "claim": "(4 Qed, 0 Admitted, 0 аксиом; локальный слой)",
   "theorem": null,
   "file": null,
@@ -168760,7 +169029,24 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 182,
+  "line": 199,
+  "claim": "(4 Qed, 0 Admitted, 0 аксиом; локальный слой)",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "0 аксиом",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-05",
+  "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы."
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 199,
   "claim": "[^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.",
   "theorem": null,
   "file": "src/category/SetoidCoproducts.v",
@@ -168774,7 +169060,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   182
+   199
   ],
   "auto": true,
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
@@ -168782,7 +169068,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 182,
+  "line": 199,
   "claim": "[^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.",
   "theorem": "sum_copair",
   "file": "src/category/SetoidCoproducts.v",
@@ -168796,7 +169082,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   182
+   199
   ],
   "auto": true,
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
@@ -168804,7 +169090,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 182,
+  "line": 199,
   "claim": "[^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.",
   "theorem": "sum_setoid",
   "file": "src/category/SetoidCoproducts.v",
@@ -168818,7 +169104,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   182
+   199
   ],
   "auto": true,
   "file_sha": "1990413847307264a134b3ef1e01936d889d5e39"
@@ -168826,7 +169112,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 183,
+  "line": 200,
   "claim": "[^5]: `src/category/SetoidExponential.v` (2 Qed, 0 Admitted, 0 аксиом; локальный слой): `exp_setoid`, `setoid_eval`, `curry_app`, `setoid_curry`, `exp_beta`, `exp_unique`.",
   "theorem": "curry_app",
   "file": "src/category/SetoidExponential.v",
@@ -168840,7 +169126,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   183
+   200
   ],
   "auto": true,
   "file_sha": "ec18eac722eeed96421e699fbda82fd837826600"
@@ -168848,7 +169134,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 183,
+  "line": 200,
   "claim": "[^5]: `src/category/SetoidExponential.v` (2 Qed, 0 Admitted, 0 аксиом; локальный слой): `exp_setoid`, `setoid_eval`, `curry_app`, `setoid_curry`, `exp_beta`, `exp_unique`.",
   "theorem": "exp_setoid",
   "file": "src/category/SetoidExponential.v",
@@ -168862,7 +169148,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   183
+   200
   ],
   "auto": true,
   "file_sha": "ec18eac722eeed96421e699fbda82fd837826600"
@@ -168870,7 +169156,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 183,
+  "line": 200,
   "claim": "(2 Qed, 0 Admitted, 0 аксиом; локальный слой)",
   "theorem": null,
   "file": null,
@@ -168887,7 +169173,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 183,
+  "line": 200,
   "claim": "[^5]: `src/category/SetoidExponential.v` (2 Qed, 0 Admitted, 0 аксиом; локальный слой): `exp_setoid`, `setoid_eval`, `curry_app`, `setoid_curry`, `exp_beta`, `exp_unique`.",
   "theorem": null,
   "file": "src/category/SetoidExponential.v",
@@ -168901,7 +169187,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   183
+   200
   ],
   "auto": true,
   "file_sha": "ec18eac722eeed96421e699fbda82fd837826600"
@@ -168909,7 +169195,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 184,
+  "line": 201,
   "claim": "`_univ`",
   "theorem": "_univ",
   "file": null,
@@ -168923,13 +169209,13 @@
   "checked": "2026-12-05",
   "note": "Сокращённая запись имени subobject_univ (category/SetoidClassifier.v); полное имя в формализации есть.",
   "lines": [
-   184
+   201
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 184,
+  "line": 201,
   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
   "theorem": "char_self",
   "file": "src/category/SetoidClassifier.v",
@@ -168943,31 +169229,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:58): Lemma char_self : forall (A : Setoid) (chi : SetoidMor A omega_setoid), cat_mor_eq SetoidCat A omega_setoid (char A (fun a => sm_map chi a) (fun a a' H => sm_resp chi H)) chi. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   184
+   201
   ],
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 184,
-  "claim": "(4 Qed, 0 Admitted, 0 аксиом; локальный слой)",
-  "theorem": null,
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "0 аксиом",
-  "verdict": "mismatch-statement",
-  "checked": "2026-12-05",
-  "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы."
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 184,
+  "line": 201,
   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
   "theorem": null,
   "file": "src/category/SetoidClassifier.v",
@@ -168981,7 +169250,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   184
+   201
   ],
   "auto": true,
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
@@ -168989,7 +169258,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 184,
+  "line": 201,
   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
   "theorem": "omega_setoid",
   "file": "src/category/SetoidClassifier.v",
@@ -169003,7 +169272,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   184
+   201
   ],
   "auto": true,
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
@@ -169011,7 +169280,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 184,
+  "line": 201,
   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
   "theorem": "setoid_true",
   "file": "src/category/SetoidClassifier.v",
@@ -169025,7 +169294,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   184
+   201
   ],
   "auto": true,
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
@@ -169033,7 +169302,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 184,
+  "line": 201,
   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
   "theorem": "sub_setoid",
   "file": "src/category/SetoidClassifier.v",
@@ -169047,10 +169316,309 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   184
+   201
   ],
   "auto": true,
   "file_sha": "dbf64488ce283e089efff03c1e45ca0415d204aa"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`,",
+  "theorem": "chain_limit_respects_equiv",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 251,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem chain_limit_respects_equiv : forall (chain : nat -> RealProcess) (L L' : RealProcess), chain_tends_to chain L -> L ~~ L' -> chain_tends_to chain L'.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:251): Theorem chain_limit_respects_equiv : forall (chain : nat -> RealProcess) (L L' : RealProcess), chain_tends_to chain L -> L ~~ L' -> chain_tends_to chain L'. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `co",
+  "theorem": "chain_tends_to",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 183,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition chain_tends_to (chain : nat -> RealProcess) (L : RealProcess) : Prop := forall eps : Q, 0 < eps -> exists K : nat, forall k : nat, (K <= k)%nat -> eventually_within eps (chain k) L.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   202
+  ],
+  "auto": true,
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`,",
+  "theorem": "coherent_limit_is_cauchy",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 285,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem coherent_limit_is_cauchy : forall (chain : nat -> RealProcess) (L : RealProcess), coherent_chain chain -> chain_tends_to chain L -> is_Cauchy L.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:285): Theorem coherent_limit_is_cauchy : forall (chain : nat -> RealProcess) (L : RealProcess), coherent_chain chain -> chain_tends_to chain L -> is_Cauchy L. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`,",
+  "theorem": "coherent_members_near_diagonal",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 206,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - directed_colimit chain n) < eps.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:206): Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - directed_colimit chain n) < eps. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `co",
+  "theorem": null,
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": null,
+  "file_num": null,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   202
+  ],
+  "auto": true,
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `co",
+  "theorem": "pair_process_eq",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 76,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition pair_process_eq (p q : nat -> Q * Q) : Prop := forall n : nat, fst (p n) == fst (q n) /\\ snd (p n) == snd (q n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   202
+  ],
+  "auto": true,
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`,",
+  "theorem": "pairing_respects_equiv",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 152,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem pairing_respects_equiv : forall R1 R2 S1 S2 : RealProcess, R1 ~~ S1 -> R2 ~~ S2 -> process_fst (process_product R1 R2) ~~ process_fst (process_product S1 S2) /\\ process_snd (process_product R1 R2) ~~ process_snd (process_product S1 S2).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:152): Theorem pairing_respects_equiv : forall R1 R2 S1 S2 : RealProcess, R1 ~~ S1 -> R2 ~~ S2 -> process_fst (process_product R1 R2) ~~ process_fst (process_product S1 S2) /\\ process_snd (process_product R1 R2) ~~ process_snd (process_product S1 S2). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`,",
+  "theorem": "pairing_unique_leibniz",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 112,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem pairing_unique_leibniz : forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n = R1 n) -> (forall n, process_snd p n = R2 n) -> forall n, p n = process_product R1 R2 n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:112): Theorem pairing_unique_leibniz : forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n = R1 n) -> (forall n, process_snd p n = R2 n) -> forall n, p n = process_product R1 R2 n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "свод — `process_chain_limit_synthesis`.",
+  "theorem": "process_chain_limit_synthesis",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 469,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ directed_colimit chain)) /\\ (forall R : RealProcess, chain_tends_to (stage_chain R) R <-> is_Cauchy R) /\\ (chain_tends_to spike_chain (const_process 0) /\\ ~ (const_process 0 ~~ directed_colimit spike_chain)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:469): Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ directed_colimit chain)) /\\ (forall R : RealProcess По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `co",
+  "theorem": "spike_chain",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 349,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition spike_chain : nat -> RealProcess := fun k n => if Nat.eqb k n then 1 else 0.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   202
+  ],
+  "auto": true,
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`.",
+  "theorem": "spike_chain_tends_to_zero",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 368,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem spike_chain_tends_to_zero : chain_tends_to spike_chain (const_process 0).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:368): Theorem spike_chain_tends_to_zero : chain_tends_to spike_chain (const_process 0). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`.",
+  "theorem": "spike_diagonal_not_zero",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 376,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ directed_colimit spike_chain).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:376): Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ directed_colimit spike_chain). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `co",
+  "theorem": "step_chain",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 410,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition step_chain : nat -> RealProcess := fun k n => if Nat.ltb n k then 1 else 0.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   202
+  ],
+  "auto": true,
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 202,
+  "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`,",
+  "theorem": "two_pairings_agree",
+  "file": "src/process/ProcessChainLimit.v",
+  "file_line": 122,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem two_pairings_agree : forall (R1 R2 : RealProcess) (p q : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> (forall n, process_fst q n == R1 n) -> (forall n, process_snd q n == R2 n) -> pair_process_eq p q.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:122): Theorem two_pairings_agree : forall (R1 R2 : RealProcess) (p q : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> (forall n, process_fst q n == R1 n) -> (forall n, process_snd q n == R2 n) -> pair_process_eq p q. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   202
+  ],
+  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
  },
  {
   "batch": "audit-part-14",
