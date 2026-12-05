@@ -16,40 +16,40 @@
    "line": 14,
    "theorem": "in_strip_cauchy",
    "file": "src/zeta/ZetaZeros.v",
-   "claim": "**Нуль как процесс.**  В ToS нуль дзеты — не точка завершённого множества, а\n*процесс*: комплексная последовательность Коши $\\rho\\colonℕ\\to\\mathbb{TC}$, чьё значение\nсходится к нулю.",
+   "claim": "**Нуль как процесс.**  В ToS нуль дзеты — не точка завершённого множества, а\n*процесс*: комплексная последовательность Коши $\\rho\\colonℕ\\to\\mathbb{TC}$, чьё значение\nсходится к нулю. В формализации записана первая половина этой роли — процесс Коши в\nкритической полосе (`in_strip_cauchy`) — и предикаты положения; условие обращения дзеты в\nнуль есть горизонт формализации: оно требует дзету при комплексном аргументе\n(Глава 13.4).[^1]",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 5.1. Условия «значение сходится к нулю» в формализации нет. in_strip_cauchy rho := is_cauchy_complex rho /\\ in_critical_strip rho — процесс Коши, вещественная часть которого на каждой стадии лежит между 0 и 1; дзета в определении не участвует. Этому предикату удовлетворяет, например, постоянная 1/4. Глава 13.4 (стр. 29–30) говорит об этом прямо. Лечится словами; условие обращения дзеты в нуль — горизонт (нужна дзета в полосе). [05.12.2026, шаг 7: правка слов подготовлена — тезис автора «нуль — процесс, чьё значение сходится к нулю» оставлен; добавлено, что в формализации записана первая половина роли (процесс Коши в полосе, in_strip_cauchy), а условие обращения дзеты в нуль — горизонт (нужна дзета при комплексном аргументе). Правка страницы подготовлена (правки-часть-XIII/шаг-07-главы-XIII5-XIII7.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 5.1. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 67). Тезис автора «нуль — процесс, чьё значение сходится к нулю» оставлен дословно; страница говорит, что в формализации записана первая половина роли — процесс Коши в критической полосе: in_strip_cauchy rho := is_cauchy_complex rho /\\ in_critical_strip rho, — а условие обращения дзеты в нуль есть горизонт формализации (нужна дзета при комплексном аргументе)."
   },
   {
-   "line": 64,
+   "line": 66,
    "theorem": null,
    "file": "src/zeta/RH_Phase1_Synthesis.v",
-   "claim": "Эта *сборка* (комбинация неравенства, полюса и оценок) формализована на\nрациональном уровне в синтезе.[^4]",
+   "claim": "Рациональные куски этой *сборки* — неравенство и полюсная оценка — машинно\nпроверены порознь; их соединение в рассуждение о нулях требует дзету при комплексном аргументе\nи остаётся классическим чтением.[^4]",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 5.3. Сборки свободной зоны в файле нет: дзета при комплексном аргументе и её нули в нём не участвуют. left_wall, right_wall, squeeze — утверждения о модельной ширине dvp_width t c := c / (1 + |t|); rh_phase1_complete — конъюнкция ранее доказанных рациональных фактов (на classic). Рациональные куски — неравенство 2(1+x)² ≥ 0 и оценка pole_large — доказаны порознь и в рассуждение о нулях не соединены. То же в сноске 4 (стр. 149). Лечится словами; соединение — горизонт (нужна дзета при комплексном аргументе). [05.12.2026, шаг 7: правка слов подготовлена — рациональные куски сборки проверены порознь, их соединение в рассуждение о нулях — классическое чтение; сноска 4 называет шесть частей rh_phase1_complete и модельную ширину у left_wall, right_wall, squeeze. Правка страницы подготовлена (правки-часть-XIII/шаг-07-главы-XIII5-XIII7.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 5.3. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 68). Страница говорит, что неравенство и полюсная оценка проверены порознь, а их соединение в рассуждение о нулях — классическое чтение. Сноска 4 называет шесть частей rh_phase1_complete (расходимость при k = 1, сходимость при k ≥ 2, 0 <= mertens_f x, 0 < zeta_partial k N, неподвижность 1/2 при отражении, dvp_boundary t c < 1) и модельную ширину у left_wall, right_wall, squeeze. По компилятору все 15 объявлений файла без допущений."
   },
   {
-   "line": 94,
+   "line": 98,
    "theorem": null,
    "file": "src/zeta/PartialSumZeros.v",
-   "claim": "Дополнительно\nоформлен *процессный каркас* для нулей усечённых $\\zeta_N$: возмущения, грубый счётчик,\nгеометрия отражения и фиксированная критическая прямая",
+   "claim": "оформлены рациональные заготовки к разговору о нулях усечённых $\\zeta_N$: оценки вещественных\nчастичных сумм при $k\\ge 2$, грубый счётчик, отражение $\\sigma\\mapsto 1-\\sigma$ с неподвижной\nточкой $\\tfrac12$. Самих нулей усечённых сумм — комплексного аргумента и уравнения\n$\\zeta_N(s)=0$ — в формализации нет; *миграция* нулей к $\\Re s=1/2$ — классическое чтение и\nгоризонт формализации.[^6]",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 5.6. Нулей усечённых сумм в файле нет: комплексного аргумента и уравнения ζ_N(s) = 0 в нём нет. Содержимое: no_zeros_re_gt_2 и оценки вещественных сумм при k ≥ 2; crude_zero_count N := N; reflect_sigma σ := 1 − σ, critical_line_fixed (1 − 1/2 = 1/2) и zero_squeeze (если 0 < σ < 1, то 0 < 1 − σ < 1). Страница оговаривает, что «миграция» — чтение. Лечится словами; нули частичных сумм — горизонт. [05.12.2026, шаг 7: правка слов подготовлена — «рациональные заготовки» вместо «процессного каркаса для нулей»; сказано, что комплексного аргумента и уравнения ζ_N(s) = 0 в формализации нет; сноска 6 называет утверждения PartialSumZeros.v как они есть (23 Qed, 29 объявлений без допущений). Правка страницы подготовлена (правки-часть-XIII/шаг-07-главы-XIII5-XIII7.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 5.6. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 70). Страница говорит о рациональных заготовках (оценки вещественных частичных сумм при k ≥ 2, грубый счётчик, отражение σ ↦ 1 − σ) и о том, что комплексного аргумента и уравнения ζ_N(s) = 0 в формализации нет; миграция нулей — классическое чтение и горизонт. Сноска 6 называет утверждения PartialSumZeros.v как они есть (23 Qed, по компилятору все 29 объявлений без допущений)."
   },
   {
-   "line": 102,
+   "line": 108,
    "theorem": "pole_large",
    "file": "src/zeta/ZeroFreeRegion.v",
-   "claim": "*полюсная оценка*: растущий\nразрыв между $k=1$ (расходимость) и $k\\ge 2$ (`pole_large`, `gap_unbounded`)",
+   "claim": "оценка*: гармоническая сумма при $N\\ge 4$ больше единицы (`pole_large`), а разрыв между частичными\nсуммами при $k=1$ и $k=2$ превосходит любое заданное число (`gap_unbounded`) — рациональный surrogate\nаналитической идеи, что полюс отталкивает нули от $\\Re s=1$. Нули и прямая $\\Re s=1$ в эти два\nутверждения не входят: вместе с неравенством они дают рациональные куски правила свободной зоны, а\nсоединение кусков в рассуждение о нулях — горизонт формализации.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 5.4. pole_large : forall N, 4 <= N -> 1 < pole_lower_bound N 0, где pole_lower_bound N delta := harmonic_sum N − delta·N²; при delta = 0 это «гармоническая сумма от N = 4 больше 1». Разрыва между k = 1 и k ≥ 2 в ней нет; растущий разрыв — gap_unbounded (на classic). Нули и прямая Re s = 1 в обоих утверждениях не участвуют (страница называет их «рациональным surrogate»). Лечится словами. [05.12.2026, шаг 3, решение автора 47-а: gap_unbounded по компилятору замкнута.] [05.12.2026, шаг 7: правка слов подготовлена — pole_large названа как она есть (гармоническая сумма при N ≥ 4 больше единицы), растущий разрыв отнесён к gap_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N - zeta_partial 2 N; сказано, что нули и прямая Re s = 1 в оба утверждения не входят. Правка страницы подготовлена (правки-часть-XIII/шаг-07-главы-XIII5-XIII7.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 5.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 69). Страница называет утверждения как они есть: pole_large : forall N, 4 <= N -> 1 < pole_lower_bound N 0 (при delta = 0 это гармоническая сумма); gap_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N - zeta_partial 2 N; и говорит, что нули и прямая Re s = 1 в них не входят, а соединение кусков в рассуждение о нулях — горизонт."
   },
   {
-   "line": 133,
+   "line": 140,
    "theorem": null,
    "claim": "`TrigInequality.v` (алгебраическое $2(1+x)^2\\ge 0$ над $ℚ$), `ZeroFreeRegion.v`\n(полюсная оценка, модельная ширина $c/(1+|t|)$) и `ZeroCountingProcess.v` (грубая оценка\nсчёта $K(T+1)$) — *0 аксиом*; синтез `RH_Phase1_Synthesis.v` и слой\n`PartialSumZeros.v` по компилятору тоже стоят без аксиом.",
    "page_price": "все пять файлов без аксиом",
@@ -57,25 +57,34 @@
    "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). По компилятору замкнуты целиком TrigInequality.v (39 объявлений), ZeroFreeRegion.v (25), ZeroCountingProcess.v (39), RH_Phase1_Synthesis.v (15), PartialSumZeros.v (29). Страница говорит то же."
   },
   {
-   "line": 146,
+   "line": 153,
    "theorem": "nontrivial_zero_cauchy",
    "file": "src/zeta/ZetaZeros.v",
-   "claim": "нуль — процесс Коши, сходящийся к нулевому значению (`nontrivial_zero_cauchy`).",
+   "claim": "Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip_cauchy` есть процесс Коши, — это первая половина определения. Условия на значение дзеты в предикате нет: ему удовлетворяет, например, постоянный процесс $\\tfrac14$ (`quarter_in_strip_predicate`, `RH_Forms.v`).",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 5.1. nontrivial_zero_cauchy : forall rho, in_strip_cauchy rho -> is_cauchy_complex rho — первая половина определения; о значении дзеты и о сходимости к нулю утверждения нет. [05.12.2026, шаг 7: сноска 1 в подготовленной правке называет лемму как она есть (первая половина определения) и свидетеля quarter_in_strip_predicate (RH_Forms.v). Правка страницы подготовлена (правки-часть-XIII/шаг-07-главы-XIII5-XIII7.txt), внесение — по слову автора; до внесения вердикт прежний.]"
+   "verdict": "ok",
+   "note": "Место 5.1. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 67). Сноска 1 называет лемму как она есть: nontrivial_zero_cauchy : forall rho, in_strip_cauchy rho -> is_cauchy_complex rho — первая половина определения; свидетель того, что условия на дзету в предикате нет: quarter_in_strip_predicate : in_strip_cauchy quarter (RH_Forms.v)."
   },
   {
-   "line": 146,
+   "line": 153,
    "theorem": "is_nontrivial_zero",
-   "claim": "(до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`; нуль — процесс Коши, сходящийся к нулевому значению (`nontrivial_zero_cauchy`).",
+   "claim": "(до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip_cauchy` есть процесс Коши, — это первая половина определения. Условия на значение дзеты в предикате нет: ему удовлетворяет, например, постоянный процесс $\\tfrac14$ (`quarter_in_strip_predicate`, `RH_Forms.v`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Прежнее имя, названо на странице как историческое («до декабря 2026 года»); в формализации с 04.12.2026 — in_strip_cauchy.",
    "external": true
   },
   {
-   "line": 147,
+   "line": 153,
+   "theorem": "quarter_in_strip_predicate",
+   "file": "src/zeta/RH_Forms.v",
+   "claim": "Условия на значение дзеты в предикате нет: ему удовлетворяет, например, постоянный процесс $\\tfrac14$ (`quarter_in_strip_predicate`, `RH_Forms.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:192): Lemma quarter_in_strip_predicate : in_strip_cauchy quarter. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 154,
    "theorem": "gap_unbounded",
    "file": "src/zeta/ZeroFreeRegion.v",
    "claim": "`src/zeta/ZeroFreeRegion.v` (в шапке: «AXIOMS: none», 0 аксиом): `pole_lower_bound`, `pole_lower_bound_nonneg`, `pole_lower_bound_monotone` и `pole_large` — нижняя оценка «полюсного» вклада, выражающая отталкивание нулей от $\\Re s=1$ на рациональном/процессном уровне; также `mertens_combination`, `gap_unbounded`, `integer_zero_free` и *модельная* ширина $\\texttt{dvp\\_width}=c/(1+|t|)$ с $\\texttt{dvp\\_boundary}=1-\\texttt{dvp\\_width}\\to 1$. *Важно:* $c/(1+|t|)$ — рациональный surrogate, а *не* классическая ширина $c/\\log|t|$. Полная *комплексная* зона де ла Валле-Пуссена $\\Re s>1-c/\\log|t|$ — классический результат; в файле формализована его рациональная, оценочная сторона.",
@@ -84,7 +93,7 @@
    "note": "Место 5.2. Исправлено 05.12.2026 формализацией (шаг 3, решение автора 47-а). gap_unbounded : forall M, 0 < M -> exists N, M < zeta_partial 1 N - zeta_partial 2 N по компилятору замкнута (прежде — на classic через pole_unbounded), как и все 25 объявлений файла. Слова сноски «0 аксиом» отвечают компилятору."
   },
   {
-   "line": 147,
+   "line": 154,
    "theorem": null,
    "file": "src/zeta/ZeroFreeRegion.v",
    "claim": "*Важно:* $c/(1+|t|)$ — рациональный surrogate, а *не* классическая ширина $c/\\log|t|$.",
@@ -93,7 +102,7 @@
    "note": "Оговорка точна: dvp_width t c := c / (1 + |t|); логарифма в формализации нет."
   },
   {
-   "line": 147,
+   "line": 154,
    "theorem": "pole_lower_bound_nonneg",
    "file": "src/zeta/ZeroFreeRegion.v",
    "claim": "[^2]: `src/zeta/ZeroFreeRegion.v` (в шапке: «AXIOMS: none», 0 аксиом): `pole_lower_bound`, `pole_lower_bound_nonneg`, `pole_lower_bound_monotone` и `pole_large` — нижняя оценка «полюсного» вклада, выражающая отталкивание нулей от $\\Re s=1$ на рациональном/процессном уровне; также `mertens_combination`, `gap_unbounded`,",
@@ -102,7 +111,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:46): Lemma pole_lower_bound_nonneg : forall N delta, 0 <= delta -> delta * inject_Z (Z.of_nat (N * N)) <= harmonic_sum N -> 0 <= pole_lower_bound N delta. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 147,
+   "line": 154,
    "theorem": "pole_lower_bound_monotone",
    "file": "src/zeta/ZeroFreeRegion.v",
    "claim": "[^2]: `src/zeta/ZeroFreeRegion.v` (в шапке: «AXIOMS: none», 0 аксиом): `pole_lower_bound`, `pole_lower_bound_nonneg`, `pole_lower_bound_monotone` и `pole_large` — нижняя оценка «полюсного» вклада, выражающая отталкивание нулей от $\\Re s=1$ на рациональном/процессном уровне; также `mertens_combination`, `gap_unbounded`, `integer_zero_free` и *модельная*",
@@ -111,7 +120,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:62): Lemma pole_lower_bound_monotone : forall N d1 d2, 0 <= d1 -> d1 <= d2 -> pole_lower_bound N d2 <= pole_lower_bound N d1. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 147,
+   "line": 154,
    "theorem": "integer_zero_free",
    "file": "src/zeta/ZeroFreeRegion.v",
    "claim": "также `mertens_combination`, `gap_unbounded`, `integer_zero_free` и *модельная* ширина $\\texttt{dvp\\_width}=c/(1+|t|)$ с $\\texttt{dvp\\_boundary}=1-\\texttt{dvp\\_width}\\to 1$.",
@@ -120,7 +129,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZeroFreeRegion.v:316): Corollary integer_zero_free : forall k N, ~ (zeta_partial k N == 0). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 148,
+   "line": 155,
    "theorem": "mertens_f_nonneg",
    "file": "src/zeta/TrigInequality.v",
    "claim": "Здесь `mertens_f`$(x)=2(1+x)^2$ (комбинация Мертенса после подстановки $\\cos 2\\theta\\to{}$`double_angle_form`$(x)=2x^2-1$), и `mertens_f_nonneg`: $\\texttt{mertens\\_f}(x)\\ge 0$ для всех рациональных $x$; и `mertens_f_positive`: $\\texttt{mertens\\_f}(x)>0$ при $x\\ne -1$ (с нулём лишь при $x=-1$, `mertens_f_zero_iff`); `trig_inequality_algebraic`, `trig_inequality_double_angle`.",
@@ -129,7 +138,7 @@
    "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:87): Theorem mertens_f_nonneg : forall x : Q, 0 <= mertens_f x. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 148,
+   "line": 155,
    "theorem": "mertens_f_positive",
    "file": "src/zeta/TrigInequality.v",
    "claim": "и `mertens_f_positive`: $\\texttt{mertens\\_f}(x)>0$ при $x\\ne -1$ (с нулём лишь при $x=-1$, `mertens_f_zero_iff`); `trig_inequality_algebraic`, `trig_inequality_double_angle`.",
@@ -138,7 +147,7 @@
    "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:150): Theorem mertens_f_positive : forall x : Q, ~ (x == -(1)) -> 0 < mertens_f x. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 148,
+   "line": 155,
    "theorem": "mertens_f_zero_iff",
    "file": "src/zeta/TrigInequality.v",
    "claim": "и `mertens_f_positive`: $\\texttt{mertens\\_f}(x)>0$ при $x\\ne -1$ (с нулём лишь при $x=-1$, `mertens_f_zero_iff`); `trig_inequality_algebraic`, `trig_inequality_double_angle`.",
@@ -147,7 +156,7 @@
    "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:141): Theorem mertens_f_zero_iff : forall x : Q, mertens_f x == 0 <-> x == -(1). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 148,
+   "line": 155,
    "theorem": "trig_inequality_algebraic",
    "file": "src/zeta/TrigInequality.v",
    "claim": "`trig_inequality_algebraic`, `trig_inequality_double_angle`.",
@@ -156,7 +165,7 @@
    "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:75): Theorem trig_inequality_algebraic : forall x : Q, 0 <= 3 + 4 * x + (2 * x * x - 1). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 148,
+   "line": 155,
    "theorem": "trig_inequality_double_angle",
    "file": "src/zeta/TrigInequality.v",
    "claim": "`trig_inequality_algebraic`, `trig_inequality_double_angle`.",
@@ -165,16 +174,52 @@
    "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:210): Theorem trig_inequality_double_angle : forall x : Q, 0 <= 3 + 4 * x + double_angle_form x. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 149,
+   "line": 156,
    "theorem": null,
    "file": "src/zeta/RH_Phase1_Synthesis.v",
-   "claim": "на рациональном/процессном уровне (по компилятору без аксиом). Полная аналитическая форма с комплексным логарифмом дзеты — классическая.",
+   "claim": "`src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`; по `Print Assumptions` все 15 объявлений без допущений): `rh_phase1_complete` сводит в одну конъюнкцию шесть ранее доказанных фактов — расходимость при $k=1$, сходимость при $k\\ge 2$, неравенство $2(1+x)^2\\ge 0$, положительность частичных сумм, неподвижность $\\tfrac12$ при отражении $\\sigma\\mapsto 1-\\sigma$ и неравенство $\\texttt{dvp\\_boundary}<1$ для модельной границы; `left_wall`, `right_wall`, `squeeze` говорят о модельной ширине $\\texttt{dvp\\_width}=c/(1+|t|)$ (Глава 13.7). Дзета при комплексном аргументе и её нули в файл не входят: соединения неравенства и полюсной оценки в рассуждение о нулях в формализации нет. Полная аналитическая форма с комплексным логарифмом дзеты — классическая.",
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). По компилятору все 15 объявлений RH_Phase1_Synthesis.v замкнуты (rh_phase1_complete сняла цену 05.12.2026 вместе с pole_unbounded)."
   },
   {
-   "line": 150,
+   "line": 156,
+   "theorem": "rh_phase1_complete",
+   "file": "src/zeta/RH_Phase1_Synthesis.v",
+   "claim": "по `Print Assumptions` все 15 объявлений без допущений): `rh_phase1_complete` сводит в одну конъюнкцию шесть ранее доказанных фактов — расходимость при $k=1$, сходимость при $k\\ge 2$, неравенство $2(1+x)^2\\ge 0$, положительность частичных сумм, неподвижность $\\tfrac12$ при отражении",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:260): Theorem rh_phase1_complete : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (reflect_sigma critical_line == critical_line) /\\ (forall t c, 0 < c -> dvp_boundary t c < 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 156,
+   "theorem": "left_wall",
+   "file": "src/zeta/RH_Phase1_Synthesis.v",
+   "claim": "`left_wall`, `right_wall`, `squeeze` говорят о модельной ширине $\\texttt{dvp\\_width}=c/(1+|t|)$ (Глава 13.7).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:54): Theorem left_wall : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> 1 - eps < dvp_boundary t c. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 156,
+   "theorem": "right_wall",
+   "file": "src/zeta/RH_Phase1_Synthesis.v",
+   "claim": "`left_wall`, `right_wall`, `squeeze` говорят о модельной ширине $\\texttt{dvp\\_width}=c/(1+|t|)$ (Глава 13.7).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:67): Theorem right_wall : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> dvp_width t c < eps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 156,
+   "theorem": "squeeze",
+   "file": "src/zeta/RH_Phase1_Synthesis.v",
+   "claim": "`left_wall`, `right_wall`, `squeeze` говорят о модельной ширине $\\texttt{dvp\\_width}=c/(1+|t|)$ (Глава 13.7).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/RH_Phase1_Synthesis.v:93): Theorem squeeze : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> 1 - eps < dvp_boundary t c /\\ dvp_width t c < eps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 157,
    "theorem": "strip_beta_is_half",
    "file": "src/zeta/ZeroCountingProcess.v",
    "claim": "В файле есть и модельное определение `strip_beta_is_half` (до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом);",
@@ -183,7 +228,7 @@
    "note": "Место 5.5. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 5-А). strip_beta_is_half := forall beta, 0 < beta -> beta < 1 -> beta == critical_line; опровергнуто без допущений: strip_beta_is_half_false (RH_ModelStatementsRefuted.v)."
   },
   {
-   "line": 150,
+   "line": 157,
    "theorem": "strip_beta_half_implies_no_deviation",
    "file": "src/zeta/ZeroCountingProcess.v",
    "claim": "`strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
@@ -192,7 +237,7 @@
    "note": "Место 5.5. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 5-А). strip_beta_half_implies_no_deviation : forall beta, strip_beta_is_half -> 0 < beta -> beta < 1 -> beta - critical_line == 0 — следствие из опровергнутой посылки (имя с 04.12.2026, решение автора 38-а)."
   },
   {
-   "line": 150,
+   "line": 157,
    "theorem": null,
    "file": "src/zeta/ZeroCountingProcess.v",
    "claim": "*грубая линейная* оценка (с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта.",
@@ -201,7 +246,7 @@
    "note": "Оговорка точна: zero_count_bound K T := K·(T + 1)."
   },
   {
-   "line": 150,
+   "line": 157,
    "theorem": "_pos",
    "claim": "(с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта. Полная асимптотика $N(T)\\sim(T\\log T)/(2\\pi)$ — классический результат. В файле есть и модельное определение `strip_beta_is_half` (до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
    "page_price": "",
@@ -210,7 +255,7 @@
    "external": true
   },
   {
-   "line": 150,
+   "line": 157,
    "theorem": "_mono_K",
    "claim": "(с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта. Полная асимптотика $N(T)\\sim(T\\log T)/(2\\pi)$ — классический результат. В файле есть и модельное определение `strip_beta_is_half` (до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
    "page_price": "",
@@ -219,7 +264,7 @@
    "external": true
   },
   {
-   "line": 150,
+   "line": 157,
    "theorem": "rh_zero_variance",
    "claim": "(до декабря 2026 года — `rh_zero_variance`): «всякое рациональное число между $0$ и $1$ равно $1/2$». О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
    "page_price": "",
@@ -228,7 +273,7 @@
    "external": true
   },
   {
-   "line": 150,
+   "line": 157,
    "theorem": "rh_implies_no_deviation",
    "claim": "(до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
    "page_price": "",
@@ -237,7 +282,7 @@
    "external": true
   },
   {
-   "line": 150,
+   "line": 157,
    "theorem": "zero_count_bound_nonneg",
    "file": "src/zeta/ZeroCountingProcess.v",
    "claim": "[^5]: `src/zeta/ZeroCountingProcess.v` (в шапке: «AXIOMS: none», 0 аксиом): $\\texttt{zero\\_count\\_bound} K T := K\\cdot(T+1)$ — *грубая линейная* оценка (с `zero_count_bound_nonneg`, `_pos`, `_mono_K`), а *не* формула Римана–фон Мангольдта.",
@@ -246,7 +291,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZeroCountingProcess.v:50): Lemma zero_count_bound_nonneg : forall K T, 0 <= T -> 0 <= zero_count_bound K T. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 150,
+   "line": 157,
    "theorem": "strip_beta_is_half_false",
    "file": "src/zeta/RH_ModelStatementsRefuted.v",
    "claim": "О нулях дзеты оно не говорит и опровергнуто (`strip_beta_is_half_false`, `RH_ModelStatementsRefuted.v`, 0 аксиом); `strip_beta_half_implies_no_deviation` (до декабря 2026 года — `rh_implies_no_deviation`) — следствие из этой ложной посылки.",
@@ -255,13 +300,67 @@
    "note": "Формулировка сверена с файлом (zeta/RH_ModelStatementsRefuted.v:63): Theorem strip_beta_is_half_false : ~ strip_beta_is_half. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 151,
+   "line": 158,
    "theorem": "zero_squeeze",
    "file": "src/zeta/PartialSumZeros.v",
-   "claim": "`zero_squeeze`, reflection distance; по компилятору без аксиом. Это процессный каркас, а не доказательство миграции всех нулей $\\zeta_N$ к прямой.",
+   "claim": "`src/zeta/PartialSumZeros.v` (23 `Qed`; по `Print Assumptions` все 29 объявлений без допущений): `no_zeros_re_gt_2` — неравенство $0<2-\\zeta_N(2)$; оценки вещественных сумм при целом $k\\ge 2$: $1\\le\\zeta_N(k)\\le 2$ (`zeta_in_interval`) и $1<\\zeta_N(k)$ при $N\\ge 1$ (`zeta_strict_interval`); `crude_zero_count`$(N)=N$; убывание обратных $\\tfrac1{N+3}<\\tfrac1{N+2}$ (`perturbation_decreasing`); `reflect_sigma`$(\\sigma)=1-\\sigma$, `critical_line_fixed` ($1-\\tfrac12=\\tfrac12$), `zero_squeeze` (если $0<\\sigma<1$, то $0<1-\\sigma<1$), `reflection_distance` (точка и её отражение равноудалены от $\\tfrac12$). Комплексного аргумента и уравнения $\\zeta_N(s)=0$ в файле нет: это рациональные заготовки, а не утверждения о нулях $\\zeta_N$.",
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). zero_squeeze : forall sigma, 0 < sigma -> sigma < 1 -> 0 < reflect_sigma sigma /\\ reflect_sigma sigma < 1 — замкнута, как и все 29 объявлений PartialSumZeros.v."
+  },
+  {
+   "line": 158,
+   "theorem": "no_zeros_re_gt_2",
+   "file": "src/zeta/PartialSumZeros.v",
+   "claim": "по `Print Assumptions` все 29 объявлений без допущений): `no_zeros_re_gt_2` — неравенство $0<2-\\zeta_N(2)$; оценки вещественных сумм при целом $k\\ge 2$: $1\\le\\zeta_N(k)\\le 2$ (`zeta_in_interval`) и $1<\\zeta_N(k)$ при $N\\ge 1$ (`zeta_strict_interval`); `crude_zero_count`$(N)=N$;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/PartialSumZeros.v:69): Theorem no_zeros_re_gt_2 : forall N, 0 < zeta_lower_at_2 N. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 158,
+   "theorem": "zeta_in_interval",
+   "file": "src/zeta/PartialSumZeros.v",
+   "claim": "оценки вещественных сумм при целом $k\\ge 2$: $1\\le\\zeta_N(k)\\le 2$ (`zeta_in_interval`) и $1<\\zeta_N(k)$ при $N\\ge 1$ (`zeta_strict_interval`); `crude_zero_count`$(N)=N$; убывание обратных $\\tfrac1{N+3}<\\tfrac1{N+2}$ (`perturbation_decreasing`); `reflect_sigma`$(\\sigma)=1-\\sigma$, `critical_line_fixed`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/PartialSumZeros.v:95): Theorem zeta_in_interval : forall k N, (2 <= k)%nat -> 1 <= zeta_partial k N /\\ zeta_partial k N <= 2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 158,
+   "theorem": "zeta_strict_interval",
+   "file": "src/zeta/PartialSumZeros.v",
+   "claim": "оценки вещественных сумм при целом $k\\ge 2$: $1\\le\\zeta_N(k)\\le 2$ (`zeta_in_interval`) и $1<\\zeta_N(k)$ при $N\\ge 1$ (`zeta_strict_interval`); `crude_zero_count`$(N)=N$; убывание обратных $\\tfrac1{N+3}<\\tfrac1{N+2}$ (`perturbation_decreasing`); `reflect_sigma`$(\\sigma)=1-\\sigma$, `critical_line_fixed` ($1-\\tfrac12=\\tfrac12$), `zero_squeeze`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/PartialSumZeros.v:140): Theorem zeta_strict_interval : forall k N, (2 <= k)%nat -> (1 <= N)%nat -> 1 < zeta_partial k N. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 158,
+   "theorem": "perturbation_decreasing",
+   "file": "src/zeta/PartialSumZeros.v",
+   "claim": "убывание обратных $\\tfrac1{N+3}<\\tfrac1{N+2}$ (`perturbation_decreasing`); `reflect_sigma`$(\\sigma)=1-\\sigma$, `critical_line_fixed` ($1-\\tfrac12=\\tfrac12$), `zero_squeeze` (если $0<\\sigma<1$, то $0<1-\\sigma<1$), `reflection_distance` (точка и её отражение равноудалены от $\\tfrac12$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/PartialSumZeros.v:235): Lemma perturbation_decreasing : forall N, / inject_Z (Z.of_nat (S (S (S N)))) < / inject_Z (Z.of_nat (S (S N))). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 158,
+   "theorem": "critical_line_fixed",
+   "file": "src/zeta/PartialSumZeros.v",
+   "claim": "`reflect_sigma`$(\\sigma)=1-\\sigma$, `critical_line_fixed` ($1-\\tfrac12=\\tfrac12$), `zero_squeeze` (если $0<\\sigma<1$, то $0<1-\\sigma<1$), `reflection_distance` (точка и её отражение равноудалены от $\\tfrac12$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/PartialSumZeros.v:290): Lemma critical_line_fixed : reflect_sigma critical_line == critical_line. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 158,
+   "theorem": "reflection_distance",
+   "file": "src/zeta/PartialSumZeros.v",
+   "claim": "`reflect_sigma`$(\\sigma)=1-\\sigma$, `critical_line_fixed` ($1-\\tfrac12=\\tfrac12$), `zero_squeeze` (если $0<\\sigma<1$, то $0<1-\\sigma<1$), `reflection_distance` (точка и её отражение равноудалены от $\\tfrac12$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (zeta/PartialSumZeros.v:297): Lemma reflection_distance : forall sigma, Qabs (sigma - critical_line) == Qabs (reflect_sigma sigma - critical_line). По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }
