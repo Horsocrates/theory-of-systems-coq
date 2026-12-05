@@ -2219,3 +2219,4 @@ src/zeta/LiSymmetricPair.v
 src/category/LevelEmbeddingEquivalence.v
 src/process/ProcessChainLimit.v
 src/category/ERRCategoryRecord.v
+src/category/UniverseWall.v

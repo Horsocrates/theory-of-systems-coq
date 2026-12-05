@@ -2,7 +2,7 @@
 
 _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**15 files / 113 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=7 / s0=0
+**16 files / 120 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=8 / s0=0
 
 ---
 
@@ -495,4 +495,41 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 1 (exposition).** E/R/R как экземпляр записи Category со стрелками между разными объектами; вынужденность границы; жёсткость объекта с различными ролями и симметрия внутри одной роли.
 > _Caveat:_ Математика классическая (категория конечных размеченных структур; жёсткость при различных метках). Файл закрывает расхождение страницы 14.7 с формализацией: прежний файл давал моноид ограниченных эндоморфизмов на каждом объекте, а не категорию. Группа автоморфизмов семян и всякого объекта, построенного из вложенного различения, тривиальна; связи между группой автоморфизмов и числом N * N - 1 в формализации нет — горизонт. [05.12.2026, Часть XIV, шаг 3, решение автора 81-а; все 63 объявления замкнуты по компилятору.]
+
+---
+
+## #2177 - `src/category/UniverseWall.v` - score 1 (exposition)
+
+**The universe wall of the record Category: functor categories and hom-setoids exclude each other at one pair of levels; with explicit levels the Yoneda embedding is one functor, its target one level up**
+
+- **Topic.** Session of FunctorCat: copresheaf_cat (the functor category into setoids is an object of the record); objects_at_arrow_level, arrows_at_object_level, setoids_at_object_level (the level constraints read off as typings); Fail: the body of hom_setoid of YonedaLemma.v is refused (Cannot enforce Category.u1 <= Setoid.u0 because Setoid.u0 < Category.u1); control: WideSetoid of a fresh level accepts the same body (hom_wide_setoid); Fail: wide setoids as an object level; Fail: all categories as an object level. Explicit levels (universe-polymorphic records LCat, LSet, LFun, LNat, LFunCat, LOp, lhom, lrep; data only): lyoneda — the Yoneda embedding as one functor; lyoneda_two_levels accepted, the same term at one level refused; functor categories alone and hom-setoids alone fit in one level, the category of the receiving setoids does not.
+- **Role.** Part XIV, step 4 of the audit (place П5): the page claims about the universe wall (14.2, 14.7) rested on the memory of a deleted file; now the refusal of the compiler is fixed by Fail with controls, and its exact place is named.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** stdlib.Category (Category); stdlib.Functor (Functor, NatTrans); category.SetoidCategory (Setoid, SetoidCat); category.FunctorCategory (FunctorCat)
+- **E/R/R.** _Elements:_ уровни (вселенные) записи Category — уровень объектов и уровень стрелок — и уровень носителей записи Setoid. _Roles:_ три конструкции, каждая связывает эти уровни: SetoidCat (сетоиды — объекты категории), FunctorCat (функторы — объекты, естественные преобразования — стрелки), hom_setoid (стрелки между двумя объектами образуют сетоид). _Rules:_ SetoidCat: уровень носителей сетоидов строго ниже уровня объектов; FunctorCat: уровень стрелок равен уровню объектов; hom_setoid: уровень стрелок не выше уровня носителей сетоидов. Вместе три правила решения не имеют. _P4:_ при одной паре уровней на все категории иначе быть не может — отказ принадлежит компилятору. С уровнями у каждой категории конструкции совместны, и цель вложения Йонеды стоит уровнем выше hom-множеств источника. Стена — цена одного уровня на все категории сразу, то есть совокупности категорий, взятой как одна завершённая. Законы категории живут в Prop и в уровни не входят; полная запись с законами и уровнями — горизонт.
+- **Classical counterpart.** Size issues of category theory: the presheaf category of a locally small category is large; there is no category of all categories at its own size; in proof assistants — universe levels and universe polymorphism. All classical. NEW: nothing in category theory; the content is a compiler witness of where exactly the wall of the monomorphic record Category stands, with controls, and a data-level check that explicit levels pass it.
+- **Tags.** category, universe, Yoneda, size, exposition
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `copresheaf_cat/copresheaf_cat_objects/copresheaf_cat_arrows` | Lemma | в сеансе FunctorCat категория функторов в сетоиды — объект записи Category; её объекты — функторы, стрелки — естественные преобразования |
+| `objects_at_arrow_level/arrows_at_object_level/setoids_at_object_level` | Definition | ограничения уровней, прочитанные как типизации |
+| `Fail hom_setoid_refused` | Fail | ★ стена: тело hom_setoid из YonedaLemma.v дословно — отказ компилятора (несовместимость уровней) |
+| `WideSetoid/hom_wide_setoid/hom_wide_setoid_eq` | Lemma | контроль: запись собственного уровня то же тело принимает |
+| `Fail wide_setoids_at_object_level; Fail categories_at_object_level; categories_one_level_up` | Fail | сетоиды, принявшие hom-множества, — не объекты категории; совокупность всех категорий — не уровень объектов |
+| `LCat/LSet/LSetMor/LSetCat/LFun/LNat/LFunCat/LOp/lhom/lrep` | Definition | записи с выписанными уровнями (данные: объекты, стрелки, равенство стрелок, тождество, композиция) |
+| `lyoneda/lyoneda_on_objects/lyoneda_on_arrows` | Lemma | ★ вложение Йонеды как один функтор C^op -> [C, Set] на данных; что он делает с объектом и со стрелкой |
+| `lyoneda_two_levels/lyoneda_two_levels_on_objects; Fail lyoneda_one_level` | Fail | ★ с двумя уровнями принято, с одним — отказ |
+| `functor_cat_one_level/hom_one_level/hom_one_level_carrier; Fail setoid_cat_one_level; setoid_cat_two_levels; Fail categories_at_own_level` | Fail | каждое требование порознь умещается в один уровень; категория принимающих сетоидов — нет; совокупность категорий стоит уровнем выше |
+
+**Key lemmas (deep):**
+
+- **`Fail hom_setoid_refused`** - В сеансе, где есть FunctorCat, определение hom-сетоида (тело из YonedaLemma.v) отвергается: «Cannot enforce Category.u1 <= Setoid.u0 because Setoid.u0 < Category.u1». Источники ограничений называет сам компилятор: Setoid.u0 < Category.u0 от SetoidCat, Category.u1 = Category.u0 от FunctorCat. Контроль hom_wide_setoid показывает, что препятствие — только уровень записи Setoid. _(universe, wall, Fail)_
+- **`lyoneda`** - С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор (на данных). Его ограничения: v < t <= w — объекты цели стоят строго выше hom-множеств источника. _(universe, Yoneda, levels)_
+- **`Fail lyoneda_one_level`** - Тот же терм, у которого все уровни совпадают, отвергается; с двумя уровнями (lyoneda_two_levels) принимается. Точное место отказа — категория сетоидов, принимающих hom-множества (Fail setoid_cat_one_level). _(universe, boundary)_
+
+**Uniqueness - score 1 (exposition).** Свидетель компилятора: стена вселенных мономорфной записи Category стоит между категорией функторов и hom-сетоидами; с выписанными уровнями вложение Йонеды — один функтор (на данных).
+> _Caveat:_ Явление классическое (размеры в теории категорий; уровни и полиморфизм по вселенным). Часть II держит только данные — объекты, стрелки, тождество, композицию; законы функтора для вложения с уровнями не доказаны — горизонт. Утверждение «файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются» — запись опыта (05.12.2026), в файле закреплено дословное повторение тела под Fail. [05.12.2026, Часть XIV, шаг 4; все 29 объявлений замкнуты по компилятору; каждый из 6 отказов — несовместимость уровней, проверено снятием Fail.]
 
