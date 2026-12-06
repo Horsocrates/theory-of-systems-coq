@@ -2757,7 +2757,7 @@
     "title": "ERR-laws correspondence over Q: a bijection ERR <-> laws (L4/L5 complementarity)",
     "topic": "An ERR-law type, category<->law roundtrips, an ERR-law bijection, L1 provides identity/reflexivity, L4 provides justification, L5 provides structure, fully-determinate, roles-no-rules indeterminate, rules-no-roles pointless, and L4/L5 complementarity.",
     "role": "ERR-machinery leaf (ERR<->laws bijection). Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "ERR-компоненты; законы L1/L4/L5.",
@@ -2778,7 +2778,8 @@
       "claim": "Соответствие ERR↔законы над Q: биекция (L1→тождество, L4→обоснование, L5→структура), роли-без-правил неопределённы, правила-без-ролей бессмысленны (L4/L5 комплементарны).",
       "caveat": "Внутренняя ToS-онтология; систематизация связи ERR↔законы, не новый формальный результат."
     },
-    "tags": ["foundation", "ERR", "laws", "new-framing"]
+    "tags": ["foundation", "ERR", "laws", "new-framing"],
+    "notes": "Audit of the foundation layer, 06.12.2026 (author's decision 93-a): the two definitions formerly written as True (L4_provides_justification, L5_provides_structure) now state that every fully determinate system of the model carries a Role / carries a Rule and is well-formed; added fully_determinate_iff (full determinacy = Role present, Rule present, well-formed), no_role_not_determinate, no_rule_not_determinate, existsb_seq_witness, err_cat_eqb_eq. Qed 16 (the card said 3, the file had 11); all closed under the global context."
   },
   {
     "num": 250,

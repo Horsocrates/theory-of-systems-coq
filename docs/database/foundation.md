@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 3982 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 3995 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -2498,11 +2498,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An ERR-law type, category<->law roundtrips, an ERR-law bijection, L1 provides identity/reflexivity, L4 provides justification, L5 provides structure, fully-determinate, roles-no-rules indeterminate, rules-no-roles pointless, and L4/L5 complementarity.
 - **Role.** ERR-machinery leaf (ERR<->laws bijection). Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ ERR-компоненты; законы L1/L4/L5. _Roles:_ соответствие = роль-биекция ERR↔законы; L4/L5 комплементарны. _Rules:_ err_law_bijection; L4_L5_complementarity; roles_no_rules_indeterminate. _P4:_ конечная биекция (Element); ERR↔законы взаимно-однозначно; роли без правил неопределённы, правила без ролей бессмысленны.
 - **Classical counterpart.** No classical counterpart — a ToS bijection between ERR components/aspects and the laws (L1 identity, L4 justification, L5 structure), with roles-without-rules indeterminate and rules-without-roles pointless.
 - **Tags.** foundation, ERR, laws, new-framing
+- **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 93-a): the two definitions formerly written as True (L4_provides_justification, L5_provides_structure) now state that every fully determinate system of the model carries a Role / carries a Rule and is well-formed; added fully_determinate_iff (full determinacy = Role present, Rule present, well-formed), no_role_not_determinate, no_rule_not_determinate, existsb_seq_witness, err_cat_eqb_eq. Qed 16 (the card said 3, the file had 11); all closed under the global context.
 
 **Lemmas (2):**
 
