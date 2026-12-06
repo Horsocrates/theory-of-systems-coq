@@ -1,8 +1,10 @@
 (* L5_Preservation.v *)
 (* E/R/R: Elements = DistSets, Roles = L5_preservation, Rules = monotonicity laws *)
 (* Standalone — only Stdlib imports *)
-(* NOTE: L5-PRESERVATION (D(K)⊆D(K+1)) is now a THEOREM (see L5_as_Theorem.v).
-   Chain: L5-ORDER → P4 → Kruskal → L5-PRESERVATION.
+(* NOTE: L5-PRESERVATION (D(K)⊆D(K+1)) is a premise of the theorems of this file.
+   Derived (settheory/KruskalTheorem.v, 2026-12-06): every history of finite
+   trees preserves along a sub-history — Kruskal's theorem; price: classic.
+   Preservation at every step is not derived.
    L5-ORDER (sequence + hierarchy) remains a postulate. *)
 
 From Stdlib Require Import List.

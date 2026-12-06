@@ -12,9 +12,9 @@
                             theory does not build and P4 excludes.
               PZero lies below PL3 and PL4; PL3 and PL4 are incomparable; both lie below
               PL3_L4 (price_le).  Every PROVEN result stays below PHorizon and PBoundary.
-    STATUS:   21 Qed, 0 Admitted, 0 axioms
+    STATUS:   22 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: June 2026 (tiers corrected October 2026; registry
-              brought to the compiler November 2026; Higman row December 2026)
+              brought to the compiler November 2026; Higman and Kruskal rows December 2026)
 
     An AUDIT layer — a CLASSIFICATION, not a theorem about the results: the table below
     is a decidable function written by hand, and each entry is cross-checked against
@@ -64,6 +64,12 @@
                            under the global context).  The rows not built are now two
                            (horizon_rows_exactly), the rows not below the boundary four
                            (proven_results_below_boundary).
+    CORRECTION (2026-12-06), by the author's word, after KruskalTheorem.v:
+      RFullKruskal         PHorizon -> PL3 (kruskal_full: Kruskal's theorem for arbitrary
+                           finite trees rests on classic alone; in place of choice —
+                           one fixed order on trees, L5).  The row not built is now one
+                           (horizon_rows_exactly), the rows not below the boundary three
+                           (proven_results_below_boundary).
 *)
 
 From Stdlib Require Import List.
@@ -104,13 +110,13 @@ Inductive ResultName : Set :=
   | ROrdinalInduction | RTransfiniteLevel
   | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes
   (* classic *)
-  | RWeakDeterminacy
+  | RWeakDeterminacy | RFullKruskal
   (* L4_witness *)
   | RSurjectionBridge | RIntervalAnyCauchy
   (* classic + L4_witness *)
   | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy
   (* not built *)
-  | RFullKruskal | RBorelDeterminacy
+  | RBorelDeterminacy
   (* forbidden object *)
   | RPowerSetObject | RCompletedChoiceGraph.
 
@@ -159,6 +165,11 @@ Inductive ResultName : Set :=
     RWeakDeterminacy    — BorelDeterminacy.weak_determinacy: classic.  This is excluded
                           middle applied to «player I has a winning strategy», not
                           determinacy proper.
+    RFullKruskal        — KruskalTheorem.kruskal_full (Kruskal's theorem for arbitrary
+                          finite trees): classic.  In place of choice — one fixed
+                          order on trees (L5).  The ascending sub-history handed over
+                          as a function costs L4_witness as well
+                          (KruskalTheorem.kruskal_monotone_subseq).
     RSurjectionBridge   — CardinalityWithoutChoice.surjects_injects_back,
                           surjection_has_section: L4_witness (one witness among many in
                           every fibre)
@@ -172,8 +183,7 @@ Inductive ResultName : Set :=
                           classic + L4_witness (L4 applied to a countable family)
     RZermeloDeterminacy — ZermeloDeterminacy.zermelo_determinacy (K rounds, moves in nat,
                           arbitrary winning condition): classic + L4_witness
-    PHorizon            — not built: Kruskal in full generality, Borel / Martin
-                          determinacy.
+    PHorizon            — not built: Borel / Martin determinacy.
     PBoundary           — forbidden: the completed power-set object; the choice function
                           read as a completed graph (P4ProhibitsAC.
                           completed_graph_contradicts_P4, under the bridge). *)
@@ -186,11 +196,11 @@ Definition price (r : ResultName) : AxiomPrice :=
   | RGameTreeDeterminacy
   | ROrdinalInduction | RTransfiniteLevel
   | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero
-  | RWeakDeterminacy => PL3
+  | RWeakDeterminacy | RFullKruskal => PL3
   | RSurjectionBridge | RIntervalAnyCauchy => PL4
   | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis
   | RZermeloDeterminacy => PL3_L4
-  | RFullKruskal | RBorelDeterminacy => PHorizon
+  | RBorelDeterminacy => PHorizon
   | RPowerSetObject | RCompletedChoiceGraph => PBoundary
   end.
 
@@ -215,6 +225,11 @@ Lemma higman_costs_nothing : price RHigman = PZero.
 Proof. reflexivity. Qed.
 
 Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero.
+Proof. reflexivity. Qed.
+
+(** Kruskal's theorem for arbitrary finite trees: classic alone
+    (KruskalTheorem.kruskal_full). *)
+Lemma full_kruskal_costs_classic : price RFullKruskal = PL3.
 Proof. reflexivity. Qed.
 
 Lemma sb_definite_costs_nothing : price RSchroederBernsteinDefinite = PZero.
@@ -301,30 +316,29 @@ Proof.
   - intros [H | H]; subst r; reflexivity.
 Qed.
 
-(** The rows not built yet are exactly two. *)
+(** The row not built yet is exactly one. *)
 Lemma horizon_rows_exactly : forall r,
-  price r = PHorizon <->
-  r = RFullKruskal \/ r = RBorelDeterminacy.
+  price r = PHorizon <-> r = RBorelDeterminacy.
 Proof.
   intro r. split.
-  - destruct r; simpl; intro H; try discriminate H; [left | right]; reflexivity.
-  - intros [H | H]; subst r; reflexivity.
+  - destruct r; simpl; intro H; try discriminate H; reflexivity.
+  - intro H; subst r; reflexivity.
 Qed.
 
 (** The completed power-set object is the boundary. *)
 Lemma power_set_object_is_boundary : price RPowerSetObject = PBoundary.
 Proof. reflexivity. Qed.
 
-(** Every row of the table other than those four sits below the boundary.  This is a
+(** Every row of the table other than those three sits below the boundary.  This is a
     property of the TABLE; it says nothing about strength relative to choice — see the
     section above. *)
 Lemma proven_results_below_boundary : forall r,
   below_boundary (price r) <->
-  ~ In r [RFullKruskal; RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph].
+  ~ In r [RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph].
 Proof.
   intro r. split.
   - intros Hb Hin. simpl in Hin.
-    destruct Hin as [H | [H | [H | [H | []]]]]; subst r; exact Hb.
+    destruct Hin as [H | [H | [H | []]]]; subst r; exact Hb.
   - intro Hn. destruct r; simpl; try exact I; exfalso; apply Hn; simpl; tauto.
 Qed.
 

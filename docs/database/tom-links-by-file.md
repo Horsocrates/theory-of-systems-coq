@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 530; записей с файлом: 7125.**
+**Файлов формализации, названных в проверенных главах: 532; записей с файлом: 7132.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -170,7 +170,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 348 | `src/foundation/P4ProhibitsAC.v` | 40 | 4 | 0 |
 | 349 | `src/foundation/P4ProhibitsImpredicative.v` | 17 | 5 | 0 |
 | 350 | `src/foundation/ParadoxDiagnosis.v` | 15 | 1 | 0 |
-| — | `src/foundation/PlacesFromDistinction.v` | 13 | 2 | 0 |
+| 1934 | `src/foundation/PlacesFromDistinction.v` | 13 | 2 | 0 |
 | 1886 | `src/foundation/PowersetRoleType.v` | 3 | 1 | 0 |
 | 362 | `src/foundation/PrimalityOfOne.v` | 66 | 4 | 0 |
 | 364 | `src/foundation/PrinciplesFromLaws.v` | 27 | 4 | 0 |
@@ -402,7 +402,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1867 | `src/QIntervalNotCompact.v` | 9 | 1 | 0 |
 | 1047 | `src/RealField.v` | 6 | 2 | 0 |
 | 1868 | `src/RealFieldApart.v` | 6 | 1 | 0 |
-| — | `src/RealPointComplete.v` | 17 | 4 | 0 |
+| 2129 | `src/RealPointComplete.v` | 17 | 4 | 0 |
 | 1048 | `src/RealPointMetric.v` | 16 | 2 | 0 |
 | 1049 | `src/RealPointSetoid.v` | 15 | 9 | 0 |
 | 1050 | `src/RealPointTopology.v` | 11 | 2 | 0 |
@@ -414,16 +414,18 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1059 | `src/settheory/CantorBendixsonFull.v` | 16 | 2 | 0 |
 | 1060 | `src/settheory/CantorTheoremGeneral.v` | 12 | 3 | 0 |
 | 1061 | `src/settheory/CardinalityWithoutChoice.v` | 54 | 5 | 0 |
-| 1062 | `src/settheory/ChoicePriceMap.v` | 23 | 7 | 2 |
+| 1062 | `src/settheory/ChoicePriceMap.v` | 25 | 7 | 2 |
 | 1921 | `src/settheory/DicksonGeneral.v` | 6 | 1 | 0 |
 | 1063 | `src/settheory/FiniteTreeEmbedding.v` | 3 | 1 | 0 |
 | 1932 | `src/settheory/HigmanGeneralAlphabet.v` | 22 | 1 | 0 |
 | 1064 | `src/settheory/HigmanLemma.v` | 12 | 2 | 0 |
-| 1065 | `src/settheory/KruskalFull.v` | 6 | 2 | 0 |
+| — | `src/settheory/HigmanRule.v` | 2 | 1 | 0 |
+| 1065 | `src/settheory/KruskalFull.v` | 5 | 2 | 0 |
+| — | `src/settheory/KruskalTheorem.v` | 4 | 2 | 0 |
 | 1066 | `src/settheory/KruskalTree.v` | 8 | 2 | 0 |
 | — | `src/settheory/ListModes.v` | 11 | 3 | 0 |
 | 1067 | `src/settheory/StructuralWellOrdersWithoutChoice.v` | 1 | 1 | 0 |
-| — | `src/settheory/ZermeloDeterminacy.v` | 6 | 1 | 0 |
+| 2146 | `src/settheory/ZermeloDeterminacy.v` | 6 | 1 | 0 |
 | 1068 | `src/ShrinkingIntervals_ERR.v` | 69 | 12 | 0 |
 | 1869 | `src/Sqrt2Approx.v` | 1 | 1 | 0 |
 | — | `src/Sqrt2Processes.v` | 42 | 5 | 7 |
@@ -9217,7 +9219,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | I.6 Аксиоматический минимум и механизм статуса, стр. 238 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 175 | верно | упоминание файла; проверено существование |
-| `weak_determinacy` (155) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56, 175 | верно | Цена верна: weak_determinacy (:154), zero_game_determined (:164), can_win_or_not (:272) — BorelDeterminacy.classic (местное объявление того же высказывания); строка реестра RFiniteDeterminacy = PL3 согласована. Формулировка — см. запись строки 35. |
+| `weak_determinacy` (155) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56, 175 | верно | Цена верна: weak_determinacy (:154), zero_game_determined (:164), can_win_or_not (:272) — BorelDeterminacy.classic (местное объявление того же высказывания); строка реестра RFiniteDeterminacy = PL3 согласована. Формулировка — см. запись строки 35. [06.12.2026 (106-а): строка таблицы дополнена полной теоремой Крускала и леммой Хигмана для произвольного алфавита; цитата сокращена до прежней части.] |
 | `weak_determinacy` (155) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56, 175 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): weak_determinacy : forall W K, determined_weak W K — вид «P или не P»; Axioms: BorelDeterminacy.classic. Страница это теперь говорит. |
 | `zero_game_determined` (165) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175 | верно | BorelDeterminacy.v:164: forall W, determined W 0 — игра без ходов; BorelDeterminacy.classic. |
 
@@ -9334,25 +9336,27 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | IV.6 P4 как фильтр, стр. 318 | верно | модули выбора стандартной библиотеки (ClassicalChoice, Epsilon, IndefiniteDescription) вне комментариев не встречаются ни в одном файле src; о силе L4 — следующие записи |
 | _файл целиком_ | файл |  | X.3 Сравнение мощностей без выбора Шрёдер–Бернштейн и теорема Кантора, стр. 193 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | X.4 Аксиома выбора запрет и переинтерпретация, стр. 182 | верно | упоминание файла; проверено существование |
+| _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 59 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): «не построено» вынесено из строки «Граница» в отдельный ярус PHorizon (строки реестра RFullKruskal, RBorelDeterminacy, RHigmanGeneralAlphabet). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.] [06.12.2026 (106-а): полная теорема Крускала доказана (KruskalTheorem.kruskal_full, classic), её строка реестра перешла в PL3; в ярусе PHorizon осталась одна строка — RBorelDeterminacy (horizon_rows_exactly).] |
 | _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 60 | верно | В реестре ярус PBoundary несут RPowerSetObject, RFullKruskal, RBorelDeterminacy с пометкой «not constructed»; строки о графе выбора в реестре нет (вместо неё RFunctionalChoice = PL4 и RACOnNat = PZero). Запрет завершённого множества — отдельная теорема completed_inf_contradicts_P4 (Closed), при условии bridge. Правило выбора: ac_on_nat_free, AC_on_nat_as_rule — Closed. |
 | _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | Статус назван честно. Сверх таблицы файл содержит три доказанных леммы о силе L4 (l4_statement_gives_functional_choice, l3_l4_statements_give_epsilon, ac_on_nat_free — Closed), которых страница не упоминает. |
-| `AxiomPrice` (74) | Inductive | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было четыре конструктора из пяти. Inductive AxiomPrice := PZero \| PL3 \| PL4 \| PL3_L4 \| PHorizon \| PBoundary (ChoicePriceMap.v, после шага 8). |
-| `price` (180) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): страница не менялась. Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект). |
-| `price` (180) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «доказан итог — ни один доказанный результат не требует полной аксиомы выбора» — тот итог был конъюнкцией десяти True по таблице. Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект). |
-| `price` (180) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «и доказано, что доказанное не требует полной AC». Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект). |
-| `price` (180) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | ChoicePriceMap.v:110: функция на 18 именах. Построчная сверка с компилятором: 13 строк с названной опорной теоремой согласованы; у RFiniteChoice опорная теорема не названа; у RFunctionalChoice = PL4 названная лемма l4_statement_gives_functional_choice — Closed (L4 взят посылкой). Таблица сверки — в заметках. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
-| `higman_general_alphabet_costs_nothing` (217) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). settheory/ChoicePriceMap.v:217: Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero. |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 884 | верно | l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context (L4 — посылкой). |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 341 | не проверено | теорема без ручной сверки формулировки |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | IV.6 P4 как фильтр, стр. 331 | верно | техническая сила подтверждена машинно: из утверждения L4_witness следует функциональный выбор по произвольному семейству (ChoicePriceMap.v:164, без допущений), вместе с classic — эпсилон Гильберта; слово главы «choice-подобный» этому отвечает |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | X.1 Множество как Система, а не объект, стр. 153 | верно | l4_statement_gives_functional_choice (ChoicePriceMap.v:164): L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i). Closed under the global context: утверждение L4_witness взято посылкой. Страница «Формализация» (стр. 101) называет ту же лемму. |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | X.3 Сравнение мощностей без выбора Шрёдер–Бернштейн и теорема Кантора, стр. 193 | верно | l4_statement_gives_functional_choice (ChoicePriceMap.v): из утверждения L4_witness (посылкой) — функция выбора по семейству. Closed under the global context. |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 182 | верно | «Сила сопоставима»: доказана одна сторона — из формулировки L4 следует функциональный выбор по произвольному семейству (l4_statement_gives_functional_choice, :164; Closed, L4 — посылкой). Обратного утверждения в формализации нет. |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 182 | верно | (:164) L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i); Closed (формулировка L4 — посылкой). Доказана одна сторона: L4 не слабее функционального выбора по произвольному семейству. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 66, 176 | верно | l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context. |
-| `l4_statement_gives_functional_choice` (246) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 66, 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «без аксиомы выбора». Аксиома выбора не объявлена; но из записи L4_witness выбор по семейству следует (l4_statement_gives_functional_choice, Closed), и три результата берут L4 в полную силу — они названы в таблице цен. |
-| `l3_l4_statements_give_epsilon` (257) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 341 | не проверено | теорема без ручной сверки формулировки |
-| `proven_results_below_boundary` (321) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
+| `AxiomPrice` (80) | Inductive | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было четыре конструктора из пяти. Inductive AxiomPrice := PZero \| PL3 \| PL4 \| PL3_L4 \| PHorizon \| PBoundary (ChoicePriceMap.v, после шага 8). |
+| `price` (190) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): страница не менялась. Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект). |
+| `price` (190) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «доказан итог — ни один доказанный результат не требует полной аксиомы выбора» — тот итог был конъюнкцией десяти True по таблице. Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект). |
+| `price` (190) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «и доказано, что доказанное не требует полной AC». Реестр ChoicePriceMap.v переписан 13.11 и сверен с Print Assumptions построчно; ярусы: PZero, PL3, PL4, PL3_L4, PHorizon (не построено), PBoundary (запрещённый завершённый объект). |
+| `price` (190) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | ChoicePriceMap.v:110: функция на 18 именах. Построчная сверка с компилятором: 13 строк с названной опорной теоремой согласованы; у RFiniteChoice опорная теорема не названа; у RFunctionalChoice = PL4 названная лемма l4_statement_gives_functional_choice — Closed (L4 взят посылкой). Таблица сверки — в заметках. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [06.12.2026 (106-а): RFullKruskal => PL3 (KruskalTheorem.kruskal_full: classic); фраза страницы изменена.] |
+| `higman_general_alphabet_costs_nothing` (227) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). settheory/ChoicePriceMap.v:217: Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero. [06.12.2026 (106-а): фраза страницы изменена; цитата обновлена.] |
+| `full_kruskal_costs_classic` (232) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | Сверено 06.12.2026 (106-а). settheory/ChoicePriceMap.v: Lemma full_kruskal_costs_classic : price RFullKruskal = PL3. Свойство таблицы; Closed under the global context. Опорная теорема строки — KruskalTheorem.kruskal_full (classic). |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 884 | верно | l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context (L4 — посылкой). |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 341 | не проверено | теорема без ручной сверки формулировки |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | IV.6 P4 как фильтр, стр. 331 | верно | техническая сила подтверждена машинно: из утверждения L4_witness следует функциональный выбор по произвольному семейству (ChoicePriceMap.v:164, без допущений), вместе с classic — эпсилон Гильберта; слово главы «choice-подобный» этому отвечает |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.1 Множество как Система, а не объект, стр. 153 | верно | l4_statement_gives_functional_choice (ChoicePriceMap.v:164): L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i). Closed under the global context: утверждение L4_witness взято посылкой. Страница «Формализация» (стр. 101) называет ту же лемму. |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.3 Сравнение мощностей без выбора Шрёдер–Бернштейн и теорема Кантора, стр. 193 | верно | l4_statement_gives_functional_choice (ChoicePriceMap.v): из утверждения L4_witness (посылкой) — функция выбора по семейству. Closed under the global context. |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 182 | верно | «Сила сопоставима»: доказана одна сторона — из формулировки L4 следует функциональный выбор по произвольному семейству (l4_statement_gives_functional_choice, :164; Closed, L4 — посылкой). Обратного утверждения в формализации нет. |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 182 | верно | (:164) L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i); Closed (формулировка L4 — посылкой). Доказана одна сторона: L4 не слабее функционального выбора по произвольному семейству. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 66, 176 | верно | l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context. |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 66, 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «без аксиомы выбора». Аксиома выбора не объявлена; но из записи L4_witness выбор по семейству следует (l4_statement_gives_functional_choice, Closed), и три результата берут L4 в полную силу — они названы в таблице цен. |
+| `l3_l4_statements_give_epsilon` (272) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 341 | не проверено | теорема без ручной сверки формулировки |
+| `proven_results_below_boundary` (335) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [06.12.2026 (106-а): список леммы стал [RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph] — строка RFullKruskal перешла в PL3; страница говорит «три».] |
 
 ---
 
@@ -9427,16 +9431,35 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #— — `src/settheory/HigmanRule.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `HigmanRule` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | имя модуля; файл существует |
+| `higman_rule` (75) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | Сверено 06.12.2026 (106-а). settheory/HigmanRule.v: Theorem higman_rule : rwqo (Forall Dom) (lemb R) при вложении code алфавита в nat, транзитивном R и rwqo Dom R. Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке. |
+
+---
+
 ## #1065 — `src/settheory/KruskalFull.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
-| _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 59 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): «не построено» вынесено из строки «Граница» в отдельный ярус PHorizon (строки реестра RFullKruskal, RBorelDeterminacy, RHigmanGeneralAlphabet). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.] |
 | _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): было «15 Qed»; в KruskalTree.v 19 Qed, в KruskalFull.v 12. |
-| `depth1_wqo` (137) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | KruskalFull.v:129: для любой последовательности звёзд FNode (repeat FLeaf m) есть пара i < j с вложением; сводится к wqo_nat_le — Closed. |
-| `depth1_wqo` (137) | Lemma | Closed under the global context | Формализация, стр. 95 | верно | сверена цена; формулировка — при аудите части |
-| `L5_from_kruskal` (174) | Theorem | Closed under the global context | Формализация, стр. 95 | верно | сверена цена; формулировка — при аудите части |
-| `depth_le1_wqo` (206) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): было имя growing_wqo — лемма, возвращающая свою посылку. depth_le1_wqo : (forall k, depth_le1 (f k)) -> exists i j, i < j /\ tree_embed (f i) (f j) — любая последовательность деревьев глубины <= 1. Closed under the global context. |
+| `depth1_wqo` (139) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | KruskalFull.v:129: для любой последовательности звёзд FNode (repeat FLeaf m) есть пара i < j с вложением; сводится к wqo_nat_le — Closed. |
+| `depth1_wqo` (139) | Lemma | Closed under the global context | Формализация, стр. 95 | верно | сверена цена; формулировка — при аудите части |
+| `L5_from_kruskal` (177) | Theorem | Closed under the global context | Формализация, стр. 95 | верно | сверена цена; формулировка — при аудите части |
+| `depth_le1_wqo` (209) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): было имя growing_wqo — лемма, возвращающая свою посылку. depth_le1_wqo : (forall k, depth_le1 (f k)) -> exists i j, i < j /\ tree_embed (f i) (f j) — любая последовательность деревьев глубины <= 1. Closed under the global context. |
+
+---
+
+## #— — `src/settheory/KruskalTheorem.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | I.3 Вывод законов логики из Distinction, стр. 1083 | верно | упоминание файла; проверено существование |
+| `KruskalTheorem` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | имя модуля; файл существует |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 1083 | верно | Сверено 06.12.2026 (103-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Сохранение на каждом шаге (forall k, tree_embed (D k) (D (S k))) остаётся посылкой — foundation/L5_as_Theorem.v, пункт (a) шапки. Фраза страницы написана при этой сверке. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | Сверено 06.12.2026 (106-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке по утверждению теоремы. |
 
 ---
 
@@ -9481,7 +9504,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/settheory/ZermeloDeterminacy.v`
+## #2146 — `src/settheory/ZermeloDeterminacy.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|

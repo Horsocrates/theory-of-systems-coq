@@ -613,7 +613,7 @@
    91,
    136
   ],
-  "file_sha": "f689023e3bd28b45eae92a0fff5ed7944ccf710c"
+  "file_sha": "f898359fa8ef06403c72624b7eb51d21f0aa4f4b"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -644,7 +644,7 @@
   "claim": "`depth1_wqo`, `L5_from_kruskal` (KruskalFull.v) | нет |",
   "theorem": "depth1_wqo",
   "file": "src/settheory/KruskalFull.v",
-  "file_line": 137,
+  "file_line": 139,
   "file_num": 1065,
   "kind": "Lemma",
   "statement": "Lemma depth1_wqo : forall f : nat -> FTree, (forall k, exists m, f k = FNode (repeat FLeaf m)) -> exists i j, (i < j)%nat /\\ tree_embed (f i) (f j).",
@@ -657,7 +657,7 @@
   "lines": [
    95
   ],
-  "file_sha": "2bd8112b66665466857376625c535094d2169867"
+  "file_sha": "2f455987b87f18d60adaf141a161c02274209a9c"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -679,7 +679,7 @@
   "lines": [
    95
   ],
-  "file_sha": "076aebe4f709bda283812046c5195fe7fc4ec980"
+  "file_sha": "7f0472979b09df24722d5aaa1818ea2cfbf99857"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -701,7 +701,7 @@
   "lines": [
    95
   ],
-  "file_sha": "076aebe4f709bda283812046c5195fe7fc4ec980"
+  "file_sha": "7f0472979b09df24722d5aaa1818ea2cfbf99857"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -710,7 +710,7 @@
   "claim": "`L5_from_kruskal` (KruskalFull.v) | нет |",
   "theorem": "L5_from_kruskal",
   "file": "src/settheory/KruskalFull.v",
-  "file_line": 174,
+  "file_line": 177,
   "file_num": 1065,
   "kind": "Theorem",
   "statement": "Theorem L5_from_kruskal : (forall D : nat -> FTree, (forall k, tree_embed (D k) (D (S k))) -> exists i j, (i < j)%nat /\\ tree_embed (D i) (D j)) /\\ (forall D : nat -> FTree, (forall k, D k = chain k) -> exists i j, (i < j)%nat /\\ tree_embed (D i) (D j)) /\\ (forall D : nat -> FTree, (forall k, D k = fork k) -> exists i j, (i < j)%nat /\\ tree_embed (D i) (D j)) /\\ (forall D : nat -> FTree, (forall k, D k = FLeaf) -> exists i j, (i < j)%nat /\\ tree_embed (D i) (D j)).",
@@ -723,7 +723,7 @@
   "lines": [
    95
   ],
-  "file_sha": "2bd8112b66665466857376625c535094d2169867"
+  "file_sha": "2f455987b87f18d60adaf141a161c02274209a9c"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -789,7 +789,7 @@
   "lines": [
    100
   ],
-  "file_sha": "fe4e4e49f61f4afc9ede452554caaf81c3eaab10"
+  "file_sha": "f034048b63609bb6db9f7e39a3685037a7adc528"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -833,7 +833,7 @@
   "lines": [
    104
   ],
-  "file_sha": "32bb29059a9724864ce0b069cc906476ee7b8745"
+  "file_sha": "1ac2a0409a8b0aa38a31eb20961d0c00ad14854f"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -856,7 +856,7 @@
    104,
    136
   ],
-  "file_sha": "e092bedeb8ffdccd06734a99a9d728364904a0b2"
+  "file_sha": "ca7c60f3f1edd1fa72c6f16b99d5a122450c8aed"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -911,7 +911,7 @@
   "theorem": "class_complete_L4",
   "file": "src/RealPointComplete.v",
   "file_line": 268,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Theorem",
   "statement": "Theorem class_complete_L4 : forall s : nat -> RealPoint, class_cauchy s -> exists L : RealPoint, class_limit s L.",
   "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -933,7 +933,7 @@
   "theorem": "regular_class_complete",
   "file": "src/RealPointComplete.v",
   "file_line": 239,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Theorem",
   "statement": "Theorem regular_class_complete : forall s : nat -> RealPoint, (forall k, ProcessCore.is_Regular_Cauchy (cs_seq (s k))) -> class_cauchy s -> exists L : RealPoint, class_limit s L.",
   "assumptions": "Closed under the global context",
@@ -130675,7 +130675,7 @@
   "theorem": null,
   "file": "src/CountabilityQValues.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2126,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -130719,7 +130719,7 @@
   "theorem": null,
   "file": "src/Sqrt2Processes.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -130763,7 +130763,7 @@
   "theorem": null,
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -130925,7 +130925,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "модули выбора стандартной библиотеки (ClassicalChoice, Epsilon, IndefiniteDescription) вне комментариев не встречаются ни в одном файле src; о силе L4 — следующие записи",
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-04",
@@ -130999,7 +130999,7 @@
   "claim": "*нет внешней ZFC-аксиомы выбора; есть локальный закон свидетельствования $L4$ внутри ToS* — choice-подобный по технической силе, но не теоретико-множественный по существу",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -131009,7 +131009,7 @@
   "checked": "2026-11-12",
   "note": "техническая сила подтверждена машинно: из утверждения L4_witness следует функциональный выбор по произвольному семейству (ChoicePriceMap.v:164, без допущений), вместе с classic — эпсилон Гильберта; слово главы «choice-подобный» этому отвечает",
   "lines": [],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-04",
@@ -131338,7 +131338,7 @@
   "theorem": "finitely_many_acts_by_every_place",
   "file": "src/foundation/PlacesFromDistinction.v",
   "file_line": 221,
-  "file_num": null,
+  "file_num": 1934,
   "kind": "Theorem",
   "statement": "Theorem finitely_many_acts_by_every_place : forall (R : DistinctionRow) (A : Type) (h : Place R -> option A) (p : Place R), exists l : list A, forall a : A, performed_by_place R A h p a <-> In a l.",
   "assumptions": "Closed under the global context",
@@ -131382,7 +131382,7 @@
   "theorem": null,
   "file": "src/foundation/PlacesFromDistinction.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1934,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -131472,7 +131472,7 @@
   "theorem": "places_are_numbers",
   "file": "src/foundation/PlacesFromDistinction.v",
   "file_line": 172,
-  "file_num": null,
+  "file_num": 1934,
   "kind": "Theorem",
   "statement": "Theorem places_are_numbers : forall (R : DistinctionRow) (p : Place R), exists! n : nat, place_of R n = p.",
   "assumptions": "Closed under the global context",
@@ -131557,7 +131557,7 @@
   "theorem": "ungenerated_row_has_infinite_past",
   "file": "src/foundation/PlacesFromDistinction.v",
   "file_line": 440,
-  "file_num": null,
+  "file_num": 1934,
   "kind": "Theorem",
   "statement": "Theorem ungenerated_row_has_infinite_past : exists (P : Type) (first : P) (nx : P -> P), (forall p q : P, nx p = nx q -> p = q) /\\ (forall p : P, nx p <> first) /\\ exists p : P, ~ exists l : list P, forall q : P, chain_le nx q p -> In q l.",
   "assumptions": "Closed under the global context",
@@ -132186,6 +132186,7 @@
    855,
    875,
    889,
+   1083,
    1195,
    1240,
    1279,
@@ -132759,6 +132760,7 @@
    855,
    875,
    889,
+   1083,
    1195,
    1240,
    1279,
@@ -132832,6 +132834,7 @@
    855,
    875,
    889,
+   1083,
    1195,
    1240,
    1279,
@@ -132999,6 +133002,7 @@
    855,
    875,
    889,
+   1083,
    1195,
    1240,
    1279,
@@ -133619,7 +133623,7 @@
   "claim": "По силе они при этом не разделены: аксиома записана без условия единственности свидетеля и, применённая к каждому члену семейства, даёт выбирающую функцию (`l4_statement_gives_functional_choice`); граница между L4 и выбором проходит по тому, единствен ли свидетель (Глава 10.4).",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -133631,7 +133635,7 @@
   "lines": [
    884
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-01",
@@ -133962,7 +133966,50 @@
    1082
   ],
   "auto": true,
-  "file_sha": "9fa62fa067246b13fbacf7007efd3c3238c0c294"
+  "file_sha": "05523c97e5d1d3642667d0c869595e594192672a"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 1083,
+  "claim": "во всякой истории конечных деревьев более раннее дерево вложено в более позднее — это теорема Крускала (`kruskal_full`, файл `settheory/KruskalTheorem.v`; цена — `classic`)",
+  "theorem": "kruskal_full",
+  "file": "src/settheory/KruskalTheorem.v",
+  "file_line": 146,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem kruskal_full : kruskal_full_statement.",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
+  "page_price": "classic",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "Сверено 06.12.2026 (103-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Сохранение на каждом шаге (forall k, tree_embed (D k) (D (S k))) остаётся посылкой — foundation/L5_as_Theorem.v, пункт (a) шапки. Фраза страницы написана при этой сверке.",
+  "lines": [
+   1083
+  ],
+  "file_sha": "d4a0392e5919ef9ab938a93d389fb3654e5aa2fa"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 1083,
+  "claim": "актов `L5-ORDER` и сохранение структуры `L5-PRESERVATION`: во всякой истории конечных деревьев более раннее дерево вложено в более позднее — это теорема Крускала (`kruskal_full`, файл `settheory/KruskalTheorem.v`; цена — `classic`), а сохранение на каждом шаге",
+  "theorem": null,
+  "file": "src/settheory/KruskalTheorem.v",
+  "file_line": null,
+  "file_num": null,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   1083
+  ],
+  "auto": true,
+  "file_sha": "d4a0392e5919ef9ab938a93d389fb3654e5aa2fa"
  },
  {
   "batch": "audit-part-01",
@@ -135170,7 +135217,7 @@
   "theorem": "tos_hierarchy_models_meta_pair",
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": 142,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "Theorem",
   "statement": "Theorem tos_hierarchy_models_meta_pair : (forall L, ~ level_lt L L) /\\ (forall L M, level_lt L M -> ~ level_lt M L) /\\ (forall L M, level_lt L M -> L <> M) /\\ (forall L, ~ clos_trans Level level_lt L L) /\\ (forall f : nat -> Level, ~ (forall n, level_lt (f (S n)) (f n))).",
   "assumptions": "Closed under the global context",
@@ -135264,7 +135311,7 @@
   "claim": "Принцип L4 (извлечение свидетеля из одного $\\exists$) — не аксиома выбора как завершённый граф, но сила у него choice-подобная: выбор над любым семейством из него выводится ([[Формализация]]); это разъясняется в 10.4.",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -135274,7 +135321,7 @@
   "checked": "2026-11-12",
   "note": "l4_statement_gives_functional_choice (ChoicePriceMap.v:164): L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i). Closed under the global context: утверждение L4_witness взято посылкой. Страница «Формализация» (стр. 101) называет ту же лемму.",
   "lines": [],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -135436,7 +135483,7 @@
   "theorem": "multiset_mode_cannot_see_order",
   "file": "src/settheory/ListModes.v",
   "file_line": 134,
-  "file_num": null,
+  "file_num": 2145,
   "kind": "Theorem",
   "statement": "Theorem multiset_mode_cannot_see_order : forall (B : Type) (g : list nat -> B), (forall l1 l2, same_multiset nat Nat.eq_dec l1 l2 -> g l1 = g l2) -> g [1; 2] = g [2; 1].",
   "assumptions": "Closed under the global context",
@@ -135478,7 +135525,7 @@
   "theorem": null,
   "file": "src/settheory/ListModes.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2145,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -135543,7 +135590,7 @@
   "theorem": "set_mode_cannot_see_multiplicity",
   "file": "src/settheory/ListModes.v",
   "file_line": 126,
-  "file_num": null,
+  "file_num": 2145,
   "kind": "Theorem",
   "statement": "Theorem set_mode_cannot_see_multiplicity : forall (B : Type) (g : list nat -> B), (forall l1 l2, same_set nat l1 l2 -> g l1 = g l2) -> g [1; 1] = g [1].",
   "assumptions": "Closed under the global context",
@@ -137486,7 +137533,7 @@
   "claim": "Тот же ход для произвольного семейства — `l4_statement_gives_functional_choice` (`settheory/ChoicePriceMap.v`).",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -137498,7 +137545,7 @@
   "lines": [
    193
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -137520,7 +137567,7 @@
    193
   ],
   "auto": true,
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -138328,7 +138375,7 @@
   "claim": "*L4 — правило извлечения, а не завершённый граф выбора: сила сопоставима, категории разные.",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -138340,7 +138387,7 @@
   "lines": [
    182
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -139356,7 +139403,7 @@
   "claim": "x, P x) -> {x | P x}` (конструктивное неопределённое описание). В зависимой теории типов поточечное применение этой записи без условия единственности даёт выбор функции по семейству (`l4_statement_gives_functional_choice` в `ChoicePriceMap.v`) и переход «сюръекция → вложение» (`surjects_injects_back`, Глава 10.3), тогда как доказательствам Главы 10.3 хватает",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -139368,7 +139415,7 @@
   "lines": [
    182
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -139414,7 +139461,7 @@
    182
   ],
   "auto": true,
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -142439,7 +142486,7 @@
   "claim": "«неизмеримо слабое всякого выбора» не следует (формально совпадение высказывания `L4_witness` с конструктивным неопределённым описанием и поточечное построение правила выбора зафиксированы в `settheory/ChoicePriceMap.v`: `l4_statement_gives_functional_choice`,",
   "theorem": "l3_l4_statements_give_epsilon",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 257,
+  "file_line": 272,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l3_l4_statements_give_epsilon : L3_statement -> L4_statement -> forall (A : Type) (P : A -> Prop), inhabited A -> {x : A | (exists y, P y) -> P x}.",
@@ -142452,7 +142499,7 @@
    341
   ],
   "auto": true,
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-04",
@@ -142461,7 +142508,7 @@
   "claim": "«неизмеримо слабое всякого выбора» не следует (формально совпадение высказывания `L4_witness` с конструктивным неопределённым описанием и поточечное построение правила выбора зафиксированы в `settheory/ChoicePriceMap.v`: `l4_statement_gives_functional_choice`,",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -142474,7 +142521,7 @@
    341
   ],
   "auto": true,
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-04",
@@ -142496,7 +142543,7 @@
    341
   ],
   "auto": true,
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-04",
@@ -143256,7 +143303,7 @@
   "theorem": "pos_sqrt2_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 193,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem pos_sqrt2_Cauchy : forall R : nat -> Q, gives_pos_sqrt2 R -> PC.is_Cauchy R.",
   "assumptions": "Closed under the global context",
@@ -143278,7 +143325,7 @@
   "theorem": "pos_sqrt2_unique",
   "file": "src/Sqrt2Processes.v",
   "file_line": 170,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S.",
   "assumptions": "Closed under the global context",
@@ -143300,7 +143347,7 @@
   "theorem": null,
   "file": "src/Sqrt2Processes.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -148619,7 +148666,7 @@
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -148658,7 +148705,7 @@
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -148701,10 +148748,10 @@
   "claim": "Все результаты Части X выстраиваются по *цене аксиом*.",
   "theorem": "price",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 180,
+  "file_line": 190,
   "file_num": 1062,
   "kind": "Definition",
-  "statement": "Definition price (r : ResultName) : AxiomPrice := match r with | RCountabilityQ | RDiagonal | RCantorGeneral | RShrinkingIntervals | RIntervalGivenRate | RSchroederBernsteinDefinite | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet | RGameTreeDeterminacy | ROrdinalInduction | RTransfiniteLevel | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero | RWeakDeterminacy => PL3 | RSurjectionBridge | RIntervalAnyCauchy => PL4 | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy => PL3_L4 | RFullKruskal | RBorelDeterminacy => PHorizon | RPowerSetObject | RCompletedChoiceGraph => PBoundary end.",
+  "statement": "Definition price (r : ResultName) : AxiomPrice := match r with | RCountabilityQ | RDiagonal | RCantorGeneral | RShrinkingIntervals | RIntervalGivenRate | RSchroederBernsteinDefinite | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet | RGameTreeDeterminacy | ROrdinalInduction | RTransfiniteLevel | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero | RWeakDeterminacy | RFullKruskal => PL3 | RSurjectionBridge | RIntervalAnyCauchy => PL4 | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy => PL3_L4 | RBorelDeterminacy => PHorizon | RPowerSetObject | RCompletedChoiceGraph => PBoundary end.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
@@ -148713,7 +148760,7 @@
   "lines": [
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -148722,10 +148769,10 @@
   "claim": "Это оформлено как таблица-реестр: каждому результату сопоставлен ярус, сверенный с выводом `Print Assumptions` его теоремы.[^5]",
   "theorem": "price",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 180,
+  "file_line": 190,
   "file_num": 1062,
   "kind": "Definition",
-  "statement": "Definition price (r : ResultName) : AxiomPrice := match r with | RCountabilityQ | RDiagonal | RCantorGeneral | RShrinkingIntervals | RIntervalGivenRate | RSchroederBernsteinDefinite | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet | RGameTreeDeterminacy | ROrdinalInduction | RTransfiniteLevel | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero | RWeakDeterminacy => PL3 | RSurjectionBridge | RIntervalAnyCauchy => PL4 | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy => PL3_L4 | RFullKruskal | RBorelDeterminacy => PHorizon | RPowerSetObject | RCompletedChoiceGraph => PBoundary end.",
+  "statement": "Definition price (r : ResultName) : AxiomPrice := match r with | RCountabilityQ | RDiagonal | RCantorGeneral | RShrinkingIntervals | RIntervalGivenRate | RSchroederBernsteinDefinite | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet | RGameTreeDeterminacy | ROrdinalInduction | RTransfiniteLevel | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero | RWeakDeterminacy | RFullKruskal => PL3 | RSurjectionBridge | RIntervalAnyCauchy => PL4 | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy => PL3_L4 | RBorelDeterminacy => PHorizon | RPowerSetObject | RCompletedChoiceGraph => PBoundary end.",
   "assumptions": "Closed under the global context",
   "page_price": "ни один доказанный результат не требует полной AC",
   "verdict": "ok",
@@ -148734,7 +148781,7 @@
   "lines": [
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -149045,7 +149092,7 @@
   "theorem": "structural_transfinite_ind",
   "file": "src/foundation/OrdinalOrders.v",
   "file_line": 137,
-  "file_num": null,
+  "file_num": 2061,
   "kind": "Theorem",
   "statement": "Theorem structural_transfinite_ind : forall P : Ord -> Prop, (forall a, (forall b, ord_below b a -> P b) -> P a) -> forall a, P a.",
   "assumptions": "Closed under the global context",
@@ -149129,7 +149176,7 @@
   "theorem": "wf_ord_below",
   "file": "src/foundation/OrdinalOrders.v",
   "file_line": 123,
-  "file_num": null,
+  "file_num": 2061,
   "kind": "Theorem",
   "statement": "Theorem wf_ord_below : well_founded ord_below.",
   "assumptions": "Closed under the global context",
@@ -149191,7 +149238,91 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 56,
-  "claim": "| classic (L3) | `weak_determinacy`: у первого игрока выигрышная стратегия либо есть, либо её нет |",
+  "claim": "**лемма Хигмана для произвольного хорошо упорядоченного алфавита** (`higman_rule`, `HigmanRule`)",
+  "theorem": "higman_rule",
+  "file": "src/settheory/HigmanRule.v",
+  "file_line": 75,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem higman_rule : rwqo (Forall Dom) (lemb R).",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
+  "page_price": "classic (L3)",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "Сверено 06.12.2026 (106-а). settheory/HigmanRule.v: Theorem higman_rule : rwqo (Forall Dom) (lemb R) при вложении code алфавита в nat, транзитивном R и rwqo Dom R. Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке.",
+  "lines": [
+   56
+  ],
+  "file_sha": "6891137b7fb22b7de1277259529c9a3ad9226e7e"
+ },
+ {
+  "batch": "audit-part-10",
+  "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
+  "line": 56,
+  "claim": "| classic (L3) | `weak_determinacy`: у первого игрока выигрышная стратегия либо есть, либо её нет; **полная теорема Крускала** — во всякой последовательности конечных деревьев более раннее вложено в более позднее (`kruskal_full`, `KruskalTheorem`): на месте вы",
+  "theorem": "HigmanRule",
+  "file": "src/settheory/HigmanRule.v",
+  "file_line": null,
+  "file_num": null,
+  "kind": "модуль",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "имя модуля; файл существует",
+  "lines": [
+   56
+  ],
+  "auto": true
+ },
+ {
+  "batch": "audit-part-10",
+  "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
+  "line": 56,
+  "claim": "**полная теорема Крускала** — во всякой последовательности конечных деревьев более раннее вложено в более позднее (`kruskal_full`, `KruskalTheorem`)",
+  "theorem": "kruskal_full",
+  "file": "src/settheory/KruskalTheorem.v",
+  "file_line": 146,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem kruskal_full : kruskal_full_statement.",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
+  "page_price": "classic (L3)",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "Сверено 06.12.2026 (106-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке по утверждению теоремы.",
+  "lines": [
+   56
+  ],
+  "file_sha": "d4a0392e5919ef9ab938a93d389fb3654e5aa2fa"
+ },
+ {
+  "batch": "audit-part-10",
+  "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
+  "line": 56,
+  "claim": "| classic (L3) | `weak_determinacy`: у первого игрока выигрышная стратегия либо есть, либо её нет; **полная теорема Крускала** — во всякой последовательности конечных деревьев более раннее вложено в более позднее (`kruskal_full`, `KruskalTheorem`): на месте вы",
+  "theorem": "KruskalTheorem",
+  "file": "src/settheory/KruskalTheorem.v",
+  "file_line": null,
+  "file_num": null,
+  "kind": "модуль",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "имя модуля; файл существует",
+  "lines": [
+   56
+  ],
+  "auto": true
+ },
+ {
+  "batch": "audit-part-10",
+  "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
+  "line": 56,
+  "claim": "| classic (L3) | `weak_determinacy`: у первого игрока выигрышная стратегия либо есть, либо её нет",
   "theorem": "weak_determinacy",
   "file": "src/settheory/BorelDeterminacy.v",
   "file_line": 155,
@@ -149202,7 +149333,7 @@
   "page_price": "classic (L3)",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "Цена верна: weak_determinacy (:154), zero_game_determined (:164), can_win_or_not (:272) — BorelDeterminacy.classic (местное объявление того же высказывания); строка реестра RFiniteDeterminacy = PL3 согласована. Формулировка — см. запись строки 35.",
+  "note": "Цена верна: weak_determinacy (:154), zero_game_determined (:164), can_win_or_not (:272) — BorelDeterminacy.classic (местное объявление того же высказывания); строка реестра RFiniteDeterminacy = PL3 согласована. Формулировка — см. запись строки 35. [06.12.2026 (106-а): строка таблицы дополнена полной теоремой Крускала и леммой Хигмана для произвольного алфавита; цитата сокращена до прежней части.]",
   "lines": [
    56,
    175
@@ -149238,7 +149369,7 @@
   "theorem": "unit_interval_uncountable_general",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 280,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_general : forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -149339,7 +149470,7 @@
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -149357,25 +149488,25 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 59,
-  "claim": "| **Горизонт (`PHorizon`)** | не построено: полная теорема Крускала; борелевская детерминированность",
+  "claim": "| **Горизонт (`PHorizon`)** | не построено: борелевская детерминированность",
   "theorem": null,
-  "file": "src/settheory/KruskalFull.v",
+  "file": "src/settheory/ChoicePriceMap.v",
   "file_line": null,
-  "file_num": 1065,
+  "file_num": 1062,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): «не построено» вынесено из строки «Граница» в отдельный ярус PHorizon (строки реестра RFullKruskal, RBorelDeterminacy, RHigmanGeneralAlphabet). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
-  "file_sha": "2bd8112b66665466857376625c535094d2169867"
+  "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): «не построено» вынесено из строки «Граница» в отдельный ярус PHorizon (строки реестра RFullKruskal, RBorelDeterminacy, RHigmanGeneralAlphabet). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.] [06.12.2026 (106-а): полная теорема Крускала доказана (KruskalTheorem.kruskal_full, classic), её строка реестра перешла в PL3; в ярусе PHorizon осталась одна строка — RBorelDeterminacy (horizon_rows_exactly).]",
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 59,
-  "claim": "| **Горизонт (`PHorizon`)** | не построено: полная теорема Крускала; борелевская детерминированность |",
+  "claim": "| **Горизонт (`PHorizon`)** | не построено: борелевская детерминированность |",
   "theorem": "PHorizon",
   "file": null,
   "file_line": null,
@@ -149409,7 +149540,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "В реестре ярус PBoundary несут RPowerSetObject, RFullKruskal, RBorelDeterminacy с пометкой «not constructed»; строки о графе выбора в реестре нет (вместо неё RFunctionalChoice = PL4 и RACOnNat = PZero). Запрет завершённого множества — отдельная теорема completed_inf_contradicts_P4 (Closed), при условии bridge. Правило выбора: ac_on_nat_free, AC_on_nat_as_rule — Closed.",
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -149462,7 +149593,7 @@
   "claim": "Из самой записи L4 выбор по семейству следует (`l4_statement_gives_functional_choice`); карта это называет.",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -149475,7 +149606,7 @@
    66,
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -149484,10 +149615,10 @@
   "claim": "каждый результат несёт ярус (0 / L3 / L4 / L3${}+{}$L4), сверенный с компилятором; где входит выбор из многих свидетелей — названо.",
   "theorem": "price",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 180,
+  "file_line": 190,
   "file_num": 1062,
   "kind": "Definition",
-  "statement": "Definition price (r : ResultName) : AxiomPrice := match r with | RCountabilityQ | RDiagonal | RCantorGeneral | RShrinkingIntervals | RIntervalGivenRate | RSchroederBernsteinDefinite | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet | RGameTreeDeterminacy | ROrdinalInduction | RTransfiniteLevel | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero | RWeakDeterminacy => PL3 | RSurjectionBridge | RIntervalAnyCauchy => PL4 | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy => PL3_L4 | RFullKruskal | RBorelDeterminacy => PHorizon | RPowerSetObject | RCompletedChoiceGraph => PBoundary end.",
+  "statement": "Definition price (r : ResultName) : AxiomPrice := match r with | RCountabilityQ | RDiagonal | RCantorGeneral | RShrinkingIntervals | RIntervalGivenRate | RSchroederBernsteinDefinite | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet | RGameTreeDeterminacy | ROrdinalInduction | RTransfiniteLevel | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero | RWeakDeterminacy | RFullKruskal => PL3 | RSurjectionBridge | RIntervalAnyCauchy => PL4 | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy => PL3_L4 | RBorelDeterminacy => PHorizon | RPowerSetObject | RCompletedChoiceGraph => PBoundary end.",
   "assumptions": "Closed under the global context",
   "page_price": "доказано: не требует полной AC",
   "verdict": "ok",
@@ -149496,7 +149627,7 @@
   "lines": [
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -149772,7 +149903,7 @@
   "claim": "Теория множеств перестроена без аксиомы выбора как постулата и без завершённой бесконечности",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 246,
+  "file_line": 261,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
@@ -149785,7 +149916,7 @@
    66,
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -150499,7 +150630,7 @@
   "claim": "`KruskalTree.v`: `kruskal_chains`, `kruskal_forks` — любая последовательность цепей, любая последовательность вилок; `KruskalFull.v`: `depth1_wqo` (звёзды), `depth_le1_wqo` (деревья глубины $\\le 1$, листья и звёзды вперемешку).",
   "theorem": "depth_le1_wqo",
   "file": "src/settheory/KruskalFull.v",
-  "file_line": 206,
+  "file_line": 209,
   "file_num": 1065,
   "kind": "Theorem",
   "statement": "Theorem depth_le1_wqo : forall f : nat -> FTree, (forall k, depth_le1 (f k)) -> exists i j, (i < j)%nat /\\ tree_embed (f i) (f j).",
@@ -150511,7 +150642,7 @@
   "lines": [
    173
   ],
-  "file_sha": "2bd8112b66665466857376625c535094d2169867"
+  "file_sha": "2f455987b87f18d60adaf141a161c02274209a9c"
  },
  {
   "batch": "audit-part-10",
@@ -150520,7 +150651,7 @@
   "claim": "`KruskalTree.v`: `kruskal_chains`, `kruskal_forks` — любая последовательность цепей, любая последовательность вилок; `KruskalFull.v`: `depth1_wqo` (звёзды), `depth_le1_wqo` (деревья глубины $\\le 1$, листья и звёзды вперемешку).",
   "theorem": "depth1_wqo",
   "file": "src/settheory/KruskalFull.v",
-  "file_line": 137,
+  "file_line": 139,
   "file_num": 1065,
   "kind": "Lemma",
   "statement": "Lemma depth1_wqo : forall f : nat -> FTree, (forall k, exists m, f k = FNode (repeat FLeaf m)) -> exists i j, (i < j)%nat /\\ tree_embed (f i) (f j).",
@@ -150532,7 +150663,7 @@
   "lines": [
    173
   ],
-  "file_sha": "2bd8112b66665466857376625c535094d2169867"
+  "file_sha": "2f455987b87f18d60adaf141a161c02274209a9c"
  },
  {
   "batch": "audit-part-10",
@@ -150635,7 +150766,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было «15 Qed»; в KruskalTree.v 19 Qed, в KruskalFull.v 12.",
-  "file_sha": "2bd8112b66665466857376625c535094d2169867"
+  "file_sha": "2f455987b87f18d60adaf141a161c02274209a9c"
  },
  {
   "batch": "audit-part-10",
@@ -150866,7 +150997,8 @@
   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): было 15; в BorelDeterminacy.v 19 Qed. С 13.11.2026 объявление одно — `Classical_Prop.classic` стандартной библиотеки (местное объявление в BorelDeterminacy.v снято; файл подключает библиотечное).",
   "lines": [
    175,
-   175
+   175,
+   176
   ]
  },
  {
@@ -150943,7 +151075,7 @@
   "theorem": null,
   "file": "src/settheory/ZermeloDeterminacy.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2146,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -151033,7 +151165,7 @@
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -151055,7 +151187,7 @@
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -151097,7 +151229,7 @@
   "claim": "`AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`)",
   "theorem": "AxiomPrice",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 74,
+  "file_line": 80,
   "file_num": 1062,
   "kind": "Inductive",
   "statement": "Inductive AxiomPrice : Set := PZero | PL3 | PL4 | PL3_L4 | PHorizon | PBoundary.",
@@ -151109,7 +151241,7 @@
   "lines": [
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
@@ -151220,10 +151352,31 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "строка полной теоремы Крускала `RFullKruskal` с 06.12.2026 стоит в ярусе `classic` (`full_kruskal_costs_classic`)",
+  "theorem": "full_kruskal_costs_classic",
+  "file": "src/settheory/ChoicePriceMap.v",
+  "file_line": 232,
+  "file_num": 1062,
+  "kind": "Lemma",
+  "statement": "Lemma full_kruskal_costs_classic : price RFullKruskal = PL3.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "Сверено 06.12.2026 (106-а). settheory/ChoicePriceMap.v: Lemma full_kruskal_costs_classic : price RFullKruskal = PL3. Свойство таблицы; Closed under the global context. Опорная теорема строки — KruskalTheorem.kruskal_full (classic).",
+  "lines": [
+   176
+  ],
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
+ },
+ {
+  "batch": "audit-part-10",
+  "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
+  "line": 176,
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDeterminacy`) и две запрещённые",
   "theorem": "higman_general_alphabet_costs_nothing",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 217,
+  "file_line": 227,
   "file_num": 1062,
   "kind": "Lemma",
   "statement": "Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero.",
@@ -151231,17 +151384,17 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). settheory/ChoicePriceMap.v:217: Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero.",
+  "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). settheory/ChoicePriceMap.v:217: Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero. [06.12.2026 (106-а): фраза страницы изменена; цитата обновлена.]",
   "lines": [
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDe",
   "theorem": "L3_statement",
   "file": "src/process/ProcessMeasureWeakKonig.v",
   "file_line": 2027,
@@ -151296,13 +151449,13 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "Статус назван честно. Сверх таблицы файл содержит три доказанных леммы о силе L4 (l4_statement_gives_functional_choice, l3_l4_statements_give_epsilon, ac_on_nat_free — Closed), которых страница не упоминает.",
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDe",
   "theorem": null,
   "file": "src/process/ProcessMeasureWeakKonig.v",
   "file_line": null,
@@ -151324,7 +151477,7 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDe",
   "theorem": "PL3",
   "file": null,
   "file_line": null,
@@ -151345,7 +151498,7 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDe",
   "theorem": "PL3_L4",
   "file": null,
   "file_line": null,
@@ -151366,49 +151519,49 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullKruskal`, `RBorelDeterminacy`) и две запрещённые; строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDeterminacy`) и две запрещённые; строка полной теоремы Крускала `RFullKruskal` с 06.12.2026 стоит в ярусе `classic` (`full_kruskal_costs_classic`); строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
   "theorem": "price",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 180,
+  "file_line": 190,
   "file_num": 1062,
   "kind": "Definition",
-  "statement": "Definition price (r : ResultName) : AxiomPrice := match r with | RCountabilityQ | RDiagonal | RCantorGeneral | RShrinkingIntervals | RIntervalGivenRate | RSchroederBernsteinDefinite | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet | RGameTreeDeterminacy | ROrdinalInduction | RTransfiniteLevel | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero | RWeakDeterminacy => PL3 | RSurjectionBridge | RIntervalAnyCauchy => PL4 | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy => PL3_L4 | RFullKruskal | RBorelDeterminacy => PHorizon | RPowerSetObject | RCompletedChoiceGraph => PBoundary end.",
+  "statement": "Definition price (r : ResultName) : AxiomPrice := match r with | RCountabilityQ | RDiagonal | RCantorGeneral | RShrinkingIntervals | RIntervalGivenRate | RSchroederBernsteinDefinite | RCantorBendixson | RKruskalFamilies | RHigman | RHigmanGeneralAlphabet | RGameTreeDeterminacy | ROrdinalInduction | RTransfiniteLevel | RFiniteChoice | RACOnNat | RP4Reinterpretations | RPi11Codes => PZero | RWeakDeterminacy | RFullKruskal => PL3 | RSurjectionBridge | RIntervalAnyCauchy => PL4 | RSchroederBernstein | RCardinalAntisym | RContinuumHypothesis | RZermeloDeterminacy => PL3_L4 | RBorelDeterminacy => PHorizon | RPowerSetObject | RCompletedChoiceGraph => PBoundary end.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "ChoicePriceMap.v:110: функция на 18 именах. Построчная сверка с компилятором: 13 строк с названной опорной теоремой согласованы; у RFiniteChoice опорная теорема не названа; у RFunctionalChoice = PL4 названная лемма l4_statement_gives_functional_choice — Closed (L4 взят посылкой). Таблица сверки — в заметках. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+  "note": "ChoicePriceMap.v:110: функция на 18 именах. Построчная сверка с компилятором: 13 строк с названной опорной теоремой согласованы; у RFiniteChoice опорная теорема не названа; у RFunctionalChoice = PL4 названная лемма l4_statement_gives_functional_choice — Closed (L4 взят посылкой). Таблица сверки — в заметках. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [06.12.2026 (106-а): RFullKruskal => PL3 (KruskalTheorem.kruskal_full: classic); фраза страницы изменена.]",
   "lines": [
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullKruskal`, `RBorelDeterminacy`) и две запрещённые; строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDeterminacy`) и две запрещённые; строка полной теоремы Крускала `RFullKruskal` с 06.12.2026 стоит в ярусе `classic` (`full_kruskal_costs_classic`); строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
   "theorem": "proven_results_below_boundary",
   "file": "src/settheory/ChoicePriceMap.v",
-  "file_line": 321,
+  "file_line": 335,
   "file_num": 1062,
   "kind": "Lemma",
-  "statement": "Lemma proven_results_below_boundary : forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph].",
+  "statement": "Lemma proven_results_below_boundary : forall r, below_boundary (price r) <-> ~ In r [RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph].",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+  "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [06.12.2026 (106-а): список леммы стал [RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph] — строка RFullKruskal перешла в PL3; страница говорит «три».]",
   "lines": [
    176
   ],
-  "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
+  "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDe",
   "theorem": "PZero",
   "file": null,
   "file_line": null,
@@ -151429,7 +151582,7 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDe",
   "theorem": "RBorelDeterminacy",
   "file": null,
   "file_line": null,
@@ -151450,7 +151603,7 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDe",
   "theorem": "RFullKruskal",
   "file": null,
   "file_line": null,
@@ -151471,7 +151624,7 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 176,
-  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+  "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDe",
   "theorem": "RHigmanGeneralAlphabet",
   "file": null,
   "file_line": null,

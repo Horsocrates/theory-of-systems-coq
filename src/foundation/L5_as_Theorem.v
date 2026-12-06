@@ -46,18 +46,23 @@
         ([preservation_pair_depth_le1]) contains an earlier tree embedded
         into a later one.  This rests on the well-foundedness of nat
         (settheory/KruskalTree.v, settheory/KruskalFull.v).
-    (c) HORIZON of this file: Kruskal's theorem for ARBITRARY finite
-        trees, and with it "preservation is inevitable for every
-        history".  It is not proved in the corpus
-        (settheory/KruskalFull.v says so).  The line is open: the
-        classical argument with L5 — one fixed order on trees — in place
-        of choice.
+    (c) THE GENERAL CASE — Kruskal's theorem for ARBITRARY finite trees
+        (settheory/KruskalTheorem.v, 2026-12-06): ANY history contains an
+        earlier tree embedded into a later one
+        ([preservation_pair_any_history]; price: classic) and has a
+        monotone subsequence ([any_history_has_monotone_subsequence]:
+        as a rule — classic; as a function nat -> nat — classic and
+        L4_witness).  In place of choice stands L5: one fixed order on
+        trees makes every step of the minimal bad history single-valued.
+        NOT derived: preservation at EVERY step
+        ([forall k, tree_embed (D k) (D (S k))]); it stays the premise
+        of item (a).
 
     WHAT REMAINS A LAW:
       L5-ORDER. "Logic has sequence and hierarchy."
       This cannot be derived — it IS the structure of distinction.
 
-    STATUS: 13 Qed, 0 Admitted, 0 axioms
+    STATUS: 15 Qed, 0 Admitted; 13 closed, 1 on classic, 1 on classic and L4_witness
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -67,6 +72,7 @@ Import ListNotations.
 From ToS Require Import settheory.FiniteTreeEmbedding.
 From ToS Require Import settheory.KruskalTree.
 From ToS Require Import settheory.KruskalFull.
+From ToS Require Import settheory.KruskalTheorem.
 
 (* ================================================================== *)
 (** ** Distinction histories                                           *)
@@ -207,6 +213,24 @@ Theorem preservation_pair_depth_le1 :
 Proof. exact depth_le1_wqo. Qed.
 
 (* ================================================================== *)
+(** ** The general case: Kruskal's theorem                             *)
+(* ================================================================== *)
+
+(** With NO premise at all: ANY history of finite trees contains an
+    earlier tree embedded into a later one.  This is Kruskal's theorem
+    ([kruskal_full], settheory/KruskalTheorem.v).  Price: [classic]. *)
+Theorem preservation_pair_any_history : forall D : DistinctionHistory,
+  exists i j : nat, (i < j)%nat /\ tree_embed (D i) (D j).
+Proof. intro D. exact (kruskal_full D). Qed.
+
+(** ANY history has a monotone subsequence.  As a RULE the sub-history
+    exists on [classic] alone ([kruskal_ascending_functions]); handed over
+    as a function [nat -> nat] it costs [L4_witness] as well. *)
+Theorem any_history_has_monotone_subsequence : forall D : DistinctionHistory,
+  has_monotone_subsequence D.
+Proof. intro D. exact (kruskal_monotone_subseq D). Qed.
+
+(* ================================================================== *)
 (** ** Constant histories: trivial resolution                          *)
 (* ================================================================== *)
 
@@ -255,7 +279,8 @@ Qed.
     the chains in their order, the forks in their order — each has a
     monotone subsequence (the identity one).  The cases with no premise
     of growth are the three theorems [preservation_pair_any_*] above;
-    the general case is the horizon (c) of the header. *)
+    the general case is [preservation_pair_any_history] above (item (c)
+    of the header). *)
 Theorem l5_as_theorem_synthesis :
   (forall D : DistinctionHistory,
    (forall k, tree_embed (D k) (D (S k))) ->
@@ -303,9 +328,11 @@ Qed.
       — proved with no premise of growth: every history of chains, of
         forks, of trees of depth <= 1 (item (b)) — from wqo_nat_le in
         KruskalTree.v, by well-founded induction on nat, without axioms;
-      — horizon: Kruskal's theorem for arbitrary finite trees (item (c)).
-        With it "persistence is inevitable given finiteness + tree
-        structure" becomes a theorem for every history.
+      — proved: Kruskal's theorem for arbitrary finite trees (item (c),
+        settheory/KruskalTheorem.v; price: classic).  "Persistence is
+        inevitable given finiteness + tree structure" is a theorem for
+        every history — along a sub-history; preservation at every step
+        is the premise of item (a).
 
     WHAT REMAINS A LAW:
       L5-ORDER. "Logic has sequence and hierarchy."

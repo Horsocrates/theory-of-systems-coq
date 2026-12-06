@@ -6,9 +6,12 @@
     STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 
-    NOTE: The premise L5_monotone (D(K) ⊆ D(K+1)) is now a THEOREM,
-    not an independent postulate. See L5_as_Theorem.v for the derivation:
-      L5-ORDER → P4 (finiteness) → Kruskal → L5-PRESERVATION.
+    NOTE: L5_monotone (D(K) ⊆ D(K+1)) is a premise of the theorems of this
+    file.  What is derived (settheory/KruskalTheorem.v, 2026-12-06): in
+    every history of finite trees an earlier tree embeds into a later one,
+    and an ascending sub-history exists (Kruskal's theorem; price: classic).
+    Preservation at EVERY step is not derived from it; L5_as_Theorem.v
+    states what is proved.
 *)
 
 From Stdlib Require Import QArith Lia ZArith List Bool.

@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4001 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4017 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -3868,30 +3868,32 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #298 - `src/foundation/L5_as_Theorem.v` - score 3 (new-framing)
 
-**L5 as a theorem over Q: P4 implies L5 (L5 is derived, not postulated)**
+**Preservation in distinction histories: what is proved**
 
-- **Topic.** A distinction history, has-monotone-subsequence, L5 from consecutive/chains/forks, P4 implies L5 chain/tree/full, L5 constant, monotone gives a pair, and L5 resolution exists.
-- **Role.** L5-law flagship (L5 derived from P4, not an axiom). Self-contained.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
-- **E/R/R.** _Elements:_ истории различений; монотонные подпоследовательности. _Roles:_ L5 = ТЕОРЕМА (не аксиома); P4 влечёт L5. _Rules:_ growing_chain_has_pair; growing_history_has_monotone_subsequence; L5_resolution_exists. _P4:_ конечные истории (Element); P4 (конечная актуальность) ВЛЕЧЁТ L5 на цепях/деревьях/полной истории — L5 выведена, не постулирована.
-- **Classical counterpart.** No classical counterpart — the ToS result that L5 (the constitutive resolution order) is not an axiom but a THEOREM: P4 (finite actuality) implies L5 on chains, trees and the full history (a monotone subsequence always exists).
-- **Tags.** foundation, L5, P4-implies-L5, new-framing
-- **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 100-a): the header states what is proved; three theorems with NO premise of growth added (preservation_pair_any_chains, preservation_pair_any_forks, preservation_pair_depth_le1: any history of chains / forks / trees of depth <= 1 contains an earlier tree embedded into a later one; from wqo_nat_le); three names renamed to what their formulas say, formulas unchanged (P4_implies_L5_chain -> growing_chain_has_pair, P4_implies_L5_tree -> growing_history_has_pair, P4_implies_L5_full -> growing_history_has_monotone_subsequence). The theorems with the premise of growth return the premise (the identity subsequence); Kruskal's theorem for arbitrary finite trees is not used and is the horizon of the file. New import: settheory.KruskalFull. Qed 13, all closed under the global context. The wording of the fields classical_counterpart, title, role, err, uniqueness of this card predates the audit.
+- **Topic.** A distinction history (nat -> FTree); a preservation pair and a monotone subsequence: with the premise of growth (the identity subsequence); with no premise for chains, forks, trees of depth <= 1; in general — Kruskal's theorem (preservation_pair_any_history, any_history_has_monotone_subsequence).
+- **Role.** States what is proved about L5-PRESERVATION. The general case comes from settheory/KruskalTheorem.v. Imported by no other file.
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: basic; settheory.FiniteTreeEmbedding; settheory.KruskalTree; settheory.KruskalFull; settheory.KruskalTheorem
+- **E/R/R.** _Elements:_ истории различений (nat -> FTree); пары i < j с вложением D i в D j; монотонные подпоследовательности. _Roles:_ посылка роста (каждый шаг сохраняет); семейства с доказанным хорошим порядком (цепи, вилки, глубина не больше единицы); общий случай — теорема Крускала. _Rules:_ во всякой истории конечных деревьев более раннее дерево вложено в более позднее (preservation_pair_any_history; classic); есть монотонная подпоследовательность (any_history_has_monotone_subsequence; classic и L4_witness); при посылке роста она тождественная. _P4:_ каждое D(K) — конечное дерево; на месте выбора — один закреплённый порядок на деревьях (L5); сохранение на каждом шаге остаётся посылкой; L5-ORDER — постулат.
+- **Classical counterpart.** Kruskal's tree theorem (1960): finite trees are well-quasi-ordered under homeomorphic embedding. Here it is read as preservation in a history of distinctions.
+- **Tags.** foundation, L5, kruskal, preservation, new-framing
+- **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 100-a): the header states what is proved; three theorems with NO premise of growth added (preservation_pair_any_chains, preservation_pair_any_forks, preservation_pair_depth_le1: any history of chains / forks / trees of depth <= 1 contains an earlier tree embedded into a later one; from wqo_nat_le); three names renamed to what their formulas say, formulas unchanged (P4_implies_L5_chain -> growing_chain_has_pair, P4_implies_L5_tree -> growing_history_has_pair, P4_implies_L5_full -> growing_history_has_monotone_subsequence). The theorems with the premise of growth return the premise (the identity subsequence); Kruskal's theorem for arbitrary finite trees is not used and is the horizon of the file. New import: settheory.KruskalFull. Qed 13, all closed under the global context. 06.12.2026 (author's decisions 104-a, 105-a, after settheory/KruskalTheorem.v): two theorems added — preservation_pair_any_history (ANY history of finite trees contains an earlier tree embedded into a later one; Classical_Prop.classic) and any_history_has_monotone_subsequence (Classical_Prop.classic and ToS_Axioms.L4_witness; as a rule the sub-history exists on classic alone — KruskalTheorem.kruskal_ascending_functions). Item (c) of the header: the general case is proved; preservation at every step stays the premise of item (a). New import: settheory.KruskalTheorem. Qed 15: 13 closed, 1 on classic, 1 on classic and L4_witness. The fields classical_counterpart, title, topic, role, err, lemmas, key_lemmas, uniqueness, tags of this card are rewritten by what is proved.
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `DistinctionHistory/has_monotone_subsequence/L5_from_consecutive/L5_from_chains/L5_from_forks` | Definition/Theorem | L5 из последовательных/цепей/развилок |
-| `growing_chain_has_pair/growing_history_has_pair/growing_history_has_monotone_subsequence/L5_constant/monotone_gives_pair/L5_resolution_exists/l5_as_theorem_synthesis/preservation_pair_any_chains/preservation_pair_any_forks/preservation_pair_depth_le1` | Theorem | ★ P4 ⟹ L5 (L5 — теорема) |
+| `DistinctionHistory/has_monotone_subsequence/L5_from_consecutive/L5_from_chains/L5_from_forks` | Definition/Theorem | сохранение при посылке роста: тождественная подпоследовательность |
+| `growing_chain_has_pair/growing_history_has_pair/growing_history_has_monotone_subsequence/L5_constant/monotone_gives_pair/L5_resolution_exists/l5_as_theorem_synthesis/preservation_pair_any_chains/preservation_pair_any_forks/preservation_pair_depth_le1` | Theorem | сохранение: с посылкой роста и без неё для цепей, вилок, деревьев глубины не больше единицы |
+| `preservation_pair_any_history/any_history_has_monotone_subsequence` | Theorem | общий случай: теорема Крускала (classic; classic и L4_witness) |
 
 **Key lemmas (deep):**
 
-- **`growing_history_has_monotone_subsequence`** - L5 (конститутивный порядок разрешения) — НЕ аксиома, а ТЕОРЕМА: P4 (конечная актуальность) влечёт L5 на полной истории различений (всегда есть монотонная подпоследовательность) над Q. Снижает число постулатов ToS: L5 выводится из P4. Сильное foundational наблюдение. _(L5, theorem, P4-implies-L5, derived)_
+- **`preservation_pair_any_history`** - Во всякой истории конечных деревьев более раннее дерево вложено в более позднее. Это теорема Крускала (settheory/KruskalTheorem.kruskal_full); цена — classic. Сохранение на каждом шаге из неё не выводится и остаётся посылкой теорем с ростом. _(L5, kruskal, classic)_
+- **`growing_history_has_monotone_subsequence`** - При посылке «каждый шаг сохраняет» монотонная подпоследовательность — тождественная: теорема возвращает посылку. Без аксиом. _(L5, premise-of-growth)_
 
-**Uniqueness - score 3 (new-framing).** L5 как теорема над Q: P4 (конечная актуальность) ВЛЕЧЁТ L5 на цепях/деревьях/полной истории — L5 выведена из P4, не постулирована (снижает число аксиом).
-> _Caveat:_ Существование монотонной подпоследовательности — стандартный комбинаторный факт; вклад — его использование для вывода закона L5 из P4, foundational наблюдение.
+**Uniqueness - score 3 (new-framing).** Сохранение структуры в истории различений (L5-PRESERVATION) вдоль под-истории — теорема для всякой истории конечных деревьев: теорема Крускала, цена — classic; на месте выбора — один закреплённый порядок (L5). Сохранение на каждом шаге — посылка; L5-ORDER — постулат.
+> _Caveat:_ Теорема Крускала известна, о новизне не говорится; вклад — её чтение как закона сохранения в строе ToS и цена по Print Assumptions.
 
 ---
 
@@ -3956,11 +3958,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A distinction set (included), a history with L5-monotone, included refl/trans, history in current, a state (same config different D), two monotone histories H1/H2, same initial/final but different intermediate, a distinction-sensitive transition, a path value (path-dependent example), indivisible, L5 implies indivisible, initial persists, and intermediate states.
 - **Role.** L5-law leaf (L5 -> indivisibility/path-dependence; with IndivisibleDistinction). Self-contained.
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ множества различений; истории (H1/H2). _Roles:_ L5 = роль (неделимость); пути зависят от истории. _Rules:_ L5_implies_indivisible; path_dependent_example; initial_persists. _P4:_ конечные истории (Element); L5 ⟹ неделимость (разрешение не расщепить); пути зависят от истории (одинаковые концы, разные середины).
 - **Classical counterpart.** Path-dependence and that the initial state persists under a monotone history are standard order-theory facts; NEW is the ToS statement that L5 implies indivisibility (the resolution cannot be split; histories are path-dependent).
 - **Tags.** foundation, L5, indivisible, path-dependent, new-framing
+- **Notes.** 06.12.2026 (author's decision 102-a): comment only — the NOTE of the header: L5_monotone is a premise of the theorems of this file; derived is preservation along a sub-history (Kruskal's theorem, settheory/KruskalTheorem.v; price: classic), not preservation at every step. Statements and proofs unchanged.
 
 **Lemmas (2):**
 
@@ -4039,11 +4042,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A distinction set, count, membership/subset, L5 preservation, distinctions permanent, concrete D0..D4 with L5 at each step, count non-decreasing, entropy non-decreasing, the second law from L5, L5 implies reliable (forever), info conservation, and all conserved.
 - **Role.** L5-law leaf (L5 -> second law; with L5_Conservation). Self-contained.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ множества различений; энтропия=счёт различений. _Roles:_ L5-сохранение = роль (различения постоянны); второй закон. _Rules:_ distinction_permanent; second_law_from_L5; info_conservation. _P4:_ конечные множества (Element); второй закон (энтропия не убывает) из L5 (различения постоянны).
 - **Classical counterpart.** The second law (monotone non-decreasing entropy) and information conservation are standard; NEW is deriving the second law FROM L5 (distinctions are permanent), with entropy = distinction count.
 - **Tags.** foundation, L5, second-law, new-framing
+- **Notes.** 06.12.2026 (author's decision 102-a): comment only — the NOTE at the top: L5-PRESERVATION is a premise of the theorems of this file; derived is preservation along a sub-history (Kruskal's theorem, settheory/KruskalTheorem.v; price: classic), not preservation at every step. Statements and proofs unchanged.
 
 **Lemmas (2):**
 

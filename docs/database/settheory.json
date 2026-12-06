@@ -174,7 +174,7 @@
     "title": "The audited axiom-price map: which set-theory result costs what (0 / L3 / L3+L4 / AC)",
     "topic": "An enumerated price function over the repo's set-theoretic results: general Cantor / countability of Q / transfinite-level = 0 axioms; Higman = L3 (classic); Schroeder-Bernstein / cardinal antisymmetry = L3+L4; full AC = the boundary. Proven results sit below the boundary.",
     "role": "Vein B meta-artifact: the honest AC-price ledger for the whole set-theory cluster. Machine-checked. Self-contained.",
-    "qed": 21, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib"],
     "err": {
       "elements": "имена результатов ResultName; цены AxiomPrice (PZero/PL3/PL3_L4/PBoundary).",
@@ -203,7 +203,8 @@
       "claim": "Машинно-проверенная аудированная КАРТА цены выбора: каждому set-результату назначена точная стоимость (0/L3/L3+L4/AC), доказано, что всё доказанное лежит ниже порога AC — реестр честности вены B.",
       "caveat": "Иерархия силы аксиом (обратная математика) известна; уникальность — в формализованном внутрирепозиторном реестре цены, не в новой метаматематике. [04.12.2026, третья очередь: строка RHigmanGeneralAlphabet переведена из PHorizon в PZero (higman_general_alphabet_costs_nothing); непостроенных строк две (horizon_rows_exactly), не лежащих ниже границы — четыре (proven_results_below_boundary). Карточка составлена по виду файла на июнь 2026: ярусы и строки с тех пор менялись (см. шапку файла); счёт Qed приведён к файлу.]"
     },
-    "tags": ["axiom-price", "choice", "no-AC", "vein-B", "audit", "reverse-mathematics"]
+    "tags": ["axiom-price", "choice", "no-AC", "vein-B", "audit", "reverse-mathematics"],
+    "notes": "06.12.2026 (author's decision 106-a, after settheory/KruskalTheorem.v): the row RFullKruskal moved PHorizon -> PL3 (KruskalTheorem.kruskal_full rests on classic alone); new lemma full_kruskal_costs_classic; horizon_rows_exactly now says price r = PHorizon <-> r = RBorelDeterminacy (one row); proven_results_below_boundary lists three rows (RBorelDeterminacy, RPowerSetObject, RCompletedChoiceGraph). Qed 22, all closed under the global context. The file is imported by settheory/HigmanGeneralAlphabet.v only; it is rebuilt."
   },
   {
     "num": 1063,
@@ -292,7 +293,7 @@
     "title": "Kruskal tree theorem: structured wqo cases + L5 link",
     "topic": "Well-quasi-order of finite trees on structured subfamilies: depth-0, chains, monotone-growing, forks, depth-1 (grows with children count); the full Kruskal statement as a Prop, and L5_from_kruskal tying it to the L5 constitutive order.",
     "role": "Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. Self-contained.",
-    "qed": 11, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List", "settheory.FiniteTreeEmbedding"],
     "err": {
       "elements": "последовательности конечных деревьев f: nat→FTree; структурные подсемейства.",
@@ -321,7 +322,8 @@
       "claim": "Теорема Краскала в структурных случаях (depth-0/chain/growing/fork/depth-1) + мост к L5-конститутивному порядку ToS — wqo как Element-сторона + связь с ядром.",
       "caveat": "Kruskal классична и проофтеоретически сильна; доказаны лишь ограниченные случаи, полное утверждение лишь сформулировано. Ценность — структурные случаи + L5-мост."
     },
-    "tags": ["kruskal", "wqo", "trees", "L5", "new-framing"]
+    "tags": ["kruskal", "wqo", "trees", "L5", "new-framing"],
+    "notes": "06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged."
   },
   {
     "num": 1066,
@@ -1699,7 +1701,7 @@
     "classical_counterpart": "Kruskal's tree theorem (1960) for finite trees under homeomorphic embedding; the proof by a minimal bad sequence is due to Nash-Williams (1963) and classically uses dependent choice.",
     "title": "Kruskal's tree theorem with L5 in place of choice",
     "topic": "Every history of finite trees has a pair \"earlier embeds into later\": for histories kept as rules (kruskal_rule) and in the form of settheory/KruskalFull.v (kruskal_full : kruskal_full_statement); every history has an ascending sub-history as a rule (kruskal_ascending_rule, kruskal_ascending_functions); the sub-history as a function (kruskal_monotone_subseq).",
-    "role": "Fifth, closing brick of the line \"Kruskal's theorem with L5 in place of choice\": proves kruskal_full_statement for arbitrary sequences of arbitrary finite trees. Not yet imported by other files.",
+    "role": "Fifth, closing brick of the line \"Kruskal's theorem with L5 in place of choice\": proves kruskal_full_statement for arbitrary sequences of arbitrary finite trees. Imported by foundation/L5_as_Theorem.v.",
     "qed": 9,
     "admitted": 0,
     "axioms": 0,
@@ -1787,6 +1789,6 @@
       "L4_witness",
       "role-limit"
     ],
-    "notes": "Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 9 утверждений 4 Closed under the global context (child_code, child_embed, lemb_list_embed, list_embed_lemb); на Classical_Prop.classic стоят kruskal_rule, kruskal_full, kruskal_ascending_rule, kruskal_ascending_functions; kruskal_monotone_subseq — на Classical_Prop.classic и ToS_Axioms.L4_witness. Строка RFullKruskal карты цен (ChoicePriceMap.v) и шапки KruskalFull.v, L5_as_Theorem.v на 06.12.2026 ещё называют общую теорему непостроенной — правка существующих файлов ждёт слова автора."
+    "notes": "Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 9 утверждений 4 Closed under the global context (child_code, child_embed, lemb_list_embed, list_embed_lemb); на Classical_Prop.classic стоят kruskal_rule, kruskal_full, kruskal_ascending_rule, kruskal_ascending_functions; kruskal_monotone_subseq — на Classical_Prop.classic и ToS_Axioms.L4_witness. По слову автора (06.12.2026, вопросы 102–107) существующие файлы приведены к доказанному: строка RFullKruskal карты цен (ChoicePriceMap.v) стоит в ярусе classic, L5_as_Theorem.v получил общий случай, шапки KruskalFull.v и WqoProcessDecidable.v уточнены."
   }
 ]

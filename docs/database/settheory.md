@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**20 files / 306 Qed.** Score distribution: s5=0 / s4=4 / s3=6 / s2=6 / s1=4 / s0=0
+**20 files / 308 Qed.** Score distribution: s5=0 / s4=4 / s3=6 / s2=6 / s1=4 / s0=0
 
 ---
 
@@ -167,11 +167,12 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** An enumerated price function over the repo's set-theoretic results: general Cantor / countability of Q / transfinite-level = 0 axioms; Higman = L3 (classic); Schroeder-Bernstein / cardinal antisymmetry = L3+L4; full AC = the boundary. Proven results sit below the boundary.
 - **Role.** Vein B meta-artifact: the honest AC-price ledger for the whole set-theory cluster. Machine-checked. Self-contained.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ имена результатов ResultName; цены AxiomPrice (PZero/PL3/PL3_L4/PBoundary). _Roles:_ цена аксиомы как роль-стоимость результата; граница AC как role-limit-порог. _Rules:_ price r = аксиоматическая стоимость; below_boundary отделяет доказанное от AC. _P4:_ результаты ниже границы AC = Element (доказуемы при L3/L4); полная AC = role-limit-порог; карта — машинно-проверенный честный реестр цены.
 - **Classical counterpart.** Reverse mathematics / the axiom-of-choice hierarchy is classical; NEW is a small AUDITED in-repo price table assigning each set-theoretic result its exact axiom cost (0 / L3 / L3+L4 / AC-boundary) and proving the proven results sit BELOW the AC boundary — vein B, the honesty ledger made machine-checked.
 - **Tags.** axiom-price, choice, no-AC, vein-B, audit, reverse-mathematics
+- **Notes.** 06.12.2026 (author's decision 106-a, after settheory/KruskalTheorem.v): the row RFullKruskal moved PHorizon -> PL3 (KruskalTheorem.kruskal_full rests on classic alone); new lemma full_kruskal_costs_classic; horizon_rows_exactly now says price r = PHorizon <-> r = RBorelDeterminacy (one row); proven_results_below_boundary lists three rows (RBorelDeterminacy, RPowerSetObject, RCompletedChoiceGraph). Qed 22, all closed under the global context. The file is imported by settheory/HigmanGeneralAlphabet.v only; it is rebuilt.
 
 **Lemmas (9):**
 
@@ -276,11 +277,12 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Well-quasi-order of finite trees on structured subfamilies: depth-0, chains, monotone-growing, forks, depth-1 (grows with children count); the full Kruskal statement as a Prop, and L5_from_kruskal tying it to the L5 constitutive order.
 - **Role.** Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. Self-contained.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List; settheory.FiniteTreeEmbedding
 - **E/R/R.** _Elements:_ последовательности конечных деревьев f: nat→FTree; структурные подсемейства. _Roles:_ wqo как роль «нет бесконечной антицепи»; Kruskal как подъём на деревья. _Rules:_ depth0/chain/growing/fork/depth1 — структурные wqo; L5_from_kruskal связывает с L5. _P4:_ структурированные случаи разрешимы (Element); полный Kruskal — сильная теорема (role-limit), заявлена как Prop.
 - **Classical counterpart.** Kruskal's tree theorem (finite trees are well-quasi-ordered by embedding) is classical and proof-theoretically strong; NEW: only restricted/structured cases (depth-0, chains, growing, forks, depth-1) proven directly, with the full statement stated and tied to L5. 
 - **Tags.** kruskal, wqo, trees, L5, new-framing
+- **Notes.** 06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged.
 
 **Lemmas (9):**
 
@@ -782,13 +784,13 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 **Kruskal's tree theorem with L5 in place of choice**
 
 - **Topic.** Every history of finite trees has a pair "earlier embeds into later": for histories kept as rules (kruskal_rule) and in the form of settheory/KruskalFull.v (kruskal_full : kruskal_full_statement); every history has an ascending sub-history as a rule (kruskal_ascending_rule, kruskal_ascending_functions); the sub-history as a function (kruskal_monotone_subseq).
-- **Role.** Fifth, closing brick of the line "Kruskal's theorem with L5 in place of choice": proves kruskal_full_statement for arbitrary sequences of arbitrary finite trees. Not yet imported by other files.
+- **Role.** Fifth, closing brick of the line "Kruskal's theorem with L5 in place of choice": proves kruskal_full_statement for arbitrary sequences of arbitrary finite trees. Imported by foundation/L5_as_Theorem.v.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.FiniteTreeEmbedding; settheory.KruskalTree; settheory.KruskalFull; settheory.MinimalBadRule; settheory.WordFixedOrder; settheory.TreeEmbedOrder; settheory.RuleSubsequence; settheory.HigmanRule
 - **E/R/R.** _Elements:_ конечные деревья FTree; истории деревьев. _Roles:_ вложение — «прежняя структура сохранена в позднейшей»; ребёнок узла — собственная часть; история — правило над конечными началами (роль-предел). _Rules:_ во всякой истории конечных деревьев есть пара «прежнее вложено в позднейшее»; есть и возрастающая под-история. _P4:_ порядок на деревьях закреплён один раз (L5), поэтому шаг наименьшей плохой истории однозначен без аксиом; история держится правилом, функция nat -> FTree не образуется. Цена: classic (L3 — вопрос о всём развёртывании). Под-история, выданная функцией nat -> nat, стоит ещё L4_witness: граница между правилом и функцией-элементом.
 - **Classical counterpart.** Kruskal's tree theorem (1960) for finite trees under homeomorphic embedding; the proof by a minimal bad sequence is due to Nash-Williams (1963) and classically uses dependent choice.
 - **Tags.** set-theory, wqo, kruskal, L5, classic, L4_witness, role-limit
-- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 9 утверждений 4 Closed under the global context (child_code, child_embed, lemb_list_embed, list_embed_lemb); на Classical_Prop.classic стоят kruskal_rule, kruskal_full, kruskal_ascending_rule, kruskal_ascending_functions; kruskal_monotone_subseq — на Classical_Prop.classic и ToS_Axioms.L4_witness. Строка RFullKruskal карты цен (ChoicePriceMap.v) и шапки KruskalFull.v, L5_as_Theorem.v на 06.12.2026 ещё называют общую теорему непостроенной — правка существующих файлов ждёт слова автора.
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 9 утверждений 4 Closed under the global context (child_code, child_embed, lemb_list_embed, list_embed_lemb); на Classical_Prop.classic стоят kruskal_rule, kruskal_full, kruskal_ascending_rule, kruskal_ascending_functions; kruskal_monotone_subseq — на Classical_Prop.classic и ToS_Axioms.L4_witness. По слову автора (06.12.2026, вопросы 102–107) существующие файлы приведены к доказанному: строка RFullKruskal карты цен (ChoicePriceMap.v) стоит в ярусе classic, L5_as_Theorem.v получил общий случай, шапки KruskalFull.v и WqoProcessDecidable.v уточнены.
 
 **Lemmas (4):**
 

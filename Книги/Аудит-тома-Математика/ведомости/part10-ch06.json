@@ -269,10 +269,10 @@
    "line": 56,
    "theorem": "weak_determinacy",
    "file": "src/settheory/BorelDeterminacy.v",
-   "claim": "| classic (L3) | `weak_determinacy`: у первого игрока выигрышная стратегия либо есть, либо её нет |",
+   "claim": "| classic (L3) | `weak_determinacy`: у первого игрока выигрышная стратегия либо есть, либо её нет",
    "page_price": "classic (L3)",
    "verdict": "ok",
-   "note": "Цена верна: weak_determinacy (:154), zero_game_determined (:164), can_win_or_not (:272) — BorelDeterminacy.classic (местное объявление того же высказывания); строка реестра RFiniteDeterminacy = PL3 согласована. Формулировка — см. запись строки 35."
+   "note": "Цена верна: weak_determinacy (:154), zero_game_determined (:164), can_win_or_not (:272) — BorelDeterminacy.classic (местное объявление того же высказывания); строка реестра RFiniteDeterminacy = PL3 согласована. Формулировка — см. запись строки 35. [06.12.2026 (106-а): строка таблицы дополнена полной теоремой Крускала и леммой Хигмана для произвольного алфавита; цитата сокращена до прежней части.]"
   },
   {
    "line": 58,
@@ -313,11 +313,11 @@
   {
    "line": 59,
    "theorem": null,
-   "file": "src/settheory/KruskalFull.v",
-   "claim": "| **Горизонт (`PHorizon`)** | не построено: полная теорема Крускала; борелевская детерминированность",
+   "file": "src/settheory/ChoicePriceMap.v",
+   "claim": "| **Горизонт (`PHorizon`)** | не построено: борелевская детерминированность",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): «не построено» вынесено из строки «Граница» в отдельный ярус PHorizon (строки реестра RFullKruskal, RBorelDeterminacy, RHigmanGeneralAlphabet). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
+   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): «не построено» вынесено из строки «Граница» в отдельный ярус PHorizon (строки реестра RFullKruskal, RBorelDeterminacy, RHigmanGeneralAlphabet). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.] [06.12.2026 (106-а): полная теорема Крускала доказана (KruskalTheorem.kruskal_full, classic), её строка реестра перешла в PL3; в ярусе PHorizon осталась одна строка — RBorelDeterminacy (horizon_rows_exactly).]"
   },
   {
    "line": 62,
@@ -728,19 +728,19 @@
    "line": 176,
    "theorem": "price",
    "file": "src/settheory/ChoicePriceMap.v",
-   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullKruskal`, `RBorelDeterminacy`) и две запрещённые; строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
+   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDeterminacy`) и две запрещённые; строка полной теоремы Крускала `RFullKruskal` с 06.12.2026 стоит в ярусе `classic` (`full_kruskal_costs_classic`); строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
    "page_price": "",
    "verdict": "ok",
-   "note": "ChoicePriceMap.v:110: функция на 18 именах. Построчная сверка с компилятором: 13 строк с названной опорной теоремой согласованы; у RFiniteChoice опорная теорема не названа; у RFunctionalChoice = PL4 названная лемма l4_statement_gives_functional_choice — Closed (L4 взят посылкой). Таблица сверки — в заметках. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "ChoicePriceMap.v:110: функция на 18 именах. Построчная сверка с компилятором: 13 строк с названной опорной теоремой согласованы; у RFiniteChoice опорная теорема не названа; у RFunctionalChoice = PL4 названная лемма l4_statement_gives_functional_choice — Closed (L4 взят посылкой). Таблица сверки — в заметках. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [06.12.2026 (106-а): RFullKruskal => PL3 (KruskalTheorem.kruskal_full: classic); фраза страницы изменена.]"
   },
   {
    "line": 176,
    "theorem": "proven_results_below_boundary",
    "file": "src/settheory/ChoicePriceMap.v",
-   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullKruskal`, `RBorelDeterminacy`) и две запрещённые; строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
+   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDeterminacy`) и две запрещённые; строка полной теоремы Крускала `RFullKruskal` с 06.12.2026 стоит в ярусе `classic` (`full_kruskal_costs_classic`); строка общей леммы Хигмана `RHigmanGeneralAlphabet` с 04.12.2026 стоит",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [06.12.2026 (106-а): список леммы стал [RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph] — строка RFullKruskal перешла в PL3; страница говорит «три».]"
   },
   {
    "line": 176,
@@ -1178,10 +1178,10 @@
    "line": 176,
    "theorem": "higman_general_alphabet_costs_nothing",
    "file": "src/settheory/ChoicePriceMap.v",
-   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности четыре: две непостроенные (`RFullK",
+   "claim": "[^5]: `settheory/ChoicePriceMap.v` (эта работа): `AxiomPrice` (`PZero`/`PL3`/`PL4`/`PL3_L4`/`PHorizon`/`PBoundary`), функция `price` и `proven_results_below_boundary` — строки реестра, не лежащие ниже границы, суть в точности три: одна непостроенная (`RBorelDeterminacy`) и две запрещённые",
    "page_price": "",
    "verdict": "ok",
-   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). settheory/ChoicePriceMap.v:217: Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero."
+   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). settheory/ChoicePriceMap.v:217: Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero. [06.12.2026 (106-а): фраза страницы изменена; цитата обновлена.]"
   },
   {
    "line": 172,
@@ -1200,6 +1200,33 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. settheory/HigmanGeneralAlphabet.v:573: Lemma partial_active_bar : forall (m : nat) (missing active : list A), (length missing <= m)%nat -> (forall a : A, In a active \\/ In a missing) -> forall (slots : list (list (list A))) (ws : list (list A)), Forall (Bar GoodW) slots -> Forall2 (fun a zs => T_st"
+  },
+  {
+   "line": 56,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "**полная теорема Крускала** — во всякой последовательности конечных деревьев более раннее вложено в более позднее (`kruskal_full`, `KruskalTheorem`)",
+   "page_price": "classic (L3)",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (106-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке по утверждению теоремы."
+  },
+  {
+   "line": 56,
+   "theorem": "higman_rule",
+   "file": "src/settheory/HigmanRule.v",
+   "claim": "**лемма Хигмана для произвольного хорошо упорядоченного алфавита** (`higman_rule`, `HigmanRule`)",
+   "page_price": "classic (L3)",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (106-а). settheory/HigmanRule.v: Theorem higman_rule : rwqo (Forall Dom) (lemb R) при вложении code алфавита в nat, транзитивном R и rwqo Dom R. Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке."
+  },
+  {
+   "line": 176,
+   "theorem": "full_kruskal_costs_classic",
+   "file": "src/settheory/ChoicePriceMap.v",
+   "claim": "строка полной теоремы Крускала `RFullKruskal` с 06.12.2026 стоит в ярусе `classic` (`full_kruskal_costs_classic`)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (106-а). settheory/ChoicePriceMap.v: Lemma full_kruskal_costs_classic : price RFullKruskal = PL3. Свойство таблицы; Closed under the global context. Опорная теорема строки — KruskalTheorem.kruskal_full (classic)."
   }
  ]
 }

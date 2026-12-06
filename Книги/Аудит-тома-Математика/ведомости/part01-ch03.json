@@ -918,6 +918,15 @@
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Четыре конъюнкта: поля exclusive и exhaustive для всякого различения; нет бесконечного спуска уровней; strict_order level_lt; существует строгий порядок с бесконечным спуском. Closed under the global context."
+  },
+  {
+   "line": 1083,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "во всякой истории конечных деревьев более раннее дерево вложено в более позднее — это теорема Крускала (`kruskal_full`, файл `settheory/KruskalTheorem.v`; цена — `classic`)",
+   "page_price": "classic",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (103-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Сохранение на каждом шаге (forall k, tree_embed (D k) (D (S k))) остаётся посылкой — foundation/L5_as_Theorem.v, пункт (a) шапки. Фраза страницы написана при этой сверке."
   }
  ]
 }

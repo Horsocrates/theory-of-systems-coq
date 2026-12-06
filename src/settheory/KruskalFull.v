@@ -10,8 +10,10 @@
     1. Growing sequences (trivial: consecutive embeddings)
     2. Chains (by transitivity of chain embedding)
     3. Bounded-depth trees (by Higman on child lists)
-    Full Kruskal for arbitrary sequences requires minimal bad sequence
-    argument — stated but not fully proved (honest assessment).
+    Full Kruskal for arbitrary sequences is stated here
+    (kruskal_full_statement) and proved in settheory/KruskalTheorem.v
+    (kruskal_full, 2026-12-06) by the minimal bad sequence argument with
+    one fixed order on trees in place of choice; price: classic.
 
     HONEST SCOPE (Nov 2026).  chain_wqo and fork_wqo speak about ONE fixed
     sequence (chain 0, chain 1, ...); growing_wqo returns its premise at
@@ -158,10 +160,11 @@ Qed.
 (* ================================================================= *)
 
 (** Full Kruskal: tree_embed is WQO on FTree.
-    HONEST: we prove it for specific families (chains, forks, depth-1,
-    growing sequences). The FULL theorem for arbitrary sequences
-    requires the minimal bad sequence argument via Higman's lemma
-    on arbitrary WQO alphabets — which we have only for unit/bool. *)
+    In THIS file it is proved for specific families (chains, forks,
+    depth-1, growing sequences).  The FULL theorem for arbitrary
+    sequences is proved in settheory/KruskalTheorem.v (kruskal_full):
+    the minimal bad sequence argument via Higman's lemma on an arbitrary
+    WQO alphabet (settheory/HigmanRule.v); price: classic. *)
 
 Definition kruskal_full_statement : Prop :=
   is_wqo tree_embed.
