@@ -395,10 +395,10 @@
    "line": 108,
    "theorem": "former_walls_are_artifacts",
    "file": "src/foundation/FormerWallsLedger.v",
-   "claim": "при разборе оказывается ZFC-*упаковкой*, а не стеной: для степени содержание достигается *без* завершённого объекта, для Крускала и Бореля без него построены нижние ступени.",
+   "claim": "при разборе оказывается ZFC-*упаковкой*, а не стеной: для степени и для теоремы Крускала содержание достигается *без* завершённого объекта (наименьшая плохая история деревьев держится правилом над конечными началами; цена — L3), для Бореля без него построены нижние ступени.",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «содержание достигается без завершённого объекта» для всех трёх. FormerWallsLedger.status: WPowersetObject — ReachedFreely; WMinimalBadSequence и WBorelTower — PartiallyReached. former_walls_are_artifacts — свойство таблицы; Closed under the global context."
+   "note": "исправлено 06.12.2026 (аудит foundation, шаг 5, слово автора 111-а): было «для степени содержание достигается без завершённого объекта, для Крускала и Бореля без него построены нижние ступени». FormerWallsLedger.status: WPowersetObject и WMinimalBadSequence — ReachedFreely; WBorelTower — PartiallyReached. Полная теорема Крускала — settheory/KruskalTheorem.v, kruskal_full (Print Assumptions: Classical_Prop.classic); наименьшая плохая история там — правило над конечными началами (settheory/MinimalBadRule.v). former_walls_are_artifacts — свойство таблицы; Closed under the global context."
   },
   {
    "line": 110,
@@ -431,19 +431,19 @@
    "line": 112,
    "theorem": "only_completed_infinity_is_a_wall",
    "file": "src/foundation/FormerWallsLedger.v",
-   "claim": "Остаётся ровно один подлинный запрет — завершённая актуальная бесконечность *как объект*; полный wqo и борелевская детерминированность — не стены, а *не привлечённые* процессные конструкции.[^7]",
+   "claim": "Остаётся ровно один подлинный запрет — завершённая актуальная бесконечность *как объект*; полный wqo деревьев достигнут, борелевская детерминированность — не стена, а *не привлечённая* процессная конструкция.[^7]",
    "page_price": "",
    "verdict": "ok",
-   "note": "FormerWallsLedger.v:70: forall w, forbidden (status w) = true <-> w = WCompletedInfinity — свойство таблицы status, записанной рукой; Closed. Сноска 7 называет свод классификацией. В таблице полный Крускал и Борель имеют статус PartiallyReached (см. запись строки 177)."
+   "note": "исправлено 06.12.2026 (111-а): было «полный wqo и борелевская детерминированность — не стены, а не привлечённые процессные конструкции». FormerWallsLedger.v, only_completed_infinity_is_a_wall: forall w, forbidden (status w) = true <-> w = WCompletedInfinity — свойство таблицы status, записанной рукой; Closed. Сноска 7 называет свод классификацией. В таблице полный Крускал — ReachedFreely (опора — kruskal_full, classic), Борель — PartiallyReached."
   },
   {
    "line": 116,
    "theorem": null,
    "file": null,
-   "claim": "(процессные формы полного Крускала и Мартина, линейность шкалы — открыто)",
+   "claim": "(процессная форма теоремы Мартина, линейность шкалы — открыто)",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): из перечня открытого убран «мост выбора» — он доказан (surjects_injects_back, L4_witness). Теоремы о линейности порядка вложений в формализации нет."
+   "note": "исправлено 06.12.2026 (111-а): из перечня открытого убрана полная теорема Крускала — она доказана (settheory/KruskalTheorem.v, kruskal_full, classic). Прежняя правка 13.11 (Часть X, шаг 8): убран «мост выбора» (surjects_injects_back, L4_witness). Теоремы о борелевской детерминированности и о линейности порядка вложений в формализации нет."
   },
   {
    "line": 128,
@@ -809,10 +809,10 @@
    "line": 178,
    "theorem": null,
    "file": "src/foundation/FormerWallsLedger.v",
-   "claim": "ровно завершённая бесконечность запрещена, три «стены» откатываются: степень — полностью (`ReachedFreely`), Крускал и Борель — частично (`PartiallyReached`)",
+   "claim": "ровно завершённая бесконечность запрещена, три «стены» откатываются: степень и Крускал — полностью (`ReachedFreely`; полная теорема Крускала — `kruskal_full` в `settheory/KruskalTheorem.v`, цена L3), Борель — частично (`PartiallyReached`)",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «(ReachedFreely / NotYetBuilt)» — статус NotYetBuilt в таблице никому не присвоен; у двух стен стоит PartiallyReached."
+   "note": "исправлено 06.12.2026 (111-а): было «степень — полностью (ReachedFreely), Крускал и Борель — частично (PartiallyReached)». FormerWallsLedger.status: WPowersetObject => ReachedFreely, WMinimalBadSequence => ReachedFreely, WBorelTower => PartiallyReached, WCompletedInfinity => ForbiddenObject."
   },
   {
    "line": 175,
@@ -1227,6 +1227,24 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Сверено 06.12.2026 (106-а). settheory/ChoicePriceMap.v: Lemma full_kruskal_costs_classic : price RFullKruskal = PL3. Свойство таблицы; Closed under the global context. Опорная теорема строки — KruskalTheorem.kruskal_full (classic)."
+  },
+  {
+   "line": 178,
+   "theorem": "high_walls_dissolve",
+   "file": "src/foundation/FormerWallsLedger.v",
+   "claim": "степень и Крускал — полностью (`ReachedFreely`; полная теорема Крускала — `kruskal_full` в `settheory/KruskalTheorem.v`, цена L3), Борель — частично (`PartiallyReached`)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (111-а). foundation/FormerWallsLedger.v: Theorem high_walls_dissolve : status WPowersetObject = ReachedFreely /\\ status WMinimalBadSequence = ReachedFreely /\\ status WBorelTower = PartiallyReached. Свойство таблицы, записанной рукой; Closed under the global context. Фраза страницы написана при этой сверке."
+  },
+  {
+   "line": 178,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "полная теорема Крускала — `kruskal_full` в `settheory/KruskalTheorem.v`, цена L3",
+   "page_price": "classic (L3)",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (111-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic."
   }
  ]
 }

@@ -9851,7 +9851,8 @@
                  "classification",
                  "consistency-strength",
                  "P4"
-             ]
+             ],
+    "notes": "Поправка 06.12.2026 (аудит foundation, шаг 5, слово автора 111-а): статус стены WMinimalBadSequence — PartiallyReached -> ReachedFreely; теорема high_walls_dissolve утверждает ReachedFreely для степени и полного Крускала, PartiallyReached для борелевской башни. Свидетель — settheory/KruskalTheorem.v, kruskal_full (цена classic); здесь он цитируется. Таблица status записана рукой; файл — свод-классификация. 4 Qed, все без допущений."
 },
 {
     "num":  1882,
@@ -10600,7 +10601,8 @@
                  "flagship",
                  "no-AC",
                  "P4"
-             ]
+             ],
+    "notes": "Поправка 06.12.2026 (аудит foundation, шаг 5, слово автора 111-а): вслед за FormerWallsLedger.v теоремы walls_upgraded_by_direction и process_hierarchy_synthesis утверждают status WMinimalBadSequence = ReachedFreely (борелевская башня — PartiallyReached). Полная теорема Крускала доказана вне направления (settheory/KruskalTheorem.v, kruskal_full, classic) и здесь не используется. 3 Qed, все без допущений."
 },
 {
     "num":  1889,

@@ -63,8 +63,9 @@
               rules operating on finite reverse prefixes [w_{n-1}; ...; w_0].
     NOT claimed:
               - Full Kruskal's tree theorem for unbounded depth and unbounded
-                degree (RFullKruskal remains PHorizon, requiring higher ordinal
-                strength beyond epsilon_0).
+                degree WITH NO AXIOMS.  (Since 2026-12-06 the full theorem is
+                proved on classic alone -- settheory/KruskalTheorem.v,
+                kruskal_full; the row RFullKruskal is PL3.)
               - Borel / Martin determinacy (RBorelDeterminacy remains PHorizon).
 
     STATUS: 58 Qed, 0 Defined, 0 Admitted, 0 axioms (Closed under the global context)

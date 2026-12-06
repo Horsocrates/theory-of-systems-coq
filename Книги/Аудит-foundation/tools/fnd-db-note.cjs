@@ -13,21 +13,21 @@ const P = L.REPO + '/docs/database/' + (cluster || 'foundation') + '.json';
 const note = fs.readFileSync(noteFile, 'utf8').replace(/\s+/g, ' ').trim();
 const lines = fs.readFileSync(P, 'utf8').match(/[^\n]*\n|[^\n]+$/g);
 const body = (l) => l.replace(/\r?\n$/, ''); const end = (l) => (l.match(/\r?\n$/) || [''])[0];
-const i0 = lines.findIndex((l) => l.includes('"path": "' + file + '"'));
+const i0 = lines.findIndex((l) => /^\s*"path":\s+"/.test(l) && l.includes('"' + file + '"'));
 if (i0 < 0) throw new Error('карточка не найдена: ' + file);
 let iq = -1, it = -1, iN = -1, iEnd = -1;
-for (let i = i0; i < Math.min(lines.length, i0 + 400); i++) {
-  if (i > i0 && /^\s*"path": "/.test(lines[i])) break;
-  if (iq < 0 && /^\s*"qed": \d+,/.test(lines[i])) iq = i;
-  if (/^    "tags": \[/.test(lines[i])) it = i;
-  if (/^    "notes": "/.test(lines[i])) iN = i;
-  if (/^  \},?\s*$/.test(body(lines[i]))) { iEnd = i; break; }
+for (let i = i0; i < Math.min(lines.length, i0 + 6000); i++) {
+  if (i > i0 && /^\s*"path":\s+"/.test(lines[i])) break;
+  if (iq < 0 && /^\s*"qed":\s+\d+,/.test(lines[i])) iq = i;
+  if (/^    "tags":\s+\[/.test(lines[i])) it = i;
+  if (/^    "notes":\s+"/.test(lines[i])) iN = i;
+  if (/^(  )?\},?\s*$/.test(body(lines[i]))) { iEnd = i; break; }
 }
 if (iq < 0 || iEnd < 0) throw new Error('строка qed или конец карточки не найдены: ' + iq + ' ' + iEnd);
-const was = lines[iq].match(/"qed": (\d+),/)[1];
-lines[iq] = lines[iq].replace(/"qed": \d+,/, '"qed": ' + (+qedArg) + ',');
+const was = lines[iq].match(/"qed":\s+(\d+),/)[1];
+lines[iq] = lines[iq].replace(/("qed":\s+)\d+,/, (m0, a) => a + (+qedArg) + ',');
 if (iN >= 0) {
-  const m = body(lines[iN]).match(/^(\s*"notes": )(".*")(,?)\s*$/); if (!m) throw new Error('строка notes не разобрана');
+  const m = body(lines[iN]).match(/^(\s*"notes":\s+)(".*")(,?)\s*$/); if (!m) throw new Error('строка notes не разобрана');
   lines[iN] = m[1] + JSON.stringify(JSON.parse(m[2]) + ' ' + note) + m[3] + end(lines[iN]);
 } else {
   const last = iEnd - 1; const e = end(lines[last]);

@@ -148417,7 +148417,7 @@
   "claim": "и отщеплению головной буквы `T_strip`, без минимально-плохих последовательностей Нэша-Уильямса); вместе с нею доказаны теорема Хейнса об отсутствии бесконечных антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона**, в том числе в мономиальной форме (`dickson_general_d`,",
   "theorem": "haines_no_infinite_antichain",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 827,
+  "file_line": 828,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem haines_no_infinite_antichain : forall {A : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A), (forall a : A, In a alphabet) -> forall s : nat -> list A, ~ is_subword_antichain s.",
@@ -148431,7 +148431,7 @@
    55,
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -148440,7 +148440,7 @@
   "claim": "произвольного размера $k\\ge 0$** образуют хорошо-квазиупорядочение (wqo) относительно разреженного вложения подслов (`higman_general_alphabet`, `higman_fin_k`, `higman_bool_eq` — **0 аксиом**, через трёхслойную конструктивную индукцию по пропущенным буквам, мульти-слотовой доступности `MultiBar` и отщеплению головной буквы `T_strip`, без",
   "theorem": "higman_bool_eq",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 673,
+  "file_line": 674,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem higman_bool_eq : is_wqo (list_le (@eq bool)).",
@@ -148453,7 +148453,7 @@
    29,
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -148462,7 +148462,7 @@
   "claim": "и **гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и $d$-счётчиковых сетей (`higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors` — 0 аксиом, без леммы Рамсея).[^1]",
   "theorem": "higman_dickson_hybrid_wqo",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 1064,
+  "file_line": 1065,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem higman_dickson_hybrid_wqo : forall {A : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A) (d : nat), (forall a : A, In a alphabet) -> is_wqo (prod_le (list_le (@eq A)) (ntuple_le d)).",
@@ -148476,7 +148476,7 @@
    55,
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -148485,7 +148485,7 @@
   "claim": "**гибридная теорема Хигмана–Диксона** на пространстве конфигураций $\\Sigma^*\\times\\mathbb{N}^d$ ненадёжных каналов и $d$-счётчиковых сетей (`higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors` — 0 аксиом, без леммы Рамсея).[^1]",
   "theorem": "higman_dickson_words_and_vectors",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 1077,
+  "file_line": 1078,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem higman_dickson_words_and_vectors : forall {A : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A) (d : nat), (forall a : A, In a alphabet) -> forall (w : nat -> list A) (v : nat -> list nat), (forall n : nat, length (v n) = d) -> exists i j : nat, (i < j)%nat /\\ subseq (w i) (w j) /\\ vec_coord_le (v i) (v j).",
@@ -148498,7 +148498,7 @@
    29,
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -148507,7 +148507,7 @@
   "claim": "конечным алфавитом произвольного размера $k\\ge 0$** образуют хорошо-квазиупорядочение (wqo) относительно разреженного вложения подслов (`higman_general_alphabet`, `higman_fin_k`, `higman_bool_eq` — **0 аксиом**, через трёхслойную конструктивную индукцию по пропущенным буквам, мульти-слотовой доступности `MultiBar` и отщеплению головной буквы",
   "theorem": "higman_fin_k",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 738,
+  "file_line": 739,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem higman_fin_k : forall k : nat, is_wqo (list_le (@eq (Fin k))).",
@@ -148521,7 +148521,7 @@
    55,
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -148530,7 +148530,7 @@
   "claim": "Хигмана*: списки над **любым конечным алфавитом произвольного размера $k\\ge 0$** образуют хорошо-квазиупорядочение (wqo) относительно разреженного вложения подслов (`higman_general_alphabet`, `higman_fin_k`, `higman_bool_eq` — **0 аксиом**, через трёхслойную конструктивную индукцию по пропущенным буквам, мульти-слотовой доступности `MultiBar` и",
   "theorem": "higman_general_alphabet",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 633,
+  "file_line": 634,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem higman_general_alphabet : forall {A : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A), (forall a : A, In a alphabet) -> is_wqo (list_le (@eq A)).",
@@ -148544,7 +148544,7 @@
    55,
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -148553,7 +148553,7 @@
   "claim": "последовательностей Нэша-Уильямса); вместе с нею доказаны теорема Хейнса об отсутствии бесконечных антицепей подслов (`haines_no_infinite_antichain`), двухканальный словесный wqo (`higman_two_channel_wqo`), **общая $d$-мерная лемма Диксона**, в том числе в мономиальной форме (`dickson_general_d`, `dickson_no_infinite_monomial_antichain`) и **гибридная теорема",
   "theorem": "higman_two_channel_wqo",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 980,
+  "file_line": 981,
   "file_num": 1932,
   "kind": "Corollary",
   "statement": "Corollary higman_two_channel_wqo : forall {A B : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (B_eq_dec : forall x y : B, {x = y} + {x <> y}) (alphaA : list A) (alphaB : list B), (forall a : A, In a alphaA) -> (forall b : B, In b alphaB) -> is_wqo (prod_le (list_le (@eq A)) (list_le (@eq B))).",
@@ -148566,7 +148566,7 @@
    29,
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -148575,7 +148575,7 @@
   "claim": "проводит без выбора и более «высокие» результаты. *Лемма Хигмана*: списки над **любым конечным алфавитом произвольного размера $k\\ge 0$** образуют хорошо-квазиупорядочение (wqo) относительно разреженного вложения подслов (`higman_general_alphabet`, `higman_fin",
   "theorem": "MultiBar",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 332,
+  "file_line": 333,
   "file_num": 1932,
   "kind": "Inductive",
   "statement": "Inductive MultiBar {X : Type} (P : list X -> Prop) : list (list X) -> Prop := | MB_now : forall slots, Exists P slots -> MultiBar P slots | MB_next : forall slots, (forall slots', step_one_slot slots slots' -> MultiBar P slots') -> MultiBar P slots.",
@@ -148590,7 +148590,7 @@
    172
   ],
   "auto": true,
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -148599,7 +148599,7 @@
   "claim": "проводит без выбора и более «высокие» результаты. *Лемма Хигмана*: списки над **любым конечным алфавитом произвольного размера $k\\ge 0$** образуют хорошо-квазиупорядочение (wqo) относительно разреженного вложения подслов (`higman_general_alphabet`, `higman_fin",
   "theorem": "T_strip",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 435,
+  "file_line": 436,
   "file_num": 1932,
   "kind": "Inductive",
   "statement": "Inductive T_strip {A : Type} (a : A) : list (list A) -> list (list A) -> Prop := | TS_init : forall (u : list A) (zs : list (list A)), T_strip a (u :: zs) ((a :: u) :: zs) | TS_same : forall (v : list A) (zs ws : list (list A)), T_strip a zs ws -> T_strip a (v :: zs) ((a :: v) :: ws) | TS_skip : forall (w : list A) (zs ws : list (list A)), T_strip a zs ws -> T_strip a zs (w :: ws).",
@@ -148614,7 +148614,7 @@
    172
   ],
   "auto": true,
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -149293,7 +149293,8 @@
   "checked": "2026-11-12",
   "note": "Сверено 06.12.2026 (106-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке по утверждению теоремы.",
   "lines": [
-   56
+   56,
+   178
   ],
   "file_sha": "d4a0392e5919ef9ab938a93d389fb3654e5aa2fa"
  },
@@ -149756,10 +149757,10 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 108,
-  "claim": "при разборе оказывается ZFC-*упаковкой*, а не стеной: для степени содержание достигается *без* завершённого объекта, для Крускала и Бореля без него построены нижние ступени.",
+  "claim": "при разборе оказывается ZFC-*упаковкой*, а не стеной: для степени и для теоремы Крускала содержание достигается *без* завершённого объекта (наименьшая плохая история деревьев держится правилом над конечными началами; цена — L3), для Бореля без него построены нижние ступени.",
   "theorem": "former_walls_are_artifacts",
   "file": "src/foundation/FormerWallsLedger.v",
-  "file_line": 106,
+  "file_line": 115,
   "file_num": 1881,
   "kind": "Theorem",
   "statement": "Theorem former_walls_are_artifacts : (forall w, w <> WCompletedInfinity -> zfc_posits_completed_object w = true /\\ tos_needs_completed_object w = false) /\\ (forall w, forbidden (status w) = true <-> w = WCompletedInfinity).",
@@ -149767,11 +149768,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «содержание достигается без завершённого объекта» для всех трёх. FormerWallsLedger.status: WPowersetObject — ReachedFreely; WMinimalBadSequence и WBorelTower — PartiallyReached. former_walls_are_artifacts — свойство таблицы; Closed under the global context.",
+  "note": "исправлено 06.12.2026 (аудит foundation, шаг 5, слово автора 111-а): было «для степени содержание достигается без завершённого объекта, для Крускала и Бореля без него построены нижние ступени». FormerWallsLedger.status: WPowersetObject и WMinimalBadSequence — ReachedFreely; WBorelTower — PartiallyReached. Полная теорема Крускала — settheory/KruskalTheorem.v, kruskal_full (Print Assumptions: Classical_Prop.classic); наименьшая плохая история там — правило над конечными началами (settheory/MinimalBadRule.v). former_walls_are_artifacts — свойство таблицы; Closed under the global context.",
   "lines": [
    178
   ],
-  "file_sha": "dc00f794e4ca8dd4f86cea61835c4b55311094f1"
+  "file_sha": "a2b80fa59a5c6e20687037319c316b68e275b402"
  },
  {
   "batch": "audit-part-10",
@@ -149841,10 +149842,10 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 112,
-  "claim": "Остаётся ровно один подлинный запрет — завершённая актуальная бесконечность *как объект*; полный wqo и борелевская детерминированность — не стены, а *не привлечённые* процессные конструкции.[^7]",
+  "claim": "Остаётся ровно один подлинный запрет — завершённая актуальная бесконечность *как объект*; полный wqo деревьев достигнут, борелевская детерминированность — не стена, а *не привлечённая* процессная конструкция.[^7]",
   "theorem": "only_completed_infinity_is_a_wall",
   "file": "src/foundation/FormerWallsLedger.v",
-  "file_line": 70,
+  "file_line": 78,
   "file_num": 1881,
   "kind": "Theorem",
   "statement": "Theorem only_completed_infinity_is_a_wall : forall w, forbidden (status w) = true <-> w = WCompletedInfinity.",
@@ -149852,17 +149853,17 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "FormerWallsLedger.v:70: forall w, forbidden (status w) = true <-> w = WCompletedInfinity — свойство таблицы status, записанной рукой; Closed. Сноска 7 называет свод классификацией. В таблице полный Крускал и Борель имеют статус PartiallyReached (см. запись строки 177).",
+  "note": "исправлено 06.12.2026 (111-а): было «полный wqo и борелевская детерминированность — не стены, а не привлечённые процессные конструкции». FormerWallsLedger.v, only_completed_infinity_is_a_wall: forall w, forbidden (status w) = true <-> w = WCompletedInfinity — свойство таблицы status, записанной рукой; Closed. Сноска 7 называет свод классификацией. В таблице полный Крускал — ReachedFreely (опора — kruskal_full, classic), Борель — PartiallyReached.",
   "lines": [
    178
   ],
-  "file_sha": "dc00f794e4ca8dd4f86cea61835c4b55311094f1"
+  "file_sha": "a2b80fa59a5c6e20687037319c316b68e275b402"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 116,
-  "claim": "(процессные формы полного Крускала и Мартина, линейность шкалы — открыто)",
+  "claim": "(процессная форма теоремы Мартина, линейность шкалы — открыто)",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -149873,7 +149874,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): из перечня открытого убран «мост выбора» — он доказан (surjects_injects_back, L4_witness). Теоремы о линейности порядка вложений в формализации нет."
+  "note": "исправлено 06.12.2026 (111-а): из перечня открытого убрана полная теорема Крускала — она доказана (settheory/KruskalTheorem.v, kruskal_full, classic). Прежняя правка 13.11 (Часть X, шаг 8): убран «мост выбора» (surjects_injects_back, L4_witness). Теоремы о борелевской детерминированности и о линейности порядка вложений в формализации нет."
  },
  {
   "batch": "audit-part-10",
@@ -150102,7 +150103,7 @@
   "claim": "алфавита произвольного размера $k\\ge 0$ — `settheory/HigmanGeneralAlphabet.v` (58 Qed, **0 аксиом**): алгебра `Bar`-квазипорядков (`bar_good_sum`, `bar_good_option`, `bar_good_finite_eq`), мульти-слотовая доступность `MultiBar` и отношение отщепления Кокана–Фридлендера `T_strip`, трёхслойная индукция `partial_active_bar` $\\Rightarrow$",
   "theorem": "bar_good_finite_eq",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 269,
+  "file_line": 270,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem bar_good_finite_eq : forall {A : Type} (eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A), (forall a : A, In a alphabet) -> Bar (Good (@eq A)) [].",
@@ -150114,7 +150115,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150123,7 +150124,7 @@
   "claim": "/ `upward_closure_redundant_step`, двухканальный словесный wqo `higman_two_channel_wqo` и безрамсеевский гибрид Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$ (`bar_good_higman_dickson`, `higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors`, `higman_two_channel_dickson_wqo`, свод `higman_horizon_resolved`).",
   "theorem": "bar_good_higman_dickson",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 1054,
+  "file_line": 1055,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem bar_good_higman_dickson : forall {A : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A) (d : nat), (forall a : A, In a alphabet) -> Bar (Good (prod_le (list_le (@eq A)) (ntuple_le d))) [].",
@@ -150135,7 +150136,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150144,7 +150145,7 @@
   "claim": "мульти-слотовая доступность `MultiBar` и отношение отщепления Кокана–Фридлендера `T_strip`, трёхслойная индукция `partial_active_bar` $\\Rightarrow$ `bar_good_higman_finite` / `higman_general_alphabet` / `higman_finite_refl_wqo`, канонические конечные алфавиты `higman_bool_eq` и `higman_fin_k` ($\\forall k:\\mathtt{nat}$), слова с",
   "theorem": "bar_good_higman_finite",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 619,
+  "file_line": 620,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem bar_good_higman_finite : forall {A : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A), (forall a : A, In a alphabet) -> Bar (Good (list_le (@eq A))) [].",
@@ -150156,7 +150157,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150165,7 +150166,7 @@
   "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для все",
   "theorem": "bar_good_option",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 206,
+  "file_line": 207,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem bar_good_option : forall {A : Type} (R : A -> A -> Prop), Bar (Good R) [] -> Bar (Good (option_le R)) [].",
@@ -150177,7 +150178,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150207,7 +150208,7 @@
   "claim": "лемма Хигмана для любого конечного алфавита произвольного размера $k\\ge 0$ — `settheory/HigmanGeneralAlphabet.v` (58 Qed, **0 аксиом**): алгебра `Bar`-квазипорядков (`bar_good_sum`, `bar_good_option`, `bar_good_finite_eq`), мульти-слотовая доступность `MultiBar` и отношение отщепления Кокана–Фридлендера `T_strip`, трёхслойная индукция",
   "theorem": "bar_good_sum",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 152,
+  "file_line": 153,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem bar_good_sum : forall {A B : Type} (RA : A -> A -> Prop) (RB : B -> B -> Prop), Bar (Good RA) [] -> Bar (Good RB) [] -> Bar (Good (sum_le RA RB)) [].",
@@ -150219,7 +150220,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150270,7 +150271,7 @@
   "claim": "/ `higman_finite_refl_wqo`, канонические конечные алфавиты `higman_bool_eq` и `higman_fin_k` ($\\forall k:\\mathtt{nat}$), слова с ограниченными буквами `higman_bounded_nat_words`, теорема Хейнса `haines_no_infinite_antichain` / `upward_closure_redundant_step`, двухканальный словесный wqo `higman_two_channel_wqo` и безрамсеевский гибрид",
   "theorem": "higman_bounded_nat_words",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 796,
+  "file_line": 797,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem higman_bounded_nat_words : forall (K : nat) (s : nat -> list nat), (forall (n x : nat), In x (s n) -> (x < K)%nat) -> exists i j : nat, (i < j)%nat /\\ list_le (@eq nat) (s i) (s j).",
@@ -150282,7 +150283,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150291,7 +150292,7 @@
   "claim": "и отношение отщепления Кокана–Фридлендера `T_strip`, трёхслойная индукция `partial_active_bar` $\\Rightarrow$ `bar_good_higman_finite` / `higman_general_alphabet` / `higman_finite_refl_wqo`, канонические конечные алфавиты `higman_bool_eq` и `higman_fin_k` ($\\forall k:\\mathtt{nat}$), слова с ограниченными буквами `higman_bounded_nat_words`, теорема",
   "theorem": "higman_finite_refl_wqo",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 658,
+  "file_line": 659,
   "file_num": 1932,
   "kind": "Corollary",
   "statement": "Corollary higman_finite_refl_wqo : forall {A : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A) (R : A -> A -> Prop), (forall a : A, In a alphabet) -> (forall a : A, R a a) -> is_wqo (list_le R).",
@@ -150303,7 +150304,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150312,7 +150313,7 @@
   "claim": "$\\Sigma^*\\times\\mathbb{N}^d$ (`bar_good_higman_dickson`, `higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors`, `higman_two_channel_dickson_wqo`, свод `higman_horizon_resolved`).",
   "theorem": "higman_horizon_resolved",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 1130,
+  "file_line": 1131,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem higman_horizon_resolved : CPM.price CPM.RHigmanGeneralAlphabet = CPM.PZero /\\ is_wqo (list_le (@eq bool)) /\\ (forall k : nat, is_wqo (list_le (@eq (Fin k)))) /\\ (forall (A : Type) (eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A), (forall a : A, In a alphabet) -> is_wqo (list_le (@eq A))) /\\ (forall (A : Type) (eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A), (forall a : A, In a alphabet) -> forall s : nat -> list A, ~ is_subword_antichain s) /\\ (forall (A : Type) (eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A) (d : nat), (forall a : A, In a alphabet) -> is_wqo (prod_le (list_le (@eq A)) (ntuple_le d))).",
@@ -150324,7 +150325,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150375,7 +150376,7 @@
   "claim": "и безрамсеевский гибрид Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$ (`bar_good_higman_dickson`, `higman_dickson_hybrid_wqo`, `higman_dickson_words_and_vectors`, `higman_two_channel_dickson_wqo`, свод `higman_horizon_resolved`).",
   "theorem": "higman_two_channel_dickson_wqo",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 1100,
+  "file_line": 1101,
   "file_num": 1932,
   "kind": "Corollary",
   "statement": "Corollary higman_two_channel_dickson_wqo : forall {A B : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (B_eq_dec : forall x y : B, {x = y} + {x <> y}) (alphaA : list A) (alphaB : list B) (d : nat), (forall a : A, In a alphaA) -> (forall b : B, In b alphaB) -> is_wqo (prod_le (prod_le (list_le (@eq A)) (list_le (@eq B))) (ntuple_le d)).",
@@ -150387,7 +150388,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150537,7 +150538,7 @@
    172
   ],
   "auto": true,
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150546,7 +150547,7 @@
   "claim": "[^1]: `HigmanLemma.v`: `is_wqo`, `wqo_nat_le`, `higman_unit` (списки над однобуквенным алфавитом), `dickson_pair` (лемма Диксона для пар, доказана конструктивно), `wqo_nat_pair`, итог — `higman_synthesis` (16 Qed, 0 аксиом). Полное $d$-мерное обобщение для все",
   "theorem": "partial_active_bar",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 573,
+  "file_line": 574,
   "file_num": 1932,
   "kind": "Lemma",
   "statement": "Lemma partial_active_bar : forall (m : nat) (missing active : list A), (length missing <= m)%nat -> (forall a : A, In a active \\/ In a missing) -> forall (slots : list (list (list A))) (ws : list (list A)), Forall (Bar GoodW) slots -> Forall2 (fun a zs => T_strip a zs ws) active slots -> Bar GoodW ws.",
@@ -150558,7 +150559,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -150567,7 +150568,7 @@
   "claim": "`higman_bool_eq` и `higman_fin_k` ($\\forall k:\\mathtt{nat}$), слова с ограниченными буквами `higman_bounded_nat_words`, теорема Хейнса `haines_no_infinite_antichain` / `upward_closure_redundant_step`, двухканальный словесный wqo `higman_two_channel_wqo` и безрамсеевский гибрид Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$ (`bar_good_higman_dickson`,",
   "theorem": "upward_closure_redundant_step",
   "file": "src/settheory/HigmanGeneralAlphabet.v",
-  "file_line": 844,
+  "file_line": 845,
   "file_num": 1932,
   "kind": "Theorem",
   "statement": "Theorem upward_closure_redundant_step : forall {A : Type} (A_eq_dec : forall x y : A, {x = y} + {x <> y}) (alphabet : list A), (forall a : A, In a alphabet) -> forall g : nat -> list A, exists j : nat, in_subword_upward_closure (rev_prefix g j) (g j).",
@@ -150579,7 +150580,7 @@
   "lines": [
    172
   ],
-  "file_sha": "737af232cb71cd7ece3357555e9f88873a9eeca8"
+  "file_sha": "9b4192078df347a944dd13dd2d413403de39750c"
  },
  {
   "batch": "audit-part-10",
@@ -151751,7 +151752,7 @@
   "claim": "Свод-вердикт — `foundation/FormerWallsLedger.v` (`former_walls_are_artifacts`, `only_completed_infinity_is_a_wall`)",
   "theorem": "former_walls_are_artifacts",
   "file": "src/foundation/FormerWallsLedger.v",
-  "file_line": 106,
+  "file_line": 115,
   "file_num": 1881,
   "kind": "Theorem",
   "statement": "Theorem former_walls_are_artifacts : (forall w, w <> WCompletedInfinity -> zfc_posits_completed_object w = true /\\ tos_needs_completed_object w = false) /\\ (forall w, forbidden (status w) = true <-> w = WCompletedInfinity).",
@@ -151763,7 +151764,48 @@
   "lines": [
    178
   ],
-  "file_sha": "dc00f794e4ca8dd4f86cea61835c4b55311094f1"
+  "file_sha": "a2b80fa59a5c6e20687037319c316b68e275b402"
+ },
+ {
+  "batch": "audit-part-10",
+  "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
+  "line": 178,
+  "claim": "степень и Крускал — полностью (`ReachedFreely`; полная теорема Крускала — `kruskal_full` в `settheory/KruskalTheorem.v`, цена L3), Борель — частично (`PartiallyReached`)",
+  "theorem": "high_walls_dissolve",
+  "file": "src/foundation/FormerWallsLedger.v",
+  "file_line": 85,
+  "file_num": 1881,
+  "kind": "Theorem",
+  "statement": "Theorem high_walls_dissolve : status WPowersetObject = ReachedFreely /\\ status WMinimalBadSequence = ReachedFreely /\\ status WBorelTower = PartiallyReached.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "Сверено 06.12.2026 (111-а). foundation/FormerWallsLedger.v: Theorem high_walls_dissolve : status WPowersetObject = ReachedFreely /\\ status WMinimalBadSequence = ReachedFreely /\\ status WBorelTower = PartiallyReached. Свойство таблицы, записанной рукой; Closed under the global context. Фраза страницы написана при этой сверке.",
+  "lines": [],
+  "file_sha": "a2b80fa59a5c6e20687037319c316b68e275b402"
+ },
+ {
+  "batch": "audit-part-10",
+  "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
+  "line": 178,
+  "claim": "полная теорема Крускала — `kruskal_full` в `settheory/KruskalTheorem.v`, цена L3",
+  "theorem": "kruskal_full",
+  "file": "src/settheory/KruskalTheorem.v",
+  "file_line": 146,
+  "file_num": null,
+  "kind": "Theorem",
+  "statement": "Theorem kruskal_full : kruskal_full_statement.",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
+  "page_price": "classic (L3)",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "Сверено 06.12.2026 (111-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic.",
+  "lines": [
+   56,
+   178
+  ],
+  "file_sha": "d4a0392e5919ef9ab938a93d389fb3654e5aa2fa"
  },
  {
   "batch": "audit-part-10",
@@ -151827,7 +151869,7 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
   "line": 178,
-  "claim": "ровно завершённая бесконечность запрещена, три «стены» откатываются: степень — полностью (`ReachedFreely`), Крускал и Борель — частично (`PartiallyReached`)",
+  "claim": "ровно завершённая бесконечность запрещена, три «стены» откатываются: степень и Крускал — полностью (`ReachedFreely`; полная теорема Крускала — `kruskal_full` в `settheory/KruskalTheorem.v`, цена L3), Борель — частично (`PartiallyReached`)",
   "theorem": null,
   "file": "src/foundation/FormerWallsLedger.v",
   "file_line": null,
@@ -151838,8 +151880,30 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «(ReachedFreely / NotYetBuilt)» — статус NotYetBuilt в таблице никому не присвоен; у двух стен стоит PartiallyReached.",
-  "file_sha": "dc00f794e4ca8dd4f86cea61835c4b55311094f1"
+  "note": "исправлено 06.12.2026 (111-а): было «степень — полностью (ReachedFreely), Крускал и Борель — частично (PartiallyReached)». FormerWallsLedger.status: WPowersetObject => ReachedFreely, WMinimalBadSequence => ReachedFreely, WBorelTower => PartiallyReached, WCompletedInfinity => ForbiddenObject.",
+  "file_sha": "a2b80fa59a5c6e20687037319c316b68e275b402"
+ },
+ {
+  "batch": "audit-part-10",
+  "chapter": "10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md",
+  "line": 178,
+  "claim": "[^7]: Откат закреплён машинно (0 аксиом каждый): `foundation/PowersetRoleType.v` (`powerset_card`: $|\\mathcal{P}(l)| = 2^{|l|}$; `cantor_bool_seq`: нет сюръекции $\\mathbb{N}\\to(\\mathbb{N}\\to\\mathtt{bool})$), `foundation/FiniteGameDeterminacy.v` (`finite_game_s",
+  "theorem": null,
+  "file": "src/settheory/KruskalTheorem.v",
+  "file_line": null,
+  "file_num": null,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   178
+  ],
+  "auto": true,
+  "file_sha": "d4a0392e5919ef9ab938a93d389fb3654e5aa2fa"
  },
  {
   "batch": "audit-part-10",

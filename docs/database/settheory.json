@@ -1058,7 +1058,7 @@
       "dickson-lemma",
       "0-axioms"
     ],
-    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis."
+    "notes": "Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis. Поправка 06.12.2026 (аудит foundation, шаг 5, слово автора 110-а): в шапке раздел NOT claimed приведён к карте цен — полная теорема Крускала не заявлена БЕЗ АКСИОМ; на одной classic она доказана в settheory/KruskalTheorem.v (kruskal_full), строка RFullKruskal — PL3. Только комментарий; 58 Qed."
   },
   {
     "num": 2145,

@@ -11,27 +11,35 @@
         ProcessHierarchyCore (восходящая башня роль-типов), HierarchyDepthLadder (глубина = рунг
         всеведения), DeterminacyAscent (детерминированность: конечный рунг 0-ax + открытый = LPO),
         WqoProcessDecidable (nat-wqo + ℕ-измеримое замыкание + минимально-плохой выбор как процесс),
-        ProcessHierarchySynthesis (свод).
+        ProcessHierarchySynthesis (свод);
+     -- settheory/KruskalTheorem.v         : kruskal_full (полная теорема Крускала; цена — classic).
 
    ★ ВЕРДИКТ.  Из трёх классических «стен» ни одна не есть подлинный P4-запрет: completed-P(N)
-     откатывается к достигнутой роли/операции (ReachedFreely); полный Крускал и борелевская
-     детерминированность — ЧАСТИЧНО ОТКАЧЕНЫ (PartiallyReached): их НИЖНИЕ рунги построены КАК
-     ПРОЦЕССЫ (направление «Процессная иерархия»: nat-wqo + ℕ-измеримое замыкание + метод-как-процесс;
-     конечная детерминированность 0-ax + открытый рунг = LPO), а ПОЛНЫЕ формы — consistency-strength
+     откатывается к достигнутой роли/операции (ReachedFreely); полный Крускал откатан к правилу над
+     конечными началами (ReachedFreely, цена classic): наименьшая плохая история держится правилом,
+     на месте выбора — один закреплённый порядок на деревьях (L5); борелевская детерминированность —
+     ЧАСТИЧНО ОТКАЧЕНА (PartiallyReached): её НИЖНИЕ рунги построены КАК ПРОЦЕССЫ (конечная
+     детерминированность 0-ax + открытый рунг = LPO), а ПОЛНАЯ форма — consistency-strength
      ГОРИЗОНТ-ПОДЪЁМ, локализованный рунгом, без противоречия.  Единственный подлинный запрещённый
      объект — сама завершённая актуальная бесконечность (WCompletedInfinity), и это ОНТОЛОГИЧЕСКИЙ
      выбор P4, а не недостижимость.
 
-   HONEST SCOPE.  Машинно-закрыто, 0 аксиом.  Мы НЕ доказываем ПОЛНЫХ Крускала/Бореля — их ПОЛНЫЕ формы
-   остаются ГОРИЗОНТОМ-ПОДЪЁМОМ (consistency-strength); ЧАСТИЧНЫЙ откат (нижние рунги как процессы)
-   построен в направлении «Процессная иерархия» (ступени 1–5, цитаты выше).  Genuine — консолидация
-   отката + наблюдение «ровно завершённая бесконечность = запрет»; конкретные свидетели — в файлах выше;
-   вердикты опираются на уже доказанные 0-ax/classic результаты (диагональ, ординалы-процессы,
-   wqo_nat_le + dc_chain, обратная индукция + LPO-рунг — цитаты).
+   ПОПРАВКА (06.12.2026), по слову автора, после settheory/KruskalTheorem.v: статус стены
+     WMinimalBadSequence — PartiallyReached -> ReachedFreely.  Свидетель — kruskal_full на одной classic;
+     форма полной теоремы без аксиом в корпусе не построена.
+
+   HONEST SCOPE.  Машинно-закрыто, 0 аксиом.  Полная теорема Крускала доказана в
+   settheory/KruskalTheorem.v (kruskal_full, цена classic) и здесь только цитируется; полная
+   борелевская детерминированность НЕ доказана — её ПОЛНАЯ форма остаётся ГОРИЗОНТОМ-ПОДЪЁМОМ
+   (consistency-strength); её ЧАСТИЧНЫЙ откат (нижние рунги как процессы) построен в направлении
+   «Процессная иерархия» (ступени 1–5, цитаты выше).  Genuine — консолидация отката + наблюдение
+   «ровно завершённая бесконечность = запрет»; конкретные свидетели — в файлах выше; вердикты опираются
+   на уже доказанные 0-ax/classic результаты (диагональ, ординалы-процессы, wqo_nat_le + dc_chain,
+   kruskal_full, обратная индукция + LPO-рунг — цитаты).
 
    Elements: перечисления Wall/Status/Rollback.
    Roles:    «стена» = роль-требование; вердикт = роль (достигнуто/частично/не-привлечено/запрещено).
-   Rules:    status; ровно WCompletedInfinity = ForbiddenObject; три стены откатываются (одна свободно, две частично).
+   Rules:    status; ровно WCompletedInfinity = ForbiddenObject; три стены откатываются (две свободно, одна частично).
 
    STATUS: 4 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
@@ -58,7 +66,7 @@ Inductive Status :=
 Definition status (w : Wall) : Status :=
   match w with
   | WPowersetObject     => ReachedFreely   (* PowersetRoleType: powerset_card + cantor_bool_seq *)
-  | WMinimalBadSequence => PartiallyReached  (* WqoProcessDecidable: nat-wqo + ℕ-измеримое замыкание + метод-как-процесс (0-ax); общий Крускал — горизонт *)
+  | WMinimalBadSequence => ReachedFreely   (* KruskalTheorem: kruskal_full (classic); наименьшая плохая история держится правилом над конечными началами, на месте выбора — закреплённый порядок L5; нижние рунги без аксиом — WqoProcessDecidable *)
   | WBorelTower         => PartiallyReached  (* DeterminacyAscent: конечный рунг (0-ax) + открытый = LPO; полный Борель — consistency-strength горизонт *)
   | WCompletedInfinity  => ForbiddenObject
   end.
@@ -71,11 +79,12 @@ Theorem only_completed_infinity_is_a_wall :
   forall w, forbidden (status w) = true <-> w = WCompletedInfinity.
 Proof. destruct w; split; intro H; first [reflexivity | discriminate]. Qed.
 
-(** Три классические «стены» НЕ суть запрещённые объекты: одна достигнута свободно, две — ЧАСТИЧНО
-    (нижние рунги построены как процессы; полные формы — горизонт-подъём, не противоречие). *)
+(** Три классические «стены» НЕ суть запрещённые объекты: две достигнуты свободно (степень; полный
+    Крускал — kruskal_full, цена classic), одна — ЧАСТИЧНО (борелевская башня: нижние рунги построены
+    как процессы; полная форма — горизонт-подъём, не противоречие). *)
 Theorem high_walls_dissolve :
   status WPowersetObject = ReachedFreely /\
-  status WMinimalBadSequence = PartiallyReached /\
+  status WMinimalBadSequence = ReachedFreely /\
   status WBorelTower = PartiallyReached.
 Proof. repeat split. Qed.
 
