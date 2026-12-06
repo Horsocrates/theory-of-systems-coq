@@ -1,10 +1,10 @@
-(** * LevelAdjunction.v — The Level Adjunction: forget -| embed
+(** * LevelAdjunction.v — The Level Adjunction: embed -| forget
 
     Proves the adjunction between the embedding and forgetful functors
-    restricted to forgettable systems: forget -| embed (left adjoint -| right adjoint).
+    restricted to forgettable systems: embed -| forget (left adjoint -| right adjoint).
 
     Elements: Systems at levels L and LS L, morphisms between them
-    Roles:    embed -> Right Adjoint, forget -> Left Adjoint (restricted)
+    Roles:    embed -> Left Adjoint, forget -> Right Adjoint (restricted)
     Rules:    hom-set bijection, unit/counit, triangle identities
     Status:   adjunction properties verified pointwise (partial adjunction)
 
@@ -13,8 +13,8 @@
     proper Functor instance for it. Instead, we prove all adjunction
     properties as standalone lemmas with explicit forgettability hypotheses.
 
-    The adjunction is "tight": the unit eta is an iso, making embed
-    fully faithful (which we already know from LevelFunctors.v).
+    The adjunction is "tight": the unit eta is an iso. Faithfulness of embed:
+    LevelFunctors.v; fullness: category/LevelEmbeddingEquivalence.v (embed_full).
 
     STATUS: 25 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

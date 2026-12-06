@@ -30,8 +30,8 @@ Open Scope Q_scope.
 
 (** Pillar 1: Derived functors give perturbative corrections *)
 Theorem pillar_derived :
-  derived_functor_level 0 1 == 1 /\
-  derived_functor_level 3 1 == 1 # 8.
+  correction_level 0 1 == 1 /\
+  correction_level 3 1 == 1 # 8.
 Proof.
   split.
   - exact derived_1_at_0.
@@ -64,7 +64,7 @@ Qed.
 
 (** Loop 0 = Derived 0 = identity *)
 Theorem loop_derived_agree_level0 :
-  loop_correction 0 1 == derived_functor_level 0 1.
+  loop_correction 0 1 == correction_level 0 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Chern = Euler for S^2 *)
@@ -98,7 +98,7 @@ Qed.
 
 Theorem deep_categorical_structure :
   (* Derived functors decrease *)
-  derived_functor_level 3 1 == 1 # 8 /\
+  correction_level 3 1 == 1 # 8 /\
   (* Loop series bounded *)
   loop_partial_sum 3 (1 # 10) < 1106 # 1000 /\
   (* Index = Euler *)
@@ -120,7 +120,7 @@ Qed.
 
 Theorem phase_f3_complete :
   (* 8 files, unified framework *)
-  derived_functor_level 0 1 == 1 /\
+  correction_level 0 1 == 1 /\
   loop_correction 0 (1 # 10) == 1 /\
   euler_char 3 3 1 = 1%Z /\
   total_chern torus_cherns == 0.

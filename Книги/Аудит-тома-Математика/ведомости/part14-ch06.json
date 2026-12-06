@@ -16,10 +16,10 @@
    "line": 29,
    "theorem": "pairing_unique",
    "file": "src/process/ProcessChainLimit.v",
-   "claim": "**Произведение — процесс пар.**  $A\\times B$ есть поточечное спаривание\n`process_product`: $n\\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты\n(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно\n(`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;\nвместе с существованием это универсальное свойство произведения — `product_universal_property`),\nи если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]",
+   "claim": "**Произведение — процесс пар.**  $A\\times B$ есть поточечное спаривание\n`process_product`: $n\\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты\n(`product_fst`/`_snd`; одной леммой — `product_projections`), спаривание единственно\n(`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;\nвместе с существованием это универсальное свойство произведения — `product_universal_property`),\nи если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product). Доказано: pairing_unique, pairing_unique_leibniz, two_pairings_agree, product_universal_property. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]"
+   "note": "Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product). Доказано: pairing_unique, pairing_unique_leibniz, two_pairings_agree, product_universal_property. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.] [06.12.2026, шаг 6, слово автора 91-б: лемма product_universal переименована в product_projections — на странице и в файле.]"
   },
   {
    "line": 31,
@@ -34,19 +34,19 @@
    "line": 31,
    "theorem": "product_fst",
    "file": "src/process/ProcessLimitColimit.v",
-   "claim": "(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно",
+   "claim": "(`product_fst`/`_snd`; одной леммой — `product_projections`), спаривание единственно",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:48): Lemma product_fst : forall R1 R2 n, process_fst (process_product R1 R2) n = R1 n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 31,
-   "theorem": "product_universal",
+   "theorem": "product_projections",
    "file": "src/process/ProcessLimitColimit.v",
-   "claim": "(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно",
+   "claim": "(`product_fst`/`_snd`; одной леммой — `product_projections`), спаривание единственно",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:76): Lemma product_universal : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:77): Lemma product_projections : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 33,
@@ -73,7 +73,7 @@
    "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:112): Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:113): Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 38,
@@ -82,7 +82,7 @@
    "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:125): Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:126): Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 44,
@@ -100,25 +100,25 @@
    "claim": "($R_1(k)$ в позицию $2k$, $R_2(k)$ в $2k+1$ — `coproduct_inj1`/`_inj2`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение о местах: R1(k) стоит на позиции 2k. Универсального свойства копроизведения процессов страница не заявляет, и в файле его нет. Формулировка сверена с файлом (process/ProcessLimitColimit.v:229): Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение о местах: R1(k) стоит на позиции 2k. Универсального свойства копроизведения процессов страница не заявляет, и в файле его нет. Формулировка сверена с файлом (process/ProcessLimitColimit.v:230): Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 48,
    "theorem": "diagonal_is_the_limit",
    "file": "src/process/ProcessChainLimit.v",
-   "claim": "Высшая точка процессного прочтения — *направленный копредел*. Цепь процессов $a_0,a_1,a_2,…$\nне нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс\n\n$$\n\\texttt{directed\\_colimit}\\ \\mathrm{chain}\\ =\\ \\lambda n. \\mathrm{chain} n n\n$$\n\n(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ\nделает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних\nстадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней\nстремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные\nдиагонали (`diagonal_is_the_limit`); предел любой цепи единствен с точностью до эквивалентности\nпроцессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):\nеё согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел\nсвоих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во\nплоти: «копредел цепи $a_0,a_1,…$ есть сам процесс $a$» — никакого завершённого предельного объекта\nне требуется и не вводится.\n\nПравило здесь несущее: игольчатая цепь (член $k$ равен 1 на стадии $k$ и 0 на остальных) стремится\nк нулевому процессу, а её диагональ постоянно равна 1 — предел у цепи есть, и это другой процесс\n(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь\nстремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел\nцепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.\nУниверсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]",
+   "claim": "Высшая точка процессного прочтения — *направленный копредел*. Цепь процессов $a_0,a_1,a_2,…$\nне нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс\n\n$$\n\\texttt{chain\\_diagonal}\\ \\mathrm{chain}\\ =\\ \\lambda n. \\mathrm{chain} n n\n$$\n\n(определение `chain_diagonal`; `chain_diagonal_unfold` — его развёртка). Пределом цепи диагональ\nделает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних\nстадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней\nстремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные\nдиагонали (`diagonal_is_the_limit`); предел любой цепи единствен с точностью до эквивалентности\nпроцессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):\nеё согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел\nсвоих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во\nплоти: «копредел цепи $a_0,a_1,…$ есть сам процесс $a$» — никакого завершённого предельного объекта\nне требуется и не вводится.\n\nПравило здесь несущее: игольчатая цепь (член $k$ равен 1 на стадии $k$ и 0 на остальных) стремится\nк нулевому процессу, а её диагональ постоянно равна 1 — предел у цепи есть, и это другой процесс\n(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь\nстремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел\nцепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.\nУниверсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80. Доказано: для согласованной цепи (coherent_chain — двойное условие Коши) диагональ — процесс Коши и предел цепи, пределы цепи — ровно процессы, эквивалентные диагонали (diagonal_is_the_limit); предел любой цепи единствен с точностью до эквивалентности (chain_limit_unique); процесс есть предел цепи своих стадий ровно тогда, когда он Коши (stages_tend_to_process_iff_cauchy); без согласованности диагональ пределом быть не обязана (diagonal_not_limit_without_coherence). Стрелок между членами цепи в формализации по-прежнему нет: доказан предел по близости процессов, категорное универсальное свойство копредела — горизонт. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]"
+   "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80. Доказано: для согласованной цепи (coherent_chain — двойное условие Коши) диагональ — процесс Коши и предел цепи, пределы цепи — ровно процессы, эквивалентные диагонали (diagonal_is_the_limit); предел любой цепи единствен с точностью до эквивалентности (chain_limit_unique); процесс есть предел цепи своих стадий ровно тогда, когда он Коши (stages_tend_to_process_iff_cauchy); без согласованности диагональ пределом быть не обязана (diagonal_not_limit_without_coherence). Стрелок между членами цепи в формализации по-прежнему нет: доказан предел по близости процессов, категорное универсальное свойство копредела — горизонт. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.] [06.12.2026, шаг 6, слово автора 91-б: определение directed_colimit переименовано в chain_diagonal, colimit_diagonal — в chain_diagonal_unfold, colimit_const — в chain_diagonal_const; комментарии файла (90-а) называют диагональ диагональю цепи.]"
   },
   {
    "line": 55,
-   "theorem": "colimit_diagonal",
+   "theorem": "chain_diagonal_unfold",
    "file": "src/process/ProcessLimitColimit.v",
-   "claim": "(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ",
+   "claim": "(определение `chain_diagonal`; `chain_diagonal_unfold` — его развёртка). Пределом цепи диагональ",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:267): Lemma colimit_diagonal : forall chain n, directed_colimit chain n = chain n n. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:269): Lemma chain_diagonal_unfold : forall chain n, chain_diagonal chain n = chain n n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 57,
@@ -127,7 +127,7 @@
    "claim": "стадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:196): Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:196): Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (chain_diagonal chain). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 58,
@@ -136,7 +136,7 @@
    "claim": "стремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:218): Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (directed_colimit chain). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:218): Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (chain_diagonal chain). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 60,
@@ -172,7 +172,7 @@
    "claim": "(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:395): Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ directed_colimit chain) /\\ ~ chain_tends_to chain (directed_colimit chain). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:395): Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ chain_diagonal chain) /\\ ~ chain_tends_to chain (chain_diagonal chain). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 69,
@@ -181,7 +181,7 @@
    "claim": "стремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:453): Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (directed_colimit step_chain) /\\ is_Cauchy (directed_colimit step_chain) /\\ ~ coherent_chain step_chain. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:453): Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (chain_diagonal step_chain) /\\ is_Cauchy (chain_diagonal step_chain) /\\ ~ coherent_chain step_chain. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 80,
@@ -198,7 +198,7 @@
    "claim": "и процессных пределов, в том числе уравнитель-Коши (`equalizer_cauchy`). Закон исключённого",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:139): Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:140): Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 86,
@@ -495,7 +495,7 @@
    "claim": "цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`,",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:206): Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - directed_colimit chain n) < eps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:206): Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - chain_diagonal chain n) < eps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 201,
@@ -531,7 +531,7 @@
    "claim": "граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:376): Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ directed_colimit spike_chain). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:376): Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ chain_diagonal spike_chain). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 201,
@@ -540,7 +540,7 @@
    "claim": "свод — `process_chain_limit_synthesis`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:469): Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ directed_colimit chain)) /\\ (forall R : RealProcess По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:469): Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (chain_diagonal chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ chain_diagonal chain)) /\\ (forall R : RealProcess, ch По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

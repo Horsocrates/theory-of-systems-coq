@@ -1,9 +1,9 @@
 (** * ProcessAdjunction.v — P2 (Complementarity) as Adjunction
     Elements: adjunction components, monad, comonad, complementary views
-    Roles:    Embed as right adjoint, Forget as left adjoint
+    Roles:    Embed as left adjoint, Forget as right adjoint
     Rules:    hom-set bijection, triangle identities, monad laws
     Status:   complete
-    STATUS: 35 Qed, 0 Admitted, 0 axioms
+    STATUS: 28 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -17,8 +17,8 @@
 (*  EXISTING: Embed ⊣ Forget (LevelAdjunction.v, 25 Qed)                  *)
 (*  NEW: Connect adjunction to P2, show examples, build monad/comonad.     *)
 (*                                                                           *)
-(*  STATUS: 35 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic                                                          *)
+(*  STATUS: 28 Qed, 0 Admitted                                              *)
+(*  AXIOMS: none (Classical is imported; no statement uses it)               *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith.
@@ -163,8 +163,9 @@ Proof.
   exact forget_embed_roundtrip.
 Qed.
 
-(** But forget then embed ≠ identity in general *)
-(** The counit ε : embed(forget(T)) → T witnesses the difference *)
+(** Forget then embed returns a forgettable system itself
+    (category/LevelEmbeddingEquivalence.v, embed_forget_obj_eq);
+    the counit ε : embed(forget(T)) → T is identity on elements *)
 Theorem complementarity_asymmetry : forall L (T : System (LS L))
   (Hf : is_forgettable L T),
   (* The counit exists and is a morphism *)
@@ -177,9 +178,11 @@ Proof.
   intro e. reflexivity.
 Qed.
 
-(** The adjunction is NOT an equivalence of categories *)
-(** Because not all systems at LS L are forgettable *)
-Theorem complementarity_not_equivalence : forall L,
+(** There is a system at LS L that cannot be forgotten: forget is partial.
+    This is an obstruction at the level of object identity: above the bottom
+    level every system is isomorphic to an embedded one
+    (category/LevelEmbeddingEquivalence.v, P1_obstruction_is_identity_level). *)
+Theorem complementarity_forget_partial : forall L,
   exists T : System (LS L), ~ is_forgettable L T.
 Proof.
   exact P1_obstructs_total_forget.
@@ -366,7 +369,7 @@ Check P2_triangle_1. Check P2_triangle_2.
 Check P2_bijection_natural. Check P2_preserves_iso. Check P2_reflects_iso.
 Check P2_tight.
 Check elements_criterion_complementary. Check embed_forget_complementary.
-Check complementarity_asymmetry. Check complementarity_not_equivalence.
+Check complementarity_asymmetry. Check complementarity_forget_partial.
 Check odd_subseq. Check even_subseq.
 Check odd_subseq_cauchy. Check even_subseq_cauchy.
 Check sum_component. Check diff_component.

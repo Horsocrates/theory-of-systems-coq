@@ -159759,7 +159759,7 @@
   "lines": [
    46
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -160913,7 +160913,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы. Файл stdlib/D1_DerivedFunctor.v (20 Qed, всё замкнуто) определяет число derived_functor_level n c := c / 2^n и доказывает его значения и оценки сумм (1, 1/2, 1/4, 1/8; сумма меньше 2). Функтора, резольвенты и производного функтора R^n F в файле нет: это числовая модель убывания поправки под именем производного функтора. [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+  "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы. Файл stdlib/D1_DerivedFunctor.v (20 Qed, всё замкнуто) определяет число correction_level n c := c / 2^n и доказывает его значения и оценки сумм (1, 1/2, 1/4, 1/8; сумма меньше 2). Функтора, резольвенты и производного функтора R^n F в файле нет: это числовая модель убывания поправки. [06.12.2026, шаг 6, слово автора 91-б: число переименовано — было derived_functor_level, стало correction_level; шапка файла (90-а) называет файл числовой моделью.] [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
  },
  {
   "batch": "audit-part-14",
@@ -161297,7 +161297,7 @@
   "lines": [
    187
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -161449,22 +161449,44 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
   "line": 193,
+  "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `correction_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derive",
+  "theorem": "correction_level",
+  "file": "src/stdlib/D1_DerivedFunctor.v",
+  "file_line": 33,
+  "file_num": 1173,
+  "kind": "Definition",
+  "statement": "Definition correction_level (n : nat) (correction : Q) : Q := correction / inject_Z (Z.pos (pow2_pos n)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   193
+  ],
+  "auto": true,
+  "file_sha": "a05ef06118834f27334a50bee3852553e06e0c1a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 193,
   "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
   "theorem": "derived_1_at_0",
   "file": "src/stdlib/D1_DerivedFunctor.v",
   "file_line": 90,
   "file_num": 1173,
   "kind": "Lemma",
-  "statement": "Lemma derived_1_at_0 : derived_functor_level 0 1 == 1.",
+  "statement": "Lemma derived_1_at_0 : correction_level 0 1 == 1.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:90): Lemma derived_1_at_0 : derived_functor_level 0 1 == 1. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:90): Lemma derived_1_at_0 : correction_level 0 1 == 1. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    193
   ],
-  "file_sha": "81b3efeb2bc8de107e8227361c73490eafdf07c0"
+  "file_sha": "a05ef06118834f27334a50bee3852553e06e0c1a"
  },
  {
   "batch": "audit-part-14",
@@ -161476,16 +161498,16 @@
   "file_line": 93,
   "file_num": 1173,
   "kind": "Lemma",
-  "statement": "Lemma derived_1_at_1 : derived_functor_level 1 1 == 1 # 2.",
+  "statement": "Lemma derived_1_at_1 : correction_level 1 1 == 1 # 2.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:93): Lemma derived_1_at_1 : derived_functor_level 1 1 == 1 # 2. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:93): Lemma derived_1_at_1 : correction_level 1 1 == 1 # 2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    193
   ],
-  "file_sha": "81b3efeb2bc8de107e8227361c73490eafdf07c0"
+  "file_sha": "a05ef06118834f27334a50bee3852553e06e0c1a"
  },
  {
   "batch": "audit-part-14",
@@ -161497,16 +161519,16 @@
   "file_line": 96,
   "file_num": 1173,
   "kind": "Lemma",
-  "statement": "Lemma derived_1_at_2 : derived_functor_level 2 1 == 1 # 4.",
+  "statement": "Lemma derived_1_at_2 : correction_level 2 1 == 1 # 4.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:96): Lemma derived_1_at_2 : derived_functor_level 2 1 == 1 # 4. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:96): Lemma derived_1_at_2 : correction_level 2 1 == 1 # 4. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    193
   ],
-  "file_sha": "81b3efeb2bc8de107e8227361c73490eafdf07c0"
+  "file_sha": "a05ef06118834f27334a50bee3852553e06e0c1a"
  },
  {
   "batch": "audit-part-14",
@@ -161518,38 +161540,16 @@
   "file_line": 99,
   "file_num": 1173,
   "kind": "Lemma",
-  "statement": "Lemma derived_1_at_3 : derived_functor_level 3 1 == 1 # 8.",
+  "statement": "Lemma derived_1_at_3 : correction_level 3 1 == 1 # 8.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:99): Lemma derived_1_at_3 : derived_functor_level 3 1 == 1 # 8. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:99): Lemma derived_1_at_3 : correction_level 3 1 == 1 # 8. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    193
   ],
-  "file_sha": "81b3efeb2bc8de107e8227361c73490eafdf07c0"
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 193,
-  "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `derived_functor_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `d",
-  "theorem": "derived_functor_level",
-  "file": "src/stdlib/D1_DerivedFunctor.v",
-  "file_line": 33,
-  "file_num": 1173,
-  "kind": "Definition",
-  "statement": "Definition derived_functor_level (n : nat) (correction : Q) : Q := correction / inject_Z (Z.pos (pow2_pos n)).",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "упоминание имени (Definition); проверено существование",
-  "lines": [
-   193
-  ],
-  "auto": true,
-  "file_sha": "81b3efeb2bc8de107e8227361c73490eafdf07c0"
+  "file_sha": "a05ef06118834f27334a50bee3852553e06e0c1a"
  },
  {
   "batch": "audit-part-14",
@@ -161570,13 +161570,13 @@
   "lines": [
    193
   ],
-  "file_sha": "81b3efeb2bc8de107e8227361c73490eafdf07c0"
+  "file_sha": "a05ef06118834f27334a50bee3852553e06e0c1a"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
   "line": 193,
-  "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `derived_functor_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`). Функтора в файле нет: это числовая модель убывания поправки.",
+  "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `correction_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`). Функтора в файле нет: это числовая модель убывания поправки.",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -161593,7 +161593,7 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
   "line": 193,
-  "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `derived_functor_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `d",
+  "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `correction_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derive",
   "theorem": null,
   "file": "src/stdlib/D1_DerivedFunctor.v",
   "file_line": null,
@@ -161609,7 +161609,7 @@
    193
   ],
   "auto": true,
-  "file_sha": "81b3efeb2bc8de107e8227361c73490eafdf07c0"
+  "file_sha": "a05ef06118834f27334a50bee3852553e06e0c1a"
  },
  {
   "batch": "audit-part-14",
@@ -162182,7 +162182,7 @@
    135,
    148
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162568,7 +162568,7 @@
    70,
    147
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162590,7 +162590,7 @@
    71,
    147
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162599,7 +162599,7 @@
   "claim": "элементов (`iso_gives_element_bijection`) — но, как мы сейчас увидим, *не* лейбницево",
   "theorem": "iso_gives_element_bijection",
   "file": "src/ERR_Categorical.v",
-  "file_line": 343,
+  "file_line": 344,
   "file_num": 131,
   "kind": "Theorem",
   "statement": "Theorem iso_gives_element_bijection : forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> exists (h : ElemOf L S1 -> ElemOf L S2), is_iso TypeCat (ElemOf L S1) (ElemOf L S2) h.",
@@ -162607,12 +162607,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (ERR_Categorical.v:343): Theorem iso_gives_element_bijection : forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> exists (h : ElemOf L S1 -> ElemOf L S2), is_iso TypeCat (ElemOf L S1) (ElemOf L S2) h. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (ERR_Categorical.v:344): Theorem iso_gives_element_bijection : forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> exists (h : ElemOf L S1 -> ElemOf L S2), is_iso TypeCat (ElemOf L S1) (ElemOf L S2) h. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    76,
    147
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162634,7 +162634,7 @@
    84,
    148
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162643,7 +162643,7 @@
   "claim": "- **Изоморфизм *не* влечёт лейбницева равенства:** существуют системы, изоморфные в `SystemCat`, но не равные как объекты Rocq (`P3_strictly_stronger_than_iso`, `iso_not_implies_P3`).",
   "theorem": "iso_not_implies_P3",
   "file": "src/ERR_Categorical.v",
-  "file_line": 158,
+  "file_line": 159,
   "file_num": 131,
   "kind": "Theorem",
   "statement": "Theorem iso_not_implies_P3 : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2.",
@@ -162651,12 +162651,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Утверждение дословно совпадает с P3_strictly_stronger_than_iso; доказательство — ссылка на него. Страница называет оба имени одной строкой. Формулировка сверена с файлом (ERR_Categorical.v:158): Theorem iso_not_implies_P3 : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Утверждение дословно совпадает с P3_strictly_stronger_than_iso; доказательство — ссылка на него. Страница называет оба имени одной строкой. Формулировка сверена с файлом (ERR_Categorical.v:159): Theorem iso_not_implies_P3 : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    85,
    148
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162665,7 +162665,7 @@
   "claim": "Вместе это и есть `P3_separation_categorical`: *изоморфизм строго слабее лейбницева",
   "theorem": "P3_separation_categorical",
   "file": "src/ERR_Categorical.v",
-  "file_line": 166,
+  "file_line": 167,
   "file_num": 131,
   "kind": "Theorem",
   "statement": "Theorem P3_separation_categorical : ~ (forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> S1 = S2).",
@@ -162673,12 +162673,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (ERR_Categorical.v:166): Theorem P3_separation_categorical : ~ (forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> S1 = S2). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (ERR_Categorical.v:167): Theorem P3_separation_categorical : ~ (forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> S1 = S2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    87,
    148
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162700,7 +162700,7 @@
    89,
    148
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162709,7 +162709,7 @@
   "claim": "(`position_bound_not_iso_invariant`).",
   "theorem": "position_bound_not_iso_invariant",
   "file": "src/ERR_Categorical.v",
-  "file_line": 316,
+  "file_line": 317,
   "file_num": 131,
   "kind": "Theorem",
   "statement": "Theorem position_bound_not_iso_invariant : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ sys_pos_bound L3 S1 <> sys_pos_bound L3 S2.",
@@ -162717,12 +162717,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (ERR_Categorical.v:316): Theorem position_bound_not_iso_invariant : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ sys_pos_bound L3 S1 <> sys_pos_bound L3 S2. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (ERR_Categorical.v:317): Theorem position_bound_not_iso_invariant : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ sys_pos_bound L3 S1 <> sys_pos_bound L3 S2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    91,
    148
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -162763,7 +162763,7 @@
    147
   ],
   "auto": true,
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -163252,7 +163252,7 @@
   "lines": [
    147
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -163275,7 +163275,7 @@
    148
   ],
   "auto": true,
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -163284,7 +163284,7 @@
   "claim": "[^5]: `ERR_Categorical.v`: `P3_eq_implies_iso`, `iso_implies_predicate_equiv`, `P3_strictly_stronger_than_iso`, `iso_not_implies_P3`, `P3_separation_categorical`, `position_bound_not_iso_invariant`, `well_formed_iso_invariant`, `err_decomposition`.",
   "theorem": "err_decomposition",
   "file": "src/ERR_Categorical.v",
-  "file_line": 358,
+  "file_line": 359,
   "file_num": 131,
   "kind": "Theorem",
   "statement": "Theorem err_decomposition : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), (forall e : ElemOf L S1, exists e' : ElemOf L S2, sm_map L S1 S2 f e = e') /\\ (forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e -> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e)).",
@@ -163292,11 +163292,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Первая часть утверждения (у каждого элемента есть образ) верна по определению отображения; содержательна вторая — сохранение критерия. Страница приводит имя в перечне сноски, отдельного тезиса на нём не строит. Формулировка сверена с файлом (ERR_Categorical.v:358): Theorem err_decomposition : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), (forall e : ElemOf L S1, exists e' : ElemOf L S2, sm_map L S1 S2 f e = e') /\\ (forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e -> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e)). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Первая часть утверждения (у каждого элемента есть образ) верна по определению отображения; содержательна вторая — сохранение критерия. Страница приводит имя в перечне сноски, отдельного тезиса на нём не строит. Формулировка сверена с файлом (ERR_Categorical.v:359): Theorem err_decomposition : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), (forall e : ElemOf L S1, exists e' : ElemOf L S2, sm_map L S1 S2 f e = e') /\\ (forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e -> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    148
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -163305,7 +163305,7 @@
   "claim": "[^5]: `ERR_Categorical.v`: `P3_eq_implies_iso`, `iso_implies_predicate_equiv`, `P3_strictly_stronger_than_iso`, `iso_not_implies_P3`, `P3_separation_categorical`, `position_bound_not_iso_invariant`, `well_formed_iso_invariant`, `err_decomposition`.",
   "theorem": "well_formed_iso_invariant",
   "file": "src/ERR_Categorical.v",
-  "file_line": 288,
+  "file_line": 289,
   "file_num": 131,
   "kind": "Theorem",
   "statement": "Theorem well_formed_iso_invariant : forall (L : Level) (P : System L -> Prop) (Hpres : forall (S1 S2 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S1), is_iso_pair L f g -> P S1 -> P S2), forall (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> P S1 -> P S2.",
@@ -163313,11 +163313,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (ERR_Categorical.v:288): Theorem well_formed_iso_invariant : forall (L : Level) (P : System L -> Prop) (Hpres : forall (S1 S2 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S1), is_iso_pair L f g -> P S1 -> P S2), forall (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> P S1 -> P S2. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (ERR_Categorical.v:289): Theorem well_formed_iso_invariant : forall (L : Level) (P : System L -> Prop) (Hpres : forall (S1 S2 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S1), is_iso_pair L f g -> P S1 -> P S2), forall (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> P S1 -> P S2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    148
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -163363,12 +163363,11 @@
    29,
    230,
    242,
-   243,
    244,
    245
   ],
   "auto": true,
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -163390,11 +163389,10 @@
    29,
    230,
    243,
-   243,
    245
   ],
   "auto": true,
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -163585,7 +163583,7 @@
   "claim": "*дефиниционно* (`embed_obj_elem_eq`, `level_bridge`); морфизм вкладывается той",
   "theorem": "level_bridge",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 326,
+  "file_line": 329,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem level_bridge : forall L (S : System L), ElemOf (LS L) (embed_obj L S) = ElemOf L S.",
@@ -163593,12 +163591,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:326): Theorem level_bridge : forall L (S : System L), ElemOf (LS L) (embed_obj L S) = ElemOf L S. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:329): Theorem level_bridge : forall L (S : System L), ElemOf (LS L) (embed_obj L S) = ElemOf L S. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    55,
    202
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -163607,7 +163605,7 @@
   "claim": "же функцией на элементах (`embed_preserves_structure`).",
   "theorem": "embed_preserves_structure",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 333,
+  "file_line": 336,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem embed_preserves_structure : forall L S1 S2 (f : SystemMorphism L S1 S2) (e : ElemOf L S1), sm_map (LS L) _ _ (embed_mor L S1 S2 f) e = sm_map L S1 S2 f e.",
@@ -163615,11 +163613,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:333): Theorem embed_preserves_structure : forall L S1 S2 (f : SystemMorphism L S1 S2) (e : ElemOf L S1), sm_map (LS L) _ _ (embed_mor L S1 S2 f) e = sm_map L S1 S2 f e. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:336): Theorem embed_preserves_structure : forall L S1 S2 (f : SystemMorphism L S1 S2) (e : ElemOf L S1), sm_map (LS L) _ _ (embed_mor L S1 S2 f) e = sm_map L S1 S2 f e. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    56
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -163995,7 +163993,7 @@
    244
   ],
   "auto": true,
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164018,7 +164016,7 @@
    244
   ],
   "auto": true,
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164040,7 +164038,7 @@
    112,
    244
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164062,7 +164060,7 @@
    112,
    244
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164083,7 +164081,7 @@
   "lines": [
    113
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164104,7 +164102,7 @@
   "lines": [
    113
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164125,7 +164123,7 @@
   "lines": [
    118
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164167,7 +164165,7 @@
   "lines": [
    121
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164189,7 +164187,7 @@
    122,
    244
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164210,7 +164208,7 @@
   "lines": [
    122
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164255,7 +164253,7 @@
    123,
    244
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -164278,7 +164276,7 @@
    243
   ],
   "auto": true,
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -164299,7 +164297,7 @@
   "lines": [
    133
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -164320,7 +164318,7 @@
   "lines": [
    134
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -164341,7 +164339,7 @@
   "lines": [
    134
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -164350,7 +164348,7 @@
   "claim": "`P2_grand_summary`.",
   "theorem": "P2_grand_summary",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 341,
+  "file_line": 344,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem P2_grand_summary : (forall L, P2_categorical L) /\\ (forall L S, is_isomorphism L (adjunction_unit_component L S)) /\\ (forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf)) /\\ (forall L, exists T, ~ is_forgettable L T).",
@@ -164358,17 +164356,17 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:341): Theorem P2_grand_summary : (forall L, P2_categorical L) /\\ (forall L S, is_isomorphism L (adjunction_unit_component L S)) /\\ (forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf)) /\\ (forall L, exists T, ~ is_forgettable L T). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:344): Theorem P2_grand_summary : (forall L, P2_categorical L) /\\ (forall L S, is_isomorphism L (adjunction_unit_component L S)) /\\ (forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (adjunction_counit_component L T Hf)) /\\ (forall L, exists T, ~ is_forgettable L T). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    135
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/04 Функторы между уровнями и сопряжение.md",
   "line": 138,
-  "claim": "**Что видит тождество и что видит изоморфизм.**  Из обструкции P1 следует, что `forget`\nчастичен: среди систем уровня $LS L$ есть незабываемые (`complementarity_not_equivalence`), и\nни одна из них не равна вложенной системе (`embed_never_equals_unforgettable`,\n`embed_misses_witness_system`) — `embed` сохраняет свидетеля, а у незабываемой системы\nсвидетель лежит не ниже $L$. В этом и состоит *асимметрия* дополнительности\n(`complementarity_asymmetry`): вверх-и-вниз возвращает исходное ($\\texttt{forget}\\circ\\texttt{embed}=\\mathrm{id}$),\nвниз-и-вверх определён на забываемой части и возвращает там исходную систему\n(`embed_forget_obj_eq`). Образ `embed` с точностью до тождества — ровно забываемая часть\n(`embed_image_is_forgettable_part`).\n\nМорфизм систем задан на носителе и предикате; свидетель в него не входит. Поэтому изоморфизм\nобструкцию P1 не различает: выше дна иерархии каждая система верхнего уровня изоморфна вложенной\n(`embed_ess_surjective_above_bottom`); незабываемая система изоморфна вложенной и не равна ни\nодной (`P1_obstruction_is_identity_level`); сама забываемость меняется при изоморфизме\n(`forgettable_not_iso_invariant`). Спуск со сменой свидетеля определён на всех системах\n(`RewitnessFunctor`) и вместе с `embed` даёт эквивалентность категорий соседних уровней выше дна\n(`level_equiv_above_bottom`). На дне систем нет (`no_system_at_bottom`), и эквивалентности там\nнет (`no_equivalence_at_bottom`). Асимметрия, таким образом, стоит на уровне тождества свидетеля:\nэто P3 из 14.3 — изоморфизм строго слабее лейбницева равенства, — теперь между уровнями.[^9]",
+  "claim": "**Что видит тождество и что видит изоморфизм.**  Из обструкции P1 следует, что `forget`\nчастичен: среди систем уровня $LS L$ есть незабываемые (`complementarity_forget_partial`), и\nни одна из них не равна вложенной системе (`embed_never_equals_unforgettable`,\n`embed_misses_witness_system`) — `embed` сохраняет свидетеля, а у незабываемой системы\nсвидетель лежит не ниже $L$. В этом и состоит *асимметрия* дополнительности\n(`complementarity_asymmetry`): вверх-и-вниз возвращает исходное ($\\texttt{forget}\\circ\\texttt{embed}=\\mathrm{id}$),\nвниз-и-вверх определён на забываемой части и возвращает там исходную систему\n(`embed_forget_obj_eq`). Образ `embed` с точностью до тождества — ровно забываемая часть\n(`embed_image_is_forgettable_part`).\n\nМорфизм систем задан на носителе и предикате; свидетель в него не входит. Поэтому изоморфизм\nобструкцию P1 не различает: выше дна иерархии каждая система верхнего уровня изоморфна вложенной\n(`embed_ess_surjective_above_bottom`); незабываемая система изоморфна вложенной и не равна ни\nодной (`P1_obstruction_is_identity_level`); сама забываемость меняется при изоморфизме\n(`forgettable_not_iso_invariant`). Спуск со сменой свидетеля определён на всех системах\n(`RewitnessFunctor`) и вместе с `embed` даёт эквивалентность категорий соседних уровней выше дна\n(`level_equiv_above_bottom`). На дне систем нет (`no_system_at_bottom`), и эквивалентности там\nнет (`no_equivalence_at_bottom`). Асимметрия, таким образом, стоит на уровне тождества свидетеля:\nэто P3 из 14.3 — изоморфизм строго слабее лейбницева равенства, — теперь между уровнями.[^9]",
   "theorem": "P1_obstruction_is_identity_level",
   "file": "src/category/LevelEmbeddingEquivalence.v",
   "file_line": 329,
@@ -164379,7 +164377,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]",
+  "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_forget_partial (до 06.12.2026 — complementarity_not_equivalence) и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]",
   "lines": [
    151,
    248
@@ -164390,22 +164388,22 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/04 Функторы между уровнями и сопряжение.md",
   "line": 139,
-  "claim": "частичен: среди систем уровня $LS L$ есть незабываемые (`complementarity_not_equivalence`), и",
-  "theorem": "complementarity_not_equivalence",
+  "claim": "частичен: среди систем уровня $LS L$ есть незабываемые (`complementarity_forget_partial`), и",
+  "theorem": "complementarity_forget_partial",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 182,
+  "file_line": 185,
   "file_num": 699,
   "kind": "Theorem",
-  "statement": "Theorem complementarity_not_equivalence : forall L, exists T : System (LS L), ~ is_forgettable L T.",
+  "statement": "Theorem complementarity_forget_partial : forall L, exists T : System (LS L), ~ is_forgettable L T.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:182): Theorem complementarity_not_equivalence : forall L, exists T : System (LS L), ~ is_forgettable L T. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:185): Theorem complementarity_forget_partial : forall L, exists T : System (LS L), ~ is_forgettable L T. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    139
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -164458,7 +164456,7 @@
   "claim": "(`complementarity_asymmetry`): вверх-и-вниз возвращает исходное ($\\texttt{forget}\\circ\\texttt{embed}=\\mathrm{id}$),",
   "theorem": "complementarity_asymmetry",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 168,
+  "file_line": 169,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem complementarity_asymmetry : forall L (T : System (LS L)) (Hf : is_forgettable L T), exists eps : SystemMorphism (LS L) (embed_obj L (forget_obj L T Hf)) T, forall e, sm_map (LS L) _ T eps e = e.",
@@ -164466,11 +164464,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:168): Theorem complementarity_asymmetry : forall L (T : System (LS L)) (Hf : is_forgettable L T), exists eps : SystemMorphism (LS L) (embed_obj L (forget_obj L T Hf)) T, forall e, sm_map (LS L) _ T eps e = e. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:169): Theorem complementarity_asymmetry : forall L (T : System (LS L)) (Hf : is_forgettable L T), exists eps : SystemMorphism (LS L) (embed_obj L (forget_obj L T Hf)) T, forall e, sm_map (LS L) _ T eps e = e. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    143
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -164804,7 +164802,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]",
+  "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_forget_partial (до 06.12.2026 — complementarity_not_equivalence) и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]",
   "lines": [
    154,
    183,
@@ -164889,7 +164887,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
+  "note": "Место 4.1. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_forget_partial (до 06.12.2026 — complementarity_not_equivalence) и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
  },
  {
   "batch": "audit-part-14",
@@ -165315,7 +165313,7 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/04 Функторы между уровнями и сопряжение.md",
   "line": 243,
-  "claim": "В старых *шапках* файлов (`LevelAdjunction.v`, `ProcessAdjunction.v`) может встречаться обратная *словесная* маркировка ролей",
+  "claim": "Направление фиксируется самой хом-биекцией:",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -165326,7 +165324,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 4.5. 05.12.2026, первая вычитка. Страница права: направление задаёт хом-биекция, embed — левый сопряжённый. Шапки файлов говорят обратное: LevelAdjunction.v, строки 1, 4, 7 («forget -| embed», «embed -> Right Adjoint, forget -> Left Adjoint»), process/ProcessAdjunction.v, строка 3 («Embed as right adjoint, Forget as left adjoint»). Место П12 таблицы: правка шапок — по слову автора."
+  "note": "Место 4.5. 05.12.2026, первая вычитка. Страница права: направление задаёт хом-биекция, embed — левый сопряжённый. Слово автора 90-а (06.12.2026): шапки LevelAdjunction.v (строки 1, 4, 7) и process/ProcessAdjunction.v (строка 3) приведены к этому направлению (embed -| forget); фраза о старых шапках со страницы снята. Место П12 закрыто."
  },
  {
   "batch": "audit-part-14",
@@ -165407,7 +165405,7 @@
   "lines": [
    244
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -165428,7 +165426,7 @@
   "lines": [
    244
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -165450,7 +165448,7 @@
    244
   ],
   "auto": true,
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -165472,7 +165470,7 @@
    244
   ],
   "auto": true,
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -165493,7 +165491,7 @@
   "lines": [
    244
   ],
-  "file_sha": "754a1fb02c85ff7711e00e9e29257cc4375732fe"
+  "file_sha": "d20a41567ba2d5c7ab239b0f0356f193abf532c2"
  },
  {
   "batch": "audit-part-14",
@@ -165502,7 +165500,7 @@
   "claim": "Здесь же — монада $\\texttt{forget}\\circ\\texttt{embed}$ (которая *есть тождество*, `monad_is_identity`) и комонада $\\texttt{embed}\\circ\\texttt{forget}$ (`comonad_counit_is_iso`).",
   "theorem": "comonad_counit_is_iso",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 297,
+  "file_line": 300,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf).",
@@ -165510,11 +165508,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:300): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    245
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -165523,7 +165521,7 @@
   "claim": "Здесь же — монада $\\texttt{forget}\\circ\\texttt{embed}$ (которая *есть тождество*, `monad_is_identity`) и комонада $\\texttt{embed}\\circ\\texttt{forget}$ (`comonad_counit_is_iso`).",
   "theorem": "monad_is_identity",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 251,
+  "file_line": 254,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem monad_is_identity : forall L S, level_monad L S = S.",
@@ -165531,11 +165529,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:254): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    245
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -166049,7 +166047,7 @@
    204
   ],
   "auto": true,
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166071,7 +166069,7 @@
    34
   ],
   "auto": true,
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166094,7 +166092,7 @@
    204
   ],
   "auto": true,
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166119,7 +166117,7 @@
    204
   ],
   "auto": true,
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166139,9 +166137,10 @@
   "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:75): Theorem id_is_adjunction : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    36,
+   204,
    204
   ],
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166210,7 +166209,7 @@
    167
   ],
   "auto": true,
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166455,7 +166454,7 @@
   "claim": "(`monad_is_identity`), а двойственная комонада $\\texttt{embed}\\circ\\texttt{forget}$ изоморфна",
   "theorem": "monad_is_identity",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 251,
+  "file_line": 254,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem monad_is_identity : forall L S, level_monad L S = S.",
@@ -166463,12 +166462,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:254): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    91,
    207
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -166485,7 +166484,7 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 5.3. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]",
+  "note": "Место 5.3. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_forget_partial (до 06.12.2026 — complementarity_not_equivalence) и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]",
   "lines": [
    104
   ],
@@ -166770,7 +166769,7 @@
    204
   ],
   "auto": true,
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166883,22 +166882,22 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
   "line": 204,
-  "claim": "(Лемма `adjunction_unique_up_to_iso` в файле — *placeholder* тождественного случая, а *не* общая теорема единственности правого сопряжённого: последняя не формализована.)",
-  "theorem": "adjunction_unique_up_to_iso",
+  "claim": "(Лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction` — тождественный случай; общая теорема единственности правого сопряжённого — горизонт.)",
+  "theorem": "id_adjunction_is_adjunction",
   "file": "src/stdlib/Adjunction.v",
   "file_line": 102,
   "file_num": 1078,
   "kind": "Theorem",
-  "statement": "Theorem adjunction_unique_up_to_iso : forall C, is_adjunction (id_adjunction C).",
+  "statement": "Theorem id_adjunction_is_adjunction : forall C, is_adjunction (id_adjunction C).",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Утверждение: тождественное сопряжение есть сопряжение — то же, что id_is_adjunction. Страница сама называет лемму заглушкой тождественного случая и говорит, что общая единственность не формализована. Имя обещает больше формулы — место П13. Формулировка сверена с файлом (stdlib/Adjunction.v:102): Theorem adjunction_unique_up_to_iso : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Утверждение: тождественное сопряжение есть сопряжение — то же, что id_is_adjunction. Слово автора 91-б (06.12.2026): лемма переименована (было adjunction_unique_up_to_iso); страница называет её повтором тождественного случая, общая единственность правого сопряжённого — горизонт. Место П13 закрыто. Формулировка сверена с файлом (stdlib/Adjunction.v:102): Theorem id_adjunction_is_adjunction : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    204
   ],
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166919,7 +166918,7 @@
   "lines": [
    204
   ],
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
@@ -166940,13 +166939,13 @@
   "lines": [
    204
   ],
-  "file_sha": "9310cf12b34513eeb7239f6885fadbc93182abb3"
+  "file_sha": "93ae114f31453a403b3b19060c909768f8434fe6"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
   "line": 204,
-  "claim": "[^1]: `src/stdlib/Adjunction.v` (5 Qed, 0 Admitted, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`/`_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`/`_right`, `id_is_adjunction`, `id_defect_zero`. (Лемма `adjunction_unique_up",
+  "claim": "[^1]: `src/stdlib/Adjunction.v` (5 Qed, 0 Admitted, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`/`_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`/`_right`, `id_is_adjunction`, `id_defect_zero`. (Лемма `id_adjunction_is_adj",
   "theorem": "mkAdj",
   "file": null,
   "file_line": null,
@@ -167158,7 +167157,7 @@
   "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
   "theorem": "comonad_counit_is_iso",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 297,
+  "file_line": 300,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf).",
@@ -167166,11 +167165,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:300): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    207
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -167179,7 +167178,7 @@
   "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
   "theorem": "level_comonad",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 278,
+  "file_line": 281,
   "file_num": 699,
   "kind": "Definition",
   "statement": "Definition level_comonad (L : Level) (T : System (LS L)) (Hf : is_forgettable L T) : System (LS L) := embed_obj L (forget_obj L T Hf).",
@@ -167192,7 +167191,7 @@
    207
   ],
   "auto": true,
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -167201,7 +167200,7 @@
   "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
   "theorem": "level_monad",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 247,
+  "file_line": 250,
   "file_num": 699,
   "kind": "Definition",
   "statement": "Definition level_monad (L : Level) (S : System L) : System L := forget_obj L (embed_obj L S) (embed_is_forgettable L S).",
@@ -167214,7 +167213,7 @@
    207
   ],
   "auto": true,
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -167223,7 +167222,7 @@
   "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
   "theorem": "monad_unit_is_iso",
   "file": "src/process/ProcessAdjunction.v",
-  "file_line": 271,
+  "file_line": 274,
   "file_num": 699,
   "kind": "Theorem",
   "statement": "Theorem monad_unit_is_iso : forall L S, is_isomorphism L (monad_unit L S).",
@@ -167231,11 +167230,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:271): Theorem monad_unit_is_iso : forall L S, is_isomorphism L (monad_unit L S). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:274): Theorem monad_unit_is_iso : forall L S, is_isomorphism L (monad_unit L S). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    207
   ],
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -167274,7 +167273,7 @@
    207
   ],
   "auto": true,
-  "file_sha": "35f09c1a4ebb860a32d452a65e2c290b13bfe685"
+  "file_sha": "2a7b36281ce54539bcd0f72e5134957755158cb6"
  },
  {
   "batch": "audit-part-14",
@@ -167555,10 +167554,10 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
   "line": 210,
-  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": "distinction_is_category",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-  "file_line": 70,
+  "file_line": 76,
   "file_num": 247,
   "kind": "Theorem",
   "statement": "Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i).",
@@ -167566,20 +167565,20 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:70): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:76): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    210
   ],
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
   "line": 210,
-  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": "err_gauge_synthesis",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-  "file_line": 115,
+  "file_line": 121,
   "file_num": 247,
   "kind": "Theorem",
   "statement": "Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%nat.",
@@ -167587,20 +167586,20 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:115): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:121): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    210
   ],
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
   "line": 210,
-  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": "gauge_is_automorphism",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-  "file_line": 82,
+  "file_line": 88,
   "file_num": 247,
   "kind": "Theorem",
   "statement": "Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i).",
@@ -167608,20 +167607,20 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:82): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:88): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    210
   ],
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
   "line": 210,
-  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": "generators_match_sm",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-  "file_line": 99,
+  "file_line": 105,
   "file_num": 247,
   "kind": "Theorem",
   "statement": "Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat.",
@@ -167629,17 +167628,17 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:99): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:105): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    210
   ],
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
   "line": 210,
-  "claim": "(9 Qed по грэпу; баннер «12»; 0 Admitted)",
+  "claim": "(9 Qed; 0 Admitted)",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -167650,13 +167649,13 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 5.8. 05.12.2026, первая вычитка. Счёт страницы верен: в файле 9 Qed. В шапке foundation/ERRGaugeFunctorSynthesis.v стоит «12 Qed» — место П12 таблицы (шапки файлов, по слову автора)."
+  "note": "Место 5.8. 05.12.2026, первая вычитка. Счёт страницы верен: в файле 9 Qed. Слово автора 90-а (06.12.2026): шапка и заключительный комментарий foundation/ERRGaugeFunctorSynthesis.v приведены к счёту (9 Qed) и к содержанию файла; слова «по грэпу» и «баннер „12“» со страницы сняты. Место П12 закрыто."
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/05 Сопряжения как универсальный язык двойственностей.md",
   "line": 210,
-  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+  "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": null,
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
   "file_line": null,
@@ -167672,7 +167671,7 @@
    210
   ],
   "auto": true,
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
@@ -167716,7 +167715,7 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
   "line": 29,
-  "claim": "**Произведение — процесс пар.**  $A\\times B$ есть поточечное спаривание\n`process_product`: $n\\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты\n(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно\n(`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;\nвместе с существованием это универсальное свойство произведения — `product_universal_property`),\nи если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]",
+  "claim": "**Произведение — процесс пар.**  $A\\times B$ есть поточечное спаривание\n`process_product`: $n\\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты\n(`product_fst`/`_snd`; одной леммой — `product_projections`), спаривание единственно\n(`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;\nвместе с существованием это универсальное свойство произведения — `product_universal_property`),\nи если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]",
   "theorem": "pairing_unique",
   "file": "src/process/ProcessChainLimit.v",
   "file_line": 101,
@@ -167727,12 +167726,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product). Доказано: pairing_unique, pairing_unique_leibniz, two_pairings_agree, product_universal_property. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]",
+  "note": "Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product). Доказано: pairing_unique, pairing_unique_leibniz, two_pairings_agree, product_universal_property. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.] [06.12.2026, шаг 6, слово автора 91-б: лемма product_universal переименована в product_projections — на странице и в файле.]",
   "lines": [
    32,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -167756,7 +167755,7 @@
    195
   ],
   "auto": true,
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -167783,7 +167782,7 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
   "line": 31,
-  "claim": "(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно",
+  "claim": "(`product_fst`/`_snd`; одной леммой — `product_projections`), спаривание единственно",
   "theorem": "product_fst",
   "file": "src/process/ProcessLimitColimit.v",
   "file_line": 48,
@@ -167798,29 +167797,29 @@
   "lines": [
    31
   ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
   "line": 31,
-  "claim": "(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно",
-  "theorem": "product_universal",
+  "claim": "(`product_fst`/`_snd`; одной леммой — `product_projections`), спаривание единственно",
+  "theorem": "product_projections",
   "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 76,
+  "file_line": 77,
   "file_num": 872,
   "kind": "Lemma",
-  "statement": "Lemma product_universal : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n.",
+  "statement": "Lemma product_projections : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:76): Lemma product_universal : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:77): Lemma product_projections : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    31,
    195
   ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -167842,7 +167841,7 @@
    33,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -167863,7 +167862,7 @@
   "lines": [
    34
   ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -167872,7 +167871,7 @@
   "claim": "**Уравнитель — процесс разностей.**  $\\mathrm{eq}(f,g)$ есть `equalizer_process` $f g",
   "theorem": "equalizer_process",
   "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 108,
+  "file_line": 109,
   "file_num": 872,
   "kind": "Definition",
   "statement": "Definition equalizer_process (f g : RealProcess) : RealProcess := fun n => f n - g n.",
@@ -167886,7 +167885,7 @@
    195
   ],
   "auto": true,
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -167895,7 +167894,7 @@
   "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
   "theorem": "equalizer_converges",
   "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 112,
+  "file_line": 113,
   "file_num": 872,
   "kind": "Lemma",
   "statement": "Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0).",
@@ -167903,12 +167902,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:112): Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:113): Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    38,
    195
   ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -167917,7 +167916,7 @@
   "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
   "theorem": "equalizer_zero_means_equiv",
   "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 125,
+  "file_line": 126,
   "file_num": 872,
   "kind": "Lemma",
   "statement": "Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g.",
@@ -167925,12 +167924,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:125): Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:126): Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    38,
    195
   ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -167939,7 +167938,7 @@
   "claim": "**Копроизведение — переплетение.**  $A+B$ есть чередование (`process_coproduct`): чётные",
   "theorem": "process_coproduct",
   "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 225,
+  "file_line": 226,
   "file_num": 872,
   "kind": "Definition",
   "statement": "Definition process_coproduct (R1 R2 : RealProcess) : RealProcess := fun n => if Nat.even n then R1 (Nat.div n 2) else R2 (Nat.div n 2).",
@@ -167953,7 +167952,7 @@
    195
   ],
   "auto": true,
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -167983,7 +167982,7 @@
   "claim": "($R_1(k)$ в позицию $2k$, $R_2(k)$ в $2k+1$ — `coproduct_inj1`/`_inj2`).",
   "theorem": "coproduct_inj1",
   "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 229,
+  "file_line": 230,
   "file_num": 872,
   "kind": "Lemma",
   "statement": "Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k.",
@@ -167991,68 +167990,47 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Утверждение о местах: R1(k) стоит на позиции 2k. Универсального свойства копроизведения процессов страница не заявляет, и в файле его нет. Формулировка сверена с файлом (process/ProcessLimitColimit.v:229): Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Утверждение о местах: R1(k) стоит на позиции 2k. Универсального свойства копроизведения процессов страница не заявляет, и в файле его нет. Формулировка сверена с файлом (process/ProcessLimitColimit.v:230): Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    44,
    195
   ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
   "line": 48,
-  "claim": "Высшая точка процессного прочтения — *направленный копредел*. Цепь процессов $a_0,a_1,a_2,…$\nне нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс\n\n$$\n\\texttt{directed\\_colimit}\\ \\mathrm{chain}\\ =\\ \\lambda n. \\mathrm{chain} n n\n$$\n\n(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ\nделает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних\nстадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней\nстремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные\nдиагонали (`diagonal_is_the_limit`); предел любой цепи единствен с точностью до эквивалентности\nпроцессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):\nеё согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел\nсвоих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во\nплоти: «копредел цепи $a_0,a_1,…$ есть сам процесс $a$» — никакого завершённого предельного объекта\nне требуется и не вводится.\n\nПравило здесь несущее: игольчатая цепь (член $k$ равен 1 на стадии $k$ и 0 на остальных) стремится\nк нулевому процессу, а её диагональ постоянно равна 1 — предел у цепи есть, и это другой процесс\n(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь\nстремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел\nцепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.\nУниверсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]",
+  "claim": "Высшая точка процессного прочтения — *направленный копредел*. Цепь процессов $a_0,a_1,a_2,…$\nне нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс\n\n$$\n\\texttt{chain\\_diagonal}\\ \\mathrm{chain}\\ =\\ \\lambda n. \\mathrm{chain} n n\n$$\n\n(определение `chain_diagonal`; `chain_diagonal_unfold` — его развёртка). Пределом цепи диагональ\nделает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних\nстадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней\nстремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные\nдиагонали (`diagonal_is_the_limit`); предел любой цепи единствен с точностью до эквивалентности\nпроцессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):\nеё согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел\nсвоих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во\nплоти: «копредел цепи $a_0,a_1,…$ есть сам процесс $a$» — никакого завершённого предельного объекта\nне требуется и не вводится.\n\nПравило здесь несущее: игольчатая цепь (член $k$ равен 1 на стадии $k$ и 0 на остальных) стремится\nк нулевому процессу, а её диагональ постоянно равна 1 — предел у цепи есть, и это другой процесс\n(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь\nстремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел\nцепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.\nУниверсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]",
   "theorem": "diagonal_is_the_limit",
   "file": "src/process/ProcessChainLimit.v",
   "file_line": 270,
   "file_num": null,
   "kind": "Theorem",
-  "statement": "Theorem diagonal_is_the_limit : forall chain : nat -> RealProcess, coherent_chain chain -> forall L : RealProcess, chain_tends_to chain L <-> L ~~ directed_colimit chain.",
+  "statement": "Theorem diagonal_is_the_limit : forall chain : nat -> RealProcess, coherent_chain chain -> forall L : RealProcess, chain_tends_to chain L <-> L ~~ chain_diagonal chain.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80. Доказано: для согласованной цепи (coherent_chain — двойное условие Коши) диагональ — процесс Коши и предел цепи, пределы цепи — ровно процессы, эквивалентные диагонали (diagonal_is_the_limit); предел любой цепи единствен с точностью до эквивалентности (chain_limit_unique); процесс есть предел цепи своих стадий ровно тогда, когда он Коши (stages_tend_to_process_iff_cauchy); без согласованности диагональ пределом быть не обязана (diagonal_not_limit_without_coherence). Стрелок между членами цепи в формализации по-прежнему нет: доказан предел по близости процессов, категорное универсальное свойство копредела — горизонт. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]",
+  "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80. Доказано: для согласованной цепи (coherent_chain — двойное условие Коши) диагональ — процесс Коши и предел цепи, пределы цепи — ровно процессы, эквивалентные диагонали (diagonal_is_the_limit); предел любой цепи единствен с точностью до эквивалентности (chain_limit_unique); процесс есть предел цепи своих стадий ровно тогда, когда он Коши (stages_tend_to_process_iff_cauchy); без согласованности диагональ пределом быть не обязана (diagonal_not_limit_without_coherence). Стрелок между членами цепи в формализации по-прежнему нет: доказан предел по близости процессов, категорное универсальное свойство копредела — горизонт. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.] [06.12.2026, шаг 6, слово автора 91-б: определение directed_colimit переименовано в chain_diagonal, colimit_diagonal — в chain_diagonal_unfold, colimit_const — в chain_diagonal_const; комментарии файла (90-а) называют диагональ диагональю цепи.]",
   "lines": [
    59,
    175,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
   "line": 55,
-  "claim": "(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ",
-  "theorem": "colimit_diagonal",
+  "claim": "(определение `chain_diagonal`; `chain_diagonal_unfold` — его развёртка). Пределом цепи диагональ",
+  "theorem": "chain_diagonal",
   "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 267,
-  "file_num": 872,
-  "kind": "Lemma",
-  "statement": "Lemma colimit_diagonal : forall chain n, directed_colimit chain n = chain n n.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:267): Lemma colimit_diagonal : forall chain n, directed_colimit chain n = chain n n. По компилятору: замкнуто (Closed under the global context).",
-  "lines": [
-   55
-  ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
-  "line": 55,
-  "claim": "(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ",
-  "theorem": "directed_colimit",
-  "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 253,
+  "file_line": 255,
   "file_num": 872,
   "kind": "Definition",
-  "statement": "Definition directed_colimit (chain : nat -> RealProcess) : RealProcess := fun n => chain n n.",
+  "statement": "Definition chain_diagonal (chain : nat -> RealProcess) : RealProcess := fun n => chain n n.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
@@ -168063,7 +168041,28 @@
    195
   ],
   "auto": true,
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/06 Процессы как универсальные конструкции; Setoid как топос.md",
+  "line": 55,
+  "claim": "(определение `chain_diagonal`; `chain_diagonal_unfold` — его развёртка). Пределом цепи диагональ",
+  "theorem": "chain_diagonal_unfold",
+  "file": "src/process/ProcessLimitColimit.v",
+  "file_line": 269,
+  "file_num": 872,
+  "kind": "Lemma",
+  "statement": "Lemma chain_diagonal_unfold : forall chain n, chain_diagonal chain n = chain n n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:269): Lemma chain_diagonal_unfold : forall chain n, chain_diagonal chain n = chain n n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   55
+  ],
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -168086,7 +168085,7 @@
    201
   ],
   "auto": true,
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168098,17 +168097,17 @@
   "file_line": 196,
   "file_num": null,
   "kind": "Theorem",
-  "statement": "Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain).",
+  "statement": "Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (chain_diagonal chain).",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:196): Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:196): Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (chain_diagonal chain). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    57,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168120,17 +168119,17 @@
   "file_line": 218,
   "file_num": null,
   "kind": "Theorem",
-  "statement": "Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (directed_colimit chain).",
+  "statement": "Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (chain_diagonal chain).",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:218): Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (directed_colimit chain). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:218): Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (chain_diagonal chain). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    58,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168152,7 +168151,7 @@
    60,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168175,7 +168174,7 @@
    201
   ],
   "auto": true,
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168197,7 +168196,7 @@
    61,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168219,7 +168218,7 @@
    62,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168231,17 +168230,17 @@
   "file_line": 395,
   "file_num": null,
   "kind": "Theorem",
-  "statement": "Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ directed_colimit chain) /\\ ~ chain_tends_to chain (directed_colimit chain).",
+  "statement": "Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ chain_diagonal chain) /\\ ~ chain_tends_to chain (chain_diagonal chain).",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:395): Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ directed_colimit chain) /\\ ~ chain_tends_to chain (directed_colimit chain). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:395): Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ chain_diagonal chain) /\\ ~ chain_tends_to chain (chain_diagonal chain). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    68,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168253,17 +168252,17 @@
   "file_line": 453,
   "file_num": null,
   "kind": "Theorem",
-  "statement": "Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (directed_colimit step_chain) /\\ is_Cauchy (directed_colimit step_chain) /\\ ~ coherent_chain step_chain.",
+  "statement": "Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (chain_diagonal step_chain) /\\ is_Cauchy (chain_diagonal step_chain) /\\ ~ coherent_chain step_chain.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:453): Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (directed_colimit step_chain) /\\ is_Cauchy (directed_colimit step_chain) /\\ ~ coherent_chain step_chain. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:453): Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (chain_diagonal step_chain) /\\ is_Cauchy (chain_diagonal step_chain) /\\ ~ coherent_chain step_chain. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    69,
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -168312,7 +168311,7 @@
   "claim": "и процессных пределов, в том числе уравнитель-Коши (`equalizer_cauchy`). Закон исключённого",
   "theorem": "equalizer_cauchy",
   "file": "src/process/ProcessLimitColimit.v",
-  "file_line": 139,
+  "file_line": 140,
   "file_num": 872,
   "kind": "Lemma",
   "statement": "Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g).",
@@ -168320,11 +168319,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:139): Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:140): Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    84
   ],
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -168882,7 +168881,7 @@
    195
   ],
   "auto": true,
-  "file_sha": "a71eb4ade7cb94147b4b61d102ef79f404ac96d4"
+  "file_sha": "dceb62756772fdc6b7009db468e35eae6c25eb8e"
  },
  {
   "batch": "audit-part-14",
@@ -168906,7 +168905,7 @@
    196
   ],
   "auto": true,
-  "file_sha": "b4d37db4ba0e77b316ffb11c03ed701847b3f7ea"
+  "file_sha": "3524c7fb1c0c21d779b5cca38a55fff24af1d485"
  },
  {
   "batch": "audit-part-14",
@@ -169701,7 +169700,7 @@
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169723,7 +169722,7 @@
    201
   ],
   "auto": true,
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169744,7 +169743,7 @@
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169756,16 +169755,16 @@
   "file_line": 206,
   "file_num": null,
   "kind": "Theorem",
-  "statement": "Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - directed_colimit chain n) < eps.",
+  "statement": "Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - chain_diagonal chain n) < eps.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:206): Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - directed_colimit chain n) < eps. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:206): Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - chain_diagonal chain n) < eps. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169787,7 +169786,7 @@
    201
   ],
   "auto": true,
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169809,7 +169808,7 @@
    201
   ],
   "auto": true,
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169830,7 +169829,7 @@
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169851,7 +169850,7 @@
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169863,16 +169862,16 @@
   "file_line": 469,
   "file_num": null,
   "kind": "Theorem",
-  "statement": "Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ directed_colimit chain)) /\\ (forall R : RealProcess, chain_tends_to (stage_chain R) R <-> is_Cauchy R) /\\ (chain_tends_to spike_chain (const_process 0) /\\ ~ (const_process 0 ~~ directed_colimit spike_chain)).",
+  "statement": "Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (chain_diagonal chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ chain_diagonal chain)) /\\ (forall R : RealProcess, chain_tends_to (stage_chain R) R <-> is_Cauchy R) /\\ (chain_tends_to spike_chain (const_process 0) /\\ ~ (const_process 0 ~~ chain_diagonal spike_chain)).",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:469): Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ directed_colimit chain)) /\\ (forall R : RealProcess По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:469): Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (chain_diagonal chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ chain_diagonal chain)) /\\ (forall R : RealProcess, ch По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169894,7 +169893,7 @@
    201
   ],
   "auto": true,
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169915,7 +169914,7 @@
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169927,16 +169926,16 @@
   "file_line": 376,
   "file_num": null,
   "kind": "Theorem",
-  "statement": "Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ directed_colimit spike_chain).",
+  "statement": "Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ chain_diagonal spike_chain).",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:376): Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ directed_colimit spike_chain). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:376): Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ chain_diagonal spike_chain). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169958,7 +169957,7 @@
    201
   ],
   "auto": true,
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -169979,7 +169978,7 @@
   "lines": [
    201
   ],
-  "file_sha": "43aea7957e702d7dbbfc4a5e7a31cc2f71e5397a"
+  "file_sha": "bf947c84160091445a8eae924dc21a31532e328e"
  },
  {
   "batch": "audit-part-14",
@@ -170046,7 +170045,7 @@
    209
   ],
   "auto": true,
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -170071,7 +170070,7 @@
    173
   ],
   "auto": true,
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -170094,7 +170093,7 @@
    30
   ],
   "auto": true,
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -170117,7 +170116,7 @@
    30
   ],
   "auto": true,
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -170251,7 +170250,7 @@
    209
   ],
   "auto": true,
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -170304,7 +170303,7 @@
   "claim": "тождество, ассоциативность, обратный (`gauge_is_automorphism`). Мост к калибровке —",
   "theorem": "gauge_is_automorphism",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-  "file_line": 82,
+  "file_line": 88,
   "file_num": 247,
   "kind": "Theorem",
   "statement": "Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i).",
@@ -170312,12 +170311,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:82): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:88): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    42,
    210
   ],
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
@@ -170392,7 +170391,7 @@
   "claim": "(`generators_match_sm`). Вывод этого числа из группы автоморфизмов — горизонт. У семян каждому",
   "theorem": "generators_match_sm",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-  "file_line": 99,
+  "file_line": 105,
   "file_num": 247,
   "kind": "Theorem",
   "statement": "Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat.",
@@ -170400,13 +170399,13 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:99): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:105): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    52,
    210,
    210
   ],
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
@@ -170491,7 +170490,7 @@
    209
   ],
   "auto": true,
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -170537,7 +170536,7 @@
    210
   ],
   "auto": true,
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
@@ -170756,7 +170755,7 @@
    130,
    191
   ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+  "file_sha": "20425998c79c2e262668edee9dd2e269d7527df5"
  },
  {
   "batch": "audit-part-14",
@@ -171201,7 +171200,7 @@
    209
   ],
   "auto": true,
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -171222,7 +171221,7 @@
   "lines": [
    209
   ],
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -171244,7 +171243,7 @@
    209
   ],
   "auto": true,
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -171265,7 +171264,7 @@
   "lines": [
    209
   ],
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -171286,7 +171285,7 @@
   "lines": [
    209
   ],
-  "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
+  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
  },
  {
   "batch": "audit-part-14",
@@ -171315,7 +171314,7 @@
   "claim": "импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": "distinction_is_category",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-  "file_line": 70,
+  "file_line": 76,
   "file_num": 247,
   "kind": "Theorem",
   "statement": "Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i).",
@@ -171323,11 +171322,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:70): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:76): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    210
   ],
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
@@ -171336,7 +171335,7 @@
   "claim": "импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": "err_gauge_synthesis",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-  "file_line": 115,
+  "file_line": 121,
   "file_num": 247,
   "kind": "Theorem",
   "statement": "Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%nat.",
@@ -171344,17 +171343,17 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:115): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:121): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    210
   ],
-  "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
+  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
   "line": 210,
-  "claim": "[^2]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; 0 Admitted; импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_ma",
+  "claim": "[^2]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted; импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, ",
   "theorem": "NestedDistinction",
   "file": "src/foundation/NestedDistinction.v",
   "file_line": 60,
@@ -171393,7 +171392,7 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
   "line": 210,
-  "claim": "[^2]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; 0 Admitted; импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_ma",
+  "claim": "[^2]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted; импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, ",
   "theorem": null,
   "file": "src/foundation/ERRAutomorphism.v",
   "file_line": null,

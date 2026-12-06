@@ -54,7 +54,7 @@
    "claim": "**Процессное чтение (мост к 14.6).**  В ToS есть и процессная сторона функториальности.\nВ формализации она представлена числовой моделью: поправка уровня $n$ определена как\n$c/2^n$. Сами производные функторы $R^nF$ — резольвента, функтор и его производные —\nв формализации не построены: это горизонт.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы. Файл stdlib/D1_DerivedFunctor.v (20 Qed, всё замкнуто) определяет число derived_functor_level n c := c / 2^n и доказывает его значения и оценки сумм (1, 1/2, 1/4, 1/8; сумма меньше 2). Функтора, резольвенты и производного функтора R^n F в файле нет: это числовая модель убывания поправки под именем производного функтора. [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+   "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы. Файл stdlib/D1_DerivedFunctor.v (20 Qed, всё замкнуто) определяет число correction_level n c := c / 2^n и доказывает его значения и оценки сумм (1, 1/2, 1/4, 1/8; сумма меньше 2). Функтора, резольвенты и производного функтора R^n F в файле нет: это числовая модель убывания поправки. [06.12.2026, шаг 6, слово автора 91-б: число переименовано — было derived_functor_level, стало correction_level; шапка файла (90-а) называет файл числовой моделью.] [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 55,
@@ -211,7 +211,7 @@
   {
    "line": 193,
    "theorem": null,
-   "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `derived_functor_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`). Функтора в файле нет: это числовая модель убывания поправки.",
+   "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `correction_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`). Функтора в файле нет: это числовая модель убывания поправки.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы (сноска). В пути лишний пробел («src/stdlib/ D1_DerivedFunctor.v»); счёт 20 Qed верен (в шапке файла — 19). Содержание файла — числовой каскад c / 2^n, см. запись к строке 43. [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
@@ -223,7 +223,7 @@
    "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:90): Lemma derived_1_at_0 : derived_functor_level 0 1 == 1. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:90): Lemma derived_1_at_0 : correction_level 0 1 == 1. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 193,
@@ -232,7 +232,7 @@
    "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:93): Lemma derived_1_at_1 : derived_functor_level 1 1 == 1 # 2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:93): Lemma derived_1_at_1 : correction_level 1 1 == 1 # 2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 193,
@@ -241,7 +241,7 @@
    "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:96): Lemma derived_1_at_2 : derived_functor_level 2 1 == 1 # 4. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:96): Lemma derived_1_at_2 : correction_level 2 1 == 1 # 4. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 193,
@@ -250,7 +250,7 @@
    "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:99): Lemma derived_1_at_3 : derived_functor_level 3 1 == 1 # 8. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:99): Lemma derived_1_at_3 : correction_level 3 1 == 1 # 8. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 193,

@@ -3,7 +3,7 @@
     Roles:    projections, injections, universal mediators
     Rules:    universal properties, Cauchy preservation, commutativity
     Status:   complete
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -15,9 +15,9 @@
 (*  Product A × B: process of pointwise pairs                               *)
 (*  Equalizer eq(f,g): process of differences f(n) - g(n)                  *)
 (*  Coproduct A + B: process of interleaved sequences                       *)
-(*  Directed colimit: the process itself (stages are the diagram)           *)
+(*  Diagonal of a chain: n-th value of the n-th process                     *)
 (*                                                                           *)
-(*  STATUS: 25 Qed, 0 Admitted                                              *)
+(*  STATUS: 20 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                             *)
 (* ========================================================================= *)
 
@@ -72,8 +72,9 @@ Proof.
     rewrite product_snd. rewrite product_snd. exact (HN m n Hm Hn).
 Qed.
 
-(** Universal property: the pairing is unique *)
-Lemma product_universal : forall R1 R2 n,
+(** Projections of the product return the components.
+    Uniqueness of the pairing: process/ProcessChainLimit.v (pairing_unique). *)
+Lemma product_projections : forall R1 R2 n,
   process_fst (process_product R1 R2) n == R1 n /\
   process_snd (process_product R1 R2) n == R2 n.
 Proof.
@@ -247,25 +248,26 @@ Proof.
   rewrite Nat.div_add by lia. simpl. reflexivity.
 Qed.
 
-(** Directed colimit: a chain of processes IS a process *)
-(** Under P4: every colimit is a process. No completed colimit needed. *)
-(** The "colimit" of the chain a_0, a_1, a_2, ... is just the process a itself *)
-Definition directed_colimit (chain : nat -> RealProcess) : RealProcess :=
+(** The diagonal of a chain of processes: n-th value of the n-th process.
+    For a coherent chain the diagonal is its limit
+    (process/ProcessChainLimit.v, diagonal_is_the_limit); for a chain without
+    coherence it need not be (diagonal_not_limit_without_coherence). *)
+Definition chain_diagonal (chain : nat -> RealProcess) : RealProcess :=
   fun n => chain n n.
 
 (** Directed colimit of constant chains is constant *)
-Lemma colimit_const : forall q,
-  process_equiv (directed_colimit (fun _ => const_process q)) (const_process q).
+Lemma chain_diagonal_const : forall q,
+  process_equiv (chain_diagonal (fun _ => const_process q)) (const_process q).
 Proof.
   intros q eps Heps. exists 0%nat. intros n _.
-  unfold directed_colimit, const_process.
+  unfold chain_diagonal, const_process.
   assert (Heq : q - q == 0) by lra.
   rewrite Heq. rewrite Qabs_pos; lra.
 Qed.
 
 (** Diagonal of a chain: pick the n-th element of the n-th process *)
-Lemma colimit_diagonal : forall chain n,
-  directed_colimit chain n = chain n n.
+Lemma chain_diagonal_unfold : forall chain n,
+  chain_diagonal chain n = chain n n.
 Proof.
   intros. reflexivity.
 Qed.
@@ -327,11 +329,11 @@ Qed.
 
 Check process_product. Check process_fst. Check process_snd.
 Check product_fst. Check product_snd. Check product_cauchy.
-Check product_universal. Check product_comm. Check product_const.
+Check product_projections. Check product_comm. Check product_const.
 Check equalizer_process. Check equalizer_converges. Check equalizer_zero_means_equiv.
 Check equalizer_cauchy. Check equalizer_bound.
 Check kernel_process. Check kernel_is_f. Check kernel_cauchy_iff.
 Check process_coproduct. Check coproduct_inj1. Check coproduct_inj2.
-Check directed_colimit. Check colimit_const. Check colimit_diagonal.
+Check chain_diagonal. Check chain_diagonal_const. Check chain_diagonal_unfold.
 Check process_sum. Check sum_cauchy. Check sum_comm.
 Check sum_zero_right. Check sum_equalizer_connection.

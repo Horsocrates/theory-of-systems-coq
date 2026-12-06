@@ -333,22 +333,22 @@
       {"name": "id_is_adjunction", "kind": "Theorem", "role": "★ id_adjunction — настоящее сопряжение (оба треугольника)"},
       {"name": "adj_defect_type", "kind": "Definition", "role": "дефект = is_adjunction A (дефект 0 = точное сопряжение)"},
       {"name": "id_defect_zero", "kind": "Theorem", "role": "у тождественной сопряжённости дефект ноль (= id_is_adjunction)"},
-      {"name": "adjunction_unique_up_to_iso", "kind": "Theorem", "role": "ЗАГЛАВИЕ обещает единственность G с точностью до изо, но тело = просто is_adjunction(id_adjunction C)"},
+      {"name": "id_adjunction_is_adjunction", "kind": "Theorem", "role": "is_adjunction(id_adjunction C) — повтор id_is_adjunction. [06.12.2026: имя до переименования — adjunction_unique_up_to_iso; оно обещало единственность G с точностью до изо.]"},
       {"name": "adjunction_count", "kind": "Definition", "role": "литеральная константа 7%nat (плейсхолдер-счётчик, не доказательство)"}
     ],
     "key_lemmas": [
       {"name": "id_is_adjunction", "analysis": "Единственное содержательное утверждение файла: тождественная сопряжённость Id -| Id удовлетворяет обоим треугольным тождествам, оба сводятся к закону единицы категории cat_id_l. Корректное, но тривиальное население общей структуры — показывает лишь, что определения непротиворечивы, на простейшем примере.", "tags": ["adjunction", "identity", "triangle-identities", "trivial-instance"]},
-      {"name": "adjunction_unique_up_to_iso", "analysis": "Over-branding: имя теоремы заявляет фундаментальный факт «правый сопряжённый единственен с точностью до изоморфизма», а доказываемое утверждение — снова всего лишь is_adjunction(id_adjunction C). Комментарий честно помечает это как 'structural fact', но СИГНАТУРА вводит в заблуждение: никакой единственности не формализовано. Аналогично adjunction_count:=7 — литерал без денотата.", "tags": ["over-branding", "misleading-name", "placeholder"]}
+      {"name": "id_adjunction_is_adjunction", "analysis": "[06.12.2026: лемма переименована по слову автора; запись ниже — о прежнем имени adjunction_unique_up_to_iso.] Over-branding: имя теоремы заявляет фундаментальный факт «правый сопряжённый единственен с точностью до изоморфизма», а доказываемое утверждение — снова всего лишь is_adjunction(id_adjunction C). Комментарий честно помечает это как 'structural fact', но СИГНАТУРА вводит в заблуждение: никакой единственности не формализовано. Аналогично adjunction_count:=7 — литерал без денотата.", "tags": ["over-branding", "misleading-name", "placeholder"]}
     ],
     "classical_counterpart": "Adjoint functors via unit/counit and the two triangle (zig-zag) identities; the theorem that adjoints are unique up to natural isomorphism (Mac Lane, CWM IV.1). WHAT DIFFERS: only the identity adjunction is constructed and verified; uniqueness-up-to-iso is asserted by a theorem NAME whose body merely re-proves the identity case, and adjunction_count:=7 is a bare literal.",
     "uniqueness": {
       "score": 1,
       "level": "exposition",
       "claim": "Стандартное определение сопряжённости (unit/counit + треугольники) над собственной категорией ToS, с проверенным тождественным примером и понятием 'дефекта' (отклонения от треугольников).",
-      "caveat": "Учебная теория категорий (Mac Lane). Доказан ТОЛЬКО тождественный пример. adjunction_unique_up_to_iso — over-branded: тело не доказывает единственность, лишь дублирует id-случай. adjunction_count:=7 — литерал-плейсхолдер. Нет STATUS-заголовка с числом Qed; фактически 5 Qed."
+      "caveat": "Учебная теория категорий (Mac Lane). Доказан ТОЛЬКО тождественный пример. id_adjunction_is_adjunction (до 06.12.2026 — adjunction_unique_up_to_iso, имя обещало единственность) дублирует id-случай. adjunction_count:=7 — литерал-плейсхолдер. Нет STATUS-заголовка с числом Qed; фактически 5 Qed."
     },
     "tags": ["category-theory", "adjunction", "triangle-identities", "identity", "over-branding", "exposition"],
-    "notes": "No STATUS-header Qed claim; actual Qed. count = 5. 0 own Axiom/Parameter. adjunction_unique_up_to_iso has a misleading name (body only proves the identity case). adjunction_count := 7%nat is a literal placeholder, not a derived count."
+    "notes": "No STATUS-header Qed claim; actual Qed. count = 5. 0 own Axiom/Parameter. id_adjunction_is_adjunction (renamed 2026-12-06 from adjunction_unique_up_to_iso) proves the identity case only. adjunction_count := 7%nat is a literal placeholder, not a derived count."
   },
   {
     "num": 1079,
@@ -4661,8 +4661,8 @@
     "path": "src/stdlib/D1_DerivedFunctor.v",
     "cluster": "stdlib",
     "title": "Derived-functor level := correction/2^n; geometric series 1+1/2+1/4+··· → 2 over Q",
-    "topic": "Models the 'n-th derived functor' as derived_functor_level n c := c / 2^n, proves levels decrease geometrically, partial sums derived_sum approach 2, and an 'exact functor' has vanishing defect. The homological vocabulary is naming only — the actual content is the geometric series over Q.",
-    "role": "Head of the D1 loop/derived mini-chain. Imports stdlib.ChainComplex, stdlib.Adjunction (for vocabulary; not used in the proofs). Reused by stdlib.D1_LoopExpansion (derived_functor_level appears in derived_vs_loop_at_0) and via it D1_LoopConvergence.",
+    "topic": "Models the 'n-th derived functor' as correction_level n c := c / 2^n (renamed 2026-12-06 from derived_functor_level), proves levels decrease geometrically, partial sums derived_sum approach 2, and an 'exact functor' has vanishing defect. The homological vocabulary is naming only — the actual content is the geometric series over Q.",
+    "role": "Head of the D1 loop/derived mini-chain. Imports stdlib.ChainComplex, stdlib.Adjunction (for vocabulary; not used in the proofs). Reused by stdlib.D1_LoopExpansion (correction_level appears in derived_vs_loop_at_0) and via it D1_LoopConvergence.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa List", "stdlib.ChainComplex", "stdlib.Adjunction"],
     "err": {
@@ -4673,7 +4673,7 @@
     },
     "lemmas": [
       {"name": "pow2_pos", "kind": "Fixpoint", "role": "2^n как positive"},
-      {"name": "derived_functor_level", "kind": "Definition", "role": "уровень n := correction / 2^n"},
+      {"name": "correction_level", "kind": "Definition", "role": "уровень n := correction / 2^n [06.12.2026: имя до переименования — derived_functor_level]"},
       {"name": "derived_level_0", "kind": "Lemma", "role": "level 0 c == c (тождество, field)"},
       {"name": "derived_level_1", "kind": "Lemma", "role": "level 1 c == c/2"},
       {"name": "derived_level_2", "kind": "Lemma", "role": "level 2 c == c/4"},
@@ -4691,7 +4691,7 @@
       {"name": "derived_sum_2", "kind": "Lemma", "role": "sum 2 1 == 7/4"},
       {"name": "derived_sum_3", "kind": "Lemma", "role": "sum 3 1 == 15/8"},
       {"name": "derived_sum_bound", "kind": "Lemma", "role": "★ sum 3 1 < 2 (частичная сумма < предел 2)"},
-      {"name": "derived_defect", "kind": "Definition", "role": "дефект n := derived_functor_level n base_defect"},
+      {"name": "derived_defect", "kind": "Definition", "role": "дефект n := correction_level n base_defect"},
       {"name": "exact_functor_derived", "kind": "Lemma", "role": "дефект n 0 == 0 (точный функтор)"},
       {"name": "derived_defect_bounded_0", "kind": "Lemma", "role": "дефект 0 d == d"},
       {"name": "derived_defect_bounded_1", "kind": "Lemma", "role": "дефект 1 1 <= 1"},
@@ -4710,7 +4710,7 @@
       "caveat": "Over-branding: 'derived functor', 'resolution', 'exactness', 'defect' — имена; реальное содержание = геометрическая прогрессия 1+1/2+1/4+···. ChainComplex/Adjunction импортированы, но в доказательствах не задействованы; никакой гомологии не вычислено. DRIFT: STATUS-заголовок и derived_functor_count говорят 19, фактически 20 Qed."
     },
     "tags": ["geometric-series", "derived-functor", "naming-only", "Q", "over-branding", "exposition"],
-    "notes": "DRIFT: header STATUS and 'derived_functor_count := 19' claim 19 Qed; actual count is 20."
+    "notes": "DRIFT: header STATUS and 'derived_functor_count := 19' claim 19 Qed; actual count is 20. [2026-12-06: the header now says 20 Qed and calls the file a numeric model; the definition derived_functor_count := 19 is unchanged.]"
   },
   {
     "num": 1174,
@@ -4766,7 +4766,7 @@
     "cluster": "stdlib",
     "title": "Loop correction := g^n/n! (perturbative loop expansion = exp Taylor terms) over Q, decreasing for small g",
     "topic": "Defines loop_correction n g := g^n / n! (with local fact and Qpow), proves R^0=1 (tree level), R^1=g, R^2=g^2/2, evaluates at g=1/10 (1, 1/10, 1/200, 1/6000), shows successive corrections decrease, and links to D1_DerivedFunctor at level 0. The QFT 'loop expansion from GG adjunction' is naming; content = Taylor terms of exp.",
-    "role": "Middle of the D1 loop chain: imports stdlib.D1_DerivedFunctor (derived_functor_level) and provides loop_correction to stdlib.D1_LoopConvergence. fact/Qpow defined locally here.",
+    "role": "Middle of the D1 loop chain: imports stdlib.D1_DerivedFunctor (correction_level) and provides loop_correction to stdlib.D1_LoopConvergence. fact/Qpow defined locally here.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa List", "stdlib.D1_DerivedFunctor"],
     "err": {
@@ -4789,7 +4789,7 @@
       {"name": "loop_3_at_tenth", "kind": "Lemma", "role": "lc 3 (1/10) == 1/6000"},
       {"name": "loop_decreasing_12", "kind": "Lemma", "role": "★ lc 2 < lc 1 при g=1/10 (2-петля < 1-петля)"},
       {"name": "loop_decreasing_23", "kind": "Lemma", "role": "lc 3 < lc 2 при g=1/10"},
-      {"name": "derived_vs_loop_at_0", "kind": "Lemma", "role": "derived_functor_level 0 1 == lc 0 (1/10) (мост к D1_DerivedFunctor)"},
+      {"name": "derived_vs_loop_at_0", "kind": "Lemma", "role": "correction_level 0 1 == lc 0 (1/10) (мост к D1_DerivedFunctor)"},
       {"name": "loop_bounded_by_coupling", "kind": "Lemma", "role": "lc 1 (1/10) <= 1/10 (1-петля ограничена связью)"},
       {"name": "loop_expansion_framework", "kind": "Theorem", "role": "★ свод: R^0=1, R^1=1/10, R^2<R^1, R^3<R^2"},
       {"name": "loop_expansion_count", "kind": "Definition", "role": "счётчик := 16 (расходится с фактическими 13 Qed)"}

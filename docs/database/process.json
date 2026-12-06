@@ -426,7 +426,7 @@
       {"name": "elements_criterion_complementary", "kind": "Theorem", "role": "P3 строго сильнее изо: критерий невидим ElementsFunctor (реэкспорт)"},
       {"name": "embed_forget_complementary", "kind": "Theorem", "role": "forget(embed S) = S (круговой обход вверх-вниз = id)"},
       {"name": "complementarity_asymmetry", "kind": "Theorem", "role": "обратный обход forget-затем-embed ≠ id: свидетель — коединица"},
-      {"name": "complementarity_not_equivalence", "kind": "Theorem", "role": "не всякая система забираема ⟹ сопряжение НЕ эквивалентность (P1)"},
+      {"name": "complementarity_forget_partial", "kind": "Theorem", "role": "существует система уровня LS L, которую нельзя опустить: forget частичен (P1). [06.12.2026: имя до переименования — complementarity_not_equivalence; над дном иерархии соседние уровни эквивалентны — category/LevelEmbeddingEquivalence.v.]"},
       {"name": "odd_subseq", "kind": "Definition", "role": "нечётная подпоследовательность процесса R(2n+1)"},
       {"name": "even_subseq", "kind": "Definition", "role": "чётная подпоследовательность R(2n)"},
       {"name": "odd_subseq_cauchy", "kind": "Lemma", "role": "нечётная подпоследовательность Cauchy, если R Cauchy"},
@@ -465,7 +465,7 @@
       "caveat": "Категорная теория (сопряжения, монады, треугольники) классична — ~20 лемм P2_* реэкспортируют LevelAdjunction.v (25 Qed). Ново только переименование в язык закона P2 и наблюдения о Лейбниц-тождестве/неэквивалентности. Дрейф: заголовок 35 Qed, фактически 28 (9 Definition среди 37 деклараций). Импортирует classic."
     },
     "tags": ["P2", "complementarity", "adjunction", "monad", "comonad", "category", "new-framing", "process", "reframing"],
-    "notes": "Дрейф: заголовок STATUS заявляет 35 Qed, фактически 28 Qed (37 именованных деклараций, из них 9 Definition без Qed: P2_categorical, odd_subseq, even_subseq, sum_component, diff_component, level_monad, monad_unit, level_comonad, comonad_counit). 0 собственных Axiom/Parameter, но импортирует classic (через Classical + Core). 39 Check-команд в конце (не декларации)."
+    "notes": "Дрейф: заголовок STATUS заявляет 35 Qed, фактически 28 Qed (37 именованных деклараций, из них 9 Definition без Qed: P2_categorical, odd_subseq, even_subseq, sum_component, diff_component, level_monad, monad_unit, level_comonad, comonad_counit). 0 собственных Axiom/Parameter, но импортирует classic (через Classical + Core). 39 Check-команд в конце (не декларации). [06.12.2026: шапка приведена к счёту — 28 Qed; направление в шапке — embed левый сопряжённый; строка AXIOMS — none: по компилятору все 37 объявлений замкнуты.]"
   },
   {
     "num": 700,
@@ -1638,7 +1638,7 @@
       "claim": "Категория переосмыслена как P4-процесс конечных подкатегорий {C_n} (level_bounded + stage_monotone = восходящая цепь), с process-функторами (строгий моноид) и нат.преобразованиями (законы через morphism_eq) над ToS-системами.",
       "caveat": "Все категорные законы (моноид эндофункторов, аксиомы нат.преобразований) классичны и здесь доказываются тривиально (reflexivity / поточечно). Ново только P4-обрамление 'категория = конечно-стадийный процесс' и ограничение на level-bounded системы; функториальность по морфизмам и собственно колимит НЕ строятся."
     },
-    "notes": "STATUS-заголовок 'и 20 Qed' совпадает с фактическим (20). Заголовок честно помечает AXIOMS: classic (унаследован через SystemCategory/Classical), но собственных Axiom/Parameter в файле 0.",
+    "notes": "STATUS-заголовок 'и 20 Qed' совпадает с фактическим (20). Заголовок честно помечает AXIOMS: classic (унаследован через SystemCategory/Classical), но собственных Axiom/Parameter в файле 0. [06.12.2026: строка AXIOMS шапки — none: по компилятору все 30 объявлений замкнуты, classic в утверждения файла не входит.]",
     "tags": ["category", "process", "functor", "natural-transformation", "P4", "finite-diagram", "new-framing", "system-morphism"]
   },
   {
@@ -8827,8 +8827,8 @@
     "err": {
       "elements": "точечные пары (R1 n, R2 n), разности f n - g n, чередующиеся последовательности, диагональ chain n n.",
       "roles": "проекции process_fst/snd, инъекции coproduct_inj1/2, универсальный медиатор (единственность спаривания), ядро kernel.",
-      "rules": "универсальные свойства (product_universal), сохранение Коши (product_cauchy/equalizer_cauchy/sum_cauchy), коммутативность.",
-      "p4": "ключевая P4-позиция файла: направленный КОЛИМИТ есть сам процесс (directed_colimit chain = fun n => chain n n) — НИКАКОГО завершённого колимита не нужно; стадии диаграммы и есть процесс. Колимит = потенциальное разворачивание, не актуальная бесконечность."
+      "rules": "универсальные свойства (product_projections), сохранение Коши (product_cauchy/equalizer_cauchy/sum_cauchy), коммутативность.",
+      "p4": "ключевая P4-позиция файла: направленный КОЛИМИТ есть сам процесс (chain_diagonal chain = fun n => chain n n; имя до 06.12.2026 — directed_colimit) — НИКАКОГО завершённого колимита не нужно; стадии диаграммы и есть процесс. Колимит = потенциальное разворачивание, не актуальная бесконечность."
     },
     "lemmas": [
       {"name": "process_product", "kind": "Definition", "role": "произведение двух Q-процессов: точечное спаривание fun n => (R1 n, R2 n)"},
@@ -8837,7 +8837,7 @@
       {"name": "product_fst", "kind": "Lemma", "role": "fst восстанавливает первую компоненту"},
       {"name": "product_snd", "kind": "Lemma", "role": "snd восстанавливает вторую компоненту"},
       {"name": "product_cauchy", "kind": "Lemma", "role": "произведение Коши, если обе компоненты Коши"},
-      {"name": "product_universal", "kind": "Lemma", "role": "универсальное свойство: спаривание единственно (== по компонентам)"},
+      {"name": "product_projections", "kind": "Lemma", "role": "проекции произведения возвращают компоненты (== по компонентам). [06.12.2026: имя до переименования — product_universal; единственность спаривания — process/ProcessChainLimit.v, pairing_unique.]"},
       {"name": "product_comm", "kind": "Lemma", "role": "коммутативность произведения (fst(AxB)==snd(BxA))"},
       {"name": "product_const", "kind": "Lemma", "role": "произведение констант = пара констант"},
       {"name": "equalizer_process", "kind": "Definition", "role": "эквалайзер f,g = разность fun n => f n - g n"},
@@ -8851,9 +8851,9 @@
       {"name": "process_coproduct", "kind": "Definition", "role": "копроизведение = чередование: чётные n→R1(n/2), нечётные→R2(n/2)"},
       {"name": "coproduct_inj1", "kind": "Lemma", "role": "инъекция 1: R1(k) на позиции 2k"},
       {"name": "coproduct_inj2", "kind": "Lemma", "role": "инъекция 2: R2(k) на позиции 2k+1"},
-      {"name": "directed_colimit", "kind": "Definition", "role": "★ направленный колимит цепи = диагональ fun n => chain n n (сам процесс)"},
-      {"name": "colimit_const", "kind": "Lemma", "role": "колимит постоянных цепей постоянен"},
-      {"name": "colimit_diagonal", "kind": "Lemma", "role": "directed_colimit chain n = chain n n (определительная)"},
+      {"name": "chain_diagonal", "kind": "Definition", "role": "★ диагональ цепи: fun n => chain n n (сам процесс). [06.12.2026: имя до переименования — directed_colimit; для согласованной цепи диагональ — её предел: process/ProcessChainLimit.v, diagonal_is_the_limit.]"},
+      {"name": "chain_diagonal_const", "kind": "Lemma", "role": "диагональ постоянной цепи постоянна [06.12.2026: имя до переименования — colimit_const]"},
+      {"name": "chain_diagonal_unfold", "kind": "Lemma", "role": "chain_diagonal chain n = chain n n (определительная) [06.12.2026: имя до переименования — colimit_diagonal]"},
       {"name": "process_sum", "kind": "Definition", "role": "сумма процессов fun n => R1 n + R2 n"},
       {"name": "sum_cauchy", "kind": "Lemma", "role": "сумма Коши, если обе Коши"},
       {"name": "sum_comm", "kind": "Lemma", "role": "коммутативность суммы"},
@@ -8861,9 +8861,9 @@
       {"name": "sum_equalizer_connection", "kind": "Lemma", "role": "разность как эквалайзер: eq(R1,R2) == sum(R1, -R2)"}
     ],
     "key_lemmas": [
-      {"name": "directed_colimit", "analysis": "Идейное ядро файла и его P4-вклад: колимит направленной цепи процессов определён как ДИАГОНАЛЬ fun n => chain n n — т.е. колимит НЕ строится как завершённый объект, а ОТОЖДЕСТВЛЯЕТСЯ с процессом, чьи стадии суть диаграмма. Это переформулировка классического直 colim в онтологии 'процесс=потенциал': нет 'предельного объекта на бесконечности', есть само разворачивание. Лем colimit_const/colimit_diagonal лишь фиксируют корректность; вся новизна — в самой дефиниции-наблюдении.", "tags": ["colimit", "diagonal", "P4", "process-ontology"]},
+      {"name": "chain_diagonal", "analysis": "Идейное ядро файла и его P4-вклад: колимит направленной цепи процессов определён как ДИАГОНАЛЬ fun n => chain n n — т.е. колимит НЕ строится как завершённый объект, а ОТОЖДЕСТВЛЯЕТСЯ с процессом, чьи стадии суть диаграмма. Это переформулировка классического直 colim в онтологии 'процесс=потенциал': нет 'предельного объекта на бесконечности', есть само разворачивание. Лем chain_diagonal_const/chain_diagonal_unfold лишь фиксируют корректность; вся новизна — в самой дефиниции-наблюдении. [06.12.2026: определение и леммы переименованы — было directed_colimit, colimit_const, colimit_diagonal.]", "tags": ["colimit", "diagonal", "P4", "process-ontology"]},
       {"name": "equalizer_cauchy", "analysis": "Наиболее содержательное доказательство файла (а не одно reflexivity/lra): эквалайзер f-g сохраняет Коши через eps/2-расщепление, Nat.max двух порогов и ручную триангуляцию Qabs(a + -(b)) с разбором знака g m - g n (Qlt_le_dec, Qabs_pos/neg). Образцовое для process_sum/sum_cauchy. Классически тривиально; здесь — честная работа с Qabs из-за отсутствия R и автоматики по Qabs.", "tags": ["cauchy", "qabs", "equalizer", "method"]},
-      {"name": "product_universal", "analysis": "Универсальное свойство произведения сведено к product_fst/product_snd + lra: проекции точечно совпадают с компонентами. 'Единственность медиатора' здесь — поточечное равенство ==, а не категориальное доказательство в SystemCat; это упрощённая (поточечная) реализация UMP, что и есть граница честности файла.", "tags": ["universal-property", "product", "pointwise"]}
+      {"name": "product_projections", "analysis": "Универсальное свойство произведения сведено к product_fst/product_snd + lra: проекции точечно совпадают с компонентами. 'Единственность медиатора' здесь — поточечное равенство ==, а не категориальное доказательство в SystemCat; это упрощённая (поточечная) реализация UMP, что и есть граница честности файла. [06.12.2026: лемма переименована — было product_universal.]", "tags": ["universal-property", "product", "pointwise"]}
     ],
     "classical_counterpart": "Категориальные пределы/копределы в Set/Top/Ab: бинарное произведение (UMP), эквалайзер ker(f-g), бинарное копроизведение (дизъюнктное объединение), направленный колимит lim->. Все четыре стандартны (Mac Lane). NEW здесь — реализация в онтологии RealProcess=nat->Q + переформулировка направленного колимита как самой диагонали процесса (колимит = потенциальное разворачивание, не завершённый объект); UMP даны поточечно (==), а не как полноценные категориальные универсальности.",
     "uniqueness": {
@@ -8873,7 +8873,7 @@
       "caveat": "Содержание классическое (пределы/копределы, теория категорий). Ново только обрамление 'процесс=потенциал' и диагональная реализация колимита. Универсальные свойства даны ПОТОЧЕЧНО (==), не как полные категориальные UMP в SystemCat. Дрейф заголовка: STATUS говорит 25 Qed, фактически 20 (плюс 7 Definition без доказательства и блок Check)."
     },
     "tags": ["process", "category", "limits", "colimits", "equalizer", "cauchy", "P4", "new-framing"],
-    "notes": "DRIFT: STATUS-заголовок заявляет '25 Qed', фактический grep даёт 20 Qed. Файл содержит 28 именованных деклараций (7 Definition без proof + 20 Lemma/Theorem с Qed + 1 счётная Definition нет; точнее 8 Definition + 20 проверяемых). Завершающий блок Check не влияет на счёт."
+    "notes": "DRIFT: STATUS-заголовок заявляет '25 Qed', фактический grep даёт 20 Qed. Файл содержит 28 именованных деклараций (7 Definition без proof + 20 Lemma/Theorem с Qed + 1 счётная Definition нет; точнее 8 Definition + 20 проверяемых). Завершающий блок Check не влияет на счёт. [06.12.2026: шапка приведена к счёту — 20 Qed.]"
   },
   {
     "num": 873,
@@ -30090,7 +30090,7 @@
     "imports": [
       "Stdlib: QArith Qabs Lia ZArith Lqa PeanoNat",
       "process.ProcessCore (RealProcess, is_Cauchy, process_equiv)",
-      "process.ProcessLimitColimit (process_product, directed_colimit)"
+      "process.ProcessLimitColimit (process_product, chain_diagonal)"
     ],
     "err": {
       "elements": "процессы nat -> Q; процессы пар nat -> Q * Q; цепи процессов (таблица chain k n: член k, стадия n).",
@@ -30196,7 +30196,7 @@
       "score": 1,
       "level": "exposition",
       "claim": "Точное условие, при котором диагональ цепи процессов есть её предел, и контрпример вне этого условия; единственность спаривания для процесса пар.",
-      "caveat": "Математика классическая (двойная последовательность Коши и её диагональ; единственность предела с точностью до нулевого расстояния). Файл закрывает расхождение страницы 14.6 с формализацией: directed_colimit был голым определением. [05.12.2026, Часть XIV, шаг 2, решение автора 80-а; все 34 утверждения замкнуты по компилятору.]"
+      "caveat": "Математика классическая (двойная последовательность Коши и её диагональ; единственность предела с точностью до нулевого расстояния). Файл закрывает расхождение страницы 14.6 с формализацией: chain_diagonal (до 06.12.2026 — directed_colimit) был голым определением. [05.12.2026, Часть XIV, шаг 2, решение автора 80-а; все 34 утверждения замкнуты по компилятору.]"
     },
     "tags": [
       "process",

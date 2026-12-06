@@ -100,7 +100,7 @@
    "claim": "элементов (`iso_gives_element_bijection`) — но, как мы сейчас увидим, *не* лейбницево",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ERR_Categorical.v:343): Theorem iso_gives_element_bijection : forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> exists (h : ElemOf L S1 -> ElemOf L S2), is_iso TypeCat (ElemOf L S1) (ElemOf L S2) h. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:344): Theorem iso_gives_element_bijection : forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> exists (h : ElemOf L S1 -> ElemOf L S2), is_iso TypeCat (ElemOf L S1) (ElemOf L S2) h. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 84,
@@ -118,7 +118,7 @@
    "claim": "- **Изоморфизм *не* влечёт лейбницева равенства:** существуют системы, изоморфные в `SystemCat`, но не равные как объекты Rocq (`P3_strictly_stronger_than_iso`, `iso_not_implies_P3`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение дословно совпадает с P3_strictly_stronger_than_iso; доказательство — ссылка на него. Страница называет оба имени одной строкой. Формулировка сверена с файлом (ERR_Categorical.v:158): Theorem iso_not_implies_P3 : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение дословно совпадает с P3_strictly_stronger_than_iso; доказательство — ссылка на него. Страница называет оба имени одной строкой. Формулировка сверена с файлом (ERR_Categorical.v:159): Theorem iso_not_implies_P3 : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 87,
@@ -127,7 +127,7 @@
    "claim": "Вместе это и есть `P3_separation_categorical`: *изоморфизм строго слабее лейбницева",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ERR_Categorical.v:166): Theorem P3_separation_categorical : ~ (forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> S1 = S2). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:167): Theorem P3_separation_categorical : ~ (forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> S1 = S2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 89,
@@ -145,7 +145,7 @@
    "claim": "(`position_bound_not_iso_invariant`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ERR_Categorical.v:316): Theorem position_bound_not_iso_invariant : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ sys_pos_bound L3 S1 <> sys_pos_bound L3 S2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:317): Theorem position_bound_not_iso_invariant : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ sys_pos_bound L3 S1 <> sys_pos_bound L3 S2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 97,
@@ -306,7 +306,7 @@
    "claim": "[^5]: `ERR_Categorical.v`: `P3_eq_implies_iso`, `iso_implies_predicate_equiv`, `P3_strictly_stronger_than_iso`, `iso_not_implies_P3`, `P3_separation_categorical`, `position_bound_not_iso_invariant`, `well_formed_iso_invariant`, `err_decomposition`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ERR_Categorical.v:288): Theorem well_formed_iso_invariant : forall (L : Level) (P : System L -> Prop) (Hpres : forall (S1 S2 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S1), is_iso_pair L f g -> P S1 -> P S2), forall (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> P S1 -> P S2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ERR_Categorical.v:289): Theorem well_formed_iso_invariant : forall (L : Level) (P : System L -> Prop) (Hpres : forall (S1 S2 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S1), is_iso_pair L f g -> P S1 -> P S2), forall (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_iso (SystemCat L) S1 S2 f -> P S1 -> P S2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 148,
@@ -315,7 +315,7 @@
    "claim": "[^5]: `ERR_Categorical.v`: `P3_eq_implies_iso`, `iso_implies_predicate_equiv`, `P3_strictly_stronger_than_iso`, `iso_not_implies_P3`, `P3_separation_categorical`, `position_bound_not_iso_invariant`, `well_formed_iso_invariant`, `err_decomposition`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Первая часть утверждения (у каждого элемента есть образ) верна по определению отображения; содержательна вторая — сохранение критерия. Страница приводит имя в перечне сноски, отдельного тезиса на нём не строит. Формулировка сверена с файлом (ERR_Categorical.v:358): Theorem err_decomposition : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), (forall e : ElemOf L S1, exists e' : ElemOf L S2, sm_map L S1 S2 f e = e') /\\ (forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e -> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Первая часть утверждения (у каждого элемента есть образ) верна по определению отображения; содержательна вторая — сохранение критерия. Страница приводит имя в перечне сноски, отдельного тезиса на нём не строит. Формулировка сверена с файлом (ERR_Categorical.v:359): Theorem err_decomposition : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), (forall e : ElemOf L S1, exists e' : ElemOf L S2, sm_map L S1 S2 f e = e') /\\ (forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e -> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e)). По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

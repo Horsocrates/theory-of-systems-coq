@@ -90,7 +90,7 @@
    "claim": "(`monad_is_identity`), а двойственная комонада $\\texttt{embed}\\circ\\texttt{forget}$ изоморфна",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:254): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 101,
@@ -99,7 +99,7 @@
    "claim": "**(1) Уровни (Глава 14.4).**  $\\texttt{embed}\\dashv\\texttt{forget}$ — настоящее категорное\nсопряжение между $\\Sys(L)$ и $\\Sys(LS L)$, машинная форма дополнительности; единица-изоморфизм;\n`forget` частичен (P1), и эта обструкция стоит на уровне тождества свидетеля: с точностью до\nизоморфизма соседние уровни выше дна эквивалентны (`level_equiv_above_bottom`, 14.4). Ярус: **0 аксиом**.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место 5.3. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_not_equivalence и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
+   "note": "Место 5.3. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_forget_partial (до 06.12.2026 — complementarity_not_equivalence) и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
   },
   {
    "line": 103,
@@ -228,12 +228,12 @@
   },
   {
    "line": 204,
-   "theorem": "adjunction_unique_up_to_iso",
+   "theorem": "id_adjunction_is_adjunction",
    "file": "src/stdlib/Adjunction.v",
-   "claim": "(Лемма `adjunction_unique_up_to_iso` в файле — *placeholder* тождественного случая, а *не* общая теорема единственности правого сопряжённого: последняя не формализована.)",
+   "claim": "(Лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction` — тождественный случай; общая теорема единственности правого сопряжённого — горизонт.)",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение: тождественное сопряжение есть сопряжение — то же, что id_is_adjunction. Страница сама называет лемму заглушкой тождественного случая и говорит, что общая единственность не формализована. Имя обещает больше формулы — место П13. Формулировка сверена с файлом (stdlib/Adjunction.v:102): Theorem adjunction_unique_up_to_iso : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение: тождественное сопряжение есть сопряжение — то же, что id_is_adjunction. Слово автора 91-б (06.12.2026): лемма переименована (было adjunction_unique_up_to_iso); страница называет её повтором тождественного случая, общая единственность правого сопряжённого — горизонт. Место П13 закрыто. Формулировка сверена с файлом (stdlib/Adjunction.v:102): Theorem id_adjunction_is_adjunction : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 205,
@@ -276,7 +276,7 @@
    "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:271): Theorem monad_unit_is_iso : forall L S, is_isomorphism L (monad_unit L S). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:274): Theorem monad_unit_is_iso : forall L S, is_isomorphism L (monad_unit L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 207,
@@ -285,7 +285,7 @@
    "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:300): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 208,
@@ -352,46 +352,46 @@
   {
    "line": 210,
    "theorem": null,
-   "claim": "(9 Qed по грэпу; баннер «12»; 0 Admitted)",
+   "claim": "(9 Qed; 0 Admitted)",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 5.8. 05.12.2026, первая вычитка. Счёт страницы верен: в файле 9 Qed. В шапке foundation/ERRGaugeFunctorSynthesis.v стоит «12 Qed» — место П12 таблицы (шапки файлов, по слову автора)."
+   "note": "Место 5.8. 05.12.2026, первая вычитка. Счёт страницы верен: в файле 9 Qed. Слово автора 90-а (06.12.2026): шапка и заключительный комментарий foundation/ERRGaugeFunctorSynthesis.v приведены к счёту (9 Qed) и к содержанию файла; слова «по грэпу» и «баннер „12“» со страницы сняты. Место П12 закрыто."
   },
   {
    "line": 210,
    "theorem": "distinction_is_category",
    "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:70): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:76): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 210,
    "theorem": "gauge_is_automorphism",
    "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:82): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:88): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 210,
    "theorem": "generators_match_sm",
    "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:99): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:105): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 210,
    "theorem": "err_gauge_synthesis",
    "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; баннер «12»; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:115): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:121): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

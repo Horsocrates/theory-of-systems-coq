@@ -35,7 +35,7 @@
 
     Builds on: process/ProcessCore.v (RealProcess, is_Cauchy, process_equiv),
                process/ProcessLimitColimit.v (process_product,
-               directed_colimit).
+               chain_diagonal).
 
     STATUS: 34 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: December 2026
@@ -194,10 +194,10 @@ Qed.
 
 (** The diagonal of a coherent chain is Cauchy. *)
 Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess,
-  coherent_chain chain -> is_Cauchy (directed_colimit chain).
+  coherent_chain chain -> is_Cauchy (chain_diagonal chain).
 Proof.
   intros chain Hc eps Heps. destruct (Hc eps Heps) as [N HN].
-  exists N. intros m n Hm Hn. unfold directed_colimit.
+  exists N. intros m n Hm Hn. unfold chain_diagonal.
   apply HN; assumption.
 Qed.
 
@@ -207,16 +207,16 @@ Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess,
   coherent_chain chain ->
   forall eps : Q, 0 < eps ->
     exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat ->
-      Qabs (chain k n - directed_colimit chain n) < eps.
+      Qabs (chain k n - chain_diagonal chain n) < eps.
 Proof.
   intros chain Hc eps Heps. destruct (Hc eps Heps) as [N HN].
-  exists N. intros k n Hk Hn. unfold directed_colimit.
+  exists N. intros k n Hk Hn. unfold chain_diagonal.
   apply HN; assumption.
 Qed.
 
 (** A coherent chain tends to its diagonal. *)
 Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess,
-  coherent_chain chain -> chain_tends_to chain (directed_colimit chain).
+  coherent_chain chain -> chain_tends_to chain (chain_diagonal chain).
 Proof.
   intros chain Hc eps Heps.
   destruct (coherent_members_near_diagonal chain Hc eps Heps) as [N HN].
@@ -270,13 +270,13 @@ Qed.
 Theorem diagonal_is_the_limit : forall chain : nat -> RealProcess,
   coherent_chain chain ->
   forall L : RealProcess,
-    chain_tends_to chain L <-> L ~~ directed_colimit chain.
+    chain_tends_to chain L <-> L ~~ chain_diagonal chain.
 Proof.
   intros chain Hc L. split.
-  - intro HL. apply (chain_limit_unique chain L (directed_colimit chain) HL).
+  - intro HL. apply (chain_limit_unique chain L (chain_diagonal chain) HL).
     apply coherent_chain_tends_to_diagonal. exact Hc.
   - intro Heq.
-    apply (chain_limit_respects_equiv chain (directed_colimit chain) L).
+    apply (chain_limit_respects_equiv chain (chain_diagonal chain) L).
     + apply coherent_chain_tends_to_diagonal. exact Hc.
     + apply process_equiv_sym. exact Heq.
 Qed.
@@ -286,7 +286,7 @@ Theorem coherent_limit_is_cauchy : forall (chain : nat -> RealProcess) (L : Real
   coherent_chain chain -> chain_tends_to chain L -> is_Cauchy L.
 Proof.
   intros chain L Hc HL.
-  apply (equiv_cauchy_l (directed_colimit chain) L).
+  apply (equiv_cauchy_l (chain_diagonal chain) L).
   - apply process_equiv_sym.
     apply (proj1 (diagonal_is_the_limit chain Hc L)). exact HL.
   - apply coherent_diagonal_cauchy. exact Hc.
@@ -302,7 +302,7 @@ Definition stage_chain (R : RealProcess) : nat -> RealProcess :=
   fun k => const_process (R k).
 
 Lemma stage_chain_diagonal : forall (R : RealProcess) (n : nat),
-  directed_colimit (stage_chain R) n = R n.
+  chain_diagonal (stage_chain R) n = R n.
 Proof.
   intros R n. reflexivity.
 Qed.
@@ -357,9 +357,9 @@ Proof.
   - reflexivity.
 Qed.
 
-Lemma spike_chain_diagonal : forall n : nat, directed_colimit spike_chain n = 1.
+Lemma spike_chain_diagonal : forall n : nat, chain_diagonal spike_chain n = 1.
 Proof.
-  intros n. unfold directed_colimit, spike_chain. rewrite Nat.eqb_refl.
+  intros n. unfold chain_diagonal, spike_chain. rewrite Nat.eqb_refl.
   reflexivity.
 Qed.
 
@@ -374,7 +374,7 @@ Qed.
 
 (** Its diagonal is constantly 1 and is not equivalent to the zero process. *)
 Theorem spike_diagonal_not_zero :
-  ~ (const_process 0 ~~ directed_colimit spike_chain).
+  ~ (const_process 0 ~~ chain_diagonal spike_chain).
 Proof.
   intro H. assert (Hhalf : 0 < 1#2) by reflexivity.
   destruct (H (1#2) Hhalf) as [N HN].
@@ -395,15 +395,15 @@ Qed.
 Theorem diagonal_not_limit_without_coherence :
   exists (chain : nat -> RealProcess) (L : RealProcess),
     chain_tends_to chain L /\
-    ~ (L ~~ directed_colimit chain) /\
-    ~ chain_tends_to chain (directed_colimit chain).
+    ~ (L ~~ chain_diagonal chain) /\
+    ~ chain_tends_to chain (chain_diagonal chain).
 Proof.
   exists spike_chain. exists (const_process 0).
   split; [ exact spike_chain_tends_to_zero | split ].
   - exact spike_diagonal_not_zero.
   - intro Hd. apply spike_diagonal_not_zero.
     exact (chain_limit_unique spike_chain (const_process 0)
-             (directed_colimit spike_chain) spike_chain_tends_to_zero Hd).
+             (chain_diagonal spike_chain) spike_chain_tends_to_zero Hd).
 Qed.
 
 (** The step chain: member k is 1 before stage k and 0 from stage k on. *)
@@ -424,13 +424,13 @@ Proof.
   - apply Nat.ltb_ge in E. lia.
 Qed.
 
-Lemma step_chain_diagonal : forall n : nat, directed_colimit step_chain n = 0.
+Lemma step_chain_diagonal : forall n : nat, chain_diagonal step_chain n = 0.
 Proof.
-  intros n. unfold directed_colimit. apply step_chain_late. apply Nat.le_refl.
+  intros n. unfold chain_diagonal. apply step_chain_late. apply Nat.le_refl.
 Qed.
 
 Theorem step_chain_tends_to_diagonal :
-  chain_tends_to step_chain (directed_colimit step_chain).
+  chain_tends_to step_chain (chain_diagonal step_chain).
 Proof.
   intros eps Heps. exists 0%nat. intros k _. exists k. intros n Hn.
   rewrite step_chain_diagonal. rewrite (step_chain_late k n Hn).
@@ -451,8 +451,8 @@ Qed.
 (** Coherence is sufficient and not necessary: the step chain tends to its
     diagonal, the diagonal is Cauchy, and the chain is not coherent. *)
 Theorem coherence_sufficient_not_necessary :
-  chain_tends_to step_chain (directed_colimit step_chain) /\
-  is_Cauchy (directed_colimit step_chain) /\
+  chain_tends_to step_chain (chain_diagonal step_chain) /\
+  is_Cauchy (chain_diagonal step_chain) /\
   ~ coherent_chain step_chain.
 Proof.
   split; [ exact step_chain_tends_to_diagonal | split ].
@@ -474,14 +474,14 @@ Theorem process_chain_limit_synthesis :
       pair_process_eq p (process_product R1 R2)) /\
   (* coherent chain: the diagonal is Cauchy and is the limit, unique up to ~~ *)
   (forall chain : nat -> RealProcess, coherent_chain chain ->
-      is_Cauchy (directed_colimit chain) /\
+      is_Cauchy (chain_diagonal chain) /\
       (forall L : RealProcess,
-          chain_tends_to chain L <-> L ~~ directed_colimit chain)) /\
+          chain_tends_to chain L <-> L ~~ chain_diagonal chain)) /\
   (* a process is the limit of its own stages exactly when it is Cauchy *)
   (forall R : RealProcess, chain_tends_to (stage_chain R) R <-> is_Cauchy R) /\
   (* without coherence the diagonal need not be the limit *)
   (chain_tends_to spike_chain (const_process 0) /\
-   ~ (const_process 0 ~~ directed_colimit spike_chain)).
+   ~ (const_process 0 ~~ chain_diagonal spike_chain)).
 Proof.
   split; [ exact pairing_unique | split; [ | split ] ].
   - intros chain Hc. split.

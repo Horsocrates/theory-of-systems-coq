@@ -1,14 +1,14 @@
-(** * ERRCategory.v — E/R/R as a category: objects = ERR structures, morphisms = role-preserving maps
-    Elements: ERRObject, ERRMorphism, err_id, err_compose
+(** * ERRCategory.v — ERR objects and the monoid of bounded endomorphisms on each object
+    Elements: ERRObject, ERRMorphism, err_id, ERRBMorphism, err_bid, err_bcompose
     Roles:    identity → neutral, composition → combinator
     Rules:    associativity + identity laws (category axioms)
-    STATUS:   14 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 
-    KEY CLAIM: E/R/R IS a category, not merely "has categorical structure."
-    Objects = finite role-labeled structures.
-    Morphisms = maps preserving role assignment and rules.
-    Gauge groups = automorphism groups of these objects.
+    WHAT IS BUILT HERE: objects = finite role-labeled structures; on each object,
+    bounded maps preserving role assignment and rules, with identity and
+    associative composition. The category with arrows between different objects
+    is category/ERRCategoryRecord.v (ERRCat, an instance of the record Category).
 *)
 
 From Stdlib Require Import List PeanoNat Lia Bool.

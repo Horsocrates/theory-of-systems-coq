@@ -154,7 +154,8 @@ Qed.
 (* ================================================================= *)
 
 (** Formal statement: there exist systems S1, S2 at L3 with
-    an isomorphism between them, yet S1 <> S2. *)
+    an isomorphism between them, yet S1 <> S2.
+    The same statement as P3_strictly_stronger_than_iso, under a second name. *)
 Theorem iso_not_implies_P3 :
   exists (S1 S2 : System L3),
     (exists f, is_iso (SystemCat L3) S1 S2 f) /\ S1 <> S2.

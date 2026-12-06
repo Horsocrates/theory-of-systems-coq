@@ -28,7 +28,7 @@ ToS понимает *универсальные конструкции*: пре
 
 **Произведение — процесс пар.**  $A\times B$ есть поточечное спаривание
 `process_product`: $n\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты
-(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно
+(`product_fst`/`_snd`; одной леммой — `product_projections`), спаривание единственно
 (`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;
 вместе с существованием это универсальное свойство произведения — `product_universal_property`),
 и если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]
@@ -49,10 +49,10 @@ ToS понимает *универсальные конструкции*: пре
 не нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс
 
 $$
-\texttt{directed\_colimit}\ \mathrm{chain}\ =\ \lambda n. \mathrm{chain} n n
+\texttt{chain\_diagonal}\ \mathrm{chain}\ =\ \lambda n. \mathrm{chain} n n
 $$
 
-(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ
+(определение `chain_diagonal`; `chain_diagonal_unfold` — его развёртка). Пределом цепи диагональ
 делает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних
 стадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней
 стремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные
@@ -192,7 +192,7 @@ $\SetoidCat$ несёт конечные (ко)пределы, декартов�
 
 ---
 
-[^1]: `src/process/ProcessLimitColimit.v` (20 Qed, 0 Admitted). Модуль зависит от процессного стека, где закон исключённого третьего стоит в двух леммах `ProcessArithmetic.v`; утверждения файла на них не опираются — по `Print Assumptions` все 28 объявлений замкнуты. Ключевые имена: `process_product`, `product_universal`, `equalizer_process`, `equalizer_converges`, `equalizer_zero_means_equiv`, `process_coproduct`, `coproduct_inj1`/`_inj2`, `directed_colimit` и др.
+[^1]: `src/process/ProcessLimitColimit.v` (20 Qed, 0 Admitted). Модуль зависит от процессного стека, где закон исключённого третьего стоит в двух леммах `ProcessArithmetic.v`; утверждения файла на них не опираются — по `Print Assumptions` все 28 объявлений замкнуты. Ключевые имена: `process_product`, `product_projections`, `equalizer_process`, `equalizer_converges`, `equalizer_zero_means_equiv`, `process_coproduct`, `coproduct_inj1`/`_inj2`, `chain_diagonal` и др.
 [^2]: `src/process/ProcessCategory.v` (20 Qed, 0 Admitted; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`). Рядом — `src/process/ProcessUniversalAdjunction.v` (24 Qed; процессный слой; все 19 объявлений замкнуты): универсальное сопряжение на процессной стороне.
 [^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом: `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/`_beta2`/`_unique`; `eq_setoid`/`eq_incl`/`eq_mediator`, `eq_equalizes`/`eq_univ`/`eq_unique`.
 [^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.
