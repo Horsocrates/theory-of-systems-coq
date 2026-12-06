@@ -100,7 +100,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 167 | `src/foundation/AperyConstantERR.v` | 1 | 1 | 0 |
 | 171 | `src/foundation/AsymmetricDistinction.v` | 23 | 1 | 0 |
 | 179 | `src/foundation/Binarity.v` | 20 | 3 | 0 |
-| — | `src/foundation/BinarityVsTotality.v` | 7 | 3 | 0 |
+| 1959 | `src/foundation/BinarityVsTotality.v` | 7 | 3 | 0 |
 | 181 | `src/foundation/BitString.v` | 24 | 1 | 0 |
 | — | `src/foundation/BitStringCount.v` | 17 | 1 | 0 |
 | 1922 | `src/foundation/CantorNormalForm.v` | 13 | 2 | 0 |
@@ -117,18 +117,18 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/foundation/DistinctionCoDefinition.v` | 48 | 9 | 0 |
 | 229 | `src/foundation/DistinctionProcess.v` | 1 | 1 | 0 |
 | — | `src/foundation/DistinctionSideRole.v` | 11 | 2 | 0 |
-| — | `src/foundation/ERRActualization.v` | 2 | 1 | 0 |
+| 1969 | `src/foundation/ERRActualization.v` | 2 | 1 | 0 |
 | 242 | `src/foundation/ERRAutomorphism.v` | 3 | 1 | 0 |
-| — | `src/foundation/ERRBeingAndStatus.v` | 1 | 1 | 0 |
+| 1970 | `src/foundation/ERRBeingAndStatus.v` | 1 | 1 | 0 |
 | 244 | `src/foundation/ERRCategory.v` | 11 | 1 | 0 |
 | — | `src/foundation/ERRDynamicsLyapunov.v` | 3 | 1 | 0 |
 | 246 | `src/foundation/ERRFromDistinction.v` | 17 | 2 | 0 |
 | 247 | `src/foundation/ERRGaugeFunctorSynthesis.v` | 10 | 2 | 0 |
-| — | `src/foundation/ERRGrandTour.v` | 1 | 1 | 0 |
+| 1992 | `src/foundation/ERRGrandTour.v` | 1 | 1 | 0 |
 | 1999 | `src/foundation/ERRLink.v` | 1 | 1 | 0 |
 | 250 | `src/foundation/ERRProcess.v` | 16 | 1 | 0 |
-| — | `src/foundation/ERRStratification.v` | 20 | 1 | 0 |
-| — | `src/foundation/ERRSubobjectClassifier.v` | 3 | 1 | 0 |
+| 2010 | `src/foundation/ERRStratification.v` | 20 | 1 | 0 |
+| 2011 | `src/foundation/ERRSubobjectClassifier.v` | 3 | 1 | 0 |
 | 251 | `src/foundation/ERRWellFormedness.v` | 14 | 1 | 0 |
 | 1848 | `src/foundation/EulerCharProtectedInteger.v` | 6 | 1 | 0 |
 | 255 | `src/foundation/EulerProcessRoleLimit.v` | 3 | 1 | 0 |
@@ -139,7 +139,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/foundation/FourPathsOneSeries.v` | 8 | 1 | 0 |
 | 1841 | `src/foundation/GapPythagoreanBoundary.v` | 6 | 2 | 0 |
 | — | `src/foundation/GraphTransitionN2.v` | 4 | 1 | 0 |
-| — | `src/foundation/GroundedOrderedStructure.v` | 1 | 1 | 0 |
+| 2017 | `src/foundation/GroundedOrderedStructure.v` | 1 | 1 | 0 |
 | 277 | `src/foundation/H1AlgebraicDecider.v` | 3 | 3 | 0 |
 | 278 | `src/foundation/H1AlgebraicElement.v` | 3 | 2 | 1 |
 | 290 | `src/foundation/IndivisibleDistinction.v` | 2 | 1 | 0 |
@@ -148,19 +148,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 302 | `src/foundation/L5_NatFromHierarchy.v` | 14 | 2 | 0 |
 | 1885 | `src/foundation/LandauerFromP4.v` | 1 | 1 | 0 |
 | 313 | `src/foundation/LawsFromDistinction.v` | 77 | 6 | 0 |
-| — | `src/foundation/LevelAscent.v` | 15 | 1 | 0 |
-| — | `src/foundation/LevelNatIso.v` | 14 | 2 | 0 |
+| 2058 | `src/foundation/LevelAscent.v` | 15 | 1 | 0 |
+| 2059 | `src/foundation/LevelNatIso.v` | 14 | 2 | 0 |
 | 315 | `src/foundation/LevelStructure.v` | 1 | 1 | 0 |
 | 316 | `src/foundation/LiouvilleBeyondAlgebraic.v` | 4 | 1 | 2 |
 | 1915 | `src/foundation/LiouvilleTranscendence.v` | 14 | 3 | 2 |
 | 321 | `src/foundation/MeasurementSynthesis.v` | 1 | 1 | 0 |
-| — | `src/foundation/MetaPairStrength.v` | 10 | 4 | 0 |
+| 2060 | `src/foundation/MetaPairStrength.v` | 10 | 4 | 0 |
 | 328 | `src/foundation/MonicRationalRoot.v` | 5 | 3 | 1 |
 | 331 | `src/foundation/NestedDistinction.v` | 1 | 1 | 0 |
 | 1847 | `src/foundation/NormFormTowerBridge.v` | 4 | 1 | 0 |
 | 335 | `src/foundation/NumberIsVolume.v` | 1 | 1 | 0 |
 | 341 | `src/foundation/Ordinal.v` | 12 | 4 | 0 |
-| — | `src/foundation/OrdinalOrders.v` | 22 | 3 | 0 |
+| 2061 | `src/foundation/OrdinalOrders.v` | 22 | 3 | 0 |
 | 342 | `src/foundation/P4_Eliminates_AC.v` | 36 | 3 | 0 |
 | 343 | `src/foundation/P4_Eliminates_ATR.v` | 15 | 4 | 0 |
 | 344 | `src/foundation/P4_Eliminates_Infinity.v` | 17 | 4 | 0 |
@@ -174,7 +174,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1886 | `src/foundation/PowersetRoleType.v` | 3 | 1 | 0 |
 | 362 | `src/foundation/PrimalityOfOne.v` | 66 | 4 | 0 |
 | 364 | `src/foundation/PrinciplesFromLaws.v` | 27 | 4 | 0 |
-| — | `src/foundation/PrinciplesFromLawsDerived.v` | 22 | 1 | 0 |
+| 2063 | `src/foundation/PrinciplesFromLawsDerived.v` | 22 | 1 | 0 |
 | 365 | `src/foundation/PrinciplesToERR.v` | 9 | 2 | 0 |
 | 367 | `src/foundation/ProcessP4Synthesis.v` | 2 | 1 | 0 |
 | 1889 | `src/foundation/RecordingFromP4.v` | 2 | 1 | 1 |
@@ -184,10 +184,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1933 | `src/foundation/SequentialOrderP4.v` | 17 | 2 | 0 |
 | 381 | `src/foundation/SheafLaplacianQ.v` | 1 | 1 | 0 |
 | 396 | `src/foundation/StatusFromERR.v` | 4 | 1 | 0 |
-| — | `src/foundation/StatusMechanism.v` | 10 | 1 | 0 |
+| 2065 | `src/foundation/StatusMechanism.v` | 10 | 1 | 0 |
 | — | `src/foundation/StructuralPath.v` | 25 | 3 | 0 |
 | 1843 | `src/foundation/ThreeFifthsUnification.v` | 2 | 1 | 0 |
-| — | `src/foundation/TotalityNow.v` | 4 | 2 | 0 |
+| 2067 | `src/foundation/TotalityNow.v` | 4 | 2 | 0 |
 | 407 | `src/foundation/TransfiniteInduction.v` | 3 | 1 | 0 |
 | 408 | `src/foundation/TransfiniteInductionLevel.v` | 23 | 6 | 0 |
 | 411 | `src/foundation/UnistochasticFromGraph.v` | 6 | 2 | 0 |
@@ -2567,7 +2567,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/BinarityVsTotality.v`
+## #1959 — `src/foundation/BinarityVsTotality.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -2933,7 +2933,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/DistinctionCoDefinition.v`
+## #1965 — `src/foundation/DistinctionCoDefinition.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3014,7 +3014,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/ERRActualization.v`
+## #1969 — `src/foundation/ERRActualization.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3033,7 +3033,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/ERRBeingAndStatus.v`
+## #1970 — `src/foundation/ERRBeingAndStatus.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3110,7 +3110,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/ERRGrandTour.v`
+## #1992 — `src/foundation/ERRGrandTour.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3149,7 +3149,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/ERRStratification.v`
+## #2010 — `src/foundation/ERRStratification.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3176,7 +3176,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/ERRSubobjectClassifier.v`
+## #2011 — `src/foundation/ERRSubobjectClassifier.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3315,7 +3315,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/GroundedOrderedStructure.v`
+## #2017 — `src/foundation/GroundedOrderedStructure.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3412,76 +3412,76 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | I.5 Со-определение A и ¬ A, стр. 677, 1572, 1573 | верно | упоминание файла; проверено существование |
 | _файл целиком_ |  |  | I.6 Аксиоматический минимум и механизм статуса, стр. 112 | верно | закрыто 13.11 (Часть I, шаг 8): фраза не менялась; следом сказано, что закон L3 для произвольной пропозиции принадлежит слою B, а теоремами слоя C о нём являются поле exhaustive построенной записи и L3_binarity. |
 | _файл целиком_ | файл |  | II.3 Иерархический путь число как уровень, стр. 1192 | верно | упоминание файла; проверено существование |
-| `Law_of_Identity` (41) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 172 | верно | `Theorem Law_of_Identity : forall (A : Prop), A = A. Proof. reflexivity. Qed.` (:27). Closed under the global context. Запись `Distinction` в утверждении не участвует. |
-| `L1_through_distinction` (45) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 128, 187, 259 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «опирается на поля». Теоремы L1 — x = x, рефлексивность равенства; свойств записи доказательство не использует — страница теперь говорит это (стр. 212–214, 1251). |
-| `L1_through_distinction` (45) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 128, 187, 259 | верно | Формулировка совпадает: `forall D : Distinction, positive D = positive D /\ negative D = negative D` (:31), `intro D; split; reflexivity`. Closed under the global context. |
-| `L1_through_distinction` (45) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 128, 187, 259 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «запись Distinction уже несёт в себе всю необходимую информацию для L1». |
-| `L1_through_distinction` (45) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 128, 187, 259 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «через рефлексивность их типов Prop». |
-| `L1_distinction_preserves` (51) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 202, 261 | верно | `forall P : Prop, positive (distinction_of P) = P` (:37), `reflexivity`: проекция от конструктора вычисляется (`distinction_of` закрыто `Defined`). Print Assumptions: Closed under the global context; сама `distinction_of` построена на `classic`. |
-| `Law_of_NonContradiction` (59) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 298, 352 | верно | `Theorem Law_of_NonContradiction : forall (A : Prop), ~ (A /\ ~A)` (:45), `intros A [Ha Hna]. exact (Hna Ha)`. Closed under the global context. Вывод идёт из определения отрицания; запись `Distinction` не участвует. |
-| `L2_from_distinction` (64) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 318, 377 | верно | `L2_from_distinction : forall D, ~ (positive D /\ negative D)` (:50) = `L2_exclusivity` (Distinction.v:107) = `exact (exclusive D)`: проекция поля. Closed under the global context. |
-| `L2_from_distinction` (64) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 318, 377 | верно | Статус назван верно: заключение теоремы есть тип поля `exclusive`, доказательство — его проекция. Closed under the global context. |
-| `L2_from_distinction` (64) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 318, 377 | верно | Верно; в `LawsFromDistinction.v` и `Distinction.v` такого утверждения нет — это рассуждение главы. Проверено пробным файлом: `L2_fails_without_exclusive : ~ (forall D : NoExcl, ~ (ne_pos D /\ ne_neg D))`, Closed under the global context. |
-| `L2_from_distinction` (64) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 558, 1572 | верно | L2_from_distinction : forall D, ~ (positive D /\ negative D) (:50); доказательство — `exact L2_exclusivity`, то есть проекция поля exclusive. Глава так и говорит: закон дан полем, а не выведен из чего-то ещё. Closed under the global context. |
-| `L2_canonical` (69) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 342, 352, 811 | верно | `Theorem L2_canonical : forall P : Prop, ~ (P /\ ~P)` (:55) — то же утверждение, что `Law_of_NonContradiction` (:45), с другими именами переменных; `distinction_of` в нём нет. Closed under the global context. |
-| `L2_canonical` (69) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1817 | верно | В `distinction_of` поле заполнено термом `fun H => match H with conj p np => np p end`. То же утверждение — `L2_canonical : forall P : Prop, ~ (P /\ ~P)` (:55) и `Law_of_NonContradiction` (:45): Closed under the global context. |
-| `Law_of_ExcludedMiddle` (77) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 545, 575, 1260 | верно | `Theorem Law_of_ExcludedMiddle : forall (A : Prop), A \/ ~A. Proof. exact classic. Qed.` (:63). Print Assumptions: `Distinction.classic : forall P : Prop, P \/ ~ P`. Теорема повторяет аксиому под другим именем; статус назван верно. |
-| `Law_of_ExcludedMiddle` (77) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.4 ERR онтология системы, стр. 67 | верно | исправлено 13.11 (Часть I, шаг 5, слово автора): было «выведенные в Главе 3». L3 для произвольной пропозиции — аксиома classic. |
-| `L3_from_distinction` (81) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 558, 576, 585, 627, 636 | верно | `L3_from_distinction : forall D, positive D \/ negative D` (:67) = `L3_totality` (Distinction.v:117) = `exact (exhaustive D)`: проекция поля. Closed under the global context. Общая форма для произвольной пропозиции (`Law_of_ExcludedMiddle`, :63) — аксиома `classic`. |
-| `L3_from_distinction` (81) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 558, 576, 585, 627, 636 | верно | Print Assumptions `L3_from_distinction`: Closed under the global context. Заключение теоремы есть тип поля `exhaustive`; доказательство — его проекция. |
-| `L3_from_distinction` (81) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 558, 576, 585, 627, 636 | верно | Верно; проверено пробным файлом: у записи без `exhaustive` есть экземпляр со сторонами `False`, `False` (`L3_fails_without_exhaustive`, Closed). |
-| `L3_from_distinction` (81) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 558, 576, 585, 627, 636 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «пришлось бы для каждого конкретного D отдельно применять classic» — classic даёт positive D \/ ~ positive D и стороны не связывает; страница теперь говорит это и называет леммы о независимости полей. |
-| `L3_from_distinction` (81) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1598 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «как теоремы, выведенные в Главе 3». L3_from_distinction читает поле exhaustive; Closed under the global context. |
-| `L3_from_distinction` (81) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 583, 1573 | верно | L3_from_distinction : forall D, positive D \/ negative D (:67); доказательство — `exact L3_totality`, то есть проекция поля exhaustive. Closed under the global context: исчерпанность дана при построении экземпляра; в каноническом distinction_of её даёт аксиома classic (стр. 390–402 главы). |
-| `L3_from_distinction` (81) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 583, 1573 | верно | Доказательство — `exact L3_totality` (LawsFromDistinction.v:69); L3_totality (Distinction.v:117) — `exact (exhaustive D)`: обращение к полю через одну промежуточную теорему. Closed under the global context. |
-| `Law_of_SufficientReason` (93) | Theorem | Closed under the global context | I.2 Акт различия запись Distinction, стр. 456 | верно | `Law_of_SufficientReason : forall D, positive D -> ~ negative D` (LawsFromDistinction.v:79) — повторяет `L4_self_grounding`. Closed. Статус «теорема о записи» честный: источник (поле `exclusive`) назван. |
-| `Law_of_SufficientReason` (93) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 770, 795 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): добавлено, что теоремой представлено самообоснование из поля exclusive (Law_of_SufficientReason, L4_contra — из L4_self_grounding, Distinction.v). Closed under the global context. |
-| `Law_of_SufficientReason` (93) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 770, 795 | верно | `Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D)` (:79), `exact L4_self_grounding`. Closed under the global context. Блок кода страницы (стр. 752) отличается от исходника только скобками. |
-| `Law_of_SufficientReason` (93) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 770, 795 | верно | Совпадает с исходником (:79–:81; Distinction.v:128). Closed under the global context. |
-| `L4_contra` (98) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 785 | верно | `Theorem L4_contra : forall D : Distinction, negative D -> ~ positive D` (:84) = `L4_contrapositive` (Distinction.v:133), из поля `exclusive`. Closed under the global context. |
-| `L4_canonical` (103) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 798, 834 | верно | `Theorem L4_canonical : forall P : Prop, P -> ~~P` (:89). Closed under the global context. Запись `Distinction` в утверждении не участвует. |
-| `L4_double_negation` (108) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 817, 834, 845, 849, 1261 | верно | `Theorem L4_double_negation : forall P : Prop, ~~P -> P` (:94), `destruct (classic P)`. Print Assumptions: `Distinction.classic`. Текст доказательства на странице отличается от исходника именем гипотезы (`Hnnp` — `Hnn`). |
-| `L4_double_negation` (108) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 817, 834, 845, 849, 1261 | верно | Соответствует компилятору: `Distinction.classic`. |
-| `L5_hierarchy` (125) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 985 | верно | `Theorem L5_hierarchy : forall l : Level, ~ (l << l). Proof. exact level_lt_irrefl. Qed.` (:111). Closed under the global context. |
-| `L5_hierarchy` (125) | Theorem | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1192 | верно | исправлено 14.11 (Часть II, шаг 4, слово автора): сноска 3. Леммы о порядке (level_lt_irrefl, level_lt_trans, level_lt_depth) доказаны в основном файле; L5_hierarchy, L5_transitivity, L5_no_infinite_descent (LawsFromDistinction.v) закрыты `exact` этими леммами. |
-| `L5_transitivity` (128) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 999 | верно | `Theorem L5_transitivity : forall l1 l2 l3 : Level, l1 << l2 -> l2 << l3 -> l1 << l3` (:114) = `level_lt_trans` (TheoryOfSystems_Core_ERR.v:104). Closed under the global context. |
-| `L5_concrete` (133) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1013 | верно | `Theorem L5_concrete : L1 << L2` (:119) = `L1_lt_L2` (TheoryOfSystems_Core_ERR.v:116). Closed under the global context. Слово «атомарный» расходится со стр. 941 той же главы (см. заметки, сомнительные места). |
-| `L5_chain` (137) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1026 | верно | `Theorem L5_chain : L1 << L2 /\ L2 << L3` (:123). Closed under the global context. Текст доказательства на странице записан иначе, чем в исходнике (`split.` с двумя пунктами — `split; [… \| …]`), тактики те же. |
-| `L5_no_infinite_descent` (144) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1040, 1050 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): блок кода и разбор приведены к нынешней формулировке. L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (LawsFromDistinction.v; формулировка с июня 2026 г.). Closed under the global context. |
-| `L5_no_infinite_descent` (144) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1040, 1050 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было — описание прежней формулировки («конечная натуральная глубина»). L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (LawsFromDistinction.v; формулировка с июня 2026 г.). Closed under the global context. |
-| `L5_no_infinite_descent` (144) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1108, 1193, 2046 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «это и фиксирует теорема L5_no_infinite_descent» (о прежней формулировке). L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (формулировка с июня 2026 г.). Closed under the global context. |
-| `L5_no_infinite_descent` (144) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1108, 1193, 2046 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «каждый уровень имеет конечную глубину». L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (формулировка с июня 2026 г.). Closed under the global context. |
-| `L5_no_infinite_descent` (144) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1108, 1193, 2046 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): добавлено «и при спуске она строго убывает». L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (формулировка с июня 2026 г.). Closed under the global context. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «не сумма уже сказанного, а самостоятельные формальные утверждения». Три из четырёх объединяющих теорем — конъюнкции доказанного; утверждение, которому два поля нужны вместе, названо следом (sides_codetermined). |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | Блок кода совпадает с исходником (:139). Closed under the global context. Пятый член конъюнкции (`forall l : Level, ~ (l << l)`) от `D` не зависит; первый — рефлексивность; четвёртый равносилен второму. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «в его полной форме». В конъюнкции — по одной структурной форме каждого закона. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «каждый из пяти конъюнктов есть закон в той же силе, в какой он разобран отдельно». five_laws_from_distinction — Closed under the global context. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | Соответствует исходнику (:145–:152): `split; reflexivity`, `exact (exclusive D)`, `exact (exhaustive D)`, шаг из `exclusive D`, `exact (level_lt_irrefl l)`. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 7 | верно | five_laws_from_distinction (LawsFromDistinction.v:139): для всякой D — L1 (сторона равна себе, reflexivity), L2 и L3 (поля exclusive и exhaustive записи), L4 (positive D -> ~ negative D, из exclusive), L5 (forall l, ~ (l << l); от D не зависит). Closed under the global context. Слова «несёт в себе как структурные свойства» этому соответствуют: L2 и L3 даны полями записи. Для произвольной пропозиции запись строится на аксиоме classic (distinction_of, Distinction.v:75). |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 39 | верно | Первое звено: теорема вида «для всякой D : Distinction — пять законов» есть (LawsFromDistinction.v:139), Closed under the global context. Заключение она получает из полей записи (L2, L3), из reflexivity (L1) и из порядка на Level (L5). О втором звене — следующая запись. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1365 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «Их вывод в Rocq как теорем (Глава 3)». |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1572 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «формальный вывод законов из этой записи». |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 678 | верно | исправлено 13.11 (Часть I, шаг 1, слово автора): было «из структуры записи были выведены законы L1–L5». В формализации L2 и L3 — поля записи (exclusive, exhaustive), L4 выводится из них, L1 — рефлексивность равенства, L5 — теорема об уровнях; страница теперь говорит это. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 678 | верно | исправлено 13.11 (Часть I, шаг 1, слово автора): было «вывод L1–L5 из Distinction и вывод P1–P4 из законов суть формальные теоремы». В формализации L2 и L3 — поля записи (exclusive, exhaustive), L4 выводится из них, L1 — рефлексивность равенства, L5 — теорема об уровнях; страница теперь говорит это. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 678 | верно | исправлено 13.11 (Часть I, шаг 1, слово автора): было «законы L1–L5 были выведены как теоремы о произвольной Distinction». Конъюнкт L5 экземпляра D не содержит. В формализации L2 и L3 — поля записи (exclusive, exhaustive), L4 выводится из них, L1 — рефлексивность равенства, L5 — теорема об уровнях; страница теперь говорит это. |
-| `five_laws_from_distinction` (153) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 678 | верно | исправлено 13.11 (Часть I, шаг 1, слово автора): было «иррефлексивностью базового уровня». Конъюнкт L5 теоремы (:144) — forall l : Level, ~ (l << l). |
-| `laws_consistent` (171) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1189, 1210, 1304, 1305 | верно | `Theorem laws_consistent : exists D : Distinction, positive D /\ ~ negative D` (:155). Аксиома здесь не нужна: свидетель `mkDistinction True False …` даёт то же утверждение без допущений (пробный `laws_consistent_free`, Closed). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`). |
-| `laws_consistent` (171) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1189, 1210, 1304, 1305 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «универсальная конструкция distinction_of (P)… даёт нужный экземпляр». С шага 2 свидетель — mkDistinction True False …; Closed under the global context. |
-| `laws_consistent` (171) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1189, 1210, 1304, 1305 | верно | Статус назван честно: утверждение теоремы — существование экземпляра записи. С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`). |
-| `laws_consistent` (171) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1189, 1210, 1304, 1305 | верно | Соответствует утверждению (:155). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`). |
-| `L3_independence` (193) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 129, 589, 605 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «теорему равносильности». L3_independence (LawsFromDistinction.v, с 13.11): exists p n : Prop, (p = p /\ n = n) /\ ~ (p /\ n) /\ (p -> ~ n) /\ (forall l : Level, ~ (l << l)) /\ ~ (p \/ n); свидетель False, False. Closed under the global context. Прежняя формулировка — (forall D, positive D \/ negative D) -> forall P, P \/ ~ P — отбрасывала посылку и брала заключение из classic; снята по слову автора (вариант А). |
-| `L3_independence` (193) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 129, 589, 605 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора). L3_independence (LawsFromDistinction.v, с 13.11): exists p n : Prop, (p = p /\ n = n) /\ ~ (p /\ n) /\ (p -> ~ n) /\ (forall l : Level, ~ (l << l)) /\ ~ (p \/ n); свидетель False, False. Closed under the global context. Прежняя формулировка — (forall D, positive D \/ negative D) -> forall P, P \/ ~ P — отбрасывала посылку и брала заключение из classic; снята по слову автора (вариант А). |
-| `L3_independence` (193) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 129, 589, 605 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «точное совпадение L3-через-различение и classic». L3_independence (LawsFromDistinction.v, с 13.11): exists p n : Prop, (p = p /\ n = n) /\ ~ (p /\ n) /\ (p -> ~ n) /\ (forall l : Level, ~ (l << l)) /\ ~ (p \/ n); свидетель False, False. Closed under the global context. Прежняя формулировка — (forall D, positive D \/ negative D) -> forall P, P \/ ~ P — отбрасывала посылку и брала заключение из classic; снята по слову автора (вариант А). |
-| `L1_L2_combined` (211) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1237 | верно | `forall D : Distinction, positive D = positive D /\ ~ (positive D /\ negative D)` (:179). Closed under the global context. |
-| `L1_L2_combined` (211) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1237 | верно | Print Assumptions `L1_L2_combined`: Closed under the global context. |
-| `L3_L4_combined` (220) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1243 | верно | `forall D : Distinction, (positive D \/ negative D) /\ (positive D -> ~ negative D)` (:188). Формулировка совпадает; о цене — запись стр. 1226. |
-| `L3_L4_combined` (220) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1243 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «появляется зависимость от аксиомы classic (через exhaustive)». L3_L4_combined — Closed under the global context. |
-| `L3_L4_combined` (220) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1243 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «условия, требующие классической аксиомы (L3, L4 в полной форме)». L1_L2_combined, L3_L4_combined — Closed; Law_of_ExcludedMiddle, L4_double_negation — Distinction.classic. |
-| `laws_theorem_count` (228) | Definition | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 124 | верно | В файле 22 объявления `Theorem` и 22 строки `Qed.`; `Definition laws_theorem_count := 22%nat` (:196). Число вписано рукой и со счётом совпадает; с теоремами определение не связано. |
+| `Law_of_Identity` (48) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 172 | верно | `Theorem Law_of_Identity : forall (A : Prop), A = A. Proof. reflexivity. Qed.` (:27). Closed under the global context. Запись `Distinction` в утверждении не участвует. |
+| `L1_through_distinction` (52) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 128, 187, 259 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «опирается на поля». Теоремы L1 — x = x, рефлексивность равенства; свойств записи доказательство не использует — страница теперь говорит это (стр. 212–214, 1251). |
+| `L1_through_distinction` (52) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 128, 187, 259 | верно | Формулировка совпадает: `forall D : Distinction, positive D = positive D /\ negative D = negative D` (:31), `intro D; split; reflexivity`. Closed under the global context. |
+| `L1_through_distinction` (52) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 128, 187, 259 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «запись Distinction уже несёт в себе всю необходимую информацию для L1». |
+| `L1_through_distinction` (52) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 128, 187, 259 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «через рефлексивность их типов Prop». |
+| `L1_distinction_preserves` (58) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 202, 261 | верно | `forall P : Prop, positive (distinction_of P) = P` (:37), `reflexivity`: проекция от конструктора вычисляется (`distinction_of` закрыто `Defined`). Print Assumptions: Closed under the global context; сама `distinction_of` построена на `classic`. |
+| `Law_of_NonContradiction` (66) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 298, 352 | верно | `Theorem Law_of_NonContradiction : forall (A : Prop), ~ (A /\ ~A)` (:45), `intros A [Ha Hna]. exact (Hna Ha)`. Closed under the global context. Вывод идёт из определения отрицания; запись `Distinction` не участвует. |
+| `L2_from_distinction` (71) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 318, 377 | верно | `L2_from_distinction : forall D, ~ (positive D /\ negative D)` (:50) = `L2_exclusivity` (Distinction.v:107) = `exact (exclusive D)`: проекция поля. Closed under the global context. |
+| `L2_from_distinction` (71) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 318, 377 | верно | Статус назван верно: заключение теоремы есть тип поля `exclusive`, доказательство — его проекция. Closed under the global context. |
+| `L2_from_distinction` (71) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 318, 377 | верно | Верно; в `LawsFromDistinction.v` и `Distinction.v` такого утверждения нет — это рассуждение главы. Проверено пробным файлом: `L2_fails_without_exclusive : ~ (forall D : NoExcl, ~ (ne_pos D /\ ne_neg D))`, Closed under the global context. |
+| `L2_from_distinction` (71) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 558, 1572 | верно | L2_from_distinction : forall D, ~ (positive D /\ negative D) (:50); доказательство — `exact L2_exclusivity`, то есть проекция поля exclusive. Глава так и говорит: закон дан полем, а не выведен из чего-то ещё. Closed under the global context. |
+| `L2_canonical` (76) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 342, 352, 811 | верно | `Theorem L2_canonical : forall P : Prop, ~ (P /\ ~P)` (:55) — то же утверждение, что `Law_of_NonContradiction` (:45), с другими именами переменных; `distinction_of` в нём нет. Closed under the global context. |
+| `L2_canonical` (76) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1817 | верно | В `distinction_of` поле заполнено термом `fun H => match H with conj p np => np p end`. То же утверждение — `L2_canonical : forall P : Prop, ~ (P /\ ~P)` (:55) и `Law_of_NonContradiction` (:45): Closed under the global context. |
+| `Law_of_ExcludedMiddle` (84) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 545, 575, 1260 | верно | `Theorem Law_of_ExcludedMiddle : forall (A : Prop), A \/ ~A. Proof. exact classic. Qed.` (:63). Print Assumptions: `Distinction.classic : forall P : Prop, P \/ ~ P`. Теорема повторяет аксиому под другим именем; статус назван верно. |
+| `Law_of_ExcludedMiddle` (84) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.4 ERR онтология системы, стр. 67 | верно | исправлено 13.11 (Часть I, шаг 5, слово автора): было «выведенные в Главе 3». L3 для произвольной пропозиции — аксиома classic. |
+| `L3_from_distinction` (88) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 558, 576, 585, 627, 636 | верно | `L3_from_distinction : forall D, positive D \/ negative D` (:67) = `L3_totality` (Distinction.v:117) = `exact (exhaustive D)`: проекция поля. Closed under the global context. Общая форма для произвольной пропозиции (`Law_of_ExcludedMiddle`, :63) — аксиома `classic`. |
+| `L3_from_distinction` (88) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 558, 576, 585, 627, 636 | верно | Print Assumptions `L3_from_distinction`: Closed under the global context. Заключение теоремы есть тип поля `exhaustive`; доказательство — его проекция. |
+| `L3_from_distinction` (88) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 558, 576, 585, 627, 636 | верно | Верно; проверено пробным файлом: у записи без `exhaustive` есть экземпляр со сторонами `False`, `False` (`L3_fails_without_exhaustive`, Closed). |
+| `L3_from_distinction` (88) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 558, 576, 585, 627, 636 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «пришлось бы для каждого конкретного D отдельно применять classic» — classic даёт positive D \/ ~ positive D и стороны не связывает; страница теперь говорит это и называет леммы о независимости полей. |
+| `L3_from_distinction` (88) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1598 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «как теоремы, выведенные в Главе 3». L3_from_distinction читает поле exhaustive; Closed under the global context. |
+| `L3_from_distinction` (88) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 583, 1573 | верно | L3_from_distinction : forall D, positive D \/ negative D (:67); доказательство — `exact L3_totality`, то есть проекция поля exhaustive. Closed under the global context: исчерпанность дана при построении экземпляра; в каноническом distinction_of её даёт аксиома classic (стр. 390–402 главы). |
+| `L3_from_distinction` (88) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 583, 1573 | верно | Доказательство — `exact L3_totality` (LawsFromDistinction.v:69); L3_totality (Distinction.v:117) — `exact (exhaustive D)`: обращение к полю через одну промежуточную теорему. Closed under the global context. |
+| `Law_of_SufficientReason` (102) | Theorem | Closed under the global context | I.2 Акт различия запись Distinction, стр. 456 | верно | `Law_of_SufficientReason : forall D, positive D -> ~ negative D` (LawsFromDistinction.v:79) — повторяет `L4_self_grounding`. Closed. Статус «теорема о записи» честный: источник (поле `exclusive`) назван. |
+| `Law_of_SufficientReason` (102) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 770, 795 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): добавлено, что теоремой представлено самообоснование из поля exclusive (Law_of_SufficientReason, L4_contra — из L4_self_grounding, Distinction.v). Closed under the global context. |
+| `Law_of_SufficientReason` (102) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 770, 795 | верно | `Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D)` (:79), `exact L4_self_grounding`. Closed under the global context. Блок кода страницы (стр. 752) отличается от исходника только скобками. |
+| `Law_of_SufficientReason` (102) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 770, 795 | верно | Совпадает с исходником (:79–:81; Distinction.v:128). Closed under the global context. |
+| `L4_contra` (107) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 785 | верно | `Theorem L4_contra : forall D : Distinction, negative D -> ~ positive D` (:84) = `L4_contrapositive` (Distinction.v:133), из поля `exclusive`. Closed under the global context. |
+| `L4_canonical` (112) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 798, 834 | верно | `Theorem L4_canonical : forall P : Prop, P -> ~~P` (:89). Closed under the global context. Запись `Distinction` в утверждении не участвует. |
+| `L4_double_negation` (117) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 817, 834, 845, 849, 1261 | верно | `Theorem L4_double_negation : forall P : Prop, ~~P -> P` (:94), `destruct (classic P)`. Print Assumptions: `Distinction.classic`. Текст доказательства на странице отличается от исходника именем гипотезы (`Hnnp` — `Hnn`). |
+| `L4_double_negation` (117) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 817, 834, 845, 849, 1261 | верно | Соответствует компилятору: `Distinction.classic`. |
+| `L5_hierarchy` (134) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 985 | верно | `Theorem L5_hierarchy : forall l : Level, ~ (l << l). Proof. exact level_lt_irrefl. Qed.` (:111). Closed under the global context. |
+| `L5_hierarchy` (134) | Theorem | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1192 | верно | исправлено 14.11 (Часть II, шаг 4, слово автора): сноска 3. Леммы о порядке (level_lt_irrefl, level_lt_trans, level_lt_depth) доказаны в основном файле; L5_hierarchy, L5_transitivity, L5_no_infinite_descent (LawsFromDistinction.v) закрыты `exact` этими леммами. |
+| `L5_transitivity` (137) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 999 | верно | `Theorem L5_transitivity : forall l1 l2 l3 : Level, l1 << l2 -> l2 << l3 -> l1 << l3` (:114) = `level_lt_trans` (TheoryOfSystems_Core_ERR.v:104). Closed under the global context. |
+| `L5_concrete` (142) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1013 | верно | `Theorem L5_concrete : L1 << L2` (:119) = `L1_lt_L2` (TheoryOfSystems_Core_ERR.v:116). Closed under the global context. Слово «атомарный» расходится со стр. 941 той же главы (см. заметки, сомнительные места). |
+| `L5_chain` (146) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1026 | верно | `Theorem L5_chain : L1 << L2 /\ L2 << L3` (:123). Closed under the global context. Текст доказательства на странице записан иначе, чем в исходнике (`split.` с двумя пунктами — `split; [… \| …]`), тактики те же. |
+| `L5_no_infinite_descent` (153) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1040, 1050 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): блок кода и разбор приведены к нынешней формулировке. L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (LawsFromDistinction.v; формулировка с июня 2026 г.). Closed under the global context. |
+| `L5_no_infinite_descent` (153) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1040, 1050 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было — описание прежней формулировки («конечная натуральная глубина»). L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (LawsFromDistinction.v; формулировка с июня 2026 г.). Closed under the global context. |
+| `L5_no_infinite_descent` (153) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1108, 1193, 2046 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «это и фиксирует теорема L5_no_infinite_descent» (о прежней формулировке). L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (формулировка с июня 2026 г.). Closed under the global context. |
+| `L5_no_infinite_descent` (153) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1108, 1193, 2046 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «каждый уровень имеет конечную глубину». L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (формулировка с июня 2026 г.). Closed under the global context. |
+| `L5_no_infinite_descent` (153) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1108, 1193, 2046 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): добавлено «и при спуске она строго убывает». L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (формулировка с июня 2026 г.). Closed under the global context. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «не сумма уже сказанного, а самостоятельные формальные утверждения». Три из четырёх объединяющих теорем — конъюнкции доказанного; утверждение, которому два поля нужны вместе, названо следом (sides_codetermined). |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | Блок кода совпадает с исходником (:139). Closed under the global context. Пятый член конъюнкции (`forall l : Level, ~ (l << l)`) от `D` не зависит; первый — рефлексивность; четвёртый равносилен второму. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «в его полной форме». В конъюнкции — по одной структурной форме каждого закона. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «каждый из пяти конъюнктов есть закон в той же силе, в какой он разобран отдельно». five_laws_from_distinction — Closed under the global context. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1150 | верно | Соответствует исходнику (:145–:152): `split; reflexivity`, `exact (exclusive D)`, `exact (exhaustive D)`, шаг из `exclusive D`, `exact (level_lt_irrefl l)`. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 7 | верно | five_laws_from_distinction (LawsFromDistinction.v:139): для всякой D — L1 (сторона равна себе, reflexivity), L2 и L3 (поля exclusive и exhaustive записи), L4 (positive D -> ~ negative D, из exclusive), L5 (forall l, ~ (l << l); от D не зависит). Closed under the global context. Слова «несёт в себе как структурные свойства» этому соответствуют: L2 и L3 даны полями записи. Для произвольной пропозиции запись строится на аксиоме classic (distinction_of, Distinction.v:75). |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 39 | верно | Первое звено: теорема вида «для всякой D : Distinction — пять законов» есть (LawsFromDistinction.v:139), Closed under the global context. Заключение она получает из полей записи (L2, L3), из reflexivity (L1) и из порядка на Level (L5). О втором звене — следующая запись. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1365 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «Их вывод в Rocq как теорем (Глава 3)». |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1572 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «формальный вывод законов из этой записи». |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 678 | верно | исправлено 13.11 (Часть I, шаг 1, слово автора): было «из структуры записи были выведены законы L1–L5». В формализации L2 и L3 — поля записи (exclusive, exhaustive), L4 выводится из них, L1 — рефлексивность равенства, L5 — теорема об уровнях; страница теперь говорит это. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 678 | верно | исправлено 13.11 (Часть I, шаг 1, слово автора): было «вывод L1–L5 из Distinction и вывод P1–P4 из законов суть формальные теоремы». В формализации L2 и L3 — поля записи (exclusive, exhaustive), L4 выводится из них, L1 — рефлексивность равенства, L5 — теорема об уровнях; страница теперь говорит это. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 678 | верно | исправлено 13.11 (Часть I, шаг 1, слово автора): было «законы L1–L5 были выведены как теоремы о произвольной Distinction». Конъюнкт L5 экземпляра D не содержит. В формализации L2 и L3 — поля записи (exclusive, exhaustive), L4 выводится из них, L1 — рефлексивность равенства, L5 — теорема об уровнях; страница теперь говорит это. |
+| `five_laws_from_distinction` (208) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 678 | верно | исправлено 13.11 (Часть I, шаг 1, слово автора): было «иррефлексивностью базового уровня». Конъюнкт L5 теоремы (:144) — forall l : Level, ~ (l << l). |
+| `laws_consistent` (226) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1189, 1210, 1304, 1305 | верно | `Theorem laws_consistent : exists D : Distinction, positive D /\ ~ negative D` (:155). Аксиома здесь не нужна: свидетель `mkDistinction True False …` даёт то же утверждение без допущений (пробный `laws_consistent_free`, Closed). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`). |
+| `laws_consistent` (226) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1189, 1210, 1304, 1305 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «универсальная конструкция distinction_of (P)… даёт нужный экземпляр». С шага 2 свидетель — mkDistinction True False …; Closed under the global context. |
+| `laws_consistent` (226) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1189, 1210, 1304, 1305 | верно | Статус назван честно: утверждение теоремы — существование экземпляра записи. С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`). |
+| `laws_consistent` (226) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1189, 1210, 1304, 1305 | верно | Соответствует утверждению (:155). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`). |
+| `L3_independence` (248) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 129, 589, 605 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «теорему равносильности». L3_independence (LawsFromDistinction.v, с 13.11): exists p n : Prop, (p = p /\ n = n) /\ ~ (p /\ n) /\ (p -> ~ n) /\ (forall l : Level, ~ (l << l)) /\ ~ (p \/ n); свидетель False, False. Closed under the global context. Прежняя формулировка — (forall D, positive D \/ negative D) -> forall P, P \/ ~ P — отбрасывала посылку и брала заключение из classic; снята по слову автора (вариант А). |
+| `L3_independence` (248) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 129, 589, 605 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора). L3_independence (LawsFromDistinction.v, с 13.11): exists p n : Prop, (p = p /\ n = n) /\ ~ (p /\ n) /\ (p -> ~ n) /\ (forall l : Level, ~ (l << l)) /\ ~ (p \/ n); свидетель False, False. Closed under the global context. Прежняя формулировка — (forall D, positive D \/ negative D) -> forall P, P \/ ~ P — отбрасывала посылку и брала заключение из classic; снята по слову автора (вариант А). |
+| `L3_independence` (248) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 129, 589, 605 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «точное совпадение L3-через-различение и classic». L3_independence (LawsFromDistinction.v, с 13.11): exists p n : Prop, (p = p /\ n = n) /\ ~ (p /\ n) /\ (p -> ~ n) /\ (forall l : Level, ~ (l << l)) /\ ~ (p \/ n); свидетель False, False. Closed under the global context. Прежняя формулировка — (forall D, positive D \/ negative D) -> forall P, P \/ ~ P — отбрасывала посылку и брала заключение из classic; снята по слову автора (вариант А). |
+| `L1_L2_combined` (266) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1237 | верно | `forall D : Distinction, positive D = positive D /\ ~ (positive D /\ negative D)` (:179). Closed under the global context. |
+| `L1_L2_combined` (266) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1237 | верно | Print Assumptions `L1_L2_combined`: Closed under the global context. |
+| `L3_L4_combined` (275) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1243 | верно | `forall D : Distinction, (positive D \/ negative D) /\ (positive D -> ~ negative D)` (:188). Формулировка совпадает; о цене — запись стр. 1226. |
+| `L3_L4_combined` (275) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1243 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «появляется зависимость от аксиомы classic (через exhaustive)». L3_L4_combined — Closed under the global context. |
+| `L3_L4_combined` (275) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 1223, 1243 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): было «условия, требующие классической аксиомы (L3, L4 в полной форме)». L1_L2_combined, L3_L4_combined — Closed; Law_of_ExcludedMiddle, L4_double_negation — Distinction.classic. |
+| `laws_theorem_count` (283) | Definition | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 124 | верно | В файле 22 объявления `Theorem` и 22 строки `Qed.`; `Definition laws_theorem_count := 22%nat` (:196). Число вписано рукой и со счётом совпадает; с теоремами определение не связано. |
 
 ---
 
-## #— — `src/foundation/LevelAscent.v`
+## #2058 — `src/foundation/LevelAscent.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3503,7 +3503,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/LevelNatIso.v`
+## #2059 — `src/foundation/LevelNatIso.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3572,7 +3572,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/MetaPairStrength.v`
+## #2060 — `src/foundation/MetaPairStrength.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -3647,7 +3647,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/OrdinalOrders.v`
+## #2061 — `src/foundation/OrdinalOrders.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -4090,7 +4090,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/PrinciplesFromLawsDerived.v`
+## #2063 — `src/foundation/PrinciplesFromLawsDerived.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -4220,7 +4220,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/StatusMechanism.v`
+## #2065 — `src/foundation/StatusMechanism.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -4278,7 +4278,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/TotalityNow.v`
+## #2067 — `src/foundation/TotalityNow.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|

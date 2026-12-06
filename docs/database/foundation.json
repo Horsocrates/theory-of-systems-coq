@@ -5061,7 +5061,7 @@
     "title": "Five Laws (L1-L5) as theorems about the Distinction record",
     "topic": "Each of the five ToS laws is stated as a lemma over the Distinction structure: identity (reflexivity), non-contradiction, excluded middle (= classic), sufficient reason (self-grounding), and hierarchy (level order irreflexive/transitive), unified in five_laws_from_distinction.",
     "role": "Foundation file 2/4 of the Distinction chain. Imports Distinction.v + Core_ERR; reused by NestedDistinction.v and the SM-from-distinction chain. Defines laws_theorem_count := 22. June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness.",
-    "qed": 22, "admitted": 0, "axioms": 0,
+    "qed": 25, "admitted": 0, "axioms": 0,
     "imports": ["ToS: foundation.Distinction", "ToS: TheoryOfSystems_Core_ERR"],
     "err": {
       "elements": "Distinction (positive/negative); Level (L1,L2,L3...).",
@@ -5086,7 +5086,8 @@
       "claim": "Превращает L1-L5 из имён-в-комментариях в машинно-проверяемые теоремы над структурой Distinction.",
       "caveat": "Все пять — классическая логика; L1/L5 по сути reflexivity и стандартный порядок, L3 буквально = аксиома classic (не выводится). Это экспозиция/обрамление, не новый результат. Header пишет 'Qed' без числа; laws_theorem_count=22 совпадает с фактическим (22)."
     },
-    "tags": ["foundation", "distinction", "five-laws", "logic", "exposition"]
+    "tags": ["foundation", "distinction", "five-laws", "logic", "exposition"],
+    "notes": "Audit of the foundation layer, 06.12.2026 (author's decision 99-a): added L4_for_sides_is_exclusivity (for the sides of one distinction the L4 shape is the same formula as L2), L4_grounds_are_founded (the own content of L4: no infinite regress of grounds on the hierarchy of levels; from foundation/MetaPairStrength.v), laws_by_own_content (L2 and L3 -- the fields of the record; L4 -- groundedness; L5 -- strict order; L4 is a surplus over L5). New import: foundation.MetaPairStrength. Former names and formulas are unchanged. Qed 25: 23 closed under the global context, 2 on Classical_Prop.classic (Law_of_ExcludedMiddle, L4_double_negation)."
   },
   {
     "num": 314,

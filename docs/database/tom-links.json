@@ -15987,7 +15987,7 @@
   "claim": "Основание этого отрицания даётся самим фактом положительной стороны вместе с исключительностью — полем `exclusive`. Глава 3 выведет $L4$ именно в этом виде, как теорему о записи.",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 93,
+  "file_line": 102,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
@@ -15997,7 +15997,7 @@
   "checked": "2026-11-13",
   "note": "`Law_of_SufficientReason : forall D, positive D -> ~ negative D` (LawsFromDistinction.v:79) — повторяет `L4_self_grounding`. Closed. Статус «теорема о записи» честный: источник (поле `exclusive`) назван.",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -16783,7 +16783,7 @@
   "theorem": "negative_iff_not_positive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 62,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem negative_iff_not_positive : forall D : Distinction, negative D <-> ~ positive D.",
   "assumptions": "Closed under the global context",
@@ -16804,7 +16804,7 @@
   "theorem": null,
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -17332,7 +17332,7 @@
   "theorem": "distinction_determined_by_sides",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 348,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem distinction_determined_by_sides : forall D1 D2 : Distinction, positive D1 = positive D2 -> negative D1 = negative D2 -> D1 = D2.",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
@@ -17653,7 +17653,7 @@
   "theorem": "L2_constructive",
   "file": "src/foundation/BinarityVsTotality.v",
   "file_line": 85,
-  "file_num": null,
+  "file_num": 1959,
   "kind": "Theorem",
   "statement": "Theorem L2_constructive : forall P : Prop, ~ (P /\\ ~ P).",
   "assumptions": "Closed under the global context",
@@ -17699,7 +17699,7 @@
   "theorem": null,
   "file": "src/foundation/BinarityVsTotality.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1959,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -17722,7 +17722,7 @@
   "theorem": "L2_constructive",
   "file": "src/foundation/BinarityVsTotality.v",
   "file_line": 85,
-  "file_num": null,
+  "file_num": 1959,
   "kind": "Theorem",
   "statement": "Theorem L2_constructive : forall P : Prop, ~ (P /\\ ~ P).",
   "assumptions": "Closed under the global context",
@@ -17904,7 +17904,7 @@
   "theorem": null,
   "file": "src/foundation/TotalityNow.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2067,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -18201,7 +18201,7 @@
   "theorem": "distinction_of_by_steps_eq",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 381,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem distinction_of_by_steps_eq : forall P : Prop, distinction_of_by_steps P = distinction_of P.",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
@@ -19124,7 +19124,7 @@
   "claim": "Совокупность теорем файла `LawsFromDistinction.v`, разобранная в Главе 3, показала: одна структура — запись `Distinction` вместе с типом `Level` — уже несёт в себе все пять законов логики $L1, L2, L3, L4, L5$ как свои структурные свойства.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -19134,7 +19134,7 @@
   "checked": "2026-11-13",
   "note": "five_laws_from_distinction (LawsFromDistinction.v:139): для всякой D — L1 (сторона равна себе, reflexivity), L2 и L3 (поля exclusive и exhaustive записи), L4 (positive D -> ~ negative D, из exclusive), L5 (forall l, ~ (l << l); от D не зависит). Closed under the global context. Слова «несёт в себе как структурные свойства» этому соответствуют: L2 и L3 даны полями записи. Для произвольной пропозиции запись строится на аксиоме classic (distinction_of, Distinction.v:75).",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -19157,7 +19157,7 @@
    41
   ],
   "auto": true,
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -19183,7 +19183,7 @@
   "claim": "Звенья $\\text{Distinction} \\to L1$–$L5$ и $L1$–$L5 \\to P1$–$P4$ записаны теоремами Rocq (файлы `LawsFromDistinction.v` и `PrinciplesFromLaws.v`), и записаны по-разному.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -19193,7 +19193,7 @@
   "checked": "2026-11-13",
   "note": "Первое звено: теорема вида «для всякой D : Distinction — пять законов» есть (LawsFromDistinction.v:139), Closed under the global context. Заключение она получает из полей записи (L2, L3), из reflexivity (L1) и из порядка на Level (L5). О втором звене — следующая запись.",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -19224,7 +19224,7 @@
   "theorem": null,
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -19284,7 +19284,7 @@
   "claim": "Законы $L1$–$L5$, прослеженные в Главе 3 в записи `Distinction`, суть условия определённости в их самом общем виде.",
   "theorem": "Law_of_ExcludedMiddle",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 77,
+  "file_line": 84,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_ExcludedMiddle : forall (A : Prop), A \\/ ~A.",
@@ -19294,7 +19294,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): было «выведенные в Главе 3». L3 для произвольной пропозиции — аксиома classic.",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -19346,7 +19346,7 @@
   "theorem": "P1_from_L1_and_L5",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 80,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem P1_from_L1_and_L5 : L1_determinate_level -> L5_irreflexive -> L5_organized_below -> forall x, ~ mem x x.",
   "assumptions": "Closed under the global context",
@@ -19368,7 +19368,7 @@
   "theorem": "P1_needs_L1",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 93,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem P1_needs_L1 : exists (U Lv : Type) (lt : Lv -> Lv -> Prop) (at_level : U -> Lv -> Prop) (mem : U -> U -> Prop), L5_irreflexive Lv lt /\\ L5_organized_below U Lv lt at_level mem /\\ exists x, mem x x.",
   "assumptions": "Closed under the global context",
@@ -19389,7 +19389,7 @@
   "theorem": "P1_needs_L5",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 110,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem P1_needs_L5 : exists (U Lv : Type) (lt : Lv -> Lv -> Prop) (at_level : U -> Lv -> Prop) (mem : U -> U -> Prop), L1_determinate_level U Lv at_level /\\ L5_organized_below U Lv lt at_level mem /\\ exists x, mem x x.",
   "assumptions": "Closed under the global context",
@@ -19656,7 +19656,7 @@
   "theorem": "level_label_is_free",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 182,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem level_label_is_free : forall (L l : Level) (D : Type) (p : D -> Prop), l << L -> exists C : Criterion L, crit_domain L C = D /\\ crit_level_witness L C = l.",
   "assumptions": "Closed under the global context",
@@ -19677,7 +19677,7 @@
   "theorem": "levelled_membership_no_self",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 211,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem levelled_membership_no_self : forall (crit : forall s : U, LevelledCriterion (lev s)) (s : U), ~ lc_pred (lev s) (crit s) s.",
   "assumptions": "Closed under the global context",
@@ -19698,7 +19698,7 @@
   "theorem": "LevelledCriterion",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 196,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Record",
   "statement": "Record LevelledCriterion (L : Level) : Type := mkLevelledCriterion { lc_pred : U -> Prop; lc_below : forall x, lc_pred x -> lev x << L }.",
   "assumptions": "Closed under the global context",
@@ -19798,7 +19798,7 @@
   "theorem": "intensional_iff_eq",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 232,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem intensional_iff_eq : forall (L : Level) (S1 S2 : System L), systems_intensionally_equal S1 S2 <-> S1 = S2.",
   "assumptions": "Closed under the global context",
@@ -20076,7 +20076,7 @@
   "theorem": "complete_foundation_with_sides",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 347,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem complete_foundation_with_sides : (forall P, exists D : Distinction, Distinction.positive D = P) /\\ (forall D, ~ (Distinction.positive D /\\ negative D) /\\ (Distinction.positive D \\/ negative D)) /\\ (forall D, Distinction.positive D <> negative D /\\ NoDup (err_elements D) /\\ length (err_elements D) = 2) /\\ (forall l : Level, ~ (l << l)).",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
@@ -20097,7 +20097,7 @@
   "theorem": "foundation_core_closed",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 332,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem foundation_core_closed : (forall D, ~ (Distinction.positive D /\\ negative D) /\\ (Distinction.positive D \\/ negative D)) /\\ (forall D, Distinction.positive D <> negative D /\\ NoDup (err_elements D) /\\ length (err_elements D) = 2) /\\ (forall l : Level, ~ (l << l)).",
   "assumptions": "Closed under the global context",
@@ -20563,7 +20563,7 @@
   "theorem": "exclusive_not_from_exhaustive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 137,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem exclusive_not_from_exhaustive : ~ (forall p n : Prop, p \\/ n -> ~ (p /\\ n)).",
   "assumptions": "Closed under the global context",
@@ -20584,7 +20584,7 @@
   "theorem": "exhaustive_not_from_exclusive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 141,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem exhaustive_not_from_exclusive : ~ (forall p n : Prop, ~ (p /\\ n) -> p \\/ n).",
   "assumptions": "Closed under the global context",
@@ -20605,7 +20605,7 @@
   "theorem": "one_position_insufficient",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 285,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Corollary",
   "statement": "Corollary one_position_insufficient : forall (D : Distinction) (side : unit -> Prop), ~ ((exists i, side i = Distinction.positive D) /\\ (exists j, side j = negative D)).",
   "assumptions": "Closed under the global context",
@@ -20626,7 +20626,7 @@
   "theorem": "side_of_injective",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 300,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem side_of_injective : forall (D : Distinction) (b1 b2 : bool), side_of D b1 = side_of D b2 -> b1 = b2.",
   "assumptions": "Closed under the global context",
@@ -20647,7 +20647,7 @@
   "theorem": "sides_distinct",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 125,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem sides_distinct : forall D : Distinction, positive D <> negative D.",
   "assumptions": "Closed under the global context",
@@ -20668,7 +20668,7 @@
   "theorem": "two_distinct_elements",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 270,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem two_distinct_elements : forall D : Distinction, NoDup (err_elements D) /\\ length (err_elements D) = 2.",
   "assumptions": "Closed under the global context",
@@ -20689,7 +20689,7 @@
   "theorem": "two_positions_needed",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 276,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem two_positions_needed : forall (D : Distinction) (I : Type) (side : I -> Prop) (i j : I), side i = Distinction.positive D -> side j = negative D -> i <> j.",
   "assumptions": "Closed under the global context",
@@ -20710,7 +20710,7 @@
   "theorem": "without_exclusive_sides_may_coincide",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 312,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem without_exclusive_sides_may_coincide : exists P N : Prop, (P \\/ N) /\\ P = N.",
   "assumptions": "Closed under the global context",
@@ -20731,7 +20731,7 @@
   "theorem": "without_exhaustive_sides_may_coincide",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 316,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem without_exhaustive_sides_may_coincide : exists P N : Prop, ~ (P /\\ N) /\\ P = N.",
   "assumptions": "Closed under the global context",
@@ -20963,7 +20963,7 @@
   "claim": "Каждый конкретный уровень имеет конечную глубину относительно основания: глубина задана функцией `level_depth` со значениями в натуральных числах. Теорема `L5_no_infinite_descent` из Главы 3 фиксирует большее — при спуске по $\\ll$ глубина строго убывает.",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 144,
+  "file_line": 153,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -20977,7 +20977,7 @@
    1193,
    2046
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -20987,7 +20987,7 @@
   "theorem": "level_lt_wf",
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": 128,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "Theorem",
   "statement": "Theorem level_lt_wf : well_founded level_lt.",
   "assumptions": "Closed under the global context",
@@ -21008,7 +21008,7 @@
   "theorem": "no_infinite_level_regress",
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": 137,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "Theorem",
   "statement": "Theorem no_infinite_level_regress : forall f : nat -> Level, ~ (forall n : nat, level_lt (f (S n)) (f n)).",
   "assumptions": "Closed under the global context",
@@ -21079,7 +21079,7 @@
   "claim": "глубина уровня строго убывает при спуске, так что спуск от любого уровня конечен; потому иерархия имеет *нижнюю границу* — базовый уровень $L_1$.",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 144,
+  "file_line": 153,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -21093,7 +21093,7 @@
    1193,
    2046
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -21222,7 +21222,7 @@
   "claim": "Их запись в Rocq (Глава 3: $L2$ в общем виде — теорема без допущений; $L3$ для произвольной пропозиции — аксиома `classic`; в записи `Distinction` $L2$ и $L3$ даны полями `exclusive` и `exhaustive`) — методологическое прослеживание, не онтологическое основание.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -21232,7 +21232,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «Их вывод в Rocq как теорем (Глава 3)».",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -21381,7 +21381,7 @@
   "theorem": "self_application_vs_self_membership",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 315,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem self_application_vs_self_membership : stratified err_meta_system /\\ (forall k, ~ clos_trans nat (ref_rel err_meta_system) k k) /\\ ~ stratified russell_system /\\ ref_rel russell_system 0 0.",
   "assumptions": "Closed under the global context",
@@ -21402,7 +21402,7 @@
   "theorem": null,
   "file": "src/foundation/ERRStratification.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -21427,7 +21427,7 @@
   "theorem": "paradox_tables_not_stratified",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 298,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem paradox_tables_not_stratified : forall p : ParadoxType, ~ stratified (paradox_system p).",
   "assumptions": "Closed under the global context",
@@ -21448,7 +21448,7 @@
   "theorem": "stratified_no_reference_cycle",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 249,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem stratified_no_reference_cycle : forall E : ERRSystem, stratified E -> forall k, ~ clos_trans nat (ref_rel E) k k.",
   "assumptions": "Closed under the global context",
@@ -21471,7 +21471,7 @@
   "theorem": "err_self_application_stratified",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 345,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem err_self_application_stratified : stratified err_self_application_system.",
   "assumptions": "Closed under the global context",
@@ -21515,7 +21515,7 @@
   "theorem": "is_well_formed_spec",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem is_well_formed_spec : is_well_formed E = true <-> (forall k, k < errs_n_components E -> errs_references E k k = false) /\\ (forall i j, i < errs_n_components E -> j < errs_n_components E -> errs_category E i = Cat_Rule -> errs_references E i j = true -> errs_category E j <> Cat_Rule).",
   "assumptions": "Closed under the global context",
@@ -21537,7 +21537,7 @@
   "theorem": "stratified_no_reference_cycle",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 249,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem stratified_no_reference_cycle : forall E : ERRSystem, stratified E -> forall k, ~ clos_trans nat (ref_rel E) k k.",
   "assumptions": "Closed under the global context",
@@ -21560,7 +21560,7 @@
   "theorem": "stratified_well_formed",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 223,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem stratified_well_formed : forall E : ERRSystem, stratified E -> is_well_formed E = true.",
   "assumptions": "Closed under the global context",
@@ -21727,7 +21727,7 @@
   "claim": "формальный разбор законов на этой записи — в Главе 3.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -21737,7 +21737,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «формальный вывод законов из этой записи».",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -21851,7 +21851,7 @@
   "claim": "*Универсальный слой* — законы $L1$–$L5$. В `Distinction` они записаны теоремами Главы 3; для $L2$ и $L3$ эти теоремы читают поля `exclusive` и `exhaustive`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 81,
+  "file_line": 88,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -21861,7 +21861,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «как теоремы, выведенные в Главе 3». L3_from_distinction читает поле exhaustive; Closed under the global context.",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -22423,7 +22423,7 @@
   "claim": "Правило конструктивного доказательства `exclusive`: для произвольной $P$ доказательство $\\neg(P \\wedge \\neg P)$ строится конструктивно (это — $L2$ для $P$, не требующее аксиом).",
   "theorem": "L2_canonical",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 69,
+  "file_line": 76,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_canonical : forall P : Prop, ~ (P /\\ ~P).",
@@ -22433,7 +22433,7 @@
   "checked": "2026-11-13",
   "note": "В `distinction_of` поле заполнено термом `fun H => match H with conj p np => np p end`. То же утверждение — `L2_canonical : forall P : Prop, ~ (P /\\ ~P)` (:55) и `Law_of_NonContradiction` (:45): Closed under the global context.",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -22495,7 +22495,7 @@
   "theorem": "every_ERRSystem_unmixed",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 432,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem every_ERRSystem_unmixed : forall E : ERRSystem, unmixed (as_multi E).",
   "assumptions": "Closed under the global context",
@@ -22516,7 +22516,7 @@
   "theorem": "russell_mixed_is_mixed",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 442,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem russell_mixed_is_mixed : ~ unmixed russell_mixed.",
   "assumptions": "Closed under the global context",
@@ -22665,7 +22665,7 @@
   "claim": "каждый *конкретный* уровень имеет конечную глубину относительно основания, и при спуске она строго убывает (это и есть содержание $L5$ и теоремы `L5_no_infinite_descent`)",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 144,
+  "file_line": 153,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -22679,7 +22679,7 @@
    1193,
    2046
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -22879,7 +22879,7 @@
   "theorem": "paradox_tables_self_referential",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 292,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem paradox_tables_self_referential : forall p : ParadoxType, ref_rel (paradox_system p) 0 0.",
   "assumptions": "Closed under the global context",
@@ -22900,7 +22900,7 @@
   "theorem": "stratified_excludes_paradox_tables",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 308,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem stratified_excludes_paradox_tables : forall E : ERRSystem, stratified E -> forall p : ParadoxType, E <> paradox_system p.",
   "assumptions": "Closed under the global context",
@@ -22921,7 +22921,7 @@
   "theorem": "stratified_no_reference_cycle",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 249,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem stratified_no_reference_cycle : forall E : ERRSystem, stratified E -> forall k, ~ clos_trans nat (ref_rel E) k k.",
   "assumptions": "Closed under the global context",
@@ -23011,7 +23011,7 @@
   "theorem": "rule_refers_other_rule_ill_formed",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 204,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem rule_refers_other_rule_ill_formed : no_self_reference rule_refers_other_rule = true /\\ is_well_formed rule_refers_other_rule = false.",
   "assumptions": "Closed under the global context",
@@ -23032,7 +23032,7 @@
   "theorem": "two_cycle_well_formed",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 196,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem two_cycle_well_formed : is_well_formed two_cycle_system = true.",
   "assumptions": "Closed under the global context",
@@ -23114,7 +23114,7 @@
   "theorem": "levelled_collector_is_harmless",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 165,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem levelled_collector_is_harmless : forall r, (forall x, lev x << lev r -> (mem x r <-> ~ mem x x)) -> ~ mem r r /\\ (forall x, lev x << lev r -> mem x r).",
   "assumptions": "Closed under the global context",
@@ -23136,7 +23136,7 @@
   "theorem": "no_russell_collector",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 155,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem no_russell_collector : forall r, ~ (forall x, mem x r <-> ~ mem x x).",
   "assumptions": "Closed under the global context",
@@ -23180,7 +23180,7 @@
   "theorem": "russell_condition_holds_everywhere",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 150,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem russell_condition_holds_everywhere : forall x, ~ mem x x.",
   "assumptions": "Closed under the global context",
@@ -23385,7 +23385,7 @@
   "theorem": null,
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -23518,7 +23518,7 @@
   "theorem": "HasType_iff_ctx",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 367,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem HasType_iff_ctx : forall (L : Level) (G : Context) (S : System L), HasType L G S <-> ctx_well_formed G.",
   "assumptions": "Closed under the global context",
@@ -23693,7 +23693,7 @@
   "theorem": "is_well_formed_spec",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem is_well_formed_spec : is_well_formed E = true <-> (forall k, k < errs_n_components E -> errs_references E k k = false) /\\ (forall i j, i < errs_n_components E -> j < errs_n_components E -> errs_category E i = Cat_Rule -> errs_references E i j = true -> errs_category E j <> Cat_Rule).",
   "assumptions": "Closed under the global context",
@@ -23774,7 +23774,7 @@
   "theorem": "two_cycle_not_stratified",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 261,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem two_cycle_not_stratified : ~ stratified two_cycle_system.",
   "assumptions": "Closed under the global context",
@@ -23795,7 +23795,7 @@
   "theorem": "two_cycle_well_formed",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 196,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem two_cycle_well_formed : is_well_formed two_cycle_system = true.",
   "assumptions": "Closed under the global context",
@@ -23877,7 +23877,7 @@
   "theorem": "levelled_collector_is_harmless",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 165,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem levelled_collector_is_harmless : forall r, (forall x, lev x << lev r -> (mem x r <-> ~ mem x x)) -> ~ mem r r /\\ (forall x, lev x << lev r -> mem x r).",
   "assumptions": "Closed under the global context",
@@ -23899,7 +23899,7 @@
   "theorem": "no_russell_collector",
   "file": "src/foundation/PrinciplesFromLawsDerived.v",
   "file_line": 155,
-  "file_num": null,
+  "file_num": 2063,
   "kind": "Theorem",
   "statement": "Theorem no_russell_collector : forall r, ~ (forall x, mem x r <-> ~ mem x x).",
   "assumptions": "Closed under the global context",
@@ -24092,7 +24092,7 @@
   "theorem": "nat_system_refs_stratified",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 359,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem nat_system_refs_stratified : stratified nat_system_refs.",
   "assumptions": "Closed under the global context",
@@ -24134,7 +24134,7 @@
   "theorem": "no_references_well_formed",
   "file": "src/foundation/ERRStratification.v",
   "file_line": 182,
-  "file_num": null,
+  "file_num": 2010,
   "kind": "Theorem",
   "statement": "Theorem no_references_well_formed : forall (n : nat) (cat : nat -> ERRCategory), is_well_formed (mkERRSys n cat (fun _ _ => false)) = true.",
   "assumptions": "Closed under the global context",
@@ -24176,7 +24176,7 @@
   "theorem": "err_subobject_classifier",
   "file": "src/foundation/ERRSubobjectClassifier.v",
   "file_line": 153,
-  "file_num": null,
+  "file_num": 2011,
   "kind": "Theorem",
   "statement": "Theorem err_subobject_classifier : (forall (X : FunctionalSystem L2) (P : get_Elements X -> Prop) (Pdec : forall x, {P x} + {~ P x}) (Psat : roles_saturated X P), forall x, P x <-> err_map (char X P Pdec Psat) x = true) * (forall (X : FunctionalSystem L2) (P : get_Elements X -> Prop) (Pdec : forall x, {P x} + {~ P x}) (Psat : roles_saturated X P) (g : ERRMorphism X Omega), (forall x, P x <-> err_map g x = true) -> err_morph_eq (char X P Pdec Psat) g) * (forall (X : FunctionalSystem L2) (P : get_Elements X -> Prop) (g : ERRMorphism X Omega), (forall x, P x <-> err_map g x = true) -> (forall x, {P x} + {~ P x}) * roles_saturated X P).",
   "assumptions": "Closed under the global context",
@@ -24197,7 +24197,7 @@
   "theorem": "fs_lift",
   "file": "src/foundation/ERRActualization.v",
   "file_line": 58,
-  "file_num": null,
+  "file_num": 1969,
   "kind": "Definition",
   "statement": "Definition fs_lift {L} (S : FunctionalSystem L) : FunctionalSystem (LS L).",
   "assumptions": "Closed under the global context",
@@ -24219,7 +24219,7 @@
   "theorem": null,
   "file": "src/foundation/ERRGrandTour.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1992,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -24241,7 +24241,7 @@
   "theorem": null,
   "file": "src/foundation/ERRActualization.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1969,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -24263,7 +24263,7 @@
   "theorem": null,
   "file": "src/foundation/ERRBeingAndStatus.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1970,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -24285,7 +24285,7 @@
   "theorem": null,
   "file": "src/foundation/ERRSubobjectClassifier.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2011,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -24307,7 +24307,7 @@
   "theorem": "roles_saturated",
   "file": "src/foundation/ERRSubobjectClassifier.v",
   "file_line": 54,
-  "file_num": null,
+  "file_num": 2011,
   "kind": "Definition",
   "statement": "Definition roles_saturated {L} (X : FunctionalSystem L) (P : get_Elements X -> Prop) : Prop := forall x y, get_Roles X x y -> (P x <-> P y).",
   "assumptions": "Closed under the global context",
@@ -24431,7 +24431,7 @@
   "claim": "по структуре записи были прослежены законы $L1$–$L5$ (Глава 3): $L2$ и $L3$ входят в запись двумя её правилами, $L4$ выводится из них теоремой, $L1$ принадлежит равенству, $L5$ — иерархии уровней;",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -24443,7 +24443,7 @@
   "lines": [
    678
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -24452,7 +24452,7 @@
   "claim": "законы $L1$–$L5$ и принципы $P1$–$P4$ записаны формальными теоремами (что в них выведено, а что дано самой записью — предмет Глав 3 и 4)",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -24464,7 +24464,7 @@
   "lines": [
    678
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -25018,7 +25018,7 @@
   "theorem": "distinction_of_is_actualization",
   "file": "src/foundation/BinarityVsTotality.v",
   "file_line": 191,
-  "file_num": null,
+  "file_num": 1959,
   "kind": "Theorem",
   "statement": "Theorem distinction_of_is_actualization : forall P : Prop, distinction_of P = actualize (pending_of P) (classic P).",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
@@ -25037,7 +25037,7 @@
   "theorem": "pending_of",
   "file": "src/foundation/BinarityVsTotality.v",
   "file_line": 117,
-  "file_num": null,
+  "file_num": 1959,
   "kind": "Definition",
   "statement": "Definition pending_of (P : Prop) : PendingDistinction := mkPending P (~ P) (iff_refl (~ P)) (fun H => match H with conj p np => np p end).",
   "assumptions": "Closed under the global context",
@@ -25072,7 +25072,7 @@
   "claim": "В Главе 3 законы $L1$–$L4$ были получены как *теоремы* о произвольной `Distinction` — утверждения, которые *держатся* на каждом экземпляре: $L2$ и $L3$ — как сами правила записи, $L4$ — как вывод из них; $L5$ — как теорема об уровнях.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -25084,7 +25084,7 @@
   "lines": [
    678
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -25153,7 +25153,7 @@
   "claim": "По теореме `L2_from_distinction`[^1] поле `exclusive` в записи `Distinction` *тождественно* есть закон $L2$ для данного экземпляра",
   "theorem": "L2_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 64,
+  "file_line": 71,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_from_distinction : forall D : Distinction, ~ (positive D /\\ negative D).",
@@ -25166,7 +25166,7 @@
    558,
    1572
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -25192,7 +25192,7 @@
   "claim": "По теореме `L3_from_distinction`[^2] это поле тождественно реализует $L3$ на экземпляре.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 81,
+  "file_line": 88,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -25205,7 +25205,7 @@
    583,
    1573
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -25416,7 +25416,7 @@
   "claim": "Он добавляется в файле `LawsFromDistinction.v` — объединяющая теорема `five_laws_from_distinction` там подключает иерархический слой, причём $L5$ в ней представлен иррефлексивностью порядка уровней — для всякого уровня, $\\forall l,\\ \\neg(l \\ll l)$, — и от конкретного $D$ не зависит",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -25428,7 +25428,7 @@
   "lines": [
    678
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -25452,7 +25452,7 @@
    1573
   ],
   "auto": true,
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -25483,7 +25483,7 @@
   "theorem": "absent_iff_no_potential",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 445,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem absent_iff_no_potential : forall p n : Prop, ~ actual_on p n <-> ~ potential_on p n.",
   "assumptions": "Closed under the global context",
@@ -25504,7 +25504,7 @@
   "theorem": "absent_iff_not_codefined",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 454,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem absent_iff_not_codefined : forall p n : Prop, ~ actual_on p n <-> ~ (n <-> ~ p).",
   "assumptions": "Closed under the global context",
@@ -25525,7 +25525,7 @@
   "theorem": "actual_iff_potential_and_assignment",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 412,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem actual_iff_potential_and_assignment : forall p n : Prop, actual_on p n <-> (potential_on p n /\\ (p \\/ n)).",
   "assumptions": "Closed under the global context",
@@ -25546,7 +25546,7 @@
   "theorem": "no_partial_distinction",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 467,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem no_partial_distinction : forall p n : Prop, ~ (potential_on p n /\\ ~ actual_on p n).",
   "assumptions": "Closed under the global context",
@@ -25727,7 +25727,7 @@
   "theorem": "negative_iff_not_positive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 62,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem negative_iff_not_positive : forall D : Distinction, negative D <-> ~ positive D.",
   "assumptions": "Closed under the global context",
@@ -25748,7 +25748,7 @@
   "theorem": "binarity_from_codefinition",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 193,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem binarity_from_codefinition : forall p n : Prop, (n <-> ~ p) -> ~ ~ (p \\/ n).",
   "assumptions": "Closed under the global context",
@@ -25769,7 +25769,7 @@
   "theorem": "fields_iff_codefinition_and_assignment",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 219,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem fields_iff_codefinition_and_assignment : forall p n : Prop, (~ (p /\\ n) /\\ (p \\/ n)) <-> ((n <-> ~ p) /\\ (p \\/ n)).",
   "assumptions": "Closed under the global context",
@@ -25790,7 +25790,7 @@
   "theorem": "L2_from_codefinition",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 185,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem L2_from_codefinition : forall p n : Prop, (n <-> ~ p) -> ~ (p /\\ n).",
   "assumptions": "Closed under the global context",
@@ -25811,7 +25811,7 @@
   "theorem": "L4_from_codefinition",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 189,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem L4_from_codefinition : forall p n : Prop, (n <-> ~ p) -> p -> ~ n.",
   "assumptions": "Closed under the global context",
@@ -25832,7 +25832,7 @@
   "theorem": "totality_from_codefinition_iff_EM",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 235,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem totality_from_codefinition_iff_EM : (forall p n : Prop, (n <-> ~ p) -> p \\/ n) <-> (forall P : Prop, P \\/ ~ P).",
   "assumptions": "Closed under the global context",
@@ -25928,7 +25928,7 @@
   "theorem": "negative_iff_not_positive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 62,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem negative_iff_not_positive : forall D : Distinction, negative D <-> ~ positive D.",
   "assumptions": "Closed under the global context",
@@ -25949,7 +25949,7 @@
   "theorem": "sides_codetermined",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 85,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem sides_codetermined : forall D : Distinction, (negative D <-> ~ positive D) /\\ (positive D <-> ~ negative D).",
   "assumptions": "Closed under the global context",
@@ -26032,7 +26032,7 @@
   "claim": "в `LawsFromDistinction.v` теорема `L3_from_distinction` утверждает $\\texttt{positive} D \\vee \\texttt{negative} D$ для всякой $D$ и доказывается прямым обращением к полю `exhaustive`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 81,
+  "file_line": 88,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -26045,7 +26045,7 @@
    583,
    1573
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -26077,7 +26077,7 @@
   "theorem": "codefinition_needs_exclusive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 150,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem codefinition_needs_exclusive : exists p n : Prop, (p \\/ n) /\\ ~ (n <-> ~ p).",
   "assumptions": "Closed under the global context",
@@ -26098,7 +26098,7 @@
   "theorem": "codefinition_needs_exhaustive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 160,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem codefinition_needs_exhaustive : exists p n : Prop, ~ (p /\\ n) /\\ ~ (n <-> ~ p).",
   "assumptions": "Closed under the global context",
@@ -26119,7 +26119,7 @@
   "theorem": "exclusive_not_from_exhaustive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 137,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem exclusive_not_from_exhaustive : ~ (forall p n : Prop, p \\/ n -> ~ (p /\\ n)).",
   "assumptions": "Closed under the global context",
@@ -26140,7 +26140,7 @@
   "theorem": "exhaustive_not_from_exclusive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 141,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem exhaustive_not_from_exclusive : ~ (forall p n : Prop, ~ (p /\\ n) -> p \\/ n).",
   "assumptions": "Closed under the global context",
@@ -26161,7 +26161,7 @@
   "theorem": "negative_determined_by_positive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 95,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem negative_determined_by_positive : forall D1 D2 : Distinction, (positive D1 <-> positive D2) -> (negative D1 <-> negative D2).",
   "assumptions": "Closed under the global context",
@@ -26182,7 +26182,7 @@
   "theorem": "negative_iff_not_positive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 62,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem negative_iff_not_positive : forall D : Distinction, negative D <-> ~ positive D.",
   "assumptions": "не применимо (объявления в формализации нет)",
@@ -26203,7 +26203,7 @@
   "theorem": null,
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -26225,7 +26225,7 @@
   "theorem": "positive_determined_by_negative",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 105,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem positive_determined_by_negative : forall D1 D2 : Distinction, (negative D1 <-> negative D2) -> (positive D1 <-> positive D2).",
   "assumptions": "Closed under the global context",
@@ -26246,7 +26246,7 @@
   "theorem": "positive_iff_not_negative",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 74,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem positive_iff_not_negative : forall D : Distinction, positive D <-> ~ negative D.",
   "assumptions": "не применимо (объявления в формализации нет)",
@@ -26267,7 +26267,7 @@
   "theorem": "sides_distinct",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 125,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem sides_distinct : forall D : Distinction, positive D <> negative D.",
   "assumptions": "Closed under the global context",
@@ -26830,7 +26830,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): фраза не менялась; следом сказано, что закон L3 для произвольной пропозиции принадлежит слою B, а теоремами слоя C о нём являются поле exhaustive построенной записи и L3_binarity.",
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -26864,7 +26864,7 @@
   "theorem": "L3_binarity",
   "file": "src/foundation/BinarityVsTotality.v",
   "file_line": 72,
-  "file_num": null,
+  "file_num": 1959,
   "kind": "Theorem",
   "statement": "Theorem L3_binarity : forall P : Prop, ~ ~ (P \\/ ~ P).",
   "assumptions": "Closed under the global context",
@@ -29117,7 +29117,7 @@
   "theorem": null,
   "file": "src/foundation/StatusMechanism.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -29140,7 +29140,7 @@
   "theorem": "status_holder_changes_only_on_strict_excess",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 193,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Theorem",
   "statement": "Theorem status_holder_changes_only_on_strict_excess : forall p n st st', status_run p n = Some st -> status_run p (S n) = Some st' -> st_max_pos st' <> st_max_pos st -> st_max_val st < p n.",
   "assumptions": "Closed under the global context",
@@ -29161,7 +29161,7 @@
   "theorem": "status_maximum_unique",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 213,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Theorem",
   "statement": "Theorem status_maximum_unique : forall st j, status_of st j = RoleMaximum <-> j = st_max_pos st.",
   "assumptions": "Closed under the global context",
@@ -29182,7 +29182,7 @@
   "theorem": "status_reset_on_new_max",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 184,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Theorem",
   "statement": "Theorem status_reset_on_new_max : forall p n st, status_run p n = Some st -> st_max_val st < p n -> status_run p (S n) = Some (mkStatusState (S n) (p n) []).",
   "assumptions": "Closed under the global context",
@@ -29203,7 +29203,7 @@
   "theorem": "status_run_inv",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 106,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Theorem",
   "statement": "Theorem status_run_inv : forall p n st, status_run p n = Some st -> status_inv p n st.",
   "assumptions": "Closed under the global context",
@@ -29224,7 +29224,7 @@
   "theorem": "example_sixth_gains_and_loses",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 246,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Lemma",
   "statement": "Lemma example_sixth_gains_and_loses : (exists st6, status_run chapter_example 6 = Some st6 /\\ status_of st6 6 = RoleRepeatMaximum) /\\ (exists st7, status_run chapter_example 7 = Some st7 /\\ status_of st7 6 = RoleBaseOnly).",
   "assumptions": "Closed under the global context",
@@ -29245,7 +29245,7 @@
   "theorem": "example_stage_0",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 226,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Lemma",
   "statement": "Lemma example_stage_0 : status_run chapter_example 0 = None.",
   "assumptions": "Closed under the global context",
@@ -29266,7 +29266,7 @@
   "theorem": "example_stage_8",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 242,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Lemma",
   "statement": "Lemma example_stage_8 : status_run chapter_example 8 = Some (mkStatusState 7 7 [8]).",
   "assumptions": "Closed under the global context",
@@ -30185,7 +30185,7 @@
   "theorem": "actual_on",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 393,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Definition",
   "statement": "Definition actual_on (p n : Prop) : Prop := exists D : Distinction, positive D = p /\\ negative D = n.",
   "assumptions": "Closed under the global context",
@@ -30207,7 +30207,7 @@
   "theorem": "eternalism_refuted",
   "file": "src/foundation/TotalityNow.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 2067,
   "kind": "Theorem",
   "statement": "Theorem eternalism_refuted : ~ eternalism.",
   "assumptions": "Closed under the global context",
@@ -30228,7 +30228,7 @@
   "theorem": "no_partial_distinction",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 467,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem no_partial_distinction : forall p n : Prop, ~ (potential_on p n /\\ ~ actual_on p n).",
   "assumptions": "Closed under the global context",
@@ -30249,7 +30249,7 @@
   "theorem": null,
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -30271,7 +30271,7 @@
   "theorem": null,
   "file": "src/foundation/TotalityNow.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2067,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -30293,7 +30293,7 @@
   "theorem": null,
   "file": "src/foundation/BinarityVsTotality.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1959,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -30315,7 +30315,7 @@
   "theorem": "potential_expires",
   "file": "src/foundation/TotalityNow.v",
   "file_line": 139,
-  "file_num": null,
+  "file_num": 2067,
   "kind": "Theorem",
   "statement": "Theorem potential_expires : permitted (rot_run 0) = true /\\ (forall n, realized (rot_run n) = false) /\\ (forall n, permitted (rot_run (S n)) = false).",
   "assumptions": "Closed under the global context",
@@ -30336,7 +30336,7 @@
   "theorem": "potential_on",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 398,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Definition",
   "statement": "Definition potential_on (p n : Prop) : Prop := exists D : PendingDistinction, p_pos D = p /\\ p_neg D = n.",
   "assumptions": "Closed under the global context",
@@ -31060,7 +31060,7 @@
   "theorem": "gen_process_never_completed",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 265,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Theorem",
   "statement": "Theorem gen_process_never_completed : forall (A : Type) (p : GenProcess A) (l : list A), exists n, length l < length (gp_prefix p n).",
   "assumptions": "Closed under the global context",
@@ -31081,7 +31081,7 @@
   "theorem": "gen_process_stage_extends",
   "file": "src/foundation/StatusMechanism.v",
   "file_line": 258,
-  "file_num": null,
+  "file_num": 2065,
   "kind": "Theorem",
   "statement": "Theorem gen_process_stage_extends : forall (A : Type) (p : GenProcess A) (n : nat), gp_prefix p (S n) = gp_prefix p n ++ [gp_observe p n].",
   "assumptions": "Closed under the global context",
@@ -55871,7 +55871,7 @@
   "theorem": "level_nat_level",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 43,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_nat_level : forall l, nat_to_level (level_to_nat l) = l.",
   "assumptions": "Closed under the global context",
@@ -55892,7 +55892,7 @@
   "theorem": "no_infinite_level_regress",
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": 137,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "Theorem",
   "statement": "Theorem no_infinite_level_regress : forall f : nat -> Level, ~ (forall n : nat, level_lt (f (S n)) (f n)).",
   "assumptions": "Closed under the global context",
@@ -55914,7 +55914,7 @@
   "theorem": null,
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -56008,7 +56008,7 @@
   "theorem": "no_infinite_level_regress",
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": 137,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "Theorem",
   "statement": "Theorem no_infinite_level_regress : forall f : nat -> Level, ~ (forall n : nat, level_lt (f (S n)) (f n)).",
   "assumptions": "Closed under the global context",
@@ -56190,7 +56190,7 @@
   "theorem": "level_to_nat_LS",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 50,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_to_nat_LS : forall l, level_to_nat (LS l) = S (level_to_nat l).",
   "assumptions": "Closed under the global context",
@@ -56209,7 +56209,7 @@
   "theorem": "level_depth_eq",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 121,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_depth_eq : forall l, level_depth l = S (level_to_nat l).",
   "assumptions": "Closed under the global context",
@@ -56259,7 +56259,7 @@
   "theorem": "level_depth_LS",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 61,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Lemma",
   "statement": "Lemma level_depth_LS : forall l, level_depth (LS l) = S (level_depth l).",
   "assumptions": "Closed under the global context",
@@ -56278,7 +56278,7 @@
   "theorem": null,
   "file": "src/foundation/LevelAscent.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -56306,7 +56306,7 @@
   "theorem": "level_depth_LS",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 61,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Lemma",
   "statement": "Lemma level_depth_LS : forall l, level_depth (LS l) = S (level_depth l).",
   "assumptions": "Closed under the global context",
@@ -56325,7 +56325,7 @@
   "theorem": "level_depth_LS",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 61,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Lemma",
   "statement": "Lemma level_depth_LS : forall l, level_depth (LS l) = S (level_depth l).",
   "assumptions": "Closed under the global context",
@@ -56383,7 +56383,7 @@
   "theorem": "level_depth_eq",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 121,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_depth_eq : forall l, level_depth l = S (level_to_nat l).",
   "assumptions": "Closed under the global context",
@@ -56457,7 +56457,7 @@
   "theorem": "level_to_nat",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 37,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Fixpoint",
   "statement": "Fixpoint level_to_nat (l : Level) : nat := match l with L1 => O | LS l' => S (level_to_nat l') end.",
   "assumptions": "Closed under the global context",
@@ -56481,7 +56481,7 @@
   "theorem": null,
   "file": "src/foundation/LevelNatIso.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -56528,7 +56528,7 @@
   "theorem": "level_depth_counts_from_one",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 105,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem level_depth_counts_from_one : (forall l, 1 <= level_depth l) /\\ (forall l, level_of_depth (level_depth l) = l) /\\ (forall n, 1 <= n -> level_depth (level_of_depth n) = n) /\\ level_depth L1 = 1 /\\ (forall l, level_depth (LS l) = S (level_depth l)) /\\ (forall l1 l2, l1 << l2 <-> level_depth l1 < level_depth l2).",
   "assumptions": "Closed under the global context",
@@ -56550,7 +56550,7 @@
   "theorem": "zero_is_not_a_depth",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 133,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem zero_is_not_a_depth : forall l : Level, level_depth l <> 0.",
   "assumptions": "Closed under the global context",
@@ -56613,7 +56613,7 @@
   "theorem": "core_hier_core",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 134,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma core_hier_core : forall l, hier_to_core (core_to_hier l) = l.",
   "assumptions": "Closed under the global context",
@@ -56632,7 +56632,7 @@
   "theorem": "core_level_is_peano",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 150,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Theorem",
   "statement": "Theorem core_level_is_peano : (forall l, nat_to_level (level_to_nat l) = l) /\\ (forall n, level_to_nat (nat_to_level n) = n) /\\ (forall l, level_to_nat (LS l) = S (level_to_nat l)) /\\ (forall l1 l2, level_lt l1 l2 <-> (level_to_nat l1 < level_to_nat l2)%nat) /\\ (forall l, ~ level_lt l l) /\\ (forall l, hier_to_core (core_to_hier l) = l) /\\ (forall h, core_to_hier (hier_to_core h) = h).",
   "assumptions": "Closed under the global context",
@@ -56653,7 +56653,7 @@
   "theorem": "level_depth_eq",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 121,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_depth_eq : forall l, level_depth l = S (level_to_nat l).",
   "assumptions": "Closed under the global context",
@@ -56734,7 +56734,7 @@
   "theorem": "every_hierarchy_is_the_level_series",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 281,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem every_hierarchy_is_the_level_series : of_level L1 = base /\\ (forall l, of_level (LS l) = step (of_level l)) /\\ (forall l1 l2, of_level l1 = of_level l2 -> l1 = l2) /\\ (forall x : X, exists l : Level, of_level l = x).",
   "assumptions": "Closed under the global context",
@@ -56805,7 +56805,7 @@
   "theorem": "LS_is_next_level",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 191,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem LS_is_next_level : forall l m : Level, l << m <-> (m = LS l \\/ LS l << m).",
   "assumptions": "Closed under the global context",
@@ -56847,7 +56847,7 @@
   "theorem": "LS_is_next_level",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 191,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem LS_is_next_level : forall l m : Level, l << m <-> (m = LS l \\/ LS l << m).",
   "assumptions": "Closed under the global context",
@@ -57007,7 +57007,7 @@
   "theorem": "level_induction_from_nat_ind",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 328,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Lemma",
   "statement": "Lemma level_induction_from_nat_ind : forall P : Level -> Prop, P L1 -> (forall l, P l -> P (LS l)) -> forall l, P l.",
   "assumptions": "Closed under the global context",
@@ -57028,7 +57028,7 @@
   "theorem": "nat_induction_from_Level_ind",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 341,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Lemma",
   "statement": "Lemma nat_induction_from_Level_ind : forall P : nat -> Prop, P 0 -> (forall n, P n -> P (S n)) -> forall n, P n.",
   "assumptions": "Closed under the global context",
@@ -57049,7 +57049,7 @@
   "theorem": "level_nat_level",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 43,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_nat_level : forall l, nat_to_level (level_to_nat l) = l.",
   "assumptions": "Closed under the global context",
@@ -57088,7 +57088,7 @@
   "theorem": "core_level_is_peano",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 150,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Theorem",
   "statement": "Theorem core_level_is_peano : (forall l, nat_to_level (level_to_nat l) = l) /\\ (forall n, level_to_nat (nat_to_level n) = n) /\\ (forall l, level_to_nat (LS l) = S (level_to_nat l)) /\\ (forall l1 l2, level_lt l1 l2 <-> (level_to_nat l1 < level_to_nat l2)%nat) /\\ (forall l, ~ level_lt l l) /\\ (forall l, hier_to_core (core_to_hier l) = l) /\\ (forall h, core_to_hier (hier_to_core h) = h).",
   "assumptions": "Closed under the global context",
@@ -57109,7 +57109,7 @@
   "theorem": "level_to_nat_LS",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 50,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_to_nat_LS : forall l, level_to_nat (LS l) = S (level_to_nat l).",
   "assumptions": "Closed under the global context",
@@ -57150,7 +57150,7 @@
   "theorem": "hierarchy_is_finite_from_below",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 173,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem hierarchy_is_finite_from_below : (forall l : Level, ~ (l << L1)) /\\ (forall l : Level, l = L1 \\/ L1 << l) /\\ (forall l : Level, l = Nat.iter (pred (level_depth l)) LS L1) /\\ ~ (exists f : nat -> Level, forall n, f (S n) << f n).",
   "assumptions": "Closed under the global context",
@@ -57172,7 +57172,7 @@
   "theorem": "level_depth_counts_from_one",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 105,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem level_depth_counts_from_one : (forall l, 1 <= level_depth l) /\\ (forall l, level_of_depth (level_depth l) = l) /\\ (forall n, 1 <= n -> level_depth (level_of_depth n) = n) /\\ level_depth L1 = 1 /\\ (forall l, level_depth (LS l) = S (level_depth l)) /\\ (forall l1 l2, l1 << l2 <-> level_depth l1 < level_depth l2).",
   "assumptions": "Closed under the global context",
@@ -57261,7 +57261,7 @@
   "theorem": "level_nat_level",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 43,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_nat_level : forall l, nat_to_level (level_to_nat l) = l.",
   "assumptions": "Closed under the global context",
@@ -57304,7 +57304,7 @@
   "theorem": "hierarchy_is_finite_from_below",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 173,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem hierarchy_is_finite_from_below : (forall l : Level, ~ (l << L1)) /\\ (forall l : Level, l = L1 \\/ L1 << l) /\\ (forall l : Level, l = Nat.iter (pred (level_depth l)) LS L1) /\\ ~ (exists f : nat -> Level, forall n, f (S n) << f n).",
   "assumptions": "Closed under the global context",
@@ -57348,7 +57348,7 @@
   "theorem": "level_lt_wf",
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": 128,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "Theorem",
   "statement": "Theorem level_lt_wf : well_founded level_lt.",
   "assumptions": "Closed under the global context",
@@ -57369,7 +57369,7 @@
   "theorem": "no_infinite_level_regress",
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": 137,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "Theorem",
   "statement": "Theorem no_infinite_level_regress : forall f : nat -> Level, ~ (forall n : nat, level_lt (f (S n)) (f n)).",
   "assumptions": "Closed under the global context",
@@ -57454,7 +57454,7 @@
   "claim": "леммы об отношении порядка уровней — там же; в файле `LawsFromDistinction.v` они повторены как теоремы о законе $L5$.",
   "theorem": "L5_hierarchy",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 125,
+  "file_line": 134,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_hierarchy : forall l : Level, ~ (l << l).",
@@ -57464,7 +57464,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 14.11 (Часть II, шаг 4, слово автора): сноска 3. Леммы о порядке (level_lt_irrefl, level_lt_trans, level_lt_depth) доказаны в основном файле; L5_hierarchy, L5_transitivity, L5_no_infinite_descent (LawsFromDistinction.v) закрыты `exact` этими леммами.",
   "lines": [],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-02",
@@ -57486,7 +57486,7 @@
    1192
   ],
   "auto": true,
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-02",
@@ -57539,7 +57539,7 @@
   "theorem": "ascent_has_no_top",
   "file": "src/foundation/LevelAscent.v",
   "file_line": 232,
-  "file_num": null,
+  "file_num": 2058,
   "kind": "Theorem",
   "statement": "Theorem ascent_has_no_top : (forall l : Level, l << LS l) /\\ (forall M : Level, exists L : Level, ~ (L << M \\/ L = M)) /\\ ~ (exists Top : Level, forall L : Level, L << Top \\/ L = Top).",
   "assumptions": "Closed under the global context",
@@ -57625,7 +57625,7 @@
   "theorem": null,
   "file": "src/foundation/OrdinalOrders.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2061,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -57647,7 +57647,7 @@
   "theorem": "olt",
   "file": "src/foundation/OrdinalOrders.v",
   "file_line": 198,
-  "file_num": null,
+  "file_num": 2061,
   "kind": "Definition",
   "statement": "Definition olt (a b : Ord) : Prop := ole (OSucc a) b.",
   "assumptions": "Closed under the global context",
@@ -131864,7 +131864,7 @@
   "claim": "Закон Тождества $L1$ относится к полям `positive` и `negative` (тождественность сторон).",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 45,
+  "file_line": 52,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_through_distinction : forall D : Distinction, positive D = positive D /\\ negative D = negative D.",
@@ -131878,7 +131878,7 @@
    187,
    259
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -131975,7 +131975,7 @@
   "claim": "Закон Непротиворечия $L2$ опирается на поле `exclusive`.",
   "theorem": "L2_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 64,
+  "file_line": 71,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_from_distinction : forall D : Distinction, ~ (positive D /\\ negative D).",
@@ -131988,7 +131988,7 @@
    318,
    377
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132035,7 +132035,7 @@
   "claim": "Закон Исключённого Третьего $L3$ опирается на поле `exhaustive`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 81,
+  "file_line": 88,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -132051,7 +132051,7 @@
    627,
    636
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132060,7 +132060,7 @@
   "claim": "Закон Достаточного Основания $L4$ опирается на саму структуру записи как целого — через требование обоснований для всех полей; теоремой в файле представлена одна его сторона — самообоснование, выводимое из поля `exclusive`.",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 93,
+  "file_line": 102,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
@@ -132073,7 +132073,7 @@
    770,
    795
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132100,7 +132100,7 @@
   "theorem": "sides_codetermined",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 85,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem sides_codetermined : forall D : Distinction, (negative D <-> ~ positive D) /\\ (positive D <-> ~ negative D).",
   "assumptions": "Closed under the global context",
@@ -132122,7 +132122,7 @@
   "theorem": null,
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -132209,7 +132209,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Файл существует; строки подключения (:10–:11) совпадают с блоком кода страницы.",
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132218,10 +132218,10 @@
   "claim": "Файл содержит *двадцать две теоремы*, реализующие формальное представление всех пяти законов и их объединений; это число зафиксировано в самом файле определением `laws_theorem_count`.",
   "theorem": "laws_theorem_count",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 228,
+  "file_line": 283,
   "file_num": 313,
   "kind": "Definition",
-  "statement": "Definition laws_theorem_count := 22%nat.",
+  "statement": "Definition laws_theorem_count := 25%nat.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
@@ -132230,7 +132230,7 @@
   "lines": [
    124
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132256,7 +132256,7 @@
   "claim": "$L3$ имеет три формы — общую через аксиому `classic`, структурную через поле `exhaustive` и теорему независимости `L3_independence`.",
   "theorem": "L3_independence",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 193,
+  "file_line": 248,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_independence : exists p n : Prop, (p = p /\\ n = n) /\\ ~ (p /\\ n) /\\ (p -> ~ n) /\\ (forall l : Level, ~ (l << l)) /\\ ~ (p \\/ n).",
@@ -132270,7 +132270,7 @@
    589,
    605
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132352,7 +132352,7 @@
   "claim": "Доказательство состоит из единственной тактики `reflexivity` — встроенной в Rocq тактики, которая закрывает цели вида $x = x$ прямой ссылкой на правило типового равенства (рефлексивность).",
   "theorem": "Law_of_Identity",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 41,
+  "file_line": 48,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_Identity : forall (A : Prop), A = A.",
@@ -132364,7 +132364,7 @@
   "lines": [
    172
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132395,7 +132395,7 @@
   "claim": "Здесь утверждается, что обе стороны произвольного акта различения — положительная и отрицательная — тождественны самим себе.",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 45,
+  "file_line": 52,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_through_distinction : forall D : Distinction, positive D = positive D /\\ negative D = negative D.",
@@ -132409,7 +132409,7 @@
    187,
    259
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132418,7 +132418,7 @@
   "claim": "Здесь утверждается: положительная сторона канонического различения, построенного из $P$, есть сама $P$.",
   "theorem": "L1_distinction_preserves",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 51,
+  "file_line": 58,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_distinction_preserves : forall P : Prop, positive (distinction_of P) = P.",
@@ -132431,7 +132431,7 @@
    202,
    261
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132457,7 +132457,7 @@
   "claim": "Тривиальность доказательств — признак того, что для $L1$ достаточно самой типизации: равенство в CIC рефлексивно для любого терма, и сторонам записи `Distinction` достаточно быть термами типа `Prop`.",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 45,
+  "file_line": 52,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_through_distinction : forall D : Distinction, positive D = positive D /\\ negative D = negative D.",
@@ -132471,7 +132471,7 @@
    187,
    259
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132537,7 +132537,7 @@
   "lines": [
    309
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132558,7 +132558,7 @@
   "lines": [
    309
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132588,7 +132588,7 @@
   "claim": "Но эта работа — *конструктивная*: не требует обращения к каким-либо аксиомам. $L2$ доказуем средствами самой CIC, без расширений.",
   "theorem": "Law_of_NonContradiction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 59,
+  "file_line": 66,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_NonContradiction : forall (A : Prop), ~ (A /\\ ~A).",
@@ -132601,7 +132601,7 @@
    298,
    352
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132633,7 +132633,7 @@
   "claim": "Теорема $L2$ через структуру различения — лишь формальная регистрация того, что доказательство уже есть, встроенное в саму запись.",
   "theorem": "L2_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 64,
+  "file_line": 71,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_from_distinction : forall D : Distinction, ~ (positive D /\\ negative D).",
@@ -132646,7 +132646,7 @@
    318,
    377
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132655,7 +132655,7 @@
   "claim": "Доказательство дословно повторяет общую форму — `L2_canonical` и `Law_of_NonContradiction` тождественны по содержанию. Различие — лишь в позиции в файле и в имени.",
   "theorem": "L2_canonical",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 69,
+  "file_line": 76,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_canonical : forall P : Prop, ~ (P /\\ ~P).",
@@ -132669,7 +132669,7 @@
    352,
    811
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132695,7 +132695,7 @@
   "claim": "Глава 3 даёт формальный коррелят этому наблюдению: без поля `exclusive` теорема `L2_from_distinction` *не могла бы быть доказана*.",
   "theorem": "L2_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 64,
+  "file_line": 71,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_from_distinction : forall D : Distinction, ~ (positive D /\\ negative D).",
@@ -132708,7 +132708,7 @@
    318,
    377
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -132948,7 +132948,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий есть: LawsFromDistinction.v:71–72, дословно (кавычки в исходнике прямые). Стоит он после `L3_from_distinction`; сама аксиома объявлена в `Distinction.v:36`, где рядом сходный комментарий (:34–35).",
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133030,7 +133030,7 @@
   "claim": "Доказательство — одна строка: `exact classic`. Теорема есть прямое применение аксиомы `classic` к произвольной пропозиции.",
   "theorem": "Law_of_ExcludedMiddle",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 77,
+  "file_line": 84,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_ExcludedMiddle : forall (A : Prop), A \\/ ~A.",
@@ -133044,7 +133044,7 @@
    575,
    1260
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133076,7 +133076,7 @@
   "claim": "В отличие от `Law_of_ExcludedMiddle`, `L3_from_distinction` *не требует* прямого обращения к аксиоме `classic` в своём доказательстве — ему достаточно поля `exhaustive`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 81,
+  "file_line": 88,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -133092,7 +133092,7 @@
    627,
    636
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133132,7 +133132,7 @@
   "claim": "Она утверждает: есть пара сторон, для которой выполнены $L1$, $L2$, $L4$ и $L5$, а $L3$ не выполнен, — обе стороны ложны, и между ними остаётся «третий путь». Доказана она без аксиом.",
   "theorem": "L3_independence",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 193,
+  "file_line": 248,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_independence : exists p n : Prop, (p = p /\\ n = n) /\\ ~ (p /\\ n) /\\ (p -> ~ n) /\\ (forall l : Level, ~ (l << l)) /\\ ~ (p \\/ n).",
@@ -133146,7 +133146,7 @@
    589,
    605
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133156,7 +133156,7 @@
   "theorem": "every_prop_distinguishes_iff_EM",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 275,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem every_prop_distinguishes_iff_EM : (forall P : Prop, exists D : Distinction, positive D = P) <-> (forall P : Prop, P \\/ ~ P).",
   "assumptions": "Closed under the global context",
@@ -133176,7 +133176,7 @@
   "claim": "Теорема фиксирует внутренне доступную часть: независимость $L3$ от остальных законов на паре сторон.",
   "theorem": "L3_independence",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 193,
+  "file_line": 248,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_independence : exists p n : Prop, (p = p /\\ n = n) /\\ ~ (p /\\ n) /\\ (p -> ~ n) /\\ (forall l : Level, ~ (l << l)) /\\ ~ (p \\/ n).",
@@ -133190,7 +133190,7 @@
    589,
    605
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133199,7 +133199,7 @@
   "claim": "Положение, параллельное случаю $L2$: для $L3$ доказательство `L3_from_distinction` опирается на конкретное *поле* записи — `exhaustive`. Без этого поля закон $L3$ *не следовал бы* из записи `Distinction`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 81,
+  "file_line": 88,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -133215,7 +133215,7 @@
    627,
    636
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133225,7 +133225,7 @@
   "theorem": "exhaustive_not_from_exclusive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 141,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem exhaustive_not_from_exclusive : ~ (forall p n : Prop, ~ (p /\\ n) -> p \\/ n).",
   "assumptions": "Closed under the global context",
@@ -133245,7 +133245,7 @@
   "claim": "Глава 3 даёт формальный коррелят: без поля `exhaustive` теорема `L3_from_distinction` не была бы доказуемой — пара сторон, обе из которых ложны, удовлетворяет исключительности, и ни одна из сторон не имеет места (`third_way_without_exhaustive`, `exhaustive_not_from_exclusive`).",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 81,
+  "file_line": 88,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -133261,7 +133261,7 @@
    627,
    636
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133271,7 +133271,7 @@
   "theorem": "third_way_without_exhaustive",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 168,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem third_way_without_exhaustive : exists p n : Prop, ~ (p /\\ n) /\\ ~ p /\\ ~ n.",
   "assumptions": "Closed under the global context",
@@ -133308,7 +133308,7 @@
   "claim": "В `LawsFromDistinction.v` закон Достаточного Основания формализуется через утверждение о *самообосновании* (*self-grounding*) акта различения.",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 93,
+  "file_line": 102,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
@@ -133321,7 +133321,7 @@
    770,
    795
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133370,7 +133370,7 @@
   "claim": "Доказательство — одна строка: `exact L4_self_grounding`, где `L4_self_grounding` — вспомогательная лемма,[^3] выражающая самообоснование как утверждение о произвольной `Distinction`. Лемма опирается на поле `exclusive` (через эквивалентное преобразование).",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 93,
+  "file_line": 102,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
@@ -133383,7 +133383,7 @@
    770,
    795
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133392,7 +133392,7 @@
   "claim": "Если имеет место отрицательная сторона, то положительная не имеет места. Это — симметричное к `Law_of_SufficientReason` утверждение, опирающееся на ту же структурную связь полей записи.",
   "theorem": "L4_contra",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 98,
+  "file_line": 107,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_contra : forall D : Distinction, negative D -> ~ positive D.",
@@ -133404,7 +133404,7 @@
   "lines": [
    785
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133413,7 +133413,7 @@
   "claim": "Это — стандартное правило интуиционистской логики, доказуемое *конструктивно*, без обращения к `classic`.",
   "theorem": "L4_canonical",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 103,
+  "file_line": 112,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_canonical : forall P : Prop, P -> ~~P.",
@@ -133426,7 +133426,7 @@
    798,
    834
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133435,7 +133435,7 @@
   "claim": "Это — *классический* результат, не выводимый конструктивно: доказательство опирается на аксиому `classic` (применённую к произвольной $P$ для получения случаев $P$ или $\\neg P$, после чего рассуждение завершается обработкой каждого случая).",
   "theorem": "L4_double_negation",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 108,
+  "file_line": 117,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_double_negation : forall P : Prop, ~~P -> P.",
@@ -133451,7 +133451,7 @@
    849,
    1261
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133460,7 +133460,7 @@
   "claim": "Несмотря на имя `L4_double_negation` и расположение в блоке $L4$, формальная зависимость этой теоремы — $L3$: устранение двойного отрицания доказывается через `destruct (classic P)` и потому опирается на классическую аксиому.",
   "theorem": "L4_double_negation",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 108,
+  "file_line": 117,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_double_negation : forall P : Prop, ~~P -> P.",
@@ -133476,7 +133476,7 @@
    849,
    1261
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133668,7 +133668,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "`L5_hierarchy` (:111), `L5_transitivity` (:114), `L5_concrete` (:119), `L5_chain` (:123), `L5_no_infinite_descent` (:130); каждая — ссылка на лемму `TheoryOfSystems_Core_ERR.v`. Все Closed under the global context.",
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133677,7 +133677,7 @@
   "claim": "Никакой уровень не предшествует самому себе:",
   "theorem": "L5_hierarchy",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 125,
+  "file_line": 134,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_hierarchy : forall l : Level, ~ (l << l).",
@@ -133689,7 +133689,7 @@
   "lines": [
    985
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133698,7 +133698,7 @@
   "claim": "Если $l_1$ предшествует $l_2$, а $l_2$ предшествует $l_3$, то $l_1$ предшествует $l_3$.",
   "theorem": "L5_transitivity",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 128,
+  "file_line": 137,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_transitivity : forall l1 l2 l3 : Level, l1 << l2 -> l2 << l3 -> l1 << l3.",
@@ -133710,7 +133710,7 @@
   "lines": [
    999
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133719,7 +133719,7 @@
   "claim": "Атомарный уровень $L_1$ предшествует уровню $L_2$. Это — не общее утверждение о произвольных уровнях, а конкретное — фиксирующее конкретное отношение в иерархии.",
   "theorem": "L5_concrete",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 133,
+  "file_line": 142,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_concrete : L1 << L2.",
@@ -133731,7 +133731,7 @@
   "lines": [
    1013
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133757,7 +133757,7 @@
   "claim": "Атомарный уровень предшествует второму, второй предшествует третьему.",
   "theorem": "L5_chain",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 137,
+  "file_line": 146,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_chain : L1 << L2 /\\ L2 << L3.",
@@ -133769,7 +133769,7 @@
   "lines": [
    1026
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133778,7 +133778,7 @@
   "claim": "Глубина строго убывает вдоль порядка:",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 144,
+  "file_line": 153,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -133791,7 +133791,7 @@
    1040,
    1050
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133800,7 +133800,7 @@
   "claim": "Формально теорема доказывает утверждение о мере: каждый шаг вниз по порядку уменьшает натуральное число — глубину уровня.",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 144,
+  "file_line": 153,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -133813,7 +133813,7 @@
    1040,
    1050
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133823,7 +133823,7 @@
   "theorem": "no_infinite_level_regress",
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": 137,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "Theorem",
   "statement": "Theorem no_infinite_level_regress : forall f : nat -> Level, ~ (forall n : nat, level_lt (f (S n)) (f n)).",
   "assumptions": "Closed under the global context",
@@ -133844,7 +133844,7 @@
   "theorem": null,
   "file": "src/foundation/MetaPairStrength.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2060,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -133866,7 +133866,7 @@
   "theorem": null,
   "file": "src/foundation/GroundedOrderedStructure.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2017,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -133943,7 +133943,7 @@
   "claim": "Эти объединяющие теоремы собирают уже доказанное в одно утверждение и тем показывают, что законы работают *совместно* в одной и той же записи `Distinction`, в одной и той же иерархии `Level`, согласованно друг с другом.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -133955,7 +133955,7 @@
   "lines": [
    1150
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -133965,7 +133965,7 @@
   "theorem": "sides_codetermined",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 85,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem sides_codetermined : forall D : Distinction, (negative D <-> ~ positive D) /\\ (positive D <-> ~ negative D).",
   "assumptions": "Closed under the global context",
@@ -133986,7 +133986,7 @@
   "claim": "Центральная объединяющая теорема в `LawsFromDistinction.v` формулирует все пять законов как совместное свойство произвольной `Distinction` в контексте уровней `Level`:",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -133998,7 +133998,7 @@
   "lines": [
    1150
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134007,7 +134007,7 @@
   "claim": "Объединяющая теорема даёт каждый из пяти законов в его *структурной* форме, не урезая её.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134019,7 +134019,7 @@
   "lines": [
    1150
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134028,7 +134028,7 @@
   "claim": "Общая форма $L3$ для произвольной пропозиции (на аксиоме `classic`), контрапозиция и двойное отрицание из блока $L4$, транзитивность и убывание глубины из блока $L5$ в конъюнкцию не входят — поэтому теорема доказана без аксиом.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134040,7 +134040,7 @@
   "lines": [
    1150
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134049,7 +134049,7 @@
   "claim": "Доказательство теоремы — конъюнкция доказательств каждого из законов по отдельности",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 208,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134061,7 +134061,7 @@
   "lines": [
    1150
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134070,7 +134070,7 @@
   "claim": "Утверждение: существует акт различения $D$, в котором положительная сторона имеет место, а отрицательная — не имеет.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 171,
+  "file_line": 226,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D.",
@@ -134085,7 +134085,7 @@
    1304,
    1305
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134094,7 +134094,7 @@
   "claim": "`laws_consistent` показывает, что построение возможно, — и показывает без аксиом: экземпляр предъявлен прямо, со сторонами `True` и `False`.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 171,
+  "file_line": 226,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D.",
@@ -134109,7 +134109,7 @@
    1304,
    1305
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134139,7 +134139,7 @@
   "claim": "Первая теорема (`L1_L2_combined`) объединяет тождество положительной стороны и невозможность одновременного наличия положительной и отрицательной.",
   "theorem": "L1_L2_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 211,
+  "file_line": 266,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_L2_combined : forall D : Distinction, positive D = positive D /\\ ~ (positive D /\\ negative D).",
@@ -134152,7 +134152,7 @@
    1223,
    1237
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134161,7 +134161,7 @@
   "claim": "Вторая теорема (`L3_L4_combined`) объединяет совместную исчерпанность и самообоснование.",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 220,
+  "file_line": 275,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_L4_combined : forall D : Distinction, (positive D \\/ negative D) /\\ (positive D -> ~ negative D).",
@@ -134174,7 +134174,7 @@
    1223,
    1243
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134183,7 +134183,7 @@
   "claim": "Это — структурное минимальное условие *любой определённости вообще*, доказуемое *полностью конструктивно*, без обращения к `classic`.",
   "theorem": "L1_L2_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 211,
+  "file_line": 266,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_L2_combined : forall D : Distinction, positive D = positive D /\\ ~ (positive D /\\ negative D).",
@@ -134196,7 +134196,7 @@
    1223,
    1237
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134205,7 +134205,7 @@
   "claim": "Это — структурное условие *полноты разделения*; сама парная теорема доказана без аксиом — исчерпанность берётся из поля `exhaustive`, — а зависимость от аксиомы `classic` появляется там, где различение строится для произвольной пропозиции (`distinction_of`).",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 220,
+  "file_line": 275,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_L4_combined : forall D : Distinction, (positive D \\/ negative D) /\\ (positive D -> ~ negative D).",
@@ -134218,7 +134218,7 @@
    1223,
    1243
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134227,7 +134227,7 @@
   "claim": "Парные объединения, таким образом, не дублируют общую пятёрку, а *структурируют* её на два блока: определённость и несовместность ($L1, L2$) и полноту с обоснованностью ($L3, L4$). Обе парные теоремы доказаны без аксиом; классической аксиомы требуют общие формы для произвольной пропозиции — `Law_of_ExcludedMiddle` и `L4_double_negation`.",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 220,
+  "file_line": 275,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_L4_combined : forall D : Distinction, (positive D \\/ negative D) /\\ (positive D -> ~ negative D).",
@@ -134240,7 +134240,7 @@
    1223,
    1243
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134258,7 +134258,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "3 + 3 + 3 + 4 + 5 + 4 = 22; в файле 22 `Theorem` и 22 `Qed.` (`L3_independence` сосчитана среди форм $L3$).",
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134284,7 +134284,7 @@
   "claim": "$L1$ — на поля `positive` и `negative` (через рефлексивность равенства на типе `Prop`; иных свойств записи доказательство не требует);",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 45,
+  "file_line": 52,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_through_distinction : forall D : Distinction, positive D = positive D /\\ negative D = negative D.",
@@ -134298,7 +134298,7 @@
    187,
    259
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134364,7 +134364,7 @@
   "claim": "Теорема `laws_consistent` *не* является метатеоретическим доказательством непротиворечивости всей формальной системы Rocq или всей формализации ToS — внутренняя теорема Rocq такого доказательства дать не может.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 171,
+  "file_line": 226,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D.",
@@ -134379,7 +134379,7 @@
    1304,
    1305
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134388,7 +134388,7 @@
   "claim": "Она показывает более скромный, но важный факт: запись `Distinction` *населена* конкретным экземпляром, в котором положительная сторона имеет место, а отрицательная — нет.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 171,
+  "file_line": 226,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D.",
@@ -134403,7 +134403,7 @@
    1304,
    1305
   ],
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
@@ -134421,7 +134421,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «уже несёт в себе все пять законов». Теоремы L5 запись не упоминают — они о типе Level.",
-  "file_sha": "8ee6e21a85e2cad1f3323b3ddce9250292b3af97"
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",

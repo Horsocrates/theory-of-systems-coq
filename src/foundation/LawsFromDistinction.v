@@ -3,7 +3,7 @@
     Roles:    each law = aspect of one structure, not independent axiom
     Rules:    five_laws_from_distinction unifies all five
     Status:   Foundation File 2 of 4
-    STATUS: 22 Qed, 0 Admitted, 0 new axioms
+    STATUS: 25 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 
     Given / derived (audit of Part I of the Mathematics volume, 2026-11-13:
@@ -12,17 +12,24 @@
       L2 for the sides  — GIVEN: the field [exclusive];
       L3 for the sides  — GIVEN: the field [exhaustive];
       L3 for an arbitrary proposition — the axiom [classic];
-      L4 for the sides  — DERIVED from [exclusive] in one step;
+      L4 for the sides  — DERIVED from [exclusive] in one step; it is the
+                          same formula as L2 ([L4_for_sides_is_exclusivity]);
+      L4, own content   — groundedness: no infinite regress of grounds on
+                          the hierarchy of levels ([L4_grounds_are_founded],
+                          from foundation/MetaPairStrength.v); a surplus
+                          over order ([laws_by_own_content], audit of the
+                          foundation layer, 2026-12-06);
       L5 — theorems about the separate type [Level].
     What is derived from BOTH fields together (co-determination of the
     sides), the independence of the two fields, and "L3 = classic" as a
     two-way equivalence without axioms: foundation/DistinctionCoDefinition.v.
     Resting on Classical_Prop.classic here: Law_of_ExcludedMiddle and
-    L4_double_negation. The other 20 are closed.
+    L4_double_negation. The other 23 are closed.
 *)
 
 From ToS Require Import foundation.Distinction.
 From ToS Require Import TheoryOfSystems_Core_ERR.
+From ToS Require Import foundation.MetaPairStrength.
 
 (** ★★★ THE FIVE LAWS AS STRUCTURAL PROPERTIES ★★★
 
@@ -89,7 +96,9 @@ Proof. exact L3_totality. Qed.
 (*  L4: SUFFICIENT REASON — Self-grounding                           *)
 (* ================================================================== *)
 
-(** Every distinction has a ground: the difference itself *)
+(** L4 for the sides of one distinction: the same formula as L2
+    ([L4_for_sides_is_exclusivity]). The own content of L4 --
+    groundedness -- is [L4_grounds_are_founded] below. *)
 Theorem Law_of_SufficientReason : forall D : Distinction,
   (positive D -> ~ negative D).
 Proof. exact L4_self_grounding. Qed.
@@ -146,10 +155,56 @@ Theorem L5_no_infinite_descent : forall l1 l2 : Level,
 Proof. exact level_lt_depth. Qed.
 
 (* ================================================================== *)
+(*  L4, OWN CONTENT: every chain of grounds is founded                *)
+(* ================================================================== *)
+
+(** For the two sides of ONE distinction the L4 shape "one side grounds
+    the denial of the other" is the same formula as L2. *)
+Theorem L4_for_sides_is_exclusivity : forall D : Distinction,
+  (positive D -> ~ negative D) <-> ~ (positive D /\ negative D).
+Proof.
+  intro D. split.
+  - intros H [hp hn]. exact (H hp hn).
+  - intros H hp hn. exact (H (conj hp hn)).
+Qed.
+
+(** What L4 adds to L2 concerns how the distinguished STANDS ON its
+    grounds: every chain of grounds is founded (no infinite regress).
+    On the hierarchy of levels this is a theorem with no premise. *)
+Theorem L4_grounds_are_founded :
+  forall f : nat -> Level, ~ (forall n : nat, f (S n) << f n).
+Proof. exact no_infinite_level_regress. Qed.
+
+(** The laws, each by its own content.  L1 is the equality of the
+    calculus, given with the language (see the header): it is not a
+    conjunct here. *)
+Theorem laws_by_own_content :
+  (* L2 and L3: the two fields of the record -- the sides of a distinction *)
+  (forall D : Distinction,
+      ~ (positive D /\ negative D) /\ (positive D \/ negative D))
+  (* L4: groundedness -- no infinite regress of grounds in the hierarchy *)
+  /\ (forall f : nat -> Level, ~ (forall n : nat, f (S n) << f n))
+  (* L5: order -- the hierarchy is a strict order *)
+  /\ strict_order level_lt
+  (* L4 is a surplus over L5: a strict order need not be founded *)
+  /\ (exists (V : Type) (R : V -> V -> Prop),
+        strict_order R /\ has_infinite_descent R).
+Proof.
+  split; [ | split; [ | split ] ].
+  - intro D. split; [ exact (exclusive D) | exact (exhaustive D) ].
+  - exact no_infinite_level_regress.
+  - split; [ exact level_lt_irrefl | exact level_lt_trans ].
+  - exact order_does_not_give_anti_regress.
+Qed.
+
+(* ================================================================== *)
 (*  UNITY: five laws = five aspects of ONE structure                 *)
 (* ================================================================== *)
 
-(** ★ All five laws hold for any Distinction *)
+(** ★ All five laws hold for any Distinction.
+    In this bundle the L1 conjunct is reflexivity and the L4 conjunct is
+    the L2 formula; each law by its own content: [laws_by_own_content]
+    above. *)
 Theorem five_laws_from_distinction : forall D : Distinction,
   (* L1: stability  *) (positive D = positive D /\ negative D = negative D) /\
   (* L2: exclusivity *) (~ (positive D /\ negative D)) /\
@@ -225,4 +280,4 @@ Proof.
   - exact (L4_self_grounding D).
 Qed.
 
-Definition laws_theorem_count := 22%nat.
+Definition laws_theorem_count := 25%nat.

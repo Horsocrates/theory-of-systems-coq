@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 3995 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 3998 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -4293,11 +4293,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Each of the five ToS laws is stated as a lemma over the Distinction structure: identity (reflexivity), non-contradiction, excluded middle (= classic), sufficient reason (self-grounding), and hierarchy (level order irreflexive/transitive), unified in five_laws_from_distinction.
 - **Role.** Foundation file 2/4 of the Distinction chain. Imports Distinction.v + Core_ERR; reused by NestedDistinction.v and the SM-from-distinction chain. Defines laws_theorem_count := 22. June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 25 / Admitted 0 / axioms 0
 - **Imports.** ToS: foundation.Distinction; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ Distinction (positive/negative); Level (L1,L2,L3...). _Roles:_ каждый закон = аспект ОДНОЙ структуры различения, не отдельная аксиома. _Rules:_ L1=A=A; L2 исключительность; L3=classic; L4 самообоснование; L5 иерархия (irrefl/trans). _P4:_ L1-L5 как СЛЕДСТВИЯ структуры Distinction; конструктивные части — над конечным Level; L3 честно = classic (1 аксиома).
 - **Classical counterpart.** Laws of identity, non-contradiction, excluded middle, sufficient reason, and a well-founded order are classical logic; NEW only as a framing that presents L1-L5 as theorems 'about the Distinction record' rather than independent axioms (L3 = the classic axiom; the rest are essentially reflexivity / standard logic).
 - **Tags.** foundation, distinction, five-laws, logic, exposition
+- **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 99-a): added L4_for_sides_is_exclusivity (for the sides of one distinction the L4 shape is the same formula as L2), L4_grounds_are_founded (the own content of L4: no infinite regress of grounds on the hierarchy of levels; from foundation/MetaPairStrength.v), laws_by_own_content (L2 and L3 -- the fields of the record; L4 -- groundedness; L5 -- strict order; L4 is a surplus over L5). New import: foundation.MetaPairStrength. Former names and formulas are unchanged. Qed 25: 23 closed under the global context, 2 on Classical_Prop.classic (Law_of_ExcludedMiddle, L4_double_negation).
 
 **Lemmas (6):**
 
