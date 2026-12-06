@@ -44,7 +44,8 @@
     The wall is the price of one level for all categories at once: the
     totality of categories taken as one finished collection.  The laws of a
     category live in Prop and do not enter the levels, so Part II keeps the
-    data only; the full law-carrying development with levels is a horizon.
+    data only; the full law-carrying development with levels is
+    category/YonedaEmbeddingLevels.v.
 
     Builds on: stdlib/Category.v, stdlib/Functor.v,
                category/SetoidCategory.v, category/FunctorCategory.v.

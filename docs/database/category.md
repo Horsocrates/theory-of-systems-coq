@@ -2,7 +2,7 @@
 
 _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**16 files / 120 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=8 / s0=0
+**17 files / 143 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=9 / s0=0
 
 ---
 
@@ -531,5 +531,46 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **`Fail lyoneda_one_level`** - Тот же терм, у которого все уровни совпадают, отвергается; с двумя уровнями (lyoneda_two_levels) принимается. Точное место отказа — категория сетоидов, принимающих hom-множества (Fail setoid_cat_one_level). _(universe, boundary)_
 
 **Uniqueness - score 1 (exposition).** Свидетель компилятора: стена вселенных мономорфной записи Category стоит между категорией функторов и hom-сетоидами; с выписанными уровнями вложение Йонеды — один функтор (на данных).
-> _Caveat:_ Явление классическое (размеры в теории категорий; уровни и полиморфизм по вселенным). Часть II держит только данные — объекты, стрелки, тождество, композицию; законы функтора для вложения с уровнями не доказаны — горизонт. Утверждение «файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются» — запись опыта (05.12.2026), в файле закреплено дословное повторение тела под Fail. [05.12.2026, Часть XIV, шаг 4; все 29 объявлений замкнуты по компилятору; каждый из 6 отказов — несовместимость уровней, проверено снятием Fail.]
+> _Caveat:_ Явление классическое (размеры в теории категорий; уровни и полиморфизм по вселенным). Часть II держит только данные — объекты, стрелки, тождество, композицию; законы функтора для вложения с уровнями не доказаны — горизонт. Утверждение «файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются» — запись опыта (05.12.2026), в файле закреплено дословное повторение тела под Fail. [05.12.2026, Часть XIV, шаг 4; все 29 объявлений замкнуты по компилятору; каждый из 6 отказов — несовместимость уровней, проверено снятием Fail.] [06.12.2026: полная запись с законами и уровнями построена — category/YonedaEmbeddingLevels.v, карточка № 2178.]
+
+---
+
+## #2178 - `src/category/YonedaEmbeddingLevels.v` - score 1 (exposition)
+
+**The Yoneda embedding as one law-carrying functor with levels written out: C^op -> [C, Set_v], full and faithful; its target stands one level above the hom-sets of the source**
+
+- **Topic.** Universe-polymorphic copies of the corpus records with their laws: UCat@{u v}, UOp, USetoid@{s}, USetoidMor, USetCat@{s t} (a category with all laws; s < t), UFunctor, UNat, un_eq, un_id, un_vcomp, UFunCat@{u v u' v' w x} (a category with all laws). uhom (hom-setoid at the level of arrows), upost, urep@{u v t} (Hom(x,-) as a functor with laws), upre, uy_mor (precomposition as a natural transformation; naturality = associativity), uyoneda@{u v t w x} — ONE functor UOp C -> UFunCat C USetCat with fmor_compat (uy_compat), identity (uy_id: unit law) and composition (uy_comp: associativity). The Yoneda lemma with levels: uyl_to, uyl_from, uyl_to_from, uyl_from_to, uyl_unique. uyoneda_faithful, uyoneda_full, uyoneda_fully_faithful. Levels: uyoneda_two_levels accepted; Fail: the same term at one level; Fail: urep with its target at the level of arrows. Corpus: of_Category (record Category -> UCat at Category.u0, Category.u1), corpus_yoneda, corpus_yoneda_on_arrows (= cat_comp C y x a g h), corpus_yoneda_fully_faithful; systems_yoneda, systems_yoneda_fully_faithful for SystemCat L.
+- **Role.** Part XIV, step by the author's decision 88-b (place П5): category/UniverseWall.v showed the embedding with levels on data only; this file carries the laws. The pages 14.2 and 14.7 named the full law-carrying record a horizon.
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Imports.** TheoryOfSystems_Core_ERR (Level, System); stdlib.Category (Category); SystemCategory (SystemCat)
+- **E/R/R.** _Elements:_ категория, несущая два своих уровня (объекты, стрелки) вместе с законами; сетоиды данного уровня; функторы; естественные преобразования; категория функторов. _Roles:_ uhom — стрелки из x в a как сетоид уровня стрелок; urep — Hom(x,-), объект категории функторов; uy_mor — предкомпозиция со стрелкой, стрелка категории функторов; uyoneda — один функтор C^op -> [C, Set_v], несущий тождество и композицию. _Rules:_ уровни: v < t <= w — сетоиды, принимающие hom-множества, стоят как объекты строго выше стрелок источника, категория функторов — на этой высоте или выше. Законы: естественность предкомпозиции есть ассоциативность; образ тождества — тождество по закону единицы; образ композиции — композиция по ассоциативности; полнота и верность — вычислением в тождестве (лемма Йонеды). _P4:_ с одним уровнем на все категории вложение отвергается компилятором (Fail). С уровнями у каждой категории оно принимается, и цель стоит ступенью выше источника: «все функторы во все множества» — лестница уровней (процесс), каждая ступень которой — завершённая категория с законами.
+- **Classical counterpart.** The Yoneda embedding y : C^op -> [C, Set] is a full and faithful functor (Mac Lane, CWM III.2); size: for a locally small C the functor category into small sets is large. In proof assistants the same is done with universe polymorphism (for example in the category-theory libraries of Coq and Lean). All classical. NEW: nothing in category theory; the content is the law-carrying construction inside this corpus beside its monomorphic record Category, with the level constraints named by the compiler and the refusals fixed by Fail, and the transport to every category of the corpus, the category of systems Sys(L) among them.
+- **Tags.** category, universe, Yoneda, functor, levels, exposition
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `UCat/UOp/USetoid/USetoidMor/USetCat` | Definition | категория и сетоид с уровнями и законами; категория сетоидов уровня s — объекты на уровне t > s |
+| `UFunctor/UNat/un_eq/un_id/un_vcomp/UFunCat` | Definition | функтор и естественное преобразование с законами; категория функторов с полным набором законов |
+| `un_id_natural/un_vcomp_natural` | Lemma | естественность тождественного преобразования и вертикальной композиции |
+| `uhom/upost/urep; urep_compat/urep_id/urep_comp` | Lemma | hom-сетоид; Hom(x,-) как функтор с тремя законами |
+| `upre/uy_mor; uy_natural` | Lemma | предкомпозиция как естественное преобразование; естественность = ассоциативность |
+| `uy_compat/uy_id/uy_comp` | Lemma | три закона функтора для вложения: согласованность с равенством, тождество, композиция |
+| `uyoneda` | Definition | ★ вложение Йонеды как ОДИН функтор C^op -> [C, Set_v] со всеми законами |
+| `uyl_to/uyl_from; uyl_from_natural/uyl_to_from/uyl_from_to/uyl_unique/uy_mor_is_uyl_from` | Lemma | лемма Йонеды с уровнями: два отображения взаимно обратны; преобразование определено значением в тождестве |
+| `uyoneda_faithful/uyoneda_full/uyoneda_fully_faithful` | Theorem | ★ вложение верно и полно |
+| `uyoneda_on_objects/uyoneda_two_levels/uyoneda_two_levels_on_arrows; Fail uyoneda_one_level; Fail urep_at_arrow_level` | Fail | ★ с двумя уровнями принято; с одним — отказ; место отказа — цель Hom(x,-) на уровне самих стрелок |
+| `of_Category/corpus_yoneda/corpus_yoneda_on_arrows/corpus_yoneda_fully_faithful` | Theorem | перенос на каждую категорию корпуса (запись Category): на стрелках — cat_comp C y x a g h |
+| `systems_yoneda/systems_yoneda_on_objects/systems_yoneda_fully_faithful` | Theorem | категория систем Sys(L) каждого уровня: стрелки T -> S и естественные преобразования Hom(S,-) => Hom(T,-) соответствуют друг другу |
+
+**Key lemmas (deep):**
+
+- **`uyoneda`** - Один функтор UOp C -> UFunCat C USetCat. Ограничения уровней, названные компилятором: v < t, t <= w, u <= w, v <= w, u <= x, v <= x. Законы функтора — отдельные леммы: uy_compat, uy_id (закон единицы), uy_comp (ассоциативность); естественность компонент — uy_natural (ассоциативность). _(Yoneda, functor, universe, levels)_
+- **`uyoneda_fully_faithful`** - Стрелки y -> x и естественные преобразования Hom(x,-) => Hom(y,-) соответствуют друг другу с точностью до равенств двух категорий. Доказательство — лемма Йонеды с уровнями (uyl_to_from, uyl_from_to): прообраз преобразования — его значение в тождестве. _(Yoneda, full, faithful)_
+- **`Fail uyoneda_one_level`** - Тот же терм с одним уровнем отвергается: «Cannot enforce u < u». Точное место — urep с целью на уровне стрелок (Fail urep_at_arrow_level: «Cannot enforce v < v»). _(universe, boundary, Fail)_
+- **`systems_yoneda_fully_faithful`** - Экземпляр для SystemCat L: система определена стрелками из неё. Получено подстановкой категории систем в corpus_yoneda_fully_faithful; для L = L1 утверждение пусто (систем на дне нет). _(systems, Yoneda, instance)_
+
+**Uniqueness - score 1 (exposition).** Вложение Йонеды собрано как один функтор с законами и уровнями рядом с мономорфной записью Category корпуса; ограничения уровней названы компилятором, отказы закреплены командой Fail; результат перенесён на каждую категорию корпуса и на категорию систем каждого уровня.
+> _Caveat:_ Математика классическая (вложение Йонеды полно и верно; категория предпучков велика); в библиотеках теории категорий для систем доказательств то же делается полиморфизмом по вселенным. Записи файла — собственные копии с уровнями; общий Record Category корпуса остался мономорфным, и для него стена стоит по-прежнему (category/UniverseWall.v). Совпадение на стрелках с yoneda_embed_mor корпуса (reflexivity) и загрузка файла рядом с каждой из двух сторон стены — записи опыта (06.12.2026), в файле их нет. Естественность вложения по C и бикатегория категорий с уровнями — горизонт. [06.12.2026, Часть XIV, шаг по решению автора 88-б; все объявления замкнуты по компилятору; оба отказа — несовместимость уровней, проверено снятием Fail.]
 

@@ -161203,7 +161203,7 @@
   "claim": "**Честная стена (важно).**  Полнота и верность доказаны *содержательно* — как биекция\nhom-множества и множества естественных преобразований. Но собрать вложение Йонеды в *единый\nFunctor-объект* $\\mathcal{C}^{\\mathrm{op}}\\to[\\mathcal{C},\\SetoidCat]$ *не удаётся*: у записи\n`Category` одна пара уровней (вселенных) на все категории, а три конструкции связывают эти уровни\nнесовместимо. Категория сетоидов ставит носители сетоидов строго ниже уровня объектов; категория\nфункторов $[\\mathcal{C},\\mathcal{D}]$ уравнивает уровень объектов и уровень стрелок; hom-сетоид\nтребует, чтобы стрелки помещались в носитель сетоида. В сеансе, где есть категория функторов,\nопределение hom-сетоида компилятор отвергает — отказ закреплён командой `Fail` в файле-свидетеле;\nто же тело с записью собственного уровня он принимает.[^7] Поэтому в одном сеансе живёт либо\nкатегория функторов, либо hom-сетоиды и лемма Йонеды. С уровнями, выписанными у каждой категории,\nвложение собирается, и его цель стоит уровнем выше hom-множеств источника — проверено на данных\n(объекты, стрелки, тождество, композиция); полная запись с законами — горизонт.\nЭто классическое «*категория предпучков велика*» — P4-граница *размера*, а не пробел в\nдоказательстве: содержание вложения (полнота+верность) от этого большого объекта не зависит. Поэтому мы\n*не утверждаем* «вложение построено как функтор»; стену размера выносим в карту границ 14.7.",
   "theorem": "lyoneda_two_levels",
   "file": "src/category/UniverseWall.v",
-  "file_line": 220,
+  "file_line": 221,
   "file_num": null,
   "kind": "Definition",
   "statement": "Definition lyoneda_two_levels@{u t} (C : LCat@{u u}) : LFun@{u u t t} (LOp C) (LFunCat@{u u t u t t} C LSetCat@{u t}) := lyoneda@{u u t t t} C.",
@@ -161215,7 +161215,7 @@
   "lines": [
    198
   ],
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
@@ -162037,7 +162037,7 @@
   "claim": "[^7]: `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`). Сеанс категории функторов: `copresheaf_cat` — категория функторов в сетоиды построена; определение hom-сетоида (тело взято из `Yoned",
   "theorem": "copresheaf_cat",
   "file": "src/category/UniverseWall.v",
-  "file_line": 67,
+  "file_line": 68,
   "file_num": null,
   "kind": "Definition",
   "statement": "Definition copresheaf_cat (C : Category) : Category := FunctorCat C SetoidCat.",
@@ -162050,7 +162050,7 @@
    198
   ],
   "auto": true,
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
@@ -162059,7 +162059,7 @@
   "claim": "[^7]: `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`). Сеанс категории функторов: `copresheaf_cat` — категория функторов в сетоиды построена; определение hom-сетоида (тело взято из `Yoned",
   "theorem": "hom_wide_setoid",
   "file": "src/category/UniverseWall.v",
-  "file_line": 106,
+  "file_line": 107,
   "file_num": null,
   "kind": "Definition",
   "statement": "Definition hom_wide_setoid (C : Category) (x a : cat_obj C) : WideSetoid := mkWideSetoid (cat_mor C x a) (cat_mor_eq C x a) (cat_mor_eq_refl C x a) (cat_mor_eq_sym C x a) (cat_mor_eq_trans C x a).",
@@ -162072,7 +162072,7 @@
    198
   ],
   "auto": true,
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
@@ -162081,7 +162081,7 @@
   "claim": "[^7]: `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`). Сеанс категории функторов: `copresheaf_cat` — категория функторов в сетоиды построена; определение hom-сетоида (тело взято из `Yoned",
   "theorem": "lyoneda",
   "file": "src/category/UniverseWall.v",
-  "file_line": 198,
+  "file_line": 199,
   "file_num": null,
   "kind": "Definition",
   "statement": "Definition lyoneda@{u v t w x} (C : LCat@{u v}) : LFun (LOp C) (LFunCat@{u v t v w x} C LSetCat@{v t}) := mkLFun (LOp C) (LFunCat@{u v t v w x} C LSetCat@{v t}) (fun x => lrep C x) (fun x y (h : lc_mor C y x) => mkLNat C LSetCat@{v t} (lrep C x) (lrep C y) (fun a => mkLSetMor (lhom C x a) (lhom C y a) (fun g => lc_comp C y x a g h))).",
@@ -162094,7 +162094,7 @@
    198
   ],
   "auto": true,
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
@@ -162116,7 +162116,7 @@
    198
   ],
   "auto": true,
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
@@ -170545,7 +170545,7 @@
   "claim": "Там, где хочется собрать «всё» в *один* объект. Вложение Йонеды\n(14.2) полно и верно *по содержанию* — это доказано. Но упаковать его как *единый* функтор\n\n$$\nC^{\\mathrm{op}}\\ \\longrightarrow\\ [ C,\\ \\SetoidCat ]\n$$\n\nне удаётся: у записи `Category` одна пара уровней на все категории. Категория функторов\nуравнивает уровень объектов и уровень стрелок, категория сетоидов ставит носители сетоидов строго\nниже уровня объектов (отсюда $\\texttt{Setoid.u0} < \\texttt{Category.u1}$), а hom-сетоид требует\nобратного неравенства — Rocq его не пропускает, и отказ закреплён командой `Fail`\n(`UniverseWall.v`).",
   "theorem": "copresheaf_cat",
   "file": "src/category/UniverseWall.v",
-  "file_line": 67,
+  "file_line": 68,
   "file_num": null,
   "kind": "Definition",
   "statement": "Definition copresheaf_cat (C : Category) : Category := FunctorCat C SetoidCat.",
@@ -170557,7 +170557,7 @@
   "lines": [
    211
   ],
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
@@ -170603,7 +170603,7 @@
    211
   ],
   "auto": true,
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
@@ -171417,7 +171417,7 @@
   "claim": "Стена закреплена файлом-свидетелем `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`): `copresheaf_cat` — категория функторов в сетоиды в этом сеансе построена; определение hom-сетоида отвергнуто, а то же тело с записью собственного уровня принято (`hom_wide_setoid`); вложение с двумя уровнями принято (`lyoneda_two_levels`), с одним — отвергнуто. Прежний файл-функтор `YonedaEmbeddingFunctor.v` был создан и *удалён* с той же ошибкой: «Cannot enforce `Category.u1` $\\le$ `Setoid.u0` because `Setoid.u0` $<$ `Category.u1`». Мы *не* делали общий `Category` universe-полиморфным (слишком инвазивно для разделяемого файла).",
   "theorem": "hom_wide_setoid",
   "file": "src/category/UniverseWall.v",
-  "file_line": 106,
+  "file_line": 107,
   "file_num": null,
   "kind": "Definition",
   "statement": "Definition hom_wide_setoid (C : Category) (x a : cat_obj C) : WideSetoid := mkWideSetoid (cat_mor C x a) (cat_mor_eq C x a) (cat_mor_eq_refl C x a) (cat_mor_eq_sym C x a) (cat_mor_eq_trans C x a).",
@@ -171429,7 +171429,7 @@
   "lines": [
    211
   ],
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
@@ -171438,7 +171438,7 @@
   "claim": "[^3]: Стена закреплена файлом-свидетелем `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`): `copresheaf_cat` — категория функторов в сетоиды в этом сеансе построена; определение hom-сетоида",
   "theorem": "lyoneda_two_levels",
   "file": "src/category/UniverseWall.v",
-  "file_line": 220,
+  "file_line": 221,
   "file_num": null,
   "kind": "Definition",
   "statement": "Definition lyoneda_two_levels@{u t} (C : LCat@{u u}) : LFun@{u u t t} (LOp C) (LFunCat@{u u t u t t} C LSetCat@{u t}) := lyoneda@{u u t t t} C.",
@@ -171451,7 +171451,7 @@
    211
   ],
   "auto": true,
-  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+  "file_sha": "cabd7302522b22905c832513871d825cdcd69b73"
  },
  {
   "batch": "audit-part-14",
