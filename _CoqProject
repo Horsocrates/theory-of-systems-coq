@@ -2222,3 +2222,8 @@ src/category/ERRCategoryRecord.v
 src/category/UniverseWall.v
 src/category/YonedaEmbeddingLevels.v
 src/settheory/MinimalBadRule.v
+src/settheory/WordFixedOrder.v
+src/settheory/TreeEmbedOrder.v
+src/settheory/RuleSubsequence.v
+src/settheory/HigmanRule.v
+src/settheory/KruskalTheorem.v

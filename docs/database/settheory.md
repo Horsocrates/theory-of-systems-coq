@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**15 files / 256 Qed.** Score distribution: s5=0 / s4=4 / s3=5 / s2=4 / s1=2 / s0=0
+**20 files / 306 Qed.** Score distribution: s5=0 / s4=4 / s3=6 / s2=6 / s1=4 / s0=0
 
 ---
 
@@ -651,4 +651,160 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 2 (methods).** Довод наименьшей плохой последовательности записан без выбора: порядок на типе закреплён, шаг однозначен без аксиом, история держится отношением над конечными началами; цена по компилятору — одна classic (17 утверждений из 24 замкнуты, 7 на classic).
 > _Caveat:_ Сам довод (Нэш-Уильямс) известен; известно и то, что лемма Хигмана и теорема Крускала доказуемы в системах без выбора. Здесь — запись довода в строе ToS и его цена по Print Assumptions. Теорема Крускала этим файлом ещё не доказана.
+
+---
+
+## #2180 - `src/settheory/WordFixedOrder.v` - score 1 (infrastructure)
+
+**One fixed order on words: an injective code into nat**
+
+- **Topic.** The pairing 2^a * (2b+1) is injective and exceeds both components; the code of a word (lcode) is injective when the code of letters is; the tail and every letter of a word come earlier than the word.
+- **Role.** Second brick of the line "Kruskal's theorem with L5 in place of choice": supplies, for words, the fixed order that settheory/MinimalBadRule.v asks for. Used by TreeEmbedOrder.v, HigmanRule.v, KruskalTheorem.v.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List
+- **E/R/R.** _Elements:_ числа вида 2^a (2b+1); слова (списки) над алфавитом с кодом. _Roles:_ код слова — его место в одном закреплённом порядке (L5); хвост и буква слова — его собственные части. _Rules:_ спаривание взаимно однозначно и больше обеих компонент; отсюда код слова взаимно однозначен, хвост и всякая буква идут раньше слова. _P4:_ порядок задан вычислимым правилом на конечных объектах; ничего не выбирается.
+- **Classical counterpart.** Goedel-style coding of finite sequences by the pairing (a, b) -> 2^a (2b+1).
+- **Tags.** set-theory, coding, L5, kruskal
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions все 10 утверждений Closed under the global context.
+
+**Lemmas (2):**
+
+| name | kind | role |
+|---|---|---|
+| `pow2_pair_inj/pow2_pos/pow2_pair_gt_left/pow2_pair_gt_right` | Lemma | спаривание: взаимная однозначность и оценки снизу |
+| `lcode/lcode_cons/lcode_cons_pos/lcode_tail_lt/lcode_elem_lt/lcode_inj_on/lcode_inj` | Fixpoint/Lemma | код слова: взаимная однозначность; хвост и буква раньше слова |
+
+**Key lemmas (deep):**
+
+- **`lcode_inj_on`** - Код слова взаимно однозначен, насколько взаимно однозначен код его букв (посылка — только о буквах самого слова). В этой форме лемма годится для вложенного кода деревьев. _(L5, coding)_
+
+**Uniqueness - score 1 (infrastructure).** Закреплённый порядок на словах — вложение в nat; все 10 утверждений замкнуты.
+> _Caveat:_ Стандартное кодирование конечных последовательностей.
+
+---
+
+## #2181 - `src/settheory/TreeEmbedOrder.v` - score 1 (infrastructure)
+
+**One fixed order on finite trees; the embedding is transitive**
+
+- **Topic.** Induction over a tree through the list of its children; the code of a tree (tree_code) is injective and a child comes earlier than its node; inversion of tree_embed and list_embed; transitivity of both by mutual induction; embedding into a child gives embedding into the node.
+- **Role.** Second brick of the line "Kruskal's theorem with L5 in place of choice": supplies, for trees, the fixed order, the proper part and the transitivity. Used by KruskalTheorem.v.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; settheory.FiniteTreeEmbedding; settheory.WordFixedOrder
+- **E/R/R.** _Elements:_ конечные деревья FTree; их коды в nat. _Roles:_ код дерева — его место в одном закреплённом порядке (L5); ребёнок узла — собственная часть; вложение — «прежняя структура сохранена в позднейшей». _Rules:_ код взаимно однозначен, ребёнок идёт раньше узла; вложение транзитивно; вложение в ребёнка есть вложение в узел. _P4:_ коды и вложения — правила на конечных объектах; завершённая бесконечность не используется.
+- **Classical counterpart.** Homeomorphic embedding of finite trees is a quasi-order (transitivity); coding of finite trees by natural numbers.
+- **Tags.** set-theory, trees, embedding, L5, kruskal
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions все 13 утверждений Closed under the global context.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `FTree_ind_children` | Lemma | индукция по дереву через список детей |
+| `tree_code/tree_code_leaf/tree_code_node/tree_code_inj/tree_code_child_lt` | Fixpoint/Theorem | закреплённый порядок на деревьях |
+| `tree_embed_leaf_inv/tree_embed_node_inv/list_embed_nil_r_inv/list_embed_cons_r_inv` | Lemma | чтение вложения назад |
+| `embed_trans_both/tree_embed_trans/list_embed_trans/tree_embed_into_child` | Lemma/Theorem | транзитивность вложения деревьев и списков; вложение в ребёнка |
+
+**Key lemmas (deep):**
+
+- **`tree_code_inj`** - Разные деревья стоят на разных местах одного порядка: код дерева взаимно однозначен. Индукция по дереву через список детей и lcode_inj_on. _(L5, coding)_
+- **`embed_trans_both`** - Транзитивность вложения деревьев и вложения списков взаимной индукцией по второму вложению; у списочной части второй пункт: вложенное в член меньшего списка вложено в член большего. _(transitivity, mutual-induction)_
+
+**Uniqueness - score 1 (infrastructure).** Закреплённый порядок на конечных деревьях и транзитивность вложения; все 13 утверждений замкнуты.
+> _Caveat:_ Стандартные факты о гомеоморфном вложении; до этого файла транзитивности tree_embed в корпусе не было.
+
+---
+
+## #2182 - `src/settheory/RuleSubsequence.v` - score 2 (methods)
+
+**An ascending sub-history kept as a rule**
+
+- **Topic.** A history read along a sub-history (compose); the chain of least admissible next stages (chain_rule); a transitive link between neighbouring positions holds between all (rseq_chain_trans); in a well-quasi-ordered history the terminal stages are bounded and an ascending sub-history exists as a rule (rwqo_ascending).
+- **Role.** Third brick of the line "Kruskal's theorem with L5 in place of choice": the step that classically takes an infinite ascending subsequence. Used by HigmanRule.v and KruskalTheorem.v.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.MinimalBadRule
+- **E/R/R.** _Elements:_ стадии истории (натуральные числа) и элементы, стоящие на них. _Roles:_ под-история — правило «позиция — стадия», всюду определённое и однозначное; «конечная» стадия — та, над которой позже ничего не стоит. _Rules:_ однозначный шаг «наименьшая допустимая следующая стадия» разворачивается в одну под-историю (L5: наименьшее число); в хорошо упорядоченной истории конечные стадии ограничены, дальше у каждой стадии есть более поздняя над ней. _P4:_ под-история — правило над конечными началами (роль-предел); функция nat -> nat не образуется; цена — classic на вопросах о всём развёртывании; L4_witness не участвует.
+- **Classical counterpart.** Every sequence in a well-quasi-order has an infinite ascending subsequence (a Ramsey-type argument through terminal elements); classically the subsequence is taken as a function.
+- **Tags.** set-theory, wqo, subsequence, L5, classic, kruskal
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 13 утверждений 7 Closed under the global context; на Classical_Prop.classic стоят 6: cstep_tot, chain_idx_is_rseq, chain_idx_step, chain_rule, terminals_bounded, rwqo_ascending. ToS_Axioms.L4_witness не используется.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `compose/compose_is_rseq` | Definition/Lemma | история, читаемая вдоль под-истории |
+| `cstep/cstep_fun/cstart_D/cstep_tot/chain_idx/chain_idx_is_rseq/chain_idx_zero/chain_idx_D/chain_idx_step/chain_rule` | Definition/Lemma/Theorem | цепь наименьших допустимых следующих стадий |
+| `rseq_chain_trans` | Lemma | транзитивная связь соседних позиций держится между всеми |
+| `terminal/asc_link/asc_link_trans/terminals_bounded/rwqo_ascending` | Definition/Lemma/Theorem | возрастающая под-история хорошо упорядоченной истории |
+
+**Key lemmas (deep):**
+
+- **`cstep_fun`** - Шаг цепи однозначен без аксиом: следующая стадия — наименьшая из допустимых. Место, где классический довод выбирает следующий член подпоследовательности. _(L5, no-choice)_
+- **`rwqo_ascending`** - В истории из области с хорошим порядком (отношение транзитивно) есть возрастающая под-история, заданная правилом. Довод: неограниченный запас конечных стадий, прочитанный вдоль цепи наименьших, был бы историей без пары; значит, они ограничены, и дальше цепь наименьших «следующих над» возрастает. На одной classic. _(wqo, classic, role-limit)_
+
+**Uniqueness - score 2 (methods).** Возрастающая подпоследовательность получена правилом над конечными началами, без функции выбора: шаг однозначен без аксиом, цена по компилятору — одна classic (7 из 13 утверждений замкнуты, 6 на classic).
+> _Caveat:_ Сам факт и довод известны. Здесь — запись в строе ToS и цена по Print Assumptions.
+
+---
+
+## #2183 - `src/settheory/HigmanRule.v` - score 2 (methods)
+
+**Higman's lemma for histories kept as rules, over an arbitrary well-quasi-ordered alphabet**
+
+- **Topic.** The embedding of words over a relation on letters (lemb); the tail of a word as its proper part; if the letters of a domain are well-quasi-ordered by a transitive relation, the words over this domain are well-quasi-ordered by the embedding (higman_rule), also in the usual form for functions (higman_functions).
+- **Role.** Fourth brick of the line "Kruskal's theorem with L5 in place of choice". Complements settheory/HigmanGeneralAlphabet.v (finite alphabets, no axioms): here the alphabet is arbitrary, the price is classic. Used by KruskalTheorem.v.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.MinimalBadRule; settheory.WordFixedOrder; settheory.RuleSubsequence
+- **E/R/R.** _Elements:_ буквы алфавита с одним закреплённым порядком; слова — конечные списки букв. _Roles:_ вложение слов: прежнее слово сохранено внутри позднейшего, буква под буквой; хвост слова — его собственная часть; голова — буква, ведущая слово. _Rules:_ если буквы области хорошо упорядочены транзитивным отношением, слова над этой областью хорошо упорядочены вложением. _P4:_ наименьшая плохая история слов и возрастающая под-история голов — правила с однозначным шагом (L5); выбор и L4_witness не участвуют; цена — classic.
+- **Classical counterpart.** Higman's lemma (1952) for an arbitrary well-quasi-ordered alphabet; the minimal-bad-sequence proof is due to Nash-Williams (1963).
+- **Tags.** set-theory, wqo, higman, L5, classic, kruskal
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 5 утверждений 3 Closed under the global context (wsub_code, wsub_emb, wsub_dom); на Classical_Prop.classic стоят higman_rule и higman_functions. ToS_Axioms.L4_witness не используется.
+
+**Lemmas (3):**
+
+| name | kind | role |
+|---|---|---|
+| `lemb` | Inductive | вложение слов над отношением на буквах |
+| `wsub/wsub_code/wsub_emb/wsub_dom` | Definition/Lemma | хвост слова как собственная часть |
+| `higman_rule/higman_functions` | Theorem/Corollary | лемма Хигмана: для историй-правил и для функций |
+
+**Key lemmas (deep):**
+
+- **`higman_rule`** - Лемма Хигмана над произвольным хорошо упорядоченным алфавитом. Наименьшая плохая история слов: все слова непусты; у истории голов есть возрастающая под-история; хвосты вдоль неё — собственные части, у них есть пара; голова под головой и хвост под хвостом дают пару целых слов. На одной classic. _(higman, wqo, classic, minimal-bad-sequence)_
+
+**Uniqueness - score 2 (methods).** Лемма Хигмана для произвольного хорошо упорядоченного алфавита без выбора: цена по компилятору — одна classic; L4_witness нет.
+> _Caveat:_ Лемма и её доказательство через наименьшую плохую последовательность известны; известна и доказуемость без выбора. Для конечных алфавитов лемма в корпусе доказана без аксиом (HigmanGeneralAlphabet.v).
+
+---
+
+## #2184 - `src/settheory/KruskalTheorem.v` - score 3 (methods)
+
+**Kruskal's tree theorem with L5 in place of choice**
+
+- **Topic.** Every history of finite trees has a pair "earlier embeds into later": for histories kept as rules (kruskal_rule) and in the form of settheory/KruskalFull.v (kruskal_full : kruskal_full_statement); every history has an ascending sub-history as a rule (kruskal_ascending_rule, kruskal_ascending_functions); the sub-history as a function (kruskal_monotone_subseq).
+- **Role.** Fifth, closing brick of the line "Kruskal's theorem with L5 in place of choice": proves kruskal_full_statement for arbitrary sequences of arbitrary finite trees. Not yet imported by other files.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.FiniteTreeEmbedding; settheory.KruskalTree; settheory.KruskalFull; settheory.MinimalBadRule; settheory.WordFixedOrder; settheory.TreeEmbedOrder; settheory.RuleSubsequence; settheory.HigmanRule
+- **E/R/R.** _Elements:_ конечные деревья FTree; истории деревьев. _Roles:_ вложение — «прежняя структура сохранена в позднейшей»; ребёнок узла — собственная часть; история — правило над конечными началами (роль-предел). _Rules:_ во всякой истории конечных деревьев есть пара «прежнее вложено в позднейшее»; есть и возрастающая под-история. _P4:_ порядок на деревьях закреплён один раз (L5), поэтому шаг наименьшей плохой истории однозначен без аксиом; история держится правилом, функция nat -> FTree не образуется. Цена: classic (L3 — вопрос о всём развёртывании). Под-история, выданная функцией nat -> nat, стоит ещё L4_witness: граница между правилом и функцией-элементом.
+- **Classical counterpart.** Kruskal's tree theorem (1960) for finite trees under homeomorphic embedding; the proof by a minimal bad sequence is due to Nash-Williams (1963) and classically uses dependent choice.
+- **Tags.** set-theory, wqo, kruskal, L5, classic, L4_witness, role-limit
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 9 утверждений 4 Closed under the global context (child_code, child_embed, lemb_list_embed, list_embed_lemb); на Classical_Prop.classic стоят kruskal_rule, kruskal_full, kruskal_ascending_rule, kruskal_ascending_functions; kruskal_monotone_subseq — на Classical_Prop.classic и ToS_Axioms.L4_witness. Строка RFullKruskal карты цен (ChoicePriceMap.v) и шапки KruskalFull.v, L5_as_Theorem.v на 06.12.2026 ещё называют общую теорему непостроенной — правка существующих файлов ждёт слова автора.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `child/child_code/child_embed` | Definition/Lemma | ребёнок как собственная часть дерева |
+| `lemb_list_embed/list_embed_lemb` | Lemma | вложение списков деревьев есть вложение слов |
+| `kruskal_rule/kruskal_full` | Theorem | теорема Крускала: для историй-правил и в записи KruskalFull.v |
+| `kruskal_ascending_rule/kruskal_ascending_functions/kruskal_monotone_subseq` | Theorem | возрастающая под-история: правилом (classic) и функцией (classic + L4_witness) |
+
+**Key lemmas (deep):**
+
+- **`kruskal_full`** - kruskal_full_statement (is_wqo tree_embed): во всякой последовательности конечных деревьев есть i < j с вложением f i в f j. По Print Assumptions — одна Classical_Prop.classic. _(kruskal, wqo, classic)_
+- **`kruskal_rule`** - То же для историй, заданных правилом. Наименьшая плохая история деревьев: ни один элемент не лист; дети её элементов хорошо упорядочены (parts_rwqo); по лемме Хигмана хорошо упорядочены и списки детей; пара списков даёт пару узлов. На одной classic. _(kruskal, minimal-bad-sequence, classic, L5)_
+- **`kruskal_monotone_subseq`** - has_monotone_subseq tree_embed f для всякой f. Под-история существует правилом на одной classic; выдать её функцией nat -> nat значит в каждой позиции превратить «существует» в свидетеля — это L4_witness. Цена: classic + L4_witness. _(L4_witness, rule-vs-function)_
+
+**Uniqueness - score 3 (methods).** Теорема Крускала для произвольных конечных деревьев доказана в корпусе; на месте выбора — один закреплённый порядок (L5), история держится правилом; цена по компилятору: classic для теоремы, classic + L4_witness для под-истории в виде функции.
+> _Caveat:_ Теорема и довод известны; известна и доказуемость без выбора; есть внешние механизации. Здесь — доказательство в строе ToS и его цена по Print Assumptions. О новизне не говорится.
 
