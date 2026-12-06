@@ -13,8 +13,8 @@ title: "Глава 3. Категория систем Sys(L)"
 > **изоморфизм строго слабее лейбницева равенства** — существуют системы, изоморфные в $\Sys(L)$,
 > но не равные как объекты Rocq (`P3_strictly_stronger_than_iso`).
 
-Вложение Йонеды из 14.2 (локальный слой) — абстрактная тень этого факта. Здесь же он *доказан машинно* на
-конкретной категории систем. Все якоря главы — в основной ветке (`origin/main`): можно
+Вложение Йонеды из 14.2 — абстрактная тень этого факта. Здесь же он *доказан машинно* на
+конкретной категории систем. Все якоря главы компилятор закрывает без аксиом: можно
 ссылаться уверенно.
 
 ## Система — объект, морфизм — сохранение критерия
@@ -94,7 +94,7 @@ $$
 **Почему это P3.**  P3 (интенсиональное тождество) утверждал, что *интенсиональная* идентичность
 тоньше экстенсиональной совпадаемости. Здесь это становится точной категорной теоремой: «вести себя
 одинаково по отношению ко всем стрелкам» (изоморфизм) *строго слабее*, чем «быть тем же объектом»
-(лейбницево равенство). Связь с 14.2 прямая: вложение Йонеды (локальный слой 14.2) говорит, что объект
+(лейбницево равенство). Связь с 14.2 прямая: вложение Йонеды (14.2) говорит, что объект
 определяется ролями *с точностью до изоморфизма* — а P3 добавляет, что эта точность
 *не* есть тождество. Категорная структура инвариантно работает с изоморфизмом; лейбницево равенство
 остаётся *мета-уровневым* отношением объектов Rocq и не является категорным инвариантом — это
@@ -132,8 +132,8 @@ $$
 переносами (`SystemMorphism`, 17 Qed); категорные iso/mono/epi совпали с системными; инициальный
 и терминальный объекты существуют (на уровнях $LS L$, не на дне — P4); забывающий
 `ElementsFunctor` верен и сохраняет изоморфизмы. Ядро — машинная теорема
-`P3_strictly_stronger_than_iso`: *изоморфизм строго слабее лейбницева равенства*. Всё в
-`origin/main`, 0 аксиом.
+`P3_strictly_stronger_than_iso`: *изоморфизм строго слабее лейбницева равенства*. Всё —
+0 аксиом по компилятору.
 
 Дальше — Глава 14.4: функторы *между уровнями* (`embed`/`forget`) и их
 сопряжение — корона Части XIV, где принцип дополнительности оказывается категорным
@@ -141,10 +141,10 @@ $$
 
 ---
 
-[^1]: `src/SystemMorphism.v` (17 Qed, 0 Admitted; в `origin/main`; изоморфизм определён конструктивно, без аксиомы выбора — файл заявляет 0 аксиом): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ рефл./сим./транз.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).
-[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.
+[^1]: `src/SystemMorphism.v` (17 Qed, 0 Admitted; изоморфизм определён конструктивно, без аксиомы выбора; все объявления замкнуты по `Print Assumptions`): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ рефл./сим./транз.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).
+[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.
 [^3]: `SystemCategory.v`: `empty_system`, `empty_is_initial`; `unit_system`, `unit_is_terminal`; `SystemCat_initial_unique`, `SystemCat_terminal_unique`; `SystemCat_LS_has_initial_and_terminal`.
-[^4]: `src/ERR_Categorical.v` (24 Qed, 0 аксиом; в `origin/main`): `ElementsFunctor`, `ElementsFunctor_obj`/`_mor`, `ElementsFunctor_faithful`, `ElementsFunctor_preserves_iso`; `iso_gives_element_bijection`.
+[^4]: `src/ERR_Categorical.v` (24 Qed, 0 аксиом): `ElementsFunctor`, `ElementsFunctor_obj`/`_mor`, `ElementsFunctor_faithful`, `ElementsFunctor_preserves_iso`; `iso_gives_element_bijection`.
 [^5]: `ERR_Categorical.v`: `P3_eq_implies_iso`, `iso_implies_predicate_equiv`, `P3_strictly_stronger_than_iso`, `iso_not_implies_P3`, `P3_separation_categorical`, `position_bound_not_iso_invariant`, `well_formed_iso_invariant`, `err_decomposition`.
 
 ---

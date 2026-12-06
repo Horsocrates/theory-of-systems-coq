@@ -16,10 +16,10 @@
   {
    "line": 16,
    "theorem": null,
-   "claim": "Вложение Йонеды из 14.2 (локальный слой)",
+   "claim": "Вложение Йонеды из 14.2 — абстрактная тень этого факта.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 3.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 3.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 39,
@@ -150,10 +150,10 @@
   {
    "line": 97,
    "theorem": null,
-   "claim": "вложение Йонеды (локальный слой 14.2)",
+   "claim": "вложение Йонеды (14.2) говорит",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 3.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 3.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 138,
@@ -177,7 +177,7 @@
    "line": 144,
    "theorem": "compose_assoc",
    "file": "src/SystemMorphism.v",
-   "claim": "изоморфизм определён конструктивно, без аксиомы выбора — файл заявляет 0 аксиом): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ рефл./сим./транз.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).",
+   "claim": "все объявления замкнуты по `Print Assumptions`): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ рефл./сим./транз.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (SystemMorphism.v:109): Theorem compose_assoc : forall {S1 S2 S3 S4 : System L} (f : SystemMorphism S1 S2) (g : SystemMorphism S2 S3) (h : SystemMorphism S3 S4), morphism_eq (compose_morphism (compose_morphism f g) h) (compose_morphism f (compose_morphism g h)). По компилятору: замкнуто (Closed under the global context)."
@@ -186,7 +186,7 @@
    "line": 144,
    "theorem": "compose_id_left",
    "file": "src/SystemMorphism.v",
-   "claim": "определён конструктивно, без аксиомы выбора — файл заявляет 0 аксиом): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ рефл./сим./транз.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).",
+   "claim": "все объявления замкнуты по `Print Assumptions`): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ рефл./сим./транз.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (SystemMorphism.v:117): Theorem compose_id_left : forall {S1 S2 : System L} (f : SystemMorphism S1 S2), morphism_eq (compose_morphism (id_morphism S1) f) f. По компилятору: замкнуто (Closed under the global context)."
@@ -213,7 +213,7 @@
    "line": 145,
    "theorem": "SystemCat_valid",
    "file": "src/SystemCategory.v",
-   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
+   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (SystemCategory.v:91): Lemma SystemCat_valid : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), cat_mor_eq (SystemCat L) S1 S2 (cat_comp (SystemCat L) S1 S2 S2 (cat_id (SystemCat L) S2) f) f. По компилятору: замкнуто (Closed under the global context)."
@@ -222,7 +222,7 @@
    "line": 145,
    "theorem": "SystemCat_comp_is_compose",
    "file": "src/SystemCategory.v",
-   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
+   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (SystemCategory.v:104): Lemma SystemCat_comp_is_compose : forall (L : Level) (S1 S2 S3 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S3), cat_comp (SystemCat L) S1 S2 S3 g f = compose_morphism L f g. По компилятору: замкнуто (Closed under the global context)."
@@ -231,7 +231,7 @@
    "line": 145,
    "theorem": "SystemCat_id_is_id",
    "file": "src/SystemCategory.v",
-   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
+   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (SystemCategory.v:112): Lemma SystemCat_id_is_id : forall (L : Level) (S : System L), cat_id (SystemCat L) S = id_morphism L S. По компилятору: замкнуто (Closed under the global context)."
@@ -240,7 +240,7 @@
    "line": 145,
    "theorem": "SystemCat_iso_compose",
    "file": "src/SystemCategory.v",
-   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом; в `origin/main`): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
+   "claim": "[^2]: `src/SystemCategory.v` (29 Qed, 0 аксиом): `SystemCat` $L$ как `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (SystemCategory.v:217): Lemma SystemCat_iso_compose : forall (L : Level) (S1 S2 S3 : System L) (f : SystemMorphism L S1 S2) (g : SystemMorphism L S2 S3), is_iso (SystemCat L) S1 S2 f -> is_iso (SystemCat L) S2 S3 g -> is_iso (SystemCat L) S1 S3 (cat_comp (SystemCat L) S1 S2 S3 g f). По компилятору: замкнуто (Closed under the global context)."
@@ -294,7 +294,7 @@
    "line": 147,
    "theorem": "ElementsFunctor_obj",
    "file": "src/ERR_Categorical.v",
-   "claim": "[^4]: `src/ERR_Categorical.v` (24 Qed, 0 аксиом; в `origin/main`): `ElementsFunctor`, `ElementsFunctor_obj`/`_mor`, `ElementsFunctor_faithful`, `ElementsFunctor_preserves_iso`; `iso_gives_element_bijection`.",
+   "claim": "[^4]: `src/ERR_Categorical.v` (24 Qed, 0 аксиом): `ElementsFunctor`, `ElementsFunctor_obj`/`_mor`, `ElementsFunctor_faithful`, `ElementsFunctor_preserves_iso`; `iso_gives_element_bijection`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (ERR_Categorical.v:116): Lemma ElementsFunctor_obj : forall (L : Level) (S : System L), fobj (ElementsFunctor L) S = ElemOf L S. По компилятору: замкнуто (Closed under the global context)."

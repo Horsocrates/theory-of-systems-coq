@@ -7,13 +7,13 @@
   {
    "line": 16,
    "theorem": null,
-   "claim": "**Ярусы (честно, проверено по зависимостям).**  Процессное прочтение — процессный слой,\n*консервативно относимый* к ярусу `classic` (зависит от `ProcessArithmetic`, который\nимпортирует `Classical`; точный статус конкретных лемм — по `Print Assumptions`); в\n`origin/main`. Сетоидно-топосное прочтение — **0 аксиом по локальному build**, но\n*локальный* слой `src/category/` (коммит `90ebd74`, ожидает `push`). Контраст\nпоучителен: *конкретное* P4-прочтение тащит L3 (аналитика над ℚ), а *абстрактное*\nтопосное — полностью конструктивно.",
-   "page_price": "процессное прочтение — ярус classic; топосное — 0 аксиом по локальному build",
-   "verdict": "mismatch-price",
-   "note": "Место 6.1. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все объявления process/ProcessLimitColimit.v (28) и process/ProcessCategory.v (30) замкнуты; противопоставление «процессное прочтение несёт L3, топосное конструктивно» компилятор не подтверждает — замкнуты обе стороны. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "**Ярусы (честно, проверено компилятором).**  Процессное прочтение — процессный слой:\nон зависит от `ProcessArithmetic`, где закон исключённого третьего стоит в двух леммах о\nмонотонных ограниченных процессах, а утверждения этой главы на них не опираются — по\n`Print Assumptions` все они замкнуты, **0 аксиом**. Сетоидно-топосное прочтение — слой\n`src/category/`, тоже **0 аксиом**. Итог поучителен: и *конкретное* P4-прочтение, и\n*абстрактное* топосное компилятор закрывает без закона исключённого третьего.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 6.1. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все объявления process/ProcessLimitColimit.v (28) и process/ProcessCategory.v (30) замкнуты; противопоставление «процессное прочтение несёт L3, топосное конструктивно» компилятор не подтверждает — замкнуты обе стороны. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 30,
+   "line": 29,
    "theorem": "pairing_unique",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "**Произведение — процесс пар.**  $A\\times B$ есть поточечное спаривание\n`process_product`: $n\\mapsto(R_1 n, R_2 n)$; проекции возвращают компоненты\n(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно\n(`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;\nвместе с существованием это универсальное свойство произведения — `product_universal_property`),\nи если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]",
@@ -22,7 +22,7 @@
    "note": "Место 6.2. 05.12.2026, первая вычитка. Место П3 таблицы. Страница: «спаривание единственно (product_universal)». Утверждение product_universal говорит другое: проекции произведения возвращают компоненты (forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n) — то же, что product_fst и product_snd. Единственности спаривания в файле нет. Шаг 2 плана: доказать её (процесс пар с данными проекциями поточечно совпадает с process_product). Доказано: pairing_unique, pairing_unique_leibniz, two_pairings_agree, product_universal_property. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]"
   },
   {
-   "line": 32,
+   "line": 31,
    "theorem": "_snd",
    "claim": "`_snd`",
    "page_price": "",
@@ -31,7 +31,7 @@
    "external": true
   },
   {
-   "line": 32,
+   "line": 31,
    "theorem": "product_fst",
    "file": "src/process/ProcessLimitColimit.v",
    "claim": "(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно",
@@ -40,7 +40,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:48): Lemma product_fst : forall R1 R2 n, process_fst (process_product R1 R2) n = R1 n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 32,
+   "line": 31,
    "theorem": "product_universal",
    "file": "src/process/ProcessLimitColimit.v",
    "claim": "(`product_fst`/`_snd`; одной леммой — `product_universal`), спаривание единственно",
@@ -49,7 +49,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:76): Lemma product_universal : forall R1 R2 n, process_fst (process_product R1 R2) n == R1 n /\\ process_snd (process_product R1 R2) n == R2 n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 34,
+   "line": 33,
    "theorem": "product_universal_property",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "вместе с существованием это универсальное свойство произведения — `product_universal_property`),",
@@ -58,7 +58,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:135): Theorem product_universal_property : forall R1 R2 : RealProcess, (exists p : nat -> Q * Q, (forall n, process_fst p n == R1 n) /\\ (forall n, process_snd p n == R2 n)) /\\ (forall p q : nat -> Q * Q, (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> (forall n, process_fst q n == R1 n) -> (forall n, process_snd q n == R2 n) -> pair_process_eq p q). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 35,
+   "line": 34,
    "theorem": "product_cauchy",
    "file": "src/process/ProcessLimitColimit.v",
    "claim": "и если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]",
@@ -67,7 +67,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:61): Lemma product_cauchy : forall R1 R2, is_Cauchy R1 -> is_Cauchy R2 -> is_Cauchy (process_fst (process_product R1 R2)) /\\ is_Cauchy (process_snd (process_product R1 R2)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 39,
+   "line": 38,
    "theorem": "equalizer_converges",
    "file": "src/process/ProcessLimitColimit.v",
    "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
@@ -76,7 +76,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:112): Lemma equalizer_converges : forall f g, process_equiv f g -> process_equiv (equalizer_process f g) (const_process 0). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 39,
+   "line": 38,
    "theorem": "equalizer_zero_means_equiv",
    "file": "src/process/ProcessLimitColimit.v",
    "claim": "(`equalizer_converges` и обратно `equalizer_zero_means_equiv`).",
@@ -85,7 +85,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:125): Lemma equalizer_zero_means_equiv : forall f g, process_equiv (equalizer_process f g) (const_process 0) -> process_equiv f g. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 45,
+   "line": 44,
    "theorem": "_inj2",
    "claim": "`_inj2`",
    "page_price": "",
@@ -94,7 +94,7 @@
    "external": true
   },
   {
-   "line": 45,
+   "line": 44,
    "theorem": "coproduct_inj1",
    "file": "src/process/ProcessLimitColimit.v",
    "claim": "($R_1(k)$ в позицию $2k$, $R_2(k)$ в $2k+1$ — `coproduct_inj1`/`_inj2`).",
@@ -103,7 +103,7 @@
    "note": "Утверждение о местах: R1(k) стоит на позиции 2k. Универсального свойства копроизведения процессов страница не заявляет, и в файле его нет. Формулировка сверена с файлом (process/ProcessLimitColimit.v:229): Lemma coproduct_inj1 : forall R1 R2 (k : nat), process_coproduct R1 R2 (2 * k)%nat = R1 k. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 49,
+   "line": 48,
    "theorem": "diagonal_is_the_limit",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "Высшая точка процессного прочтения — *направленный копредел*. Цепь процессов $a_0,a_1,a_2,…$\nне нуждается в «завершённом» копределе-объекте: им служит **диагональ** — сам процесс\n\n$$\n\\texttt{directed\\_colimit}\\ \\mathrm{chain}\\ =\\ \\lambda n. \\mathrm{chain} n n\n$$\n\n(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ\nделает правило *согласованности* (`coherent_chain`): дальние члены цепи согласуются на дальних\nстадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней\nстремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные\nдиагонали (`diagonal_is_the_limit`); предел любой цепи единствен с точностью до эквивалентности\nпроцессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):\nеё согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел\nсвоих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во\nплоти: «копредел цепи $a_0,a_1,…$ есть сам процесс $a$» — никакого завершённого предельного объекта\nне требуется и не вводится.\n\nПравило здесь несущее: игольчатая цепь (член $k$ равен 1 на стадии $k$ и 0 на остальных) стремится\nк нулевому процессу, а её диагональ постоянно равна 1 — предел у цепи есть, и это другой процесс\n(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь\nстремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел\nцепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.\nУниверсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]",
@@ -112,7 +112,7 @@
    "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы. directed_colimit chain определён как диагональ (fun n => chain n n), а colimit_diagonal — развёртка этого определения. О диагонали в файле доказано ещё одно: для постоянной цепи она постоянна (colimit_const). Того, что делает диагональ копределом цепи, в формализации нет: нет стрелок между членами цепи, нет вложений членов в диагональ, нет единственности. Слово «копредел» стоит на имени определения. Вилка — вопрос 80. Доказано: для согласованной цепи (coherent_chain — двойное условие Коши) диагональ — процесс Коши и предел цепи, пределы цепи — ровно процессы, эквивалентные диагонали (diagonal_is_the_limit); предел любой цепи единствен с точностью до эквивалентности (chain_limit_unique); процесс есть предел цепи своих стадий ровно тогда, когда он Коши (stages_tend_to_process_iff_cauchy); без согласованности диагональ пределом быть не обязана (diagonal_not_limit_without_coherence). Стрелок между членами цепи в формализации по-прежнему нет: доказан предел по близости процессов, категорное универсальное свойство копредела — горизонт. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]"
   },
   {
-   "line": 56,
+   "line": 55,
    "theorem": "colimit_diagonal",
    "file": "src/process/ProcessLimitColimit.v",
    "claim": "(определение `directed_colimit`; `colimit_diagonal` — его развёртка). Пределом цепи диагональ",
@@ -121,7 +121,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:267): Lemma colimit_diagonal : forall chain n, directed_colimit chain n = chain n n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 58,
+   "line": 57,
    "theorem": "coherent_diagonal_cauchy",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "стадиях. Для согласованной цепи диагональ — процесс Коши (`coherent_diagonal_cauchy`), цепь к ней",
@@ -130,7 +130,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:196): Theorem coherent_diagonal_cauchy : forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (directed_colimit chain). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 59,
+   "line": 58,
    "theorem": "coherent_chain_tends_to_diagonal",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "стремится (`coherent_chain_tends_to_diagonal`), и пределы цепи — ровно процессы, эквивалентные",
@@ -139,7 +139,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:218): Theorem coherent_chain_tends_to_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> chain_tends_to chain (directed_colimit chain). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 61,
+   "line": 60,
    "theorem": "chain_limit_unique",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "процессов (`chain_limit_unique`). Частный случай — цепь стадий одного процесса $a$ (`stage_chain`):",
@@ -148,7 +148,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:227): Theorem chain_limit_unique : forall (chain : nat -> RealProcess) (L1 L2 : RealProcess), chain_tends_to chain L1 -> chain_tends_to chain L2 -> L1 ~~ L2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 62,
+   "line": 61,
    "theorem": "stage_chain_coherent_iff_cauchy",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "её согласованность есть условие Коши (`stage_chain_coherent_iff_cauchy`), и процесс есть предел",
@@ -157,7 +157,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:311): Theorem stage_chain_coherent_iff_cauchy : forall R : RealProcess, coherent_chain (stage_chain R) <-> is_Cauchy R. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 63,
+   "line": 62,
    "theorem": "stages_tend_to_process_iff_cauchy",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "своих стадий ровно тогда, когда он Коши (`stages_tend_to_process_iff_cauchy`). Это и есть P4 во",
@@ -166,7 +166,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:324): Theorem stages_tend_to_process_iff_cauchy : forall R : RealProcess, chain_tends_to (stage_chain R) R <-> is_Cauchy R. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 69,
+   "line": 68,
    "theorem": "diagonal_not_limit_without_coherence",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "(`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь",
@@ -175,7 +175,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:395): Theorem diagonal_not_limit_without_coherence : exists (chain : nat -> RealProcess) (L : RealProcess), chain_tends_to chain L /\\ ~ (L ~~ directed_colimit chain) /\\ ~ chain_tends_to chain (directed_colimit chain). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 70,
+   "line": 69,
    "theorem": "coherence_sufficient_not_necessary",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "стремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел",
@@ -184,24 +184,42 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:453): Theorem coherence_sufficient_not_necessary : chain_tends_to step_chain (directed_colimit step_chain) /\\ is_Cauchy (directed_colimit step_chain) /\\ ~ coherent_chain step_chain. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 81,
+   "line": 80,
    "theorem": null,
-   "claim": "Когда процессы упаковываются в *категорию* (объекты — процессы, морфизмы — согласованные\nотображения), включается L3: формализация процессной категории *импортирует*\n`Classical`.\n[^2] Это честная граница яруса: *элементарные* процессные определения просты, но уже уравнитель-Коши\n(`equalizer_cauchy`) и подобные опираются на аналитику ℚ-Коши, а та импортирует\n`Classical`. Поэтому процессную сторону мы *консервативно* относим к ярусу `classic`, а\nне «0 аксиом» — точный статус конкретных лемм сверяется через `Print Assumptions` (карта\nграниц — 14.7).",
-   "page_price": "процессная сторона — ярус classic",
-   "verdict": "mismatch-price",
-   "note": "Место 6.4. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 30 объявлений process/ProcessCategory.v и все 28 объявлений process/ProcessLimitColimit.v замкнуты, в том числе equalizer_cauchy; импорт Classical в ProcessCategory.v есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "Процессы упаковываются в *категорию* (объекты — процессы, морфизмы — согласованные\nотображения). Формализация процессной категории *импортирует* `Classical`, а её\nутверждения этот закон не используют.\n[^2] Так решает компилятор: по `Print Assumptions` замкнуты все объявления процессной категории\nи процессных пределов, в том числе уравнитель-Коши (`equalizer_cauchy`). Закон исключённого\nтретьего стоит ниже — в двух леммах `ProcessArithmetic.v` о монотонных ограниченных процессах\n(`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`), и эти утверждения на них не\nопираются. Процессная сторона — ярус **0 аксиом** (карта границ — 14.7).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 6.4. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 30 объявлений process/ProcessCategory.v и все 28 объявлений process/ProcessLimitColimit.v замкнуты, в том числе equalizer_cauchy; импорт Classical в ProcessCategory.v есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 85,
+   "line": 84,
    "theorem": "equalizer_cauchy",
    "file": "src/process/ProcessLimitColimit.v",
-   "claim": "(`equalizer_cauchy`) и подобные опираются на аналитику ℚ-Коши, а та импортирует",
+   "claim": "и процессных пределов, в том числе уравнитель-Коши (`equalizer_cauchy`). Закон исключённого",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (process/ProcessLimitColimit.v:139): Lemma equalizer_cauchy : forall f g, is_Cauchy f -> is_Cauchy g -> is_Cauchy (equalizer_process f g). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 96,
+   "line": 86,
+   "theorem": "monotone_bounded_Cauchy",
+   "file": "src/process/ProcessArithmetic.v",
+   "claim": "(`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`), и эти утверждения на них не",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessArithmetic.v:311): Lemma monotone_bounded_Cauchy : forall R ub, monotone_increasing R -> (forall n, R n <= ub) -> is_Cauchy R. По компилятору: Classical_Prop.classic."
+  },
+  {
+   "line": 86,
+   "theorem": "decreasing_bounded_Cauchy",
+   "file": "src/process/ProcessArithmetic.v",
+   "claim": "(`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`), и эти утверждения на них не",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (process/ProcessArithmetic.v:339): Lemma decreasing_bounded_Cauchy : forall R lb, monotone_decreasing R -> (forall n, lb <= R n) -> is_Cauchy R. По компилятору: Classical_Prop.classic."
+  },
+  {
+   "line": 95,
    "theorem": "setoid_terminal",
    "file": "src/category/SetoidProducts.v",
    "claim": "**Конечные пределы.**  Терминальный объект — единичный сетоид (`setoid_terminal`);",
@@ -210,7 +228,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidProducts.v:35): Lemma setoid_terminal : is_terminal SetoidCat unit_setoid. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 97,
+   "line": 96,
    "theorem": "_beta2",
    "claim": "`_beta2`",
    "page_price": "",
@@ -219,7 +237,7 @@
    "external": true
   },
   {
-   "line": 97,
+   "line": 96,
    "theorem": "setoid_prod_beta1",
    "file": "src/category/SetoidProducts.v",
    "claim": "бинарные произведения с универсальным свойством (`setoid_prod_beta1`/`_beta2`,",
@@ -228,7 +246,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidProducts.v:70): Lemma setoid_prod_beta1 : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (prod_setoid A B) A (setoid_fst A B) (setoid_pair C A B f g)) f. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 98,
+   "line": 97,
    "theorem": "setoid_prod_unique",
    "file": "src/category/SetoidProducts.v",
    "claim": "`setoid_prod_unique`); уравнители (`eq_equalizes`,",
@@ -237,7 +255,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidProducts.v:90): Lemma setoid_prod_unique : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B) (m : SetoidMor C (prod_setoid A B)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (prod_setoid A B) A (setoid_fst A B) m) f -> cat_mor_eq SetoidCat C B (cat_comp SetoidCat C (prod_setoid A B) B (setoid_snd A B) m) g -> cat_mor_eq SetoidCat C (prod_setoid A B) m (setoid_pair C A B f g). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 98,
+   "line": 97,
    "theorem": "eq_equalizes",
    "file": "src/category/SetoidEqualizers.v",
    "claim": "`setoid_prod_unique`); уравнители (`eq_equalizes`,",
@@ -246,7 +264,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:56): Lemma eq_equalizes : forall (A B : Setoid) (f g : SetoidMor A B), cat_mor_eq SetoidCat (eq_setoid A B f g) B (cat_comp SetoidCat (eq_setoid A B f g) A B f (eq_incl A B f g)) (cat_comp SetoidCat (eq_setoid A B f g) A B g (eq_incl A B f g)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 99,
+   "line": 98,
    "theorem": "eq_univ",
    "file": "src/category/SetoidEqualizers.v",
    "claim": "`eq_univ`, `eq_unique`). Математически терминал${}+{}$бинарные произведения${}+{}$уравнители",
@@ -255,7 +273,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:65): Lemma eq_univ : forall (C A B : Setoid) (f g : SetoidMor A B) (m : SetoidMor C A) (H : cat_mor_eq SetoidCat C B (cat_comp SetoidCat C A B f m) (cat_comp SetoidCat C A B g m)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (eq_setoid A B f g) A (eq_incl A B f g) (eq_mediator C A B f g m H)) m. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 99,
+   "line": 98,
    "theorem": "eq_unique",
    "file": "src/category/SetoidEqualizers.v",
    "claim": "`eq_univ`, `eq_unique`). Математически терминал${}+{}$бинарные произведения${}+{}$уравнители",
@@ -264,7 +282,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidEqualizers.v:77): Lemma eq_unique : forall (C A B : Setoid) (f g : SetoidMor A B) (m : SetoidMor C A) (H : cat_mor_eq SetoidCat C B (cat_comp SetoidCat C A B f m) (cat_comp SetoidCat C A B g m)) (n : SetoidMor C (eq_setoid A B f g)), cat_mor_eq SetoidCat C A (cat_comp SetoidCat C (eq_setoid A B f g) A (eq_incl A B f g) n) m -> cat_mor_eq SetoidCat C (eq_setoid A B f g) n (eq_mediator C A B f g m H). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 104,
+   "line": 103,
    "theorem": "setoid_initial",
    "file": "src/category/SetoidCoproducts.v",
    "claim": "**Конечные копределы.**  Инициальный объект — пустой сетоид (`setoid_initial`);",
@@ -273,7 +291,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:36): Lemma setoid_initial : is_initial SetoidCat empty_setoid. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 105,
+   "line": 104,
    "theorem": "coprod_beta1",
    "file": "src/category/SetoidCoproducts.v",
    "claim": "копроизведения с универсальным свойством (`coprod_beta1`/`_beta2`,",
@@ -282,7 +300,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:85): Lemma coprod_beta1 : forall (C A B : Setoid) (f : SetoidMor A C) (g : SetoidMor B C), cat_mor_eq SetoidCat A C (cat_comp SetoidCat A (sum_setoid A B) C (sum_copair C A B f g) (inl_mor A B)) f. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 106,
+   "line": 105,
    "theorem": "coprod_unique",
    "file": "src/category/SetoidCoproducts.v",
    "claim": "`coprod_unique`). Инициал${}+{}$бинарные копроизведения образуют стандартный базис",
@@ -291,7 +309,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidCoproducts.v:105): Lemma coprod_unique : forall (C A B : Setoid) (f : SetoidMor A C) (g : SetoidMor B C) (m : SetoidMor (sum_setoid A B) C), cat_mor_eq SetoidCat A C (cat_comp SetoidCat A (sum_setoid A B) C m (inl_mor A B)) f -> cat_mor_eq SetoidCat B C (cat_comp SetoidCat B (sum_setoid A B) C m (inr_mor A B)) g -> cat_mor_eq SetoidCat (sum_setoid A B) C m (sum_copair C A B f g). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 118,
+   "line": 117,
    "theorem": "exp_beta",
    "file": "src/category/SetoidExponential.v",
    "claim": "(`exp_beta`, `exp_unique`). Значит $\\SetoidCat$ *декартово замкнута*.",
@@ -300,7 +318,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidExponential.v:75): Lemma exp_beta : forall (C A B : Setoid) (h : SetoidMor (prod_setoid C A) B), cat_mor_eq SetoidCat (prod_setoid C A) B (cat_comp SetoidCat (prod_setoid C A) (prod_setoid (exp_setoid A B) A) B (setoid_eval A B) (setoid_pair (prod_setoid C A) (exp_setoid A B) A (cat_comp SetoidCat (prod_setoid C A) C (exp_setoid A B) (setoid_curry C A B h) (setoid_fst C A)) (setoid_snd C A))) h. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 118,
+   "line": 117,
    "theorem": "exp_unique",
    "file": "src/category/SetoidExponential.v",
    "claim": "(`exp_beta`, `exp_unique`). Значит $\\SetoidCat$ *декартово замкнута*.",
@@ -309,7 +327,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidExponential.v:89): Lemma exp_unique : forall (C A B : Setoid) (h : SetoidMor (prod_setoid C A) B) (k : SetoidMor C (exp_setoid A B)), cat_mor_eq SetoidCat (prod_setoid C A) B (cat_comp SetoidCat (prod_setoid C A) (prod_setoid (exp_setoid A B) A) B (setoid_eval A B) (setoid_pair (prod_setoid C A) (exp_setoid A B) A (cat_comp SetoidCat (prod_setoid C A) C (exp_setoid A B) k (setoid_fst C A)) (setoid_snd C A))) h -> cat_mor_eq SetoidCat C По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 124,
+   "line": 123,
    "theorem": "subobject_commute",
    "file": "src/category/SetoidClassifier.v",
    "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
@@ -318,7 +336,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:81): Lemma subobject_commute : forall (A : Setoid) (P : st_carrier A -> Prop) (HP : forall a a', st_eq a a' -> (P a <-> P a')) (s : st_carrier (sub_setoid A P)), sm_map (char A P HP) (sm_map (sub_incl A P) s) <-> True. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 124,
+   "line": 123,
    "theorem": "subobject_univ",
    "file": "src/category/SetoidClassifier.v",
    "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
@@ -327,7 +345,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:101): Lemma subobject_univ : forall (Z A : Setoid) (P : st_carrier A -> Prop) (z : SetoidMor Z A) (Hz : forall x, P (sm_map z x)), cat_mor_eq SetoidCat Z A (cat_comp SetoidCat Z (sub_setoid A P) A (sub_incl A P) (subobject_mediator Z A P z Hz)) z. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 124,
+   "line": 123,
    "theorem": "subobject_unique",
    "file": "src/category/SetoidClassifier.v",
    "claim": "(`subobject_commute`, `subobject_univ`, `subobject_unique`).",
@@ -336,15 +354,15 @@
    "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:112): Lemma subobject_unique : forall (Z A : Setoid) (P : st_carrier A -> Prop) (z : SetoidMor Z A) (Hz : forall x, P (sm_map z x)) (m : SetoidMor Z (sub_setoid A P)), cat_mor_eq SetoidCat Z A (cat_comp SetoidCat Z (sub_setoid A P) A (sub_incl A P) m) z -> cat_mor_eq SetoidCat Z (sub_setoid A P) m (subobject_mediator Z A P z Hz). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 128,
+   "line": 127,
    "theorem": null,
-   "claim": "целиком 0-аксиомный\n(по локальному build; после `push` — финальная сверка `Print Assumptions`).",
-   "page_price": "0 аксиом по локальному build",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Сверка Print Assumptions, которую страница откладывает, проведена: пять файлов топосного набора замкнуты. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "целиком 0-аксиомный\n(по `Print Assumptions` каждое объявление замкнуто).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 6.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Сверка Print Assumptions, которую страница откладывает, проведена: пять файлов топосного набора замкнуты. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 176,
+   "line": 175,
    "theorem": null,
    "claim": "**копредел есть сам процесс** (диагональ $\\mathrm{chain} n n$; для согласованной цепи она — предел цепи, единственный с точностью до эквивалентности процессов: `diagonal_is_the_limit`) — флагман P4.",
    "page_price": "",
@@ -352,39 +370,39 @@
    "note": "Место 6.3. 05.12.2026, первая вычитка. Место П4 таблицы (итог главы) — см. запись к строке 47. [05.12.2026, шаг 2, решение автора 80-а: внесено в формализацию — process/ProcessChainLimit.v (34 Qed, все утверждения замкнуты по компилятору). Слово автора 85-а (05.12.2026): страница приведена к доказанному — 5 правок внесены (правки-часть-XIV/шаг-02-процессы.txt). Место закрыто.]"
   },
   {
-   "line": 181,
+   "line": 180,
    "theorem": null,
-   "claim": "**Ярусы (честно).**  Процессная сторона — `ProcessLimitColimit.v` +\n`ProcessCategory.v` — процессный слой, *консервативно* отнесённый к `classic`\n(аналитика ℚ-Коши; `ProcessCategory.v` прямо импортирует `Classical`); в\n`origin/main`. Топосная сторона — пять файлов `src/category/`\n(`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,\n`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом по\nлокальному build**, но *локальный* слой (`90ebd74`, ожидает `push`).",
-   "page_price": "процессная сторона — classic; топосная — 0 аксиом по локальному build",
-   "verdict": "mismatch-price",
-   "note": "Место 6.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все объявления process/ProcessLimitColimit.v (28) и process/ProcessCategory.v (30) замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 4 + 3 + 4 + 2 + 4 = 17 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "**Ярусы (честно).**  Процессная сторона — `ProcessLimitColimit.v` +\n`ProcessCategory.v` — процессный слой: `ProcessCategory.v` импортирует `Classical`,\nа все объявления обоих файлов (28 и 30) замкнуты — **0 аксиом**.\nТопосная сторона — пять файлов `src/category/`\n(`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,\n`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом**.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 6.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все объявления process/ProcessLimitColimit.v (28) и process/ProcessCategory.v (30) замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 4 + 3 + 4 + 2 + 4 = 17 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+  },
+  {
+   "line": 195,
+   "theorem": null,
+   "claim": "Модуль зависит от процессного стека, где закон исключённого третьего стоит в двух леммах `ProcessArithmetic.v`; утверждения файла на них не опираются — по `Print Assumptions` все 28 объявлений замкнуты.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 6.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 28 объявлений process/ProcessLimitColimit.v замкнуты; шапка файла («AXIOMS: none») права. В шапке же стоит счёт «25 Qed» при 20 в файле — место П12. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 196,
    "theorem": null,
-   "claim": "Шапка файла указывает `AXIOMS: none`; но модуль зависит от процессного стека, где `ProcessArithmetic` импортирует `Classical`, поэтому процессную сторону мы *консервативно* относим к ярусу `classic` (точный статус — по `Print Assumptions`).",
-   "page_price": "консервативно — ярус classic",
-   "verdict": "mismatch-price",
-   "note": "Место 6.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 28 объявлений process/ProcessLimitColimit.v замкнуты; шапка файла («AXIOMS: none») права. В шапке же стоит счёт «25 Qed» при 20 в файле — место П12. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "(20 Qed, 0 Admitted; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`). Рядом — `src/process/ProcessUniversalAdjunction.v` (24 Qed; процессный слой; все 19 объявлений замкнуты): универсальное сопряжение на процессной стороне.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 6.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 30 объявлений process/ProcessCategory.v замкнуты; строка шапки «AXIOMS: classic (inherited from ProcessNoetherian)» расходится с компилятором — место П12. Счёт 20 и 24 Qed верен. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 197,
    "theorem": null,
-   "claim": "наследует `classic` — «inherited from ProcessNoetherian», импортирует `Classical`",
-   "page_price": "наследует classic",
-   "verdict": "mismatch-price",
-   "note": "Место 6.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 30 объявлений process/ProcessCategory.v замкнуты; строка шапки «AXIOMS: classic (inherited from ProcessNoetherian)» расходится с компилятором — место П12. Счёт 20 и 24 Qed верен. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
-  },
-  {
-   "line": 198,
-   "theorem": null,
-   "claim": "**локальный слой** `src/category/` (`90ebd74`, ожидает `push`)",
+   "claim": "`src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом: `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/`_beta2`/`_unique`; `eq_setoid`/`eq_incl`/`eq_mediator`, `eq_equalizes`/`eq_univ`/`eq_unique`.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 4 и 3 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 4 и 3 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 198,
+   "line": 197,
    "theorem": "_pair",
    "claim": "`_pair`",
    "page_price": "",
@@ -393,7 +411,7 @@
    "external": true
   },
   {
-   "line": 198,
+   "line": 197,
    "theorem": "_unique",
    "claim": "`_unique`",
    "page_price": "",
@@ -402,31 +420,31 @@
    "external": true
   },
   {
-   "line": 199,
+   "line": 198,
    "theorem": null,
-   "claim": "(4 Qed, 0 Admitted, 0 аксиом; локальный слой)",
+   "claim": "`src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 199,
    "theorem": null,
-   "claim": "(4 Qed, 0 Admitted, 0 аксиом; локальный слой)",
+   "claim": "`src/category/SetoidExponential.v` (2 Qed, 0 Admitted, 0 аксиом): `exp_setoid`, `setoid_eval`, `curry_app`, `setoid_curry`, `exp_beta`, `exp_unique`.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 200,
    "theorem": null,
-   "claim": "(2 Qed, 0 Admitted, 0 аксиом; локальный слой)",
+   "claim": "`src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 201,
+   "line": 200,
    "theorem": "_univ",
    "claim": "`_univ`",
    "page_price": "",
@@ -435,16 +453,16 @@
    "external": true
   },
   {
-   "line": 201,
+   "line": 200,
    "theorem": "char_self",
    "file": "src/category/SetoidClassifier.v",
-   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:58): Lemma char_self : forall (A : Setoid) (chi : SetoidMor A omega_setoid), cat_mor_eq SetoidCat A omega_setoid (char A (fun a => sm_map chi a) (fun a a' H => sm_resp chi H)) chi. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "pairing_unique_leibniz",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`,",
@@ -453,7 +471,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:112): Theorem pairing_unique_leibniz : forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n = R1 n) -> (forall n, process_snd p n = R2 n) -> forall n, p n = process_product R1 R2 n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "two_pairings_agree",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`,",
@@ -462,7 +480,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:122): Theorem two_pairings_agree : forall (R1 R2 : RealProcess) (p q : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> (forall n, process_fst q n == R1 n) -> (forall n, process_snd q n == R2 n) -> pair_process_eq p q. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "pairing_respects_equiv",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`,",
@@ -471,7 +489,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:152): Theorem pairing_respects_equiv : forall R1 R2 S1 S2 : RealProcess, R1 ~~ S1 -> R2 ~~ S2 -> process_fst (process_product R1 R2) ~~ process_fst (process_product S1 S2) /\\ process_snd (process_product R1 R2) ~~ process_snd (process_product S1 S2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "coherent_members_near_diagonal",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`,",
@@ -480,7 +498,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:206): Theorem coherent_members_near_diagonal : forall chain : nat -> RealProcess, coherent_chain chain -> forall eps : Q, 0 < eps -> exists N : nat, forall k n : nat, (N <= k)%nat -> (N <= n)%nat -> Qabs (chain k n - directed_colimit chain n) < eps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "chain_limit_respects_equiv",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`,",
@@ -489,7 +507,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:251): Theorem chain_limit_respects_equiv : forall (chain : nat -> RealProcess) (L L' : RealProcess), chain_tends_to chain L -> L ~~ L' -> chain_tends_to chain L'. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "coherent_limit_is_cauchy",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`,",
@@ -498,7 +516,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:285): Theorem coherent_limit_is_cauchy : forall (chain : nat -> RealProcess) (L : RealProcess), coherent_chain chain -> chain_tends_to chain L -> is_Cauchy L. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "spike_chain_tends_to_zero",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`.",
@@ -507,7 +525,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:368): Theorem spike_chain_tends_to_zero : chain_tends_to spike_chain (const_process 0). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "spike_diagonal_not_zero",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`.",
@@ -516,7 +534,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:376): Theorem spike_diagonal_not_zero : ~ (const_process 0 ~~ directed_colimit spike_chain). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 202,
+   "line": 201,
    "theorem": "process_chain_limit_synthesis",
    "file": "src/process/ProcessChainLimit.v",
    "claim": "свод — `process_chain_limit_synthesis`.",

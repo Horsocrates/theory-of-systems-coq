@@ -7,10 +7,10 @@
   {
    "line": 30,
    "theorem": null,
-   "claim": "Общая рамка «эквивалентность категорий» опирается на новый локальный слой\n`src/category/` (помечаем отдельно).",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "Общая рамка «эквивалентность категорий» опирается на слой\n`src/category/`, тоже закрытый без аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 35,
@@ -436,21 +436,21 @@
   {
    "line": 230,
    "theorem": null,
-   "claim": "Имя «дополнительность» и монада/комонада — `ProcessAdjunction.v` (синтетический слой, числит `classic`)",
-   "page_price": "числит classic",
-   "verdict": "mismatch-price",
-   "note": "Место 4.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты; импорт Classical в файле есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
-  },
-  {
-   "line": 232,
-   "theorem": null,
-   "claim": "но **локальный слой** `src/category/`\n(коммит `90ebd74`), ожидает `git push`.",
+   "claim": "Имя «дополнительность» и монада/комонада — `ProcessAdjunction.v` (синтетический слой): файл импортирует `Classical`, а все его 37 объявлений замкнуты — **0 аксиом**.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 7 и 2 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 4.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты; импорт Classical в файле есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 241,
+   "line": 231,
+   "theorem": null,
+   "claim": "Рамка эквивалентности — `EquivalenceOfCategories.v` (7 Qed) +\n`IdentityEquivalence.v` (2 Qed) — **0 аксиом**.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 7 и 2 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+  },
+  {
+   "line": 240,
    "theorem": "level_lt_trans",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
@@ -459,7 +459,7 @@
    "note": "Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:104): Lemma level_lt_trans : forall l1 l2 l3, l1 << l2 -> l2 << l3 -> l1 << l3. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": "level_lt_LS",
    "file": "src/UniversePolymorphism.v",
    "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
@@ -468,7 +468,7 @@
    "note": "Формулировка сверена с файлом (UniversePolymorphism.v:74): Lemma level_lt_LS : forall l, l << LS l. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": "level_lt_irrefl",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
@@ -477,7 +477,7 @@
    "note": "Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:96): Lemma level_lt_irrefl : forall l, ~ (l << l). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 241,
+   "line": 240,
    "theorem": "level_lt_dec",
    "file": "src/UniversePolymorphism.v",
    "claim": "[^1]: `src/TheoryOfSystems_Core_ERR.v`: `Level` (`L1`, `LS`), `level_lt` (обозначение $\\ll$), `level_lt_trans` (транзитивность), `level_lt_LS` ($L\\ll LS L$), `level_lt_irrefl` ($\\neg L\\ll L$ — это P1), `level_lt_dec` (разрешимость).",
@@ -486,7 +486,7 @@
    "note": "Формулировка сверена с файлом (UniversePolymorphism.v:113): Lemma level_lt_dec : forall (l1 l2 : Level), {l1 << l2} + {~ l1 << l2}. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": "_to_L",
    "claim": "`_to_L`",
    "page_price": "",
@@ -495,25 +495,25 @@
    "external": true
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": "embed_is_forgettable",
    "file": "src/LevelFunctors.v",
-   "claim": "из них 3 закрыты `Defined.` — `embed_is_forgettable`, `embed_2_forgettable_to_LS`/`_to_L`, — остальные `Qed.`): `embed_obj`, `embed_mor`, `EmbedFunctor`, `embed_obj_elem_eq`, `embed_faithful`, `embed_preserves_iso`, `embed_empty_is_initial` и др.",
+   "claim": "[^2]: `src/LevelFunctors.v` (30 доказанных лемм, 0 Admitted, 0 аксиом; из них 3 закрыты `Defined.` — `embed_is_forgettable`, `embed_2_forgettable_to_LS`/`_to_L`, — остальные `Qed.`): `embed_obj`, `embed_mor`, `EmbedFunctor`, `embed_obj_elem_eq`, `embed_faithful`, `embed_preserves_iso`, `embed_empty_is_initial` и др.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (LevelFunctors.v:204): Lemma embed_is_forgettable : forall (L : Level) (S : System L), is_forgettable L (embed_obj L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 242,
+   "line": 241,
    "theorem": "embed_2_forgettable_to_LS",
    "file": "src/LevelFunctors.v",
-   "claim": "из них 3 закрыты `Defined.` — `embed_is_forgettable`, `embed_2_forgettable_to_LS`/`_to_L`, — остальные `Qed.`): `embed_obj`, `embed_mor`, `EmbedFunctor`, `embed_obj_elem_eq`, `embed_faithful`, `embed_preserves_iso`, `embed_empty_is_initial` и др.",
+   "claim": "[^2]: `src/LevelFunctors.v` (30 доказанных лемм, 0 Admitted, 0 аксиом; из них 3 закрыты `Defined.` — `embed_is_forgettable`, `embed_2_forgettable_to_LS`/`_to_L`, — остальные `Qed.`): `embed_obj`, `embed_mor`, `EmbedFunctor`, `embed_obj_elem_eq`, `embed_faithful`, `embed_preserves_iso`, `embed_empty_is_initial` и др.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (LevelFunctors.v:383): Lemma embed_2_forgettable_to_LS : forall (L : Level) (S : System L), is_forgettable (LS L) (embed_obj_2 L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": null,
    "claim": "В старых *шапках* файлов (`LevelAdjunction.v`, `ProcessAdjunction.v`) может встречаться обратная *словесная* маркировка ролей",
    "page_price": "",
@@ -521,7 +521,7 @@
    "note": "Место 4.5. 05.12.2026, первая вычитка. Страница права: направление задаёт хом-биекция, embed — левый сопряжённый. Шапки файлов говорят обратное: LevelAdjunction.v, строки 1, 4, 7 («forget -| embed», «embed -> Right Adjoint, forget -> Left Adjoint»), process/ProcessAdjunction.v, строка 3 («Embed as right adjoint, Forget as left adjoint»). Место П12 таблицы: правка шапок — по слову автора."
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "Embed",
    "claim": "`Embed`",
    "page_price": "",
@@ -530,7 +530,7 @@
    "external": true
   },
   {
-   "line": 244,
+   "line": 243,
    "theorem": "Forget",
    "claim": "`Forget`",
    "page_price": "",
@@ -539,7 +539,7 @@
    "external": true
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "_2",
    "claim": "`_2`",
    "page_price": "",
@@ -548,7 +548,7 @@
    "external": true
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "_is_iso",
    "claim": "`_is_iso`",
    "page_price": "",
@@ -557,7 +557,7 @@
    "external": true
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "_T",
    "claim": "`_T`",
    "page_price": "",
@@ -566,16 +566,16 @@
    "external": true
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "embed_reflects_iso",
    "file": "src/LevelAdjunction.v",
-   "claim": "в `origin/main`): `adj_forward`/`adj_backward`, `level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
+   "claim": "(25 Qed, 0 Admitted, 0 аксиом): `adj_forward`/`adj_backward`, `level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (LevelAdjunction.v:277): Lemma embed_reflects_iso : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), is_isomorphism (LS L) (embed_mor L S1 S2 f) -> is_isomorphism L f. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "adj_preserves_iso",
    "file": "src/LevelAdjunction.v",
    "claim": "`level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
@@ -584,7 +584,7 @@
    "note": "Формулировка сверена с файлом (LevelAdjunction.v:405): Lemma adj_preserves_iso : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T) (f : SystemMorphism (LS L) (embed_obj L S) T), is_isomorphism (LS L) f -> is_isomorphism L (adj_forward L S T Hf f). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 245,
+   "line": 244,
    "theorem": "adj_reflects_iso",
    "file": "src/LevelAdjunction.v",
    "claim": "`level_adjunction`, `adj_natural_S`/`_T`, `adjunction_unit_component`/`_is_iso`, `adjunction_counit_component`, `triangle_identity_1`/`_2`, `embed_reflects_iso`, `forget_embed_adjunction_tight`, `adj_preserves_iso`/`adj_reflects_iso`.",
@@ -593,15 +593,15 @@
    "note": "Формулировка сверена с файлом (LevelAdjunction.v:426): Lemma adj_reflects_iso : forall (L : Level) (S : System L) (T : System (LS L)) (Hf : is_forgettable L T) (f : SystemMorphism (LS L) (embed_obj L S) T), is_isomorphism L (adj_forward L S T Hf f) -> is_isomorphism (LS L) f. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 246,
+   "line": 245,
    "theorem": null,
-   "claim": "Файл лежит в *процессном* слое и импортирует `Classical`, поэтому наследует `classic` в ярусе",
-   "page_price": "наследует classic",
-   "verdict": "mismatch-price",
-   "note": "Место 4.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты; импорт Classical в файле есть, утверждения его не используют. В шапке файла стоит «AXIOMS: classic» и счёт «35 Qed» при 28 в файле — место П12. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "Файл лежит в *процессном* слое и импортирует `Classical`; его утверждения этот закон не используют — все 37 объявлений замкнуты по `Print Assumptions`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 4.3. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты; импорт Classical в файле есть, утверждения его не используют. В шапке файла стоит «AXIOMS: classic» и счёт «35 Qed» при 28 в файле — место П12. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 246,
+   "line": 245,
    "theorem": "monad_is_identity",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "Здесь же — монада $\\texttt{forget}\\circ\\texttt{embed}$ (которая *есть тождество*, `monad_is_identity`) и комонада $\\texttt{embed}\\circ\\texttt{forget}$ (`comonad_counit_is_iso`).",
@@ -610,7 +610,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:251): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 246,
+   "line": 245,
    "theorem": "comonad_counit_is_iso",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "Здесь же — монада $\\texttt{forget}\\circ\\texttt{embed}$ (которая *есть тождество*, `monad_is_identity`) и комонада $\\texttt{embed}\\circ\\texttt{forget}$ (`comonad_counit_is_iso`).",
@@ -619,58 +619,58 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:297): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 247,
+   "line": 246,
    "theorem": null,
-   "claim": "**локальный слой** `src/category/`, коммит `90ebd74`, ожидает `git push`",
+   "claim": "`src/category/EquivalenceOfCategories.v` (7 Qed, 0 Admitted, 0 аксиом)",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 247,
+   "line": 246,
    "theorem": null,
-   "claim": "В отличие от `LevelFunctors.v`/`LevelAdjunction.v` (в `origin/main`), этот раздел опирается на *локальный* слой `src/category/` — до `push` его статус не смешиваем с подтверждённым `origin/main`.",
+   "claim": "определения `is_ess_surjective`/`is_faithful`/`is_full`.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 247,
+   "line": 246,
    "theorem": "equiv_F_preserves_iso",
    "file": "src/category/EquivalenceOfCategories.v",
-   "claim": "**локальный слой** `src/category/`, коммит `90ebd74`, ожидает `git push`): `Record CatEquiv`, `ce_unit_is_nat_iso`, `ce_counit_is_nat_iso`, `equiv_F_ess_surjective`, `equiv_G_ess_surjective`, `equiv_sym`, `equiv_F_preserves_iso`; определения `is_ess_surjective`/`is_faithful`/`is_full`.",
+   "claim": "[^7]: `src/category/EquivalenceOfCategories.v` (7 Qed, 0 Admitted, 0 аксиом): `Record CatEquiv`, `ce_unit_is_nat_iso`, `ce_counit_is_nat_iso`, `equiv_F_ess_surjective`, `equiv_G_ess_surjective`, `equiv_sym`, `equiv_F_preserves_iso`; определения `is_ess_surjective`/`is_faithful`/`is_full`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/EquivalenceOfCategories.v:172): Lemma equiv_F_preserves_iso : forall (C D : Category) (E : CatEquiv C D) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso D (fobj (ce_F E) a) (fobj (ce_F E) b) (fmor (ce_F E) f). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 248,
+   "line": 247,
    "theorem": null,
-   "claim": "(2 Qed, 0 аксиом; локальный слой)",
+   "claim": "`src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом)",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 2 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 2 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 248,
+   "line": 247,
    "theorem": "id_equiv_unit_components",
    "file": "src/category/IdentityEquivalence.v",
-   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом; локальный слой): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/IdentityEquivalence.v:77): Lemma id_equiv_unit_components : forall (C : Category) (a : cat_obj C), cat_mor_eq C a a (nt_comp (ce_unit (id_equiv C)) a) (cat_id C a). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 248,
+   "line": 247,
    "theorem": "id_equiv_ess_surjective",
    "file": "src/category/IdentityEquivalence.v",
-   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом; локальный слой): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/IdentityEquivalence.v:85): Lemma id_equiv_ess_surjective : forall (C : Category), is_ess_surjective C C (ce_F (id_equiv C)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 249,
+   "line": 248,
    "theorem": "embed_faithful_functor",
    "file": "src/category/LevelEmbeddingEquivalence.v",
    "claim": "[^9]: `src/category/LevelEmbeddingEquivalence.v` (20 Qed, 0 аксиом): `embed_full`, `embed_faithful_functor`; спуск со сменой свидетеля — `rewitness_obj`, `RewitnessFunctor`, `embed_rewitness_iso`, `rewitness_embed_iso`; `embed_ess_surjective_above_bottom`, `level_equiv_above_bottom`; дно — `no_system_at_bottom`,",
@@ -679,7 +679,7 @@
    "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:64): Theorem embed_faithful_functor : forall (L : Level), is_faithful (SystemCat L) (SystemCat (LS L)) (EmbedFunctor L). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 249,
+   "line": 248,
    "theorem": "embed_rewitness_iso",
    "file": "src/category/LevelEmbeddingEquivalence.v",
    "claim": "спуск со сменой свидетеля — `rewitness_obj`, `RewitnessFunctor`, `embed_rewitness_iso`, `rewitness_embed_iso`; `embed_ess_surjective_above_bottom`, `level_equiv_above_bottom`; дно — `no_system_at_bottom`, `embed_not_ess_surjective_at_bottom`, `no_equivalence_at_bottom`; тождество свидетеля",
@@ -688,7 +688,7 @@
    "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:136): Theorem embed_rewitness_iso : forall (L : Level) (T : System (LS (LS L))), is_isomorphism (LS (LS L)) (up_down_mor L T). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 249,
+   "line": 248,
    "theorem": "rewitness_embed_iso",
    "file": "src/category/LevelEmbeddingEquivalence.v",
    "claim": "спуск со сменой свидетеля — `rewitness_obj`, `RewitnessFunctor`, `embed_rewitness_iso`, `rewitness_embed_iso`; `embed_ess_surjective_above_bottom`, `level_equiv_above_bottom`; дно — `no_system_at_bottom`, `embed_not_ess_surjective_at_bottom`, `no_equivalence_at_bottom`; тождество свидетеля — `embed_never_equals_unforgettable`,",
@@ -697,7 +697,7 @@
    "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:153): Theorem rewitness_embed_iso : forall (L : Level) (S : System (LS L)), is_isomorphism (LS L) (down_up_mor L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 249,
+   "line": 248,
    "theorem": "embed_not_ess_surjective_at_bottom",
    "file": "src/category/LevelEmbeddingEquivalence.v",
    "claim": "дно — `no_system_at_bottom`, `embed_not_ess_surjective_at_bottom`, `no_equivalence_at_bottom`; тождество свидетеля — `embed_never_equals_unforgettable`, `embed_misses_witness_system`, `level_lt_proof_unique`, `embed_forget_obj_eq`, `embed_image_is_forgettable_part`,",
@@ -706,7 +706,7 @@
    "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:230): Theorem embed_not_ess_surjective_at_bottom : ~ is_ess_surjective (SystemCat L1) (SystemCat (LS L1)) (EmbedFunctor L1). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 249,
+   "line": 248,
    "theorem": "level_lt_proof_unique",
    "file": "src/category/LevelEmbeddingEquivalence.v",
    "claim": "тождество свидетеля — `embed_never_equals_unforgettable`, `embed_misses_witness_system`, `level_lt_proof_unique`, `embed_forget_obj_eq`, `embed_image_is_forgettable_part`, `forgettable_not_iso_invariant`, `P1_obstruction_is_identity_level`; свод — `level_embedding_synthesis`.",
@@ -715,7 +715,7 @@
    "note": "Формулировка сверена с файлом (category/LevelEmbeddingEquivalence.v:277): Lemma level_lt_proof_unique : forall (a b : Level) (p q : a << b), p = q. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 249,
+   "line": 248,
    "theorem": "level_embedding_synthesis",
    "file": "src/category/LevelEmbeddingEquivalence.v",
    "claim": "свод — `level_embedding_synthesis`.",

@@ -13,13 +13,12 @@ ToS понимает *универсальные конструкции*: пре
 - **Процессное (P4 буквально):** предел и копредел *суть процессы*. Произведение — процесс пар, уравнитель — процесс разностей, копредел — *сам процесс*.
 - **Сетоидно-топосное (абстрактное):** категория сетоидов $\SetoidCat$ несёт *топосный набор* структур — конечные (ко)пределы, декартову замкнутость, предикатный классификатор подобъектов, — и все они конструктивны.
 
-**Ярусы (честно, проверено по зависимостям).**  Процессное прочтение — процессный слой,
-*консервативно относимый* к ярусу `classic` (зависит от `ProcessArithmetic`, который
-импортирует `Classical`; точный статус конкретных лемм — по `Print Assumptions`); в
-`origin/main`. Сетоидно-топосное прочтение — **0 аксиом по локальному build**, но
-*локальный* слой `src/category/` (коммит `90ebd74`, ожидает `push`). Контраст
-поучителен: *конкретное* P4-прочтение тащит L3 (аналитика над ℚ), а *абстрактное*
-топосное — полностью конструктивно.
+**Ярусы (честно, проверено компилятором).**  Процессное прочтение — процессный слой:
+он зависит от `ProcessArithmetic`, где закон исключённого третьего стоит в двух леммах о
+монотонных ограниченных процессах, а утверждения этой главы на них не опираются — по
+`Print Assumptions` все они замкнуты, **0 аксиом**. Сетоидно-топосное прочтение — слой
+`src/category/`, тоже **0 аксиом**. Итог поучителен: и *конкретное* P4-прочтение, и
+*абстрактное* топосное компилятор закрывает без закона исключённого третьего.
 
 ## Процессное прочтение: пределы суть процессы
 
@@ -78,14 +77,14 @@ $$
 
 ## Процессная категория
 
-Когда процессы упаковываются в *категорию* (объекты — процессы, морфизмы — согласованные
-отображения), включается L3: формализация процессной категории *импортирует*
-`Classical`.
-[^2] Это честная граница яруса: *элементарные* процессные определения просты, но уже уравнитель-Коши
-(`equalizer_cauchy`) и подобные опираются на аналитику ℚ-Коши, а та импортирует
-`Classical`. Поэтому процессную сторону мы *консервативно* относим к ярусу `classic`, а
-не «0 аксиом» — точный статус конкретных лемм сверяется через `Print Assumptions` (карта
-границ — 14.7).
+Процессы упаковываются в *категорию* (объекты — процессы, морфизмы — согласованные
+отображения). Формализация процессной категории *импортирует* `Classical`, а её
+утверждения этот закон не используют.
+[^2] Так решает компилятор: по `Print Assumptions` замкнуты все объявления процессной категории
+и процессных пределов, в том числе уравнитель-Коши (`equalizer_cauchy`). Закон исключённого
+третьего стоит ниже — в двух леммах `ProcessArithmetic.v` о монотонных ограниченных процессах
+(`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`), и эти утверждения на них не
+опираются. Процессная сторона — ярус **0 аксиом** (карта границ — 14.7).
 
 ## Сетоидно-топосное прочтение: $\SetoidCat$ как топосный набор
 
@@ -126,7 +125,7 @@ $$
 
 **Итог.**  $\SetoidCat$ несёт конечные (ко)пределы${}+{}$декартову замкнутость${}+{}$предикатный
 классификатор — **конструктивный предикатный (элементарный) топос-слой**, целиком 0-аксиомный
-(по локальному build; после `push` — финальная сверка `Print Assumptions`). Это конкретная
+(по `Print Assumptions` каждое объявление замкнуто). Это конкретная
 «структура структур», обещанная в 14.1.
 
 ## Честная граница: предикатный, не полный топос
@@ -179,26 +178,26 @@ $\SetoidCat$ несёт конечные (ко)пределы, декартов�
 завершённого.
 
 **Ярусы (честно).**  Процессная сторона — `ProcessLimitColimit.v` +
-`ProcessCategory.v` — процессный слой, *консервативно* отнесённый к `classic`
-(аналитика ℚ-Коши; `ProcessCategory.v` прямо импортирует `Classical`); в
-`origin/main`. Топосная сторона — пять файлов `src/category/`
+`ProcessCategory.v` — процессный слой: `ProcessCategory.v` импортирует `Classical`,
+а все объявления обоих файлов (28 и 30) замкнуты — **0 аксиом**.
+Топосная сторона — пять файлов `src/category/`
 (`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,
-`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом по
-локальному build**, но *локальный* слой (`90ebd74`, ожидает `push`). Честная граница: предикатный, не полный
+`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом**.
+Честная граница: предикатный, не полный
 топос (нужна факторизация образа).
 
 Дальше — Глава 14.7, финал: *вся ToS как категория* (E/R/R сам есть категория); мост к теории
 типов (Карри–Ховард); и **карта границ Части XIV** — стены вселенных («категория всех
-категорий/предпучков велика»), ярус `classic`, континуальная цена, — собранные в одном месте.
+категорий/предпучков велика»), место закона исключённого третьего, континуальная цена, — собранные в одном месте.
 
 ---
 
-[^1]: `src/process/ProcessLimitColimit.v` (0 Admitted; в `origin/main`). Шапка файла указывает `AXIOMS: none`; но модуль зависит от процессного стека, где `ProcessArithmetic` импортирует `Classical`, поэтому процессную сторону мы *консервативно* относим к ярусу `classic` (точный статус — по `Print Assumptions`). Ключевые имена: `process_product`, `product_universal`, `equalizer_process`, `equalizer_converges`, `equalizer_zero_means_equiv`, `process_coproduct`, `coproduct_inj1`/`_inj2`, `directed_colimit` и др.
-[^2]: `src/process/ProcessCategory.v` (20 Qed, 0 Admitted; наследует `classic` — «inherited from ProcessNoetherian», импортирует `Classical`; в `origin/main`). Рядом — `src/process/ProcessUniversalAdjunction.v` (24 Qed; процессный слой; в `origin/main`): универсальное сопряжение на процессной стороне.
-[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом; **локальный слой** `src/category/` (`90ebd74`, ожидает `push`): `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/`_beta2`/`_unique`; `eq_setoid`/`eq_incl`/`eq_mediator`, `eq_equalizes`/`eq_univ`/`eq_unique`.
-[^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.
-[^5]: `src/category/SetoidExponential.v` (2 Qed, 0 Admitted, 0 аксиом; локальный слой): `exp_setoid`, `setoid_eval`, `curry_app`, `setoid_curry`, `exp_beta`, `exp_unique`.
-[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом; локальный слой): `omega_setoid` $=(Prop,\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.
+[^1]: `src/process/ProcessLimitColimit.v` (20 Qed, 0 Admitted). Модуль зависит от процессного стека, где закон исключённого третьего стоит в двух леммах `ProcessArithmetic.v`; утверждения файла на них не опираются — по `Print Assumptions` все 28 объявлений замкнуты. Ключевые имена: `process_product`, `product_universal`, `equalizer_process`, `equalizer_converges`, `equalizer_zero_means_equiv`, `process_coproduct`, `coproduct_inj1`/`_inj2`, `directed_colimit` и др.
+[^2]: `src/process/ProcessCategory.v` (20 Qed, 0 Admitted; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`). Рядом — `src/process/ProcessUniversalAdjunction.v` (24 Qed; процессный слой; все 19 объявлений замкнуты): универсальное сопряжение на процессной стороне.
+[^3]: `src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом: `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/`_beta2`/`_unique`; `eq_setoid`/`eq_incl`/`eq_mediator`, `eq_equalizes`/`eq_univ`/`eq_unique`.
+[^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.
+[^5]: `src/category/SetoidExponential.v` (2 Qed, 0 Admitted, 0 аксиом): `exp_setoid`, `setoid_eval`, `curry_app`, `setoid_curry`, `exp_beta`, `exp_unique`.
+[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом): `omega_setoid` $=(Prop,\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.
 [^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`.
 
 ---

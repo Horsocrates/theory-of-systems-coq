@@ -106,21 +106,21 @@
   {
    "line": 113,
    "theorem": null,
-   "claim": "*Процессные* категории дальше (14.6)\nимеют свою аксиомную цену (наследуют `classic` через Cauchy-слой) — это войдёт в карту\nграниц 14.7.",
-   "page_price": "наследуют classic через Cauchy-слой",
-   "verdict": "mismatch-price",
-   "note": "Место 1.1. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все объявления process/ProcessLimitColimit.v (28) и process/ProcessCategory.v (30) замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "*Процессные* категории дальше (14.6)\nкомпилятор тоже закрывает без аксиом: закон исключённого третьего стоит ниже, в двух леммах\n`ProcessArithmetic.v`, и утверждения процессных категорий на них не опираются — это войдёт в\nкарту границ 14.7.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 1.1. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все объявления process/ProcessLimitColimit.v (28) и process/ProcessCategory.v (30) замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 123,
+   "line": 124,
    "theorem": null,
-   "claim": "в *локально собранном* слое `src/category/` мы строим",
+   "claim": "в слое `src/category/` мы строим",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 1.2. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 1.2. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 181,
+   "line": 182,
    "theorem": "iso_inv_unique",
    "file": "src/stdlib/Category.v",
    "claim": "[^2]: Те же 20 Qed файла `Category.v`: `iso_refl`, `iso_sym`, `iso_trans`, `iso_inv_unique`, `cat_id_unique`, `comp_mono`, `comp_epi`, `iso_is_mono`, `iso_is_epi`, `initial_unique_up_to_iso`, `terminal_unique_up_to_iso`, `iso_in_opposite` и др. Все 0 аксиом.",
@@ -129,7 +129,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Category.v:203): Lemma iso_inv_unique : forall (C : Category) (a b : cat_obj C) (f : cat_mor C a b) (g1 g2 : cat_mor C b a), cat_mor_eq C a a (cat_comp C a b a g1 f) (cat_id C a) -> cat_mor_eq C b b (cat_comp C b a b f g1) (cat_id C b) -> cat_mor_eq C a a (cat_comp C a b a g2 f) (cat_id C a) -> cat_mor_eq C b b (cat_comp C b a b f g2) (cat_id C b) -> cat_mor_eq C b a g1 g2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 181,
+   "line": 182,
    "theorem": "cat_id_unique",
    "file": "src/stdlib/Category.v",
    "claim": "[^2]: Те же 20 Qed файла `Category.v`: `iso_refl`, `iso_sym`, `iso_trans`, `iso_inv_unique`, `cat_id_unique`, `comp_mono`, `comp_epi`, `iso_is_mono`, `iso_is_epi`, `initial_unique_up_to_iso`, `terminal_unique_up_to_iso`, `iso_in_opposite` и др. Все 0 аксиом.",
@@ -138,7 +138,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Category.v:231): Lemma cat_id_unique : forall (C : Category) (a : cat_obj C) (e : cat_mor C a a), (forall b (f : cat_mor C a b), cat_mor_eq C a b (cat_comp C a a b f e) f) -> (forall b (f : cat_mor C b a), cat_mor_eq C b a (cat_comp C b a a e f) f) -> cat_mor_eq C a a e (cat_id C a). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 181,
+   "line": 182,
    "theorem": "comp_mono",
    "file": "src/stdlib/Category.v",
    "claim": "[^2]: Те же 20 Qed файла `Category.v`: `iso_refl`, `iso_sym`, `iso_trans`, `iso_inv_unique`, `cat_id_unique`, `comp_mono`, `comp_epi`, `iso_is_mono`, `iso_is_epi`, `initial_unique_up_to_iso`, `terminal_unique_up_to_iso`, `iso_in_opposite` и др. Все 0 аксиом.",
@@ -147,7 +147,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Category.v:250): Lemma comp_mono : forall (C : Category) (a b c : cat_obj C) (f : cat_mor C a b) (g : cat_mor C b c), is_mono C a b f -> is_mono C b c g -> is_mono C a c (cat_comp C a b c g f). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 181,
+   "line": 182,
    "theorem": "comp_epi",
    "file": "src/stdlib/Category.v",
    "claim": "[^2]: Те же 20 Qed файла `Category.v`: `iso_refl`, `iso_sym`, `iso_trans`, `iso_inv_unique`, `cat_id_unique`, `comp_mono`, `comp_epi`, `iso_is_mono`, `iso_is_epi`, `initial_unique_up_to_iso`, `terminal_unique_up_to_iso`, `iso_in_opposite` и др. Все 0 аксиом.",
@@ -156,7 +156,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Category.v:272): Lemma comp_epi : forall (C : Category) (a b c : cat_obj C) (f : cat_mor C a b) (g : cat_mor C b c), is_epi C a b f -> is_epi C b c g -> is_epi C a c (cat_comp C a b c g f). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 181,
+   "line": 182,
    "theorem": "iso_in_opposite",
    "file": "src/stdlib/Category.v",
    "claim": "[^2]: Те же 20 Qed файла `Category.v`: `iso_refl`, `iso_sym`, `iso_trans`, `iso_inv_unique`, `cat_id_unique`, `comp_mono`, `comp_epi`, `iso_is_mono`, `iso_is_epi`, `initial_unique_up_to_iso`, `terminal_unique_up_to_iso`, `iso_in_opposite` и др. Все 0 аксиом.",
@@ -165,15 +165,15 @@
    "note": "Формулировка сверена с файлом (stdlib/Category.v:454): Lemma iso_in_opposite : forall (C : Category) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso (opposite_cat C) b a f. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 182,
+   "line": 183,
    "theorem": null,
-   "claim": "*Оговорка о воспроизводимости:* слой `src/category/` (13 файлов, 49 Qed, 0 аксиом, `Print Assumptions`${}={}$«Closed under the global context», commit `90ebd74`) собран и проверен *локально*; синхронизация с основной веткой — пункт чек-листа (план v2).",
-   "page_price": "0 аксиом, собрано локально",
-   "verdict": "mismatch-statement",
-   "note": "Место 1.3. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт слоя на странице верен: 13 файлов, 49 Qed. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "*Цена слоя:* `src/category/` (16 файлов, 120 Qed) проверен компилятором по каждому объявлению — `Print Assumptions`${}={}$«Closed under the global context».",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 1.3. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт слоя на странице верен: 13 файлов, 49 Qed. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 182,
+   "line": 183,
    "theorem": "SetoidCat_mor_eq_iff",
    "file": "src/category/SetoidCategory.v",
    "claim": "[^3]: `src/category/SetoidCategory.v` (3 Qed, 0 аксиом): `Setoid` (носитель + `st_eq`/`st_refl`/`st_sym`/ `st_trans`), `SetoidMor` (отображение + `sm_resp`), `SetoidCat` как `Category` (`SetoidCat_mor_eq_iff`, `SetoidCat_comp_map`, `SetoidCat_id_map`); `discrete_setoid` как пример.",
@@ -182,7 +182,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidCategory.v:96): Lemma SetoidCat_mor_eq_iff : forall (A B : Setoid) (f g : SetoidMor A B), cat_mor_eq SetoidCat A B f g <-> (forall x, st_eq (sm_map f x) (sm_map g x)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 182,
+   "line": 183,
    "theorem": "SetoidCat_comp_map",
    "file": "src/category/SetoidCategory.v",
    "claim": "[^3]: `src/category/SetoidCategory.v` (3 Qed, 0 аксиом): `Setoid` (носитель + `st_eq`/`st_refl`/`st_sym`/ `st_trans`), `SetoidMor` (отображение + `sm_resp`), `SetoidCat` как `Category` (`SetoidCat_mor_eq_iff`, `SetoidCat_comp_map`, `SetoidCat_id_map`); `discrete_setoid` как пример.",
@@ -191,7 +191,7 @@
    "note": "Формулировка сверена с файлом (category/SetoidCategory.v:103): Lemma SetoidCat_comp_map : forall (A B C : Setoid) (g : SetoidMor B C) (f : SetoidMor A B) (x : st_carrier A), sm_map (cat_comp SetoidCat A B C g f) x = sm_map g (sm_map f x). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 182,
+   "line": 183,
    "theorem": "SetoidCat_id_map",
    "file": "src/category/SetoidCategory.v",
    "claim": "(3 Qed, 0 аксиом): `Setoid` (носитель + `st_eq`/`st_refl`/`st_sym`/ `st_trans`), `SetoidMor` (отображение + `sm_resp`), `SetoidCat` как `Category` (`SetoidCat_mor_eq_iff`, `SetoidCat_comp_map`, `SetoidCat_id_map`); `discrete_setoid` как пример.",

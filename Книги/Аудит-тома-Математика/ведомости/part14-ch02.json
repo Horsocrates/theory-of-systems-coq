@@ -7,10 +7,10 @@
   {
    "line": 18,
    "theorem": null,
-   "claim": "Базовый `Functor.v` закрыт без аксиом; новые\nрезультаты слоя `src/category/` заявлены 0-аксиомными по *локальному* build — до\nсинхронизации с основной веткой это пункт чек-листа воспроизводимости.",
-   "page_price": "0 аксиом по локальному build",
-   "verdict": "mismatch-statement",
-   "note": "Место 2.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "Базовый `Functor.v` закрыт без аксиом; результаты\nслоя `src/category/` компилятор тоже закрывает без аксиом — по каждому объявлению\n(`Print Assumptions`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 2.1. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
    "line": 29,
@@ -51,13 +51,13 @@
   {
    "line": 43,
    "theorem": null,
-   "claim": "**Процессное чтение (мост к 14.6).**  В ToS есть и процессная сторона функториальности:\nпроизводные функторы $R^nF$ как процесс приближений с убыванием поправки.",
+   "claim": "**Процессное чтение (мост к 14.6).**  В ToS есть и процессная сторона функториальности.\nВ формализации она представлена числовой моделью: поправка уровня $n$ определена как\n$c/2^n$. Сами производные функторы $R^nF$ — резольвента, функтор и его производные —\nв формализации не построены: это горизонт.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы. Файл stdlib/D1_DerivedFunctor.v (20 Qed, всё замкнуто) определяет число derived_functor_level n c := c / 2^n и доказывает его значения и оценки сумм (1, 1/2, 1/4, 1/8; сумма меньше 2). Функтора, резольвенты и производного функтора R^n F в файле нет: это числовая модель убывания поправки под именем производного функтора. [06.12.2026, шаг 5: Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы. Файл stdlib/D1_DerivedFunctor.v (20 Qed, всё замкнуто) определяет число derived_functor_level n c := c / 2^n и доказывает его значения и оценки сумм (1, 1/2, 1/4, 1/8; сумма меньше 2). Функтора, резольвенты и производного функтора R^n F в файле нет: это числовая модель убывания поправки под именем производного функтора. [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 53,
+   "line": 55,
    "theorem": "nt_comp",
    "claim": "`nt_comp`",
    "page_price": "",
@@ -66,7 +66,7 @@
    "external": true
   },
   {
-   "line": 53,
+   "line": 55,
    "theorem": "nt_natural",
    "claim": "`nt_natural`",
    "page_price": "",
@@ -75,7 +75,7 @@
    "external": true
   },
   {
-   "line": 69,
+   "line": 71,
    "theorem": "natural_inverse_is_natural",
    "file": "src/category/NaturalIsomorphism.v",
    "claim": "Содержательная теорема главы — `natural_inverse_is_natural`:",
@@ -84,7 +84,7 @@
    "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:101): Lemma natural_inverse_is_natural : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G) (inv : forall a, cat_mor D (fobj G a) (fobj F a)), (forall a, cat_mor_eq D (fobj G a) (fobj G a) (cat_comp D (fobj G a) (fobj F a) (fobj G a) (nt_comp eta a) (inv a)) (cat_id D (fobj G a))) -> (forall a, cat_mor_eq D (fobj F a) (fobj F a) (cat_comp D (fobj F a) (fobj G a) (fobj F a) (inv a) (nt_comp eta a)) (cat_id По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 100,
+   "line": 102,
    "theorem": "yoneda_to_from",
    "file": "src/category/YonedaLemma.v",
    "claim": "- $Y\\circ Y^{-1}=\\mathrm{id}$ (через $F(\\mathrm{id})=\\mathrm{id}$) — `yoneda_to_from`; $Y^{-1}\\circ Y=\\mathrm{id}$ (через естественность $\\alpha$) — `yoneda_from_to`; единственность — `yoneda_unique`.",
@@ -93,7 +93,7 @@
    "note": "Формулировка сверена с файлом (category/YonedaLemma.v:90): Lemma yoneda_to_from : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (u : st_carrier (fobj F x)), st_eq (yoneda_to C x F (yoneda_from C x F u)) u. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 100,
+   "line": 102,
    "theorem": "yoneda_from_to",
    "file": "src/category/YonedaLemma.v",
    "claim": "- $Y\\circ Y^{-1}=\\mathrm{id}$ (через $F(\\mathrm{id})=\\mathrm{id}$) — `yoneda_to_from`; $Y^{-1}\\circ Y=\\mathrm{id}$ (через естественность $\\alpha$) — `yoneda_from_to`; единственность — `yoneda_unique`.",
@@ -102,7 +102,7 @@
    "note": "Формулировка сверена с файлом (category/YonedaLemma.v:100): Lemma yoneda_from_to : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (alpha : NatTrans C SetoidCat (representable C x) F) (a : cat_obj C) (k : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_from C x F (yoneda_to C x F alpha)) a) k) (sm_map (nt_comp alpha a) k). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 100,
+   "line": 102,
    "theorem": "yoneda_unique",
    "file": "src/category/YonedaLemma.v",
    "claim": "- $Y\\circ Y^{-1}=\\mathrm{id}$ (через $F(\\mathrm{id})=\\mathrm{id}$) — `yoneda_to_from`; $Y^{-1}\\circ Y=\\mathrm{id}$ (через естественность $\\alpha$) — `yoneda_from_to`; единственность — `yoneda_unique`.",
@@ -111,7 +111,7 @@
    "note": "Формулировка сверена с файлом (category/YonedaLemma.v:115): Lemma yoneda_unique : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (alpha beta : NatTrans C SetoidCat (representable C x) F), st_eq (yoneda_to C x F alpha) (yoneda_to C x F beta) -> forall (a : cat_obj C) (k : cat_mor C x a), st_eq (sm_map (nt_comp alpha a) k) (sm_map (nt_comp beta a) k). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 121,
+   "line": 123,
    "theorem": "yoneda_faithful",
    "file": "src/category/YonedaEmbedding.v",
    "claim": "$h:y\\to x$ даёт преобразование $\\Hom(x,-)\\Rightarrow\\Hom(y,-)$ (в коде — `yoneda_faithful`,",
@@ -120,7 +120,7 @@
    "note": "Формулировка сверена с файлом (category/YonedaEmbedding.v:54): Lemma yoneda_faithful : forall (C : Category) (x y : cat_obj C) (h h' : cat_mor C y x), (forall (a : cat_obj C) (g : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_embed_mor C x y h) a) g) (sm_map (nt_comp (yoneda_embed_mor C x y h') a) g)) -> cat_mor_eq C y x h h'. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 122,
+   "line": 124,
    "theorem": "cat_mor",
    "claim": "`cat_mor`",
    "page_price": "",
@@ -129,7 +129,7 @@
    "external": true
   },
   {
-   "line": 122,
+   "line": 124,
    "theorem": "yoneda_full",
    "file": "src/category/YonedaEmbedding.v",
    "claim": "`yoneda_full` над `cat_mor` $y x$).[^6] Это и есть точная форма центрального",
@@ -138,7 +138,7 @@
    "note": "Формулировка сверена с файлом (category/YonedaEmbedding.v:77): Lemma yoneda_full : forall (C : Category) (x y : cat_obj C) (alpha : NatTrans C SetoidCat (representable C x) (representable C y)), exists h : cat_mor C y x, forall (a : cat_obj C) (g : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_embed_mor C x y h) a) g) (sm_map (nt_comp alpha a) g). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 128,
+   "line": 130,
    "theorem": "lyoneda_two_levels",
    "file": "src/category/UniverseWall.v",
    "claim": "**Честная стена (важно).**  Полнота и верность доказаны *содержательно* — как биекция\nhom-множества и множества естественных преобразований. Но собрать вложение Йонеды в *единый\nFunctor-объект* $\\mathcal{C}^{\\mathrm{op}}\\to[\\mathcal{C},\\SetoidCat]$ *не удаётся*: у записи\n`Category` одна пара уровней (вселенных) на все категории, а три конструкции связывают эти уровни\nнесовместимо. Категория сетоидов ставит носители сетоидов строго ниже уровня объектов; категория\nфункторов $[\\mathcal{C},\\mathcal{D}]$ уравнивает уровень объектов и уровень стрелок; hom-сетоид\nтребует, чтобы стрелки помещались в носитель сетоида. В сеансе, где есть категория функторов,\nопределение hom-сетоида компилятор отвергает — отказ закреплён командой `Fail` в файле-свидетеле;\nто же тело с записью собственного уровня он принимает.[^7] Поэтому в одном сеансе живёт либо\nкатегория функторов, либо hom-сетоиды и лемма Йонеды. С уровнями, выписанными у каждой категории,\nвложение собирается, и его цель стоит уровнем выше hom-множеств источника — проверено на данных\n(объекты, стрелки, тождество, композиция); полная запись с законами — горизонт.\nЭто классическое «*категория предпучков велика*» — P4-граница *размера*, а не пробел в\nдоказательстве: содержание вложения (полнота+верность) от этого большого объекта не зависит. Поэтому мы\n*не утверждаем* «вложение построено как функтор»; стену размера выносим в карту границ 14.7.",
@@ -147,7 +147,7 @@
    "note": "Место 2.3. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт».]"
   },
   {
-   "line": 135,
+   "line": 137,
    "theorem": "Fail",
    "claim": "`Fail`",
    "page_price": "",
@@ -156,32 +156,15 @@
    "external": true
   },
   {
-   "line": 178,
+   "line": 180,
    "theorem": null,
-   "claim": "(по локальному build — 0 аксиом, `Print Assumptions`${}={}$«Closed under the global\ncontext»; после синхронизации с `main` статус фиксируется)",
-   "page_price": "0 аксиом по локальному build",
-   "verdict": "mismatch-statement",
-   "note": "Место 2.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
-  },
-  {
-   "line": 179,
-   "theorem": "main",
-   "claim": "`main`",
-   "page_price": "",
+   "claim": "(0 аксиом по компилятору: `Print Assumptions`${}={}$«Closed under the global\ncontext»)",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Имя ветки хранилища. Именем формализации не является.",
-   "external": true
+   "note": "Место 2.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 184,
-   "theorem": null,
-   "claim": "Дальше — Глава 14.3: *категория систем* $\\mathrm{Sys}(L)$, где тот же тезис получает свою",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы (сноска). В пути лишний пробел («src/stdlib/ D1_DerivedFunctor.v»); счёт 20 Qed верен (в шапке файла — 19). Содержание файла — числовой каскад c / 2^n, см. запись к строке 43. [06.12.2026, шаг 5: Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
-  },
-  {
-   "line": 185,
+   "line": 187,
    "theorem": "P3_strictly_stronger_than_iso",
    "file": "src/ERR_Categorical.v",
    "claim": "изначальную, доонтологическую форму — `P3_strictly_stronger_than_iso`: изоморфные системы не",
@@ -190,7 +173,7 @@
    "note": "Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 190,
+   "line": 192,
    "theorem": "fmor",
    "claim": "`fmor`",
    "page_price": "",
@@ -199,7 +182,7 @@
    "external": true
   },
   {
-   "line": 190,
+   "line": 192,
    "theorem": "fmor_comp",
    "claim": "`fmor_comp`",
    "page_price": "",
@@ -208,7 +191,7 @@
    "external": true
   },
   {
-   "line": 190,
+   "line": 192,
    "theorem": "fmor_id",
    "claim": "`fmor_id`",
    "page_price": "",
@@ -217,7 +200,7 @@
    "external": true
   },
   {
-   "line": 190,
+   "line": 192,
    "theorem": "fobj",
    "claim": "`fobj`",
    "page_price": "",
@@ -226,15 +209,68 @@
    "external": true
   },
   {
-   "line": 192,
+   "line": 193,
    "theorem": null,
-   "claim": "*Оговорка о воспроизводимости (как в 14.1):* слой `src/category/` (13 файлов, 49 Qed, 0 аксиом, `Print Assumptions`${}={}$«Closed under the global context», commit `90ebd74`) собран и проверен *локально*; синхронизация с основной веткой — пункт чек-листа.",
-   "page_price": "0 аксиом, собрано локально",
-   "verdict": "mismatch-statement",
-   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "claim": "[^2]: `src/stdlib/D1_DerivedFunctor.v` (20 Qed; все объявления замкнуты по `Print Assumptions`): число `derived_functor_level` — поправка уровня $n$, равная $c/2^n$; её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`). Функтора в файле нет: это числовая модель убывания поправки.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 2.2. 05.12.2026, первая вычитка. Место П8 таблицы (сноска). В пути лишний пробел («src/stdlib/ D1_DerivedFunctor.v»); счёт 20 Qed верен (в шапке файла — 19). Содержание файла — числовой каскад c / 2^n, см. запись к строке 43. [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 192,
+   "line": 193,
+   "theorem": "derived_1_at_0",
+   "file": "src/stdlib/D1_DerivedFunctor.v",
+   "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:90): Lemma derived_1_at_0 : derived_functor_level 0 1 == 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 193,
+   "theorem": "derived_1_at_1",
+   "file": "src/stdlib/D1_DerivedFunctor.v",
+   "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:93): Lemma derived_1_at_1 : derived_functor_level 1 1 == 1 # 2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 193,
+   "theorem": "derived_1_at_2",
+   "file": "src/stdlib/D1_DerivedFunctor.v",
+   "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:96): Lemma derived_1_at_2 : derived_functor_level 2 1 == 1 # 4. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 193,
+   "theorem": "derived_1_at_3",
+   "file": "src/stdlib/D1_DerivedFunctor.v",
+   "claim": "её значения $1$, $1/2$, $1/4$, $1/8$ (`derived_1_at_0`, `derived_1_at_1`, `derived_1_at_2`, `derived_1_at_3`); сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:99): Lemma derived_1_at_3 : derived_functor_level 3 1 == 1 # 8. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 193,
+   "theorem": "derived_sum_bound",
+   "file": "src/stdlib/D1_DerivedFunctor.v",
+   "claim": "сумма четырёх первых поправок меньше $2$ (`derived_sum_bound`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/D1_DerivedFunctor.v:122): Lemma derived_sum_bound : derived_sum 3 1 < 2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 194,
+   "theorem": null,
+   "claim": "*Цена слоя (как в 14.1):* `src/category/` (16 файлов, 120 Qed) проверен компилятором по каждому объявлению — `Print Assumptions`${}={}$«Closed under the global context».",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+  },
+  {
+   "line": 194,
    "theorem": "FunctorCat_iso_componentwise",
    "file": "src/category/FunctorCategory.v",
    "claim": "мост `FunctorCat_iso_componentwise` (изоморфизм в $[\\mathcal{C},\\mathcal{D}]$ = поточечный изоморфизм).",
@@ -243,67 +279,67 @@
    "note": "Формулировка сверена с файлом (category/FunctorCategory.v:108): Lemma FunctorCat_iso_componentwise : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), is_iso (FunctorCat C D) F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 193,
+   "line": 195,
    "theorem": null,
-   "claim": "(7 Qed, 0 аксиом, тот же локальный слой)",
+   "claim": "`src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом)",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 7 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
+   "verdict": "ok",
+   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 7 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 193,
+   "line": 195,
    "theorem": "nat_iso_id",
    "file": "src/category/NaturalIsomorphism.v",
-   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
+   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:40): Lemma nat_iso_id : forall (C D : Category) (F : Functor C D), NaturalIso C D F F (id_nat_trans C D F). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 193,
+   "line": 195,
    "theorem": "nat_iso_sym",
    "file": "src/category/NaturalIsomorphism.v",
-   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
+   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:47): Lemma nat_iso_sym : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), NaturalIso C D F G eta -> exists delta, NaturalIso C D G F delta. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 193,
+   "line": 195,
    "theorem": "nat_iso_trans",
    "file": "src/category/NaturalIsomorphism.v",
-   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
+   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:55): Lemma nat_iso_trans : forall (C D : Category) (F G H : Functor C D) (eta : NatTrans C D F G) (theta : NatTrans C D G H), NaturalIso C D F G eta -> NaturalIso C D G H theta -> NaturalIso C D F H (vert_comp_nat_trans C D F G H eta theta). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 193,
+   "line": 195,
    "theorem": "nat_iso_components",
    "file": "src/category/NaturalIsomorphism.v",
-   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
+   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:67): Lemma nat_iso_components : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), NaturalIso C D F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 194,
-   "theorem": null,
-   "claim": "(3 Qed, 0 аксиом, локальный слой)",
-   "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
-  },
-  {
-   "line": 194,
-   "theorem": null,
-   "claim": "(3 Qed, 0 аксиом, локальный слой)",
-   "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Правки страниц подготовлены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt, 59 правок по семи страницам), ждут слова автора — вопрос 89.]"
-  },
-  {
    "line": 196,
+   "theorem": null,
+   "claim": "`src/category/YonedaLemma.v` (3 Qed, 0 аксиом)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+  },
+  {
+   "line": 197,
+   "theorem": null,
+   "claim": "`src/category/YonedaEmbedding.v` (3 Qed, 0 аксиом)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+  },
+  {
+   "line": 198,
    "theorem": "u0",
    "claim": "u0",
    "page_price": "",
@@ -312,7 +348,7 @@
    "external": true
   },
   {
-   "line": 196,
+   "line": 198,
    "theorem": "u1",
    "claim": "u1",
    "page_price": "",
