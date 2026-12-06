@@ -160738,7 +160738,7 @@
   "lines": [
    18,
    55,
-   183
+   190
   ],
   "auto": true,
   "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
@@ -160761,7 +160761,7 @@
   "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
   "lines": [
    29,
-   183
+   190
   ]
  },
  {
@@ -160825,7 +160825,7 @@
   "note": "Формулировка сверена с файлом (stdlib/Functor.v:304): Lemma fmor_preserves_iso : forall (C D : Category) (F : Functor C D) (a b : cat_obj C) (f : cat_mor C a b), is_iso C a b f -> is_iso D (fobj F a) (fobj F b) (fmor F f). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    40,
-   183
+   190
   ],
   "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
  },
@@ -160847,7 +160847,7 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    41,
-   183
+   190
   ],
   "auto": true,
   "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
@@ -160870,7 +160870,7 @@
   "note": "Формулировка сверена с файлом (stdlib/Functor.v:119): Lemma compose_functor_assoc : forall (B C D E : Category) (F : Functor B C) (G : Functor C D) (H : Functor D E), forall a, fobj (compose_functor B C E (compose_functor C D E H G) F) a = fobj (compose_functor B D E H (compose_functor B C D G F)) a. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    41,
-   183
+   190
   ],
   "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
  },
@@ -160892,7 +160892,7 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    41,
-   183
+   190
   ],
   "auto": true,
   "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
@@ -161037,7 +161037,7 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    98,
-   187
+   194
   ],
   "auto": true,
   "file_sha": "6a0d84eca0aa25a611c43e65e3bfb41121dd8e1a"
@@ -161060,7 +161060,7 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    99,
-   187
+   194
   ],
   "auto": true,
   "file_sha": "6a0d84eca0aa25a611c43e65e3bfb41121dd8e1a"
@@ -161083,7 +161083,7 @@
   "note": "Формулировка сверена с файлом (category/YonedaLemma.v:100): Lemma yoneda_from_to : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (alpha : NatTrans C SetoidCat (representable C x) F) (a : cat_obj C) (k : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_from C x F (yoneda_to C x F alpha)) a) k) (sm_map (nt_comp alpha a) k). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    100,
-   187
+   194
   ],
   "file_sha": "6a0d84eca0aa25a611c43e65e3bfb41121dd8e1a"
  },
@@ -161105,7 +161105,7 @@
   "note": "Формулировка сверена с файлом (category/YonedaLemma.v:90): Lemma yoneda_to_from : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (u : st_carrier (fobj F x)), st_eq (yoneda_to C x F (yoneda_from C x F u)) u. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    100,
-   187
+   194
   ],
   "file_sha": "6a0d84eca0aa25a611c43e65e3bfb41121dd8e1a"
  },
@@ -161127,7 +161127,7 @@
   "note": "Формулировка сверена с файлом (category/YonedaLemma.v:115): Lemma yoneda_unique : forall (C : Category) (x : cat_obj C) (F : Functor C SetoidCat) (alpha beta : NatTrans C SetoidCat (representable C x) F), st_eq (yoneda_to C x F alpha) (yoneda_to C x F beta) -> forall (a : cat_obj C) (k : cat_mor C x a), st_eq (sm_map (nt_comp alpha a) k) (sm_map (nt_comp beta a) k). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    100,
-   187
+   194
   ],
   "file_sha": "6a0d84eca0aa25a611c43e65e3bfb41121dd8e1a"
  },
@@ -161149,7 +161149,7 @@
   "note": "Формулировка сверена с файлом (category/YonedaEmbedding.v:54): Lemma yoneda_faithful : forall (C : Category) (x y : cat_obj C) (h h' : cat_mor C y x), (forall (a : cat_obj C) (g : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_embed_mor C x y h) a) g) (sm_map (nt_comp (yoneda_embed_mor C x y h') a) g)) -> cat_mor_eq C y x h h'. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    121,
-   188
+   195
   ],
   "file_sha": "1a30363601fe6b13582268f94f60518cbe8994f7"
  },
@@ -161191,7 +161191,7 @@
   "note": "Формулировка сверена с файлом (category/YonedaEmbedding.v:77): Lemma yoneda_full : forall (C : Category) (x y : cat_obj C) (alpha : NatTrans C SetoidCat (representable C x) (representable C y)), exists h : cat_mor C y x, forall (a : cat_obj C) (g : cat_mor C x a), st_eq (sm_map (nt_comp (yoneda_embed_mor C x y h) a) g) (sm_map (nt_comp alpha a) g). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    122,
-   188
+   195
   ],
   "file_sha": "1a30363601fe6b13582268f94f60518cbe8994f7"
  },
@@ -161199,46 +161199,71 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
   "line": 128,
-  "claim": "**Честная стена (важно).**  Полнота и верность доказаны *содержательно* — как биекция\nhom-множества и множества естественных преобразований. Но собрать вложение Йонеды в *единый\nFunctor-объект* $\\mathcal{C}^{\\mathrm{op}}\\to[\\mathcal{C},\\SetoidCat]$ *не удаётся*: запись\n`Category` мономорфна по вселенным, а $[\\mathcal{C},\\SetoidCat]$ строго выше по вселенной, чем\n$\\mathcal{C}$ (объекты $\\mathbf{Setoid}$ уже подняли уровень)  — упаковка требует обратного неравенства.\nЭто классическое «*категория предпучков велика*» — P4-граница *размера*, а не пробел в\nдоказательстве: содержание вложения (полнота+верность) от этого большого объекта не зависит. Поэтому мы\n*не утверждаем* «вложение построено как функтор»; стену размера выносим в карту границ 14.7.",
-  "theorem": null,
-  "file": null,
-  "file_line": null,
+  "claim": "**Честная стена (важно).**  Полнота и верность доказаны *содержательно* — как биекция\nhom-множества и множества естественных преобразований. Но собрать вложение Йонеды в *единый\nFunctor-объект* $\\mathcal{C}^{\\mathrm{op}}\\to[\\mathcal{C},\\SetoidCat]$ *не удаётся*: у записи\n`Category` одна пара уровней (вселенных) на все категории, а три конструкции связывают эти уровни\nнесовместимо. Категория сетоидов ставит носители сетоидов строго ниже уровня объектов; категория\nфункторов $[\\mathcal{C},\\mathcal{D}]$ уравнивает уровень объектов и уровень стрелок; hom-сетоид\nтребует, чтобы стрелки помещались в носитель сетоида. В сеансе, где есть категория функторов,\nопределение hom-сетоида компилятор отвергает — отказ закреплён командой `Fail` в файле-свидетеле;\nто же тело с записью собственного уровня он принимает.[^7] Поэтому в одном сеансе живёт либо\nкатегория функторов, либо hom-сетоиды и лемма Йонеды. С уровнями, выписанными у каждой категории,\nвложение собирается, и его цель стоит уровнем выше hom-множеств источника — проверено на данных\n(объекты, стрелки, тождество, композиция); полная запись с законами — горизонт.\nЭто классическое «*категория предпучков велика*» — P4-граница *размера*, а не пробел в\nдоказательстве: содержание вложения (полнота+верность) от этого большого объекта не зависит. Поэтому мы\n*не утверждаем* «вложение построено как функтор»; стену размера выносим в карту границ 14.7.",
+  "theorem": "lyoneda_two_levels",
+  "file": "src/category/UniverseWall.v",
+  "file_line": 220,
   "file_num": null,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
+  "kind": "Definition",
+  "statement": "Definition lyoneda_two_levels@{u t} (C : LCat@{u u}) : LFun@{u u t t} (LOp C) (LFunCat@{u u t u t t} C LSetCat@{u t}) := lyoneda@{u u t t t} C.",
+  "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
+  "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 2.3. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Правки страниц подготовлены (правки-часть-XIV/шаг-04-стена-вселенных.txt, 10 правок), ждут слова автора — вопрос 87.]"
+  "note": "Место 2.3. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт».]",
+  "lines": [
+   196
+  ],
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
   "line": 131,
-  "claim": "`Category` мономорфна по вселенным, а $[\\mathcal{C},\\SetoidCat]$ строго выше по вселенной, чем",
+  "claim": "`Category` одна пара уровней (вселенных) на все категории, а три конструкции связывают эти уровни",
   "theorem": "Category",
-  "file": "src/foundation/KnowledgeEgoZone.v",
-  "file_line": 217,
-  "file_num": 2027,
-  "kind": "Inductive",
-  "statement": "Inductive Category : Type := | CProcess | CObject | CRole | CThing | CElement | CPosition | CAbsence | CNonexistence | CMystery | CCoincidence | CKnowledge | CStatusChange | CDestruction | CInnerPosition | COuterView | CBuild | CConstructionStatus | CWorldProperty | CRepresentationDefect | CObjectProperty | COtherSystem | CSameChanged | CSlice | CState | CRelation | CCount.",
+  "file": "src/stdlib/Category.v",
+  "file_line": 23,
+  "file_num": 1098,
+  "kind": "Record",
+  "statement": "Record Category := mkCategory { cat_obj : Type; cat_mor : cat_obj -> cat_obj -> Type; cat_mor_eq : forall a b, cat_mor a b -> cat_mor a b -> Prop; cat_id : forall a, cat_mor a a; cat_comp : forall a b c, cat_mor b c -> cat_mor a b -> cat_mor a c; cat_mor_eq_refl : forall a b (f : cat_mor a b), cat_mor_eq a b f f; cat_mor_eq_sym : forall a b (f g : cat_mor a b), cat_mor_eq a b f g -> cat_mor_eq a b g f; cat_mor_eq_trans : forall a b (f g h : cat_mor a b), cat_mor_eq a b f g -> cat_mor_eq a b g h -> cat_mor_eq a b f h; cat_comp_compat : forall a b c (f f' : cat_mor b c) (g g' : cat_mor a b), cat_mor_eq b c f f' -> cat_mor_eq a b g g' -> cat_mor_eq a c (cat_comp a b c f g) (cat_comp a b c f' g'",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "упоминание имени (Inductive); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2)",
+  "note": "упоминание имени (Record); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
   "lines": [
    131,
-   185
+   192
   ],
   "auto": true,
-  "file_sha": "37b53e3cd019fa45ba3343657c769dd668184f5f"
+  "file_sha": "a67ab0155de6b29f8b5d5fc8fc74dc741cfc9846"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 171,
+  "line": 135,
+  "claim": "`Fail`",
+  "theorem": "Fail",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Команда Rocq: закрепляет отказ компилятора (см. src/category/UniverseWall.v). Именем формализации не является.",
+  "lines": [
+   135,
+   196
+  ]
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 178,
   "claim": "(по локальному build — 0 аксиом, `Print Assumptions`${}={}$«Closed under the global\ncontext»; после синхронизации с `main` статус фиксируется)",
   "theorem": null,
   "file": null,
@@ -161255,7 +161280,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 172,
+  "line": 179,
   "claim": "`main`",
   "theorem": "main",
   "file": null,
@@ -161269,181 +161294,14 @@
   "checked": "2026-12-05",
   "note": "Имя ветки хранилища. Именем формализации не является.",
   "lines": [
-   172
+   179
   ]
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 178,
-  "claim": "изначальную, доонтологическую форму — `P3_strictly_stronger_than_iso`: изоморфные системы не",
-  "theorem": "P3_strictly_stronger_than_iso",
-  "file": "src/ERR_Categorical.v",
-  "file_line": 75,
-  "file_num": 131,
-  "kind": "Theorem",
-  "statement": "Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context).",
-  "lines": [
-   178
-  ],
-  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 183,
-  "claim": "[^1]: `src/stdlib/Functor.v` (18 Qed, 0 аксиом; в `origin/main`): `Record Functor` (`fobj`, `fmor`, `fmor_compat`, `fmor_id`, `fmor_comp`); `id_functor`, `compose_functor`, `compose_functor_assoc`; примеры `ListFunctor`, `OptionFunctor`, `const_functor`; `fmor",
-  "theorem": "const_functor",
-  "file": "src/stdlib/Functor.v",
-  "file_line": 332,
-  "file_num": 1245,
-  "kind": "Definition",
-  "statement": "Definition const_functor (C D : Category) (d : cat_obj D) : Functor C D.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "упоминание имени (Definition); проверено существование",
-  "lines": [
-   183
-  ],
-  "auto": true,
-  "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 183,
-  "claim": "`fmor`",
-  "theorem": "fmor",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "внешнее",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
-  "lines": [
-   183
-  ]
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 183,
-  "claim": "`fmor_comp`",
-  "theorem": "fmor_comp",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "внешнее",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
-  "lines": [
-   183
-  ]
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 183,
-  "claim": "`fmor_id`",
-  "theorem": "fmor_id",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "внешнее",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
-  "lines": [
-   183
-  ]
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 183,
-  "claim": "`fobj`",
-  "theorem": "fobj",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "внешнее",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
-  "lines": [
-   183
-  ]
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 183,
-  "claim": "[^1]: `src/stdlib/Functor.v` (18 Qed, 0 аксиом; в `origin/main`): `Record Functor` (`fobj`, `fmor`, `fmor_compat`, `fmor_id`, `fmor_comp`); `id_functor`, `compose_functor`, `compose_functor_assoc`; примеры `ListFunctor`, `OptionFunctor`, `const_functor`; `fmor",
-  "theorem": "ListFunctor",
-  "file": "src/stdlib/Functor.v",
-  "file_line": 229,
-  "file_num": 1245,
-  "kind": "Definition",
-  "statement": "Definition ListFunctor : Functor TypeCat TypeCat.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "упоминание имени (Definition); проверено существование",
-  "lines": [
-   183
-  ],
-  "auto": true,
-  "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 183,
-  "claim": "[^1]: `src/stdlib/Functor.v` (18 Qed, 0 аксиом; в `origin/main`): `Record Functor` (`fobj`, `fmor`, `fmor_compat`, `fmor_id`, `fmor_comp`); `id_functor`, `compose_functor`, `compose_functor_assoc`; примеры `ListFunctor`, `OptionFunctor`, `const_functor`; `fmor",
-  "theorem": "OptionFunctor",
-  "file": "src/stdlib/Functor.v",
-  "file_line": 265,
-  "file_num": 1245,
-  "kind": "Definition",
-  "statement": "Definition OptionFunctor : Functor TypeCat TypeCat.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "упоминание имени (Definition); проверено существование",
-  "lines": [
-   183
-  ],
-  "auto": true,
-  "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
   "line": 184,
-  "claim": "[^2]: `src/stdlib/ D1_DerivedFunctor.v` (20 Qed; в `origin/main`): $R^nF$ как уровни процесса, каскад поправок $1/2^n$.",
+  "claim": "Дальше — Глава 14.3: *категория систем* $\\mathrm{Sys}(L)$, где тот же тезис получает свою",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -161460,6 +161318,173 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
   "line": 185,
+  "claim": "изначальную, доонтологическую форму — `P3_strictly_stronger_than_iso`: изоморфные системы не",
+  "theorem": "P3_strictly_stronger_than_iso",
+  "file": "src/ERR_Categorical.v",
+  "file_line": 75,
+  "file_num": 131,
+  "kind": "Theorem",
+  "statement": "Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   185
+  ],
+  "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 190,
+  "claim": "[^1]: `src/stdlib/Functor.v` (18 Qed, 0 аксиом; в `origin/main`): `Record Functor` (`fobj`, `fmor`, `fmor_compat`, `fmor_id`, `fmor_comp`); `id_functor`, `compose_functor`, `compose_functor_assoc`; примеры `ListFunctor`, `OptionFunctor`, `const_functor`; `fmor",
+  "theorem": "const_functor",
+  "file": "src/stdlib/Functor.v",
+  "file_line": 332,
+  "file_num": 1245,
+  "kind": "Definition",
+  "statement": "Definition const_functor (C D : Category) (d : cat_obj D) : Functor C D.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   190
+  ],
+  "auto": true,
+  "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 190,
+  "claim": "`fmor`",
+  "theorem": "fmor",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+  "lines": [
+   190
+  ]
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 190,
+  "claim": "`fmor_comp`",
+  "theorem": "fmor_comp",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+  "lines": [
+   190
+  ]
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 190,
+  "claim": "`fmor_id`",
+  "theorem": "fmor_id",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+  "lines": [
+   190
+  ]
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 190,
+  "claim": "`fobj`",
+  "theorem": "fobj",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Поле записи Functor (stdlib/Functor.v); отдельного объявления у поля нет — имя на странице верно.",
+  "lines": [
+   190
+  ]
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 190,
+  "claim": "[^1]: `src/stdlib/Functor.v` (18 Qed, 0 аксиом; в `origin/main`): `Record Functor` (`fobj`, `fmor`, `fmor_compat`, `fmor_id`, `fmor_comp`); `id_functor`, `compose_functor`, `compose_functor_assoc`; примеры `ListFunctor`, `OptionFunctor`, `const_functor`; `fmor",
+  "theorem": "ListFunctor",
+  "file": "src/stdlib/Functor.v",
+  "file_line": 229,
+  "file_num": 1245,
+  "kind": "Definition",
+  "statement": "Definition ListFunctor : Functor TypeCat TypeCat.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   190
+  ],
+  "auto": true,
+  "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 190,
+  "claim": "[^1]: `src/stdlib/Functor.v` (18 Qed, 0 аксиом; в `origin/main`): `Record Functor` (`fobj`, `fmor`, `fmor_compat`, `fmor_id`, `fmor_comp`); `id_functor`, `compose_functor`, `compose_functor_assoc`; примеры `ListFunctor`, `OptionFunctor`, `const_functor`; `fmor",
+  "theorem": "OptionFunctor",
+  "file": "src/stdlib/Functor.v",
+  "file_line": 265,
+  "file_num": 1245,
+  "kind": "Definition",
+  "statement": "Definition OptionFunctor : Functor TypeCat TypeCat.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   190
+  ],
+  "auto": true,
+  "file_sha": "39d807c877bae2687fe0f97f883902af59b1315a"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 192,
   "claim": "[^3]: `src/category/ FunctorCategory.v` (4 Qed, 0 аксиом): `nt_eq` (покомпонентное равенство), `FunctorCat` $\\mathcal{C} \\mathcal{D}$ как `Category`; мост `FunctorCat_iso_componentwise` (изоморфизм в $[\\mathcal{C},\\mathcal{D}]$ = поточечный изоморфизм). *Огово",
   "theorem": "FunctorCat",
   "file": "src/category/FunctorCategory.v",
@@ -161473,8 +161498,8 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   185,
-   186
+   192,
+   193
   ],
   "auto": true,
   "file_sha": "c560ebe1c3f82c9d84088312336cab1e46455ebd"
@@ -161482,7 +161507,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 185,
+  "line": 192,
   "claim": "мост `FunctorCat_iso_componentwise` (изоморфизм в $[\\mathcal{C},\\mathcal{D}]$ = поточечный изоморфизм).",
   "theorem": "FunctorCat_iso_componentwise",
   "file": "src/category/FunctorCategory.v",
@@ -161496,14 +161521,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/FunctorCategory.v:108): Lemma FunctorCat_iso_componentwise : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), is_iso (FunctorCat C D) F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   185
+   192
   ],
   "file_sha": "c560ebe1c3f82c9d84088312336cab1e46455ebd"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 185,
+  "line": 192,
   "claim": "[^3]: `src/category/ FunctorCategory.v` (4 Qed, 0 аксиом): `nt_eq` (покомпонентное равенство), `FunctorCat` $\\mathcal{C} \\mathcal{D}$ как `Category`; мост `FunctorCat_iso_componentwise` (изоморфизм в $[\\mathcal{C},\\mathcal{D}]$ = поточечный изоморфизм). *Огово",
   "theorem": "nt_eq",
   "file": "src/category/FunctorCategory.v",
@@ -161517,7 +161542,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   185
+   192
   ],
   "auto": true,
   "file_sha": "c560ebe1c3f82c9d84088312336cab1e46455ebd"
@@ -161525,7 +161550,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 185,
+  "line": 192,
   "claim": "*Оговорка о воспроизводимости (как в 14.1):* слой `src/category/` (13 файлов, 49 Qed, 0 аксиом, `Print Assumptions`${}={}$«Closed under the global context», commit `90ebd74`) собран и проверен *локально*; синхронизация с основной веткой — пункт чек-листа.",
   "theorem": null,
   "file": null,
@@ -161542,7 +161567,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 186,
+  "line": 193,
   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
   "theorem": "is_iso",
   "file": "src/stdlib/Category.v",
@@ -161556,7 +161581,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   186
+   193
   ],
   "auto": true,
   "file_sha": "a67ab0155de6b29f8b5d5fc8fc74dc741cfc9846"
@@ -161564,7 +161589,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 186,
+  "line": 193,
   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
   "theorem": "nat_iso_components",
   "file": "src/category/NaturalIsomorphism.v",
@@ -161578,14 +161603,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:67): Lemma nat_iso_components : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), NaturalIso C D F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   186
+   193
   ],
   "file_sha": "9e09ae8e687460cf489e4f50a5dd2f6cfdebdaf3"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 186,
+  "line": 193,
   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
   "theorem": "nat_iso_id",
   "file": "src/category/NaturalIsomorphism.v",
@@ -161599,14 +161624,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:40): Lemma nat_iso_id : forall (C D : Category) (F : Functor C D), NaturalIso C D F F (id_nat_trans C D F). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   186
+   193
   ],
   "file_sha": "9e09ae8e687460cf489e4f50a5dd2f6cfdebdaf3"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 186,
+  "line": 193,
   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
   "theorem": "nat_iso_sym",
   "file": "src/category/NaturalIsomorphism.v",
@@ -161620,14 +161645,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:47): Lemma nat_iso_sym : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), NaturalIso C D F G eta -> exists delta, NaturalIso C D G F delta. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   186
+   193
   ],
   "file_sha": "9e09ae8e687460cf489e4f50a5dd2f6cfdebdaf3"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 186,
+  "line": 193,
   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
   "theorem": "nat_iso_trans",
   "file": "src/category/NaturalIsomorphism.v",
@@ -161641,14 +161666,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/NaturalIsomorphism.v:55): Lemma nat_iso_trans : forall (C D : Category) (F G H : Functor C D) (eta : NatTrans C D F G) (theta : NatTrans C D G H), NaturalIso C D F G eta -> NaturalIso C D G H theta -> NaturalIso C D F H (vert_comp_nat_trans C D F G H eta theta). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   186
+   193
   ],
   "file_sha": "9e09ae8e687460cf489e4f50a5dd2f6cfdebdaf3"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 186,
+  "line": 193,
   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
   "theorem": "NaturalIso",
   "file": "src/category/NaturalIsomorphism.v",
@@ -161662,7 +161687,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   186
+   193
   ],
   "auto": true,
   "file_sha": "9e09ae8e687460cf489e4f50a5dd2f6cfdebdaf3"
@@ -161670,7 +161695,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 186,
+  "line": 193,
   "claim": "(7 Qed, 0 аксиом, тот же локальный слой)",
   "theorem": null,
   "file": null,
@@ -161687,7 +161712,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 186,
+  "line": 193,
   "claim": "[^4]: `src/category/NaturalIsomorphism.v` (7 Qed, 0 аксиом, тот же локальный слой): `NaturalIso` как `is_iso` в `FunctorCat`; `nat_iso_id`/`nat_iso_sym`/ `nat_iso_trans`; `nat_iso_components` (поточечный изоморфизм); компоненты моно/эпи.",
   "theorem": null,
   "file": "src/category/NaturalIsomorphism.v",
@@ -161701,7 +161726,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   186
+   193
   ],
   "auto": true,
   "file_sha": "9e09ae8e687460cf489e4f50a5dd2f6cfdebdaf3"
@@ -161709,7 +161734,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 187,
+  "line": 194,
   "claim": "[^5]: `src/category/YonedaLemma.v` (3 Qed, 0 аксиом, локальный слой): `hom_setoid`, `representable` ($\\Hom(x,-):\\mathcal{C}\\to\\SetoidCat$); `yoneda_to`, `yoneda_from`; `yoneda_to_from`, `yoneda_from_to`, `yoneda_unique`.",
   "theorem": "hom_setoid",
   "file": "src/category/YonedaLemma.v",
@@ -161723,7 +161748,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   187
+   194
   ],
   "auto": true,
   "file_sha": "6a0d84eca0aa25a611c43e65e3bfb41121dd8e1a"
@@ -161731,7 +161756,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 187,
+  "line": 194,
   "claim": "(3 Qed, 0 аксиом, локальный слой)",
   "theorem": null,
   "file": null,
@@ -161748,7 +161773,24 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 187,
+  "line": 194,
+  "claim": "(3 Qed, 0 аксиом, локальный слой)",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "0 аксиом",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-05",
+  "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы."
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 194,
   "claim": "[^5]: `src/category/YonedaLemma.v` (3 Qed, 0 аксиом, локальный слой): `hom_setoid`, `representable` ($\\Hom(x,-):\\mathcal{C}\\to\\SetoidCat$); `yoneda_to`, `yoneda_from`; `yoneda_to_from`, `yoneda_from_to`, `yoneda_unique`.",
   "theorem": null,
   "file": "src/category/YonedaLemma.v",
@@ -161762,7 +161804,9 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   187
+   194,
+   196,
+   196
   ],
   "auto": true,
   "file_sha": "6a0d84eca0aa25a611c43e65e3bfb41121dd8e1a"
@@ -161770,7 +161814,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 187,
+  "line": 194,
   "claim": "[^5]: `src/category/YonedaLemma.v` (3 Qed, 0 аксиом, локальный слой): `hom_setoid`, `representable` ($\\Hom(x,-):\\mathcal{C}\\to\\SetoidCat$); `yoneda_to`, `yoneda_from`; `yoneda_to_from`, `yoneda_from_to`, `yoneda_unique`.",
   "theorem": "representable",
   "file": "src/category/YonedaLemma.v",
@@ -161784,7 +161828,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   187
+   194
   ],
   "auto": true,
   "file_sha": "6a0d84eca0aa25a611c43e65e3bfb41121dd8e1a"
@@ -161792,24 +161836,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 188,
-  "claim": "(3 Qed, 0 аксиом, локальный слой)",
-  "theorem": null,
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "0 аксиом",
-  "verdict": "mismatch-statement",
-  "checked": "2026-12-05",
-  "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы."
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 188,
+  "line": 195,
   "claim": "[^6]: `src/category/YonedaEmbedding.v` (3 Qed, 0 аксиом, локальный слой): `yoneda_embed_mor` (предкомпозиция), `yoneda_faithful`, `yoneda_full`.",
   "theorem": null,
   "file": "src/category/YonedaEmbedding.v",
@@ -161823,7 +161850,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   188
+   195
   ],
   "auto": true,
   "file_sha": "1a30363601fe6b13582268f94f60518cbe8994f7"
@@ -161831,7 +161858,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
-  "line": 188,
+  "line": 195,
   "claim": "[^6]: `src/category/YonedaEmbedding.v` (3 Qed, 0 аксиом, локальный слой): `yoneda_embed_mor` (предкомпозиция), `yoneda_faithful`, `yoneda_full`.",
   "theorem": "yoneda_embed_mor",
   "file": "src/category/YonedaEmbedding.v",
@@ -161845,10 +161872,162 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   188
+   195
   ],
   "auto": true,
   "file_sha": "1a30363601fe6b13582268f94f60518cbe8994f7"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 196,
+  "claim": "[^7]: `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`). Сеанс категории функторов: `copresheaf_cat` — категория функторов в сетоиды построена; определение hom-сетоида (тело взято из `Yoned",
+  "theorem": "copresheaf_cat",
+  "file": "src/category/UniverseWall.v",
+  "file_line": 67,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition copresheaf_cat (C : Category) : Category := FunctorCat C SetoidCat.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   196
+  ],
+  "auto": true,
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 196,
+  "claim": "[^7]: `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`). Сеанс категории функторов: `copresheaf_cat` — категория функторов в сетоиды построена; определение hom-сетоида (тело взято из `Yoned",
+  "theorem": "hom_wide_setoid",
+  "file": "src/category/UniverseWall.v",
+  "file_line": 106,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition hom_wide_setoid (C : Category) (x a : cat_obj C) : WideSetoid := mkWideSetoid (cat_mor C x a) (cat_mor_eq C x a) (cat_mor_eq_refl C x a) (cat_mor_eq_sym C x a) (cat_mor_eq_trans C x a).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   196
+  ],
+  "auto": true,
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 196,
+  "claim": "[^7]: `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`). Сеанс категории функторов: `copresheaf_cat` — категория функторов в сетоиды построена; определение hom-сетоида (тело взято из `Yoned",
+  "theorem": "lyoneda",
+  "file": "src/category/UniverseWall.v",
+  "file_line": 198,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition lyoneda@{u v t w x} (C : LCat@{u v}) : LFun (LOp C) (LFunCat@{u v t v w x} C LSetCat@{v t}) := mkLFun (LOp C) (LFunCat@{u v t v w x} C LSetCat@{v t}) (fun x => lrep C x) (fun x y (h : lc_mor C y x) => mkLNat C LSetCat@{v t} (lrep C x) (lrep C y) (fun a => mkLSetMor (lhom C x a) (lhom C y a) (fun g => lc_comp C y x a g h))).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   196
+  ],
+  "auto": true,
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 196,
+  "claim": "[^7]: `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`). Сеанс категории функторов: `copresheaf_cat` — категория функторов в сетоиды построена; определение hom-сетоида (тело взято из `Yoned",
+  "theorem": null,
+  "file": "src/category/UniverseWall.v",
+  "file_line": null,
+  "file_num": null,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   196
+  ],
+  "auto": true,
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 196,
+  "claim": "[^7]: `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`). Сеанс категории функторов: `copresheaf_cat` — категория функторов в сетоиды построена; определение hom-сетоида (тело взято из `Yoned",
+  "theorem": null,
+  "file": "src/category/FunctorCategory.v",
+  "file_line": null,
+  "file_num": 71,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   196
+  ],
+  "auto": true,
+  "file_sha": "c560ebe1c3f82c9d84088312336cab1e46455ebd"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 196,
+  "claim": "u0",
+  "theorem": "u0",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Имя вселенной из сообщения компилятора (Setoid.u0). Именем формализации не является.",
+  "lines": [
+   196,
+   196
+  ]
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/02 Функторы, естественные преобразования, лемма Йонеды.md",
+  "line": 196,
+  "claim": "u1",
+  "theorem": "u1",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Имя вселенной из сообщения компилятора (Category.u1). Именем формализации не является.",
+  "lines": [
+   196,
+   196
+  ]
  },
  {
   "batch": "audit-part-14",
@@ -169658,11 +169837,11 @@
   "lines": [
    13,
    59,
-   126,
-   134,
-   154,
-   186,
-   199
+   132,
+   140,
+   161,
+   193,
+   206
   ],
   "auto": true
  },
@@ -169684,10 +169863,11 @@
   "note": "упоминание имени (Record); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
   "lines": [
    22,
-   86,
-   144,
-   192,
-   200
+   85,
+   94,
+   150,
+   199,
+   207
   ],
   "auto": true,
   "file_sha": "a67ab0155de6b29f8b5d5fc8fc74dc741cfc9846"
@@ -169710,7 +169890,7 @@
   "note": "упоминание имени (Record); проверено существование",
   "lines": [
    23,
-   198
+   205
   ],
   "auto": true,
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
@@ -169735,7 +169915,7 @@
    24,
    30,
    30,
-   162
+   169
   ],
   "auto": true,
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
@@ -169804,7 +169984,7 @@
   "note": "упоминание имени (Record); проверено существование",
   "lines": [
    27,
-   198
+   205
   ],
   "auto": true,
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
@@ -169828,7 +170008,7 @@
   "lines": [
    22,
    40,
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
@@ -169850,7 +170030,7 @@
   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:319): Theorem seeds_ordered_by_arrows : inhabited (ERRArrow err_reflexive err_primary) /\\ inhabited (ERRArrow err_primary err_ternary) /\\ ~ inhabited (ERRArrow err_primary err_reflexive) /\\ ~ inhabited (ERRArrow err_ternary err_primary). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    31,
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
@@ -169872,7 +170052,7 @@
   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:203): Theorem unbounded_morphisms_do_not_compose : exists (A B C : ERRObject) (f : ERRMorphism A B) (g : ERRMorphism B C), ~ exists h : ERRMorphism A C, forall i, i < eo_size A -> em_map A C h i = em_map B C g (em_map A B f i). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    38,
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
@@ -169915,7 +170095,7 @@
   "note": "упоминание имени (Record); проверено существование",
   "lines": [
    39,
-   198
+   205
   ],
   "auto": true,
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
@@ -169938,7 +170118,7 @@
   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:255): Theorem automorphism_is_iso : forall (A : ERRObject) (a : ERRAutomorphism A), is_iso ERRCat A A (arrow_of_bmor (ea_forward A a)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    41,
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
@@ -169960,7 +170140,7 @@
   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:269): Theorem iso_gives_automorphism : forall (A : ERRObject) (f : ERRArrow A A), is_iso ERRCat A A f -> exists a : ERRAutomorphism A, forall i, ebm_map A (ea_forward A a) i = ar_map f i. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    41,
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
@@ -169982,7 +170162,7 @@
   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:82): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    42,
-   199
+   206
   ],
   "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
  },
@@ -170004,7 +170184,7 @@
   "note": "Место 7.2. 05.12.2026, первая вычитка. Место П7 таблицы. Число образующих N^2 - 1 в формализации задано определением: aut_generator_count n := n * n - 1 (foundation/ERRAutomorphism.v:132), u1_aut_generators := 1 (там же, строка 139); generators_match_sm — арифметика 8 + 3 + 1 = 12 над этими определениями. Доказаны законы группы автоморфизмов одного объекта (тождество, ассоциативность, левый обратный). Связи между группой автоморфизмов конечного объекта и числом N^2 - 1 в формализации нет: слова «счёт образующих доказан» говорят больше файла. [05.12.2026, шаг 3 (решение автора 82-а): в новом файле src/category/ERRCategoryRecord.v доказано, что автоморфизмы прежнего файла — в точности изоморфизмы A -> A категории ERRCat (двусторонний обратный на носителе). Там же доказано: объект, у которого роли элементов попарно различны, жёсток (distinct_roles_rigid); таковы три семени (seed_automorphisms_trivial) и всякий объект, построенный из вложенного различения (automorphisms_of_objects_from_distinction_trivial), — их группы автоморфизмов тривиальны, и число N^2 - 1 из них не считывается (generator_count_not_read_from_seed_automorphisms). Симметрия возникает у элементов одной роли (shared_role_gives_symmetry). Вывод числа образующих из группы — горизонт. Слово автора 86-а (05.12.2026): страницы приведены к доказанному — 8 правок внесены (правки-часть-XIV/шаг-03-категория-ERR.txt). Место закрыто.]",
   "lines": [
    54,
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
@@ -170026,7 +170206,7 @@
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
    50,
-   199
+   206
   ],
   "auto": true,
   "file_sha": "bb779ac88c62b0d4b4eb478144a005f43a1ba555"
@@ -170070,8 +170250,8 @@
   "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:99): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    52,
-   199,
-   199
+   206,
+   206
   ],
   "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
  },
@@ -170093,7 +170273,7 @@
   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:425): Theorem automorphisms_of_objects_from_distinction_trivial : forall (nd : NestedDistinction) (depth : nat) (a : ERRAutomorphism (nd_to_err nd depth)) (i : nat), i < eo_size (nd_to_err nd depth) -> ebm_map (nd_to_err nd depth) (ea_forward (nd_to_err nd depth) a) i = i. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    55,
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
@@ -170115,7 +170295,7 @@
   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:501): Theorem shared_role_gives_symmetry : forall (A : ERRObject) (a b : nat), a < eo_size A -> b < eo_size A -> a <> b -> eo_role A a = eo_role A b -> (forall i j, eo_rule A i j = true) -> exists f : ERRArrow A A, ar_map f a = b /\\ ar_map f b = a /\\ arrow_eq (arrow_comp f f) (arrow_id A) /\\ ~ arrow_eq f (arrow_id A). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    57,
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
@@ -170154,8 +170334,8 @@
   "note": "упоминание файла; проверено существование",
   "lines": [
    59,
-   122,
-   198
+   128,
+   205
   ],
   "auto": true,
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
@@ -170178,7 +170358,7 @@
   "note": "упоминание файла; проверено существование",
   "lines": [
    59,
-   198
+   205
   ],
   "auto": true,
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
@@ -170187,23 +170367,73 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
   "line": 78,
-  "claim": "Там, где хочется собрать «всё» в *один* объект. Вложение Йонеды\n(14.2) полно и верно *по содержанию* — это доказано. Но упаковать его как *единый* функтор\n\n$$\nC^{\\mathrm{op}}\\ \\longrightarrow\\ [ C,\\ \\SetoidCat ]\n$$\n\nне удаётся: категория предпучков $[C,\\SetoidCat]$ строго выше по вселенной, чем $C$\n($\\texttt{Setoid.u0} < \\texttt{Category.u1}$ при мономорфной записи `Category`), и упаковка\nтребует обратного неравенства — Rocq его не пропускает.",
-  "theorem": null,
-  "file": null,
-  "file_line": null,
+  "claim": "Там, где хочется собрать «всё» в *один* объект. Вложение Йонеды\n(14.2) полно и верно *по содержанию* — это доказано. Но упаковать его как *единый* функтор\n\n$$\nC^{\\mathrm{op}}\\ \\longrightarrow\\ [ C,\\ \\SetoidCat ]\n$$\n\nне удаётся: у записи `Category` одна пара уровней на все категории. Категория функторов\nуравнивает уровень объектов и уровень стрелок, категория сетоидов ставит носители сетоидов строго\nниже уровня объектов (отсюда $\\texttt{Setoid.u0} < \\texttt{Category.u1}$), а hom-сетоид требует\nобратного неравенства — Rocq его не пропускает, и отказ закреплён командой `Fail`\n(`UniverseWall.v`).",
+  "theorem": "copresheaf_cat",
+  "file": "src/category/UniverseWall.v",
+  "file_line": 67,
   "file_num": null,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
+  "kind": "Definition",
+  "statement": "Definition copresheaf_cat (C : Category) : Category := FunctorCat C SetoidCat.",
+  "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
+  "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Правки страниц подготовлены (правки-часть-XIV/шаг-04-стена-вселенных.txt, 10 правок), ждут слова автора — вопрос 87.]"
+  "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт».]",
+  "lines": [
+   207
+  ],
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 104,
+  "line": 88,
+  "claim": "`Fail`",
+  "theorem": "Fail",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "Команда Rocq: закрепляет отказ компилятора (см. src/category/UniverseWall.v). Именем формализации не является.",
+  "lines": [
+   88,
+   151,
+   207
+  ]
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
+  "line": 89,
+  "claim": "(`UniverseWall.v`).",
+  "theorem": null,
+  "file": "src/category/UniverseWall.v",
+  "file_line": null,
+  "file_num": null,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   89,
+   151,
+   207
+  ],
+  "auto": true,
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
+  "line": 110,
   "claim": "*безопасность*: subject reduction, прогресс, типобезопасность (`SubjectReduction.v`,",
   "theorem": null,
   "file": "src/SubjectReduction.v",
@@ -170217,7 +170447,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   104
+   110
   ],
   "auto": true,
   "file_sha": "aa83ef02c3b24d92fe22f2259292abea26bcc374"
@@ -170225,7 +170455,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 105,
+  "line": 111,
   "claim": "`Progress.v`, `TypeSafety.v`, `TypeChecker.v`, `Evaluator.v`). Карри–Ховард —",
   "theorem": null,
   "file": "src/Progress.v",
@@ -170239,7 +170469,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   105
+   111
   ],
   "auto": true,
   "file_sha": "bdd2890c95792753dad8da6eceab591b25afb11f"
@@ -170247,7 +170477,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 105,
+  "line": 111,
   "claim": "`Progress.v`, `TypeSafety.v`, `TypeChecker.v`, `Evaluator.v`). Карри–Ховард —",
   "theorem": null,
   "file": "src/TypeSafety.v",
@@ -170261,7 +170491,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   105
+   111
   ],
   "auto": true,
   "file_sha": "6ce3de616083e572948fbf9196a3a1a8e21eece6"
@@ -170269,7 +170499,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 105,
+  "line": 111,
   "claim": "`Progress.v`, `TypeSafety.v`, `TypeChecker.v`, `Evaluator.v`). Карри–Ховард —",
   "theorem": null,
   "file": "src/TypeChecker.v",
@@ -170283,7 +170513,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   105
+   111
   ],
   "auto": true,
   "file_sha": "f0c18da84af894ffbe7687c445f18849f86e72d7"
@@ -170291,7 +170521,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 105,
+  "line": 111,
   "claim": "`Progress.v`, `TypeSafety.v`, `TypeChecker.v`, `Evaluator.v`). Карри–Ховард —",
   "theorem": null,
   "file": "src/Evaluator.v",
@@ -170305,7 +170535,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   105
+   111
   ],
   "auto": true,
   "file_sha": "9ae63db5cdc914eceffd02f167bf011ad096d373"
@@ -170313,7 +170543,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 111,
+  "line": 117,
   "claim": "`Mathlib`",
   "theorem": "Mathlib",
   "file": null,
@@ -170327,13 +170557,13 @@
   "checked": "2026-12-05",
   "note": "Имя внешней библиотеки (Lean). Именем формализации не является.",
   "lines": [
-   111
+   117
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 122,
+  "line": 128,
   "claim": "*Оговорка:*\nслой `src/category/` — **локальный** (коммит `90ebd74`), 0 аксиом *по локальному\nbuild*; финальная сверка `Print Assumptions` в `origin/main` — после `push`.",
   "theorem": null,
   "file": null,
@@ -170350,7 +170580,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 122,
+  "line": 128,
   "claim": "и `ERRCategory.v`. Плюс P3-разделение (`P3_strictly_stronger_than_iso`). *Оговорка:*",
   "theorem": "P3_strictly_stronger_than_iso",
   "file": "src/ERR_Categorical.v",
@@ -170364,15 +170594,15 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   122,
-   180
+   128,
+   187
   ],
   "file_sha": "c35f72b237cdecef77deed6659195314b4f2db93"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 124,
+  "line": 130,
   "claim": "build*; финальная сверка `Print Assumptions` в `origin/main` — после `push`.",
   "theorem": "push",
   "file": null,
@@ -170386,15 +170616,15 @@
   "checked": "2026-12-05",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   124,
-   186
+   130,
+   193
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 126,
+  "line": 132,
   "claim": "**Ярус `classic` (L3).**  Процессно-категорные пределы и сопряжения (через\n`ProcessArithmetic`, `ProcessCore`); процессная категория; синтез E/R/R${}\\to{}$калибровка\n(через `Distinction`). Это аналитический и фундаментный этажи — они честно наследуют закон\nисключённого третьего.",
   "theorem": null,
   "file": null,
@@ -170411,7 +170641,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 127,
+  "line": 133,
   "claim": "`ProcessArithmetic`, `ProcessCore`); процессная категория; синтез E/R/R${}\\to{}$калибровка",
   "theorem": "ProcessArithmetic",
   "file": "src/process/ProcessArithmetic.v",
@@ -170425,14 +170655,14 @@
   "checked": "2026-12-05",
   "note": "имя модуля; файл существует",
   "lines": [
-   127
+   133
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 127,
+  "line": 133,
   "claim": "`ProcessArithmetic`, `ProcessCore`); процессная категория; синтез E/R/R${}\\to{}$калибровка",
   "theorem": "ProcessCore",
   "file": "src/process/ProcessCore.v",
@@ -170446,14 +170676,14 @@
   "checked": "2026-12-05",
   "note": "имя модуля; файл существует",
   "lines": [
-   127
+   133
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 128,
+  "line": 134,
   "claim": "(через `Distinction`). Это аналитический и фундаментный этажи — они честно наследуют закон",
   "theorem": "Distinction",
   "file": "src/foundation/Distinction.v",
@@ -170467,9 +170697,9 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Record); проверено существование; объявлений с таким именем 5 (по Locate в окружении файлов главы)",
   "lines": [
-   128,
-   198,
-   199
+   134,
+   205,
+   206
   ],
   "auto": true,
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
@@ -170477,7 +170707,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 131,
+  "line": 137,
   "claim": "**Доменных аксиом — ноль.**  Как и дзета-ветвь Части XIII (где `functional_equation_structure`",
   "theorem": "functional_equation_structure",
   "file": "src/zeta/FunctionalEquation.v",
@@ -170491,14 +170721,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   131
+   137
   ],
   "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 133,
+  "line": 139,
   "claim": "Это *не*\nозначает «весь слой 0-аксиомен»: процессные и фундаментные файлы наследуют `classic` (логическая\nцена L3), но *новой предметной* аксиомы — ни одной.",
   "theorem": null,
   "file": null,
@@ -170515,7 +170745,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 137,
+  "line": 143,
   "claim": "**Континуальная цена / роль-предел.**  Непрерывные сопряжения и пределы; отождествление\n$\\Aut(\\mathrm{ERR}_N)\\cong SU(N)$ как *предел*. Дискретное доказано в таком объёме: E/R/R —\nкатегория, автоморфизмы каждого объекта — группа; число образующих $N^2-1$ задано определением.\nВывод этого числа из группы — горизонт; группа Ли — процессный предел (P4).",
   "theorem": null,
   "file": null,
@@ -170532,8 +170762,8 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 142,
-  "claim": "**Стены размера (вселенные).**  Вложение-как-функтор $C^{\\mathrm{op}}\\to[C,\\SetoidCat]$;\n$\\Cat$ всех категорий; категория предпучков как объект — все упираются в\n$\\texttt{Setoid.u0}<\\texttt{Category.u1}$ (мономорфная `Category`).",
+  "line": 148,
+  "claim": "**Стены размера (вселенные).**  Вложение-как-функтор $C^{\\mathrm{op}}\\to[C,\\SetoidCat]$ и\nкатегория предпучков рядом с hom-сетоидами упираются в $\\texttt{Setoid.u0}<\\texttt{Category.u1}$\n(одна пара уровней на все категории); $\\Cat$ всех категорий — в то, что запись `Category` стоит\nвыше уровня своих объектов. Отказы компилятора закреплены командой `Fail` (`UniverseWall.v`).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -170542,14 +170772,14 @@
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
-  "verdict": "not-checked",
+  "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Правки страниц подготовлены (правки-часть-XIV/шаг-04-стена-вселенных.txt, 10 правок), ждут слова автора — вопрос 87.]"
+  "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт».]"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 162,
+  "line": 169,
   "claim": "процессная и E/R/R-категории; конечные роль-структуры (`err_primary`/`ternary`/`reflexive`).",
   "theorem": "reflexive",
   "file": null,
@@ -170563,14 +170793,14 @@
   "checked": "2026-12-05",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   162
+   169
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 162,
+  "line": 169,
   "claim": "`ternary`",
   "theorem": "ternary",
   "file": null,
@@ -170584,13 +170814,13 @@
   "checked": "2026-12-05",
   "note": "Сокращённая запись имени err_ternary (foundation/ERRCategory.v); полное имя в формализации есть.",
   "lines": [
-   162
+   169
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 185,
+  "line": 192,
   "claim": "**Честность как метод.**  Часть оставляет аккуратную карту: 0-аксиомный категорный слой (локально,\nдо `push`) против `classic`-яруса аналитики и фундамента; **ноль доменных аксиом**;",
   "theorem": null,
   "file": null,
@@ -170607,7 +170837,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "`_right`",
   "theorem": "_right",
   "file": null,
@@ -170621,13 +170851,13 @@
   "checked": "2026-12-05",
   "note": "Сокращённая запись имени err_bid_right (foundation/ERRCategory.v); полное имя в формализации есть.",
   "lines": [
-   198
+   205
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "[^1]: `src/foundation/ERRCategory.v` (0 Admitted; **0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`; в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_",
   "theorem": "arrow_comp",
   "file": "src/category/ERRCategoryRecord.v",
@@ -170641,7 +170871,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   198
+   205
   ],
   "auto": true,
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
@@ -170649,7 +170879,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "[^1]: `src/foundation/ERRCategory.v` (0 Admitted; **0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`; в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_",
   "theorem": "arrow_eq",
   "file": "src/category/ERRCategoryRecord.v",
@@ -170663,7 +170893,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   198
+   205
   ],
   "auto": true,
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
@@ -170671,7 +170901,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "[^1]: `src/foundation/ERRCategory.v` (0 Admitted; **0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`; в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_",
   "theorem": "Classical",
   "file": null,
@@ -170685,14 +170915,14 @@
   "checked": "2026-12-05",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   198
+   205
   ],
   "auto": true
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`.",
   "theorem": "distinct_roles_rigid",
   "file": "src/category/ERRCategoryRecord.v",
@@ -170706,14 +170936,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:352): Theorem distinct_roles_rigid : forall A : ERRObject, roles_distinct A -> forall f : ERRArrow A A, arrow_eq f (arrow_id A). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "все утверждения замкнуты по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`.",
   "theorem": "endo_compose_agrees",
   "file": "src/category/ERRCategoryRecord.v",
@@ -170727,14 +170957,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:249): Theorem endo_compose_agrees : forall (A : ERRObject) (g f : ERRBMorphism A), arrow_eq (arrow_of_bmor (err_bcompose A g f)) (arrow_comp (arrow_of_bmor g) (arrow_of_bmor f)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   198
+   205
   ],
   "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "[^1]: `src/foundation/ERRCategory.v` (0 Admitted; **0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`; в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_",
   "theorem": "err_bcompose",
   "file": "src/foundation/ERRCategory.v",
@@ -170748,7 +170978,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   198
+   205
   ],
   "auto": true,
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
@@ -170756,7 +170986,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
   "theorem": "err_bcompose_assoc",
   "file": "src/foundation/ERRCategory.v",
@@ -170770,14 +171000,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:165): Lemma err_bcompose_assoc : forall A (f g h : ERRBMorphism A) i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   198
+   205
   ],
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "[^1]: `src/foundation/ERRCategory.v` (0 Admitted; **0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`; в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_",
   "theorem": "err_bid",
   "file": "src/foundation/ERRCategory.v",
@@ -170791,7 +171021,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   198
+   205
   ],
   "auto": true,
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
@@ -170799,7 +171029,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
   "theorem": "err_bid_left",
   "file": "src/foundation/ERRCategory.v",
@@ -170813,14 +171043,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:170): Lemma err_bid_left : forall A (f : ERRBMorphism A) i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   198
+   205
   ],
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "в `origin/main`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
   "theorem": "err_category_synthesis",
   "file": "src/foundation/ERRCategory.v",
@@ -170834,14 +171064,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:204): Theorem err_category_synthesis : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i) /\\ (forall A f i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i) /\\ (forall A f i, ebm_map A (err_bcompose A f (err_bid A)) i = ebm_map A f i). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   198
+   205
   ],
   "file_sha": "a4ef4dcc4980713941ed5d5b77895db4dd3251a3"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 198,
+  "line": 205,
   "claim": "`Stdlib`",
   "theorem": "Stdlib",
   "file": null,
@@ -170855,13 +171085,13 @@
   "checked": "2026-12-05",
   "note": "Имя стандартной библиотеки Rocq. Именем формализации не является.",
   "lines": [
-   198
+   205
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 199,
+  "line": 206,
   "claim": "в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": "distinction_is_category",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
@@ -170875,14 +171105,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:70): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   199
+   206
   ],
   "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 199,
+  "line": 206,
   "claim": "в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
   "theorem": "err_gauge_synthesis",
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
@@ -170896,14 +171126,14 @@
   "checked": "2026-12-05",
   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:115): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context).",
   "lines": [
-   199
+   206
   ],
   "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 199,
+  "line": 206,
   "claim": "[^2]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; 0 Admitted; наследует `classic` через `NestedDistinction`${}\\to{}$`Distinction`; в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesi",
   "theorem": "NestedDistinction",
   "file": "src/foundation/NestedDistinction.v",
@@ -170917,7 +171147,7 @@
   "checked": "2026-12-05",
   "note": "упоминание имени (Record); проверено существование",
   "lines": [
-   199
+   206
   ],
   "auto": true,
   "file_sha": "cad467ed92d33b51500f8585a5a45973c3e52e55"
@@ -170925,7 +171155,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 199,
+  "line": 206,
   "claim": "наследует `classic` через `NestedDistinction`${}\\to{}$`Distinction`; в `origin/main`)",
   "theorem": null,
   "file": null,
@@ -170942,7 +171172,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 199,
+  "line": 206,
   "claim": "[^2]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; 0 Admitted; наследует `classic` через `NestedDistinction`${}\\to{}$`Distinction`; в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesi",
   "theorem": null,
   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
@@ -170956,7 +171186,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   199
+   206
   ],
   "auto": true,
   "file_sha": "cf52cd7f0962dc7571cb4bfdfb17b3c3f1ac938d"
@@ -170964,7 +171194,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 199,
+  "line": 206,
   "claim": "[^2]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed по грэпу; 0 Admitted; наследует `classic` через `NestedDistinction`${}\\to{}$`Distinction`; в `origin/main`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesi",
   "theorem": null,
   "file": "src/foundation/ERRAutomorphism.v",
@@ -170978,7 +171208,7 @@
   "checked": "2026-12-05",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   199
+   206
   ],
   "auto": true,
   "file_sha": "bb779ac88c62b0d4b4eb478144a005f43a1ba555"
@@ -170986,24 +171216,50 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 200,
-  "claim": "Это документированная стена: файл-функтор `YonedaEmbeddingFunctor.v` был создан и *удалён* с ошибкой «Cannot enforce `Category.u1` $\\le$ `Setoid.u0` because `Setoid.u0` $<$ `Category.u1`». Мы *не* делали общий `Category` universe-полиморфным (слишком инвазивно для разделяемого файла).",
-  "theorem": null,
-  "file": null,
-  "file_line": null,
+  "line": 207,
+  "claim": "Стена закреплена файлом-свидетелем `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`): `copresheaf_cat` — категория функторов в сетоиды в этом сеансе построена; определение hom-сетоида отвергнуто, а то же тело с записью собственного уровня принято (`hom_wide_setoid`); вложение с двумя уровнями принято (`lyoneda_two_levels`), с одним — отвергнуто. Прежний файл-функтор `YonedaEmbeddingFunctor.v` был создан и *удалён* с той же ошибкой: «Cannot enforce `Category.u1` $\\le$ `Setoid.u0` because `Setoid.u0` $<$ `Category.u1`». Мы *не* делали общий `Category` universe-полиморфным (слишком инвазивно для разделяемого файла).",
+  "theorem": "hom_wide_setoid",
+  "file": "src/category/UniverseWall.v",
+  "file_line": 106,
   "file_num": null,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
+  "kind": "Definition",
+  "statement": "Definition hom_wide_setoid (C : Category) (x a : cat_obj C) : WideSetoid := mkWideSetoid (cat_mor C x a) (cat_mor_eq C x a) (cat_mor_eq_refl C x a) (cat_mor_eq_sym C x a) (cat_mor_eq_trans C x a).",
+  "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
+  "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Правки страниц подготовлены (правки-часть-XIV/шаг-04-стена-вселенных.txt, 10 правок), ждут слова автора — вопрос 87.]"
+  "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт».]",
+  "lines": [
+   207
+  ],
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 200,
+  "line": 207,
+  "claim": "[^3]: Стена закреплена файлом-свидетелем `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`): `copresheaf_cat` — категория функторов в сетоиды в этом сеансе построена; определение hom-сетоида",
+  "theorem": "lyoneda_two_levels",
+  "file": "src/category/UniverseWall.v",
+  "file_line": 220,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition lyoneda_two_levels@{u t} (C : LCat@{u u}) : LFun@{u u t t} (LOp C) (LFunCat@{u u t u t t} C LSetCat@{u t}) := lyoneda@{u u t t t} C.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-05",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   207
+  ],
+  "auto": true,
+  "file_sha": "4f07bf41620454497ec5e275d75691b86ead3d88"
+ },
+ {
+  "batch": "audit-part-14",
+  "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
+  "line": 207,
   "claim": "`YonedaEmbeddingFunctor.v`",
   "theorem": null,
   "file": "YonedaEmbeddingFunctor.v",
@@ -171020,7 +171276,7 @@
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 200,
+  "line": 207,
   "claim": "u0",
   "theorem": "u0",
   "file": null,
@@ -171034,14 +171290,14 @@
   "checked": "2026-12-05",
   "note": "Имя вселенной из сообщения компилятора (Setoid.u0). Именем формализации не является.",
   "lines": [
-   200,
-   200
+   207,
+   207
   ]
  },
  {
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 200,
+  "line": 207,
   "claim": "u1",
   "theorem": "u1",
   "file": null,
@@ -171055,8 +171311,8 @@
   "checked": "2026-12-05",
   "note": "Имя вселенной из сообщения компилятора (Category.u1). Именем формализации не является.",
   "lines": [
-   200,
-   200
+   207,
+   207
   ]
  }
 ]
