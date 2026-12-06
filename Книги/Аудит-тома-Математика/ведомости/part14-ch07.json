@@ -123,10 +123,10 @@
    "line": 79,
    "theorem": "copresheaf_cat",
    "file": "src/category/UniverseWall.v",
-   "claim": "Там, где хочется собрать «всё» в *один* объект. Вложение Йонеды\n(14.2) полно и верно *по содержанию* — это доказано. Но упаковать его как *единый* функтор\n\n$$\nC^{\\mathrm{op}}\\ \\longrightarrow\\ [ C,\\ \\SetoidCat ]\n$$\n\nне удаётся: у записи `Category` одна пара уровней на все категории. Категория функторов\nуравнивает уровень объектов и уровень стрелок, категория сетоидов ставит носители сетоидов строго\nниже уровня объектов (отсюда $\\texttt{Setoid.u0} < \\texttt{Category.u1}$), а hom-сетоид требует\nобратного неравенства — Rocq его не пропускает, и отказ закреплён командой `Fail`\n(`UniverseWall.v`).",
+   "claim": "Там, где хочется собрать «всё» в *один* объект. Вложение Йонеды\n(14.2) полно и верно *по содержанию* — это доказано. Но упаковать его как *единый* функтор\n\n$$\nC^{\\mathrm{op}}\\ \\longrightarrow\\ [ C,\\ \\SetoidCat ]\n$$\n\nсредствами записи `Category` не удаётся: у неё одна пара уровней на все категории. Категория функторов\nуравнивает уровень объектов и уровень стрелок, категория сетоидов ставит носители сетоидов строго\nниже уровня объектов (отсюда $\\texttt{Setoid.u0} < \\texttt{Category.u1}$), а hom-сетоид требует\nобратного неравенства — Rocq его не пропускает, и отказ закреплён командой `Fail`\n(`UniverseWall.v`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт».]"
+   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт». 06.12.2026, шаг по решению 88-б: полная запись построена — src/category/YonedaEmbeddingLevels.v (23 Qed, 2 отказа под Fail, все 49 объявлений замкнуты по компилятору): uyoneda — один функтор C^op -> [C, Set_v] со всеми законами (uy_natural, uy_compat, uy_id, uy_comp), полный и верный (uyoneda_fully_faithful); уровни, названные компилятором, — v < t <= w; тот же терм с одним уровнем отвергнут (Fail); перенос на каждую категорию корпуса (corpus_yoneda) и на категорию систем каждого уровня (systems_yoneda). Общая запись Category осталась прежней, стена у неё стоит (UniverseWall.v). Слово автора 92-а (06.12.2026): страницы приведены к построенному — 15 правок внесены (правки-часть-XIV/шаг-07-вложение-Йонеды.txt), слово «горизонт» о полной записи снято. Место закрыто.]"
   },
   {
    "line": 89,
@@ -138,7 +138,16 @@
    "external": true
   },
   {
-   "line": 118,
+   "line": 93,
+   "theorem": "uyoneda_fully_faithful",
+   "file": "src/category/YonedaEmbeddingLevels.v",
+   "claim": "полный и верный (`uyoneda`, `uyoneda_fully_faithful`; для категории систем каждого уровня —",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/YonedaEmbeddingLevels.v:483): Theorem uyoneda_fully_faithful@{u v t w x} : forall (C : UCat@{u v}) (x y : uc_obj C), (forall h h' : uc_mor C y x, uc_eq C y x h h' <-> un_eq C USetCat@{v t} (urep C x) (urep C y) (uy_mor C x y h) (uy_mor C x y h')) /\\ (forall al : UNat C USetCat@{v t} (urep C x) (urep C y), exists h : uc_mor C y x, un_eq C USetCat@{v t} (urep C x) (urep C y) (uy_mor C x y h) al). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
    "theorem": "Mathlib",
    "claim": "`Mathlib`",
    "page_price": "",
@@ -147,7 +156,7 @@
    "external": true
   },
   {
-   "line": 130,
+   "line": 132,
    "theorem": "P3_strictly_stronger_than_iso",
    "file": "src/ERR_Categorical.v",
    "claim": "и `ERRCategory.v`. Плюс P3-разделение (`P3_strictly_stronger_than_iso`). Плюс процессная",
@@ -156,15 +165,15 @@
    "note": "Формулировка сверена с файлом (ERR_Categorical.v:75): Theorem P3_strictly_stronger_than_iso : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\\ S1 <> S2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 132,
+   "line": 134,
    "theorem": null,
    "claim": "Ярус назначает компилятор: по `Print Assumptions` каждое\nобъявление названных файлов замкнуто.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место 7.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт слоя точен: 13 файлов, 49 Qed (на странице «≈49»). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+   "note": "Место 7.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт слоя точен: 13 файлов, 49 Qed (на странице «≈49»). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
   },
   {
-   "line": 135,
+   "line": 137,
    "theorem": null,
    "claim": "**Где стоит `classic` (L3).**  Закон исключённого третьего стоит этажом ниже, в двух местах:\nв двух леммах `ProcessArithmetic.v` о монотонных ограниченных процессах\n(`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`) и в шести объявлениях `Distinction.v`.\nФайлы Части импортируют эти этажи, а утверждения Части опираются на остальное их содержание:\nвсе они стоят в ярусе 0 аксиом.",
    "page_price": "0 аксиом; classic — этажом ниже, в названных леммах",
@@ -172,7 +181,7 @@
    "note": "Место 7.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) замкнуты все объявления process/ProcessLimitColimit.v (28), ProcessCategory.v (30), ProcessAdjunction.v (37), ProcessGGGalois.v (17), ProcessUniversalAdjunction.v (19) и foundation/ERRGaugeFunctorSynthesis.v (10). Среди 39 файлов, названных Частью, на classic стоит одно утверждение — L4_equiv_Difference (TheoryOfSystems_Core_ERR.v), страницами Части не названное. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 137,
+   "line": 139,
    "theorem": "monotone_bounded_Cauchy",
    "file": "src/process/ProcessArithmetic.v",
    "claim": "(`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`) и в шести объявлениях `Distinction.v`.",
@@ -181,7 +190,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessArithmetic.v:311): Lemma monotone_bounded_Cauchy : forall R ub, monotone_increasing R -> (forall n, R n <= ub) -> is_Cauchy R. По компилятору: Classical_Prop.classic."
   },
   {
-   "line": 137,
+   "line": 139,
    "theorem": "decreasing_bounded_Cauchy",
    "file": "src/process/ProcessArithmetic.v",
    "claim": "(`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`) и в шести объявлениях `Distinction.v`.",
@@ -190,7 +199,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessArithmetic.v:339): Lemma decreasing_bounded_Cauchy : forall R lb, monotone_decreasing R -> (forall n, lb <= R n) -> is_Cauchy R. По компилятору: Classical_Prop.classic."
   },
   {
-   "line": 141,
+   "line": 143,
    "theorem": "functional_equation_structure",
    "file": "src/zeta/FunctionalEquation.v",
    "claim": "**Доменных аксиом — ноль.**  Как и дзета-ветвь Части XIII (где `functional_equation_structure`",
@@ -199,7 +208,7 @@
    "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 144,
+   "line": 146,
    "theorem": null,
    "claim": "Логическую цену L3 утверждения Части тоже не платят: процессные и фундаментные файлы импортируют\n`Classical`, а названные Частью утверждения компилятор закрывает без него.",
    "page_price": "0 аксиом",
@@ -207,7 +216,7 @@
    "note": "Место 7.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) названные Частью процессные и фундаментные файлы замкнуты целиком (см. запись к строке 110). Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 147,
+   "line": 149,
    "theorem": null,
    "claim": "**Континуальная цена / роль-предел.**  Непрерывные сопряжения и пределы; отождествление\n$\\Aut(\\mathrm{ERR}_N)\\cong SU(N)$ как *предел*. Дискретное доказано в таком объёме: E/R/R —\nкатегория, автоморфизмы каждого объекта — группа; число образующих $N^2-1$ задано определением.\nВывод этого числа из группы — горизонт; группа Ли — процессный предел (P4).",
    "page_price": "",
@@ -215,130 +224,15 @@
    "note": "Место 7.7. 05.12.2026, первая вычитка. Место П7 таблицы. Число образующих N^2 - 1 в формализации задано определением: aut_generator_count n := n * n - 1 (foundation/ERRAutomorphism.v:132), u1_aut_generators := 1 (там же, строка 139); generators_match_sm — арифметика 8 + 3 + 1 = 12 над этими определениями. Доказаны законы группы автоморфизмов одного объекта (тождество, ассоциативность, левый обратный). Связи между группой автоморфизмов конечного объекта и числом N^2 - 1 в формализации нет: слова «счёт образующих доказан» говорят больше файла. [05.12.2026, шаг 3 (решение автора 82-а): в новом файле src/category/ERRCategoryRecord.v доказано, что автоморфизмы прежнего файла — в точности изоморфизмы A -> A категории ERRCat (двусторонний обратный на носителе). Там же доказано: объект, у которого роли элементов попарно различны, жёсток (distinct_roles_rigid); таковы три семени (seed_automorphisms_trivial) и всякий объект, построенный из вложенного различения (automorphisms_of_objects_from_distinction_trivial), — их группы автоморфизмов тривиальны, и число N^2 - 1 из них не считывается (generator_count_not_read_from_seed_automorphisms). Симметрия возникает у элементов одной роли (shared_role_gives_symmetry). Вывод числа образующих из группы — горизонт. Слово автора 86-а (05.12.2026): страницы приведены к доказанному — 8 правок внесены (правки-часть-XIV/шаг-03-категория-ERR.txt). Место закрыто.]"
   },
   {
-   "line": 152,
+   "line": 154,
    "theorem": null,
-   "claim": "**Стены размера (вселенные).**  Вложение-как-функтор $C^{\\mathrm{op}}\\to[C,\\SetoidCat]$ и\nкатегория предпучков рядом с hom-сетоидами упираются в $\\texttt{Setoid.u0}<\\texttt{Category.u1}$\n(одна пара уровней на все категории); $\\Cat$ всех категорий — в то, что запись `Category` стоит\nвыше уровня своих объектов. Отказы компилятора закреплены командой `Fail` (`UniverseWall.v`).",
+   "claim": "**Стены размера (вселенные).**  Вложение-как-функтор $C^{\\mathrm{op}}\\to[C,\\SetoidCat]$ в записи\n`Category` и категория предпучков рядом с hom-сетоидами упираются в\n$\\texttt{Setoid.u0}<\\texttt{Category.u1}$ (одна пара уровней на все категории); $\\Cat$ всех категорий —\nв то, что запись `Category` стоит выше уровня своих объектов. Отказы компилятора закреплены командой\n`Fail` (`UniverseWall.v`). Стена — цена одной пары уровней на все категории: с уровнями у каждой\nкатегории вложение собрано как функтор с законами (`YonedaEmbeddingLevels.v`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт».]"
+   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт». 06.12.2026, шаг по решению 88-б: полная запись построена — src/category/YonedaEmbeddingLevels.v (23 Qed, 2 отказа под Fail, все 49 объявлений замкнуты по компилятору): uyoneda — один функтор C^op -> [C, Set_v] со всеми законами (uy_natural, uy_compat, uy_id, uy_comp), полный и верный (uyoneda_fully_faithful); уровни, названные компилятором, — v < t <= w; тот же терм с одним уровнем отвергнут (Fail); перенос на каждую категорию корпуса (corpus_yoneda) и на категорию систем каждого уровня (systems_yoneda). Общая запись Category осталась прежней, стена у неё стоит (UniverseWall.v). Слово автора 92-а (06.12.2026): страницы приведены к построенному — 15 правок внесены (правки-часть-XIV/шаг-07-вложение-Йонеды.txt), слово «горизонт» о полной записи снято. Место закрыто.]"
   },
   {
-   "line": 173,
-   "theorem": "ternary",
-   "claim": "`ternary`",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Сокращённая запись имени err_ternary (foundation/ERRCategory.v); полное имя в формализации есть.",
-   "external": true
-  },
-  {
-   "line": 196,
-   "theorem": null,
-   "claim": "**Честность как метод.**  Часть оставляет аккуратную карту: все её утверждения — в ярусе 0 аксиом,\nзакон исключённого третьего стоит этажом ниже, в леммах, названных поимённо; **ноль доменных аксиом**;",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Место 7.8. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) названные Частью файлы аналитики и фундамента замкнуты (см. запись к строке 110). Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
-  },
-  {
-   "line": 209,
-   "theorem": "_right",
-   "claim": "`_right`",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Сокращённая запись имени err_bid_right (foundation/ERRCategory.v); полное имя в формализации есть.",
-   "external": true
-  },
-  {
-   "line": 209,
-   "theorem": "Stdlib",
-   "claim": "`Stdlib`",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Имя стандартной библиотеки Rocq. Именем формализации не является.",
-   "external": true
-  },
-  {
-   "line": 209,
-   "theorem": "err_bcompose_assoc",
-   "file": "src/foundation/ERRCategory.v",
-   "claim": "**0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:165): Lemma err_bcompose_assoc : forall A (f g h : ERRBMorphism A) i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i. По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 209,
-   "theorem": "err_bid_left",
-   "file": "src/foundation/ERRCategory.v",
-   "claim": "**0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:170): Lemma err_bid_left : forall A (f : ERRBMorphism A) i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i. По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 209,
-   "theorem": "err_category_synthesis",
-   "file": "src/foundation/ERRCategory.v",
-   "claim": "**0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:204): Theorem err_category_synthesis : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i) /\\ (forall A f i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i) /\\ (forall A f i, ebm_map A (err_bcompose A f (err_bid A)) i = ebm_map A f i). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 209,
-   "theorem": "endo_compose_agrees",
-   "file": "src/category/ERRCategoryRecord.v",
-   "claim": "все утверждения замкнуты по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:249): Theorem endo_compose_agrees : forall (A : ERRObject) (g f : ERRBMorphism A), arrow_eq (arrow_of_bmor (err_bcompose A g f)) (arrow_comp (arrow_of_bmor g) (arrow_of_bmor f)). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 209,
-   "theorem": "distinct_roles_rigid",
-   "file": "src/category/ERRCategoryRecord.v",
-   "claim": "по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:352): Theorem distinct_roles_rigid : forall A : ERRObject, roles_distinct A -> forall f : ERRArrow A A, arrow_eq f (arrow_id A). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 210,
-   "theorem": null,
-   "claim": "импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`)",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Место 7.9. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 10 объявлений foundation/ERRGaugeFunctorSynthesis.v замкнуты. Счёт «9 Qed» верен; в шапке файла — «12 Qed» (место П12). Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
-  },
-  {
-   "line": 210,
-   "theorem": "distinction_is_category",
-   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-   "claim": "импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:76): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 210,
-   "theorem": "err_gauge_synthesis",
-   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
-   "claim": "импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:121): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 211,
-   "theorem": "hom_wide_setoid",
-   "file": "src/category/UniverseWall.v",
-   "claim": "Стена закреплена файлом-свидетелем `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`): `copresheaf_cat` — категория функторов в сетоиды в этом сеансе построена; определение hom-сетоида отвергнуто, а то же тело с записью собственного уровня принято (`hom_wide_setoid`); вложение с двумя уровнями принято (`lyoneda_two_levels`), с одним — отвергнуто. Прежний файл-функтор `YonedaEmbeddingFunctor.v` был создан и *удалён* с той же ошибкой: «Cannot enforce `Category.u1` $\\le$ `Setoid.u0` because `Setoid.u0` $<$ `Category.u1`». Мы *не* делали общий `Category` universe-полиморфным (слишком инвазивно для разделяемого файла).",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт».]"
-  },
-  {
-   "line": 211,
+   "line": 156,
    "theorem": "u0",
    "claim": "u0",
    "page_price": "",
@@ -347,7 +241,7 @@
    "external": true
   },
   {
-   "line": 211,
+   "line": 156,
    "theorem": "u1",
    "claim": "u1",
    "page_price": "",
@@ -356,7 +250,122 @@
    "external": true
   },
   {
-   "line": 211,
+   "line": 177,
+   "theorem": "ternary",
+   "claim": "`ternary`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени err_ternary (foundation/ERRCategory.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 200,
+   "theorem": null,
+   "claim": "**Честность как метод.**  Часть оставляет аккуратную карту: все её утверждения — в ярусе 0 аксиом,\nзакон исключённого третьего стоит этажом ниже, в леммах, названных поимённо; **ноль доменных аксиом**;",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 7.8. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) названные Частью файлы аналитики и фундамента замкнуты (см. запись к строке 110). Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
+  },
+  {
+   "line": 213,
+   "theorem": "_right",
+   "claim": "`_right`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сокращённая запись имени err_bid_right (foundation/ERRCategory.v); полное имя в формализации есть.",
+   "external": true
+  },
+  {
+   "line": 213,
+   "theorem": "Stdlib",
+   "claim": "`Stdlib`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Имя стандартной библиотеки Rocq. Именем формализации не является.",
+   "external": true
+  },
+  {
+   "line": 213,
+   "theorem": "err_bcompose_assoc",
+   "file": "src/foundation/ERRCategory.v",
+   "claim": "**0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:165): Lemma err_bcompose_assoc : forall A (f g h : ERRBMorphism A) i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 213,
+   "theorem": "err_bid_left",
+   "file": "src/foundation/ERRCategory.v",
+   "claim": "**0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:170): Lemma err_bid_left : forall A (f : ERRBMorphism A) i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 213,
+   "theorem": "err_category_synthesis",
+   "file": "src/foundation/ERRCategory.v",
+   "claim": "**0 аксиом** — файл импортирует лишь `Stdlib` (List/PeanoNat/Lia/Bool), без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`/`_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRCategory.v:204): Theorem err_category_synthesis : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i) /\\ (forall A f i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i) /\\ (forall A f i, ebm_map A (err_bcompose A f (err_bid A)) i = ebm_map A f i). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 213,
+   "theorem": "endo_compose_agrees",
+   "file": "src/category/ERRCategoryRecord.v",
+   "claim": "все утверждения замкнуты по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:249): Theorem endo_compose_agrees : forall (A : ERRObject) (g f : ERRBMorphism A), arrow_eq (arrow_of_bmor (err_bcompose A g f)) (arrow_comp (arrow_of_bmor g) (arrow_of_bmor f)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 213,
+   "theorem": "distinct_roles_rigid",
+   "file": "src/category/ERRCategoryRecord.v",
+   "claim": "по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:352): Theorem distinct_roles_rigid : forall A : ERRObject, roles_distinct A -> forall f : ERRArrow A A, arrow_eq f (arrow_id A). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 214,
+   "theorem": null,
+   "claim": "импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место 7.9. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 10 объявлений foundation/ERRGaugeFunctorSynthesis.v замкнуты. Счёт «9 Qed» верен; в шапке файла — «12 Qed» (место П12). Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+  },
+  {
+   "line": 214,
+   "theorem": "distinction_is_category",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:76): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 214,
+   "theorem": "err_gauge_synthesis",
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "claim": "импортирует `NestedDistinction`${}\\to{}$`Distinction`, а все 10 объявлений файла замкнуты по `Print Assumptions`): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:121): Theorem err_gauge_synthesis : eo_nroles (nd_to_err sm_distinction 0) = 2%nat /\\ eo_nroles (nd_to_err sm_distinction 1) = 3%nat /\\ eo_nroles (nd_to_err sm_distinction 2) = 1%nat /\\ (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall n, aut_generator_count n = gauge_generators n) /\\ (aut_generator_count 3 + aut_generator_count 2 + u1_aut_generators = 12)%n По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 215,
+   "theorem": "hom_wide_setoid",
+   "file": "src/category/UniverseWall.v",
+   "claim": "Стена закреплена файлом-свидетелем `src/category/UniverseWall.v` (7 Qed; 6 отказов компилятора под `Fail`; все утверждения замкнуты по `Print Assumptions`): `copresheaf_cat` — категория функторов в сетоиды в этом сеансе построена; определение hom-сетоида отвергнуто, а то же тело с записью собственного уровня принято (`hom_wide_setoid`); вложение с двумя уровнями принято (`lyoneda_two_levels`), с одним — отвергнуто. Прежний файл-функтор `YonedaEmbeddingFunctor.v` был создан и *удалён* с той же ошибкой: «Cannot enforce `Category.u1` $\\le$ `Setoid.u0` because `Setoid.u0` $<$ `Category.u1`». Мы *не* делали общий `Category` universe-полиморфным (слишком инвазивно для разделяемого файла).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место 7.4. 05.12.2026, первая вычитка. Место П5 таблицы. Стена вселенных названа на странице как причина, по которой вложение Йонеды не собрано в один функтор; в коде она не закреплена: файл YonedaEmbeddingFunctor.v удалён, команды Fail с этой ошибкой в src/category нет. Компилятор утверждение сейчас не проверяет. Шаг 4 плана: файл-свидетель, в котором отказ компилятора закреплён командой Fail (или обнаружится, что стена обходится). [05.12.2026, шаг 4: новый файл src/category/UniverseWall.v (7 Qed, 6 отказов под Fail, все 29 объявлений замкнуты по компилятору). Стена подтверждена и названа точно: SetoidCat ставит носители сетоидов строго ниже уровня объектов, FunctorCat уравнивает уровни объектов и стрелок, hom_setoid требует, чтобы стрелки помещались в носитель сетоида; вместе это неразрешимо. В сеансе FunctorCat тело hom_setoid из YonedaLemma.v отвергается с тем же сообщением, что названо на странице; контроль с записью собственного уровня принимается. Файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются (опыт). С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор на данных, цель — уровнем выше (lyoneda; с одним уровнем — отказ). Категория функторов в сетоиды как объект записи в сеансе FunctorCat построена (copresheaf_cat): слова страницы «категорию предпучков как объект собрать нельзя» верны только рядом с hom-сетоидами. Слово автора 87-а (06.12.2026): страницы приведены к доказанному — 10 правок внесены (правки-часть-XIV/шаг-04-стена-вселенных.txt). Место закрыто. Слово автора 88-б (06.12.2026): полную запись вложения Йонеды с уровнями и законами строить отдельным шагом после шага 6; до него на страницах стоит слово «горизонт». 06.12.2026, шаг по решению 88-б: полная запись построена — src/category/YonedaEmbeddingLevels.v (23 Qed, 2 отказа под Fail, все 49 объявлений замкнуты по компилятору): uyoneda — один функтор C^op -> [C, Set_v] со всеми законами (uy_natural, uy_compat, uy_id, uy_comp), полный и верный (uyoneda_fully_faithful); уровни, названные компилятором, — v < t <= w; тот же терм с одним уровнем отвергнут (Fail); перенос на каждую категорию корпуса (corpus_yoneda) и на категорию систем каждого уровня (systems_yoneda). Общая запись Category осталась прежней, стена у неё стоит (UniverseWall.v). Слово автора 92-а (06.12.2026): страницы приведены к построенному — 15 правок внесены (правки-часть-XIV/шаг-07-вложение-Йонеды.txt), слово «горизонт» о полной записи снято. Место закрыто.]"
+  },
+  {
+   "line": 215,
    "theorem": null,
    "file": "YonedaEmbeddingFunctor.v",
    "claim": "`YonedaEmbeddingFunctor.v`",
