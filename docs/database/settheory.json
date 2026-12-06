@@ -1309,5 +1309,106 @@
       "L4_witness"
     ],
     "notes": "Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 10 объявлений 2 Closed under the global context; опираются на аксиомы (8): choose_ex, pick, pick_spec, sI_win, sII_spoil, winI_invariant, notwinI_invariant, zermelo_determinacy. Формулировка «no axioms of its own» в STATUS означает лишь отсутствие локальных объявлений Axiom; строки 17–18 шапки прямо указывают зависимость от Classical_Prop.classic и ToS_Axioms.L4_witness. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2179,
+    "path": "src/settheory/MinimalBadRule.v",
+    "cluster": "settheory",
+    "classical_counterpart": "Nash-Williams' minimal bad sequence argument, the core of the classical proofs of Higman's lemma and of Kruskal's tree theorem; classically the sequence is formed by dependent choice.",
+    "title": "A history kept as a rule; the minimal bad history without choice",
+    "topic": "Histories given by total single-valued relations (rseq, is_rseq); a single-valued step rule unfolds into one process (Start, run); the minimal bad history over a type with one fixed order (an injective code into nat); the minimal-bad-history lemma: the proper parts of its elements are well-quasi-ordered (parts_rwqo).",
+    "role": "First brick of the line \"Kruskal's theorem with L5 in place of choice\" (target: kruskal_full_statement, settheory/KruskalFull.v). A generic engine; not yet used by other files.",
+    "qed": 24,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith, Lia, List",
+      "ToS_Axioms"
+    ],
+    "err": {
+      "elements": "конечные начала истории (списки); элементы типа с одним закреплённым порядком (вложение в nat).",
+      "roles": "история как роль-предел: правило «стадия — элемент», всюду определённое и однозначное; функция nat -> A не образуется; «плохая» история и «наименьшая плохая» история.",
+      "rules": "однозначное правило шага разворачивается в один процесс: начала существуют, единственны, вложены; L5 (закреплённый порядок) делает шаг наименьшей плохой истории однозначным без аксиом; существование шага — L3 (classic).",
+      "p4": "наименьшая плохая история нигде не берётся готовой функцией — только конечные начала; цена — classic на вопросе о всём развёртывании («продолжается ли начало историей без пары»); L4_witness и принципы выбора не участвуют."
+    },
+    "lemmas": [
+      {
+        "name": "least_nat",
+        "kind": "Lemma",
+        "role": "принцип наименьшего числа (classic)"
+      },
+      {
+        "name": "rseq/is_rseq/of_fun/of_fun_is_rseq/rgood/rwqo/rwqo_functions",
+        "kind": "Definition/Lemma",
+        "role": "история как правило; пара; хороший порядок для таких историй; переход к функциям"
+      },
+      {
+        "name": "splice/splice_is_rseq/splice_starts_snoc",
+        "kind": "Definition/Lemma",
+        "role": "конечное начало, продолженное хвостом другой истории"
+      },
+      {
+        "name": "Start/start_snoc_inv/start_unique/start_exists/run/run_is_rseq/start_nth_run/run_in_start",
+        "kind": "Inductive/Lemma",
+        "role": "однозначное правило шага разворачивается в один процесс"
+      },
+      {
+        "name": "in_dom/starts/extendable/extendable_nil/mstep/mstep_fun/extendable_next/mstep_tot/start_extendable/min_step_fun/min_step_tot",
+        "kind": "Definition/Lemma",
+        "role": "шаг наименьшей плохой истории: однозначность (L5) и существование (L3)"
+      },
+      {
+        "name": "min_bad/min_bad_is_rseq/min_bad_in_dom/min_bad_is_bad/min_bad_minimal/min_bad_stage",
+        "kind": "Definition/Theorem",
+        "role": "наименьшая плохая история: история, плохая, каждая стадия наименьшая"
+      },
+      {
+        "name": "part/parts_rwqo",
+        "kind": "Definition/Theorem",
+        "role": "лемма о наименьшей плохой истории: части её элементов хорошо упорядочены"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "mstep_fun",
+        "analysis": "Шаг наименьшей плохой истории однозначен: два наименьших по закреплённому порядку элемента совпадают (вложение code). Без аксиом. Это место, где в классическом доводе стоит выбор.",
+        "tags": [
+          "L5",
+          "no-choice"
+        ]
+      },
+      {
+        "name": "min_bad_is_rseq",
+        "analysis": "При наличии плохой истории наименьшая плохая история — всюду определённое однозначное правило. На одной classic: существование шага — ответ на вопрос о всём развёртывании. Функция nat -> A не образуется, L4_witness не участвует.",
+        "tags": [
+          "classic",
+          "role-limit"
+        ]
+      },
+      {
+        "name": "parts_rwqo",
+        "analysis": "Лемма о наименьшей плохой истории в общем виде: если «часть» идёт раньше в закреплённом порядке и отношение к части даёт отношение к целому, то всякая история из частей элементов наименьшей плохой истории имеет пару. Довод: начало до наименьшей стадии, продолженное историей частей, было бы плохой историей с меньшим элементом. На одной classic.",
+        "tags": [
+          "minimal-bad-sequence",
+          "wqo",
+          "classic"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Довод наименьшей плохой последовательности записан без выбора: порядок на типе закреплён, шаг однозначен без аксиом, история держится отношением над конечными началами; цена по компилятору — одна classic (17 утверждений из 24 замкнуты, 7 на classic).",
+      "caveat": "Сам довод (Нэш-Уильямс) известен; известно и то, что лемма Хигмана и теорема Крускала доказуемы в системах без выбора. Здесь — запись довода в строе ToS и его цена по Print Assumptions. Теорема Крускала этим файлом ещё не доказана."
+    },
+    "tags": [
+      "set-theory",
+      "wqo",
+      "minimal-bad-sequence",
+      "kruskal",
+      "L5",
+      "classic"
+    ],
+    "notes": "Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а: общая теорема Крускала отдельной линией). По Print Assumptions из 24 утверждений 17 Closed under the global context; на Classical_Prop.classic стоят 7: least_nat, mstep_tot, min_step_tot, min_bad_is_rseq, min_bad_is_bad, min_bad_stage, parts_rwqo. ToS_Axioms.L4_witness не используется."
   }
 ]

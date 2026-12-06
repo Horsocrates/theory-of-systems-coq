@@ -2221,3 +2221,4 @@ src/process/ProcessChainLimit.v
 src/category/ERRCategoryRecord.v
 src/category/UniverseWall.v
 src/category/YonedaEmbeddingLevels.v
+src/settheory/MinimalBadRule.v
