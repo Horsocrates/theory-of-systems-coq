@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 3998 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4001 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -3872,22 +3872,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A distinction history, has-monotone-subsequence, L5 from consecutive/chains/forks, P4 implies L5 chain/tree/full, L5 constant, monotone gives a pair, and L5 resolution exists.
 - **Role.** L5-law flagship (L5 derived from P4, not an axiom). Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
-- **E/R/R.** _Elements:_ истории различений; монотонные подпоследовательности. _Roles:_ L5 = ТЕОРЕМА (не аксиома); P4 влечёт L5. _Rules:_ P4_implies_L5_chain; P4_implies_L5_full; L5_resolution_exists. _P4:_ конечные истории (Element); P4 (конечная актуальность) ВЛЕЧЁТ L5 на цепях/деревьях/полной истории — L5 выведена, не постулирована.
+- **E/R/R.** _Elements:_ истории различений; монотонные подпоследовательности. _Roles:_ L5 = ТЕОРЕМА (не аксиома); P4 влечёт L5. _Rules:_ growing_chain_has_pair; growing_history_has_monotone_subsequence; L5_resolution_exists. _P4:_ конечные истории (Element); P4 (конечная актуальность) ВЛЕЧЁТ L5 на цепях/деревьях/полной истории — L5 выведена, не постулирована.
 - **Classical counterpart.** No classical counterpart — the ToS result that L5 (the constitutive resolution order) is not an axiom but a THEOREM: P4 (finite actuality) implies L5 on chains, trees and the full history (a monotone subsequence always exists).
 - **Tags.** foundation, L5, P4-implies-L5, new-framing
+- **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 100-a): the header states what is proved; three theorems with NO premise of growth added (preservation_pair_any_chains, preservation_pair_any_forks, preservation_pair_depth_le1: any history of chains / forks / trees of depth <= 1 contains an earlier tree embedded into a later one; from wqo_nat_le); three names renamed to what their formulas say, formulas unchanged (P4_implies_L5_chain -> growing_chain_has_pair, P4_implies_L5_tree -> growing_history_has_pair, P4_implies_L5_full -> growing_history_has_monotone_subsequence). The theorems with the premise of growth return the premise (the identity subsequence); Kruskal's theorem for arbitrary finite trees is not used and is the horizon of the file. New import: settheory.KruskalFull. Qed 13, all closed under the global context. The wording of the fields classical_counterpart, title, role, err, uniqueness of this card predates the audit.
 
 **Lemmas (2):**
 
 | name | kind | role |
 |---|---|---|
 | `DistinctionHistory/has_monotone_subsequence/L5_from_consecutive/L5_from_chains/L5_from_forks` | Definition/Theorem | L5 из последовательных/цепей/развилок |
-| `P4_implies_L5_chain/P4_implies_L5_tree/P4_implies_L5_full/L5_constant/monotone_gives_pair/L5_resolution_exists/l5_as_theorem_synthesis` | Theorem | ★ P4 ⟹ L5 (L5 — теорема) |
+| `growing_chain_has_pair/growing_history_has_pair/growing_history_has_monotone_subsequence/L5_constant/monotone_gives_pair/L5_resolution_exists/l5_as_theorem_synthesis/preservation_pair_any_chains/preservation_pair_any_forks/preservation_pair_depth_le1` | Theorem | ★ P4 ⟹ L5 (L5 — теорема) |
 
 **Key lemmas (deep):**
 
-- **`P4_implies_L5_full`** - L5 (конститутивный порядок разрешения) — НЕ аксиома, а ТЕОРЕМА: P4 (конечная актуальность) влечёт L5 на полной истории различений (всегда есть монотонная подпоследовательность) над Q. Снижает число постулатов ToS: L5 выводится из P4. Сильное foundational наблюдение. _(L5, theorem, P4-implies-L5, derived)_
+- **`growing_history_has_monotone_subsequence`** - L5 (конститутивный порядок разрешения) — НЕ аксиома, а ТЕОРЕМА: P4 (конечная актуальность) влечёт L5 на полной истории различений (всегда есть монотонная подпоследовательность) над Q. Снижает число постулатов ToS: L5 выводится из P4. Сильное foundational наблюдение. _(L5, theorem, P4-implies-L5, derived)_
 
 **Uniqueness - score 3 (new-framing).** L5 как теорема над Q: P4 (конечная актуальность) ВЛЕЧЁТ L5 на цепях/деревьях/полной истории — L5 выведена из P4, не постулирована (снижает число аксиом).
 > _Caveat:_ Существование монотонной подпоследовательности — стандартный комбинаторный факт; вклад — его использование для вывода закона L5 из P4, foundational наблюдение.

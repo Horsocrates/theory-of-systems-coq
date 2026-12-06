@@ -131837,23 +131837,23 @@
    716,
    724,
    747,
-   782,
    800,
-   908,
-   1075,
-   1081,
-   1085,
-   1145,
-   1154,
-   1189,
-   1201,
-   1207,
-   1217,
-   1271,
-   1300,
-   1309,
-   1313,
-   1325
+   818,
+   926,
+   1093,
+   1099,
+   1103,
+   1163,
+   1172,
+   1215,
+   1227,
+   1233,
+   1243,
+   1297,
+   1326,
+   1335,
+   1339,
+   1351
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
@@ -131901,7 +131901,7 @@
    228,
    231,
    238,
-   1284
+   1310
   ],
   "auto": true
  },
@@ -131926,7 +131926,7 @@
    228,
    231,
    238,
-   1284
+   1310
   ],
   "auto": true
  },
@@ -131962,9 +131962,9 @@
    750,
    752,
    756,
-   782,
-   1285,
-   1287
+   800,
+   1311,
+   1313
   ],
   "auto": true
  },
@@ -132023,8 +132023,8 @@
    645,
    671,
    676,
-   1254,
-   1286
+   1280,
+   1312
   ],
   "auto": true
  },
@@ -132057,7 +132057,7 @@
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
   "line": 25,
-  "claim": "Закон Достаточного Основания $L4$ опирается на саму структуру записи как целого — через требование обоснований для всех полей; теоремой в файле представлена одна его сторона — самообоснование, выводимое из поля `exclusive`.",
+  "claim": "Закон Достаточного Основания $L4$ опирается на саму структуру записи как целого — через требование обоснований для всех полей; теоремами в файле представлены две его стороны: самообоснование сторон одного различения, выводимое из поля `exclusive`, и обоснованность — всякая цепь оснований на иерархии уровней конечна.",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
   "file_line": 102,
@@ -132068,10 +132068,10 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): добавлено, что теоремой представлено самообоснование из поля exclusive (Law_of_SufficientReason, L4_contra — из L4_self_grounding, Distinction.v). Closed under the global context.",
+  "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): добавлено, что теоремой представлено самообоснование из поля exclusive (Law_of_SufficientReason, L4_contra — из L4_self_grounding, Distinction.v). Closed under the global context. [06.12.2026, аудит foundation, слово автора 101-а: фраза дополнена второй стороной — обоснованностью (L4_grounds_are_founded, Closed under the global context).]",
   "lines": [
-   770,
-   795
+   788,
+   813
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
@@ -132110,7 +132110,7 @@
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): формула автора сохранена; следом добавлена роспись — L2 и L3 для сторон даны полями, L4 выведен из exclusive, L1 — рефлексивность равенства, L3 в общей форме — аксиома classic, L5 — о типе Level; выводом из обоих полей названа со-определённость сторон (sides_codetermined, Closed under the global context).",
   "lines": [
    58,
-   1148
+   1166
   ],
   "file_sha": "3753ba82bebe3e51b8e20ddac5a83c843ffc6f87"
  },
@@ -132181,16 +132181,16 @@
    639,
    671,
    673,
-   811,
    829,
-   837,
-   857,
-   871,
-   1177,
-   1214,
-   1253,
-   1254,
-   1286
+   847,
+   855,
+   875,
+   889,
+   1195,
+   1240,
+   1279,
+   1280,
+   1312
   ]
  },
  {
@@ -132310,21 +132310,21 @@
    101,
    118,
    131,
-   952,
-   958,
-   961,
-   966,
-   972,
-   983,
-   1076,
-   1086,
-   1125,
-   1146,
-   1154,
-   1271,
-   1288,
-   1301,
-   1328
+   970,
+   976,
+   979,
+   984,
+   990,
+   1001,
+   1094,
+   1104,
+   1143,
+   1164,
+   1172,
+   1297,
+   1314,
+   1327,
+   1354
   ],
   "file_sha": "5bd23ce711ad8368e557e2667226c8797f92f621"
  },
@@ -132492,7 +132492,7 @@
   "lines": [
    226,
    229,
-   1284
+   1310
   ],
   "auto": true
  },
@@ -132514,7 +132514,7 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    309,
-   1212
+   1238
   ],
   "auto": true
  },
@@ -132622,7 +132622,7 @@
   "lines": [
    328,
    333,
-   1336
+   1362
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
@@ -132667,7 +132667,7 @@
   "lines": [
    342,
    352,
-   811
+   829
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
@@ -132754,16 +132754,16 @@
    639,
    671,
    673,
-   811,
    829,
-   837,
-   857,
-   871,
-   1177,
-   1214,
-   1253,
-   1254,
-   1286
+   847,
+   855,
+   875,
+   889,
+   1195,
+   1240,
+   1279,
+   1280,
+   1312
   ]
  },
  {
@@ -132827,16 +132827,16 @@
    639,
    671,
    673,
-   811,
    829,
-   837,
-   857,
-   871,
-   1177,
-   1214,
-   1253,
-   1254,
-   1286
+   847,
+   855,
+   875,
+   889,
+   1195,
+   1240,
+   1279,
+   1280,
+   1312
   ]
  },
  {
@@ -132857,9 +132857,9 @@
   "note": "упоминание файла; проверено существование",
   "lines": [
    484,
-   1336,
-   1337,
-   1338
+   1362,
+   1363,
+   1364
   ],
   "auto": true,
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
@@ -132903,10 +132903,10 @@
   "note": "`Axiom L4_witness` (ToS_Axioms.v:105). Логических допущений в действии два: `classic` и `L4_witness`. `classic` объявлена в трёх местах (стандартная библиотека через `ToS_Axioms.v:31`, `foundation/Distinction.v:36`, `settheory/BorelDeterminacy.v:21`); кроме того, в разделе Навье — Стокса две аксиомы и два параметра. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
    492,
-   854,
-   858,
-   865,
-   872
+   872,
+   876,
+   883,
+   890
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
@@ -132994,16 +132994,16 @@
    639,
    671,
    673,
-   811,
    829,
-   837,
-   857,
-   871,
-   1177,
-   1214,
-   1253,
-   1254,
-   1286
+   847,
+   855,
+   875,
+   889,
+   1195,
+   1240,
+   1279,
+   1280,
+   1312
   ]
  },
  {
@@ -133042,7 +133042,7 @@
   "lines": [
    545,
    575,
-   1260
+   1286
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
@@ -133065,7 +133065,7 @@
   "lines": [
    568,
    573,
-   1337
+   1363
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
@@ -133118,10 +133118,10 @@
    359,
    581,
    584,
-   813,
-   815,
-   1213,
-   1254
+   831,
+   833,
+   1239,
+   1280
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
@@ -133318,8 +133318,8 @@
   "checked": "2026-11-13",
   "note": "`Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D)` (:79), `exact L4_self_grounding`. Closed under the global context. Блок кода страницы (стр. 752) отличается от исходника только скобками.",
   "lines": [
-   770,
-   795
+   788,
+   813
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
@@ -133341,15 +133341,99 @@
   "note": "`L4_self_grounding` (Distinction.v:128): `intros D p n. apply (exclusive D). split; [exact p | exact n]`. Closed under the global context. Равносильность форм проверена: `forall A B : Prop, (A -> ~ B) <-> ~ (A /\\ B)` (пробный `L4_form_iff_L2_form`, Closed) — структурная форма $L4$ есть структурная форма $L2$ в другой записи.",
   "lines": [
    757,
-   780,
-   1338
+   798,
+   1364
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 765,
+  "line": 763,
+  "claim": "Для сторон одного различения самообоснование и исключительность — одна формула; файл доказывает это отдельной теоремой `L4_for_sides_is_exclusivity`.",
+  "theorem": "L4_for_sides_is_exclusivity",
+  "file": "src/foundation/LawsFromDistinction.v",
+  "file_line": 163,
+  "file_num": 313,
+  "kind": "Theorem",
+  "statement": "Theorem L4_for_sides_is_exclusivity : forall D : Distinction, (positive D -> ~ negative D) <-> ~ (positive D /\\ negative D).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). L4_for_sides_is_exclusivity : forall D, (positive D -> ~ negative D) <-> ~ (positive D /\\ negative D). Closed under the global context.",
+  "lines": [
+   765
+  ],
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 767,
+  "claim": "На иерархии уровней это теорема без посылок:",
+  "theorem": "L4_grounds_are_founded",
+  "file": "src/foundation/LawsFromDistinction.v",
+  "file_line": 174,
+  "file_num": 313,
+  "kind": "Theorem",
+  "statement": "Theorem L4_grounds_are_founded : forall f : nat -> Level, ~ (forall n : nat, f (S n) << f n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "без посылок",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Блок кода совпадает с исходником; доказательство — exact no_infinite_level_regress (MetaPairStrength.v). Closed under the global context.",
+  "lines": [],
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 776,
+  "claim": "Один порядок этого не даёт: строгий порядок целых чисел имеет бесконечный спуск (`order_does_not_give_anti_regress`, файл `MetaPairStrength.v`).",
+  "theorem": "order_does_not_give_anti_regress",
+  "file": "src/foundation/MetaPairStrength.v",
+  "file_line": 96,
+  "file_num": 2060,
+  "kind": "Theorem",
+  "statement": "Theorem order_does_not_give_anti_regress : exists (V : Type) (R : V -> V -> Prop), strict_order R /\\ has_infinite_descent R.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). order_does_not_give_anti_regress : exists (V : Type) (R : V -> V -> Prop), strict_order R /\\ has_infinite_descent R; свидетель — целые числа с порядком «меньше». Closed under the global context.",
+  "lines": [
+   777
+  ],
+  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 778,
+  "claim": "`MetaPairStrength.v`). Обоснованность — содержание $L4$ сверх порядка",
+  "theorem": null,
+  "file": "src/foundation/MetaPairStrength.v",
+  "file_line": null,
+  "file_num": 2060,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   778,
+   1078
+  ],
+  "auto": true,
+  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 783,
   "claim": "Файл `LawsFromDistinction.v` представляет $L4$ в четырёх формах. Первые две — симметричные применения самообоснования к двум сторонам произвольного $D$; две последние — классические следствия для произвольной пропозиции.",
   "theorem": null,
   "file": null,
@@ -133366,7 +133450,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 779,
+  "line": 797,
   "claim": "Доказательство — одна строка: `exact L4_self_grounding`, где `L4_self_grounding` — вспомогательная лемма,[^3] выражающая самообоснование как утверждение о произвольной `Distinction`. Лемма опирается на поле `exclusive` (через эквивалентное преобразование).",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133380,15 +133464,15 @@
   "checked": "2026-11-13",
   "note": "Совпадает с исходником (:79–:81; Distinction.v:128). Closed under the global context.",
   "lines": [
-   770,
-   795
+   788,
+   813
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 794,
+  "line": 812,
   "claim": "Если имеет место отрицательная сторона, то положительная не имеет места. Это — симметричное к `Law_of_SufficientReason` утверждение, опирающееся на ту же структурную связь полей записи.",
   "theorem": "L4_contra",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133402,14 +133486,14 @@
   "checked": "2026-11-13",
   "note": "`Theorem L4_contra : forall D : Distinction, negative D -> ~ positive D` (:84) = `L4_contrapositive` (Distinction.v:133), из поля `exclusive`. Closed under the global context.",
   "lines": [
-   785
+   803
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 809,
+  "line": 827,
   "claim": "Это — стандартное правило интуиционистской логики, доказуемое *конструктивно*, без обращения к `classic`.",
   "theorem": "L4_canonical",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133423,15 +133507,15 @@
   "checked": "2026-11-13",
   "note": "`Theorem L4_canonical : forall P : Prop, P -> ~~P` (:89). Closed under the global context. Запись `Distinction` в утверждении не участвует.",
   "lines": [
-   798,
-   834
+   816,
+   852
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 828,
+  "line": 846,
   "claim": "Это — *классический* результат, не выводимый конструктивно: доказательство опирается на аксиому `classic` (применённую к произвольной $P$ для получения случаев $P$ или $\\neg P$, после чего рассуждение завершается обработкой каждого случая).",
   "theorem": "L4_double_negation",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133445,18 +133529,18 @@
   "checked": "2026-11-13",
   "note": "`Theorem L4_double_negation : forall P : Prop, ~~P -> P` (:94), `destruct (classic P)`. Print Assumptions: `Distinction.classic`. Текст доказательства на странице отличается от исходника именем гипотезы (`Hnnp` — `Hnn`).",
   "lines": [
-   817,
-   834,
-   845,
-   849,
-   1261
+   835,
+   852,
+   863,
+   867,
+   1287
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 844,
+  "line": 862,
   "claim": "Несмотря на имя `L4_double_negation` и расположение в блоке $L4$, формальная зависимость этой теоремы — $L3$: устранение двойного отрицания доказывается через `destruct (classic P)` и потому опирается на классическую аксиому.",
   "theorem": "L4_double_negation",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133470,18 +133554,18 @@
   "checked": "2026-11-13",
   "note": "Соответствует компилятору: `Distinction.classic`.",
   "lines": [
-   817,
-   834,
-   845,
-   849,
-   1261
+   835,
+   852,
+   863,
+   867,
+   1287
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 858,
+  "line": 876,
   "claim": "Её роль — обеспечить не произвольный *выбор*, а *свидетельствование* индивидуального существования: переход от утверждения `exists x, P x` к определённому свидетелю `{x | P x}`.",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
@@ -133496,17 +133580,17 @@
   "note": "`Axiom L4_witness : forall (A : Type) (P : A -> Prop), (exists x, P x) -> {x : A | P x}` (ToS_Axioms.v:105): формулировка перехода названа верно. В файлах главы аксиома не используется. О соотношении с выбором — запись стр. 839.",
   "lines": [
    492,
-   854,
-   858,
-   865,
-   872
+   872,
+   876,
+   883,
+   890
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 861,
+  "line": 879,
   "claim": "Это — формальный след тезиса о детерминированности существования, и его *не следует* смешивать с Аксиомой Выбора: Аксиома Выбора строит выбирающую функцию для произвольного семейства множеств, тогда как `L4_witness` извлекает свидетеля из *одного* факта существования.",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
@@ -133521,17 +133605,17 @@
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): фраза автора сохранена; следом добавлено, что по силе аксиома от выбора не отделена (записана без условия единственности свидетеля) и что граница проходит по единственности свидетеля — согласовано с главой 10.4.",
   "lines": [
    492,
-   854,
-   858,
-   865,
-   872
+   872,
+   876,
+   883,
+   890
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 866,
+  "line": 884,
   "claim": "По силе они при этом не разделены: аксиома записана без условия единственности свидетеля и, применённая к каждому члену семейства, даёт выбирающую функцию (`l4_statement_gives_functional_choice`); граница между L4 и выбором проходит по тому, единствен ли свидетель (Глава 10.4).",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
@@ -133545,14 +133629,14 @@
   "checked": "2026-11-13",
   "note": "l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context (L4 — посылкой).",
   "lines": [
-   866
+   884
   ],
   "file_sha": "49bd00f05142a4f903fca9f857de80790806dbf8"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 957,
+  "line": 975,
   "claim": "В ToS-Coq эта структура — тип `Level`, определённый в файле `TheoryOfSystems_Core_ERR.v`.",
   "theorem": "Level",
   "file": "src/TheoryOfSystems_Core_ERR.v",
@@ -133570,28 +133654,28 @@
    101,
    118,
    131,
-   952,
-   958,
-   961,
-   966,
-   972,
-   983,
-   1076,
-   1086,
-   1125,
-   1146,
-   1154,
-   1271,
-   1288,
-   1301,
-   1328
+   970,
+   976,
+   979,
+   984,
+   990,
+   1001,
+   1094,
+   1104,
+   1143,
+   1164,
+   1172,
+   1297,
+   1314,
+   1327,
+   1354
   ],
   "file_sha": "5bd23ce711ad8368e557e2667226c8797f92f621"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 959,
+  "line": 977,
   "claim": "`TheoryOfSystems_Core_ERR.v`.",
   "theorem": null,
   "file": "src/TheoryOfSystems_Core_ERR.v",
@@ -133605,9 +133689,9 @@
   "checked": "2026-11-13",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   959,
-   962,
-   1340
+   977,
+   980,
+   1366
   ],
   "auto": true,
   "file_sha": "5bd23ce711ad8368e557e2667226c8797f92f621"
@@ -133615,7 +133699,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 965,
+  "line": 983,
   "claim": "На `Level` определён оператор строгого порядка $\\ll$ (формально `level_lt`, сокращённо `<<`); запись $l_1 \\ll l_2$ читается как: *$l_1$ более фундаментален, ближе к основанию, чем $l_2$*.",
   "theorem": "level_lt",
   "file": "src/TheoryOfSystems_Core_ERR.v",
@@ -133629,14 +133713,14 @@
   "checked": "2026-11-13",
   "note": "`Fixpoint level_lt` (:68), `Notation \"l1 << l2\"` (:74). Строгость порядка доказана: `level_lt_irrefl` (:96), `level_lt_trans` (:104), обе Closed.",
   "lines": [
-   967
+   985
   ],
   "file_sha": "5bd23ce711ad8368e557e2667226c8797f92f621"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 969,
+  "line": 987,
   "claim": "Также определена функция `level_depth : Level -> nat`, дающая глубину каждого уровня.",
   "theorem": "level_depth",
   "file": "src/TheoryOfSystems_Core_ERR.v",
@@ -133655,7 +133739,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 982,
+  "line": 1000,
   "claim": "Файл `LawsFromDistinction.v` представляет $L5$ через пять теорем о свойствах типа `Level`.",
   "theorem": null,
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133673,7 +133757,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 986,
+  "line": 1004,
   "claim": "Никакой уровень не предшествует самому себе:",
   "theorem": "L5_hierarchy",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133687,14 +133771,14 @@
   "checked": "2026-11-13",
   "note": "`Theorem L5_hierarchy : forall l : Level, ~ (l << l). Proof. exact level_lt_irrefl. Qed.` (:111). Closed under the global context.",
   "lines": [
-   985
+   1003
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1008,
+  "line": 1026,
   "claim": "Если $l_1$ предшествует $l_2$, а $l_2$ предшествует $l_3$, то $l_1$ предшествует $l_3$.",
   "theorem": "L5_transitivity",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133708,14 +133792,14 @@
   "checked": "2026-11-13",
   "note": "`Theorem L5_transitivity : forall l1 l2 l3 : Level, l1 << l2 -> l2 << l3 -> l1 << l3` (:114) = `level_lt_trans` (TheoryOfSystems_Core_ERR.v:104). Closed under the global context.",
   "lines": [
-   999
+   1017
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1021,
+  "line": 1039,
   "claim": "Атомарный уровень $L_1$ предшествует уровню $L_2$. Это — не общее утверждение о произвольных уровнях, а конкретное — фиксирующее конкретное отношение в иерархии.",
   "theorem": "L5_concrete",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133729,14 +133813,14 @@
   "checked": "2026-11-13",
   "note": "`Theorem L5_concrete : L1 << L2` (:119) = `L1_lt_L2` (TheoryOfSystems_Core_ERR.v:116). Closed under the global context. Слово «атомарный» расходится со стр. 941 той же главы (см. заметки, сомнительные места).",
   "lines": [
-   1013
+   1031
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1023,
+  "line": 1041,
   "claim": "Аналогично доказывается $L_2 \\ll L_3$ и далее.",
   "theorem": null,
   "file": null,
@@ -133753,7 +133837,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1036,
+  "line": 1054,
   "claim": "Атомарный уровень предшествует второму, второй предшествует третьему.",
   "theorem": "L5_chain",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133767,14 +133851,14 @@
   "checked": "2026-11-13",
   "note": "`Theorem L5_chain : L1 << L2 /\\ L2 << L3` (:123). Closed under the global context. Текст доказательства на странице записан иначе, чем в исходнике (`split.` с двумя пунктами — `split; [… | …]`), тактики те же.",
   "lines": [
-   1026
+   1044
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1041,
+  "line": 1059,
   "claim": "Глубина строго убывает вдоль порядка:",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133788,15 +133872,15 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): блок кода и разбор приведены к нынешней формулировке. L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (LawsFromDistinction.v; формулировка с июня 2026 г.). Closed under the global context.",
   "lines": [
-   1040,
-   1050
+   1058,
+   1068
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1052,
+  "line": 1070,
   "claim": "Формально теорема доказывает утверждение о мере: каждый шаг вниз по порядку уменьшает натуральное число — глубину уровня.",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133810,15 +133894,15 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было — описание прежней формулировки («конечная натуральная глубина»). L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (LawsFromDistinction.v; формулировка с июня 2026 г.). Closed under the global context.",
   "lines": [
-   1040,
-   1050
+   1058,
+   1068
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1059,
+  "line": 1077,
   "claim": "доказано отдельно, без аксиом (`no_infinite_level_regress`, файл",
   "theorem": "no_infinite_level_regress",
   "file": "src/foundation/MetaPairStrength.v",
@@ -133832,36 +133916,14 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «сама теорема фиксирует лишь конечность глубины». no_infinite_level_regress : forall f : nat -> Level, ~ (forall n, level_lt (f (S n)) (f n)). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   1059
+   1077
   ],
   "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1060,
-  "claim": "`MetaPairStrength.v`; там же и в `GroundedOrderedStructure.v` разделены",
-  "theorem": null,
-  "file": "src/foundation/MetaPairStrength.v",
-  "file_line": null,
-  "file_num": 2060,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-13",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   1060
-  ],
-  "auto": true,
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
- },
- {
-  "batch": "audit-part-01",
-  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1060,
+  "line": 1078,
   "claim": "`MetaPairStrength.v`; там же и в `GroundedOrderedStructure.v` разделены",
   "theorem": null,
   "file": "src/foundation/GroundedOrderedStructure.v",
@@ -133875,7 +133937,7 @@
   "checked": "2026-11-13",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   1060
+   1078
   ],
   "auto": true,
   "file_sha": "7f2ce1fb1d1386272fe66d730fdceffad1fbd01b"
@@ -133883,7 +133945,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1064,
+  "line": 1082,
   "claim": "$(ℤ, <)$, а файл `L5_as_Theorem.v` разводит постулат последовательности",
   "theorem": null,
   "file": "src/foundation/L5_as_Theorem.v",
@@ -133897,15 +133959,15 @@
   "checked": "2026-11-13",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   1064
+   1082
   ],
   "auto": true,
-  "file_sha": "fa03dce7bfc1ebc0819eeb308713dabc30591646"
+  "file_sha": "9fa62fa067246b13fbacf7007efd3c3238c0c294"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1074,
+  "line": 1092,
   "claim": "В отличие от $L1$–$L4$, теоремы $L5$ не привязаны к одной записи `Distinction`. Они работают с самостоятельной структурой — типом `Level` и оператором $\\ll$.",
   "theorem": null,
   "file": null,
@@ -133922,7 +133984,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1089,
+  "line": 1107,
   "claim": "Пять теорем $L5$ — иррефлексивность, транзитивность, конкретные отношения, цепочка, отсутствие бесконечного нисхождения — характеризуют порядок $\\ll$ как строгий, транзитивный, конкретно реализуемый, и обоснованный снизу.",
   "theorem": null,
   "file": null,
@@ -133939,7 +134001,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1142,
+  "line": 1160,
   "claim": "Эти объединяющие теоремы собирают уже доказанное в одно утверждение и тем показывают, что законы работают *совместно* в одной и той же записи `Distinction`, в одной и той же иерархии `Level`, согласованно друг с другом.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133953,14 +134015,14 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «не сумма уже сказанного, а самостоятельные формальные утверждения». Три из четырёх объединяющих теорем — конъюнкции доказанного; утверждение, которому два поля нужны вместе, названо следом (sides_codetermined).",
   "lines": [
-   1150
+   1168
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1146,
+  "line": 1164,
   "claim": "Утверждение, которому два правила записи нужны именно вместе, — со-определённость сторон (`sides_codetermined`): оно не следует ни из одного поля в отдельности.",
   "theorem": "sides_codetermined",
   "file": "src/foundation/DistinctionCoDefinition.v",
@@ -133975,14 +134037,14 @@
   "note": "sides_codetermined : forall D, (negative D <-> ~ positive D) /\\ (positive D <-> ~ negative D). Closed under the global context. Ни из одного поля в отдельности не следует: codefinition_needs_exclusive, codefinition_needs_exhaustive.",
   "lines": [
    58,
-   1148
+   1166
   ],
   "file_sha": "3753ba82bebe3e51b8e20ddac5a83c843ffc6f87"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1152,
+  "line": 1170,
   "claim": "Центральная объединяющая теорема в `LawsFromDistinction.v` формулирует все пять законов как совместное свойство произвольной `Distinction` в контексте уровней `Level`:",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -133996,14 +134058,14 @@
   "checked": "2026-11-13",
   "note": "Блок кода совпадает с исходником (:139). Closed under the global context. Пятый член конъюнкции (`forall l : Level, ~ (l << l)`) от `D` не зависит; первый — рефлексивность; четвёртый равносилен второму.",
   "lines": [
-   1150
+   1168
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1171,
+  "line": 1189,
   "claim": "Объединяющая теорема даёт каждый из пяти законов в его *структурной* форме, не урезая её.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134017,14 +134079,14 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «в его полной форме». В конъюнкции — по одной структурной форме каждого закона.",
   "lines": [
-   1150
+   1168
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1177,
+  "line": 1195,
   "claim": "Общая форма $L3$ для произвольной пропозиции (на аксиоме `classic`), контрапозиция и двойное отрицание из блока $L4$, транзитивность и убывание глубины из блока $L5$ в конъюнкцию не входят — поэтому теорема доказана без аксиом.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134038,14 +134100,14 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «каждый из пяти конъюнктов есть закон в той же силе, в какой он разобран отдельно». five_laws_from_distinction — Closed under the global context.",
   "lines": [
-   1150
+   1168
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1182,
+  "line": 1200,
   "claim": "Доказательство теоремы — конъюнкция доказательств каждого из законов по отдельности",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134059,14 +134121,56 @@
   "checked": "2026-11-13",
   "note": "Соответствует исходнику (:145–:152): `split; reflexivity`, `exact (exclusive D)`, `exact (exhaustive D)`, шаг из `exclusive D`, `exact (level_lt_irrefl l)`.",
   "lines": [
-   1150
+   1168
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1199,
+  "line": 1207,
+  "claim": "В этой конъюнкции конъюнкт $L4$ по форме совпадает с конъюнктом $L2$, а конъюнкт $L1$ — рефлексивность равенства.",
+  "theorem": "five_laws_from_distinction",
+  "file": "src/foundation/LawsFromDistinction.v",
+  "file_line": 208,
+  "file_num": 313,
+  "kind": "Theorem",
+  "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Соответствует исходнику: четвёртый конъюнкт `positive D -> ~ negative D` равносилен второму (L4_for_sides_is_exclusivity); первый доказан `reflexivity`.",
+  "lines": [
+   1168
+  ],
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 1208,
+  "claim": "Законы, каждый своим содержанием, собраны в теореме `laws_by_own_content`: $L2$ и $L3$ — два поля записи; $L4$ — обоснованность, конечность всякой цепи оснований по уровням; $L5$ — строгий порядок уровней; последний конъюнкт — свидетельство того, что обоснованность есть содержание сверх порядка. Теорема доказана без аксиом.",
+  "theorem": "laws_by_own_content",
+  "file": "src/foundation/LawsFromDistinction.v",
+  "file_line": 181,
+  "file_num": 313,
+  "kind": "Theorem",
+  "statement": "Theorem laws_by_own_content : (forall D : Distinction, ~ (positive D /\\ negative D) /\\ (positive D \\/ negative D)) /\\ (forall f : nat -> Level, ~ (forall n : nat, f (S n) << f n)) /\\ strict_order level_lt /\\ (exists (V : Type) (R : V -> V -> Prop), strict_order R /\\ has_infinite_descent R).",
+  "assumptions": "Closed under the global context",
+  "page_price": "без аксиом",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Четыре конъюнкта: поля exclusive и exhaustive для всякого различения; нет бесконечного спуска уровней; strict_order level_lt; существует строгий порядок с бесконечным спуском. Closed under the global context.",
+  "lines": [
+   1209
+  ],
+  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 1225,
   "claim": "Утверждение: существует акт различения $D$, в котором положительная сторона имеет место, а отрицательная — не имеет.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134080,17 +134184,17 @@
   "checked": "2026-11-13",
   "note": "`Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D` (:155). Аксиома здесь не нужна: свидетель `mkDistinction True False …` даёт то же утверждение без допущений (пробный `laws_consistent_free`, Closed). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`).",
   "lines": [
-   1189,
-   1210,
-   1304,
-   1305
+   1215,
+   1236,
+   1330,
+   1331
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1210,
+  "line": 1236,
   "claim": "`laws_consistent` показывает, что построение возможно, — и показывает без аксиом: экземпляр предъявлен прямо, со сторонами `True` и `False`.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134104,17 +134208,17 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «универсальная конструкция distinction_of (P)… даёт нужный экземпляр». С шага 2 свидетель — mkDistinction True False …; Closed under the global context.",
   "lines": [
-   1189,
-   1210,
-   1304,
-   1305
+   1215,
+   1236,
+   1330,
+   1331
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1212,
+  "line": 1238,
   "claim": "`True` и `False`. Для любой доказуемой пропозиции $P$ такой экземпляр",
   "theorem": "True",
   "file": null,
@@ -134128,14 +134232,14 @@
   "checked": "2026-11-13",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   1212
+   1238
   ],
   "auto": true
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1237,
+  "line": 1263,
   "claim": "Первая теорема (`L1_L2_combined`) объединяет тождество положительной стороны и невозможность одновременного наличия положительной и отрицательной.",
   "theorem": "L1_L2_combined",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134149,15 +134253,15 @@
   "checked": "2026-11-13",
   "note": "`forall D : Distinction, positive D = positive D /\\ ~ (positive D /\\ negative D)` (:179). Closed under the global context.",
   "lines": [
-   1223,
-   1237
+   1249,
+   1263
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1243,
+  "line": 1269,
   "claim": "Вторая теорема (`L3_L4_combined`) объединяет совместную исчерпанность и самообоснование.",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134171,15 +134275,15 @@
   "checked": "2026-11-13",
   "note": "`forall D : Distinction, (positive D \\/ negative D) /\\ (positive D -> ~ negative D)` (:188). Формулировка совпадает; о цене — запись стр. 1226.",
   "lines": [
-   1223,
-   1243
+   1249,
+   1269
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1253,
+  "line": 1279,
   "claim": "Это — структурное минимальное условие *любой определённости вообще*, доказуемое *полностью конструктивно*, без обращения к `classic`.",
   "theorem": "L1_L2_combined",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134193,15 +134297,15 @@
   "checked": "2026-11-13",
   "note": "Print Assumptions `L1_L2_combined`: Closed under the global context.",
   "lines": [
-   1223,
-   1237
+   1249,
+   1263
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1254,
+  "line": 1280,
   "claim": "Это — структурное условие *полноты разделения*; сама парная теорема доказана без аксиом — исчерпанность берётся из поля `exhaustive`, — а зависимость от аксиомы `classic` появляется там, где различение строится для произвольной пропозиции (`distinction_of`).",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134215,15 +134319,15 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «появляется зависимость от аксиомы classic (через exhaustive)». L3_L4_combined — Closed under the global context.",
   "lines": [
-   1223,
-   1243
+   1249,
+   1269
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1256,
+  "line": 1282,
   "claim": "Парные объединения, таким образом, не дублируют общую пятёрку, а *структурируют* её на два блока: определённость и несовместность ($L1, L2$) и полноту с обоснованностью ($L3, L4$). Обе парные теоремы доказаны без аксиом; классической аксиомы требуют общие формы для произвольной пропозиции — `Law_of_ExcludedMiddle` и `L4_double_negation`.",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134237,15 +134341,15 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «условия, требующие классической аксиомы (L3, L4 в полной форме)». L1_L2_combined, L3_L4_combined — Closed; Law_of_ExcludedMiddle, L4_double_negation — Distinction.classic.",
   "lines": [
-   1223,
-   1243
+   1249,
+   1269
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1266,
+  "line": 1292,
   "claim": "Двадцать две теоремы файла `LawsFromDistinction.v` — три формы для $L1$, три для $L2$, три для $L3$, четыре для $L4$, пять для $L5$, плюс четыре объединяющих — показывают совместно следующее.",
   "theorem": null,
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134263,7 +134367,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1270,
+  "line": 1296,
   "claim": "Запись `Distinction` с четырьмя полями и тип `Level` с оператором порядка — две согласованные части *одной* формализации, в которой все пять законов получают свои формальные представления: законы одного акта читаются из записи, закон порядка — из типа уровней (запись и тип объявлены отдельно; теоремы, связывающей различение с его уровнем, в файле нет).",
   "theorem": null,
   "file": null,
@@ -134280,7 +134384,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1284,
+  "line": 1310,
   "claim": "$L1$ — на поля `positive` и `negative` (через рефлексивность равенства на типе `Prop`; иных свойств записи доказательство не требует);",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134303,7 +134407,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1286,
+  "line": 1312,
   "claim": "$L3$ — на поле `exhaustive` (и на аксиому `classic` в общей форме);",
   "theorem": null,
   "file": null,
@@ -134320,7 +134424,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1287,
+  "line": 1313,
   "claim": "$L4$ — на лемму самообоснования, выводимую из поля `exclusive`;",
   "theorem": "L4_self_grounding",
   "file": "src/foundation/Distinction.v",
@@ -134335,15 +134439,15 @@
   "note": "`L4_self_grounding` (Distinction.v:128) выведена из `exclusive D`. $L2$ и $L4$ опираются тем самым на одно и то же поле.",
   "lines": [
    757,
-   780,
-   1338
+   798,
+   1364
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1297,
+  "line": 1323,
   "claim": "*если* мы хотим явно хранить положительную сторону, отрицательную сторону, их исключительность, их исчерпанность и уровень иерархии, *то* каждое из этих мест несёт отдельную, не сводимую к другим формальную работу — четыре поля `Distinction` плюс тип `Level`.",
   "theorem": null,
   "file": null,
@@ -134360,7 +134464,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1305,
+  "line": 1331,
   "claim": "Теорема `laws_consistent` *не* является метатеоретическим доказательством непротиворечивости всей формальной системы Rocq или всей формализации ToS — внутренняя теорема Rocq такого доказательства дать не может.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134374,17 +134478,17 @@
   "checked": "2026-11-13",
   "note": "Статус назван честно: утверждение теоремы — существование экземпляра записи. С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`).",
   "lines": [
-   1189,
-   1210,
-   1304,
-   1305
+   1215,
+   1236,
+   1330,
+   1331
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1308,
+  "line": 1334,
   "claim": "Она показывает более скромный, но важный факт: запись `Distinction` *населена* конкретным экземпляром, в котором положительная сторона имеет место, а отрицательная — нет.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134398,17 +134502,17 @@
   "checked": "2026-11-13",
   "note": "Соответствует утверждению (:155). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`).",
   "lines": [
-   1189,
-   1210,
-   1304,
-   1305
+   1215,
+   1236,
+   1330,
+   1331
   ],
   "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1324,
+  "line": 1350,
   "claim": "Совокупность теорем `LawsFromDistinction.v` показывает иное — что простейший формализуемый объект (запись `Distinction`) уже несёт в себе законы одного акта — $L1$–$L4$ — как свои *структурные свойства*, доступные для машинной проверки, а закон порядка $L5$ столь же прямо читается из типа `Level`.",
   "theorem": null,
   "file": "src/foundation/LawsFromDistinction.v",
@@ -134426,7 +134530,7 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1336,
+  "line": 1362,
   "claim": "Лемма `L2_exclusivity` определена в файле `Distinction.v`.",
   "theorem": "L2_exclusivity",
   "file": "src/foundation/Distinction.v",
@@ -134442,14 +134546,14 @@
   "lines": [
    328,
    333,
-   1336
+   1362
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1337,
+  "line": 1363,
   "claim": "Лемма `L3_totality` определена в файле `Distinction.v`.",
   "theorem": "L3_totality",
   "file": "src/foundation/Distinction.v",
@@ -134465,14 +134569,14 @@
   "lines": [
    568,
    573,
-   1337
+   1363
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1338,
+  "line": 1364,
   "claim": "Лемма `L4_self_grounding` определена в файле `Distinction.v`.",
   "theorem": "L4_self_grounding",
   "file": "src/foundation/Distinction.v",
@@ -134487,15 +134591,15 @@
   "note": "Сноска 3 (знак на стр. 758). `Theorem L4_self_grounding` — foundation/Distinction.v:128.",
   "lines": [
    757,
-   780,
-   1338
+   798,
+   1364
   ],
   "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
  },
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
-  "line": 1340,
+  "line": 1366,
   "claim": "Доказательство опирается на лемму `level_lt_irrefl` из файла `TheoryOfSystems_Core_ERR.v`.",
   "theorem": "level_lt_irrefl",
   "file": "src/TheoryOfSystems_Core_ERR.v",
@@ -134509,7 +134613,7 @@
   "checked": "2026-11-13",
   "note": "Сноска 5 (знак на стр. 975). `Lemma level_lt_irrefl : forall l, ~ (l << l)` — TheoryOfSystems_Core_ERR.v:96, через `level_lt_depth` (:85). Closed under the global context.",
   "lines": [
-   1340
+   1366
   ],
   "file_sha": "5bd23ce711ad8368e557e2667226c8797f92f621"
  },

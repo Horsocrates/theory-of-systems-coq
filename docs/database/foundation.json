@@ -4278,20 +4278,20 @@
     "title": "L5 as a theorem over Q: P4 implies L5 (L5 is derived, not postulated)",
     "topic": "A distinction history, has-monotone-subsequence, L5 from consecutive/chains/forks, P4 implies L5 chain/tree/full, L5 constant, monotone gives a pair, and L5 resolution exists.",
     "role": "L5-law flagship (L5 derived from P4, not an axiom). Self-contained.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "истории различений; монотонные подпоследовательности.",
       "roles": "L5 = ТЕОРЕМА (не аксиома); P4 влечёт L5.",
-      "rules": "P4_implies_L5_chain; P4_implies_L5_full; L5_resolution_exists.",
+      "rules": "growing_chain_has_pair; growing_history_has_monotone_subsequence; L5_resolution_exists.",
       "p4": "конечные истории (Element); P4 (конечная актуальность) ВЛЕЧЁТ L5 на цепях/деревьях/полной истории — L5 выведена, не постулирована."
     },
     "lemmas": [
       {"name": "DistinctionHistory/has_monotone_subsequence/L5_from_consecutive/L5_from_chains/L5_from_forks", "kind": "Definition/Theorem", "role": "L5 из последовательных/цепей/развилок"},
-      {"name": "P4_implies_L5_chain/P4_implies_L5_tree/P4_implies_L5_full/L5_constant/monotone_gives_pair/L5_resolution_exists/l5_as_theorem_synthesis", "kind": "Theorem", "role": "★ P4 ⟹ L5 (L5 — теорема)"}
+      {"name": "growing_chain_has_pair/growing_history_has_pair/growing_history_has_monotone_subsequence/L5_constant/monotone_gives_pair/L5_resolution_exists/l5_as_theorem_synthesis/preservation_pair_any_chains/preservation_pair_any_forks/preservation_pair_depth_le1", "kind": "Theorem", "role": "★ P4 ⟹ L5 (L5 — теорема)"}
     ],
     "key_lemmas": [
-      {"name": "P4_implies_L5_full", "analysis": "L5 (конститутивный порядок разрешения) — НЕ аксиома, а ТЕОРЕМА: P4 (конечная актуальность) влечёт L5 на полной истории различений (всегда есть монотонная подпоследовательность) над Q. Снижает число постулатов ToS: L5 выводится из P4. Сильное foundational наблюдение.", "tags": ["L5", "theorem", "P4-implies-L5", "derived"]}
+      {"name": "growing_history_has_monotone_subsequence", "analysis": "L5 (конститутивный порядок разрешения) — НЕ аксиома, а ТЕОРЕМА: P4 (конечная актуальность) влечёт L5 на полной истории различений (всегда есть монотонная подпоследовательность) над Q. Снижает число постулатов ToS: L5 выводится из P4. Сильное foundational наблюдение.", "tags": ["L5", "theorem", "P4-implies-L5", "derived"]}
     ],
     "uniqueness": {
       "score": 3,
@@ -4299,7 +4299,8 @@
       "claim": "L5 как теорема над Q: P4 (конечная актуальность) ВЛЕЧЁТ L5 на цепях/деревьях/полной истории — L5 выведена из P4, не постулирована (снижает число аксиом).",
       "caveat": "Существование монотонной подпоследовательности — стандартный комбинаторный факт; вклад — его использование для вывода закона L5 из P4, foundational наблюдение."
     },
-    "tags": ["foundation", "L5", "P4-implies-L5", "new-framing"]
+    "tags": ["foundation", "L5", "P4-implies-L5", "new-framing"],
+    "notes": "Audit of the foundation layer, 06.12.2026 (author's decision 100-a): the header states what is proved; three theorems with NO premise of growth added (preservation_pair_any_chains, preservation_pair_any_forks, preservation_pair_depth_le1: any history of chains / forks / trees of depth <= 1 contains an earlier tree embedded into a later one; from wqo_nat_le); three names renamed to what their formulas say, formulas unchanged (P4_implies_L5_chain -> growing_chain_has_pair, P4_implies_L5_tree -> growing_history_has_pair, P4_implies_L5_full -> growing_history_has_monotone_subsequence). The theorems with the premise of growth return the premise (the identity subsequence); Kruskal's theorem for arbitrary finite trees is not used and is the horizon of the file. New import: settheory.KruskalFull. Qed 13, all closed under the global context. The wording of the fields classical_counterpart, title, role, err, uniqueness of this card predates the audit."
   },
   {
     "num": 299,

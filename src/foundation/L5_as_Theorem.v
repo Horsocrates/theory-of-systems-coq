@@ -1,11 +1,15 @@
-(** * L5_as_Theorem.v — L5-PRESERVATION as Theorem (from L5-ORDER)
+(** * L5_as_Theorem.v — Preservation in distinction histories: what is proved
 
     Theory of Systems — E/R/R framework:
-    - Elements: DistinctionHistory (nat -> FTree), monotone subsequences
-    - Roles: Kruskal tree embedding guarantees preservation existence
-    - Rules: L5-ORDER → P4 (finiteness) → Kruskal → L5-PRESERVATION
+    - Elements: DistinctionHistory (nat -> FTree); pairs i < j with D i
+                embedded into D j; monotone subsequences
+    - Roles:    the growth premise (every step preserves); the families
+                with a proved well-quasi-order (chains, forks, depth <= 1)
+    - Rules:    growing history -> the identity subsequence is monotone;
+                well-foundedness of nat -> a preservation pair in ANY
+                history of chains / forks / trees of depth <= 1
 
-    ★★★★ KEY INSIGHT: ORDER vs PRESERVATION ★★★★
+    ★★★★ THE READING THIS FILE SERVES: ORDER vs PRESERVATION ★★★★
 
     L5 (Law of Order) has TWO ASPECTS:
 
@@ -19,29 +23,41 @@
       — What has been distinguished does not un-distinguish.
       — This was ALSO treated as a postulate (Reading B of L5).
 
-    WHAT WE PROVED:
+    THE INTENDED DERIVATION:
       L5-ORDER → acts sequential → at any moment, finitely many completed
       → P4 (finite actuality)
       → each D(K) is a finite tree (FTree inductive = always finite)
       → infinite sequence of finite trees
-      → Kruskal: monotone subsequence EXISTS
-      → L5-PRESERVATION (for that subsequence) = THEOREM.
+      → Kruskal: an earlier tree embeds into a later one
+      → L5-PRESERVATION along a subsequence.
 
-    NOT CIRCULAR:
-      L5-ORDER → P4 → Kruskal → L5-PRESERVATION.
-      ORDER is the postulate. PRESERVATION is derived FROM order.
-      The derivation goes THROUGH finiteness (P4),
-      which is itself a consequence of ORDER (sequential acts).
+    WHAT IS PROVED HERE (audit of the foundation layer, 2026-12-06,
+    author's decision 100-a):
+
+    (a) With the premise "every step preserves"
+        ([forall k, tree_embed (D k) (D (S k))]) a monotone subsequence
+        exists — the identity one: [L5_from_consecutive],
+        [growing_history_has_monotone_subsequence],
+        [growing_history_has_pair], [L5_resolution_exists].  The premise
+        IS step-by-step preservation: these theorems return what they take.
+    (b) With NO premise of growth: any history whose trees are chains, in
+        any order ([preservation_pair_any_chains]), forks
+        ([preservation_pair_any_forks]) or trees of depth <= 1
+        ([preservation_pair_depth_le1]) contains an earlier tree embedded
+        into a later one.  This rests on the well-foundedness of nat
+        (settheory/KruskalTree.v, settheory/KruskalFull.v).
+    (c) HORIZON of this file: Kruskal's theorem for ARBITRARY finite
+        trees, and with it "preservation is inevitable for every
+        history".  It is not proved in the corpus
+        (settheory/KruskalFull.v says so).  The line is open: the
+        classical argument with L5 — one fixed order on trees — in place
+        of choice.
 
     WHAT REMAINS A LAW:
       L5-ORDER. "Logic has sequence and hierarchy."
       This cannot be derived — it IS the structure of distinction.
 
-    WHAT BECOMES A THEOREM:
-      L5-PRESERVATION. "Distinctions persist."
-      Persistence is INEVITABLE given finiteness + tree structure.
-
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -50,6 +66,7 @@ Import ListNotations.
 
 From ToS Require Import settheory.FiniteTreeEmbedding.
 From ToS Require Import settheory.KruskalTree.
+From ToS Require Import settheory.KruskalFull.
 
 (* ================================================================== *)
 (** ** Distinction histories                                           *)
@@ -114,16 +131,13 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(** ** P4 implies L5: the main theorems                                *)
+(** ** Growing histories: the pair and the subsequence                 *)
 (* ================================================================== *)
 
-(** L5-ORDER (sequential acts) → P4 (finite tree at each step)
-    → monotone growth → L5-PRESERVATION follows.
-    The identity subsequence witnesses it.
-
-    ★★★★ L5-PRESERVATION is DERIVED from L5-ORDER (via finiteness).
-    Not "P4 implies L5" (circular). But "ORDER implies PRESERVATION." *)
-Theorem P4_implies_L5_chain :
+(** The history of chains taken in their order: steps 0 and 1 give the
+    pair.  (Until 2026-12-06 the name was P4_implies_L5_chain; the
+    formula is unchanged.) *)
+Theorem growing_chain_has_pair :
   forall D : DistinctionHistory,
   (forall k, D k = chain k) ->
   exists i j : nat, (i < j)%nat /\ tree_embed (D i) (D j).
@@ -135,9 +149,10 @@ Proof.
     apply chain_embed_succ.
 Qed.
 
-(** More general: L5-ORDER → P4 → tree preservation is inevitable.
-    Name says "P4_implies_L5" for brevity. Full chain starts at L5-ORDER. *)
-Theorem P4_implies_L5_tree :
+(** With the premise of growth the pair is steps 0 and 1: the conclusion
+    is an instance of the premise.  (Until 2026-12-06 the name was
+    P4_implies_L5_tree; the formula is unchanged.) *)
+Theorem growing_history_has_pair :
   forall D : DistinctionHistory,
   (forall k, tree_embed (D k) (D (S k))) ->
   exists i j : nat, (i < j)%nat /\ tree_embed (D i) (D j).
@@ -148,17 +163,48 @@ Proof.
   - apply Hgrow.
 Qed.
 
-(** The full monotone subsequence version.
-    CORRECT READING: "For any distinction history (sequence of finite trees),
-    preservation along a subsequence is a THEOREM.
-    The ORDER that makes finiteness meaningful is still a LAW." *)
-Theorem P4_implies_L5_full :
+(** The monotone-subsequence form for a growing history: the identity
+    subsequence.  (Until 2026-12-06 the name was P4_implies_L5_full; the
+    formula is unchanged.) *)
+Theorem growing_history_has_monotone_subsequence :
   forall D : DistinctionHistory,
   (forall k, tree_embed (D k) (D (S k))) ->
   has_monotone_subsequence D.
 Proof.
   exact L5_from_consecutive.
 Qed.
+
+(* ================================================================== *)
+(** ** Preservation with NO premise of growth                          *)
+(* ================================================================== *)
+
+(** Any history whose trees are chains, taken in ANY order, contains an
+    earlier tree that embeds into a later one. *)
+Theorem preservation_pair_any_chains :
+  forall (D : DistinctionHistory) (h : nat -> nat),
+  (forall k, D k = chain (h k)) ->
+  exists i j : nat, (i < j)%nat /\ tree_embed (D i) (D j).
+Proof.
+  intros D h HD. destruct (kruskal_chains h) as [i [j [Hij He]]].
+  exists i, j. split; [exact Hij |]. rewrite !HD. exact He.
+Qed.
+
+(** The same for forks. *)
+Theorem preservation_pair_any_forks :
+  forall (D : DistinctionHistory) (h : nat -> nat),
+  (forall k, D k = fork (h k)) ->
+  exists i j : nat, (i < j)%nat /\ tree_embed (D i) (D j).
+Proof.
+  intros D h HD. destruct (kruskal_forks h) as [i [j [Hij He]]].
+  exists i, j. split; [exact Hij |]. rewrite !HD. exact He.
+Qed.
+
+(** The same for any history of trees of depth at most one. *)
+Theorem preservation_pair_depth_le1 :
+  forall D : DistinctionHistory,
+  (forall k, depth_le1 (D k)) ->
+  exists i j : nat, (i < j)%nat /\ tree_embed (D i) (D j).
+Proof. exact depth_le1_wqo. Qed.
 
 (* ================================================================== *)
 (** ** Constant histories: trivial resolution                          *)
@@ -202,14 +248,14 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(** ** Synthesis: L5 as a theorem of the framework                     *)
+(** ** Synthesis: the growing-history cases                            *)
 (* ================================================================== *)
 
-(** Synthesis: L5-PRESERVATION is a theorem, not a postulate.
-    Chain: L5-ORDER → P4 (finite trees) → Kruskal → L5-PRESERVATION.
-    Five laws remain: L1, L2, L3, L4, L5-ORDER.
-    L5-PRESERVATION = consequence of L5-ORDER + tree structure.
-    Not "five laws reduce to four." But "preservation follows from order." *)
+(** Synthesis of the cases with a premise of growth: a growing history,
+    the chains in their order, the forks in their order — each has a
+    monotone subsequence (the identity one).  The cases with no premise
+    of growth are the three theorems [preservation_pair_any_*] above;
+    the general case is the horizon (c) of the header. *)
 Theorem l5_as_theorem_synthesis :
   (forall D : DistinctionHistory,
    (forall k, tree_embed (D k) (D (S k))) ->
@@ -228,10 +274,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(** ** Philosophical significance                                      *)
+(** ** The reading and the status of its steps                         *)
 (* ================================================================== *)
 
-(** ★★★★ PHILOSOPHICAL SIGNIFICANCE ★★★★
+(** ★★★★ THE READING AND THE STATUS OF ITS STEPS ★★★★
 
     L5 (Law of Order) has TWO ASPECTS:
 
@@ -245,29 +291,26 @@ Qed.
       — What has been distinguished does not un-distinguish.
       — This was ALSO treated as a postulate (Reading B of L5).
 
-    WHAT WE PROVED:
-      L5-ORDER → acts sequential → at any moment, finitely many completed
-      → P4 (finite actuality)
-      → each D(K) is a finite tree (FTree inductive = always finite)
-      → infinite sequence of finite trees
-      → Kruskal: monotone subsequence EXISTS
-      → L5-PRESERVATION (for that subsequence) = THEOREM.
-
-    NOT CIRCULAR:
+    THE INTENDED DERIVATION:
       L5-ORDER → P4 → Kruskal → L5-PRESERVATION.
-      ORDER is the postulate. PRESERVATION is derived FROM order.
+      ORDER is the postulate. PRESERVATION is to be derived FROM order.
       The derivation goes THROUGH finiteness (P4),
       which is itself a consequence of ORDER (sequential acts).
+
+    STATUS OF ITS STEPS IN THIS FILE:
+      — proved with the premise of growth: the identity subsequence
+        (header, item (a));
+      — proved with no premise of growth: every history of chains, of
+        forks, of trees of depth <= 1 (item (b)) — from wqo_nat_le in
+        KruskalTree.v, by well-founded induction on nat, without axioms;
+      — horizon: Kruskal's theorem for arbitrary finite trees (item (c)).
+        With it "persistence is inevitable given finiteness + tree
+        structure" becomes a theorem for every history.
 
     WHAT REMAINS A LAW:
       L5-ORDER. "Logic has sequence and hierarchy."
       This cannot be derived — it IS the structure of distinction.
       Without order, there is no "first act," no "next act," no sequence.
-
-    WHAT BECOMES A THEOREM:
-      L5-PRESERVATION. "Distinctions persist."
-      Persistence is INEVITABLE given finiteness + tree structure.
-      Not because we postulate it, but because Kruskal forces it.
 
     SUBTLETY:
       Kruskal gives: ∃ SUBSEQUENCE with monotone embeddings.
@@ -276,9 +319,4 @@ Qed.
 
       L5-PRESERVATION = Kruskal (existence) + L5-Resolution (selection).
       Both are theorems/principles WITHIN L5-ORDER, not independent of it.
-
-    For the FULL Kruskal case (arbitrary sequences, not just growing
-    ones), we proved wqo_nat_le in KruskalTree.v using well-founded
-    induction on nat, which gives WQO for chain and fork families
-    without new axioms.
 *)

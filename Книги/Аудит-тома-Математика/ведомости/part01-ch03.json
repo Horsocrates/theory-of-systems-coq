@@ -44,10 +44,10 @@
    "line": 25,
    "theorem": "Law_of_SufficientReason",
    "file": "src/foundation/LawsFromDistinction.v",
-   "claim": "Закон Достаточного Основания $L4$ опирается на саму структуру записи как целого — через требование обоснований для всех полей; теоремой в файле представлена одна его сторона — самообоснование, выводимое из поля `exclusive`.",
+   "claim": "Закон Достаточного Основания $L4$ опирается на саму структуру записи как целого — через требование обоснований для всех полей; теоремами в файле представлены две его стороны: самообоснование сторон одного различения, выводимое из поля `exclusive`, и обоснованность — всякая цепь оснований на иерархии уровней конечна.",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): добавлено, что теоремой представлено самообоснование из поля exclusive (Law_of_SufficientReason, L4_contra — из L4_self_grounding, Distinction.v). Closed under the global context."
+   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): добавлено, что теоремой представлено самообоснование из поля exclusive (Law_of_SufficientReason, L4_contra — из L4_self_grounding, Distinction.v). Closed under the global context. [06.12.2026, аудит foundation, слово автора 101-а: фраза дополнена второй стороной — обоснованностью (L4_grounds_are_founded, Closed under the global context).]"
   },
   {
    "line": 27,
@@ -423,7 +423,7 @@
    "note": "`L4_self_grounding` (Distinction.v:128): `intros D p n. apply (exclusive D). split; [exact p | exact n]`. Closed under the global context. Равносильность форм проверена: `forall A B : Prop, (A -> ~ B) <-> ~ (A /\\ B)` (пробный `L4_form_iff_L2_form`, Closed) — структурная форма $L4$ есть структурная форма $L2$ в другой записи."
   },
   {
-   "line": 765,
+   "line": 783,
    "theorem": null,
    "claim": "Файл `LawsFromDistinction.v` представляет $L4$ в четырёх формах. Первые две — симметричные применения самообоснования к двум сторонам произвольного $D$; две последние — классические следствия для произвольной пропозиции.",
    "page_price": "",
@@ -431,7 +431,7 @@
    "note": "Четыре теоремы есть (:79, :84, :89, :94). Из двух последних на аксиому опирается одна: `L4_canonical` — Closed under the global context (глава сама называет её конструктивной на стр. 787–789), `L4_double_negation` — `Distinction.classic`."
   },
   {
-   "line": 779,
+   "line": 797,
    "theorem": "Law_of_SufficientReason",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Доказательство — одна строка: `exact L4_self_grounding`, где `L4_self_grounding` — вспомогательная лемма,[^3] выражающая самообоснование как утверждение о произвольной `Distinction`. Лемма опирается на поле `exclusive` (через эквивалентное преобразование).",
@@ -440,7 +440,7 @@
    "note": "Совпадает с исходником (:79–:81; Distinction.v:128). Closed under the global context."
   },
   {
-   "line": 794,
+   "line": 812,
    "theorem": "L4_contra",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Если имеет место отрицательная сторона, то положительная не имеет места. Это — симметричное к `Law_of_SufficientReason` утверждение, опирающееся на ту же структурную связь полей записи.",
@@ -449,7 +449,7 @@
    "note": "`Theorem L4_contra : forall D : Distinction, negative D -> ~ positive D` (:84) = `L4_contrapositive` (Distinction.v:133), из поля `exclusive`. Closed under the global context."
   },
   {
-   "line": 809,
+   "line": 827,
    "theorem": "L4_canonical",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Это — стандартное правило интуиционистской логики, доказуемое *конструктивно*, без обращения к `classic`.",
@@ -458,7 +458,7 @@
    "note": "`Theorem L4_canonical : forall P : Prop, P -> ~~P` (:89). Closed under the global context. Запись `Distinction` в утверждении не участвует."
   },
   {
-   "line": 828,
+   "line": 846,
    "theorem": "L4_double_negation",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Это — *классический* результат, не выводимый конструктивно: доказательство опирается на аксиому `classic` (применённую к произвольной $P$ для получения случаев $P$ или $\\neg P$, после чего рассуждение завершается обработкой каждого случая).",
@@ -467,7 +467,7 @@
    "note": "`Theorem L4_double_negation : forall P : Prop, ~~P -> P` (:94), `destruct (classic P)`. Print Assumptions: `Distinction.classic`. Текст доказательства на странице отличается от исходника именем гипотезы (`Hnnp` — `Hnn`)."
   },
   {
-   "line": 844,
+   "line": 862,
    "theorem": "L4_double_negation",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Несмотря на имя `L4_double_negation` и расположение в блоке $L4$, формальная зависимость этой теоремы — $L3$: устранение двойного отрицания доказывается через `destruct (classic P)` и потому опирается на классическую аксиому.",
@@ -476,7 +476,7 @@
    "note": "Соответствует компилятору: `Distinction.classic`."
   },
   {
-   "line": 858,
+   "line": 876,
    "theorem": "L4_witness",
    "file": "src/ToS_Axioms.v",
    "claim": "Её роль — обеспечить не произвольный *выбор*, а *свидетельствование* индивидуального существования: переход от утверждения `exists x, P x` к определённому свидетелю `{x | P x}`.",
@@ -485,7 +485,7 @@
    "note": "`Axiom L4_witness : forall (A : Type) (P : A -> Prop), (exists x, P x) -> {x : A | P x}` (ToS_Axioms.v:105): формулировка перехода названа верно. В файлах главы аксиома не используется. О соотношении с выбором — запись стр. 839."
   },
   {
-   "line": 861,
+   "line": 879,
    "theorem": "L4_witness",
    "file": "src/ToS_Axioms.v",
    "claim": "Это — формальный след тезиса о детерминированности существования, и его *не следует* смешивать с Аксиомой Выбора: Аксиома Выбора строит выбирающую функцию для произвольного семейства множеств, тогда как `L4_witness` извлекает свидетеля из *одного* факта существования.",
@@ -494,7 +494,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): фраза автора сохранена; следом добавлено, что по силе аксиома от выбора не отделена (записана без условия единственности свидетеля) и что граница проходит по единственности свидетеля — согласовано с главой 10.4."
   },
   {
-   "line": 957,
+   "line": 975,
    "theorem": "Level",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "В ToS-Coq эта структура — тип `Level`, определённый в файле `TheoryOfSystems_Core_ERR.v`.",
@@ -503,7 +503,7 @@
    "note": "`Inductive Level : Set := | L1 : Level | LS : Level -> Level` (TheoryOfSystems_Core_ERR.v:59); `L2 := LS L1`, `L3 := LS L2` (:63–:64). Одноимённых типов в формализации пять; глава называет файл."
   },
   {
-   "line": 965,
+   "line": 983,
    "theorem": "level_lt",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "На `Level` определён оператор строгого порядка $\\ll$ (формально `level_lt`, сокращённо `<<`); запись $l_1 \\ll l_2$ читается как: *$l_1$ более фундаментален, ближе к основанию, чем $l_2$*.",
@@ -512,7 +512,7 @@
    "note": "`Fixpoint level_lt` (:68), `Notation \"l1 << l2\"` (:74). Строгость порядка доказана: `level_lt_irrefl` (:96), `level_lt_trans` (:104), обе Closed."
   },
   {
-   "line": 969,
+   "line": 987,
    "theorem": "level_depth",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "Также определена функция `level_depth : Level -> nat`, дающая глубину каждого уровня.",
@@ -521,7 +521,7 @@
    "note": "`Fixpoint level_depth (l : Level) : nat` (:78): `L1` — 1, `LS l'` — `S (level_depth l')`."
   },
   {
-   "line": 982,
+   "line": 1000,
    "theorem": null,
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Файл `LawsFromDistinction.v` представляет $L5$ через пять теорем о свойствах типа `Level`.",
@@ -530,7 +530,7 @@
    "note": "`L5_hierarchy` (:111), `L5_transitivity` (:114), `L5_concrete` (:119), `L5_chain` (:123), `L5_no_infinite_descent` (:130); каждая — ссылка на лемму `TheoryOfSystems_Core_ERR.v`. Все Closed under the global context."
   },
   {
-   "line": 986,
+   "line": 1004,
    "theorem": "L5_hierarchy",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Никакой уровень не предшествует самому себе:",
@@ -539,7 +539,7 @@
    "note": "`Theorem L5_hierarchy : forall l : Level, ~ (l << l). Proof. exact level_lt_irrefl. Qed.` (:111). Closed under the global context."
   },
   {
-   "line": 1008,
+   "line": 1026,
    "theorem": "L5_transitivity",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Если $l_1$ предшествует $l_2$, а $l_2$ предшествует $l_3$, то $l_1$ предшествует $l_3$.",
@@ -548,7 +548,7 @@
    "note": "`Theorem L5_transitivity : forall l1 l2 l3 : Level, l1 << l2 -> l2 << l3 -> l1 << l3` (:114) = `level_lt_trans` (TheoryOfSystems_Core_ERR.v:104). Closed under the global context."
   },
   {
-   "line": 1021,
+   "line": 1039,
    "theorem": "L5_concrete",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Атомарный уровень $L_1$ предшествует уровню $L_2$. Это — не общее утверждение о произвольных уровнях, а конкретное — фиксирующее конкретное отношение в иерархии.",
@@ -557,7 +557,7 @@
    "note": "`Theorem L5_concrete : L1 << L2` (:119) = `L1_lt_L2` (TheoryOfSystems_Core_ERR.v:116). Closed under the global context. Слово «атомарный» расходится со стр. 941 той же главы (см. заметки, сомнительные места)."
   },
   {
-   "line": 1023,
+   "line": 1041,
    "theorem": null,
    "claim": "Аналогично доказывается $L_2 \\ll L_3$ и далее.",
    "page_price": "",
@@ -565,7 +565,7 @@
    "note": "`L2_lt_L3` (TheoryOfSystems_Core_ERR.v:119); общий шаг — `level_lt_succ : forall L, L << LS L` (foundation/TransfiniteInductionLevel.v:61). Closed."
   },
   {
-   "line": 1036,
+   "line": 1054,
    "theorem": "L5_chain",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Атомарный уровень предшествует второму, второй предшествует третьему.",
@@ -574,7 +574,7 @@
    "note": "`Theorem L5_chain : L1 << L2 /\\ L2 << L3` (:123). Closed under the global context. Текст доказательства на странице записан иначе, чем в исходнике (`split.` с двумя пунктами — `split; [… | …]`), тактики те же."
   },
   {
-   "line": 1041,
+   "line": 1059,
    "theorem": "L5_no_infinite_descent",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Глубина строго убывает вдоль порядка:",
@@ -583,7 +583,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): блок кода и разбор приведены к нынешней формулировке. L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (LawsFromDistinction.v; формулировка с июня 2026 г.). Closed under the global context."
   },
   {
-   "line": 1052,
+   "line": 1070,
    "theorem": "L5_no_infinite_descent",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Формально теорема доказывает утверждение о мере: каждый шаг вниз по порядку уменьшает натуральное число — глубину уровня.",
@@ -592,7 +592,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было — описание прежней формулировки («конечная натуральная глубина»). L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat (LawsFromDistinction.v; формулировка с июня 2026 г.). Closed under the global context."
   },
   {
-   "line": 1059,
+   "line": 1077,
    "theorem": "no_infinite_level_regress",
    "file": "src/foundation/MetaPairStrength.v",
    "claim": "доказано отдельно, без аксиом (`no_infinite_level_regress`, файл",
@@ -601,7 +601,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «сама теорема фиксирует лишь конечность глубины». no_infinite_level_regress : forall f : nat -> Level, ~ (forall n, level_lt (f (S n)) (f n)). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 1074,
+   "line": 1092,
    "theorem": null,
    "claim": "В отличие от $L1$–$L4$, теоремы $L5$ не привязаны к одной записи `Distinction`. Они работают с самостоятельной структурой — типом `Level` и оператором $\\ll$.",
    "page_price": "",
@@ -609,7 +609,7 @@
    "note": "Статус назван верно: ни одна из пяти теорем `L5_*` запись `Distinction` не упоминает; формальной связи между `Distinction` и `Level` в файлах главы нет."
   },
   {
-   "line": 1089,
+   "line": 1107,
    "theorem": null,
    "claim": "Пять теорем $L5$ — иррефлексивность, транзитивность, конкретные отношения, цепочка, отсутствие бесконечного нисхождения — характеризуют порядок $\\ll$ как строгий, транзитивный, конкретно реализуемый, и обоснованный снизу.",
    "page_price": "",
@@ -617,7 +617,7 @@
    "note": "С нынешней формулировкой `L5_no_infinite_descent` (убывание глубины) слова «обоснованный снизу» подтверждены: фундированность `level_lt_wf` получается из неё одной ссылкой на `well_founded_lt_compat` (foundation/TransfiniteInductionLevel.v:43, Closed)."
   },
   {
-   "line": 1142,
+   "line": 1160,
    "theorem": "five_laws_from_distinction",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Эти объединяющие теоремы собирают уже доказанное в одно утверждение и тем показывают, что законы работают *совместно* в одной и той же записи `Distinction`, в одной и той же иерархии `Level`, согласованно друг с другом.",
@@ -626,7 +626,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «не сумма уже сказанного, а самостоятельные формальные утверждения». Три из четырёх объединяющих теорем — конъюнкции доказанного; утверждение, которому два поля нужны вместе, названо следом (sides_codetermined)."
   },
   {
-   "line": 1152,
+   "line": 1170,
    "theorem": "five_laws_from_distinction",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Центральная объединяющая теорема в `LawsFromDistinction.v` формулирует все пять законов как совместное свойство произвольной `Distinction` в контексте уровней `Level`:",
@@ -635,7 +635,7 @@
    "note": "Блок кода совпадает с исходником (:139). Closed under the global context. Пятый член конъюнкции (`forall l : Level, ~ (l << l)`) от `D` не зависит; первый — рефлексивность; четвёртый равносилен второму."
   },
   {
-   "line": 1171,
+   "line": 1189,
    "theorem": "five_laws_from_distinction",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Объединяющая теорема даёт каждый из пяти законов в его *структурной* форме, не урезая её.",
@@ -644,7 +644,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «в его полной форме». В конъюнкции — по одной структурной форме каждого закона."
   },
   {
-   "line": 1177,
+   "line": 1195,
    "theorem": "five_laws_from_distinction",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Общая форма $L3$ для произвольной пропозиции (на аксиоме `classic`), контрапозиция и двойное отрицание из блока $L4$, транзитивность и убывание глубины из блока $L5$ в конъюнкцию не входят — поэтому теорема доказана без аксиом.",
@@ -653,7 +653,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «каждый из пяти конъюнктов есть закон в той же силе, в какой он разобран отдельно». five_laws_from_distinction — Closed under the global context."
   },
   {
-   "line": 1182,
+   "line": 1200,
    "theorem": "five_laws_from_distinction",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Доказательство теоремы — конъюнкция доказательств каждого из законов по отдельности",
@@ -662,7 +662,7 @@
    "note": "Соответствует исходнику (:145–:152): `split; reflexivity`, `exact (exclusive D)`, `exact (exhaustive D)`, шаг из `exclusive D`, `exact (level_lt_irrefl l)`."
   },
   {
-   "line": 1199,
+   "line": 1225,
    "theorem": "laws_consistent",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Утверждение: существует акт различения $D$, в котором положительная сторона имеет место, а отрицательная — не имеет.",
@@ -671,7 +671,7 @@
    "note": "`Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D` (:155). Аксиома здесь не нужна: свидетель `mkDistinction True False …` даёт то же утверждение без допущений (пробный `laws_consistent_free`, Closed). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`)."
   },
   {
-   "line": 1237,
+   "line": 1263,
    "theorem": "L1_L2_combined",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Первая теорема (`L1_L2_combined`) объединяет тождество положительной стороны и невозможность одновременного наличия положительной и отрицательной.",
@@ -680,7 +680,7 @@
    "note": "`forall D : Distinction, positive D = positive D /\\ ~ (positive D /\\ negative D)` (:179). Closed under the global context."
   },
   {
-   "line": 1243,
+   "line": 1269,
    "theorem": "L3_L4_combined",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Вторая теорема (`L3_L4_combined`) объединяет совместную исчерпанность и самообоснование.",
@@ -689,7 +689,7 @@
    "note": "`forall D : Distinction, (positive D \\/ negative D) /\\ (positive D -> ~ negative D)` (:188). Формулировка совпадает; о цене — запись стр. 1226."
   },
   {
-   "line": 1253,
+   "line": 1279,
    "theorem": "L1_L2_combined",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Это — структурное минимальное условие *любой определённости вообще*, доказуемое *полностью конструктивно*, без обращения к `classic`.",
@@ -698,7 +698,7 @@
    "note": "Print Assumptions `L1_L2_combined`: Closed under the global context."
   },
   {
-   "line": 1254,
+   "line": 1280,
    "theorem": "L3_L4_combined",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Это — структурное условие *полноты разделения*; сама парная теорема доказана без аксиом — исчерпанность берётся из поля `exhaustive`, — а зависимость от аксиомы `classic` появляется там, где различение строится для произвольной пропозиции (`distinction_of`).",
@@ -707,7 +707,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «появляется зависимость от аксиомы classic (через exhaustive)». L3_L4_combined — Closed under the global context."
   },
   {
-   "line": 1256,
+   "line": 1282,
    "theorem": "L3_L4_combined",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Парные объединения, таким образом, не дублируют общую пятёрку, а *структурируют* её на два блока: определённость и несовместность ($L1, L2$) и полноту с обоснованностью ($L3, L4$). Обе парные теоремы доказаны без аксиом; классической аксиомы требуют общие формы для произвольной пропозиции — `Law_of_ExcludedMiddle` и `L4_double_negation`.",
@@ -716,7 +716,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «условия, требующие классической аксиомы (L3, L4 в полной форме)». L1_L2_combined, L3_L4_combined — Closed; Law_of_ExcludedMiddle, L4_double_negation — Distinction.classic."
   },
   {
-   "line": 1266,
+   "line": 1292,
    "theorem": null,
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Двадцать две теоремы файла `LawsFromDistinction.v` — три формы для $L1$, три для $L2$, три для $L3$, четыре для $L4$, пять для $L5$, плюс четыре объединяющих — показывают совместно следующее.",
@@ -725,7 +725,7 @@
    "note": "3 + 3 + 3 + 4 + 5 + 4 = 22; в файле 22 `Theorem` и 22 `Qed.` (`L3_independence` сосчитана среди форм $L3$)."
   },
   {
-   "line": 1270,
+   "line": 1296,
    "theorem": null,
    "claim": "Запись `Distinction` с четырьмя полями и тип `Level` с оператором порядка — две согласованные части *одной* формализации, в которой все пять законов получают свои формальные представления: законы одного акта читаются из записи, закон порядка — из типа уровней (запись и тип объявлены отдельно; теоремы, связывающей различение с его уровнем, в файле нет).",
    "page_price": "",
@@ -733,7 +733,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «это одна формальная структура». Distinction и Level — два независимых объявления; фраза автора о чтении из одной структуры сохранена. Связь различения с уровнем — горизонт (новая конструкция)."
   },
   {
-   "line": 1284,
+   "line": 1310,
    "theorem": "L1_through_distinction",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "$L1$ — на поля `positive` и `negative` (через рефлексивность равенства на типе `Prop`; иных свойств записи доказательство не требует);",
@@ -742,7 +742,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «через рефлексивность их типов Prop»."
   },
   {
-   "line": 1286,
+   "line": 1312,
    "theorem": null,
    "claim": "$L3$ — на поле `exhaustive` (и на аксиому `classic` в общей форме);",
    "page_price": "classic в общей форме",
@@ -750,7 +750,7 @@
    "note": "Соответствует компилятору: `L3_from_distinction` — Closed; `Law_of_ExcludedMiddle` — `Distinction.classic`."
   },
   {
-   "line": 1287,
+   "line": 1313,
    "theorem": "L4_self_grounding",
    "file": "src/foundation/Distinction.v",
    "claim": "$L4$ — на лемму самообоснования, выводимую из поля `exclusive`;",
@@ -759,7 +759,7 @@
    "note": "`L4_self_grounding` (Distinction.v:128) выведена из `exclusive D`. $L2$ и $L4$ опираются тем самым на одно и то же поле."
   },
   {
-   "line": 1297,
+   "line": 1323,
    "theorem": null,
    "claim": "*если* мы хотим явно хранить положительную сторону, отрицательную сторону, их исключительность, их исчерпанность и уровень иерархии, *то* каждое из этих мест несёт отдельную, не сводимую к другим формальную работу — четыре поля `Distinction` плюс тип `Level`.",
    "page_price": "",
@@ -767,7 +767,7 @@
    "note": "Несводимость двух полей-доказательств друг к другу проверена пробным файлом (`L2_fails_without_exclusive`, `L3_fails_without_exhaustive`, Closed); в файлах главы таких утверждений нет. Уровень в записи не хранится: `Level` — отдельный тип."
   },
   {
-   "line": 1305,
+   "line": 1331,
    "theorem": "laws_consistent",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Теорема `laws_consistent` *не* является метатеоретическим доказательством непротиворечивости всей формальной системы Rocq или всей формализации ToS — внутренняя теорема Rocq такого доказательства дать не может.",
@@ -776,7 +776,7 @@
    "note": "Статус назван честно: утверждение теоремы — существование экземпляра записи. С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`)."
   },
   {
-   "line": 1308,
+   "line": 1334,
    "theorem": "laws_consistent",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Она показывает более скромный, но важный факт: запись `Distinction` *населена* конкретным экземпляром, в котором положительная сторона имеет место, а отрицательная — нет.",
@@ -785,7 +785,7 @@
    "note": "Соответствует утверждению (:155). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`)."
   },
   {
-   "line": 1324,
+   "line": 1350,
    "theorem": null,
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "Совокупность теорем `LawsFromDistinction.v` показывает иное — что простейший формализуемый объект (запись `Distinction`) уже несёт в себе законы одного акта — $L1$–$L4$ — как свои *структурные свойства*, доступные для машинной проверки, а закон порядка $L5$ столь же прямо читается из типа `Level`.",
@@ -794,7 +794,7 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «уже несёт в себе все пять законов». Теоремы L5 запись не упоминают — они о типе Level."
   },
   {
-   "line": 1336,
+   "line": 1362,
    "theorem": "L2_exclusivity",
    "file": "src/foundation/Distinction.v",
    "claim": "Лемма `L2_exclusivity` определена в файле `Distinction.v`.",
@@ -803,7 +803,7 @@
    "note": "Сноска 1 (знак на стр. 316). `Theorem L2_exclusivity` — foundation/Distinction.v:107."
   },
   {
-   "line": 1337,
+   "line": 1363,
    "theorem": "L3_totality",
    "file": "src/foundation/Distinction.v",
    "claim": "Лемма `L3_totality` определена в файле `Distinction.v`.",
@@ -812,7 +812,7 @@
    "note": "Сноска 2 (знак на стр. 556). `Theorem L3_totality` — foundation/Distinction.v:117."
   },
   {
-   "line": 1338,
+   "line": 1364,
    "theorem": "L4_self_grounding",
    "file": "src/foundation/Distinction.v",
    "claim": "Лемма `L4_self_grounding` определена в файле `Distinction.v`.",
@@ -821,7 +821,7 @@
    "note": "Сноска 3 (знак на стр. 758). `Theorem L4_self_grounding` — foundation/Distinction.v:128."
   },
   {
-   "line": 1340,
+   "line": 1366,
    "theorem": "level_lt_irrefl",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "Доказательство опирается на лемму `level_lt_irrefl` из файла `TheoryOfSystems_Core_ERR.v`.",
@@ -848,7 +848,7 @@
    "claim": "Глава 3 даёт формальный коррелят: без поля `exhaustive` теорема `L3_from_distinction` не была бы доказуемой — пара сторон, обе из которых ложны, удовлетворяет исключительности, и ни одна из сторон не имеет места (`third_way_without_exhaustive`, `exhaustive_not_from_exclusive`)."
   },
   {
-   "line": 866,
+   "line": 884,
    "page_price": "",
    "verdict": "ok",
    "note": "l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context (L4 — посылкой).",
@@ -857,7 +857,7 @@
    "claim": "По силе они при этом не разделены: аксиома записана без условия единственности свидетеля и, применённая к каждому члену семейства, даёт выбирающую функцию (`l4_statement_gives_functional_choice`); граница между L4 и выбором проходит по тому, единствен ли свидетель (Глава 10.4)."
   },
   {
-   "line": 1146,
+   "line": 1164,
    "page_price": "",
    "verdict": "ok",
    "note": "sides_codetermined : forall D, (negative D <-> ~ positive D) /\\ (positive D <-> ~ negative D). Closed under the global context. Ни из одного поля в отдельности не следует: codefinition_needs_exclusive, codefinition_needs_exhaustive.",
@@ -866,13 +866,58 @@
    "claim": "Утверждение, которому два правила записи нужны именно вместе, — со-определённость сторон (`sides_codetermined`): оно не следует ни из одного поля в отдельности."
   },
   {
-   "line": 1210,
+   "line": 1236,
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «универсальная конструкция distinction_of (P)… даёт нужный экземпляр». С шага 2 свидетель — mkDistinction True False …; Closed under the global context.",
    "theorem": "laws_consistent",
    "file": "src/foundation/LawsFromDistinction.v",
    "claim": "`laws_consistent` показывает, что построение возможно, — и показывает без аксиом: экземпляр предъявлен прямо, со сторонами `True` и `False`."
+  },
+  {
+   "line": 763,
+   "theorem": "L4_for_sides_is_exclusivity",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "Для сторон одного различения самообоснование и исключительность — одна формула; файл доказывает это отдельной теоремой `L4_for_sides_is_exclusivity`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). L4_for_sides_is_exclusivity : forall D, (positive D -> ~ negative D) <-> ~ (positive D /\\ negative D). Closed under the global context."
+  },
+  {
+   "line": 767,
+   "theorem": "L4_grounds_are_founded",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "На иерархии уровней это теорема без посылок:",
+   "page_price": "без посылок",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Блок кода совпадает с исходником; доказательство — exact no_infinite_level_regress (MetaPairStrength.v). Closed under the global context."
+  },
+  {
+   "line": 776,
+   "theorem": "order_does_not_give_anti_regress",
+   "file": "src/foundation/MetaPairStrength.v",
+   "claim": "Один порядок этого не даёт: строгий порядок целых чисел имеет бесконечный спуск (`order_does_not_give_anti_regress`, файл `MetaPairStrength.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). order_does_not_give_anti_regress : exists (V : Type) (R : V -> V -> Prop), strict_order R /\\ has_infinite_descent R; свидетель — целые числа с порядком «меньше». Closed under the global context."
+  },
+  {
+   "line": 1207,
+   "theorem": "five_laws_from_distinction",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "В этой конъюнкции конъюнкт $L4$ по форме совпадает с конъюнктом $L2$, а конъюнкт $L1$ — рефлексивность равенства.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Соответствует исходнику: четвёртый конъюнкт `positive D -> ~ negative D` равносилен второму (L4_for_sides_is_exclusivity); первый доказан `reflexivity`."
+  },
+  {
+   "line": 1208,
+   "theorem": "laws_by_own_content",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "Законы, каждый своим содержанием, собраны в теореме `laws_by_own_content`: $L2$ и $L3$ — два поля записи; $L4$ — обоснованность, конечность всякой цепи оснований по уровням; $L5$ — строгий порядок уровней; последний конъюнкт — свидетельство того, что обоснованность есть содержание сверх порядка. Теорема доказана без аксиом.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Четыре конъюнкта: поля exclusive и exhaustive для всякого различения; нет бесконечного спуска уровней; strict_order level_lt; существует строгий порядок с бесконечным спуском. Closed under the global context."
   }
  ]
 }
