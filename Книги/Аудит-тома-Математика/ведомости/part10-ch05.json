@@ -353,10 +353,10 @@
   {
    "line": 163,
    "theorem": null,
-   "claim": "Крускала для конкретных семейств и конечную детерминированность игр), полную карту аксиомных цен и честную «стену» — полную теорему Крускала, борелевскую детерминированность, метатеоретическую независимость, — куда ToS не заходит.",
+   "claim": "теорему Крускала — для конкретных семейств без аксиом и для произвольных конечных деревьев ценой L3 — и конечную детерминированность игр), полную карту аксиомных цен и честную «стену» — борелевскую детерминированность, метатеоретическую независимость, — куда ToS не заходит.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Проверено на статус: в settheory/KruskalFull.v полная теорема записана определением `kruskal_full_statement` (:158) и не доказана, доказаны отдельные семейства (`L5_from_kruskal`, :166); settheory/BorelDeterminacy.v — игры конечной длины. Слову «стена» это соответствует; подробная сверка — в аудите главы X.6. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
+   "note": "исправлено 06.12.2026 (аудит foundation, шаг 5, слово автора 112-а): было «WQO-результаты Крускала для конкретных семейств … честную «стену» — полную теорему Крускала, борелевскую детерминированность…». Полная теорема Крускала доказана: settheory/KruskalTheorem.v, kruskal_full (Print Assumptions: Classical_Prop.classic) — из «стены» убрана. settheory/BorelDeterminacy.v — игры конечной длины; борелевская детерминированность в корпусе не построена (ChoicePriceMap: RBorelDeterminacy = PHorizon). Подробная сверка — в ведомости главы X.6."
   },
   {
    "line": 173,
@@ -773,6 +773,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/CantorNormalForm.v:497: Corollary valid_hbase_unique : forall (B : nat) (u v : CTree), (2 <= B)%nat -> valid_hbase B u -> valid_hbase B v -> eval_hbase B u = eval_hbase B v -> u = v."
+  },
+  {
+   "line": 163,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "теорему Крускала — для конкретных семейств без аксиом и для произвольных конечных деревьев ценой L3",
+   "page_price": "classic (L3)",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (112-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic."
   }
  ]
 }

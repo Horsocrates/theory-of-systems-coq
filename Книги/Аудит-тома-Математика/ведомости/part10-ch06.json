@@ -80,10 +80,10 @@
    "line": 30,
    "theorem": "kruskal_chains",
    "file": "src/settheory/KruskalTree.v",
-   "claim": "*Теорема Крускала*: конечные деревья wqo под гомеоморфным вложением — доказано для конкретных семейств (цепи, вилки, деревья глубины $\\le 1$).[^2]",
+   "claim": "*Теорема Крускала*: конечные деревья wqo под гомеоморфным вложением — без аксиом доказано для конкретных семейств (цепи, вилки, деревья глубины $\\le 1$)",
    "page_price": "",
    "verdict": "ok",
-   "note": "Семейства цепей и вилок: kruskal_chains, kruskal_forks (KruskalTree.v:265, 276) — is_wqo по любой последовательности цепей (вилок); звёзды: depth1_wqo (KruskalFull.v:129); все Closed. «Растущие последовательности» — growing_wqo, утверждение повторяет свою посылку (см. запись строки 172). Последовательности, где листья чередуются со звёздами, depth1_wqo не покрывает (в пробном файле CheckKruskal.v покрыты, Closed)."
+   "note": "Семейства цепей и вилок: kruskal_chains, kruskal_forks (KruskalTree.v:265, 276) — is_wqo по любой последовательности цепей (вилок); звёзды: depth1_wqo (KruskalFull.v:129); все Closed. «Растущие последовательности» — growing_wqo, утверждение повторяет свою посылку (см. запись строки 172). Последовательности, где листья чередуются со звёздами, depth1_wqo не покрывает (в пробном файле CheckKruskal.v покрыты, Closed). [06.12.2026, 109-а: фраза страницы дополнена полной теоремой; цитата обновлена. Эта запись — о семействах; полная теорема — отдельной записью той же строки.]"
   },
   {
    "line": 32,
@@ -512,19 +512,19 @@
    "line": 152,
    "theorem": null,
    "file": null,
-   "claim": "структурно разделённых замкнутых совокупностей (ценой L3 и L4, Глава IV.5), общая лемма Хигмана над любым конечным алфавитом (вместе с гибридом Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$) и wqo-результаты Крускала для конкретных семейств, конечная",
+   "claim": "структурно разделённых замкнутых совокупностей (ценой L3 и L4, Глава IV.5), общая лемма Хигмана над любым конечным алфавитом (вместе с гибридом Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$), теорема Крускала — для конкретных семейств без аксиом и для произвольных конечных деревьев ценой L3, — конечная",
    "page_price": "",
    "verdict": "ok",
-   "note": "Крускал — цепи, вилки, звёзды (kruskal_chains, kruskal_forks, depth1_wqo); Хигман — один алфавит, однобуквенный (higman_unit). См. запись строки 29. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "исправлено 06.12.2026 (109-а): было «и wqo-результаты Крускала для конкретных семейств». Крускал: семейства — kruskal_chains, kruskal_forks, depth1_wqo, depth_le1_wqo (Closed); произвольные конечные деревья — kruskal_full (settheory/KruskalTheorem.v, classic). Хигман над любым конечным алфавитом — settheory/HigmanGeneralAlphabet.v (см. запись строки 29). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 152,
    "theorem": "finite_game_strategically_determined",
    "file": "src/foundation/FiniteGameDeterminacy.v",
-   "claim": "для конкретных семейств, конечная детерминированность.",
+   "claim": "для произвольных конечных деревьев ценой L3, — конечная детерминированность.",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась. finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness."
+   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась. finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. [06.12.2026, 109-а: соседние слова страницы изменены; цитата обновлена, утверждение о детерминированности прежнее.]"
   },
   {
    "line": 153,
@@ -1245,6 +1245,69 @@
    "page_price": "classic (L3)",
    "verdict": "ok",
    "note": "Сверено 06.12.2026 (111-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic."
+  },
+  {
+   "line": 32,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "а для произвольных конечных деревьев — на одной `classic` (`kruskal_full`, `KruskalTheorem`): на месте выбора стоит один закреплённый порядок на деревьях (L5), и наименьшая плохая история строится правилом над конечными началами.[^2]",
+   "page_price": "classic",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Закреплённый порядок — вложение tree_code : FTree -> nat (settheory/TreeEmbedOrder.v, tree_code_inj, Closed); наименьшая плохая история — min_bad (settheory/MinimalBadRule.v): правило вида nat -> A -> Prop, заданное над конечными началами (Start, run). Фраза страницы написана при этой сверке."
+  },
+  {
+   "line": 39,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "а полная теорема доказана ценой L3 (`classic`; `kruskal_full`): на месте выбора в её доказательстве стоит один закреплённый порядок на деревьях (L5)",
+   "page_price": "classic (L3)",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (109-а): было «проводит конструктивные ядра конкретных семейств — не приписывая себе полную теорему». settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Аксиома выбора и L4_witness в kruskal_full не входят."
+  },
+  {
+   "line": 45,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "Крускал — для конкретных семейств без аксиом, для произвольных конечных деревьев ценой L3",
+   "page_price": "classic (L3)",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (109-а). Семейства: kruskal_chains, kruskal_forks (KruskalTree.v), depth1_wqo, depth_le1_wqo (KruskalFull.v) — Closed. Произвольные деревья: settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic."
+  },
+  {
+   "line": 45,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "Полная теорема Крускала стоит на исключённом третьем: выбор в ней заменён закреплённым порядком (L5).",
+   "page_price": "classic (L3)",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (109-а): было «Для теоремы Крускала это ядро, а не полная общность». settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Порядок — tree_code (TreeEmbedOrder.v)."
+  },
+  {
+   "line": 85,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "полная теорема Крускала с горизонта перешла в ярус `classic` — `kruskal_full`; открытой остаётся её форма без аксиом",
+   "page_price": "classic",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Строка карты цен: full_kruskal_costs_classic : price RFullKruskal = PL3 (settheory/ChoicePriceMap.v). Формы полной теоремы без аксиом в корпусе нет: без аксиом доказаны семейства (KruskalTree.v, KruskalFull.v)."
+  },
+  {
+   "line": 152,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "теорема Крускала — для конкретных семейств без аксиом и для произвольных конечных деревьев ценой L3",
+   "page_price": "classic (L3)",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic."
+  },
+  {
+   "line": 173,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "Полная теорема — `KruskalTheorem.v` (`kruskal_full`; 9 Qed) и пять файлов её опоры: `MinimalBadRule.v`, `WordFixedOrder.v`, `TreeEmbedOrder.v`, `RuleSubsequence.v`, `HigmanRule.v`; цена по `Print Assumptions` — `classic`.",
+   "page_price": "classic",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Число Qed по файлам: KruskalTheorem.v 9, MinimalBadRule.v 24, WordFixedOrder.v 10, TreeEmbedOrder.v 13, RuleSubsequence.v 13, HigmanRule.v 5. В KruskalTheorem.v одно утверждение (kruskal_monotone_subseq, восходящая под-история функцией) стоит на classic и L4_witness; сама kruskal_full — на classic."
   }
  ]
 }

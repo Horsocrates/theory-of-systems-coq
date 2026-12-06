@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 532; записей с файлом: 7135.**
+**Файлов формализации, названных в проверенных главах: 536; записей с файлом: 7148.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -419,12 +419,16 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1063 | `src/settheory/FiniteTreeEmbedding.v` | 3 | 1 | 0 |
 | 1932 | `src/settheory/HigmanGeneralAlphabet.v` | 22 | 1 | 0 |
 | 1064 | `src/settheory/HigmanLemma.v` | 12 | 2 | 0 |
-| — | `src/settheory/HigmanRule.v` | 2 | 1 | 0 |
+| — | `src/settheory/HigmanRule.v` | 3 | 1 | 0 |
 | 1065 | `src/settheory/KruskalFull.v` | 5 | 2 | 0 |
-| — | `src/settheory/KruskalTheorem.v` | 6 | 2 | 0 |
+| — | `src/settheory/KruskalTheorem.v` | 14 | 3 | 0 |
 | 1066 | `src/settheory/KruskalTree.v` | 8 | 2 | 0 |
 | — | `src/settheory/ListModes.v` | 11 | 3 | 0 |
+| — | `src/settheory/MinimalBadRule.v` | 1 | 1 | 0 |
+| — | `src/settheory/RuleSubsequence.v` | 1 | 1 | 0 |
 | 1067 | `src/settheory/StructuralWellOrdersWithoutChoice.v` | 1 | 1 | 0 |
+| — | `src/settheory/TreeEmbedOrder.v` | 1 | 1 | 0 |
+| — | `src/settheory/WordFixedOrder.v` | 1 | 1 | 0 |
 | 2146 | `src/settheory/ZermeloDeterminacy.v` | 6 | 1 | 0 |
 | 1068 | `src/ShrinkingIntervals_ERR.v` | 69 | 12 | 0 |
 | 1869 | `src/Sqrt2Approx.v` | 1 | 1 | 0 |
@@ -3240,7 +3244,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `mover_wins` (28) | Fixpoint | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 178 | верно | упоминание имени (Fixpoint); проверено существование |
 | `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | finite_game_strategically_determined — Closed under the global context (шаг 7). |
 | `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась; слова теперь опираются на теорему, связывающую обратную индукцию с выигрышем. finite_game_strategically_determined : forall g, (Win g \/ Lose g) /\ ~ (Win g /\ Lose g) /\ (mover_wins g = true <-> Win g) /\ (mover_wins g = false <-> Lose g). Closed under the global context. Прежняя finite_game_determined утверждала лишь, что булево значение равно true или false. |
-| `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась. finite_game_strategically_determined : forall g, (Win g \/ Lose g) /\ ~ (Win g /\ Lose g) /\ (mover_wins g = true <-> Win g) /\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. |
+| `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась. finite_game_strategically_determined : forall g, (Win g \/ Lose g) /\ ~ (Win g /\ Lose g) /\ (mover_wins g = true <-> Win g) /\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. [06.12.2026, 109-а: соседние слова страницы изменены; цитата обновлена, утверждение о детерминированности прежнее.] |
 | `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): было «…и конечная (цермеловская) детерминированность». finite_game_strategically_determined : forall g, (Win g \/ Lose g) /\ ~ (Win g /\ Lose g) /\ (mover_wins g = true <-> Win g) /\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | finite_game_strategically_determined : forall g, (Win g \/ Lose g) /\ ~ (Win g /\ Lose g) /\ (mover_wins g = true <-> Win g) /\ (mover_wins g = false <-> Lose g). Closed under the global context. |
 | `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора). finite_game_strategically_determined : forall g, (Win g \/ Lose g) /\ ~ (Win g /\ Lose g) /\ (mover_wins g = true <-> Win g) /\ (mover_wins g = false <-> Lose g). Closed under the global context. |
@@ -9437,6 +9441,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | `HigmanRule` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | упоминание файла; проверено существование |
 | `higman_rule` (75) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | Сверено 06.12.2026 (106-а). settheory/HigmanRule.v: Theorem higman_rule : rwqo (Forall Dom) (lemb R) при вложении code алфавита в nat, транзитивном R и rwqo Dom R. Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке. |
 
 ---
@@ -9458,11 +9463,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | I.3 Вывод законов логики из Distinction, стр. 1083 | верно | упоминание файла; проверено существование |
-| `KruskalTheorem` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | имя модуля; файл существует |
-| _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 178 | верно | упоминание файла; проверено существование |
+| `KruskalTheorem` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 56 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173, 178 | верно | упоминание файла; проверено существование |
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 1083 | верно | Сверено 06.12.2026 (103-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Сохранение на каждом шаге (forall k, tree_embed (D k) (D (S k))) остаётся посылкой — foundation/L5_as_Theorem.v, пункт (a) шапки. Фраза страницы написана при этой сверке. |
-| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56, 178 | верно | Сверено 06.12.2026 (106-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке по утверждению теоремы. |
-| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56, 178 | верно | Сверено 06.12.2026 (111-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 163 | верно | Сверено 06.12.2026 (112-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Закреплённый порядок — вложение tree_code : FTree -> nat (settheory/TreeEmbedOrder.v, tree_code_inj, Closed); наименьшая плохая история — min_bad (settheory/MinimalBadRule.v): правило вида nat -> A -> Prop, заданное над конечными началами (Start, run). Фраза страницы написана при этой сверке. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а): было «проводит конструктивные ядра конкретных семейств — не приписывая себе полную теорему». settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Аксиома выбора и L4_witness в kruskal_full не входят. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а). Семейства: kruskal_chains, kruskal_forks (KruskalTree.v), depth1_wqo, depth_le1_wqo (KruskalFull.v) — Closed. Произвольные деревья: settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а): было «Для теоремы Крускала это ядро, а не полная общность». settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Порядок — tree_code (TreeEmbedOrder.v). |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (106-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке по утверждению теоремы. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Строка карты цен: full_kruskal_costs_classic : price RFullKruskal = PL3 (settheory/ChoicePriceMap.v). Формы полной теоремы без аксиом в корпусе нет: без аксиом доказаны семейства (KruskalTree.v, KruskalFull.v). |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Число Qed по файлам: KruskalTheorem.v 9, MinimalBadRule.v 24, WordFixedOrder.v 10, TreeEmbedOrder.v 13, RuleSubsequence.v 13, HigmanRule.v 5. В KruskalTheorem.v одно утверждение (kruskal_monotone_subseq, восходящая под-история функцией) стоит на classic и L4_witness; сама kruskal_full — на classic. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (111-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. |
 
 ---
 
@@ -9471,7 +9484,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | упоминание файла; проверено существование |
-| `kruskal_chains` (265) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | Семейства цепей и вилок: kruskal_chains, kruskal_forks (KruskalTree.v:265, 276) — is_wqo по любой последовательности цепей (вилок); звёзды: depth1_wqo (KruskalFull.v:129); все Closed. «Растущие последовательности» — growing_wqo, утверждение повторяет свою посылку (см. запись строки 172). Последовательности, где листья чередуются со звёздами, depth1_wqo не покрывает (в пробном файле CheckKruskal.v покрыты, Closed). |
+| `kruskal_chains` (265) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | Семейства цепей и вилок: kruskal_chains, kruskal_forks (KruskalTree.v:265, 276) — is_wqo по любой последовательности цепей (вилок); звёзды: depth1_wqo (KruskalFull.v:129); все Closed. «Растущие последовательности» — growing_wqo, утверждение повторяет свою посылку (см. запись строки 172). Последовательности, где листья чередуются со звёздами, depth1_wqo не покрывает (в пробном файле CheckKruskal.v покрыты, Closed). [06.12.2026, 109-а: фраза страницы дополнена полной теоремой; цитата обновлена. Эта запись — о семействах; полная теорема — отдельной записью той же строки.] |
 | `kruskal_chains` (265) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | исправлено 12.11 (перенесено из яруса classic); `kruskal_forks` (KruskalTree.v:276) — тоже без допущений |
 | `kruskal_chains` (265) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): было имя chain_wqo — лемма об одной фиксированной последовательности. kruskal_chains : is_wqo (fun m n => tree_embed (chain m) (chain n)) — любая последовательность цепей. Closed under the global context. |
 | `kruskal_chains` (265) | Lemma | Closed under the global context | Формализация, стр. 95 | верно | сверена цена; формулировка — при аудите части |
@@ -9499,11 +9512,43 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #— — `src/settheory/MinimalBadRule.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | упоминание файла; проверено существование |
+
+---
+
+## #— — `src/settheory/RuleSubsequence.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1067 — `src/settheory/StructuralWellOrdersWithoutChoice.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 174 | верно | упоминание файла; проверено существование |
+
+---
+
+## #— — `src/settheory/TreeEmbedOrder.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | упоминание файла; проверено существование |
+
+---
+
+## #— — `src/settheory/WordFixedOrder.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | упоминание файла; проверено существование |
 
 ---
 
