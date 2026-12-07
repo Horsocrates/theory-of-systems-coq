@@ -16059,7 +16059,7 @@
   "checked": "2026-11-13",
   "note": "`Law_of_SufficientReason : forall D, positive D -> ~ negative D` (LawsFromDistinction.v:79) — повторяет `L4_self_grounding`. Closed. Статус «теорема о записи» честный: источник (поле `exclusive`) назван.",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -19196,7 +19196,7 @@
   "checked": "2026-11-13",
   "note": "five_laws_from_distinction (LawsFromDistinction.v:139): для всякой D — L1 (сторона равна себе, reflexivity), L2 и L3 (поля exclusive и exhaustive записи), L4 (positive D -> ~ negative D, из exclusive), L5 (forall l, ~ (l << l); от D не зависит). Closed under the global context. Слова «несёт в себе как структурные свойства» этому соответствуют: L2 и L3 даны полями записи. Для произвольной пропозиции запись строится на аксиоме classic (distinction_of, Distinction.v:75).",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -19219,7 +19219,7 @@
    41
   ],
   "auto": true,
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -19255,7 +19255,7 @@
   "checked": "2026-11-13",
   "note": "Первое звено: теорема вида «для всякой D : Distinction — пять законов» есть (LawsFromDistinction.v:139), Closed under the global context. Заключение она получает из полей записи (L2, L3), из reflexivity (L1) и из порядка на Level (L5). О втором звене — следующая запись.",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -19356,7 +19356,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): было «выведенные в Главе 3». L3 для произвольной пропозиции — аксиома classic.",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -21039,7 +21039,7 @@
    1193,
    2046
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -21155,7 +21155,7 @@
    1193,
    2046
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -21294,7 +21294,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «Их вывод в Rocq как теорем (Глава 3)».",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -21799,7 +21799,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «формальный вывод законов из этой записи».",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -21923,7 +21923,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «как теоремы, выведенные в Главе 3». L3_from_distinction читает поле exhaustive; Closed under the global context.",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -22495,7 +22495,7 @@
   "checked": "2026-11-13",
   "note": "В `distinction_of` поле заполнено термом `fun H => match H with conj p np => np p end`. То же утверждение — `L2_canonical : forall P : Prop, ~ (P /\\ ~P)` (:55) и `Law_of_NonContradiction` (:45): Closed under the global context.",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -22741,7 +22741,7 @@
    1193,
    2046
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -24505,7 +24505,7 @@
   "lines": [
    678
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -24526,7 +24526,7 @@
   "lines": [
    678
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -25146,7 +25146,7 @@
   "lines": [
    678
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -25228,7 +25228,7 @@
    558,
    1572
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -25267,7 +25267,7 @@
    583,
    1573
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -25490,7 +25490,7 @@
   "lines": [
    678
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -25514,7 +25514,7 @@
    1573
   ],
   "auto": true,
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -26107,7 +26107,7 @@
    583,
    1573
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -26892,7 +26892,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): фраза не менялась; следом сказано, что закон L3 для произвольной пропозиции принадлежит слою B, а теоремами слоя C о нём являются поле exhaustive построенной записи и L3_binarity.",
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -57526,7 +57526,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 14.11 (Часть II, шаг 4, слово автора): сноска 3. Леммы о порядке (level_lt_irrefl, level_lt_trans, level_lt_depth) доказаны в основном файле; L5_hierarchy, L5_transitivity, L5_no_infinite_descent (LawsFromDistinction.v) закрыты `exact` этими леммами.",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-02",
@@ -57548,7 +57548,7 @@
    1192
   ],
   "auto": true,
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-02",
@@ -131940,7 +131940,7 @@
    187,
    259
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132050,7 +132050,7 @@
    318,
    377
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132113,7 +132113,7 @@
    627,
    636
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132135,7 +132135,7 @@
    788,
    813
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132272,7 +132272,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Файл существует; строки подключения (:10–:11) совпадают с блоком кода страницы.",
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132293,7 +132293,7 @@
   "lines": [
    124
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132333,7 +132333,7 @@
    589,
    605
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132427,7 +132427,7 @@
   "lines": [
    172
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132472,7 +132472,7 @@
    187,
    259
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132494,7 +132494,7 @@
    202,
    261
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132534,7 +132534,7 @@
    187,
    259
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132600,7 +132600,7 @@
   "lines": [
    309
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132621,7 +132621,7 @@
   "lines": [
    309
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132664,7 +132664,7 @@
    298,
    352
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132709,7 +132709,7 @@
    318,
    377
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132732,7 +132732,7 @@
    352,
    829
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -132771,7 +132771,7 @@
    318,
    377
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133013,7 +133013,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий есть: LawsFromDistinction.v:71–72, дословно (кавычки в исходнике прямые). Стоит он после `L3_from_distinction`; сама аксиома объявлена в `Distinction.v:36`, где рядом сходный комментарий (:34–35).",
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133110,7 +133110,7 @@
    575,
    1286
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133158,7 +133158,7 @@
    627,
    636
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133212,7 +133212,7 @@
    589,
    605
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133256,7 +133256,7 @@
    589,
    605
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133281,7 +133281,7 @@
    627,
    636
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133327,7 +133327,7 @@
    627,
    636
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133387,7 +133387,7 @@
    788,
    813
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133431,7 +133431,7 @@
   "lines": [
    765
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133450,7 +133450,7 @@
   "checked": "2026-11-13",
   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Блок кода совпадает с исходником; доказательство — exact no_infinite_level_regress (MetaPairStrength.v). Closed under the global context.",
   "lines": [],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133533,7 +133533,7 @@
    788,
    813
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133554,7 +133554,7 @@
   "lines": [
    803
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133576,7 +133576,7 @@
    816,
    852
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133601,7 +133601,7 @@
    867,
    1287
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133626,7 +133626,7 @@
    867,
    1287
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133818,7 +133818,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "`L5_hierarchy` (:111), `L5_transitivity` (:114), `L5_concrete` (:119), `L5_chain` (:123), `L5_no_infinite_descent` (:130); каждая — ссылка на лемму `TheoryOfSystems_Core_ERR.v`. Все Closed under the global context.",
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133839,7 +133839,7 @@
   "lines": [
    1003
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133860,7 +133860,7 @@
   "lines": [
    1017
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133881,7 +133881,7 @@
   "lines": [
    1031
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133919,7 +133919,7 @@
   "lines": [
    1044
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133941,7 +133941,7 @@
    1058,
    1068
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -133963,7 +133963,7 @@
    1058,
    1068
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134126,7 +134126,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134169,7 +134169,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134190,7 +134190,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134211,7 +134211,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134232,7 +134232,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134253,7 +134253,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134274,7 +134274,7 @@
   "lines": [
    1209
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134298,7 +134298,7 @@
    1330,
    1331
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134322,7 +134322,7 @@
    1330,
    1331
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134365,7 +134365,7 @@
    1249,
    1263
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134387,7 +134387,7 @@
    1249,
    1269
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134409,7 +134409,7 @@
    1249,
    1263
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134431,7 +134431,7 @@
    1249,
    1269
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134453,7 +134453,7 @@
    1249,
    1269
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134471,7 +134471,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "3 + 3 + 3 + 4 + 5 + 4 = 22; в файле 22 `Theorem` и 22 `Qed.` (`L3_independence` сосчитана среди форм $L3$).",
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134511,7 +134511,7 @@
    187,
    259
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134592,7 +134592,7 @@
    1330,
    1331
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134616,7 +134616,7 @@
    1330,
    1331
   ],
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
@@ -134634,7 +134634,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «уже несёт в себе все пять законов». Теоремы L5 запись не упоминают — они о типе Level.",
-  "file_sha": "e6f9cbb9674ec65ecf3747f4b85e29f1c76da659"
+  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
  },
  {
   "batch": "audit-part-01",
