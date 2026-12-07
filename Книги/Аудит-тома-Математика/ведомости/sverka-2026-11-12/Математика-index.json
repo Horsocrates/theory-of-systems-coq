@@ -30,6 +30,24 @@
    "verdict": "ok",
    "note": "исправлено 12.11 (Часть V, шаг 1, слово автора): было «экстремум — с исключённым третьим»; после правки формализации 12.11 (x_between_grid_points доказана вычислением; местная Axiom classic из EVT_idx.v снята) Print Assumptions для EVT_strong_process (EVT_idx.v), EVT_complete (EVT_ERR.v) и всей цепочки — Closed under the global context",
    "line": 96
+  },
+  {
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "с исключённым третьим — теорема Краскала для произвольных конечных деревьев",
+   "page_price": "исключённое третье",
+   "verdict": "ok",
+   "note": "Добавлено 07.12.2026 (аудит foundation, шаг 5, слово автора 118-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic.",
+   "line": 54
+  },
+  {
+   "theorem": "dickson_pair",
+   "file": "src/settheory/HigmanLemma.v",
+   "claim": "однобуквенный алфавит), лемма Диксона для пар",
+   "page_price": "без допущений",
+   "verdict": "ok",
+   "note": "исправлено 07.12.2026 (118-а): было «с исключённым третьим — лемма Диксона для пар». settheory/HigmanLemma.v: dickson_pair — Closed under the global context (доказана конструктивно через dickson_pair_constructive с шага 7 Части X, 13.11); страница «Формализация» ставит ей «нет».",
+   "line": 54
   }
  ],
  "root": "library"
