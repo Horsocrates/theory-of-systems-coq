@@ -440,7 +440,7 @@
    "claim": "В конечной ситуации — когда индексное семейство экзистенциалов конечно — выбор делается через $L5$-механизм, как описано выше.",
    "page_price": "",
    "verdict": "ok",
-   "note": "`P4_eliminates_AC_finite` (:217) и `finite_choice_works` (P4ProhibitsAC.v:171): для семейства непустых списков натуральных чисел и индексов i < N значение — голова списка. Доказано для списков (элемент предъявлен), а не для экзистенциалов `exists x, P x`; конечный выбор для экзистенциалов тоже верен без аксиом (`finite_choice_for_existentials`, Check4.v), в репозитории такой леммы нет."
+   "note": "`P4_eliminates_AC_finite` (:297) и `finite_choice_works` (P4ProhibitsAC.v:171): для семейства непустых списков натуральных чисел и индексов i < N значение — голова списка. Доказано для списков (элемент предъявлен), а не для экзистенциалов `exists x, P x`; конечный выбор для экзистенциалов тоже верен без аксиом (`finite_choice_for_existentials`, Check4.v), в репозитории такой леммы нет."
   },
   {
    "line": 950,
@@ -607,7 +607,7 @@
    "claim": "В репозитории формализован *более простой* механизм, чем полный механизм статуса, разобранный в § 6.6.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формализованы `l5_resolve_gen` с теоремами о результате (src/L5Resolution.v:76, :160–:224) и `L5_choose` (foundation/P4_Eliminates_AC.v:25, foundation/P4ProhibitsAC.v:141). Близкий по теме файл, на странице не названный, — foundation/StatusFromERR.v (11 Qed): статусы `PrimaryMax` / `SecondaryMax` / `Candidate` / `Invalid` присваиваются разом по готовому списку сущностей с весами, без шагов и без сброса."
+   "note": "Формализованы `l5_resolve_gen` с теоремами о результате (src/L5Resolution.v:76, :160–:224) и `L5_choose` (foundation/P4_Eliminates_AC.v:39, foundation/P4ProhibitsAC.v:141). Близкий по теме файл, на странице не названный, — foundation/StatusFromERR.v (11 Qed): статусы `PrimaryMax` / `SecondaryMax` / `Candidate` / `Invalid` присваиваются разом по готовому списку сущностей с весами, без шагов и без сброса."
   },
   {
    "line": 1400,
@@ -625,7 +625,7 @@
    "claim": "`L5_choose` в файлах `src/foundation/P4_Eliminates_AC.v` и",
    "page_price": "",
    "verdict": "ok",
-   "note": "`L5_choose (l : list nat) (default : nat) := match l with nil => default | x :: _ => x end` (P4_Eliminates_AC.v:25): голова списка; для пустого списка — `default`. Определение с тем же именем и телом — P4ProhibitsAC.v:141. `L5_choose_in_nonempty` (:39): для непустого списка результат лежит в списке. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "`L5_choose (l : list nat) (default : nat) := match l with nil => default | x :: _ => x end` (P4_Eliminates_AC.v:39): голова списка; для пустого списка — `default`. Определение с тем же именем и телом — P4ProhibitsAC.v:141. `L5_choose_in_nonempty` (:53): для непустого списка результат лежит в списке. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 1404,
@@ -660,7 +660,7 @@
    "claim": "Файл `P4_Eliminates_AC.v` содержит теорему `AC_is_L5` (и равную ей `P4_eliminates_AC`):",
    "page_price": "",
    "verdict": "ok",
-   "note": "`Lemma AC_is_L5 : forall family : nat -> list nat, (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i)` (:139); свидетель — `fun i => L5_choose (family i) 0`. Формула страницы совпадает с утверждением. Closed under the global context."
+   "note": "`Lemma AC_is_L5 : forall family : nat -> list nat, (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i)` (:161); свидетель — `fun i => L5_choose (family i) 0`. Формула страницы совпадает с утверждением. Closed under the global context."
   },
   {
    "line": 1428,
@@ -669,7 +669,7 @@
    "claim": "Файл `P4_Eliminates_AC.v` содержит теорему `AC_is_L5` (и равную ей `P4_eliminates_AC`):",
    "page_price": "",
    "verdict": "ok",
-   "note": "`Theorem P4_eliminates_AC` (:201) — то же утверждение дословно, доказательство `exact AC_is_L5`. Closed under the global context."
+   "note": "`Theorem P4_eliminates_AC` (:279) — то же утверждение дословно, доказательство `exact AC_is_L5`. Closed under the global context."
   },
   {
    "line": 1438,
@@ -678,7 +678,7 @@
    "claim": "то есть выбор по *$\\mathbb{N}$-индексированному* семейству непустых списков — индекс $i$ пробегает *весь* $\\mathbb{N}$, без конечного ограничения.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Индекс `i : nat` связан квантором всеобщности без ограничения. Версия с конечным фронтом — `P4_eliminates_AC_finite` (:217): `(forall i, i < N -> family i <> nil) -> forall i, i < N -> In (finite_choice_fn family i) (family i)`."
+   "note": "Индекс `i : nat` связан квантором всеобщности без ограничения. Версия с конечным фронтом — `P4_eliminates_AC_finite` (:297): `(forall i, i < N -> family i <> nil) -> forall i, i < N -> In (finite_choice_fn family i) (family i)`."
   },
   {
    "line": 1440,
@@ -723,7 +723,7 @@
    "claim": "Позиция тома такова: *конечный* выбор (по списку, по конечному индексу) конструктивен и совместим с $P4$; $\\mathbb{N}$-индексированный выбор совместим с $P4$ как правило, отвечающее на предъявленный индекс, и несовместим с $P4$ как завершённый граф.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Конечный выбор — `finite_choice_works` (:171), `P4_eliminates_AC_finite` (P4_Eliminates_AC.v:217). Правило при P4 — `choice_as_rule_compatible_with_P4` (:255): есть функция выбора и ограниченная по стадиям актуальность, при которой всякий индекс актуален на некоторой стадии. Завершённый граф — первая часть `P4_cuts_completed_keeps_rule` (:272), при посылке `bridge`. Все — Closed under the global context."
+   "note": "Конечный выбор — `finite_choice_works` (:171), `P4_eliminates_AC_finite` (P4_Eliminates_AC.v:297). Правило при P4 — `choice_as_rule_compatible_with_P4` (:255): есть функция выбора и ограниченная по стадиям актуальность, при которой всякий индекс актуален на некоторой стадии. Завершённый граф — первая часть `P4_cuts_completed_keeps_rule` (:272), при посылке `bridge`. Все — Closed under the global context."
   },
   {
    "line": 1456,
@@ -946,7 +946,7 @@
    "claim": "[^6]: Формализация механизма — функция `L5_choose` (определённая в файлах `src/foundation/P4_Eliminates_AC.v` и `src/foundation/P4ProhibitsAC.v`) и теорема `AC_is_L5` в файле `src/foundation/P4_Eliminates_AC.v`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "`L5_choose` объявлена в обоих файлах одинаково (P4ProhibitsAC.v:141, P4_Eliminates_AC.v:25). `Lemma AC_is_L5 : forall family : nat -> list nat, (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i)` (:139), без допущений. Индекс пробегает всё nat — см. запись стр. 1012. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "`L5_choose` объявлена в обоих файлах одинаково (P4ProhibitsAC.v:141, P4_Eliminates_AC.v:39). `Lemma AC_is_L5 : forall family : nat -> list nat, (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i)` (:161), без допущений. Индекс пробегает всё nat — см. запись стр. 1012. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 1936,

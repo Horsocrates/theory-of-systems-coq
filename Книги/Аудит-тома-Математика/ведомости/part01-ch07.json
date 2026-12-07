@@ -119,7 +119,7 @@
    "claim": "Для *конечного* списка или *конечной стадии* процесса выбор не требует отдельной аксиомы: порядок уже дан (он производится $L5$), а значит можно выбрать первый, максимальный или иной канонический элемент по правилу — механизм статуса (Глава 6, § 6.6) определяет такой выбор по порядку.",
    "page_price": "не требует отдельной аксиомы",
    "verdict": "ok",
-   "note": "Формализацию глава здесь не называет; цена верна: `finite_choice_works` (foundation/P4ProhibitsAC.v:171), `finite_choice` (foundation/P4_Eliminates_AC.v:47), `L5_resolve_le_all` (TheoryOfSystems_Core_ERR.v:637) — Closed under the global context."
+   "note": "Формализацию глава здесь не называет; цена верна: `finite_choice_works` (foundation/P4ProhibitsAC.v:171), `finite_choice` (foundation/P4_Eliminates_AC.v:61), `L5_resolve_le_all` (TheoryOfSystems_Core_ERR.v:637) — Closed under the global context."
   },
   {
    "line": 356,

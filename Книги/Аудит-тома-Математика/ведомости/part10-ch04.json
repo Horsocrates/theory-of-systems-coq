@@ -29,7 +29,7 @@
    "claim": "Допустимая *работа* выбора — взять по одному элементу из каждого множества *конечного* семейства (или из приближения процесса) — выполняется *правилом*: позиционным разрешением L5 («голова списка»). Тогда выбор — не аксиома, а *теорема* конечной комбинаторики.",
    "page_price": "теорема, не аксиома",
    "verdict": "ok",
-   "note": "AC_is_L5 (:139), finite_choice (:47), P4_eliminates_AC_finite (:217), process_choice_valid (:83) — Closed under the global context. «Множество» в формулировках — список натуральных чисел (list nat), семейство — nat -> list nat: порядок элементов дан самим списком, и глава это называет («голова списка»)."
+   "note": "AC_is_L5 (:161), finite_choice (:61), P4_eliminates_AC_finite (:297), process_choice_valid (:103) — Closed under the global context. «Множество» в формулировках — список натуральных чисел (list nat), семейство — nat -> list nat: порядок элементов дан самим списком, и глава это называет («голова списка»)."
   },
   {
    "line": 13,
@@ -81,7 +81,7 @@
    "claim": "Для непустого списка голова в нём лежит; для семейства непустых списков функция «голова» даёт выбор сразу для всех.[^1]",
    "page_price": "",
    "verdict": "ok",
-   "note": "L5_choose_in_nonempty (:39): l <> nil -> In (L5_choose l d) l; finite_choice (:47): forall family n, family n <> nil -> In (finite_choice_fn family n) (family n), где finite_choice_fn family n := L5_choose (family n) 0 — функция головы названа в формулировке. Closed under the global context."
+   "note": "L5_choose_in_nonempty (:53): l <> nil -> In (L5_choose l d) l; finite_choice (:61): forall family n, family n <> nil -> In (finite_choice_fn family n) (family n), где finite_choice_fn family n := L5_choose (family n) 0 — функция головы названа в формулировке. Closed under the global context."
   },
   {
    "line": 33,
@@ -90,7 +90,7 @@
    "claim": "Поэтому допустимое ядро выбора — *теорема* конечной комбинаторики, а не постулат: L5 (порядок, уже несущий статус позиции) сам производит функцию выбора.",
    "page_price": "теорема, не постулат",
    "verdict": "ok",
-   "note": "AC_is_L5 (:139): (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i); свидетель в доказательстве — fun i => L5_choose (family i) 0 (:144). Closed under the global context."
+   "note": "AC_is_L5 (:161): (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i); свидетель в доказательстве — fun i => L5_choose (family i) 0 (:166). Closed under the global context."
   },
   {
    "line": 34,
@@ -108,7 +108,7 @@
    "claim": "Версия с квантором по *всем* натуральным индексам ($\\forall i$) читается двояко. Как *правило процесса* — «выбор по запросу для любого предъявленного индекса» — она P4-совместима. Как *завершённый граф* $\\{(i,f(i))\\}$ — попадает под запрет следующего параграфа.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Слова комментария P4_Eliminates_AC.v:191–195 к теореме P4_eliminates_AC (:201). Совместимость чтения-правила с P4 в этом файле теоремой не выражена (связи с P4_stage_bounded нет); она доказана в пробном файле (choice_as_rule_compatible_with_P4)."
+   "note": "Слова комментария P4_Eliminates_AC.v:266–270 к теореме P4_eliminates_AC (:279). Совместимость чтения-правила с P4 в этом файле теоремой не выражена (связи с P4_stage_bounded нет); она доказана в пробном файле (choice_as_rule_compatible_with_P4)."
   },
   {
    "line": 41,
@@ -117,7 +117,7 @@
    "claim": "Поэтому однозначно P4-совместима именно *постадийная* версия с конечным фронтом $N$; неограниченную следует читать как правило-на-запрос, а не как готовый объект.[^3]",
    "page_price": "",
    "verdict": "ok",
-   "note": "P4_eliminates_AC_finite (:217): (forall i, i < N -> family i <> nil) -> forall i, i < N -> In (finite_choice_fn family i) (family i). Функция выбора в обеих версиях одна — голова списка, определённая на всех индексах; число N в неё не входит, версия с фронтом выводится из finite_choice одной строкой. Различие двух версий — в чтении, как глава и говорит."
+   "note": "P4_eliminates_AC_finite (:297): (forall i, i < N -> family i <> nil) -> forall i, i < N -> In (finite_choice_fn family i) (family i). Функция выбора в обеих версиях одна — голова списка, определённая на всех индексах; число N в неё не входит, версия с фронтом выводится из finite_choice одной строкой. Различие двух версий — в чтении, как глава и говорит."
   },
   {
    "line": 45,
@@ -294,7 +294,7 @@
    "claim": "В текущем finite/list-слое P4 такого основания нет: всякое *разрешимое* подмножество конечного списка само есть конечный список (фильтр), а длина сохраняется при конечном разбиении — парадоксальному удвоению не на чём держаться.[^8]",
    "page_price": "",
    "verdict": "ok",
-   "note": "decidable_subset_finite (:166): для f : nat -> bool и списка l есть список l' с In x l' <-> (In x l /\\ f x = true); свидетель — filter f l. finite_decomposition_preserves_length (:157): length (l1 ++ l2) = length l1 + length l2 — длина при конкатенации двух списков; о разбиении списка по признаку леммы нет (в пробном файле: decidable_partition_length). Closed. Статус назван честно: нет основания для построения, не опровержение парадокса."
+   "note": "decidable_subset_finite (:218): для f : nat -> bool и списка l есть список l' с In x l' <-> (In x l /\\ f x = true); свидетель — filter f l. finite_decomposition_preserves_length (:209): length (l1 ++ l2) = length l1 + length l2 — длина при конкатенации двух списков; о разбиении списка по признаку леммы нет (в пробном файле: decidable_partition_length). Closed. Статус назван честно: нет основания для построения, не опровержение парадокса."
   },
   {
    "line": 121,
@@ -312,7 +312,7 @@
    "claim": "Патологии выбора (Витали, Банах–Тарский) лишаются опоры: при P4 разрешимые подмножества конечного остаются конечными, длина аддитивна.*",
    "page_price": "",
    "verdict": "ok",
-   "note": "decidable_subset_finite (:166) и finite_decomposition_preserves_length (:157, length (l1 ++ l2) = length l1 + length l2) — Closed under the global context."
+   "note": "decidable_subset_finite (:218) и finite_decomposition_preserves_length (:209, length (l1 ++ l2) = length l1 + length l2) — Closed under the global context."
   },
   {
    "line": 128,
@@ -321,7 +321,7 @@
    "claim": "| *Rules* (L5) | разрешение L5 (голова списка) — выбор на конечном/постадийном семействе; P4-ограниченность стадии (источник запрета завершённого графа) |",
    "page_price": "",
    "verdict": "ok",
-   "note": "L5_choose (P4_Eliminates_AC.v:25); P4_stage_bounded actual := forall stage, exists bound, forall n, actual stage n -> n <= bound (:33). Запрет получается из ограниченности вместе с посылкой bridge (расхождение 1)."
+   "note": "L5_choose (P4_Eliminates_AC.v:39); P4_stage_bounded actual := forall stage, exists bound, forall n, actual stage n -> n <= bound (:33). Запрет получается из ограниченности вместе с посылкой bridge (расхождение 1)."
   },
   {
    "line": 129,
@@ -338,7 +338,7 @@
    "claim": "**Что даёт.** Допустимое ядро — теорема (`AC_is_L5`, `P4_eliminates_AC_finite`, `finite_zorn_general`; 0 аксиом).",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Все три — Closed under the global context (:139, :217, :124)."
+   "note": "Все три — Closed under the global context (:161, :297, :146)."
   },
   {
    "line": 133,
@@ -365,7 +365,7 @@
    "claim": "**Честные границы.** `P4_eliminates_AC` доказана для семейств *конечных",
    "page_price": "",
    "verdict": "ok",
-   "note": "P4_eliminates_AC (:201): семейство nat -> list nat непустых списков натуральных чисел; доказательство — exact AC_is_L5. Граница названа честно. Слова о полной ZFC-AC теоремой не закреплены: формализован нат-индексированный случай (глава говорит это на стр. 60–61), и в нём несовместимо чтение графика при мосте. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "P4_eliminates_AC (:279): семейство nat -> list nat непустых списков натуральных чисел; доказательство — exact AC_is_L5. Граница названа честно. Слова о полной ZFC-AC теоремой не закреплены: формализован нат-индексированный случай (глава говорит это на стр. 60–61), и в нём несовместимо чтение графика при мосте. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 144,
@@ -398,7 +398,7 @@
    "claim": "Её допустимое ядро — выбор по конечному (или постадийному) семейству — есть теорема: позиционное разрешение L5 производит функцию выбора без всякой аксиомы (`AC_is_L5`, `P4_eliminates_AC_finite`).",
    "page_price": "без всякой аксиомы",
    "verdict": "ok",
-   "note": "AC_is_L5 (:139) и P4_eliminates_AC_finite (:217) — Closed under the global context."
+   "note": "AC_is_L5 (:161) и P4_eliminates_AC_finite (:297) — Closed under the global context."
   },
   {
    "line": 157,
@@ -441,7 +441,7 @@
    "claim": "`P4_Eliminates_AC.v`: `L5_choose` (голова списка)",
    "page_price": "",
    "verdict": "ok",
-   "note": "Definition L5_choose l default (:25): голова списка, для пустого — default. То же определение повторено в P4ProhibitsAC.v:141."
+   "note": "Definition L5_choose l default (:39): голова списка, для пустого — default. То же определение повторено в P4ProhibitsAC.v:141."
   },
   {
    "line": 176,
@@ -450,7 +450,7 @@
    "claim": "`finite_choice` (голова непустого списка в нём лежит)",
    "page_price": "",
    "verdict": "ok",
-   "note": "Lemma finite_choice (:47): forall family n, family n <> nil -> In (finite_choice_fn family n) (family n). Одноимённое Definition finite_choice есть в P4ProhibitsAC.v:168 (функция с фронтом N); сноска называет файл P4_Eliminates_AC.v. Closed."
+   "note": "Lemma finite_choice (:61): forall family n, family n <> nil -> In (finite_choice_fn family n) (family n). Одноимённое Definition finite_choice есть в P4ProhibitsAC.v:168 (функция с фронтом N); сноска называет файл P4_Eliminates_AC.v. Closed."
   },
   {
    "line": 176,
@@ -459,7 +459,7 @@
    "claim": "`AC_is_L5` (для семейства непустых списков функция выбора — голова)",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение (:139) — существование функции выбора (exists f); что это голова, видно из доказательства (:144), в формулировку не входит. Явно голова названа в finite_choice и P4_eliminates_AC_finite."
+   "note": "Утверждение (:161) — существование функции выбора (exists f); что это голова, видно из доказательства (:166), в формулировку не входит. Явно голова названа в finite_choice и P4_eliminates_AC_finite."
   },
   {
    "line": 176,
@@ -468,7 +468,7 @@
    "claim": "[^1]: `P4_Eliminates_AC.v`: `L5_choose` (голова списка), `finite_choice` (голова непустого списка в нём лежит), `AC_is_L5` (для семейства непустых списков функция выбора — голова), `P4_eliminates_AC_finite` (явная версия для конечного фронта $\\{0,\\dots,N-1\\}$). Над счётным носителем $\\mathbb{N}$ та же схема L5 продолжена в кластере `cs/` (`CountableSelectionFree.v`,",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка (:217) совпадает; L5_choose, finite_choice, AC_is_L5, P4_eliminates_AC_finite — Closed under the global context. В файле 15 Qed, Axiom и Parameter нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "Формулировка (:297) совпадает; L5_choose, finite_choice, AC_is_L5, P4_eliminates_AC_finite — Closed under the global context. В файле 15 Qed, Axiom и Parameter нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 177,
@@ -477,7 +477,7 @@
    "claim": "Частный случай для натуральных чисел — `finite_zorn`: $\\forall l\\neq\\varnothing,\\ \\exists m\\in l,\\ \\forall n\\in l,\\ n\\le m$. 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формула сноски совпадает с утверждением (:124); l : list nat, порядок — обычный на nat. Closed under the global context."
+   "note": "Формула сноски совпадает с утверждением (:146); l : list nat, порядок — обычный на nat. Closed under the global context."
   },
   {
    "line": 178,
@@ -486,7 +486,7 @@
    "claim": "Это различение явно зафиксировано в комментарии `P4_Eliminates_AC.v` к `P4_eliminates_AC`: читать как процессное правило — P4-совместимо; читать как завершённый граф — под `P4ProhibitsAC.v`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Комментарий — строки 191–195, перед теоремой (:201)."
+   "note": "Комментарий — строки 266–270, перед теоремой (:279)."
   },
   {
    "line": 179,
@@ -585,7 +585,7 @@
    "claim": "`P4_Eliminates_AC.v`: `decidable_subset_finite` (разрешимое подмножество конечного списка конечно)",
    "page_price": "",
    "verdict": "ok",
-   "note": "(:166) forall (f : nat -> bool) (l : list nat), exists l', forall x, In x l' <-> (In x l /\\ f x = true). «Разрешимое» — заданное булевой функцией. Closed."
+   "note": "(:218) forall (f : nat -> bool) (l : list nat), exists l', forall x, In x l' <-> (In x l /\\ f x = true). «Разрешимое» — заданное булевой функцией. Closed."
   },
   {
    "line": 183,
@@ -594,7 +594,7 @@
    "claim": "`finite_decomposition_preserves_length` (длина аддитивна при конкатенации)",
    "page_price": "",
    "verdict": "ok",
-   "note": "(:157) length (l1 ++ l2) = length l1 + length l2; доказательство — List.app_length. Пересказ сноски точен. Closed."
+   "note": "(:209) length (l1 ++ l2) = length l1 + length l2; доказательство — List.app_length. Пересказ сноски точен. Closed."
   },
   {
    "line": 183,

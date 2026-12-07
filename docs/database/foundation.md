@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4058 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4064 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -5197,11 +5197,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Under P4 'sets are finite lists', L5 choice = first element; proves finite choice, a concrete example, finite Zorn (list maximum), and a stage-wise bounded-front choice theorem. Notes the unbounded version reduces to P4ProhibitsAC.
 - **Role.** P4 'eliminates classical axioms' series; the prohibition counterpart is P4ProhibitsAC.v. Self-contained (List/Lia/PeanoNat/Bool).
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, Lia, PeanoNat, Bool
 - **E/R/R.** _Elements:_ L5_choose (голова списка); finite_choice_fn; list_max. _Roles:_ L5-статус = канонический выбор первого элемента; максимум списка = финитный Цорн. _Rules:_ голова списка = конструктивный выбор; никакой аксиомы не нужно. _P4:_ при P4 'множество' на стадии N = конечный список; выбор -- правило (голова), не завершённый граф; финитный фронт N.
 - **Classical counterpart.** On finite/list-indexed families, 'choice = head of list' and 'finite Zorn = list maximum' are trivial constructive facts; the Axiom of Choice as a genuine axiom concerns infinite families. The unguarded P4_eliminates_AC over ALL nat is the questionable claim (the file itself flags it).
 - **Tags.** foundation, axiom-of-choice, L5, finite-choice, methods
+- **Notes.** Аудит foundation, шаг 9 (07.12.2026, слово автора «Делай», вопрос 126-а). Цитируемые томом имена и формулы не менялись. (1) Шапка получила абзац «WHAT THE FORMULAS HOLD»: доказан выбор головы из непустых списков; аксиома выбора для множеств, заданных без перечисления, в файле не сформулирована и не выведена; цена выбора по отношению — L4_witness (settheory/ChoicePriceMap.v); один факт стоит под несколькими именами, имена сохранены ради ссылок тома. (2) L5_choice_deterministic: прежнее равенство вещи самой себе заменено на «выбор из непустого списка определён самим списком» (l <> nil -> L5_choose l d = L5_choose l d'). (3) Новое: head_of_nonempty, head_of_nonempty_in, list_choice_any_type — функция выбора для семейства непустых списков над любым типом и с любым типом индексов, без аксиом. (4) Раздел о Банахе—Тарском и Витали переименован в «FINITE LISTS: EVERY DECIDABLE PART HAS A COUNT, COUNTS ADD UP»; добавлены part_and_complement_add_up и no_doubling_of_finite_list (непустой конечный список не делится на две части, каждая длиной с целое); сказано, что измеримость, шар и множество Витали в формулы файла не входят. (5) Заголовок о «лемме Цорна» говорит «наибольшее число списка» и отсылает к finite_zorn_general. (6) Комментарий к P4_eliminates_AC называет формулу и чтение P4 раздельно. Счёт Qed: 17 -> 21; все без аксиом.
 
 **Lemmas (7):**
 

@@ -348,7 +348,7 @@
    "claim": "ToS использует механизм $E/R/R$ с явной передачей статуса, без Аксиомы Выбора.",
    "page_price": "без Аксиомы Выбора",
    "verdict": "ok",
-   "note": "Выбор по порядку — `L5_choose` (foundation/P4_Eliminates_AC.v:25), Closed; аксиомы выбора среди объявлений формализации нет. Из принятой `L4_witness` выбор по семейству выводится (`l4_statement_gives_functional_choice`, settheory/ChoicePriceMap.v:234) — предмет главы 6 и Части X. Механизм статуса разбирает глава 6, а не глава 5."
+   "note": "Выбор по порядку — `L5_choose` (foundation/P4_Eliminates_AC.v:39), Closed; аксиомы выбора среди объявлений формализации нет. Из принятой `L4_witness` выбор по семейству выводится (`l4_statement_gives_functional_choice`, settheory/ChoicePriceMap.v:234) — предмет главы 6 и Части X. Механизм статуса разбирает глава 6, а не глава 5."
   },
   {
    "line": 1022,

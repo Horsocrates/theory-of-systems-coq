@@ -247,7 +247,7 @@
    "claim": "Файл доказывает леммы конечного выбора, конечный вариант леммы Цорна (максимум списка) и теорему о выборе по конечному фронту: для фиксированного конечного $N$ и непустых списков $F(n)$ при $n < N$ функция выбора строится явно — как взятие головы.",
    "page_price": "",
    "verdict": "ok",
-   "note": "finite_choice (:47), finite_zorn (:124), P4_eliminates_AC_finite (:217); finite_choice_fn — голова списка (L5_choose, :25, :36)"
+   "note": "finite_choice (:61), finite_zorn (:146), P4_eliminates_AC_finite (:297); finite_choice_fn — голова списка (L5_choose, :39, :50)"
   },
   {
    "line": 707,
@@ -256,7 +256,7 @@
    "claim": "У того же файла есть и теорема без ограничения на $N$ — для семейства `family` с индексом по *всем* натуральным числам",
    "page_price": "",
    "verdict": "ok",
-   "note": "Theorem P4_eliminates_AC (:201): forall family, (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i); заметка в файле о двух чтениях — :191–195"
+   "note": "Theorem P4_eliminates_AC (:279): forall family, (forall i, family i <> nil) -> exists f, forall i, In (f i) (family i); заметка в файле о двух чтениях — :266–270"
   },
   {
    "line": 708,
@@ -265,7 +265,7 @@
    "claim": "для семейства `family` с индексом по *всем*",
    "page_price": "",
    "verdict": "ok",
-   "note": "не объявление, а имя связанной переменной в формулировках P4_eliminates_AC (:201) и P4_eliminates_AC_finite (:217)",
+   "note": "не объявление, а имя связанной переменной в формулировках P4_eliminates_AC (:279) и P4_eliminates_AC_finite (:297)",
    "external": true
   },
   {
@@ -401,7 +401,7 @@
    "claim": "Конечная теорема `P4_eliminates_AC_finite` (§ 1.5.2) говорит о конечном фронте $N$",
    "page_price": "",
    "verdict": "ok",
-   "note": "forall family N, (forall i, i < N -> family i <> nil) -> forall i, i < N -> In (finite_choice_fn family i) (family i) (:217)"
+   "note": "forall family N, (forall i, i < N -> family i <> nil) -> forall i, i < N -> In (finite_choice_fn family i) (family i) (:297)"
   },
   {
    "line": 844,
@@ -410,7 +410,7 @@
    "claim": "Но `P4_Eliminates_AC.v` содержит и теорему для семейства с индексом по *всем* натуральным числам.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Theorem P4_eliminates_AC (:201); двоякое чтение (правило или график) записано в самом файле (:191–195)"
+   "note": "Theorem P4_eliminates_AC (:279); двоякое чтение (правило или график) записано в самом файле (:266–270)"
   },
   {
    "line": 869,
@@ -563,7 +563,7 @@
    "claim": "Теорема `P4_eliminates_AC_finite`: для всякого семейства `family` и всякого конечного фронта $N$, если `family` $i$ непуст при $i < N$, то выбор головы списка попадает в `family` $i$ при всех $i < N$.",
    "page_price": "",
    "verdict": "ok",
-   "note": "формулировка сноски совпадает с утверждением (:217)"
+   "note": "формулировка сноски совпадает с утверждением (:297)"
   },
   {
    "line": 1359,
