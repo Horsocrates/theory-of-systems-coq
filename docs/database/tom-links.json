@@ -21334,7 +21334,7 @@
   "lines": [
    1415
   ],
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",
@@ -21383,7 +21383,7 @@
    1722
   ],
   "auto": true,
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",
@@ -21405,7 +21405,7 @@
    1416,
    1512
   ],
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",
@@ -21567,7 +21567,7 @@
    1416,
    1512
   ],
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",
@@ -21655,7 +21655,7 @@
    1416,
    1512
   ],
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",
@@ -22217,7 +22217,7 @@
   "lines": [
    1723
   ],
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",
@@ -22238,7 +22238,7 @@
   "lines": [
    1724
   ],
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",
@@ -22259,7 +22259,7 @@
   "lines": [
    1726
   ],
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",
@@ -24564,7 +24564,7 @@
   "checked": "2026-11-13",
   "note": "Статус моста назван честно: шапка PrinciplesToERR.v (раздел F-2) говорит «соответствие, не вывод»; principles_err_correspondence (:78) — иррефлексивность уровней и две вычисленные проверки рукописной таблицы err_meta_system. Closed under the global context. Слова об Абсолюте здесь не сверялись (предмет главы 4).",
   "lines": [],
-  "file_sha": "8b0c63b11707a7f64b9b0c3784ff45a8e8373a40"
+  "file_sha": "1588f9fee3bacf917280ab4539205cc13f8b438f"
  },
  {
   "batch": "audit-part-01",

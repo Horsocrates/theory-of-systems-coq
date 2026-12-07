@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4116 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4121 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -5934,11 +5934,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Three architectural links (F-2,F-3,F-4): E/R/R's own triad passes its well-formedness criterion (self-application, stratified), unlike Russell's self-membership; principles correspond (not derive) to E/R/R; a Distinction is typed by E/R/R at its OWN level, not embedded as a System L.
 - **Role.** Builds on TheoryOfSystems_Core_ERR, foundation.Distinction, foundation.PrinciplesFromLaws, foundation.ERRWellFormedness (ERRSystem, is_well_formed, russell_system). Connecting layer only; the core is untouched (runs Print Assumptions).
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Bool PeanoNat; ToS: TheoryOfSystems_Core_ERR, foundation.Distinction, foundation.PrinciplesFromLaws, foundation.ERRWellFormedness
 - **E/R/R.** _Elements:_ err_meta_system (Element/Role/Rule-категории); distinction_meta_system (две стороны, positive/negative, exclusive/exhaustive). _Roles:_ само-ПРИМЕНЕНИЕ (стратифицировано, благое) vs само-ЧЛЕНСТВО (Рассел, ill-formed) — критерий-различитель. _Rules:_ is_well_formed(E/R/R)=true, is_well_formed(russell)=false; принципы <-> E/R/R = соответствие, НЕ вывод. _P4:_ Distinction (генеративный АКТ) первичнее System L (организованный продукт); втиснуть его в System L = ИНВЕРСИЯ уровней (ошибка семейства P4); поэтому типизируем на РОДНОМ уровне.
 - **Classical counterpart.** Mirrors the type-theoretic distinction between self-APPLICATION (stratified, fine) and self-MEMBERSHIP (Russell, ill-formed), and Russell's paradox. NEW only as the explicit E/R/R well-formedness discriminator and the honest refusal to fake a principles=>E/R/R entailment.
 - **Tags.** foundation, err, russell, self-reference, well-formedness, architecture, new-framing
+- **Notes.** 07.12.2026 (аудит foundation, шаг 15, слово автора «133 - б ; делай ; затем коммит и пуш»: 133-б): слова файла приведены к формулам, в конец добавлены раздел «P1 как лемма» и итоговая заметка; формулы семи прежних утверждений не изменены, прежние 152 строки на своих номерах (21 изменена на месте). Что держат прежние формулы: err_self_well_formed и distinction_err_well_formed — вычисленные значения булевой проверки is_well_formed на двух таблицах, записанных рукой; self_application_not_self_membership — два вычисленных значения (таблица из трёх строк проходит проверку, таблица Рассела нет), уровней и стратификации в формуле нет; слова «критерий — в точности различитель» сняты: проверка пропускает взаимную ссылку двух строк (two_cycle_well_formed), различающее свойство — стратификация (ERRStratification.v); principles_err_correspondence — три факта рядом без общей переменной, законы посылками не стоят, «два параллельных следствия законов» названо чтением текста; every_distinction_err_well_formed говорит о данном различении то же, что два его поля. Новое (5 теорем, без аксиом): references_descend lvl S — всякая ссылка таблицы идёт строго вниз по уровню, который lvl даёт категории строки; P1_gives_criterion_conditions — в такой таблице нет ссылки строки на себя и нет ссылки Правила на Правило (доказано запретом самопринадлежности P1; это два условия проверки); err_meta_descends_iff и distinction_meta_descends_iff — для обеих таблиц файла «ссылки идут вниз» равносильно «уровень Элемента под уровнем Роли, уровень Роли под уровнем Правила»; triad_tables_descend_along_some_levels — условие выполнимо в типе Level (L1 << L2 << L3); russell_descends_along_no_levels — у таблицы Рассела ссылки не идут вниз ни при каком назначении уровней. Ядро довода повторяет stratified_well_formed (ERRStratification.v) с уровнями ядра на месте чисел 0, 1, 2; новое — что леммой служит P1 и что порядок категорий получен равносильностью. Это вывод двух свойств таблицы из P1 и посылки о ссылках, не вывод триады из принципов. Знак << в ядре читается двояко («организуемое ниже организующего» и «ближе к основанию»); теоремы говорят только о порядке. Решение текста «различение не вкладывается в System L» (F-4) оставлено как есть. Цена по Print Assumptions: все 12 утверждений закрыты. Число Qed: 7 → 12.
 
 **Lemmas (4):**
 
