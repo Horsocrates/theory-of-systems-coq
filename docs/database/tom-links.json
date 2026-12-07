@@ -99894,7 +99894,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Файл есть (17 Qed; в шапке — 25). В нём: две леммы о сторонах канонического различения (рефлексивность), distinction_asymmetric (P <> ~P), константы mark/unmark, пара distinction_order. Сама запись Distinction относительно перестановки сторон симметрична (заметки, сомнительное место 2).",
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -99913,7 +99913,7 @@
   "checked": "2026-11-13",
   "note": "positive_is_given : forall P, positive (distinction_of P) = P (AsymmetricDistinction.v:51) — рефлексивность по определению distinction_of; Closed under the global context (само distinction_of стоит на Classical_Prop.classic). Блок совпадает.",
   "lines": [],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -99932,7 +99932,7 @@
   "checked": "2026-11-13",
   "note": "negative_depends_on_positive : forall P, negative (distinction_of P) = (~P) (AsymmetricDistinction.v:47), рефлексивность; Closed. Утверждение о каноническом построении distinction_of; для произвольной записи стороны определяют друг друга взаимно: sides_codetermined (DistinctionCoDefinition.v:85, Closed).",
   "lines": [],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -99957,7 +99957,7 @@
    308,
    1952
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -99982,7 +99982,7 @@
    308,
    1952
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100045,7 +100045,7 @@
   "lines": [
    277
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100198,7 +100198,7 @@
    308,
    1952
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100219,7 +100219,7 @@
   "lines": [
    341
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100240,7 +100240,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100261,7 +100261,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100280,7 +100280,7 @@
   "checked": "2026-11-13",
   "note": "swap_changes_positive : forall P, positive (swap_distinction (distinction_of P)) = (~P) (AsymmetricDistinction.v:77, Closed). Положительные стороны переставленного различения и distinction_of (~P) совпадают; отрицательные — P и ~~P — равносильны ценой classic, равенства пропозиций нет (Check.v, swap_vs_distinction_of_neg).",
   "lines": [],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100301,7 +100301,7 @@
   "lines": [
    369
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100322,7 +100322,7 @@
   "lines": [
    369
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100341,7 +100341,7 @@
   "checked": "2026-11-13",
   "note": "AsymmetricDistinction.v:173; доказательство — exact (exhaustive D), проекция поля записи. Closed under the global context.",
   "lines": [],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100360,7 +100360,7 @@
   "checked": "2026-11-13",
   "note": "before_after_exclusive : forall D, ~ (before D /\\ after D) (AsymmetricDistinction.v:169) — exact (exclusive D). Обе теоремы — проекции полей записи под новыми именами, Closed under the global context; страница говорит это («которыми они и являются»).",
   "lines": [],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -100378,7 +100378,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий в начале файла (стр. 34–35): «structural asymmetry propagates to matter/antimatter (η > 0), time (arrow), counting (1 before 0)». Это комментарий, не теорема; страница говорит «отмечает» и оставляет связи физике.",
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -101170,7 +101170,7 @@
   "checked": "2026-11-13",
   "note": "Theorem one_precedes_zero_in_distinction : fst distinction_order = 1%nat /\\ snd distinction_order = 0%nat. Proof. split; reflexivity. Qed. (AsymmetricDistinction.v:128), Closed. Теорема читает компоненты пары-константы; страница называет объект парой. Блок отличается пометками %nat; дословный текст блока в окружении файла не собирается (CheckBlock.v).",
   "lines": [],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -102126,7 +102126,7 @@
    1853,
    1952
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -102241,7 +102241,7 @@
    1853,
    1952
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -102543,7 +102543,7 @@
    308,
    1952
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -102669,7 +102669,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -102754,7 +102754,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-02",
@@ -102926,7 +102926,7 @@
   "checked": "2026-11-13",
   "note": "Сноска 15. AsymmetricDistinction.v:128: fst distinction_order = 1 /\\ snd distinction_order = 0, Closed under the global context — в названном файле; по содержанию это запись пары (1, 0), см. запись стр. 1812.",
   "lines": [],
-  "file_sha": "a88011038193aa0c550e34e79f0de0665ed0ef1f"
+  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
  },
  {
   "batch": "audit-part-06",

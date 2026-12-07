@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4081 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4097 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -297,11 +297,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** The negative depends on the positive, the positive is given, negation presupposes affirmation, swap (involution) changes positive/reverses direction, the marked > unmarked order, one precedes zero, positive has content / negative vacuous, before/after exclusive and exhaustive, and asymmetry inherent.
 - **Role.** Distinction-spine root (the asymmetry of L2). Foundational framing. Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ положительная/отрицательная стороны различения; метка. _Roles:_ асимметрия = роль (positive дан, negative зависим); swap как инволюция-разворот. _Rules:_ negation_presupposes_affirmation; marked_greater_than_unmarked; asymmetry_inherent. _P4:_ конечное различение (Element); асимметрия ВСТРОЕНА — отрицание presupposes утверждение, не симметричная пара.
 - **Classical counterpart.** Spencer-Brown's 'Laws of Form' (a distinction has a marked/unmarked asymmetry) and that negation presupposes affirmation are philosophical; NEW is the formal Q/Coq statement that the distinction is inherently asymmetric (swap is an involution that reverses direction).
 - **Tags.** foundation, distinction, asymmetry, L2-root, new-framing
+- **Notes.** 07.12.2026 (аудит foundation, шаг 11, слово автора «А - делай»: 128-а): «стороны неравноправны» получило формулу — way_back_is_excluded_middle : (forall P, P <-> ~ ~ P) <-> (forall P, P \/ ~ P), без аксиом: в канонической паре (P, ~P) отрицательная сторона есть отрицание положительной по определению, а обратный путь сразу для всех P равносилен исключённому третьему. Три пустые леммы получили содержательные формулы под прежними именами: negation_presupposes_affirmation (путь туда свободен, обратно открыт там, где A решено), direction_stable (направление сохраняется двойной перестановкой и меняется одиночной), asymmetry_inherent (swap_distinction D <> D для всякого D). Лемма positive_has_content снята (формула верна для любого высказывания и стороны не сравнивает). Чтения автора («1 прежде 0», стрела, источник двоичности) оставлены и названы чтениями; mark и unmark — константы 1 и 0, порядок записан парой, before и after — другие имена сторон. Прежние 218 строк остались на своих номерах; раздел с теоремой и итоговая заметка — в конце файла. Цена по компилятору: classic — только под asymmetric_distinction_summary (через distinction_of). Счётчик 25 -> 18.
 
 **Lemmas (3):**
 
