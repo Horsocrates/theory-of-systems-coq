@@ -19276,7 +19276,7 @@
   "lines": [
    2213
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19320,7 +19320,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): было «он выводит E/R/R-структуру прямо из записи Distinction и законов». В файле список сторон err_elements, три счётчика-определения и законы под именами аспектов; объекта «E/R/R-структура» нет.",
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -19377,7 +19377,7 @@
   "lines": [
    2229
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19398,7 +19398,7 @@
   "lines": [
    2211
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19481,7 +19481,7 @@
   "checked": "2026-11-13",
   "note": "P2_from_L5 : forall L (C : Criterion L), P2_valid L C (:91), где P2_valid L C := crit_level_witness L C << L (TheoryOfSystems_Core_ERR.v:171). Блок кода совпадает. Closed. Обе формы — одно утверждение с точностью до раскрытия P2_valid; обе проецируют поле crit_level_valid, что глава и говорит на стр. 138–144.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19500,7 +19500,7 @@
   "checked": "2026-11-13",
   "note": "P2_structural : forall L (C : Criterion L), crit_level_witness L C << L (:98), доказательство — exact (crit_level_valid L C). Блок кода совпадает. Closed under the global context.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19689,7 +19689,7 @@
   "checked": "2026-11-13",
   "note": "P2_no_circularity : forall L, ~ exists C : Criterion L, crit_level_witness L C = L (:103); из поля crit_level_valid и иррефлексивности. Блок кода совпадает. Closed under the global context.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19708,7 +19708,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): было «формулировка, заблокированная самой типовой системой Rocq, поскольку требует построить критерий, нарушающий P2». P2_no_circularity запрещает совпадение метки уровня; о содержании критерия она не говорит — это теперь сказано следом.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19790,7 +19790,7 @@
   "checked": "2026-11-13",
   "note": "systems_intensionally_equal S1 S2 := sys_criterion S1 = sys_criterion S2 /\\ sys_pos_bound S1 = sys_pos_bound S2 /\\ sys_uniqueness S1 = sys_uniqueness S2 (TheoryOfSystems_Core_ERR.v:282). Четыре блока кода совпадают с исходником (:125, :133, :143, :155); все — Closed. Отношение совпадает с равенством записей: systems_intensionally_equal S1 S2 <-> S1 = S2 (Check.v, intensional_iff_eq).",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19831,7 +19831,7 @@
   "checked": "2026-11-13",
   "note": "P3_reflexivity (:125), P3_symmetry (:133), P3_transitivity (:143) — рефлексивность, симметрия и транзитивность конъюнкции трёх равенств. Closed under the global context.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19850,7 +19850,7 @@
   "checked": "2026-11-13",
   "note": "P3_transitivity (:143). Closed under the global context.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19890,7 +19890,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): было «совпадение трёх компонент критерия влечёт интенсиональное равенство систем». Посылки теоремы — равенства трёх полей записи System; заключение — их конъюнкция.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19931,7 +19931,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): блок кода приведён к нынешней формулировке (PrinciplesFromLaws.v:191, с июня 2026 г.); в исходнике тип знаменателя записан BinNums.positive.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19950,7 +19950,7 @@
   "checked": "2026-11-13",
   "note": "Совпадает с исходником (:201) с точностью до имени BinNums.positive. Доказательство — разбор конструктора Q. Closed under the global context.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -19969,7 +19969,7 @@
   "checked": "2026-11-13",
   "note": "Совпадает с исходником (:218) с точностью до имени BinNums.positive. Closed under the global context.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -20046,7 +20046,7 @@
   "lines": [
    2213
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -20067,7 +20067,7 @@
   "lines": [
    2213
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -20088,7 +20088,7 @@
   "lines": [
    356
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -20188,7 +20188,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Верно: подключены List, Lia, foundation.Distinction, foundation.LawsFromDistinction, TheoryOfSystems_Core_ERR (:10–:16).",
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -20206,7 +20206,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий ERRFromDistinction.v:26: «These are not three PARTS but three ASPECTS of ONE act.» Это комментарий, а не утверждение; сноска 6 так и говорит.",
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -20615,7 +20615,7 @@
    360,
    2216
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -22110,7 +22110,7 @@
   "lines": [
    1630
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -22150,7 +22150,7 @@
   "lines": [
    1630
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -22171,7 +22171,7 @@
   "lines": [
    1630
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -23124,7 +23124,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): было «и их деривация от законов… файл опирается на Distinction.v, LawsFromDistinction.v». Два названных файла подключены, но в доказательствах не участвуют.",
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -23145,7 +23145,7 @@
   "lines": [
    2211
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -23166,7 +23166,7 @@
   "lines": [
    2211
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -23232,7 +23232,7 @@
    2212,
    2229
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -23274,7 +23274,7 @@
   "lines": [
    2213
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -23295,7 +23295,7 @@
   "lines": [
    2213
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -23313,7 +23313,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Файл есть: src/foundation/ERRFromDistinction.v, 17 Qed, объявлений Axiom и Parameter нет.",
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -23331,7 +23331,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий :26 — «These are not three PARTS but three ASPECTS of ONE act.»; цитата на странице отличается только регистром букв.",
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -23352,7 +23352,7 @@
   "lines": [
    2216
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -23373,7 +23373,7 @@
   "lines": [
    2216
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -23394,7 +23394,7 @@
   "lines": [
    2216
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -23416,7 +23416,7 @@
    2216
   ],
   "auto": true,
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -23437,7 +23437,7 @@
   "lines": [
    2216
   ],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -24017,7 +24017,7 @@
    2212,
    2229
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -24038,7 +24038,7 @@
   "lines": [
    2229
   ],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -24545,7 +24545,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 1, слово автора): было «вывод P1–P4 из законов суть формальные теоремы». four_principles_from_five_laws — конъюнкция четырёх утверждений без посылок-законов; что в принципах выведено, разбирается в главе I.4 (шаги 5–7 Части I).",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -25941,7 +25941,7 @@
   "checked": "2026-11-13",
   "note": "Definition err_elements (D : Distinction) : list Prop := [positive D; negative D] (:60). Роли и правила в этом файле представлены только числами err_role_count D := 2 и err_rule_count D := 2 (:54, :57), от D не зависящими; строки таблицы о ролях и правилах — чтение главы, повторяющее комментарий файла (:32–35).",
   "lines": [],
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -25963,7 +25963,7 @@
    973
   ],
   "auto": true,
-  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
+  "file_sha": "63b8d8de9618d78859207edba0c42f6d39b758b2"
  },
  {
   "batch": "audit-part-01",
@@ -28327,7 +28327,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 8, слово автора): было «не аксиома, а теорема… и эта теорема имеет следствие — завершённая бесконечность как объект структурно невозможна». В теоремы о несовместимости P4 входит посылкой (P4_stage_bounded), следствие доказано при мосте.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-01",
@@ -55065,7 +55065,7 @@
   "checked": "2026-11-13",
   "note": "Отсылка к выводу в тексте главы I.4, не к Rocq. В формализации закон в посылках P4 не стоит: P4_from_L5 : forall (R : nat -> Q) n, (exists num den, R n = num # den) /\\ (n = 0 \\/ exists m, n = S m) (PrinciplesFromLaws.v:191) — без посылок; страница I.4 (стр. 44–48) говорит это прямо: «ход от закона к принципу проведён в тексте», в формализации P4 — выбор типа N -> Q. См. «Сомнительные места», п. 5.",
   "lines": [],
-  "file_sha": "816099f08f927513d2d420da3a23aae7aa6cc953"
+  "file_sha": "d5f0e5c6c74bfec71777a44a08ef0e03ddc79dba"
  },
  {
   "batch": "audit-part-02",

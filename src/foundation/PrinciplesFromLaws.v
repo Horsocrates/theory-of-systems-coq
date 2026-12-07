@@ -1,9 +1,9 @@
-(** * PrinciplesFromLaws.v — P1-P4 DERIVED from L1-L5
+(** * PrinciplesFromLaws.v — P1-P4 as properties of the kernel types (their derivation from L1-L5: the text)
     Elements: P1 (hierarchy), P2 (criterion precedence), P3 (identity), P4 (finite actuality)
-    Roles:    each principle follows from specific laws
-    Rules:    four_principles_from_five_laws ties all together
-    Status:   Foundation File 3 of 4
-    STATUS: Qed, 0 Admitted, 0 new axioms
+    Roles:    each principle is stated as a property of a kernel type (Level, Criterion, System, nat -> Q)
+    Rules:    four_principles_from_five_laws puts the four properties into one statement
+    Status:   Foundation File 3 of 4; what the formulas hold -- the closing note at the end of the file
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -16,19 +16,19 @@ From ToS Require Import TheoryOfSystems_Core_ERR.
 
 Open Scope Q_scope.
 
-(** ★★★ FOUR PRINCIPLES DERIVED FROM FIVE LAWS ★★★
-    Following the proofs in Laws_of_Logic_Article.tex:
-    P1 from L1 + L5
-    P2 from L5
-    P3 from L1 + L4
-    P4 from L5 *)
+(** ★★★ FOUR PRINCIPLES DERIVED FROM FIVE LAWS ★★★ -- the reading of the article
+    Laws_of_Logic_Article.tex (P1 from L1 + L5, P2 from L5, P3 from L1 + L4, P4 from L5).
+    In this file no law is a premise of a formula or a lemma of a proof: each
+    principle is stated as a property of a kernel type.  What of the derivation
+    is a theorem with the laws as premises (P1, with counter-models), and why
+    P2, P3, P4 are not derived: PrinciplesFromLawsDerived.v. *)
 
 (* ================================================================== *)
 (*  P1: HIERARCHY — S ∉ S (from L1 + L5)                            *)
 (* ================================================================== *)
 
 (**
-  PROOF (from article):
+  PROOF (from article; as a theorem with premises: P1_from_L1_and_L5, PrinciplesFromLawsDerived.v):
   1. S organizes elements satisfying C
   2. "x ∈ S" means x is organized BY S
   3. If S ∈ S: S is simultaneously organizer AND organized
@@ -39,19 +39,19 @@ Open Scope Q_scope.
   8. Contradiction. ∎
 *)
 
-(** P1 = L5's irreflexivity applied to membership *)
+(** The formula: irreflexivity of the order of levels (the formula of L5_hierarchy); membership is not in it *)
 Theorem P1_from_L1_L5 : forall l : Level, ~ (l << l).
 Proof. exact level_lt_irrefl. Qed.
 
-(** Consequence: no system contains itself *)
+(** The same formula under a second name (reading: no system contains itself) *)
 Theorem P1_no_self_membership : forall l : Level, ~ (l << l).
 Proof. exact P1_from_L1_L5. Qed.
 
-(** P1 blocks Russell's paradox *)
+(** The same formula under a third name.  Russell with membership in the statement: no_russell_collector (PrinciplesFromLawsDerived.v) *)
 Theorem P1_blocks_russell : forall l : Level, ~ (l << l).
 Proof. exact level_lt_irrefl. Qed.
 
-(** P1 in action: L1 is below L2, not equal *)
+(** P1 in action: L1 is below L2, and L2 is not below L1 *)
 Theorem P1_concrete_L1_L2 : L1 << L2 /\ ~ (L2 << L1).
 Proof.
   split.
@@ -59,7 +59,7 @@ Proof.
   - intro H. simpl in H. exact H.
 Qed.
 
-(** P1 for any level: LS l ≠ l *)
+(** Every level lies below its successor: l << LS l *)
 Theorem P1_level_step : forall l : Level, l << LS l.
 Proof.
   intro l. simpl. left. reflexivity.
@@ -80,14 +80,14 @@ Qed.
 (* ================================================================== *)
 
 (**
-  PROOF (from article):
+  PROOF (from article; the argument of the text, not formalized in this file):
   1. By L5: operations presuppose operands
   2. "x ∈ S?" is an operation on S
   3. S must exist (be defined) before operation on it
   4. Therefore: definition ≺ membership query ∎
 *)
 
-(** Already formalized: criterion's witness level < system level *)
+(** The formula: the field crit_level_valid of the record Criterion (see the note below); L5 takes no part in the proof *)
 Theorem P2_from_L5 : forall L (C : Criterion L), P2_valid L C.
 Proof. exact P2_always_holds. Qed.
 
@@ -99,7 +99,7 @@ Theorem P2_structural : forall L (C : Criterion L),
   crit_level_witness L C << L.
 Proof. intros L C. exact (crit_level_valid L C). Qed.
 
-(** P2 prevents circular definitions *)
+(** The level label of a criterion is never the level of the system itself (reading: no circular definitions) *)
 Theorem P2_no_circularity : forall L,
   ~ exists C : Criterion L, crit_level_witness L C = L.
 Proof.
@@ -113,7 +113,7 @@ Qed.
 (* ================================================================== *)
 
 (**
-  PROOF (from article):
+  PROOF (from article; the argument of the text, not formalized in this file):
   1. By L1: S has determinate identity (S = S)
   2. By L4: identity requires sufficient ground
   3. Ground of S = its criterion C
@@ -121,7 +121,7 @@ Qed.
   5. Different C → different ground → different identity ∎
 *)
 
-(** P3 reflexivity: every system equals itself (from L1) *)
+(** P3 reflexivity: every system equals itself -- three reflexivities of equality (reading: from L1) *)
 Theorem P3_reflexivity : forall L (S : System L),
   systems_intensionally_equal S S.
 Proof.
@@ -150,8 +150,8 @@ Proof.
   repeat split; etransitivity; eassumption.
 Qed.
 
-(** P3 from L1+L4: identity is grounded in criterion.
-    If criteria are Leibniz-equal, systems are intensionally equal. *)
+(** Reading: P3 from L1+L4, identity is grounded in criterion.  The formula: three premises give their conjunction
+    (the definition of intensional equality).  The criterion alone is not enough: same_criterion_not_enough. *)
 Theorem P3_from_L1_L4 : forall L (S1 S2 : System L),
   sys_criterion L S1 = sys_criterion L S2 ->
   sys_pos_bound L S1 = sys_pos_bound L S2 ->
@@ -168,7 +168,7 @@ Qed.
 (* ================================================================== *)
 
 (**
-  PROOF (from article):
+  PROOF (from article; the argument of the text, not formalized in this file):
   1. By L5: process has sequential structure (stage by stage)
   2. At any stage t: finite number of steps completed
   3. Each step adds finitely many elements
@@ -197,7 +197,7 @@ Proof.
   - destruct n as [| m]; [left; reflexivity | right; exists m; reflexivity].
 Qed.
 
-(** Every Q value is a ratio of finite integers — no infinities *)
+(** Every Q value is a ratio of two finite integers: true of every element of the type, by its constructor *)
 Theorem P4_no_completed_infinity :
   forall q : Q, exists (n : Z) (d : BinNums.positive), q = n # d.
 Proof.
@@ -214,7 +214,7 @@ Proof.
   intros R n m. destruct (Qeq_dec (R n) (R m)); [left | right]; assumption.
 Qed.
 
-(** P4: no stage produces infinity *)
+(** The same for a stage value R n (an instance of P4_no_completed_infinity) *)
 Theorem P4_finite_at_each_stage : forall (R : nat -> Q) (n : nat),
   exists (num : Z) (den : BinNums.positive), R n = num # den.
 Proof.
@@ -236,15 +236,15 @@ Qed.
 (*  ALL FOUR PRINCIPLES — unified                                    *)
 (* ================================================================== *)
 
-(** ★ The complete derivation chain:
-    A = exists → Distinction → L1-L5 → P1-P4 *)
+(** ★ The four properties in one statement.  Reading (the text): the chain
+    A = exists → Distinction → L1-L5 → P1-P4; no law is a premise of the formula below. *)
 
 Theorem four_principles_from_five_laws :
-  (* P1: hierarchy — from L1 + L5 *)
+  (* P1: no level is below itself *)
   (forall l : Level, ~ (l << l)) /\
-  (* P2: criterion precedence — from L5 *)
+  (* P2: the level label of a criterion lies below the level (a field of the record) *)
   (forall L (C : Criterion L), P2_valid L C) /\
-  (* P3: intensional identity — from L1 + L4 *)
+  (* P3: intensional equality is reflexive *)
   (forall L (S : System L), systems_intensionally_equal S S) /\
   (* P4: finite actuality — by TYPE-construction (values are finite ratios);
      June 2026: was the vacuous `exists q, R n = q` *)
@@ -258,7 +258,7 @@ Proof.
   - exact P4_finite_at_each_stage.
 Qed.
 
-(** ★ Derivation chain: each P comes from specific L's *)
+(** ★ The same statement under a second name; the marks "L → P" below are the reading of the text *)
 Theorem derivation_chain :
   (* L5 → P1 *) (forall l : Level, ~ (l << l)) /\
   (* L5 → P2 *) (forall (L : Level) (C : Criterion L), P2_valid L C) /\
@@ -268,4 +268,47 @@ Theorem derivation_chain :
      exists (num : Z) (den : BinNums.positive), R n = num # den).
 Proof. exact four_principles_from_five_laws. Qed.
 
-Definition principles_theorem_count := 22%nat.
+Definition principles_theorem_count := 20%nat.
+
+(* ================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                 *)
+(* ================================================================== *)
+
+(** (December 2026.  The note stands at the end so that the lines above
+    keep their numbers: the tome cites them.)
+
+    Every statement of this file is a property of a kernel type, proved
+    without axioms.  No law L1-L5 is a premise of a formula here or a
+    lemma of a proof; the files Distinction.v and LawsFromDistinction.v
+    are imported and not used.
+
+    P1.  P1_from_L1_L5, P1_no_self_membership, P1_blocks_russell are one
+         formula: no level is below itself (level_lt_irrefl; the same
+         formula as L5_hierarchy).  Systems, membership and Russell's
+         construction are not in it.  The derivation with the laws as
+         premises, the counter-models showing that each premise is
+         needed, and Russell with membership in the statement:
+         PrinciplesFromLawsDerived.v (P1_from_L1_and_L5, P1_needs_L1,
+         P1_needs_L5, no_russell_collector).
+
+    P2.  P2_from_L5 and P2_structural are the field crit_level_valid of
+         the record Criterion: the precedence is written into the
+         definition.  The label is independent of the content of the
+         criterion: PrinciplesFromLawsDerived.v (level_label_is_free).
+
+    P3.  P3_reflexivity, P3_symmetry, P3_transitivity: intensional
+         equality is an equivalence -- it is equality of the records
+         (PrinciplesFromLawsDerived.v, intensional_iff_eq).
+         P3_from_L1_L4: three premises give their conjunction.
+
+    P4.  P4_from_L5, P4_no_completed_infinity, P4_finite_at_each_stage,
+         P4_nat_finite: every element of Q is a ratio of two integers and
+         every element of nat is zero or a successor -- by the
+         constructors of the types.  P4 is held by the CHOICE of the type
+         nat -> Q (see the comment above P4_from_L5).
+         P4_determinate_stages is the decidability of Qeq.
+
+    four_principles_from_five_laws and derivation_chain are one formula:
+    the conjunction of four of the properties above.  The derivation of
+    the principles from the laws is the argument of the text; of it, P1
+    is a theorem with premises (PrinciplesFromLawsDerived.v). *)

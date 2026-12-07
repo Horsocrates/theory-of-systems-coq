@@ -300,7 +300,10 @@ Qed.
        su2_from_distinction, minimum_two_roles, err_balanced,
        err_complete_spec are arithmetic of these constants (2 = 2,
        2 <= 2, 2 + 2 = 4).  What stands behind the number two:
-       roles_are_exactly_two, role_count_is_number_of_roles.
+       roles_are_exactly_two, role_count_is_number_of_roles.  That the
+       two elements are distinct, and that any labelling of the sides
+       needs two positions: PrinciplesFromLawsDerived.v
+       (two_distinct_elements, two_positions_needed).
 
     2. The triad as formulas: distinction_gives_ERR, err_well_formed,
        rules_iff_exactly_one_role.  This is the triad of ONE act of
