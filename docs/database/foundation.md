@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4064 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4081 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -1904,11 +1904,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** The Distinction type and distinction_of, every prop distinguishes, L1 stability (negative stable), L2 exclusivity, L3 totality, L4 self-grounding (contrapositive), a distinction count (zero/one/two, successor), co-constitution, true/false distinctions, decidability, and the five properties of a distinction.
 - **Role.** ROOT of the entire foundation chain (Distinction -> ERR -> SM -> L5). Sole-source of the L3 axiom 'classic' (CLAUDE.md). 53+ files depend on this lineage. Self-contained. June 2026 wave-4 tail: co_constitution was vacuous ((P -> exists Q, Q = ~P) with hypotheses unused) -> one-act simultaneity: positive (distinction_of P) = P and negative = ~P, both by reflexivity from the SINGLE act (statement-only change; .vo not rebuilt in place, text verified via temp copy).
-- **Counts.** Qed 3 / Admitted 0 / axioms 1
+- **Counts.** Qed 20 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ примитив Distinction; положительная/отрицательная стороны. _Roles:_ различение = корневая роль; L1-L4 как роли-свойства различения. _Rules:_ L1_stability; L2_exclusivity; L3_totality; L4_self_grounding. _P4:_ конечный счётчик различений (Element); НЕСЁТ аксиому classic (L3=исключённое третье) — единственный источник; корень всей foundation.
 - **Classical counterpart.** Spencer-Brown's 'Laws of Form' (the primitive act of distinction) and the law of excluded middle are the conceptual ancestors; NEW is the formalization of a Distinction primitive carrying the five ToS laws (L1 stability, L2 exclusivity, L3 totality, L4 self-grounding) AND being the sole source of the project's L3 axiom 'classic'.
 - **Tags.** foundation, distinction, L1-L4, classic-axiom, root, synthesis+observation
+- **Notes.** 07.12.2026 (аудит foundation, шаг 10, слово автора «А - делай»: 127-а): слова файла приведены к формулам; прежние 254 строки остались на своих номерах, итоговая заметка «что держат формулы» дописана в конец. Сводная теорема five_properties_of_distinction держит четыре конъюнкта (L5 в файле — чтение, формулы о порядке стоят в LawsFromDistinction.v и AsymmetricDistinction.v); L4_self_grounding и L4_contrapositive — поле exclusive с разнесёнными посылками; distinction_count n верен для всякого n; co_constitution — раскрытие определения distinction_of. distinction_decidable получила формулу о записи: forall D, positive D \/ ~ positive D (из двух полей, без аксиом); прежняя формула под этим именем была самой аксиомой. Цена по компилятору: classic — под every_prop_distinguishes, co_constitution, distinction_and, distinction_or; остальные шестнадцать утверждений закрыты. Счётчик distinction_theorem_count: 22 -> 20.
 
 **Lemmas (4):**
 

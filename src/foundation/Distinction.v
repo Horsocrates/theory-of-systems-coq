@@ -20,10 +20,10 @@ E/R/R structure of the Distinction record (per Chapter 4 of Volume II):
     - the proposition placed into 'negative' (e.g. ~P in distinction_of)
     - the constructed Distinction instance as a whole
 
-  Universal layer: L1-L5 as structural properties traceable in the record;
+  Universal layer: L1-L4 as formulas over the record; L5 is not a formula of this file (see the closing note);
   derivation chain A = ∃ → Distinction → L1-L5 → P1-P4 → E/R/R.
 
-Status: Qed, 0 Admitted, 1 axiom (classic = L3)
+STATUS: 20 Qed, 0 Admitted, 1 axiom (classic = L3; it enters only through distinction_of)
 Author: Horsocrates | Date: March 2026
 *)
 
@@ -126,8 +126,8 @@ Proof. intros D. exact (exhaustive D). Qed.
 (*  L4: SUFFICIENT REASON / SELF-GROUNDING                                  *)
 (* ========================================================================= *)
 
-(** The distinction itself is sufficient reason for A ≠ ¬A.
-    Knowing positive D gives reason to deny negative D. *)
+(** Reading: the distinction itself is sufficient reason for A ≠ ¬A.  The formula: one side
+    excludes the other -- the field `exclusive` curried, the same statement as L2_exclusivity. *)
 
 Theorem L4_self_grounding : forall D : Distinction,
   forall (p : positive D), ~ negative D.
@@ -142,22 +142,22 @@ Proof. intros D n p. apply (exclusive D). split; [exact p | exact n]. Qed.
 (*  L5: ORDER / HIERARCHY                                                   *)
 (* ========================================================================= *)
 
-(** L5: distinction has inherent hierarchical structure.
-    The meta-level (Distinction as Record : Type) operates ON
-    the object-level (positive, negative : Prop).
-    Type > Prop in Coq's universe hierarchy.
-    This IS L5: the organizer is at higher level than the organized.
+(** L5 (a reading; this file has NO statement about order): the meta-level
+    (Distinction as Record : Type) operates ON the object-level
+    (positive, negative : Prop) -- the organizer is at higher level than
+    the organized.  That Type stands over Prop is a fact of the language
+    the record is written in, not a theorem proved here.
+    Formulas about order: levels -- LawsFromDistinction.v (L5_hierarchy);
+    the sides are not interchangeable -- AsymmetricDistinction.v. *)
 
-    The concrete formalization uses Level from Core_ERR (see LawsFromDistinction). *)
-
-(** Sequential order: the act of distinction (Distinction)
+(** Sequential order (a reading as well): the act of distinction (Distinction)
     presupposes the material being distinguished (positive, negative). *)
 
 (* ========================================================================= *)
 (*  UNIT: the first quantitative concept                                    *)
 (* ========================================================================= *)
 
-(** One distinction = one unit = natural number 1 *)
+(** Reading: one distinction = one unit.  The formula: a list of n distinctions exists (closing note, 4) *)
 Definition distinction_count (n : nat) : Prop :=
   exists (Ds : list Distinction), length Ds = n.
 
@@ -178,7 +178,7 @@ Proof.
   exists (mkDistinction True False (fun H => proj2 H) (or_introl I) :: Ds). simpl. rewrite Hlen. reflexivity.
 Qed.
 
-(** Any finite number of distinctions exist *)
+(** The predicate holds for every n: a list of any length exists *)
 Lemma distinction_count_any : forall n, distinction_count n.
 Proof.
   induction n.
@@ -190,7 +190,7 @@ Qed.
 (*  CO-CONSTITUTION: A and ¬A define each other                             *)
 (* ========================================================================= *)
 
-(** Neither side of a distinction is meaningful without the other *)
+(** For EVERY distinction each side is the negation of the other: DistinctionCoDefinition.v (sides_codetermined) *)
 
 (* CO-DEFINITION: A and ¬A obtain their definiteness together *)
 (** Neither side of a distinction is determinate without the other.
@@ -207,7 +207,7 @@ Lemma co_constitution : forall P : Prop,
   positive (distinction_of P) = P /\ negative (distinction_of P) = ~ P.
 Proof. intro P. split; reflexivity. Qed.
 
-(** A Distinction from True is non-trivial *)
+(** The sides of the distinction built from True *)
 Lemma true_distinction_positive : positive (distinction_of True) = True.
 Proof. reflexivity. Qed.
 
@@ -222,21 +222,21 @@ Proof. reflexivity. Qed.
 (*  DECIDABILITY                                                            *)
 (* ========================================================================= *)
 
-(** From Distinction: every Prop is decidable (uses classic) *)
-Theorem distinction_decidable : forall P : Prop, P \/ ~P.
-Proof. exact classic. Qed.
+(** From Distinction: the positive side of every distinction is decided -- by the two fields, without the axiom *)
+Theorem distinction_decidable : forall D : Distinction, positive D \/ ~ positive D.
+Proof. intro D. destruct (exhaustive D) as [p | n]; [left; exact p | right; intro p; exact (exclusive D (conj p n))]. Qed.
 
-(** Distinction of a conjunction *)
+(** Distinction of a conjunction (an instance of every_prop_distinguishes) *)
 Lemma distinction_and : forall P Q : Prop,
   exists D : Distinction, positive D = (P /\ Q).
 Proof. intros. exists (distinction_of (P /\ Q)). reflexivity. Qed.
 
-(** Distinction of a disjunction *)
+(** Distinction of a disjunction (an instance of every_prop_distinguishes) *)
 Lemma distinction_or : forall P Q : Prop,
   exists D : Distinction, positive D = (P \/ Q).
 Proof. intros. exists (distinction_of (P \/ Q)). reflexivity. Qed.
 
-(** ★ FIVE PROPERTIES OF DISTINCTION — unified *)
+(** ★ FOUR PROPERTIES OF THE RECORD in one statement; L5 is not among the conjuncts (closing note, 1). The name is kept: it is cited. *)
 Theorem five_properties_of_distinction : forall D : Distinction,
   (* L1: stability *) (positive D = positive D) /\
   (* L2: exclusivity *) (~ (positive D /\ negative D)) /\
@@ -250,5 +250,58 @@ Proof.
   - intros p n. apply (exclusive D). split; [exact p | exact n].
 Qed.
 
-(** Total exported theorems/lemmas in this file (excluding internal helpers) *)
-Definition distinction_theorem_count := 22%nat.
+(** Number of theorems and lemmas of this file (the same number stands in the STATUS line of the header) *)
+Definition distinction_theorem_count := 20%nat.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                        *)
+(* ========================================================================= *)
+
+(** (December 2026.  The note stands at the end so that the lines above
+    keep their numbers: the tome cites them.)
+
+    The record holds two propositions and two rules about them.  Every
+    statement of this file about an arbitrary D is one of the two fields
+    in some notation, or the reflexivity of equality.
+
+    1. five_properties_of_distinction has FOUR conjuncts: reflexivity of
+       equality (L1), the field `exclusive` (L2), the field `exhaustive`
+       (L3) and `exclusive` in curried form (L4).  L5 is not a formula of
+       this file.  The name is kept: the tome and ERRFromDistinction.v
+       cite it.  Five laws in one statement, and each law by its own
+       content: LawsFromDistinction.v (five_laws_from_distinction,
+       laws_by_own_content).
+
+    2. L4_self_grounding and L4_contrapositive are L2_exclusivity with the
+       premises set apart: (p -> ~ n) <-> ~ (p /\ n) for any p and n
+       (DistinctionCoDefinition.v, L4_form_iff_L2_form).  What the two
+       fields give TOGETHER -- each side is the negation of the other,
+       the sides are different, exactly one side holds -- stands, without
+       axioms, in DistinctionCoDefinition.v (sides_codetermined,
+       sides_distinct) and DistinctionSideRole.v (exactly_one_side_holds).
+
+    3. L1_stability and L1_negative_stable are x = x: true of any term.
+
+    4. distinction_count n says that a list of n distinctions exists.  It
+       holds for every n (distinction_count_any); one and the same
+       distinction may be repeated in the list.  Counting proper and the
+       place of the number one: IndivisibleDistinction.v,
+       CountingPresence.v.
+
+    5. co_constitution unfolds the definition of distinction_of: one act
+       puts P into one field and ~ P into the other.
+
+    6. distinction_decidable (since December 2026): the positive side of
+       every distinction is decided -- by the two fields, without the
+       axiom.  The former formula under this name was
+       `forall P : Prop, P \/ ~ P`, the axiom itself.  The two-sided
+       form -- P is the positive side of some distinction exactly when
+       P is decided -- is DistinctionCoDefinition.v
+       (distinction_on_P_iff_decided).
+
+    PRICE (by Print Assumptions).  The axiom classic enters through
+    distinction_of only: the field `exhaustive` of the canonical
+    distinction is `classic P`.  The compiler names the axiom under
+    every_prop_distinguishes, co_constitution, distinction_and and
+    distinction_or.  Every other statement of the file is closed under
+    the global context. *)

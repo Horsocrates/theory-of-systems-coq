@@ -14997,7 +14997,7 @@
   "checked": "2026-11-13",
   "note": "`L4_self_grounding : forall D, positive D -> ~ negative D` (Distinction.v:128), Closed under the global context. Утверждение есть поле `exclusive`, записанное импликацией: `(P -> ~N) <-> ~(P /\\ N)` (пробный файл, `self_grounding_iff_exclusive`).",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15063,7 +15063,7 @@
    1167,
    1178
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15090,7 +15090,7 @@
    1167,
    1178
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15117,7 +15117,7 @@
    1194,
    1195
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15143,7 +15143,7 @@
    1169,
    1195
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15224,7 +15224,7 @@
    1210,
    1216
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15246,7 +15246,7 @@
    1115
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15344,7 +15344,7 @@
    1210,
    1216
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15383,7 +15383,7 @@
    1170,
    1187
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15440,7 +15440,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 4, слово автора): к формуле автора добавлено, какого рода вывод. L1_stability — Closed under the global context.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15459,7 +15459,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 4, слово автора): к формуле автора добавлено, какого рода вывод. L2_exclusivity — Closed under the global context.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15478,7 +15478,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 4, слово автора): к формуле автора добавлено, какого рода вывод. L3_totality — Closed under the global context.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15497,7 +15497,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 4, слово автора): к формуле автора добавлено, какого рода вывод. L4_self_grounding — Closed under the global context.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15507,7 +15507,7 @@
   "theorem": "every_prop_distinguishes_iff_EM",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 275,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem every_prop_distinguishes_iff_EM : (forall P : Prop, exists D : Distinction, positive D = P) <-> (forall P : Prop, P \\/ ~ P).",
   "assumptions": "Closed under the global context",
@@ -15663,7 +15663,7 @@
   "theorem": "EmbedToForgettable",
   "file": "src/LevelForgetFunctor.v",
   "file_line": 97,
-  "file_num": null,
+  "file_num": 2128,
   "kind": "Definition",
   "statement": "Definition EmbedToForgettable (L : Level) : Functor (SystemCat L) (ForgettableCat L).",
   "assumptions": "Closed under the global context",
@@ -15684,7 +15684,7 @@
   "theorem": "ForgetFunctor",
   "file": "src/LevelForgetFunctor.v",
   "file_line": 84,
-  "file_num": null,
+  "file_num": 2128,
   "kind": "Definition",
   "statement": "Definition ForgetFunctor (L : Level) : Functor (ForgettableCat L) (SystemCat L).",
   "assumptions": "Closed under the global context",
@@ -15705,7 +15705,7 @@
   "theorem": "level_adj_is_adjunction",
   "file": "src/LevelForgetFunctor.v",
   "file_line": 132,
-  "file_num": null,
+  "file_num": 2128,
   "kind": "Theorem",
   "statement": "Theorem level_adj_is_adjunction : forall L : Level, is_adjunction (LevelAdj L).",
   "assumptions": "Closed under the global context",
@@ -15724,7 +15724,7 @@
   "theorem": "LevelAdj",
   "file": "src/LevelForgetFunctor.v",
   "file_line": 124,
-  "file_num": null,
+  "file_num": 2128,
   "kind": "Definition",
   "statement": "Definition LevelAdj (L : Level) : Adjunction (SystemCat L) (ForgettableCat L) := mkAdj (SystemCat L) (ForgettableCat L) (EmbedToForgettable L) (ForgetFunctor L) (fun S => adjunction_unit_component L S) (fun T => adjunction_counit_component L (proj1_sig T) (proj2_sig T)).",
   "assumptions": "Closed under the global context",
@@ -15815,7 +15815,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -15895,7 +15895,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16003,7 +16003,7 @@
    1837,
    1848
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16021,7 +16021,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Поля, отвечающего ЗДО, в записи нет. Из четырёх полей два — пропозиции, два — доказательства; в канонической конструкции `distinction_of` доказательство исчерпанности есть применение аксиомы `classic`.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16040,7 +16040,7 @@
   "checked": "2026-11-13",
   "note": "`L4_self_grounding : forall D : Distinction, forall (p : positive D), ~ negative D` (Distinction.v:128); доказана из поля `exclusive`. Closed under the global context.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16138,7 +16138,7 @@
    1753,
    1813
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16180,7 +16180,7 @@
    1767,
    1814
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16228,7 +16228,7 @@
    1814,
    1847
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16279,7 +16279,7 @@
    1837,
    1848
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16382,7 +16382,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16462,7 +16462,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16510,7 +16510,7 @@
    1814,
    1847
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16561,7 +16561,7 @@
    1837,
    1848
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16583,7 +16583,7 @@
    540,
    1412
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16724,7 +16724,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16766,7 +16766,7 @@
    1767,
    1814
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16898,7 +16898,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Поля `exclusive` и `exhaustive` — термы доказательств пропозиций `~ (positive /\\ negative)` и `positive \\/ negative` (Distinction.v:70–71).",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -16978,7 +16978,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -17147,7 +17147,7 @@
   "checked": "2026-11-13",
   "note": "Статус назван честно: `L2_exclusivity` и `L3_totality` (Distinction.v:107, :117) — проекции полей `exclusive` и `exhaustive`; `L4_self_grounding` (:128) — из `exclusive`; `L1_stability` (:93) — `positive D = positive D`, reflexivity. Все четыре — Closed under the global context.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -17384,7 +17384,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -17440,7 +17440,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Конструктор требует две пропозиции и два доказательства (Distinction.v:67). В канонической конструкции связь исчерпанности предъявлена аксиомой: `exhaustive (distinction_of P) = classic P`. Без аксиом построены `bit_distinction` (KnowledgeDistinctionGrounding.v:141) и `swap_distinction` (AsymmetricDistinction.v:66) — обе Closed.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -17635,7 +17635,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -17684,7 +17684,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18063,7 +18063,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18133,7 +18133,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18182,7 +18182,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18204,7 +18204,7 @@
    540,
    1412
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18253,7 +18253,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18323,7 +18323,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18341,7 +18341,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Верно: `mkDistinction True False (fun H => match H with conj _ f => f end) (or_introl I)` — Closed under the global context (пробный файл). В формализации экземпляра из `True` и `False` нет; без аксиом построен `bit_distinction` (KnowledgeDistinctionGrounding.v:141), а леммы о непустоте в Distinction.v (`one_distinction_exists`, :163; `distinction_count_any`, :178) берут `distinction_of True` и по компилятору стоят на `classic`.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18382,7 +18382,7 @@
   "checked": "2026-11-13",
   "note": "`every_prop_distinguishes : forall P : Prop, exists D : Distinction, positive D = P` (Distinction.v:82); Print Assumptions — Distinction.classic.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18400,7 +18400,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Слово «требует» подтверждается: `(forall P : Prop, exists D : Distinction, positive D = P) -> forall P : Prop, P \\/ ~ P` — пробный файл, Closed under the global context. В формализации этой обратной стороны нет.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18449,7 +18449,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18468,7 +18468,7 @@
   "checked": "2026-11-13",
   "note": "`five_properties_of_distinction` (Distinction.v:236) и `five_laws_from_distinction` (LawsFromDistinction.v:139) — для любого `D`, Closed. Для `D = distinction_of P` утверждение L3 возвращает вложенное в запись `classic P`.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18486,7 +18486,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Статус назван честно: теорем о минимальности в формализации нет. Для двух полей-доказательств они возможны: `~ (forall p n : Prop, p \\/ n -> ~ (p /\\ n))` и `~ (forall p n : Prop, ~ (p /\\ n) -> p \\/ n)` — пробный файл, обе Closed.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18572,7 +18572,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Для полей `exclusive` и `exhaustive` верно и доказуемо (запись стр. 1494). Поле `negative` равенством из остальных не получается, но его содержание ими определено с точностью до равносильности: `negative D <-> ~ positive D` (запись стр. 609). Статус на странице — наблюдение, не теорема.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18621,7 +18621,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18724,7 +18724,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18804,7 +18804,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18823,7 +18823,7 @@
   "checked": "2026-11-13",
   "note": "Источник назван верно: теоремы о произвольной записи — `L1_stability`, `L2_exclusivity`, `L3_totality`, `L4_self_grounding` (Distinction.v:93–130), все Closed under the global context.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18842,7 +18842,7 @@
   "checked": "2026-11-13",
   "note": "Соответствует доказательствам: `L2_exclusivity` есть `exclusive D`, `L3_totality` есть `exhaustive D` — проекции полей (закон дан полем записи, и страница это называет); `L4_self_grounding` — из `exclusive`; `L1_stability`, `L1_negative_stable` — `reflexivity` (равенство терма самому себе).",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18860,7 +18860,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Конструктор `mkDistinction` принимает четыре аргумента; типы третьего и четвёртого зависят от обоих первых (Distinction.v:67–72).",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18879,7 +18879,7 @@
   "checked": "2026-11-13",
   "note": "`co_constitution : forall P : Prop, positive (distinction_of P) = P /\\ negative (distinction_of P) = ~ P` (Distinction.v:202), доказана `split; reflexivity`; по компилятору — Distinction.classic.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -18959,7 +18959,7 @@
    1878,
    1890
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -19008,7 +19008,7 @@
    1836,
    1893
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -19123,7 +19123,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Конструктор требует обе стороны. Функция `distinction_of : Prop -> Distinction` при этом строит запись по одной пропозиции: вторая сторона вычисляется как её отрицание, исчерпанность даёт `classic`.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -19141,7 +19141,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "В Distinction.v «FIRST PRINCIPLE: A = exists» — заголовок-комментарий (стр. 38–40); объявления, выражающего A = ∃, в src не найдено (поиск по именам).",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -19177,7 +19177,7 @@
   "checked": "2026-11-13",
   "note": "`every_prop_distinguishes` (Distinction.v:82); цена — Distinction.classic.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -19627,7 +19627,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -20289,7 +20289,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -20452,7 +20452,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -20535,7 +20535,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -20576,7 +20576,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Полей типа Prop два: positive, negative. Что стороны всякой записи — две разные пропозиции, в формализации не доказано; проверено: forall D, positive D <> negative D и NoDup (err_elements D) (Check.v, sides_distinct, elements_nodup; Closed).",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -21238,7 +21238,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -21313,7 +21313,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «L4 самообоснован в формальной системе Rocq»; формула автора о самообосновании оставлена как содержательное прочтение. L4_self_grounding : forall D (p : positive D), ~ negative D — из поля exclusive; Closed under the global context. Отношения «быть основанием» между утверждениями в записи нет — горизонт.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -21697,7 +21697,7 @@
   "checked": "2026-11-13",
   "note": "Соответствует доказательству: `L4_self_grounding` получена из поля `exclusive D` (:128–130); Closed. Следующая фраза страницы («закон обосновывает сам себя без обращения к чему-либо внешнему») формального соответствия не имеет: в Rocq утверждение L4 получено из другого данного — поля `exclusive` (см. запись стр. 1362).",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -21780,7 +21780,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -21882,7 +21882,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -22006,7 +22006,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -22089,7 +22089,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -22129,7 +22129,7 @@
   "checked": "2026-11-13",
   "note": "`co_constitution : forall P : Prop, positive (distinction_of P) = P /\\ negative (distinction_of P) = ~ P` (:202), `reflexivity`. Print Assumptions: Axioms: Distinction.classic — через определение `distinction_of`, берущее поле `exhaustive` из `classic`.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -22328,7 +22328,7 @@
    1894,
    1902
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -22372,7 +22372,7 @@
    1894,
    1902
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -22476,7 +22476,7 @@
    1904,
    2202
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -24484,7 +24484,7 @@
    1397,
    1411
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -24684,7 +24684,7 @@
    1397,
    1411
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -24886,7 +24886,7 @@
    1572,
    1575
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -24939,7 +24939,7 @@
    1573,
    1575
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -24967,7 +24967,7 @@
    525,
    1252
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25007,7 +25007,7 @@
    899,
    1563
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25070,7 +25070,7 @@
    899,
    1563
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25306,7 +25306,7 @@
    605,
    620
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25328,7 +25328,7 @@
    605,
    620
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25350,7 +25350,7 @@
    605,
    620
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25372,7 +25372,7 @@
    605,
    620
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25408,7 +25408,7 @@
   "checked": "2026-11-13",
   "note": "Первое направление — L4_contrapositive : forall D, negative D -> ~ positive D (:133), из exclusive, Closed under the global context. Обратного в файле нет; в Check.v оно доказано разбором поля exhaustive, без аксиом.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25446,7 +25446,7 @@
   "lines": [
    671
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25469,7 +25469,7 @@
    1574
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25535,7 +25535,7 @@
   "lines": [
    671
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25642,7 +25642,7 @@
    899,
    1563
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -25745,7 +25745,7 @@
    1397,
    1411
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -26085,7 +26085,7 @@
   "lines": [
    1572
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -26129,7 +26129,7 @@
    605,
    620
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -26874,7 +26874,7 @@
    112,
    788
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -26916,7 +26916,7 @@
    423,
    431
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -27450,7 +27450,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 8а, слово автора): было «место, которое в репозитории стоит синхронизировать» — синхронизация выполнена. Полный обход допущений 13.11: имён аксиом в ответах компилятора два — Classical_Prop.classic и ToS_Axioms.L4_witness.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -27529,7 +27529,7 @@
    697,
    787
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -27553,7 +27553,7 @@
    423,
    431
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -27571,7 +27571,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет. Точное место объявления названо в сноске 3.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -27589,7 +27589,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -27701,7 +27701,7 @@
    423,
    431
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -28291,7 +28291,7 @@
    112,
    788
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -31736,7 +31736,7 @@
    712,
    743
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -31758,7 +31758,7 @@
    510
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -31781,7 +31781,7 @@
    517,
    686
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -31803,7 +31803,7 @@
    514,
    686
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -31825,7 +31825,7 @@
    515,
    686
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -31847,7 +31847,7 @@
    515,
    686
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -31869,7 +31869,7 @@
    516,
    695
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -31971,7 +31971,7 @@
    712,
    743
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -32073,7 +32073,7 @@
    712,
    743
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -32263,7 +32263,7 @@
    712,
    743
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -32343,7 +32343,7 @@
    712,
    743
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -32605,7 +32605,7 @@
   "lines": [
    163
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-03",
@@ -32626,7 +32626,7 @@
   "lines": [
    164
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-03",
@@ -32636,7 +32636,7 @@
   "theorem": "anchor_shift",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 300,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Lemma",
   "statement": "Lemma anchor_shift : forall k n, fd_to_Z (position_from (S k) n) = fd_to_Z (position_from k n) - 1.",
   "assumptions": "Closed under the global context",
@@ -32657,7 +32657,7 @@
   "theorem": "position_from",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 290,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Definition",
   "statement": "Definition position_from (k n : nat) : FormalDiff := mkFD n k.",
   "assumptions": "Closed under the global context",
@@ -32678,7 +32678,7 @@
   "theorem": "position_sign",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 293,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Lemma",
   "statement": "Lemma position_sign : forall k n, (fd_to_Z (position_from k n) > 0 <-> (k < n)%nat) /\\ (fd_to_Z (position_from k n) = 0 <-> n = k) /\\ (fd_to_Z (position_from k n) < 0 <-> (n < k)%nat).",
   "assumptions": "Closed under the global context",
@@ -32699,7 +32699,7 @@
   "theorem": "same_point_both_signs",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 305,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Lemma",
   "statement": "Lemma same_point_both_signs : forall n, fd_to_Z (position_from 0%nat (S n)) > 0 /\\ fd_to_Z (position_from (S (S n)) (S n)) < 0.",
   "assumptions": "Closed under the global context",
@@ -32720,7 +32720,7 @@
   "theorem": null,
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -32998,7 +32998,7 @@
   "theorem": "FormalDiff_iso_Z",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 103,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Theorem",
   "statement": "Theorem FormalDiff_iso_Z : (forall x y, fd_equiv x y <-> fd_to_Z x = fd_to_Z y) /\\ (forall z, fd_to_Z (fd_of_Z z) = z) /\\ (forall x, fd_equiv (fd_of_Z (fd_to_Z x)) x) /\\ (forall x y, fd_to_Z (fd_add x y) = fd_to_Z x + fd_to_Z y) /\\ (forall x y, fd_to_Z (fd_mul x y) = fd_to_Z x * fd_to_Z y) /\\ (forall x, fd_to_Z (fd_opp x) = - fd_to_Z x) /\\ fd_to_Z fd_zero = 0 /\\ fd_to_Z fd_one = 1 /\\ (forall x y, fd_le x y <-> fd_to_Z x <= fd_to_Z y).",
   "assumptions": "Closed under the global context",
@@ -33019,7 +33019,7 @@
   "theorem": "unique_reduced_in_class",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 267,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Theorem",
   "statement": "Theorem unique_reduced_in_class : forall x, exists r, (fd_reduced r /\\ fd_equiv r x) /\\ (forall r', fd_reduced r' /\\ fd_equiv r' x -> r' = r).",
   "assumptions": "Closed under the global context",
@@ -33208,7 +33208,7 @@
   "theorem": "fd_mul_rep",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 167,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Definition",
   "statement": "Definition fd_mul_rep (x y : FormalDiff) : FormalDiff := fd_add (fd_rep x (fd_pos y)) (fd_rep (fd_opp x) (fd_neg y)).",
   "assumptions": "Closed under the global context",
@@ -33230,7 +33230,7 @@
   "theorem": "fd_mul_rep_opp_l",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 208,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Theorem",
   "statement": "Theorem fd_mul_rep_opp_l : forall x y, fd_mul_rep (fd_opp x) y = fd_opp (fd_mul_rep x y).",
   "assumptions": "Closed under the global context",
@@ -33251,7 +33251,7 @@
   "theorem": "fd_mul_rep_opp_r",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 199,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Theorem",
   "statement": "Theorem fd_mul_rep_opp_r : forall x y, fd_mul_rep x (fd_opp y) = fd_opp (fd_mul_rep x y).",
   "assumptions": "Closed under the global context",
@@ -33272,7 +33272,7 @@
   "theorem": "fd_sign_rule_from_two_flips",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 218,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Theorem",
   "statement": "Theorem fd_sign_rule_from_two_flips : forall x y, fd_mul_rep (fd_opp x) (fd_opp y) = fd_mul_rep x y.",
   "assumptions": "Closed under the global context",
@@ -33325,7 +33325,7 @@
    1089
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-03",
@@ -33600,7 +33600,7 @@
   "theorem": "fd_mul_rep_eq",
   "file": "src/CoordinateIntegersLaws.v",
   "file_line": 189,
-  "file_num": null,
+  "file_num": 2125,
   "kind": "Theorem",
   "statement": "Theorem fd_mul_rep_eq : forall x y, fd_mul_rep x y = fd_mul x y.",
   "assumptions": "Closed under the global context",
@@ -37122,7 +37122,7 @@
    299
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-05",
@@ -38427,7 +38427,7 @@
   "theorem": "class_cauchy",
   "file": "src/RealPointComplete.v",
   "file_line": 70,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Definition",
   "statement": "Definition class_cauchy (s : nat -> RealPoint) : Prop := forall eps : Q, 0 < eps -> exists K : nat, forall k l : nat, (K <= k)%nat -> (K <= l)%nat -> cauchy_le (rp_dist (s k) (s l)) (cauchy_const eps).",
   "assumptions": "Closed under the global context",
@@ -38450,7 +38450,7 @@
   "theorem": "class_limit",
   "file": "src/RealPointComplete.v",
   "file_line": 76,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Definition",
   "statement": "Definition class_limit (s : nat -> RealPoint) (L : RealPoint) : Prop := forall eps : Q, 0 < eps -> exists K : nat, forall k : nat, (K <= k)%nat -> cauchy_le (rp_dist (s k) L) (cauchy_const eps).",
   "assumptions": "Closed under the global context",
@@ -38473,7 +38473,7 @@
   "theorem": "class_cauchy_compat",
   "file": "src/RealPointComplete.v",
   "file_line": 92,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Lemma",
   "statement": "Lemma class_cauchy_compat : forall (s s' : nat -> RealPoint), (forall k, s k ~~ s' k) -> class_cauchy s -> class_cauchy s'.",
   "assumptions": "Closed under the global context",
@@ -38494,7 +38494,7 @@
   "theorem": "class_limit_compat",
   "file": "src/RealPointComplete.v",
   "file_line": 81,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Lemma",
   "statement": "Lemma class_limit_compat : forall (s s' : nat -> RealPoint) (L L' : RealPoint), (forall k, s k ~~ s' k) -> L ~~ L' -> class_limit s L -> class_limit s' L'.",
   "assumptions": "Closed under the global context",
@@ -38515,7 +38515,7 @@
   "theorem": "diag_idx_converges",
   "file": "src/RealPointComplete.v",
   "file_line": 181,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Lemma",
   "statement": "Lemma diag_idx_converges : class_limit s diag_idx_limit.",
   "assumptions": "Closed under the global context",
@@ -38536,7 +38536,7 @@
   "theorem": "regular_class_complete",
   "file": "src/RealPointComplete.v",
   "file_line": 239,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Theorem",
   "statement": "Theorem regular_class_complete : forall s : nat -> RealPoint, (forall k, ProcessCore.is_Regular_Cauchy (cs_seq (s k))) -> class_cauchy s -> exists L : RealPoint, class_limit s L.",
   "assumptions": "Closed under the global context",
@@ -38558,7 +38558,7 @@
   "theorem": "class_complete_L4",
   "file": "src/RealPointComplete.v",
   "file_line": 268,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Theorem",
   "statement": "Theorem class_complete_L4 : forall s : nat -> RealPoint, class_cauchy s -> exists L : RealPoint, class_limit s L.",
   "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -38623,7 +38623,7 @@
   "theorem": null,
   "file": "src/RealPointComplete.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2129,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -38897,7 +38897,7 @@
   "theorem": null,
   "file": "src/RealPointComplete.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2129,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -39108,7 +39108,7 @@
   "theorem": null,
   "file": "src/RealPointComplete.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2129,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -39266,7 +39266,7 @@
   "theorem": null,
   "file": "src/RealPointComplete.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2129,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -53689,7 +53689,7 @@
   "theorem": "set_ignores_order",
   "file": "src/settheory/ListModes.v",
   "file_line": 79,
-  "file_num": null,
+  "file_num": 2145,
   "kind": "Corollary",
   "statement": "Corollary set_ignores_order : forall l1 l2, Permutation l1 l2 -> same_set l1 l2.",
   "assumptions": "Closed under the global context",
@@ -53708,7 +53708,7 @@
   "theorem": "first_step_forgets_exactly_order",
   "file": "src/settheory/ListModes.v",
   "file_line": 53,
-  "file_num": null,
+  "file_num": 2145,
   "kind": "Theorem",
   "statement": "Theorem first_step_forgets_exactly_order : forall l1 l2, same_multiset l1 l2 <-> Permutation l1 l2.",
   "assumptions": "Closed under the global context",
@@ -53741,7 +53741,7 @@
    997,
    1505
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -53791,7 +53791,7 @@
   "theorem": "length_is_the_count",
   "file": "src/foundation/CountingStages.v",
   "file_line": 63,
-  "file_num": null,
+  "file_num": 1963,
   "kind": "Theorem",
   "statement": "Theorem length_is_the_count : forall (A : Type) (f : list A -> nat), f [] = 0 -> (forall (a : A) (l : list A), f (a :: l) = S (f l)) -> forall l, f l = length l.",
   "assumptions": "Closed under the global context",
@@ -53812,7 +53812,7 @@
   "theorem": null,
   "file": "src/foundation/CountingStages.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1963,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -53870,7 +53870,7 @@
    1358,
    1505
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -53912,7 +53912,7 @@
    389,
    524
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -54004,7 +54004,7 @@
    1358,
    1505
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -54026,7 +54026,7 @@
    470,
    1505
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -54089,7 +54089,7 @@
    470,
    1505
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -54131,7 +54131,7 @@
    1358,
    1505
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -54153,7 +54153,7 @@
    389,
    524
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -54175,7 +54175,7 @@
    389,
    524
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -54457,7 +54457,7 @@
   "theorem": "zero_is_not_a_presented_count",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 211,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem zero_is_not_a_presented_count : ~ exists Ds, counts_from_one Ds 0.",
   "assumptions": "Closed under the global context",
@@ -54478,7 +54478,7 @@
   "theorem": null,
   "file": "src/foundation/CountingPresence.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -54504,7 +54504,7 @@
   "theorem": "from_one_iff_some_present_list",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 200,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem from_one_iff_some_present_list : forall n, distinction_count_from_one n <-> exists Ds, counts_from_one Ds n.",
   "assumptions": "Closed under the global context",
@@ -54633,7 +54633,7 @@
   "theorem": "snoc_distinction",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 309,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Definition",
   "statement": "Definition snoc_distinction (Ds : list Distinction) (D : Distinction) : list Distinction := Ds ++ [D].",
   "assumptions": "Closed under the global context",
@@ -54654,7 +54654,7 @@
   "theorem": "add_and_snoc_same_count",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 317,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem add_and_snoc_same_count : forall Ds D n, counts (add_distinction Ds D) n <-> counts (snoc_distinction Ds D) n.",
   "assumptions": "Closed under the global context",
@@ -54723,7 +54723,7 @@
   "theorem": "distinction_true_false",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 314,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Definition",
   "statement": "Definition distinction_true_false : Distinction := mkDistinction True False (fun X => match X with conj _ f => f end) (or_introl I).",
   "assumptions": "Closed under the global context",
@@ -54823,7 +54823,7 @@
   "theorem": "succ_count_iff_one_more_act",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 153,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem succ_count_iff_one_more_act : forall (n : nat) (Ds : list Distinction), counts Ds (S n) <-> exists (D : Distinction) (Ds' : list Distinction), Ds = add_distinction Ds' D /\\ counts Ds' n.",
   "assumptions": "Closed under the global context",
@@ -54953,7 +54953,7 @@
   "theorem": "count_induction_along_list",
   "file": "src/foundation/CountingStages.v",
   "file_line": 93,
-  "file_num": null,
+  "file_num": 1963,
   "kind": "Theorem",
   "statement": "Theorem count_induction_along_list : forall P : nat -> Prop, P 1 -> (forall n, P n -> P (S n)) -> forall Ds : list Distinction, presented Ds -> P (length Ds).",
   "assumptions": "Closed under the global context",
@@ -55075,7 +55075,7 @@
   "theorem": "present_at_iff",
   "file": "src/foundation/CountingStages.v",
   "file_line": 144,
-  "file_num": null,
+  "file_num": 1963,
   "kind": "Theorem",
   "statement": "Theorem present_at_iff : forall Ds n, present_at Ds n <-> 1 <= n /\\ n <= length Ds.",
   "assumptions": "Closed under the global context",
@@ -55096,7 +55096,7 @@
   "theorem": "next_stage_adds_exactly_one",
   "file": "src/foundation/CountingStages.v",
   "file_line": 189,
-  "file_num": null,
+  "file_num": 1963,
   "kind": "Theorem",
   "statement": "Theorem next_stage_adds_exactly_one : forall Ds D n, present_at (add_distinction Ds D) n <-> present_at Ds n \\/ n = S (length Ds).",
   "assumptions": "Closed under the global context",
@@ -55117,7 +55117,7 @@
   "theorem": "every_number_but_not_all_at_once",
   "file": "src/foundation/CountingStages.v",
   "file_line": 235,
-  "file_num": null,
+  "file_num": 1963,
   "kind": "Theorem",
   "statement": "Theorem every_number_but_not_all_at_once : (forall n, 1 <= n -> exists Ds, present_at Ds n) /\\ (forall Ds, ~ (forall n, 1 <= n -> present_at Ds n)).",
   "assumptions": "Closed under the global context",
@@ -55262,7 +55262,7 @@
   "theorem": "completed_inf_contradicts_P4_at_any_stage",
   "file": "src/foundation/CountingStages.v",
   "file_line": 259,
-  "file_num": null,
+  "file_num": 1963,
   "kind": "Theorem",
   "statement": "Theorem completed_inf_contradicts_P4_at_any_stage : forall (M : nat -> Prop) (actual : nat -> nat -> Prop) (s : nat), CompletedInfSet M -> P4_stage_bounded actual -> (forall n, M n -> actual s n) -> False.",
   "assumptions": "Closed under the global context",
@@ -55283,7 +55283,7 @@
   "theorem": "pointwise_bridge_is_compatible",
   "file": "src/foundation/CountingStages.v",
   "file_line": 272,
-  "file_num": null,
+  "file_num": 1963,
   "kind": "Theorem",
   "statement": "Theorem pointwise_bridge_is_compatible : exists (M : nat -> Prop) (actual : nat -> nat -> Prop), CompletedInfSet M /\\ P4_stage_bounded actual /\\ (forall n, M n -> exists stage, actual stage n).",
   "assumptions": "Closed under the global context",
@@ -55369,7 +55369,7 @@
   "theorem": "equiv_is_not_pointwise",
   "file": "src/process/ProcessEquivLimit.v",
   "file_line": 130,
-  "file_num": null,
+  "file_num": 2073,
   "kind": "Theorem",
   "statement": "Theorem equiv_is_not_pointwise : exists R1 R2 : RealProcess, R1 ~~ R2 /\\ forall n : nat, ~ (R1 n == R2 n).",
   "assumptions": "Closed under the global context",
@@ -55390,7 +55390,7 @@
   "theorem": null,
   "file": "src/process/ProcessEquivLimit.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2073,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -55444,7 +55444,7 @@
    1358,
    1505
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -55502,7 +55502,7 @@
    1505
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -55602,7 +55602,7 @@
    1358,
    1505
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -55656,7 +55656,7 @@
   "theorem": "counts_from_one",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 71,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Definition",
   "statement": "Definition counts_from_one (Ds : list Distinction) (n : nat) : Prop := presented Ds /\\ counts Ds n.",
   "assumptions": "Closed under the global context",
@@ -57787,7 +57787,7 @@
    200,
    1006
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -57987,7 +57987,7 @@
    185
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -61821,7 +61821,7 @@
   "theorem": "cf_Cauchy_SI",
   "file": "src/Sqrt2Processes.v",
   "file_line": 534,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem cf_Cauchy_SI : SI.is_Cauchy sqrt2_cf.",
   "assumptions": "Closed under the global context",
@@ -61843,7 +61843,7 @@
   "theorem": "newton_Cauchy_SI",
   "file": "src/Sqrt2Processes.v",
   "file_line": 531,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_Cauchy_SI : SI.is_Cauchy sqrt2_newton.",
   "assumptions": "Closed under the global context",
@@ -61865,7 +61865,7 @@
   "theorem": null,
   "file": "src/Sqrt2Processes.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -61887,7 +61887,7 @@
   "theorem": "pos_sqrt2_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 193,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem pos_sqrt2_Cauchy : forall R : nat -> Q, gives_pos_sqrt2 R -> PC.is_Cauchy R.",
   "assumptions": "Closed under the global context",
@@ -61909,7 +61909,7 @@
   "theorem": "pos_sqrt2_unique",
   "file": "src/Sqrt2Processes.v",
   "file_line": 170,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S.",
   "assumptions": "Closed under the global context",
@@ -61931,7 +61931,7 @@
   "theorem": "sqrt2_bisect_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 445,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect.",
   "assumptions": "Closed under the global context",
@@ -63319,7 +63319,7 @@
   "theorem": "regular_class_complete",
   "file": "src/RealPointComplete.v",
   "file_line": 239,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Theorem",
   "statement": "Theorem regular_class_complete : forall s : nat -> RealPoint, (forall k, ProcessCore.is_Regular_Cauchy (cs_seq (s k))) -> class_cauchy s -> exists L : RealPoint, class_limit s L.",
   "assumptions": "Closed under the global context",
@@ -63338,7 +63338,7 @@
   "theorem": "class_complete_L4",
   "file": "src/RealPointComplete.v",
   "file_line": 268,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "Theorem",
   "statement": "Theorem class_complete_L4 : forall s : nat -> RealPoint, class_cauchy s -> exists L : RealPoint, class_limit s L.",
   "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -63357,7 +63357,7 @@
   "theorem": null,
   "file": "src/RealPointComplete.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2129,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -65929,7 +65929,7 @@
   "theorem": null,
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -65952,7 +65952,7 @@
   "theorem": "unit_interval_uncountable_modulated",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 168,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_modulated : forall (E : Enumeration) (mu : nat -> nat -> nat), valid_modulated_enumeration E mu -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -65996,7 +65996,7 @@
   "theorem": "unit_interval_uncountable_general",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 280,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_general : forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -66018,7 +66018,7 @@
   "theorem": "unit_interval_uncountable_general_definite",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 249,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_general_definite : (forall P : Prop, P \\/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists! x, P x) -> {x : T | P x}) -> forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -99682,7 +99682,7 @@
    470,
    1109
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100003,7 +100003,7 @@
   "lines": [
    273
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100024,7 +100024,7 @@
   "lines": [
    275
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100055,7 +100055,7 @@
   "theorem": "marked_role_gt_unmarked_role",
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": 56,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "Theorem",
   "statement": "Theorem marked_role_gt_unmarked_role : side_value Unmarked < side_value Marked.",
   "assumptions": "не применимо (в формализации объявления нет)",
@@ -100097,7 +100097,7 @@
   "theorem": null,
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -100430,7 +100430,7 @@
   "theorem": "distinction_true_false",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 314,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Definition",
   "statement": "Definition distinction_true_false : Distinction := mkDistinction True False (fun X => match X with conj _ f => f end) (or_introl I).",
   "assumptions": "Closed under the global context",
@@ -100465,7 +100465,7 @@
    506
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100486,7 +100486,7 @@
   "lines": [
    472
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100507,7 +100507,7 @@
   "lines": [
    473
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100555,7 +100555,7 @@
    630,
    642
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100574,7 +100574,7 @@
   "checked": "2026-11-13",
   "note": "Lemma zero_distinctions : distinction_count 0. Proof. exists []. reflexivity. Qed. (Distinction.v:164), Closed. На странице ключевое слово Theorem, в файле Lemma. Одноимённая лемма с другим утверждением — IndivisibleDistinction.v:115 (distinction_count_nat nil = 0).",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100683,7 +100683,7 @@
   "theorem": "zero_from_absence",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem zero_from_absence : forall Ds : list Distinction, counts Ds 0 <-> Ds = [].",
   "assumptions": "Closed under the global context",
@@ -100706,7 +100706,7 @@
   "theorem": "zero_is_not_a_presented_count",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 211,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem zero_is_not_a_presented_count : ~ exists Ds, counts_from_one Ds 0.",
   "assumptions": "Closed under the global context",
@@ -100727,7 +100727,7 @@
   "theorem": null,
   "file": "src/foundation/CountingPresence.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -100821,7 +100821,7 @@
    630,
    642
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -100831,7 +100831,7 @@
   "theorem": "distinction_count_of_every_number",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 183,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem distinction_count_of_every_number : forall n, distinction_count n.",
   "assumptions": "Closed under the global context",
@@ -100924,7 +100924,7 @@
   "theorem": "counts_from_one",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 71,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Definition",
   "statement": "Definition counts_from_one (Ds : list Distinction) (n : nat) : Prop := presented Ds /\\ counts Ds n.",
   "assumptions": "Closed under the global context",
@@ -100947,7 +100947,7 @@
   "theorem": "from_one_iff_some_present_list",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 200,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem from_one_iff_some_present_list : forall n, distinction_count_from_one n <-> exists Ds, counts_from_one Ds n.",
   "assumptions": "Closed under the global context",
@@ -100977,7 +100977,7 @@
   "checked": "2026-11-13",
   "note": "Оба утверждения доказаны: zero_distinctions (Distinction.v:164) и zero_not_a_count (PrimalityOfOne.v:65), оба Closed under the global context.",
   "lines": [],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -101033,7 +101033,7 @@
    630,
    642
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -101043,7 +101043,7 @@
   "theorem": "S",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 402,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Variable",
   "statement": "Variable S : StructuredSystem L.",
   "assumptions": "не применимо (конструктор типа nat стандартной библиотеки)",
@@ -101119,7 +101119,7 @@
   "theorem": "level_nat_level",
   "file": "src/foundation/LevelNatIso.v",
   "file_line": 43,
-  "file_num": null,
+  "file_num": 2059,
   "kind": "Lemma",
   "statement": "Lemma level_nat_level : forall l, nat_to_level (level_to_nat l) = l.",
   "assumptions": "Closed under the global context",
@@ -101526,7 +101526,7 @@
    470,
    1109
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-02",
@@ -101617,7 +101617,7 @@
   "theorem": "count_from_one_iff_positive",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 189,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem count_from_one_iff_positive : forall n, distinction_count_from_one n <-> 1 <= n.",
   "assumptions": "Closed under the global context",
@@ -101638,7 +101638,7 @@
   "theorem": "counts_from_one",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 71,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Definition",
   "statement": "Definition counts_from_one (Ds : list Distinction) (n : nat) : Prop := presented Ds /\\ counts Ds n.",
   "assumptions": "Closed under the global context",
@@ -101661,7 +101661,7 @@
   "theorem": "presence_starts_at_one",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 107,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem presence_starts_at_one : forall Ds n, counts_from_one Ds n -> 1 <= n.",
   "assumptions": "Closed under the global context",
@@ -101682,7 +101682,7 @@
   "theorem": "counts_from_one",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 71,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Definition",
   "statement": "Definition counts_from_one (Ds : list Distinction) (n : nat) : Prop := presented Ds /\\ counts Ds n.",
   "assumptions": "Closed under the global context",
@@ -101799,7 +101799,7 @@
   "theorem": "equiv_iff_same_limit_when_one_converges",
   "file": "src/process/ProcessEquivLimit.v",
   "file_line": 95,
-  "file_num": null,
+  "file_num": 2073,
   "kind": "Theorem",
   "statement": "Theorem equiv_iff_same_limit_when_one_converges : forall (R1 R2 : RealProcess) (q : Q), R1 ~~ const_process q -> (R1 ~~ R2 <-> R2 ~~ const_process q).",
   "assumptions": "Closed under the global context",
@@ -101820,7 +101820,7 @@
   "theorem": null,
   "file": "src/process/ProcessEquivLimit.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2073,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -102050,7 +102050,7 @@
   "theorem": "nines_three_modes",
   "file": "src/process/ProcessEquivLimit.v",
   "file_line": 118,
-  "file_num": null,
+  "file_num": 2073,
   "kind": "Theorem",
   "statement": "Theorem nines_three_modes : (forall n : nat, nine_raw n < const_process 1 n) /\\ (forall n : nat, ~ (nine_raw n == const_process 1 n)) /\\ nine_raw ~~ const_process 1.",
   "assumptions": "Closed under the global context",
@@ -102136,7 +102136,7 @@
   "theorem": "conceptual_ordering_from_counts",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 338,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem conceptual_ordering_from_counts : forall D : Distinction, tos_conceptual_ordering = (length [D], length (@nil Distinction)).",
   "assumptions": "Closed under the global context",
@@ -102158,7 +102158,7 @@
   "theorem": "one_is_first",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 132,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem one_is_first : forall D : Distinction, counts_from_one [D] 1 /\\ (forall n, counts_from_one [D] n -> n = 1).",
   "assumptions": "Closed under the global context",
@@ -102180,7 +102180,7 @@
   "theorem": "succ_from_distinction",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 143,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem succ_from_distinction : forall Ds (D : Distinction) n, counts Ds n -> counts_from_one (add_distinction Ds D) (S n).",
   "assumptions": "Closed under the global context",
@@ -102202,7 +102202,7 @@
   "theorem": "zero_from_absence",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem zero_from_absence : forall Ds : list Distinction, counts Ds 0 <-> Ds = [].",
   "assumptions": "Closed under the global context",
@@ -102251,7 +102251,7 @@
   "theorem": "ToS_nat",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 254,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Definition",
   "statement": "Definition ToS_nat : Type := { Ds : list Distinction | presented Ds }.",
   "assumptions": "Closed under the global context",
@@ -102274,7 +102274,7 @@
   "theorem": "ToS_nat",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 254,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Definition",
   "statement": "Definition ToS_nat : Type := { Ds : list Distinction | presented Ds }.",
   "assumptions": "Closed under the global context",
@@ -102465,7 +102465,7 @@
   "theorem": "distinction_order_from_roles",
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": 118,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "Theorem",
   "statement": "Theorem distinction_order_from_roles : distinction_order = (side_value Marked, side_value Unmarked).",
   "assumptions": "Closed under the global context",
@@ -102486,7 +102486,7 @@
   "theorem": "DistinctionSide",
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": 51,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "Definition",
   "statement": "Definition DistinctionSide : Set := Side.",
   "assumptions": "не применимо (в формализации объявления нет)",
@@ -102507,7 +102507,7 @@
   "theorem": "exactly_one_side_holds",
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": 86,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "Theorem",
   "statement": "Theorem exactly_one_side_holds : forall D : Distinction, exists s : DistinctionSide, side_holds D s /\\ (forall s', side_holds D s' -> s' = s).",
   "assumptions": "Closed under the global context",
@@ -102553,7 +102553,7 @@
   "theorem": "mark_is_marked_value",
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": 64,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "Theorem",
   "statement": "Theorem mark_is_marked_value : forall (D : Distinction) (p : positive D), mark D p = side_value Marked.",
   "assumptions": "Closed under the global context",
@@ -102574,7 +102574,7 @@
   "theorem": "side_value",
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": 53,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "Definition",
   "statement": "Definition side_value (s : DistinctionSide) : nat := match s with Marked => 1 | Unmarked => 0 end.",
   "assumptions": "не применимо (в формализации объявления нет)",
@@ -102595,7 +102595,7 @@
   "theorem": "side_value",
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": 53,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "Definition",
   "statement": "Definition side_value (s : DistinctionSide) : nat := match s with Marked => 1 | Unmarked => 0 end.",
   "assumptions": "Closed under the global context",
@@ -102616,7 +102616,7 @@
   "theorem": "unmark_is_unmarked_value",
   "file": "src/foundation/DistinctionSideRole.v",
   "file_line": 68,
-  "file_num": null,
+  "file_num": 1966,
   "kind": "Theorem",
   "statement": "Theorem unmark_is_unmarked_value : forall (D : Distinction) (n : negative D), unmark D n = side_value Unmarked.",
   "assumptions": "Closed under the global context",
@@ -102679,7 +102679,7 @@
   "theorem": null,
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -102701,7 +102701,7 @@
   "theorem": "sides_distinct",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 125,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem sides_distinct : forall D : Distinction, positive D <> negative D.",
   "assumptions": "Closed under the global context",
@@ -102722,7 +102722,7 @@
   "theorem": "sides_distinct",
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": 125,
-  "file_num": null,
+  "file_num": 1965,
   "kind": "Theorem",
   "statement": "Theorem sides_distinct : forall D : Distinction, positive D <> negative D.",
   "assumptions": "Closed under the global context",
@@ -102764,7 +102764,7 @@
   "theorem": "conceptual_ordering_from_counts",
   "file": "src/foundation/CountingPresence.v",
   "file_line": 338,
-  "file_num": null,
+  "file_num": 1962,
   "kind": "Theorem",
   "statement": "Theorem conceptual_ordering_from_counts : forall D : Distinction, tos_conceptual_ordering = (length [D], length (@nil Distinction)).",
   "assumptions": "Closed under the global context",
@@ -129034,7 +129034,7 @@
   "theorem": "unit_interval_uncountable_general_definite",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 249,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_general_definite : (forall P : Prop, P \\/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists! x, P x) -> {x : T | P x}) -> forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -129055,7 +129055,7 @@
   "theorem": "unit_interval_uncountable_modulated",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 168,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_modulated : forall (E : Enumeration) (mu : nat -> nat -> nat), valid_modulated_enumeration E mu -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -129076,7 +129076,7 @@
   "theorem": "least_witness_exists",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 225,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Lemma",
   "statement": "Lemma least_witness_exists : (forall P : Prop, P \\/ ~ P) -> forall P : nat -> Prop, (exists n, P n) -> exists! n, P n /\\ forall m, (m < n)%nat -> ~ P m.",
   "assumptions": "Closed under the global context",
@@ -129197,7 +129197,7 @@
   "theorem": "unit_interval_uncountable_modulated",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 168,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_modulated : forall (E : Enumeration) (mu : nat -> nat -> nat), valid_modulated_enumeration E mu -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -129218,7 +129218,7 @@
   "theorem": "unit_interval_uncountable_general_definite",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 249,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_general_definite : (forall P : Prop, P \\/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists! x, P x) -> {x : T | P x}) -> forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -129239,7 +129239,7 @@
   "theorem": "unit_interval_uncountable_modulated",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 168,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_modulated : forall (E : Enumeration) (mu : nat -> nat -> nat), valid_modulated_enumeration E mu -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -129931,7 +129931,7 @@
   "theorem": null,
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -129953,7 +129953,7 @@
   "theorem": "unit_interval_uncountable_general",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 280,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_general : forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
@@ -129974,7 +129974,7 @@
   "theorem": "unit_interval_uncountable_general_definite",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 249,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_general_definite : (forall P : Prop, P \\/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists! x, P x) -> {x : T | P x}) -> forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -129995,7 +129995,7 @@
   "theorem": "unit_interval_uncountable_modulated",
   "file": "src/UnitIntervalUncountableGeneral.v",
   "file_line": 168,
-  "file_num": null,
+  "file_num": 2131,
   "kind": "Theorem",
   "statement": "Theorem unit_interval_uncountable_modulated : forall (E : Enumeration) (mu : nat -> nat -> nat), valid_modulated_enumeration E mu -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
@@ -131917,7 +131917,7 @@
    1339,
    1351
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -132687,7 +132687,7 @@
    333,
    1362
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -132927,7 +132927,7 @@
    1364
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -133133,7 +133133,7 @@
    573,
    1363
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -133189,7 +133189,7 @@
    1239,
    1280
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -133410,7 +133410,7 @@
    798,
    1364
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -134551,7 +134551,7 @@
    798,
    1364
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -134657,7 +134657,7 @@
    333,
    1362
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -134680,7 +134680,7 @@
    573,
    1363
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -134703,7 +134703,7 @@
    798,
    1364
   ],
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-01",
@@ -172246,7 +172246,7 @@
    139
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-14",
@@ -172571,7 +172571,7 @@
    214
   ],
   "auto": true,
-  "file_sha": "f4780e756db9b61034b4b848f154c7f1aeb23f65"
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
  },
  {
   "batch": "audit-part-14",

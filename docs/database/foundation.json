@@ -2100,7 +2100,7 @@
     "title": "Distinction: the primitive of the whole foundation (carries the L3 'classic' axiom)",
     "topic": "The Distinction type and distinction_of, every prop distinguishes, L1 stability (negative stable), L2 exclusivity, L3 totality, L4 self-grounding (contrapositive), a distinction count (zero/one/two, successor), co-constitution, true/false distinctions, decidability, and the five properties of a distinction.",
     "role": "ROOT of the entire foundation chain (Distinction -> ERR -> SM -> L5). Sole-source of the L3 axiom 'classic' (CLAUDE.md). 53+ files depend on this lineage. Self-contained. June 2026 wave-4 tail: co_constitution was vacuous ((P -> exists Q, Q = ~P) with hypotheses unused) -> one-act simultaneity: positive (distinction_of P) = P and negative = ~P, both by reflexivity from the SINGLE act (statement-only change; .vo not rebuilt in place, text verified via temp copy).",
-    "qed": 3, "admitted": 0, "axioms": 1,
+    "qed": 20, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "примитив Distinction; положительная/отрицательная стороны.",
@@ -2124,7 +2124,8 @@
       "claim": "Примитив Distinction — КОРЕНЬ всей foundation: несёт пять законов ToS (L1-L4) как доказанные свойства и является единственным источником аксиомы classic (L3=исключённое третье). 53+ файлов наследуют эту линию.",
       "caveat": "Идея примитива различения восходит к Spencer-Brown «Laws of Form», LEM классичен; уникальность — в роли корня всей foundation-онтологии и единственного источника L3, не в новом логическом результате."
     },
-    "tags": ["foundation", "distinction", "L1-L4", "classic-axiom", "root", "synthesis+observation"]
+    "tags": ["foundation", "distinction", "L1-L4", "classic-axiom", "root", "synthesis+observation"],
+    "notes": "07.12.2026 (аудит foundation, шаг 10, слово автора «А - делай»: 127-а): слова файла приведены к формулам; прежние 254 строки остались на своих номерах, итоговая заметка «что держат формулы» дописана в конец. Сводная теорема five_properties_of_distinction держит четыре конъюнкта (L5 в файле — чтение, формулы о порядке стоят в LawsFromDistinction.v и AsymmetricDistinction.v); L4_self_grounding и L4_contrapositive — поле exclusive с разнесёнными посылками; distinction_count n верен для всякого n; co_constitution — раскрытие определения distinction_of. distinction_decidable получила формулу о записи: forall D, positive D \\/ ~ positive D (из двух полей, без аксиом); прежняя формула под этим именем была самой аксиомой. Цена по компилятору: classic — под every_prop_distinguishes, co_constitution, distinction_and, distinction_or; остальные шестнадцать утверждений закрыты. Счётчик distinction_theorem_count: 22 -> 20."
   },
   {
     "num": 229,
