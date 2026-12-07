@@ -94,22 +94,43 @@ Lemma arrow_never_returns : forall K : stage,
   arrow_forward K <> K.
 Proof. intro K. unfold arrow_forward. lia. Qed.
 
-(** * Irreversibility: no function f such that f(S K) = K for all K *)
+(** * Irreversibility: the arrow has no backward move defined at every
+    stage -- no g with arrow_forward (g K) = K for all K (the origin has no
+    earlier stage).  As a NUMBER the earlier stage of every later stage
+    exists (Nat.pred); what is not undone is the content: under L5_pres a
+    distinction made at K stays at every later stage
+    (cannot_unmake_distinction above). *)
 
-Lemma no_universal_backward : forall f : stage -> stage,
-  (forall K, f (S K) = K) ->
-  (forall K, (f (S K) < S K)%nat).
-Proof. intros f Hf K. rewrite Hf. lia. Qed.
+Lemma no_universal_backward :
+  ~ exists g : stage -> stage, forall K : stage, arrow_forward (g K) = K.
+Proof.
+  intros [g Hg]. specialize (Hg undifferentiated).
+  unfold arrow_forward, undifferentiated in Hg. discriminate Hg.
+Qed.
 
-(** * L5 + arrow => entropy non-decrease *)
+(** * L5 + arrow => entropy non-decrease (for a record without repeats) *)
 
 Definition entropy' (D : DistSet') : nat := length D.
 
-Lemma arrow_preserves_info : forall D K,
-  L5_pres D ->
-  (entropy' (D K) <= entropy' (D (arrow_forward K)))%nat ->
-  (entropy' (D K) <= entropy' (D (S K)))%nat.
-Proof. intros D K HL5 H. unfold arrow_forward in H. exact H. Qed.
+Lemma has_dist'_In : forall (D : DistSet') (d : nat),
+  has_dist' D d = true <-> In d D.
+Proof.
+  intros D d. unfold has_dist'. rewrite existsb_exists. split.
+  - intros [x [Hin Heq]]. apply Nat.eqb_eq in Heq. subst x. exact Hin.
+  - intro H. exists d. split; [ exact H | apply Nat.eqb_refl ].
+Qed.
+
+(** The count is the length of the record, so the record is taken
+    without repeats (NoDup).  With a repeat the count can drop under
+    preservation: L5_Preservation.count_can_drop_with_repeats. *)
+Lemma arrow_preserves_info : forall (D : nat -> DistSet') (K : stage),
+  L5_pres D -> NoDup (D K) ->
+  (entropy' (D K) <= entropy' (D (arrow_forward K)))%nat.
+Proof.
+  intros D K HL5 Hnd. unfold entropy', arrow_forward.
+  apply NoDup_incl_length; [ exact Hnd | ].
+  intros d Hd. apply has_dist'_In. apply (HL5 K). apply has_dist'_In. exact Hd.
+Qed.
 
 (** * Stage ordering is well-founded *)
 

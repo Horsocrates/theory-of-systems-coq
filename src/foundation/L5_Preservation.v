@@ -3,7 +3,10 @@
 (* Standalone — only Stdlib imports *)
 (* NOTE: L5-PRESERVATION (D(K)⊆D(K+1)) is a premise of the theorems of this file.
    Derived (settheory/KruskalTheorem.v, 2026-12-06): every history of finite
-   trees preserves along a sub-history — Kruskal's theorem; price: classic.
+   TREES preserves along a sub-history — Kruskal's theorem (tree embedding);
+   price: classic.  For the list records of this file no such statement
+   holds: the history D K := [K] has no pair i < j with D(i)⊆D(j)
+   (list_history_without_preserving_pair, end of the file).
    Preservation at every step is not derived.
    L5-ORDER (sequence + hierarchy) remains a postulate. *)
 
@@ -100,7 +103,8 @@ Proof. simpl. lia. Qed.
 Lemma count_nondecr_34 : (dist_count D3 <= dist_count D4)%nat.
 Proof. simpl. lia. Qed.
 
-(** * Consequence 3: Second Law (Q-valued entropy) *)
+(** * Consequence 3: Second Law — a worked example (the general law is at
+    the end of the file) *)
 
 From Stdlib Require Import QArith.
 Open Scope Q_scope.
@@ -120,7 +124,7 @@ Proof. unfold entropy, dist_count, D2, D3. simpl. discriminate. Qed.
 Lemma entropy_nondecr_34 : entropy D3 <= entropy D4.
 Proof. unfold entropy, dist_count, D3, D4. simpl. discriminate. Qed.
 
-Lemma second_law_from_L5 :
+Lemma entropy_chain_example :
   entropy D0 <= entropy D1 /\
   entropy D1 <= entropy D2 /\
   entropy D2 <= entropy D3 /\
@@ -210,4 +214,67 @@ Lemma count_chain :
   (dist_count D3 <= dist_count D4)%nat.
 Proof.
   unfold dist_count, D0, D1, D2, D3, D4. simpl. lia.
+Qed.
+
+(** * The general law: under preservation the count does not decrease *)
+
+Lemma has_dist_In : forall (D : DistSet) (d : nat), has_dist D d = true <-> In d D.
+Proof.
+  intros D d. unfold has_dist. rewrite existsb_exists. split.
+  - intros [x [Hin Heq]]. apply Nat.eqb_eq in Heq. subst x. exact Hin.
+  - intro H. exists d. split; [ exact H | apply Nat.eqb_refl ].
+Qed.
+
+Lemma dist_subset_incl : forall E1 E2 : DistSet, dist_subset E1 E2 -> incl E1 E2.
+Proof.
+  intros E1 E2 H d Hd. apply has_dist_In. apply H. apply has_dist_In. exact Hd.
+Qed.
+
+(** The count is the length of the record, so the earlier record is taken
+    without repeats (NoDup). *)
+Theorem count_nondecreasing_from_L5 : forall (D : nat -> DistSet) (K K' : nat),
+  L5_preservation D -> NoDup (D K) -> (K <= K')%nat ->
+  (dist_count (D K) <= dist_count (D K'))%nat.
+Proof.
+  intros D K K' HL5 Hnd Hle. unfold dist_count.
+  apply NoDup_incl_length; [ exact Hnd | ].
+  apply dist_subset_incl. exact (L5_multi_step D K K' HL5 Hle).
+Qed.
+
+Theorem second_law_from_L5 : forall (D : nat -> DistSet) (K K' : nat),
+  L5_preservation D -> NoDup (D K) -> (K <= K')%nat ->
+  (entropy (D K) <= entropy (D K'))%Q.
+Proof.
+  intros D K K' HL5 Hnd Hle. unfold entropy.
+  rewrite <- Zle_Qle.
+  pose proof (count_nondecreasing_from_L5 D K K' HL5 Hnd Hle) as Hc. lia.
+Qed.
+
+(** The premise "without repeats" is needed: a record with a repeat is
+    preserved while its count drops. *)
+Definition D_repeat (K : nat) : DistSet :=
+  match K with O => [1; 1]%nat | S _ => [1]%nat end.
+
+Theorem count_can_drop_with_repeats :
+  L5_preservation D_repeat /\ (dist_count (D_repeat 1) < dist_count (D_repeat 0))%nat.
+Proof.
+  split.
+  - intros K d. destruct K as [| K']; simpl.
+    + unfold has_dist. simpl. intro H. destruct (Nat.eqb d 1); [ reflexivity | discriminate ].
+    + intro H. exact H.
+  - simpl. lia.
+Qed.
+
+(** For list records preservation along a sub-history is not a theorem:
+    a history of ever-new records has no preserving pair. *)
+Definition D_fresh (K : nat) : DistSet := [K].
+
+Theorem list_history_without_preserving_pair :
+  forall i j : nat, (i < j)%nat -> ~ dist_subset (D_fresh i) (D_fresh j).
+Proof.
+  intros i j Hlt H. specialize (H i).
+  assert (Hi : has_dist (D_fresh i) i = true).
+  { unfold has_dist, D_fresh. simpl. rewrite Nat.eqb_refl. reflexivity. }
+  specialize (H Hi). unfold has_dist, D_fresh in H. simpl in H.
+  rewrite Bool.orb_false_r in H. apply Nat.eqb_eq in H. lia.
 Qed.

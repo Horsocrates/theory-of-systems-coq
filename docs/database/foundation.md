@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4017 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4033 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -3844,11 +3844,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A stage (undifferentiated, first distinction), a distinction set with membership/subset, L5 preservation, arrow forward, nothing before undifferentiated, cannot unmake a distinction, arrow strictly forward, no backward from start, minimal start entropy, arrow composes / never returns, no universal backward, arrow preserves info, stage well-founded, and arrow iteration strictly increasing.
 - **Role.** L5-law leaf (L5 -> arrow of time; with ArrowFromDistinction). Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ стадии; множества различений. _Roles:_ L5 = конститутивный порядок; стрела = роль (различения нельзя отменить). _Rules:_ cannot_unmake_distinction; arrow_strictly_forward; stage_well_founded. _P4:_ конечные стадии (Element); стрела времени из L5 (различения необратимы, well-founded), строго возрастает.
 - **Classical counterpart.** The thermodynamic arrow as monotone, well-founded, irreversible accumulation is standard; NEW is deriving it from L5 (the constitutive order): distinctions cannot be unmade, so the arrow is strictly forward.
 - **Tags.** foundation, L5, arrow, new-framing
+- **Notes.** Аудит foundation, шаг 6 (07.12.2026, слово автора «Все А — делай», вопрос 120-а). Два утверждения приведены к обещанному, без аксиом. (1) no_universal_backward: прежняя формула «для f с f (S K) = K верно f (S K) < S K» заменена на «нет g с arrow_forward (g K) = K для всех K» — у начала нет более ранней стадии; комментарий оговаривает, что предыдущая стадия как число существует (Nat.pred), а необратимость содержания — cannot_unmake_distinction. (2) arrow_preserves_info: прежняя формула повторяла посылку; теперь неубывание выведено из сохранения — L5_pres D, NoDup (D K) => entropy' (D K) <= entropy' (D (arrow_forward K)); добавлена лемма has_dist'_In. Счёт Qed: 14 (было 13). Все утверждения файла — Closed under the global context.
 
 **Lemmas (2):**
 
@@ -4042,12 +4043,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A distinction set, count, membership/subset, L5 preservation, distinctions permanent, concrete D0..D4 with L5 at each step, count non-decreasing, entropy non-decreasing, the second law from L5, L5 implies reliable (forever), info conservation, and all conserved.
 - **Role.** L5-law leaf (L5 -> second law; with L5_Conservation). Self-contained.
-- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Counts.** Qed 29 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ множества различений; энтропия=счёт различений. _Roles:_ L5-сохранение = роль (различения постоянны); второй закон. _Rules:_ distinction_permanent; second_law_from_L5; info_conservation. _P4:_ конечные множества (Element); второй закон (энтропия не убывает) из L5 (различения постоянны).
 - **Classical counterpart.** The second law (monotone non-decreasing entropy) and information conservation are standard; NEW is deriving the second law FROM L5 (distinctions are permanent), with entropy = distinction count.
 - **Tags.** foundation, L5, second-law, new-framing
-- **Notes.** 06.12.2026 (author's decision 102-a): comment only — the NOTE at the top: L5-PRESERVATION is a premise of the theorems of this file; derived is preservation along a sub-history (Kruskal's theorem, settheory/KruskalTheorem.v; price: classic), not preservation at every step. Statements and proofs unchanged.
+- **Notes.** 06.12.2026 (author's decision 102-a): comment only — the NOTE at the top: L5-PRESERVATION is a premise of the theorems of this file; derived is preservation along a sub-history (Kruskal's theorem, settheory/KruskalTheorem.v; price: classic), not preservation at every step. Statements and proofs unchanged. Аудит foundation, шаг 6 (07.12.2026, слово автора «Все А — делай», вопрос 120-а). (1) Прежняя лемма second_law_from_L5 (цепочка 0 <= 1 <= 2 <= 3 <= 4 на пяти заданных списках) названа entropy_chain_example; имя second_law_from_L5 теперь несёт общий закон: L5_preservation D, NoDup (D K), K <= K' => entropy (D K) <= entropy (D K'); счётная форма — count_nondecreasing_from_L5; вспомогательные has_dist_In, dist_subset_incl. (2) Условие «без повторов» нужно: count_can_drop_with_repeats (запись [1; 1] сохраняется в [1], счёт убывает). (3) Заметка шапки уточнена: теорема Крускала — о деревьях; для списочной записи этого файла сохранение вдоль под-истории не теорема — list_history_without_preserving_pair (история D K := [K]). Счёт Qed: 29 (было 23). Все утверждения файла — Closed under the global context.
 
 **Lemmas (2):**
 
