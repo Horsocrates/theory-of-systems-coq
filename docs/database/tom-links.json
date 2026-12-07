@@ -22676,7 +22676,7 @@
   "lines": [
    1999
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -22697,7 +22697,7 @@
   "lines": [
    2034
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -22781,7 +22781,7 @@
   "lines": [
    2078
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -22827,7 +22827,7 @@
    2127,
    2231
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -22848,7 +22848,7 @@
   "lines": [
    2227
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -22869,7 +22869,7 @@
   "lines": [
    2126
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -22887,7 +22887,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Столбцы таблицы совпадают с определениями `paradox_violation` (:57) и `paradox_solution` (:66) — функциями-таблицами на перечислении `ParadoxType`. Теорем, связывающих вид нарушения или историческое решение с записью системы, в файле нет; о `paradox_solution` нет ни одной леммы.",
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -22909,7 +22909,7 @@
    2143,
    2232
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -22931,7 +22931,7 @@
    2143,
    2232
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -23890,7 +23890,7 @@
   "lines": [
    2227
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -23908,7 +23908,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Оба файла есть: `foundation/ERRWellFormedness.v` (9 Qed), `foundation/ParadoxDiagnosis.v` (11 Qed); все утверждения обоих файлов — Closed under the global context.",
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -24080,7 +24080,7 @@
   "lines": [
    2231
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -24101,7 +24101,7 @@
   "lines": [
    2231
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -24122,7 +24122,7 @@
   "lines": [
    2232
   ],
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
@@ -24144,7 +24144,7 @@
    2232
   ],
   "auto": true,
-  "file_sha": "96cf075b0d041e4efa5337059a52cc30919faa46"
+  "file_sha": "964d5ce37d66803266bdfee437c3ce685148dff8"
  },
  {
   "batch": "audit-part-01",
