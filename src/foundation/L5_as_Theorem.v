@@ -342,8 +342,10 @@ Qed.
     SUBTLETY:
       Kruskal gives: ∃ SUBSEQUENCE with monotone embeddings.
       Full L5-PRESERVATION: EVERY step preserves (identity subsequence).
-      The gap: L5-Resolution (status assignment) selects WHICH subsequence.
+      The gap between the two is not closed in this file: no statement here
+      connects the choice of a subsequence with preservation at every step;
+      preservation at every step stays a premise (item (c) of the header).
 
+      A reading, not a theorem of this file:
       L5-PRESERVATION = Kruskal (existence) + L5-Resolution (selection).
-      Both are theorems/principles WITHIN L5-ORDER, not independent of it.
 *)
