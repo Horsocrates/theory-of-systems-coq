@@ -19320,7 +19320,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): было «он выводит E/R/R-структуру прямо из записи Distinction и законов». В файле список сторон err_elements, три счётчика-определения и законы под именами аспектов; объекта «E/R/R-структура» нет.",
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -20088,7 +20088,7 @@
   "lines": [
    356
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -20188,7 +20188,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Верно: подключены List, Lia, foundation.Distinction, foundation.LawsFromDistinction, TheoryOfSystems_Core_ERR (:10–:16).",
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -20206,7 +20206,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий ERRFromDistinction.v:26: «These are not three PARTS but three ASPECTS of ONE act.» Это комментарий, а не утверждение; сноска 6 так и говорит.",
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -20615,7 +20615,7 @@
    360,
    2216
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -22110,7 +22110,7 @@
   "lines": [
    1630
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -22150,7 +22150,7 @@
   "lines": [
    1630
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -22171,7 +22171,7 @@
   "lines": [
    1630
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -23313,7 +23313,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Файл есть: src/foundation/ERRFromDistinction.v, 17 Qed, объявлений Axiom и Parameter нет.",
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -23331,7 +23331,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий :26 — «These are not three PARTS but three ASPECTS of ONE act.»; цитата на странице отличается только регистром букв.",
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -23352,7 +23352,7 @@
   "lines": [
    2216
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -23373,7 +23373,7 @@
   "lines": [
    2216
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -23394,7 +23394,7 @@
   "lines": [
    2216
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -23416,7 +23416,7 @@
    2216
   ],
   "auto": true,
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -23437,7 +23437,7 @@
   "lines": [
    2216
   ],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -25941,7 +25941,7 @@
   "checked": "2026-11-13",
   "note": "Definition err_elements (D : Distinction) : list Prop := [positive D; negative D] (:60). Роли и правила в этом файле представлены только числами err_role_count D := 2 и err_rule_count D := 2 (:54, :57), от D не зависящими; строки таблицы о ролях и правилах — чтение главы, повторяющее комментарий файла (:32–35).",
   "lines": [],
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",
@@ -25963,7 +25963,7 @@
    973
   ],
   "auto": true,
-  "file_sha": "8e2dc7952dda9d4ff0123e8feb3bcf9b6e9c7c0c"
+  "file_sha": "b29eaab6e9eb42da5a461767b2c28f5b3140a889"
  },
  {
   "batch": "audit-part-01",

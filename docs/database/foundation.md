@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4097 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4116 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -2415,11 +2415,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** ERR element/role/rule counts, a distinction has two elements/two roles, minimum two roles, L1 for elements / L2 for roles / L3 for completeness / L4 rules ground roles / L5 ERR hierarchy, extended/SM roles, SU2/SU3 generators from distinction, a complete foundation, and ERR well-formed/balanced.
 - **Role.** ERR-machinery core (ERR derived from distinction). SM-roles OVER-BRANDED. Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ ERR-счётчики; два элемента/две роли различения. _Roles:_ ERR-триада = роль из различения; L1-L5 размечают компоненты ERR. _Rules:_ L1_for_elements; L4_rules_ground_roles; su2_from_distinction. _P4:_ конечная ERR-триада (Element); ERR выведена из различения, L1-L5 размечают; SM-роли OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS file deriving the ERR (Elements/Roles/Rules) triad from a distinction, with the SM roles/SU2/SU3 generators (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, ERR, distinction, over-branded, new-framing
+- **Notes.** 07.12.2026 (аудит foundation, шаг 12, слово автора «Все А - делай»: 129-а): триада акта различения получила формулы. Прежде она стояла как три константы, равные двум (err_element_count, err_role_count, err_rule_count не читают D), а теоремы о ней были арифметикой этих констант. В конце файла добавлены: err_roles (список двух ролей — значений типа сторон Side), roles_are_exactly_two (список содержит каждую роль и без повторов), role_count_is_number_of_roles, rules_iff_exactly_one_role (два правила записи вместе равносильны «занята ровно одна из двух ролей», для любой пары высказываний) и сводная distinction_gives_ERR: роли перечислены без повторов, элементы — по одному на роль (err_elements D = map (side_holds D) err_roles), занята ровно одна роль. Имя distinction_gives_ERR шапка файла называла и раньше, теоремы под ним не было. err_well_formed получила содержательную формулу под прежним именем; foundation_summary больше не опирается на аксиому (свидетель собран из полей записи); счётчик 22 → 21. Чтения (иерархия «Правила > Роли > Элементы», шаг от двух ролей к SU(2) и к Стандартной модели) оставлены и названы чтениями: L5_err_hierarchy — порядок трёх уровней типа Level, триада уровням формулой не сопоставлена; sm_roles, su2_generators, su3_generators — арифметика числовых литералов. Связь с общей триадой системы (Roles.v: RoleAssignment, ERR_WellFormed) формулой не установлена — горизонт. Имена и формулы, на которые ссылаются том и другие файлы, прежние; прежние 225 строк на своих номерах. Цена по Print Assumptions: classic только под complete_foundation (через distinction_of), остальные 20 утверждений закрыты. Число Qed в карточке исправлено: 2 → 21 (до шага в файле было 17).
 
 **Lemmas (2):**
 

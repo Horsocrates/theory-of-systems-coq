@@ -2665,7 +2665,7 @@
     "title": "ERR from distinction over Q: the triad from a distinction (SM roles over-branded)",
     "topic": "ERR element/role/rule counts, a distinction has two elements/two roles, minimum two roles, L1 for elements / L2 for roles / L3 for completeness / L4 rules ground roles / L5 ERR hierarchy, extended/SM roles, SU2/SU3 generators from distinction, a complete foundation, and ERR well-formed/balanced.",
     "role": "ERR-machinery core (ERR derived from distinction). SM-roles OVER-BRANDED. Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "ERR-счётчики; два элемента/две роли различения.",
@@ -2686,7 +2686,8 @@
       "claim": "ERR из различения над Q: триада Elements/Roles/Rules выведена из различения, законы L1-L5 размечают её компоненты — ядро ERR-онтологии.",
       "caveat": "Разметка ERR законами L1-L5 — содержательное ядро; SM-роли (SU2/SU3 из различения) OVER-BRANDED, не вывод."
     },
-    "tags": ["foundation", "ERR", "distinction", "over-branded", "new-framing"]
+    "tags": ["foundation", "ERR", "distinction", "over-branded", "new-framing"],
+    "notes": "07.12.2026 (аудит foundation, шаг 12, слово автора «Все А - делай»: 129-а): триада акта различения получила формулы. Прежде она стояла как три константы, равные двум (err_element_count, err_role_count, err_rule_count не читают D), а теоремы о ней были арифметикой этих констант. В конце файла добавлены: err_roles (список двух ролей — значений типа сторон Side), roles_are_exactly_two (список содержит каждую роль и без повторов), role_count_is_number_of_roles, rules_iff_exactly_one_role (два правила записи вместе равносильны «занята ровно одна из двух ролей», для любой пары высказываний) и сводная distinction_gives_ERR: роли перечислены без повторов, элементы — по одному на роль (err_elements D = map (side_holds D) err_roles), занята ровно одна роль. Имя distinction_gives_ERR шапка файла называла и раньше, теоремы под ним не было. err_well_formed получила содержательную формулу под прежним именем; foundation_summary больше не опирается на аксиому (свидетель собран из полей записи); счётчик 22 → 21. Чтения (иерархия «Правила > Роли > Элементы», шаг от двух ролей к SU(2) и к Стандартной модели) оставлены и названы чтениями: L5_err_hierarchy — порядок трёх уровней типа Level, триада уровням формулой не сопоставлена; sm_roles, su2_generators, su3_generators — арифметика числовых литералов. Связь с общей триадой системы (Roles.v: RoleAssignment, ERR_WellFormed) формулой не установлена — горизонт. Имена и формулы, на которые ссылаются том и другие файлы, прежние; прежние 225 строк на своих номерах. Цена по Print Assumptions: classic только под complete_foundation (через distinction_of), остальные 20 утверждений закрыты. Число Qed в карточке исправлено: 2 → 21 (до шага в файле было 17)."
   },
   {
     "num": 247,
