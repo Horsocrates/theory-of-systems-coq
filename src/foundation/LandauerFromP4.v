@@ -38,7 +38,7 @@
       не аннигилирована» — интерпретация P4; её примитивность vs Ландауэр ОТКРЫТА. Редукция по модулю (R1),(R2),
       не устранение. Уровень: `редукция импорта к основанию + честный остаток`.
 
-    CORRECTION (see RecordingVsDeterminacy.v): the "reduction modulo R2" below OVERSTATED it.  Digging R2
+    CORRECTION 1 (see RecordingVsDeterminacy.v): the "reduction modulo R2" below OVERSTATED it.  Digging R2
     shows it CONFLATES metaphysical determinacy (P4: the past is a fixed fact) with physical recording (the
     present encodes the fact -- the Landauer-relevant bit).  These are distinct: a determinate past can be
     unrecorded (erased without trace).  The entropy cost attaches to RECORDING, and P4 supplies only the
@@ -47,11 +47,25 @@
     (value <= binarity, "entropy" <= count) stands; only the "positivity <= P4" claim is corrected to
     "positivity <= recording".
 
-    STATUS: 6 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    CORRECTION 2 (see RecordingFromP4.v): recording itself is not a separate principle.  Under the
+    append-only reading of P4 (the made distinction's content stays; the past is fixed) the present keeps
+    the past as its beginning and encodes every choice -- recording follows.  So the chain reads:
+    positivity <= recording <= P4 read as append-only.  Outside the chain stay: the append-only reading is
+    richer than the bare stage counter, and the entropy = count bridge (R1).
+
+    WHAT THE FORMULAS OF THIS FILE HOLD.  `entropy_cost` is defined by a flag: branches - committed for a
+    kept past, 0 for an erased one; the theorems of the first three sections unfold this definition.  The
+    last section gives the flag its content in the append-only model of RecordingFromP4.v: the cost is the
+    growth of the record (`cost_is_record_growth`), and it is positive exactly when the present encodes the
+    choice (`floor_positive_iff_choice_recorded`).  P4 is not a formula of this file: it enters as the
+    reading "actualization = append".
+
+    STATUS: 9 Qed, 0 Admitted, 0 axioms  (imports foundation.RecordingFromP4)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
 From Stdlib Require Import Arith Lia.
+From ToS Require Import foundation.RecordingFromP4.
 
 (* ===================================================================== *)
 (*  A binary distinction, the commit, the unchosen branch's fate           *)
@@ -63,8 +77,9 @@ Definition branches : nat := 2.
 (** Committing actualizes exactly ONE branch. *)
 Definition committed : nat := 1.
 
-(** The unchosen branch's fate under P4-permanence: RETAINED-inaccessible (the determinate fixed past keeps
-    it as an inaccessible record).  The only cost-FREE alternative is ANNIHILATION = a non-permanent (~P4) past. *)
+(** The unchosen branch's fate, by a flag: a KEPT past retains it as an inaccessible record
+    (branches - committed); an ERASED past retains nothing (0).  This is the definition of the model; what
+    "kept" means in the append-only model is the last section. *)
 Definition retained_inaccessible (permanent : bool) : nat :=
   if permanent then branches - committed else 0.
 
@@ -72,31 +87,32 @@ Definition retained_inaccessible (permanent : bool) : nat :=
 Definition entropy_cost (permanent : bool) : nat := retained_inaccessible permanent.
 
 (* ===================================================================== *)
-(*  The floor VALUE comes from binarity (L2)                               *)
+(*  The floor VALUE: branches - committed, with two branches               *)
 (* ===================================================================== *)
 
-(** * The floor value = branches - committed = the binary "1 bit". *)
+(** * The floor value = branches - committed (by the definition of the model). *)
 Theorem cost_value_from_binarity : entropy_cost true = branches - committed.
 Proof. reflexivity. Qed.
 
-(** A binary commit retains exactly 1 bit (= log2(2)). *)
+(** With two branches and one committed, exactly one entry is retained.  That K binary acts have 2^K
+    records -- one bit per act -- is BitStringCount.v (bitstrings_of_length_count). *)
 Theorem binary_retains_one_bit : entropy_cost true = 1.
 Proof. reflexivity. Qed.
 
 (* ===================================================================== *)
-(*  The floor POSITIVITY comes from P4 (permanence)                        *)
+(*  The floor is POSITIVE exactly for a kept past (the flag)               *)
 (* ===================================================================== *)
 
-(** The cost-free alternative (annihilation = non-permanent = ~P4) costs nothing. *)
+(** An erased past costs nothing (by the definition of the model). *)
 Theorem annihilation_is_free : entropy_cost false = 0.
 Proof. reflexivity. Qed.
 
-(** * The floor is POSITIVE for a permanent (P4) past -- the Landauer floor's positivity comes from P4. *)
+(** * The floor is POSITIVE for a kept past (by the definition of the model: 2 - 1 > 0). *)
 Theorem floor_positive_from_permanence : 0 < entropy_cost true.
 Proof. unfold entropy_cost, retained_inaccessible, branches, committed. simpl. lia. Qed.
 
-(** * The cost is positive IFF the past is permanent (P4): the floor EXISTS exactly because of P4, not as an
-    imported postulate.  (Annihilation -- the only free option -- is precisely ~P4.) *)
+(** * In the model the cost is positive exactly when the past is kept.  What "kept" amounts to and which
+    principle supplies it: the last section and corrections 1-2 of the header. *)
 Theorem floor_iff_permanent : forall p, 0 < entropy_cost p <-> p = true.
 Proof.
   intro p. destruct p; unfold entropy_cost, retained_inaccessible, branches, committed; simpl.
@@ -105,18 +121,18 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  CAPSTONE — the Landauer floor decomposes into P4 + binarity + proxy    *)
+(*  CAPSTONE — the Landauer floor in the model                             *)
 (* ===================================================================== *)
 
-(** The Landauer floor, reduced (modulo the entropy=count proxy and the P4-determinacy reading):
-      (value)       cost(permanent) = branches - committed -- the value is the binary "1 bit" (L2);
-      (= 1)         a binary commit retains exactly 1 bit;
-      (positive)    a permanent (P4) past has positive cost -- the floor's positivity is from P4;
-      (free = ~P4)  annihilation (the only cost-free option) costs 0 and is a non-permanent (~P4) past;
-      (iff P4)      the cost is positive IFF permanent -- the floor EXISTS exactly because of P4.
-    So Landauer's floor is not an independent dynamical postulate: its POSITIVITY is P4, its VALUE is
-    binarity (L2), its unit is the entropy=count proxy.  (Residual: the proxy R1 and the determinacy reading
-    R2 -- whose primitiveness vs Landauer is open.) *)
+(** The Landauer floor in the model (by the definitions above):
+      (value)       cost(kept) = branches - committed;
+      (= 1)         a binary commit retains exactly one entry;
+      (positive)    a kept past has positive cost;
+      (free)        an erased past costs 0;
+      (iff)         the cost is positive exactly when the past is kept.
+    Which principle supplies "kept": recording, and recording follows from P4 read as append-only
+    (corrections 1-2 of the header; the theorems of the last section).  Residual: the entropy = count
+    proxy R1. *)
 Theorem landauer_floor_reduced :
   (entropy_cost true = branches - committed)
   /\ (entropy_cost true = 1)
@@ -129,4 +145,42 @@ Proof.
   split; [ exact floor_positive_from_permanence | ].
   split; [ reflexivity | ].
   exact floor_iff_permanent.
+Qed.
+
+(* ===================================================================== *)
+(*  The flag gets its content: the append-only model of RecordingFromP4.v  *)
+(* ===================================================================== *)
+
+(** One step of the model: a KEPT past appends the choice to the record (the actualization of
+    RecordingFromP4.v); an ERASED one leaves the record as it was -- the choice leaves no trace. *)
+Definition step (permanent : bool) (a : actual) (c : bool) : actual :=
+  if permanent then actualize a c else a.
+
+(** * The cost is the growth of the record: one entry for a kept step, none for an erased one. *)
+Theorem cost_is_record_growth : forall (p : bool) (a : actual) (c : bool),
+  length (step p a c) - length a = entropy_cost p.
+Proof.
+  intros p a c. destruct p; unfold step.
+  - rewrite actualize_adds_one_entry.
+    unfold entropy_cost, retained_inaccessible, branches, committed. lia.
+  - unfold entropy_cost, retained_inaccessible. lia.
+Qed.
+
+(** * The present encodes the choice exactly when the step keeps the past. *)
+Theorem kept_step_encodes_choice : forall (p : bool) (a : actual),
+  step p a true <> step p a false <-> p = true.
+Proof.
+  intros p a. destruct p; unfold step; split.
+  - intros _. reflexivity.
+  - intros _. apply actualize_encodes_choice.
+  - intro H. exfalso. apply H. reflexivity.
+  - intro H. discriminate H.
+Qed.
+
+(** * POSITIVITY <= RECORDING, as a theorem of the model: the cost is positive exactly when the present
+    encodes the choice (the two branches give two different presents). *)
+Theorem floor_positive_iff_choice_recorded : forall (p : bool) (a : actual),
+  0 < entropy_cost p <-> step p a true <> step p a false.
+Proof.
+  intros p a. rewrite floor_iff_permanent. symmetry. apply kept_step_encodes_choice.
 Qed.

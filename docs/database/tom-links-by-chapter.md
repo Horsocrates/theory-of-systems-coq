@@ -1429,7 +1429,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 187 | `exhaustive` | внешнее |  |  | верно | имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека) |
 | 203, 1007 |  | файл | `foundation/DistinctionSideRole.v` |  | верно | упоминание файла; проверено существование |
 | 205, 382, 472, 477, 906, 1006, 1121 |  | файл | `foundation/BitStringCount.v` |  | верно | упоминание файла; проверено существование |
-| 385 | `forgetting_not_actualization` | Theorem | `foundation/RecordingFromP4.v:91` | Closed under the global context | не проверено | теорема без ручной сверки формулировки |
+| 385 | `forgetting_not_actualization` | Theorem | `foundation/RecordingFromP4.v:146` | Closed under the global context | не проверено | теорема без ручной сверки формулировки |
 | 385 | `Level` | Inductive | `TheoryOfSystems_Core_ERR.v:59` | Closed under the global context | верно | упоминание имени (Inductive); проверено существование; объявлений с таким именем 5 (по Locate в окружении файлов главы) |
 | 385 |  | файл | `foundation/RecordingFromP4.v` |  | верно | упоминание файла; проверено существование |
 | 385 |  | файл | `foundation/LandauerFromP4.v` |  | верно | упоминание файла; проверено существование |

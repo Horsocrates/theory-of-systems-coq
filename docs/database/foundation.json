@@ -10215,7 +10215,7 @@
     "title":  "Does the Landauer floor reduce to P4? — value <= binarity, unit <= count-proxy; positivity self-corrected from P4 to RECORDING (honest residual)",
     "topic":  "Models a binary distinction (2 branches, 1 committed) and the unchosen branch's fate (retained-inaccessible if permanent, else annihilated=0), with entropy_cost = the inaccessible count; proves the floor value = branches-committed = 1 bit (binarity L2), is positive iff permanent, and that annihilation (the only free option) is ~P4. The header then CORRECTS itself: positivity actually rests on RECORDING (present encodes the fact), not on P4-determinacy.",
     "role":  "Part of the foundation GRAVITY-ARROW/thermodynamics descent (Landauer* node); an honest 'reduces to ToS laws vs imported principle' analysis that flags its own irreducible import. Self-contained (Stdlib only); cross-references RecordingVsDeterminacy.v for the correction that splits metaphysical determinacy (P4) from physical recording.",
-    "qed":  6,
+    "qed":  9,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -10329,7 +10329,8 @@
                  "self-correction",
                  "new-framing",
                  "thermodynamics-descent"
-             ]
+             ],
+    "notes": "Аудит foundation, шаг 8 (07.12.2026, слово автора «Все А - делай», вопросы 124-а, 125-а). Шапка: прежняя поправка получила номер 1, добавлена поправка 2 (по RecordingFromP4.v запись следует из P4 в чтении «только дописывание»: положительность <= запись <= P4-как-дописывание) и абзац «WHAT THE FORMULAS OF THIS FILE HOLD» (цена задана флагом; P4 в формулы файла не входит). Комментарии к определению, шести теоремам и итогу приведены к формулам; имена и формулы прежние. Новый последний раздел связывает флаг с моделью дописывания (импорт foundation.RecordingFromP4): step (сохранённое прошлое дописывает выбор, стёртое оставляет запись прежней); cost_is_record_growth (цена шага равна приросту записи); kept_step_encodes_choice; floor_positive_iff_choice_recorded (цена положительна ровно тогда, когда две ветви выбора дают два разных настоящих). Без аксиом. Граница: сохранить или стереть задано флагом; что прошлое сохраняется, формулой не выведено. Счёт Qed: 6 -> 9."
 },
 {
     "num":  1886,
@@ -10614,7 +10615,7 @@
     "title":  "Recording reduces to P4-as-append-only: the strong reading makes recording the content of irreversibility",
     "topic":  "Models the actual as an append-only list of made distinctions (actualize = append, never remove). Proves the past is a verbatim prefix (conserved/recorded), the oldest entry stays at the head, every step is an append, and a step that edits a past entry is NOT an append = un-actualization = a P4-violation. CORRECTS RecordingIsBedrock.v.",
     "role":  "Part of the spacetime/gravity-arrow descent (Recording* / Arrow* / Landauer* honesty thread). Self-contained (Stdlib only). Forward-fix that overturns the sibling RecordingIsBedrock.v's 'bedrock' verdict by adopting the strong append-only reading of P4.",
-    "qed":  5,
+    "qed":  12,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -10699,7 +10700,8 @@
                  "correction",
                  "new-framing",
                  "spacetime-gravity"
-             ]
+             ],
+    "notes": "Аудит foundation, шаг 8 (07.12.2026, слово автора «Все А - делай», вопросы 124-а, 125-а). К модели «актуализация = дописывание» добавлены утверждения с содержанием, без аксиом: actualize_adds_one_entry (шаг добавляет ровно одну запись); past_is_beginning_of_present и past_stays_beginning_at_all_later_stages (прошлое остаётся началом настоящего после любого числа дальнейших шагов; вспомогательная actualize_many_is_append); actualize_loses_nothing (по настоящему восстанавливаются прошлое и выбор) и actualize_encodes_choice (две ветви дают два разных настоящих). Имя forgetting_not_actualization теперь несёт общее утверждение (если начало b отличается от прошлого a, никакая актуализация не ведёт из a в b); прежняя формула о двух списках оставлена как forgetting_witness. Итог recording_from_p4: четвёртый конъюнкт — общий, добавлен пятый (ничто не теряется). Шапка получила абзац «WHAT THE FORMULAS HOLD»: дописывание — определение модели; что это верное чтение P4 — довод прозой. Счёт Qed: 5 -> 12."
 },
 {
     "num":  1890,
@@ -10909,7 +10911,8 @@
                  "entropy",
                  "new-framing",
                  "spacetime-gravity"
-             ]
+             ],
+    "notes": "Аудит foundation, шаг 8 (07.12.2026, слово автора «Все А - делай», вопрос 124-а). В шапку добавлена отсылка к последнему слову цепочки (RecordingFromP4.v): вердикт «запись — отдельный принцип» относится к счётному чтению P4; в чтении «только дописывание» запись следует из P4; различение «определённость факта ещё не есть его запись» остаётся. Формулы файла не менялись; целиком файл ещё не читан (вне блока сайта). Счёт Qed прежний: 6."
 },
 {
     "num":  1892,

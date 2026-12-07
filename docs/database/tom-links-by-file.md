@@ -102,7 +102,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 179 | `src/foundation/Binarity.v` | 20 | 3 | 0 |
 | 1959 | `src/foundation/BinarityVsTotality.v` | 7 | 3 | 0 |
 | 181 | `src/foundation/BitString.v` | 24 | 1 | 0 |
-| — | `src/foundation/BitStringCount.v` | 17 | 1 | 0 |
+| 1960 | `src/foundation/BitStringCount.v` | 17 | 1 | 0 |
 | 1922 | `src/foundation/CantorNormalForm.v` | 13 | 2 | 0 |
 | 1919 | `src/foundation/CausalHistoryP4.v` | 4 | 2 | 0 |
 | 1842 | `src/foundation/CayleyFourierMassBridge.v` | 3 | 1 | 0 |
@@ -116,7 +116,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 228 | `src/foundation/Distinction.v` | 158 | 13 | 0 |
 | — | `src/foundation/DistinctionCoDefinition.v` | 48 | 9 | 0 |
 | 229 | `src/foundation/DistinctionProcess.v` | 1 | 1 | 0 |
-| — | `src/foundation/DistinctionSideRole.v` | 11 | 2 | 0 |
+| 1966 | `src/foundation/DistinctionSideRole.v` | 11 | 2 | 0 |
 | 1969 | `src/foundation/ERRActualization.v` | 2 | 1 | 0 |
 | 242 | `src/foundation/ERRAutomorphism.v` | 3 | 1 | 0 |
 | 1970 | `src/foundation/ERRBeingAndStatus.v` | 1 | 1 | 0 |
@@ -185,7 +185,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 381 | `src/foundation/SheafLaplacianQ.v` | 1 | 1 | 0 |
 | 396 | `src/foundation/StatusFromERR.v` | 4 | 1 | 0 |
 | 2065 | `src/foundation/StatusMechanism.v` | 10 | 1 | 0 |
-| — | `src/foundation/StructuralPath.v` | 25 | 3 | 0 |
+| 2066 | `src/foundation/StructuralPath.v` | 25 | 3 | 0 |
 | 1843 | `src/foundation/ThreeFifthsUnification.v` | 2 | 1 | 0 |
 | 2067 | `src/foundation/TotalityNow.v` | 4 | 2 | 0 |
 | 407 | `src/foundation/TransfiniteInduction.v` | 3 | 1 | 0 |
@@ -2618,7 +2618,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/BitStringCount.v`
+## #1960 — `src/foundation/BitStringCount.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -4161,7 +4161,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | верно | упоминание файла; проверено существование |
-| `forgetting_not_actualization` (91) | Theorem | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | не проверено | теорема без ручной сверки формулировки |
+| `forgetting_not_actualization` (146) | Theorem | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | не проверено | теорема без ручной сверки формулировки |
 
 ---
 
