@@ -10,6 +10,9 @@
 (*  Extractable to OCaml/Haskell for production use.                        *)
 (*                                                                          *)
 (*  Author: Horsocrates | Version: 1.0 | Date: January 2026                 *)
+(*                                                                          *)
+(*  Status: historical layer (journal 08, Е.1 п. 14); the canon of the      *)
+(*  domains is src/foundation/ReasoningConstitution.v                       *)
 (* ========================================================================= *)
 
 Require Import Coq.Init.Nat.

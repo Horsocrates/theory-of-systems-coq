@@ -5,6 +5,9 @@
 (*  Complete catalog from "Domain Violations: A Systematic Taxonomy"        *)
 (*                                                                          *)
 (*  Author: Horsocrates | Version: 2.0 | Date: January 2026                 *)
+(*                                                                          *)
+(*  Status: historical layer (journal 08, Е.1 п. 14); the canon of the      *)
+(*  domains is src/foundation/ReasoningConstitution.v                       *)
 (* ========================================================================= *)
 
 Require Import Coq.Init.Nat.
