@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 5338 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 5348 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -1965,15 +1965,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #230 - `src/foundation/DistinctionRepetition.v` - score 2 (methods)
 
-**Distinction repetition over Q: minimal non-repeating depth gives 321, uniquely**
+**Distinction repetition: the constraints admit [2,4,1]; [2,3,1] under one more premise (the total 6 = the least is taken)**
 
 - **Topic.** Repeats-at / no-repetition, SM no repetition, minimal ND, SM is minimal, nontrivial depth, depth-2/3 nontrivial/terminal, the minimal depth-2 is 3, uniqueness 321 (strong), SM total is 6, SM unique minimal, all different, and uniqueness gives generators.
 - **Role.** Distinction->SM leaf (321 from minimal distinction). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ вложенные различения; глубина; повторение. _Roles:_ минимальное не-повторяющееся различение = роль (321); генераторы из уникальности. _Rules:_ sm_unique_minimal; uniqueness_321; three_gen_from... _P4:_ конечная глубина (Element); 321 из минимального не-повторяющегося различения; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that the minimal non-repeating nested distinction has depth-2 structure 3-2-1 giving the SM '321', uniquely (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, distinction, 321, over-branded, methods
+- **Notes.** 08.12.2026 (аудит foundation, шаг 38, слово автора «Все А - делай»: 206-а, 209-а): слова приведены к формулам на 22 строках. Что держат формулы: repeats_at и no_repetition — определения о числах ролей; законы L1 и L4 в формулы не входят («без повтора числа ролей» — посылка файла о числах; по слову автора о двух вариантах нового различения у двух уровней может быть по две стороны). is_minimal_nd минимальности не содержит: при трёх уровнях это ровно три числовых условия — 2, не меньше 3, 1 (is_minimal_nd_at_depth3), строка «без повторения» из них следует, и набор [2,4,1] определение проходит (alt_passes_is_minimal_nd). Граница «не меньше трёх» следует из «без повтора», двоичного первого уровня и нетривиального второго (no_repetition_gives_the_bound — связка с depth2_no_repeat_is_two_premises корневого файла). depth2_minimum_is_3 — третий конъюнкт посылки; minimal_depth2_is_3 держит «= 3» среди посылок. Ровно три доказано при добавочной посылке «всего ролей шесть» (forced_321_given_total6); при ограничениях файла и трёх уровнях она равносильна посылке «берётся наименьшее» файла GaugePositReduction.v (total6_iff_the_least_is_taken). repeats_at не читает глубину (repeats_at_does_not_read_the_depth). Счёт 12 = 8 + 3 + 1 — с отдельной константой для U(1); групп в файле нет. Добавлено пять утверждений, все «Closed under the global context»; имена прежних не менялись; в новом разделе подключён GaugePositReduction.v. Строка 33 (запись L1 «A = A») не менялась.
 
 **Lemmas (2):**
 
@@ -2841,7 +2842,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #261 - `src/foundation/GaugeFromDistinctionSynthesis.v` - score 2 (methods)
 
-**Gauge from distinction synthesis over Q: SM gauge group, zero free parameters (over-branded)**
+**Gauge from distinction, synthesis: [2,3,1] is read off; not forced; unique under four premises**
 
 - **Topic.** SM gauge from distinction, valid ND, SM is valid / minimal depth-2, the decomposition is SM, roles match ERR, SU2 from primary / SU3 from nested / U1 from reflexive, and zero free parameters in gauge.
 - **Role.** Distinction->SM synthesis. SM-from-distinction OVER-BRANDED. Self-contained.
@@ -2926,15 +2927,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #264 - `src/foundation/GaugePositReduction.v` - score 2 (methods)
 
-**Gauge posit reduction over Q: gauge group rests on three honest posits**
+**Gauge posit reduction: [2,3,1] is unique under three named premises, each needed; the posit tree is hand-written**
 
 - **Topic.** A depth-3 decomposition, genuine distinction, no-repeat-binary, primary binary, is-minimal, L4 minimal level-1, reflexive terminal, the minimal level-1 is 3, gauge unique, SM f/primary/reflexive/L4, generators, three posits (L1/L4/reflexive), and gauge just/grounded.
 - **Role.** Honesty/posit-reduction leaf for the gauge group. Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ декомпозиция глубины-3; постулаты (L1/L4/reflexive). _Roles:_ редукция постулатов = роль; калибровка на ТРЁХ постулатах. _Rules:_ gauge_three_posits; gauge_unique; min_level1_is_3. _P4:_ конечная декомпозиция (Element); ЧЕСТНО: калибровка опирается на 3 постулата (L1/L4/reflexive).
 - **Classical counterpart.** No classical counterpart — an HONEST posit-reduction showing the gauge group rests on three posits (L1, L4, reflexive) after the minimal depth-2 derivation.
 - **Tags.** foundation, honesty, posit-reduction, gauge, methods
+- **Notes.** 08.12.2026 (аудит foundation, шаг 38, слово автора «Все А - делай»: 208-а, 209-а): слова приведены к формулам на 34 строках. Что держат формулы: gauge_unique — при трёх посылках список равен [2;3;1]; первое и третье число — посылки primary_binary и reflexive_terminal дословно, выводится среднее (min_level1_is_3). Каждая из трёх посылок нужна: без неё две оставшиеся пропускают другой набор — 5, 3, 1; 2, 4, 1; 2, 3, 5 (each_premise_of_gauge_unique_is_needed). Средняя посылка L4_minimal_level1 держит три условия — не меньше двух ролей, не число 2, наименьшее такое; для числа три нужны оба первых: без «не число 2» наименьшее равно двум, без «не меньше двух» — нулю (the_middle_three_needs_both_conditions). «Не число 2» — посылка о числах ролей; закон L1 в формулу не входит (по слову автора о двух вариантах нового различения у двух уровней может быть по две стороны). gauge_just — дерево, набранное вручную; gauge_three_posits считает его листья (три условия, которые файл называет постулатами), gauge_grounded раскрывается в три True; с посылками gauge_unique дерево формулой не связано (primary_binary и genuine_distinction среди листьев нет). За пределами файла: посылка «уровней ровно три» (мост к записи NestedDistinction.v — four_premises_give_231 и depth_three_premise_is_needed в GaugeFromDistinctionSynthesis.v) и соответствие N ролей → SU(N). Добавлено два утверждения, все «Closed under the global context»; файл подключает только стандартную библиотеку; имена прежних не менялись.
 
 **Lemmas (2):**
 
@@ -4861,7 +4863,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #331 - `src/foundation/NestedDistinction.v` - score 2 (methods)
 
-**SM gauge group [3,2,1] from nested distinctions (interpretive constraints)**
+**Role counts [2,3,1] of a nested distinction: a consistency check; the map to SU(N) is a posit**
 
 - **Topic.** Defines a NestedDistinction (depth + roles-at-level), the SM distinction sm_distinction with decomposition [2,3,1], total 6 roles and 12 gauge generators, and three constraints (depth1 binary, depth2>=3 no-repeat, depth3 reflexive) it claims [2,3,1] uniquely satisfies — header admits the constraints are 'reasonable but partially interpretive'.
 - **Role.** Foundation file 10/14 of the SM-from-distinction chain. Imports Distinction/ERRFromDistinction/LawsFromDistinction; defines nested_distinction_theorem_count := 25. Bottleneck per CLAUDE.md (sm_distinction, gauge_generators).
@@ -4928,11 +4930,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Defines su_generators(N)=N^2-1, proves SU(1)=0 (trivial), SU(2)=3/SU(3)=8 nontrivial, nontriviality forces N>=2, and uses this for the depth constraints of the [3,2,1] argument (depth2 forced to 3, depth3 terminal at 1, depth4 wasteful).
 - **Role.** Self-contained (QArith/Lia/ZArith/Lqa). Supplies the nontriviality step for the NestedDistinction/NontrivialDepth SM narrative (formalizes a previously 'argued' constraint). No downstream dependents.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; Stdlib: Lia; Stdlib: ZArith; Stdlib: Lqa
 - **E/R/R.** _Elements:_ su_generators(N)=N^2-1; депт-константы N0=2,N1=3,N2=1. _Roles:_ формализовать, почему [3,2,1] требует N1>=2 (SU(1)=тривиальна). _Rules:_ SU(N) имеет N^2-1 генераторов; N=1 даёт 0 = тривиально; нетривиальность => N>=2. _P4:_ различение с 0 генераторами не добавляет структуры (L4: без достаточного основания = нет различения); глубина терминальна на 3.
 - **Classical counterpart.** That SU(1) is trivial (N^2-1=0 generators) and SU(N) for N>=2 is nontrivial is elementary group theory; NEW only as a step formalizing one constraint in the [3,2,1]-from-distinction narrative (replacing an 'argued' step with 'SU(1) is trivial => N1>=2').
 - **Tags.** foundation, su(n), standard-model, elementary, methods
+- **Notes.** 08.12.2026 (аудит foundation, шаг 38, слово автора «Все А - делай»: 207-а, 209-а): слова приведены к формулам на 16 строках. Что держат формулы: su_generators N — счёт N*N − 1 (групп в файле нет); nontrivial_group N — «хотя бы один генератор», и это ровно N ≥ 2 (nontrivial_iff_at_least_2). depth1_N0, depth2_min_N1, depth3_min_N2, depth4_minimum_N3 — константы 2, 3, 1, 4; depth2_forced, depth3_terminal, depth4_wasteful проверяют эти константы (среди конъюнктов 3 = 3 и 4 = 4). Наименьшесть тройки доказана отдельно: три — наименьшее нетривиальное число, отличное от двух (three_is_the_least_nontrivial_other_than_two); четыре проходит те же два условия (four_passes_the_same_two_conditions), поэтому «ровно три» стоит на трёх посылках — нетривиальность, «число не равно числу первого уровня» (посылка о числах) и «берётся наименьшее» (чтение L4, посылка). Законы L1 и L4 в формулы не входят: файл подключает только стандартную библиотеку. На третьем уровне взято тривиальное N = 1; почему требование нетривиальности там снято и почему ряд обрывается на третьем уровне — посылки без формулы. Счёт здесь 11 = 8 + 3 + 0 (SU(1) даёт ноль), у трёх соседних файлов 12 (для U(1) отдельная единица). nontrivial_forces_321 — пять замкнутых вычислений, имя — метка. Добавлено три утверждения, все «Closed under the global context»; имена прежних не менялись.
 
 **Lemmas (4):**
 
