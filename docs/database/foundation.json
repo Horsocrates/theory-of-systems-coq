@@ -10929,7 +10929,7 @@
     "title":  "role→SU(N) re-grounded: superposition = potentiality (L2 preserved), Born exponent 2 = unique rotation invariant",
     "topic":  "Over amplitude pairs (Q×Q) on two roles, treats superposition as the POTENTIAL mode (role-limit), proves L2 (non-contradiction) holds on the actualized level, derives unitarity/det=1 as preservation of a distinguishability form, and shows the Born exponent 2 is forced because a rotation breaks the 1-norm but preserves the 2-norm.",
     "role":  "foundation-chain attempt to reduce the SU(N) requirements of QM to ToS's own footing. Self-contained (only QArith); cites BornRuleDescent for the full p=2 descent. A 'how far does distinction reach into SU(N)' ledger file, not a hub.",
-    "qed":  10,
+    "qed":  31,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -11152,7 +11152,7 @@
                  "P4",
                  "synthesis"
              ],
-    "notes":  "STATUS header says '14 Qed' but actual Qed. count is 10 (drift). 0 own axioms (imports no ToS axiom module here; uses only QArith). Born p=2 uniqueness is delegated to BornRuleDescent (cited, not in-file)."
+    "notes":  "STATUS header says '14 Qed' but actual Qed. count is 10 (drift). 0 own axioms (imports no ToS axiom module here; uses only QArith). Born p=2 uniqueness is delegated to BornRuleDescent (cited, not in-file). 08.12.2026 (аудит foundation, шаг 17, слово автора «Все А - вноси»: 136-а): слова файла приведены к формулам, в конец добавлен раздел из 17 утверждений и итоговая заметка; прежние формулы и метки таблицы status не изменены; прежние 261 строка на своих номерах (47 изменены на месте). Заголовок: «two roles, rational amplitudes: potential and poles (the way to SU(N): the text)». Что держат формулы. Модель: состояние — пара рациональных амплитуд над двумя ролями; L2_holds_on_actualized, superposition_is_potential_not_both, resolution_actualizes следуют сразу из определений «актуализованный полюс» и «в потенциале»; запись Distinction не импортируется. Показатель: rotation_invariant_exponent_is_two — при натуральном p >= 1 вес |a|^p + |b|^p сохраняется всеми вращениями ровно при p = 2 (свидетель only_exponent_two_preserved: вращение (3/5, 4/5) на полюсе (1, 0); вес 7/5 при p = 1, 1 при p = 2, меньше 1 от p = 3); что вес обязан сохраняться вращениями — вход (BornRuleDescent: NormChoice = PositedInput), вес как вероятность — горизонт. Определитель: form_preserving_det_square — матрица, сохраняющая dist_form, имеет det·det = 1; form_preservers_have_both_det_signs — у вращений det = 1, у swap det = −1, у смены знака (global_phase) det = 1; в модели det = 1 — дополнительный отбор, чтение «общая фаза выносится из U(N)» относится к комплексным амплитудам. Интерференция в терминах модели: signed_potentials_sum_to_a_pole — сумма состояний в потенциале (1, 1) и (1, −1) есть актуализованный полюс; nonneg_potentials_stay_potential — при неотрицательных амплитудах сумма остаётся в потенциале. Таблица status записана рукой: linearity_is_potentiality_not_posit, no_antilaw_posit и третий конъюнкт born_exponent_is_derived читают её метки; о строке Continuity формулы в файле нет. N ролей, комплексные амплитуды, группа SU(N) — горизонт. Счётчик: было 14 Qed (в карточке стояло 10), стало 31. Цена по Print Assumptions: все 31 утверждение закрыты. Поля title, topic и classical_counterpart карточки написаны до шага и говорят больше формул («derives unitarity/det=1», «Born exponent 2 = unique rotation invariant»): читать вместе с этой заметкой."
 },
 {
     "num":  1893,
