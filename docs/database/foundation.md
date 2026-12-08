@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 5330 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 5332 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -7113,11 +7113,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Models the connection as theta*i (i = 2x2 [[0,-1],[1,0]], i^2=-I); L2+L3 require an EXACT negation round trip (theta i)^2=-I, forcing theta^2=1 and (with theta>0) theta=1; theta<1 leaves a gap (L3), theta>1 overlap (L2). Then sin^2=3/13 is deductive given the chain.
 - **Role.** Self-contained (QArith/Qabs). Supplies the forced theta=1 subtheorem reused by SinThetaWDerivationStatus.v (pillar 1) and the broader sin^2=3/13 cluster. The 'missing link' de-postulating theta=1.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ связность theta; круговой обход; i как 2x2 матрица; theta^2. _Roles:_ L2 (исключающее) + L3 (исчерпывающее) => полное бинарное разбиение => точный обход => theta^2=1 => theta=1. _Rules:_ если связь=theta*i, то (theta i)^2=-theta^2 I; L2+L3 требуют (theta i)^2=-I; => theta^2=1; theta>0 => theta=1. _P4:_ theta=1 теперь ТЕОРЕМА, не постулат. theta<1 = обход неполон (зазор, нарушает L3); theta>1 = перелёт (перекрытие, нарушает L2). Конечная рациональная алгебра. Сама i^2=-I и theta^2=1=>theta=1 = элементарны; новое = их подача как следствия L2+L3.
 - **Classical counterpart.** The fact that a complex structure squares to -I (i^2=-1) and that a positive scalar theta with theta^2=1 forces theta=1. Elementary algebra. NEW only as the ToS argument that L2+L3 (complete exclusive binary partition) force theta=1, turning the unit-strength postulate into a theorem (feeding sin^2=3/13).
 - **Tags.** foundation, theta, L2L3, sin2, 3/13, new-framing
+- **Notes.** 08.12.2026 (аудит foundation, шаг 36, слово автора «Все А - делай»: 199-а, 200-а): слова приведены к формулам на 23 строках. Что держат формулы: файл не импортирует ни одного файла проекта, законы L2 и L3 не входят ни в одну формулу; в шапке они стоят как чтение одной посылки — «возврат точен», -(θ²) = -1. Доказано: θ > 0 и θ² = 1 дают θ = 1 (theta_is_one, L2_L3_force_theta_one); L2_L3_force_theta_one — имя, у формулы две посылки (точный возврат и θ > 0), то есть прежний постулат θ = 1 стоит теперь посылкой θ² = 1 вместе с θ > 0. i_squared_is_neg_identity — арифметика одной выписанной матрицы; theta_less_than_one_gap и theta_greater_than_one_overlap — неравенства о квадрате числа. sin2_is_deductive — имя: четыре независимых конъюнкта (теорема о θ и три числовых тождества 1/10, 3/10, 0,3/1,3 = 3/13); κ, D, r и угол в файле не определены; статус числа 3/13 («выведено по модулю одной идентификации», мост r = 3/10) — SinThetaWDerivationStatus.v. Слова «violates L3 / L2» в шапке заменены по канону автора (закон логики нарушить нельзя): «excluded by L3 / L2: not a distinction». Новый раздел (два утверждения, без аксиом): scaled_square_is_neg_identity_iff (при θ > 0 квадрат матрицы θ·i равен -I тогда и только тогда, когда θ = 1; леммы scaled_sq_00 и scaled_sq_11 впервые входят в доказательство) и positive_orientation_is_needed (посылку θ > 0 опустить нельзя: θ = -1 даёт такой же точный возврат). В конце файла — итоговая заметка. Счёт: 15 Qed (было 13), все без аксиом.
 
 **Lemmas (8):**
 
