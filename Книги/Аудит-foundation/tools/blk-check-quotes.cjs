@@ -2,7 +2,7 @@
 // (пробелы и переводы строк нормализуются). Печатает ненайденные цитаты длиной от 14 знаков — для ручной сверки.
 const fs = require('fs');
 const R = 'C:/Users/abary/OneDrive/Desktop/theory-of-systems-coq/src/foundation/';
-const D = 'C:/Users/abary/tos-audit-build/_fnd/read39/';
+const D = process.env.RD_DIR || 'C:/Users/abary/tos-audit-build/_fnd/read39/';
 const norm = s => s.replace(/\s+/g, ' ').trim();
 const groups = process.argv.slice(2);
 let total = 0, found = 0, miss = 0;

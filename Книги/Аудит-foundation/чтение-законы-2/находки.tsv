@@ -1,0 +1,224 @@
+файл	номер	класс	строки	имена	вес	уверенность	группа
+L5_Conservation.v	1	ИМЯ	49	D_energy, D_charge, D_momentum	умеренно	высокая	E
+L5_Conservation.v	2	ИМЯ	97	info_never_lost	умеренно	высокая	E
+L5_Conservation.v	3	ОПОРА	149	conservation_monotone	мелко	высокая	E
+L5_Conservation.v	4	ФОРМУЛА	206	conserved_weaken, conserved	мелко	высокая	E
+L5_Conservation.v	5	ДУБЛЬ	32 и 189	L5_conservation, L5_pres_multi	мелко	высокая	E
+L5_CoreSynthesis.v	1	ШАПКА	125	L5_grand_synthesis, perm', Ds	существенно	высокая	E
+L5_CoreSynthesis.v	2	ДУБЛЬ	38	perm'	мелко	высокая	E
+L5_Indivisible.v	1	ОПОРА	144	L5_implies_indivisible, diff_intermediate, L5_indivisible_synthesis	существенно	высокая	E
+L5_Indivisible.v	2	ФОРМУЛА	115	distinction_sensitive	умеренно	высокая	E
+L5_Indivisible.v	3	ФОРМУЛА	138	indivisible	мелко	высокая	E
+L5_Indivisible.v	4	ДУБЛЬ	169, 180, 207	monotone_compose, history_in_current, states_at_intermediate	мелко	высокая	E
+L5_NatFromHierarchy.v	1	ИМЯ	13	Level	умеренно	высокая	E
+L5_NatFromHierarchy.v	2	ДУБЛЬ	41 и 52	level_0_nat, peano_zero, level_0	мелко	высокая	E
+L5_PhasesSynthesis.v	1	ШАПКА	66	L5_phases_grand_synthesis	существенно	высокая	E
+L5_PhasesSynthesis.v	2	ФОРМУЛА	60	synth_ph6_resolution_deterministic, reflexivity	существенно	высокая	E
+L5_PhasesSynthesis.v	3	ФОРМУЛА	80	phases_consistent	существенно	высокая	E
+L5_PhasesSynthesis.v	4	ИМЯ	40 и 44	synth_ph5_energy_commutative, synth_ph5_energy_distinct	умеренно	высокая	E
+L5_PhasesSynthesis.v	5	ФОРМУЛА	22 и 30	synth_ph3_duality, synth_ph4_conservation_concrete	умеренно	высокая	E
+L5_PhasesSynthesis.v	6	ИМЯ	56	synth_ph6_resolution_total, reflexivity, None	мелко	высокая	E
+L5_StructurePreservation.v	1	ШАПКА	2	struct_preserved, struct_preserved	мелко	высокая	E
+L5CausalOrder.v	1	ШАПКА	1–11	causally_precedes	умеренно	высокая	E
+L5CausalOrder.v	2	ФОРМУЛА	94	no_backward	мелко	высокая	E
+L5CausalOrder.v	3	ИМЯ	121	spacelike_incomparable, origin, far_event	мелко	высокая	E
+LevelStructure.v	1	ШАПКА	1–4 и 35	n_ambient_is_10	существенно	высокая	E
+LevelStructure.v	2	ФОРМУЛА	32	U1_is_level0	существенно	высокая	E
+LevelStructure.v	3	ДУБЛЬ	26, 35, 38	level0_D4, n_ambient_is_10, n_ambient	мелко	высокая	E
+NestedDimensionsOpenTower.v	1	ИМЯ	84	descend_ascend, reflexivity, LS	умеренно	высокая	E
+NestedDimensionsOpenTower.v	2	ДУБЛЬ	84 и 88	descend_ascend, descend_LS, ascend	мелко	высокая	E
+NestedDimensionsOpenTower.v	3	ШАПКА	14	no_maximal_level, reached_from_base	мелко	средняя	E
+ArrowFromDistinction.v	1	ФОРМУЛА	88	second_law, entropy_monotone	существенно	высокая	E
+ArrowFromDistinction.v	2	ОПОРА	127	distinction_creates_arrow	существенно	высокая	E
+ArrowFromDistinction.v	3	ШАПКА	1–4 и 26	cc_process, cc_process	существенно	высокая	E
+ArrowFromDistinction.v	4	ДУБЛЬ	61, 82, 160	time_goes_forward, entropy_increases, thermodynamic_arrow	умеренно	высокая	E
+ArrowFromDistinction.v	5	ИМЯ	108	has_arrow	умеренно	высокая	E
+ArrowFromDistinction.v	6	ИМЯ	139 и 145	pred_cannot_undo_succ_at_zero, no_negative_time	умеренно	высокая	E
+ArrowFromDistinction.v	7	ИМЯ	165 и 169	cosmological_arrow, arrows_agree	умеренно	высокая	E
+ArrowFromDistinction.v	8	СЛОВА	34		мелко	высокая	E
+CausalStructureSynthesis.v	1	ШАПКА	1–16, 61, 97, 152	step3_causal_to_signature, causally_precedes, L5_to_causal_to_lorentzian	существенно	высокая	E
+CausalStructureSynthesis.v	2	ФОРМУЛА	89	step4_signature_3plus1, reflexivity	существенно	высокая	E
+CausalStructureSynthesis.v	3	ОПОРА	84	step4_one_time_dimension	существенно	высокая	E
+CausalStructureSynthesis.v	4	ИМЯ	139	not_euclidean	умеренно	высокая	E
+CausalStructureSynthesis.v	5	ИМЯ	32	step1_L5_to_partial_order	умеренно	высокая	E
+CausalStructureSynthesis.v	6	ДУБЛЬ	32, 84, 126, 139	step1_L5_to_partial_order, step4_one_time_dimension, no_backward_causation	мелко	высокая	E
+GaugeLevelSeparation.v	1	ФОРМУЛА	79	separation_not_confinement, energy	существенно	высокая	E
+GaugeLevelSeparation.v	2	ШАПКА	1–4, 26, 33, 57	SU3_separated, SU3_separated, separation_is_structural	существенно	высокая	E
+GaugeLevelSeparation.v	3	ДУБЛЬ	41–61	SU2_endpoint, SU2_mixes, SU3_not_endpoint	мелко	высокая	E
+GaugeLevelSeparation.v	4	ШАПКА	22	DistinctionLevel	мелко	средняя	E
+BackgroundIndependence.v	1	ИМЯ	70	relational_not_fixed_background, background_independence, metric	существенно	средняя	F
+BackgroundIndependence.v	2	ОПОРА	3 и 7	reflexivity, discriminate, ring	умеренно	высокая	F
+BackgroundIndependence.v	3	ФОРМУЛА	39 и 44	geometry_from_order, geometry_tracks_order	умеренно	высокая	F
+DiffeoIsRelabeling.v	1	ШАПКА	1–3, 8–9	diffeo_is_relabel_invariance	существенно	средняя	F
+DiffeoIsRelabeling.v	2	ФОРМУЛА	71	swap02_iso, reflexivity, swap02	умеренно	высокая	F
+DiffeoIsRelabeling.v	3	ФОРМУЛА	54	order_relabel_invariant	мелко	высокая	F
+DiffeoIsRelabeling.v	4	ИМЯ	38	order_iso, antichain, swap02_involutive	мелко	высокая	F
+DiffeoIsRelabeling.v	5	ДУБЛЬ	83	number_invariant_concrete, number_relabel_invariant	мелко	высокая	F
+ERRBeingAndStatus.v	1	ФОРМУЛА	60 и 68	functioning_presupposes_belonging, three_levels_chain, err_three_levels_of_being	существенно	высокая	F
+ERRBeingAndStatus.v	2	ФОРМУЛА	55 и 64	being_exists, belonging_presupposes_existence	умеренно	высокая	F
+ERRBeingAndStatus.v	3	ФОРМУЛА	128, 133, 151	status_determined, status_realizable, err_status_derived	умеренно	высокая	F
+ERRBeingAndStatus.v	4	ФОРМУЛА	83	exists_not_belongs	мелко	высокая	F
+ERRBeingAndStatus.v	5	ШАПКА	7 и 13	member, role_filter	мелко	высокая	F
+ERRDynamics.v	1	ОПОРА	142	collapse_irreversible, collapse, InsideOperator	умеренно	высокая	F
+ERRDynamics.v	2	ФОРМУЛА	88	trajectory_is_process, reflexivity, iterate	мелко	высокая	F
+ERRDynamics.v	3	ШАПКА	13–14 и 103	fs_relations, fs_constitution, evolution_preserves_roles	мелко	средняя	F
+ERRDynamicsArrow.v	1	ФОРМУЛА	114	state_recurs_time_does_not, flip, evolve	умеренно	высокая	F
+ERRDynamicsArrow.v	2	ИМЯ	143, 170, 187	bounded_orbit, halve_orbit_bounded, attractor_excludes_escape	умеренно	высокая	F
+ERRDynamicsArrow.v	3	ДУБЛЬ	187 и 211	regular_not_singular	мелко	высокая	F
+ObserverFoundation.v	1	ДУБЛЬ	44 и 52	observe_adds, self_witness	умеренно	высокая	F
+ObserverFoundation.v	2	ФОРМУЛА	35, 39, 66	observe, observe_grows, obs_preserves	умеренно	высокая	F
+ObserverFoundation.v	3	ШАПКА	1–4		умеренно	средняя	F
+ObserverFoundation.v	4	ИМЯ	57	self_witness_permanent, obs_preserves	мелко	высокая	F
+ObserverFoundation.v	5	ИМЯ	100	first_obs_nonempty	мелко	высокая	F
+ObserverSynthesis.v	1	ФОРМУЛА	37	observer_grand_synthesis, reflexivity, vm_compute	существенно	высокая	F
+ObserverSynthesis.v	2	ИМЯ	69 и 72	void_unchanged, logic_unchanged, reflexivity	существенно	высокая	F
+ObserverSynthesis.v	3	ИМЯ	76, 84, 88	witness_indestructible, three_acts_three_moments, observation_is_creation	умеренно	высокая	F
+ObserverSynthesis.v	4	ДУБЛЬ		sobs_adds, sobs_preserves	умеренно	высокая	F
+ObserverSystemTime.v	1	ФОРМУЛА	142	no_causal_loop, causal_le, causal_le	существенно	высокая	F
+ObserverSystemTime.v	2	ШАПКА	1–6	observer_system_time, proper_time	умеренно	средняя	F
+ObserverSystemTime.v	3	ФОРМУЛА	87 и 93	proper_irreversible, cannot_move_back	умеренно	высокая	F
+ObserverSystemTime.v	4	ИМЯ	73 и 126	relabel, arrow_invariant_under_relabel	мелко	высокая	F
+ObserverSystemTime.v	5	ОПОРА	17–19		мелко	высокая	F
+QuantumGravityCategoryError.v	1	ФОРМУЛА	77	category_error_is_irreflexivity	существенно	высокая	F
+QuantumGravityCategoryError.v	2	ШАПКА	1–3, 98–104	quantum_gravity_is_rule_quantization, renormalizable, quantizable_on	существенно	высокая	F
+QuantumGravityCategoryError.v	3	ФОРМУЛА	68 и 72	gauge_quantizable, gravity_as_role_illformed, below_irrefl	умеренно	высокая	F
+StatusFromERR.v	1	ОПОРА	119	uniqueness, assign_status, find_primary	существенно	высокая	F
+StatusFromERR.v	2	ИМЯ	160	status_from_err_synthesis, stability, zero_gate_implies_invalid	умеренно	высокая	F
+StatusFromERR.v	3	ШАПКА	1–4 и 13	compare_entities, find_primary, ent_legacy_idx	умеренно	высокая	F
+StatusFromERR.v	4	ДУБЛЬ	136 и 148	stability, zero_gate_implies_invalid	мелко	высокая	F
+StatusFromERR.v	5	ШАПКА	16 и 21	assign_status	мелко	средняя	F
+TimeFromObservation.v	1	ШАПКА	1–4	moment, tobserve	существенно	высокая	F
+TimeFromObservation.v	2	ДУБЛЬ	28 и 64	before_time_state, outside_time_empty, reflexivity	умеренно	высокая	F
+TimeFromObservation.v	3	ИМЯ	36 и 68	no_before_first, no_highest_level	умеренно	высокая	F
+TimeFromObservation.v	4	ФОРМУЛА	43–61	growth_01, growth_12, growth_23	умеренно	высокая	F
+KnowledgeInteraction.v	1	ФОРМУЛА	168, 173, 179	laws_universal, rules_tiered, determinacy_underdetermines_rules	существенно	высокая	F
+KnowledgeInteraction.v	2	ФОРМУЛА	69, 83, 93	trace_append_only, trace_value_stable, presentation_irreversible	умеренно	высокая	F
+KnowledgeInteraction.v	3	ДУБЛЬ	100, 128, 147	trace_awaits_witness, boundary_one_way, trace_net_irreversible	умеренно	высокая	F
+KnowledgeInteraction.v	4	СЛОВА	17		мелко	высокая	F
+ComparisonLevels.v	1	ФОРМУЛА	54, 61, 68	char_needs_quality, quality_needs_info, info_needs_data	умеренно	высокая	F
+ComparisonLevels.v	2	ИМЯ	156	switch_invalidates, valid	мелко	высокая	F
+ComparisonLevels.v	3	ФОРМУЛА	85	category_mistake_iff	мелко	высокая	F
+ConnectionClosesGap.v	1	ШАПКА	2, 23–29, 257–273	grand_synthesis, complete_chain_N2	существенно	высокая	F
+ConnectionClosesGap.v	2	ИМЯ	190 и 211	indivisible, paths_indivisible, paths_indivisible	существенно	высокая	F
+ConnectionClosesGap.v	3	ДУБЛЬ	86–107 и 131–163	U2_col0_norm, Gamma2_row0, Gamma2_col0	умеренно	высокая	F
+ConnectionClosesGap.v	4	ФОРМУЛА	76–79		мелко	средняя	F
+ConnectionClosesGap.v	5	ШАПКА	289		мелко	высокая	F
+DOFCounting.v	1	ОПОРА	4	rank_underdetermined_by_L1, sin2_from_DOF	умеренно	высокая	G
+DOFCounting.v	2	ИМЯ	134	sin2_3_13_is_forced_given_a_data_selected_rank	умеренно	высокая	G
+DOFCounting.v	3	ИМЯ	75	alpha_EM_inv_gt_43, alpha_EM_from_DOF, alpha_EM_from_DOF	мелко	высокая	G
+DoublyStochasticForkBridge.v	1	ОПОРА	1	doubly_stochastic_fork, apply_T	существенно	высокая	G
+DoublyStochasticForkBridge.v	2	ФОРМУЛА	78	apply_T_is_born, born_rule_p2	умеренно	высокая	G
+DoublyStochasticForkBridge.v	3	ФОРМУЛА	102	entropy_increases, S2, entropy_increase_1	умеренно	высокая	G
+DoublyStochasticForkBridge.v	4	ДУБЛЬ	89	born_probs_sum_one, apply_T_conserves_probability	мелко	высокая	G
+DoublyStochasticForkBridge.v	5	СЛОВА	10 и 30		мелко	средняя	G
+GaugeFromDistinctionSynthesis.v	1	ШАПКА	1 и 4		существенно	высокая	G
+GaugeFromDistinctionSynthesis.v	2	ФОРМУЛА	96	sm_minimal_depth2, valid_nd	существенно	высокая	G
+GaugeFromDistinctionSynthesis.v	3	ИМЯ	183	zero_free_parameters_in_gauge, reflexivity	умеренно	высокая	G
+GaugeFromDistinctionSynthesis.v	4	ДУБЛЬ	53	sm_gauge_from_distinction, decomposition_is_sm, zero_free_parameters_in_gauge	умеренно	высокая	G
+GaugeFromDistinctionSynthesis.v	5	ШАПКА	34		мелко	высокая	G
+L1_DoublyStochastic.v	1	ИМЯ	85 и 107	L1_doubly_stochastic, L1_implies_DS	умеренно	высокая	G
+L1_DoublyStochastic.v	2	ОПОРА	85	L1_doubly_stochastic	мелко	высокая	G
+L1_DoublyStochastic.v	3	ДУБЛЬ	162	T_2x2_doubly_stochastic, L1_implies_DS_2x2, L1_doubly_stochastic_2	мелко	высокая	G
+MetricDOFJustification.v	1	ОПОРА	6 и 11	sin2_with_ambient	умеренно	высокая	G
+MetricDOFJustification.v	2	ОПОРА	200	ten_is_data_selected_not_rule_forced	умеренно	высокая	G
+MetricDOFJustification.v	3	ИМЯ	164	SU2_inside_Lorentz	умеренно	высокая	G
+MetricDOFJustification.v	4	ДУБЛЬ	89–125 и 200	sin2_metric, sin2_riemann, sin2_lorentz	мелко	высокая	G
+TeleportationCarrierSwap.v	1	ФОРМУЛА	88	teleportation_recovers, bob_pre, bob_correct	существенно	высокая	G
+TeleportationCarrierSwap.v	2	ШАПКА	28, 32, 123, 159	teleport, teleportation_is_carrier_swap	существенно	высокая	G
+TeleportationCarrierSwap.v	3	ФОРМУЛА	130	correction_needs_bits, o00, o10	умеренно	высокая	G
+TeleportationCarrierSwap.v	4	ФОРМУЛА	113 и 118	teleport_sets_carrier, teleport_swaps_element	умеренно	высокая	G
+TeleportationCarrierSwap.v	5	ШАПКА	18 и 53	qst_eq	мелко	высокая	G
+DistinctionRepetition.v	1	ОПОРА	3 и 32	is_minimal_nd, is_minimal_nd	существенно	высокая	G
+DistinctionRepetition.v	2	ИМЯ	79 и 89	is_minimal_nd, sm_is_minimal, sm_is_minimal	существенно	высокая	G
+DistinctionRepetition.v	3	ФОРМУЛА	173	depth2_minimum_is_3	существенно	высокая	G
+DistinctionRepetition.v	4	ФОРМУЛА	156	minimal_depth2_is_3, is_minimal_nd	умеренно	высокая	G
+DistinctionRepetition.v	5	СЛОВА	36, 104, 170		мелко	высокая	G
+DistinctionRepetition.v	6	ФОРМУЛА	29 и 54	repeats_at, constant_repeats, constant_repeats	мелко	высокая	G
+DistinctionRepetition.v	7	ИМЯ	239	total_6_is_the_deciding_posit, alt_distinction, alt_distinction	мелко	средняя	G
+GaugePositReduction.v	1	ФОРМУЛА	163 и 168	gauge_grounded, gauge_three_posits, gauge_unique	существенно	высокая	G
+GaugePositReduction.v	2	ФОРМУЛА	102	gauge_unique	умеренно	высокая	G
+GaugePositReduction.v	3	ШАПКА	10	decomp3, sm_f, sm_decomp_forced	мелко	высокая	G
+NestedDistinction.v	1	ОПОРА	28–29, 44 и 90–102	minimum_two_roles, depth2_no_repeat	существенно	высокая	G
+NestedDistinction.v	2	ШАПКА	1	sm_distinction	умеренно	средняя	G
+NestedDistinction.v	3	ДУБЛЬ	184–194 и 214–242	sm_terminal_at_depth3, depth_terminal, sm_depth3	мелко	высокая	G
+NestedDistinction.v	4	СЛОВА	98		мелко	высокая	G
+NontrivialDepth.v	1	ИМЯ	138	nontrivial_forces_321	существенно	высокая	G
+NontrivialDepth.v	2	ФОРМУЛА	84, 99, 113	depth2_forced, depth3_terminal, depth4_wasteful	существенно	высокая	G
+NontrivialDepth.v	3	ОПОРА	70–77 и 131–134		умеренно	высокая	G
+NontrivialDepth.v	4	ФОРМУЛА	120		умеренно	средняя	G
+AsymptoticFreedomBound.v	1	ИМЯ, ОПОРА	118	N_strong_is_3, lia	существенно	высокая	H
+AsymptoticFreedomBound.v	2	ФОРМУЛА	109	three_is_min_nonbinary, af_summary	умеренно	высокая	H
+AsymptoticFreedomBound.v	3	ШАПКА	3	beta_0, af_condition	мелко	высокая	H
+GenerationsFromL4.v	1	ИМЯ, ОПОРА	76	L4_stops_at_3, reflexivity, lia	существенно	высокая	H
+GenerationsFromL4.v	2	ФОРМУЛА	60	min_generations_for_cp, reflexivity, no_cp_below_3	умеренно	высокая	H
+GenerationsFromL4.v	3	ИМЯ	149	three_generations_match_experiment, phase_counts	умеренно	высокая	H
+GenerationsFromL4.v	4	ДУБЛЬ	62, 76, 149, 170	three_is_minimum, L4_stops_at_3, three_generations_match_experiment	мелко	высокая	H
+GenerationsPositReduction.v	1	ФОРМУЛА	123	exactly_costs_one_more_posit, generations_lower_bound, generations_unique	существенно	высокая	H
+GenerationsSynthesis.v	1	ИМЯ, ФОРМУЛА	42	three_generations_derived	существенно	высокая	H
+GenerationsSynthesis.v	2	ИМЯ, ФОРМУЛА	99	experimental_match, reflexivity	существенно	высокая	H
+GenerationsSynthesis.v	3	ИМЯ	81	four_gen_unnecessary	умеренно	высокая	H
+GenerationsSynthesis.v	4	ФОРМУЛА	65	three_gen_physics	умеренно	высокая	H
+GenerationsSynthesis.v	5	ШАПКА	23		мелко	высокая	H
+KnowledgeBelief.v	1	ФОРМУЛА	82	no_correction_of_past, holdings	умеренно	средняя	H
+KnowledgeBelief.v	2	ФОРМУЛА	111	belief_equals_hypothesis, belief_knowledge_capstone, belief_is_grounded	мелко	высокая	H
+VariationalEinsteinSourced.v	1	ФОРМУЛА	65	vacuum_flat, sourced_einstein, field_equation	мелко	высокая	H
+ERRLawsCorrespondence.v	1	ФОРМУЛА	156 и 167	L4_provides_justification, L5_provides_structure, Cat_Rule	умеренно	высокая	H
+ERRLawsCorrespondence.v	2	ФОРМУЛА	90	L1_provides_identity, err_laws_correspondence_synthesis	умеренно	высокая	H
+ERRLawsCorrespondence.v	3	ШАПКА	108–109	is_fully_determinate, existsb	мелко	высокая	H
+ERRLawsCorrespondence.v	4	ШАПКА	259	category_law	мелко	высокая	H
+IndivisibleDistinction.v	1	ИМЯ, ДУБЛЬ	28	all_four_necessary, pseudo_distinction_no_excl, pseudo_distinction_no_exh	существенно	высокая	H
+IndivisibleDistinction.v	2	ИМЯ, ФОРМУЛА	61 и 81	pair_without_rules_contradictory, without_exclusive_anything, Distinction	существенно	высокая	H
+IndivisibleDistinction.v	3	ИМЯ, ФОРМУЛА	85	without_exhaustive_gap	существенно	высокая	H
+IndivisibleDistinction.v	4	ИМЯ, ФОРМУЛА, ОПОРА	126	quantization_from_distinction, Distinction, lia	существенно	высокая	H
+IndivisibleDistinction.v	5	ИМЯ	67	distinction_indivisible, exhaustive, exclusive	умеренно	высокая	H
+IndivisibleDistinction.v	6	ИМЯ, ШАПКА	140	process_domain_forced, distinction_count_nat, length	умеренно	высокая	H
+IndivisibleDistinction.v	7	ФОРМУЛА	98–120	count_is_natural, count_always_nonneg, distinction_increment	мелко	высокая	H
+IndivisibleDistinction.v	8	ДУБЛЬ	35, 39 и 43	exclusive_essential, exhaustive_essential, positive_determines_negative	мелко	высокая	H
+KnowledgeReasoningLaws.v	1	ШАПКА, ФОРМУЛА	187	laws_capstone, law_class, law_class	умеренно	высокая	H
+KnowledgeReasoningLaws.v	2	ФОРМУЛА	140	order_throughgoing, governs, fiber_Order	умеренно	высокая	H
+KnowledgeReasoningLaws.v	3	ШАПКА	34–36 и 132	sr_grounds_positing	мелко	средняя	H
+ZFCAxiomLedger.v	1	ШАПКА	12–15 и 29		умеренно	высокая	H
+ZFCAxiomLedger.v	2	ИМЯ	141	eight_axioms_eliminated, only_powerset_is_role_limit	умеренно	высокая	H
+ZFCAxiomLedger.v	3	ФОРМУЛА	119	bitvectors_length	мелко	высокая	H
+ZFCAxiomLedger.v	4	ФОРМУЛА	148	verdict_total, ToSStatus	мелко	высокая	H
+ERRKnowledgeBase.v	1	ИМЯ, ФОРМУЛА	51	generative_order, Invalid	существенно	высокая	H
+ERRKnowledgeBase.v	2	ИМЯ, ФОРМУЛА	135	status_preservation	существенно	высокая	H
+ERRKnowledgeBase.v	3	ИМЯ, ФОРМУЛА, ДУБЛЬ	182	constitution_is_not_fourth_component, sl_has_rules, sl_has_roles	существенно	высокая	H
+ERRKnowledgeBase.v	4	ИМЯ, ФОРМУЛА	232	L2_L3_ground_well_formedness, ERRCategory, destruct	существенно	высокая	H
+ERRKnowledgeBase.v	5	ИМЯ, ФОРМУЛА, ДУБЛЬ	369, 375 и 381	order_from_generation, successor_is_application, number_contains_predecessors	существенно	высокая	H
+ERRKnowledgeBase.v	6	ИМЯ	422	no_function_no_system	умеренно	высокая	H
+ERRKnowledgeBase.v	7	ФОРМУЛА	94	only_primary_is_unique, role_type_of, UniqueStatus	умеренно	высокая	H
+ERRKnowledgeBase.v	8	ФОРМУЛА	341 и 345	aspect_roundtrip, aspect_roundtrip_inv	умеренно	высокая	H
+ERRKnowledgeBase.v	9	СЛОВА	231		мелко	высокая	H
+DeterminacyAscent.v	1	ФОРМУЛА	89 и 93	determinacy_ascent_height_is_omega, determinacy_ranks_unbounded, determinacy_is_ordinal_process_ascent	существенно	высокая	I
+DeterminacyAscent.v	2	ОПОРА	52	finite_depth_decidable, finite_game_determined	умеренно	высокая	I
+DeterminacyAscent.v	3	ИМЯ	60–76	eventual_decided_is_LPO	умеренно	высокая	I
+H1CubicConstructivity.v	1	ФОРМУЛА	123	cube_not_both	мелко	высокая	I
+H1CubicConstructivity.v	2	ШАПКА	5–6 и 157–159	H1_cubic_constructive_half	мелко	средняя	I
+H1GeneralDegreeConstructivity.v	1	ШАПКА	162–163 и 168–174	H1_degree_uniform_decidable, pp_cube_neg8, pp_quart_5	мелко	высокая	I
+H1RationalDegreeUniform.v	1	ШАПКА	158 и 162–169	H1_rational_degree_uniform, qkth_quart5_no	мелко	высокая	I
+HierarchyDepthLadder.v	1	ФОРМУЛА	46	level1_decision_is_LPO, hierarchy_depth_is_omniscience_grading, decide_level1	существенно	высокая	I
+HierarchyDepthLadder.v	2	ОПОРА	64, 4-		умеренно	высокая	I
+HierarchyDepthLadder.v	3	ДУБЛЬ	50	lem_decides_level1, decide_level1	мелко	высокая	I
+RoleLimitSpecies.v	1	ИМЯ	440	ns_is_classified, species_dichotomy	умеренно	высокая	I
+RoleLimitSpecies.v	2	ШАПКА	13–14 и 453	decays_geometrically, grows_geometrically, decay_regular	умеренно	высокая	I
+RoleLimitSpecies.v	3	ШАПКА	9–10 и 67		умеренно	высокая	I
+RoleLimitSpecies.v	4	СЛОВА	471		мелко	высокая	I
+KnowledgeDistinctionGrounding.v	1	ФОРМУЛА	80, 90 и 125	unknown_claims_nothing, knowable_not_yet_known, unknown_claims_nothing	существенно	высокая	I
+KnowledgeDistinctionGrounding.v	2	ДУБЛЬ	113	claim_grounds_exclusion, settled_no_both, L4_self_grounding	существенно	высокая	I
+KnowledgeDistinctionGrounding.v	3	ОПОРА	19–22 и 105–107	no_both, settled_no_both, exclusive	умеренно	высокая	I
+KnowledgeDistinctionGrounding.v	4	ФОРМУЛА	157	decidable_fact_distinguished_constructively, reflexivity, bit_distinction	мелко	высокая	I
+KnowledgeDistinctionGrounding.v	5	ШАПКА	54–55		мелко	высокая	I
+ChiralityFromL2.v	1	ОПОРА	101	L2_implies_chirality	существенно	высокая	I
+ChiralityFromL2.v	2	ФОРМУЛА	109–116	chirality_is_L2, chirality_respects_L2, chirality_summary	существенно	высокая	I
+ChiralityFromL2.v	3	ФОРМУЛА	222	sm_all_unpaired, charge_1_6_unpaired, charge_1_unpaired	умеренно	высокая	I
+ChiralityFromL2.v	4	ДУБЛЬ	119 и 124	vectorlike_rejected, sm_passes_chirality, vectorlike_not_chiral	мелко	высокая	I
+ChiralityFromL2.v	5	СЛОВА	4, 31, 94		мелко	высокая	I
+L2DiracSynthesis.v	1	ИМЯ	43	chain_step1_L2_to_chirality	существенно	высокая	I
+L2DiracSynthesis.v	2	ШАПКА	3, 99–109 и 135–136	L2_to_dirac_chain, chain_step3_spin_to_dirac, chain_step2_chirality_to_spin	существенно	высокая	I
+L2DiracSynthesis.v	3	ФОРМУЛА	78, 83 и 119	chain_each_step_necessary, no_chirality_no_dirac, wrong_dimension	существенно	высокая	I
+BitString.v	1	ШАПКА	8 и 27–34	side_is_binary	мелко	высокая	I
+ThetaFromL2L3.v	1	ОПОРА	110–175	L2_L3_force_theta_one, theta_squared_is_one, theta_is_one	существенно	высокая	I
+ThetaFromL2L3.v	2	ФОРМУЛА	220	sin2_is_deductive	существенно	высокая	I
+ThetaFromL2L3.v	3	ИМЯ	182 и 196	theta_less_than_one_gap, theta_greater_than_one_overlap	умеренно	высокая	I
+ThetaFromL2L3.v	4	СЛОВА	36–37		мелко	высокая	I

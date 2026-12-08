@@ -1,6 +1,7 @@
 // Свод находок из отчётов групп: файл, номер, класс, строка, имя, вес, уверенность. Пишет findings.json и печатает счёт.
 const fs = require('fs');
-const D = 'C:/Users/abary/tos-audit-build/_fnd/read39/';
+// папка отчётов: первое чтение — read39/ (по умолчанию); второе — RD_DIR=C:/Users/abary/tos-audit-build/_fnd/read2/
+const D = process.env.RD_DIR || 'C:/Users/abary/tos-audit-build/_fnd/read39/';
 const groups = process.argv.slice(2);
 const all = [];
 for (const g of groups) {
