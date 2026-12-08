@@ -46,7 +46,7 @@ $$
 
 $L^2$ control implies $L^1$ control (on $N$ points): closeness in the mean square gives closeness in the mean.[^3]
 
-*$L^1$ is the background built in 6.3; $L^2$ is the new geometry. Their connection on a finite sample is one application of Cauchy–Schwarz.* The full inclusions $L^2\subset L^1$ on a completed measure are statements about ready spaces, and they lie on the same P4 boundary as the completed $L^2$ itself.
+*$L^1$ is the background built in 6.3; $L^2$ is the new geometry. Their connection on a finite sample is one application of Cauchy–Schwarz.* On passing to seamless dyadic step functions on $[0,1]$, where the cell width $2^{-n}$ is already built into the integral, the factor $N$ cancels against $2^{-n}$, giving an exact continuum bridge $\|w\|_{L^1([0,1])}^2 \le \|w\|_{L^2([0,1])}^2$ (`dyadic_l1_sq_le_l2_sq`, 0 axioms); the full set-theoretic inclusions $L^2\subset L^1$ of ready, completed spaces lie, for their part, on the common P4 boundary.
 
 ### The Martingale Radon–Nikodym Theorem: From a Tower of Measures to a Density in $L^1$
 

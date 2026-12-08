@@ -208,7 +208,7 @@ $$
 \bigl||P_m-Q_m| - |P_n-Q_n|\bigr| \;\leq\; |P_m-P_n| + |Q_m-Q_n|,
 $$
 
-so that if the right-hand terms are small (and they are small, since $P$ and $Q$ are Cauchy), the left-hand discrepancy is small as well. A lemma of exactly this kind—“the process of distances of two Cauchy processes is Cauchy”—is now proved: it is `cauchy_abs_is_cauchy` from the file `RealPointMetric.v`. It was not among the seven *supporting* files of this chapter, but the repository has it; so what is given here is no longer only a proof sketch: the estimate is secured by a separate theorem, and § 1.8.2 will show that, together with compatibility, it yields the metric on classes.
+so that if the right-hand terms are small (and they are small, since $P$ and $Q$ are Cauchy), the left-hand discrepancy is small as well. A lemma of exactly this kind—“the process of distances of two Cauchy processes is Cauchy”—is now proved: it is `cauchy_dist_is_cauchy` from the file `RealPointMetric.v`, and the estimate itself is recorded as the lemma `dist_of_dists_le`. It was not among the seven *supporting* files of this chapter, but the repository has it; so what is given here is no longer only a proof sketch: the estimate is secured by a separate theorem, and § 1.8.2 will show that, together with compatibility, it yields the metric on classes.
 
 ### The Finite-Horizon Observable Distance
 
@@ -235,7 +235,7 @@ Let us gather the three constructions of distance on processes into a table; it 
 
 | Construction | Type | What it measures |
 |---|---|---|
-| $n \mapsto |P(n)-Q(n)|$ | process over $ℚ$ | pointwise discrepancy at each level (a notion of the chapter; there is no separate name in the code) |
+| $n \mapsto |P(n)-Q(n)|$ | process over $ℚ$ | pointwise discrepancy at each level (a notion of the chapter; in the seven supporting files it has no name, outside them it is `rp_dist`, § 1.8.2) |
 | `process_dist` $P Q N$ | $ℚ$, for fixed $N$ | weighted sum of discrepancies up to horizon $N$ |
 | $N \mapsto \texttt{process\_dist} P Q N$ | process over $ℚ$ | accumulated finite-horizon distances |
 
@@ -298,9 +298,9 @@ So that the two lines do not remain non-communicating branches, a *bridge* must 
 
 This section is the most cautious in the chapter, and it has to begin with a direct thesis, stated without circumlocution.
 
-**In this chapter completeness is introduced as a *notion*; it is not proved as a property of a concrete space.**
+**In this chapter completeness is first a *notion*; it becomes a theorem for one space—the classes `RealPoint`—in its own notation and at a named price.**
 
-This must be said at once, because here runs the boundary beyond which the careful plan of Part V parts ways with the tempting but false claim that “process analysis is complete.” Chapter 5.1 builds the *definition* of completeness and honestly shows *where* it still remains a definition not yet turned into a theorem.
+This must be said at once, because here runs the boundary beyond which the careful plan of Part V parts ways with the tempting but false claim that “process analysis is complete.” Chapter 5.1 builds the *definition* of completeness, shows where it remains a definition, and names the theorem into which it has been turned.
 
 ### The Definition of Completeness
 
@@ -317,10 +317,9 @@ And here the key word is `Definition`. `is_complete_metric` is a *definition*, a
 
 Now for an honest inventory. The seven supporting files of Chapter 5.1 contain *no* theorem that would prove completeness. There is no statement “$ℚ$ is complete” (nor can there be: $ℚ$ is precisely incomplete, since a process of rational approximations to an irrational number is Cauchy but has no rational limit). There is no statement “`CauchyReal` is complete.” There is no statement “the space of processes is complete.” The notion `is_complete_metric` is introduced, but it is not applied, as a proved theorem, to any space.
 
-This is an *honest boundary*, neither a gap nor an unfinished piece of work: the completeness of a concrete process space is a substantive task of formalization, and Chapter 5.1 does *not* close it. It introduces the notion and leaves the proof of completeness for one space or another as a direction of further work.
+This is an *honest boundary*, neither a gap nor an unfinished piece of work: the completeness of a concrete process space is a substantive task of formalization. In the seven supporting files of the chapter it is not closed; it is closed outside them—for the space of classes, by the file `RealPointComplete.v` (of which more below).
 
-It is worth specifying what exactly *is proved* about `CauchyReal`. The file `CauchyReal.v` contains the lemma `cauchy_complete_
-self` and related ones—properties of *the Cauchy representatives themselves*: say, that a process of rational approximations agrees with itself in a suitable sense. These are useful basic facts. But this is *not* full metric completeness of the quotient space of classes: a lemma about a property of a representative and a theorem that every Cauchy sequence of *classes* has a limit are statements of different scale, and the second is absent from the supporting files.
+It is worth specifying what exactly *is proved* about `CauchyReal`. The file `CauchyReal.v` contains the lemma `cauchy_complete_self` and related ones—properties of *the Cauchy representatives themselves*: say, that a process of rational approximations agrees with itself in a suitable sense. These are useful basic facts. But this is *not* full metric completeness of the quotient space of classes: a lemma about a property of a representative and a theorem that every Cauchy sequence of *classes* has a limit are statements of different scale; the second is proved separately, in `RealPointComplete.v`.
 
 And—as already said in § 1.4—`process_space_complete` from `ProcessSpace.v`, despite its grand name, does not prove completeness: it is a conjunction of two trivial lemmas. The name contains the word “complete”; the theorem behind it does not.
 
@@ -349,7 +348,7 @@ Two caveats. The distance `rp_dist` takes its values in points, not in rational 
 
 ### What Remains
 
-Let us draw a line under the section. Completeness in Chapter 5.1 is a *notion*: the definition `is_complete_metric`, clean and checkable. The application of this notion to a concrete process space—a proof that one space of classes or another is complete—has *not been carried out* in the supporting files of the chapter and is honestly left as a direction. This is the “infrastructure mode” of which § 1.1 gave warning: the notion is built, the boundary is named, and neither is passed off as the other.
+Let us draw a line under the section. In the seven supporting files of Chapter 5.1 completeness is a *notion*: the definition `is_complete_metric`, clean and checkable, applied to no space. Completeness became a theorem outside these files and for one space—the classes `RealPoint`: on no assumption at all for regular representatives, on $L4$ for arbitrary ones. For bare processes `nat -> Q` with the finite-horizon distance `process_dist`, completeness literally fails, for the same reason of rational holes as on $ℚ$ itself (constant processes of rational approximations to $\sqrt{2}$ are Cauchy at every horizon, yet have no rational value at step zero), whereas the passage to completeness of the space of sequences of points `nat -> RealPoint` (or to the ultrametric of coordinate stabilization) remains a direction. This is the “infrastructure mode” of which § 1.1 gave warning: the notion is built, the theorem is named together with its price, the boundary is named, and neither is passed off as the other.
 
 ## The Archimedean Property as Fuel
 
@@ -410,7 +409,7 @@ The chapter opened Part V, and it is most honest to sum it up as “infrastructu
 
 - The quotient type `RealPoint` as a Rocq object is not built here: the chapter worked with processes and rational distances.
 - The metric on the classes `RealPoint` as a separate Rocq structure is not introduced *in this chapter*, but the repository has built it (the file `RealPointMetric.v`: `rp_dist` with the axioms of a metric and `rp_dist_Proper`, independence from the choice of representative); see § 1.8.2.
-- Full metric completeness of the space of these classes is not proved; completeness is introduced as a *notion* (§ 1.6), not as a theorem about a concrete space.
+- Completeness of the space of these classes is not proved in the seven files of *this chapter*—but in the repository it is proved (the file `RealPointComplete.v`: `regular_class_complete` on no assumption at all, `class_complete_L4` on $L4$); see § 1.6. The abstract predicate `is_complete_metric` remains a notion.
 
 **Prepares next.**
 
@@ -428,21 +427,21 @@ $$
   := \;\texttt{cauchy\_abs} (\texttt{cauchy\_sub}\;a\;b),
 $$
 
-that is, $|a-b|$ as a process. Second, those very two lemmas. The first: the process of distances is Cauchy (`cauchy_abs_is_cauchy`, the sketched estimate of § 1.4.2, now a theorem). The second: `rp_dist` is *compatible* with equivalence—replacing representatives by equivalent ones does not change the distance (`rp_dist_compat` and the instance `rp_dist_Proper`). It is precisely the second lemma that makes the distance *descend* from processes to classes and turns `RealPoint` into a metric space. Beyond that, the four axioms of a metric are proved—non-negativity (`rp_dist_nonneg`), zero on the diagonal (`rp_dist_self_zero`), symmetry (`rp_dist_sym`), the triangle (`rp_dist_triangle`)—and, beyond them, separation (`rp_dist_eq_zero_iff`). So what separates the chapter from a metric on classes is no longer a gap: the metric is built, though in `RealPointMetric.v` rather than in the seven files of *this* chapter. What remains open is only the next layer, the metric *completeness* of the space of classes (§ 1.6).
+that is, $|a-b|$ as a process. Second, those very two lemmas. The first: the process of distances is Cauchy (`cauchy_dist_is_cauchy`, the sketched estimate of § 1.4.2, now a theorem). The second: `rp_dist` is *compatible* with equivalence—replacing representatives by equivalent ones does not change the distance (`rp_dist_compat` and the instance `rp_dist_Proper`). It is precisely the second lemma that makes the distance *descend* from processes to classes and turns `RealPoint` into a metric space. Beyond that, the four axioms of a metric are proved—non-negativity (`rp_dist_nonneg`), zero on the diagonal (`rp_dist_self_zero`), symmetry (`rp_dist_sym`), the triangle (`rp_dist_triangle`)—and, beyond them, separation (`rp_dist_eq_zero_iff`). So what separates the chapter from a metric on classes is no longer a gap: the metric is built, though in `RealPointMetric.v` rather than in the seven files of *this* chapter. The next layer is closed as well—the metric *completeness* of the space of classes: it is proved in `RealPointComplete.v` (§ 1.6).
 
 ### A Bridge to Multidimensional Analysis
 
-One remark for the future. The file `MetricSpace.v` contains not only the distance on $ℚ$ but also *the $L^\infty$ metric on rational vectors* `QVec`—a distance equal to the largest of the coordinatewise discrepancies (`list_max_dist`), with the four properties of a metric proved for it. In the present chapter this material is not unfolded: the chapter has stayed within one-dimensional distance. But it is worth noting it as a *bridge*: the process metric is not tied to one dimension, and when the volume reaches multidimensional analysis and optimization, the $L^\infty$ distance on `QVec` will be a ready starting point.
+One remark for the future. The file `MetricSpace.v` contains not only the distance on $ℚ$ but also *the $L^\infty$ metric on rational vectors* `QVec`—a distance equal to the largest of the coordinatewise discrepancies (`list_max_dist`), with the four properties of a metric proved for it (`QVec_dist_nonneg`, `QVec_dist_zero`, `QVec_dist_sym`, `QVec_dist_triangle`). In the present chapter this material is not unfolded: the chapter has stayed within one-dimensional distance. But it is worth noting it as a *bridge*: the process metric is not tied to one dimension, and when the volume reaches multidimensional analysis and optimization, the $L^\infty$ distance on `QVec` will be a ready starting point.
 
 ### Summary of the Chapter
 
-Chapter 5.1 has laid the first analytic layer of Part V: distance. It traveled the path from the simplest rational $|x-y|$ through the abstract metric frame to process distances—and at every step it kept the boundary between what is proved and what is only sketched. The main turn: the *pointwise* distance between processes is itself a process, not a completed number (and alongside it `process_dist` gives a finite-horizon distance, a different layer); the main caution: completeness is so far a notion, not a theorem. On this foundation Part V will build topology, continuity, and all further analysis.
+Chapter 5.1 has laid the first analytic layer of Part V: distance. It traveled the path from the simplest rational $|x-y|$ through the abstract metric frame to process distances—and at every step it kept the boundary between what is proved and what is only sketched. The main turn: the *pointwise* distance between processes is itself a process, not a completed number (and alongside it `process_dist` gives a finite-horizon distance, a different layer); the main caution: completeness is proved for one space, the classes `RealPoint`, and it has a named price. On this foundation Part V will build topology, continuity, and all further analysis.
 
 *The summary of the chapter comes in three parts. First: what is built. The distance between rational numbers—$|x-y|$ with the four proved axioms of a metric; the abstract metric frame as a parametric `Section`; distance as a process—`metric_cauchy` over `RealProcess`, equivalent to the ordinary Cauchy condition; the finite-horizon observable distance `process_dist`; bridges between `CauchySeq`, `RealProcess`, and `GenProcess`. All seven supporting files are axiom-free.*
 
 *Second: what this rests on. Distance takes values in the rational numbers: the process metric does not require a completed “$ℝ$.” The abstract section fixes the basic structure—non-negativity, zero on the diagonal, symmetry, the triangle; strict separation does not enter it as a general hypothesis, and for the rational metric it is proved separately. $\varepsilon$-arguments rely on the Archimedean property of $ℚ$, which makes the refinement of precision computably finite.*
 
-*Third: what remains open. The metric on the classes `RealPoint` is already built—outside the seven files of this chapter, in `RealPointMetric.v` (`rp_dist` with the axioms and `rp_dist_Proper`; § 1.8.2). What remain open are *full metric completeness* of the space of these classes (completeness is introduced as a notion, not as a proved theorem) and a reified quotient type as a separate object; the latter ToS deliberately does not build, by $P4$ (Chapter 4.3). The chapter has given the foundation, distance; the topology and continuity that will stand on it are the subject of the following chapters of Part V.*
+*Third: what remains open. The metric on the classes `RealPoint` is already built—outside the seven files of this chapter, in `RealPointMetric.v` (`rp_dist` with the axioms and `rp_dist_Proper`; § 1.8.2). The *metric completeness* of the space of these classes is proved as well—in `RealPointComplete.v`: on no assumption at all for regular representatives, on $L4$ for arbitrary ones. What remains open is a reified quotient type as a separate object; ToS deliberately does not build it, by $P4$ (Chapter 4.3). The chapter has given the foundation, distance; the topology and continuity that will stand on it are the subject of the following chapters of Part V.*
 
 ---
 
