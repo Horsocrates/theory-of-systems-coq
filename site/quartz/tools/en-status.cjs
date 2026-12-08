@@ -46,9 +46,12 @@ if (!fs.existsSync(enRoot)) {
 }
 
 const rows = []
+let generated = 0
 for (const file of walk(enRoot, [])) {
   const text = fs.readFileSync(file, "utf8")
   const fm = text.startsWith("---") ? text.slice(3, text.indexOf("\n---", 3)) : ""
+  // pages written by a generator (e.g. tools/math/math-cards.cjs) are rebuilt from their sources, not translated
+  if (field(fm, "generatedBy")) { generated++; continue }
   const source = field(fm, "translationOf")
   const stored = field(fm, "sourceBlob")
   const status = field(fm, "status") || "-"
@@ -69,5 +72,5 @@ for (const r of rows) {
   console.log(`${r.state.padEnd(14)} ${r.status.padEnd(9)} ${r.rel.padEnd(width)}  <- ${r.source}`)
 }
 const stale = rows.filter((r) => r.state !== "up to date").length
-console.log(`\n${rows.length} English page(s); ${stale} need attention`)
+console.log(`\n${rows.length} English page(s); ${stale} need attention` + (generated ? `; ${generated} generated page(s) skipped` : ""))
 process.exit(stale ? 1 : 0)

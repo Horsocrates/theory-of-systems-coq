@@ -1,0 +1,13 @@
+{
+  "repo": "Horsocrates/theory-of-systems-coq",
+  "ref": "main",
+  "remote": "origin",
+  "coqProject": "_CoqProject",
+  "cards": "site/math/cards",
+  "taxonomy": "site/math/taxonomy.yaml",
+  "template": "site/math/template.md",
+  "home": { "ru": "site/math/home.ru.md", "en": "site/math/home.en.md" },
+  "historyLimit": 50,
+  "listUnaudited": false,
+  "listFolders": false
+}

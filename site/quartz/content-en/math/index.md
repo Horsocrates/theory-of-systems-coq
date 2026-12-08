@@ -72,6 +72,14 @@ Computation is finitization: bringing something to a result by finite means. The
 
 The finitization boundary coincides with the boundary of constructivity—this is a thread that runs through the whole volume: what is reachable by computation and what is built without classical leaps are outlined by a single boundary; in the decidable cases this is proved ([[Formalization]]). The continuation at the level of functions is function as process, the calculus of process functions, and the ladder: number, function, functional.
 
+## Branches of Mathematics
+
+The section is laid out in twelve branches. Each is assembled from the topics of the volume: every subtopic comes with its places in the volume and the formalization files they cite.
+
+<!-- math-topics:directions -->
+[[math/foundations/index|Foundations of Mathematics]] · [[math/numbers/index|Numbers]] · [[math/algebra/index|Algebra]] · [[math/geometry/index|Geometry]] · [[math/topology/index|Topology]] · [[math/analysis/index|Analysis]] · [[math/differential-equations/index|Differential Equations and Mathematical Physics]] · [[math/number-theory/index|Number Theory]] · [[math/discrete/index|Discrete Mathematics]] · [[math/probability-information/index|Probability and Information]] · [[math/computation/index|Theory of Computation]] · [[math/category-theory/index|Category Theory]]
+<!-- /math-topics:directions -->
+
 ## The Volume “Mathematics”
 
 The full edifice of the volume: 20 parts, 120 chapters—from the first distinction and the laws of logic to the final synthesis. Each part has its own page with a description and a list of chapters.
@@ -83,9 +91,15 @@ The full edifice of the volume: 20 parts, 120 chapters—from the first distinct
 - **Sets, algebra, geometry:** [[10 Set Theory without the Axiom of Choice|X. Set Theory without the Axiom of Choice]] · [[11 Algebra Fields Galois|XI. Algebra, Fields, Galois]] · [[12 Geometry Manifolds Lie Groups|XII. Geometry, Manifolds, Lie Groups]] · [[13 Zeta Function and Number Theory|XIII. The Zeta Function and Number Theory]] · [[14 Category of Systems|XIV. The Category of Systems]].
 - **Computation and processes:** [[15 Computation and the Finitization Boundary|XV. Computation and the Finitization Boundary]] · [[16 Function as Process|XVI. Function as Process]] · [[17 Discrete Mathematics Probability Information|XVII. Discrete Mathematics, Probability, Information]] · [[18 Process Hierarchy|XVIII. The Process Hierarchy]] · [[19 Nonstandard Analysis over Processes|XIX. Nonstandard Analysis over Processes]] · [[20 Final Synthesis|XX. The Final Synthesis]].
 
+## Formalization Database
+
+The [[math/db/index|formalization database]] holds a card for every file of the formalization: what the file is about, its highlights, how the approach differs from ZFC, its links to other files, the version and the code from the repository. The files are arranged by code folder and by direction; each file carries an audit mark.
+
 ## Selected Results
 
 *The machine support of each result and its price are on the page [[Formalization]].*
+
+*All selected results, with the cards of the files they rest on, are in the [[math/results|Register of Results]].*
 
 **Foundations without ZFC.**
 

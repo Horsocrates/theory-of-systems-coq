@@ -52,6 +52,12 @@ finally {
   }
 }
 
+# строка разделов на хабе /math/ и главах тома — вставляется в собранные страницы (tools\math\page-nav.cjs)
+if (-not $Serve -and (Test-Path (Join-Path $PSScriptRoot "tools\math\page-nav.cjs"))) {
+  node (Join-Path $PSScriptRoot "tools\math\page-nav.cjs") --lang ru
+  if ($LASTEXITCODE -ne 0) { throw "page-nav failed (exit $LASTEXITCODE)" }
+}
+
 if (-not $Serve -and -not $SkipLinkCheck) {
   node (Join-Path $PSScriptRoot "tools\linkcheck.cjs")
   if ($LASTEXITCODE -ne 0) { throw "link check FAILED — битые ссылки в public\ (см. выше)" }

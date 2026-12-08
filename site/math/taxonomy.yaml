@@ -1,0 +1,1120 @@
+# Дерево раздела /math/ и направлений базы формализации: направления → темы → подтемы.
+# Решения автора 08.12.2026: 14 — том «Математика» есть сборник тем, его темы разложены в дерево; 15-А — это дерево —
+# основа левого меню раздела и дерева направлений базы; 16-А — теория множеств — тема «Оснований»; 17-А — у каждого
+# направления своя страница /math/<slug>/; 18-А — том в меню: введение, части I–XX списком.
+
+# outside      — разделы тома о самом томе: в дерево тем не входят.
+# directions   — направления; у направления sub — темы; у темы items — подтемы.
+# Узел (направление или тема):
+#   tag   — метка латиницей, слитно, с буквы; её ставит карточка файла в поле tags (README базы);
+#   slug  — адрес; если не указан, выводится из метки (FieldTheory -> field-theory). Страница базы — /math/db/<slug>;
+#           у направления ещё страница раздела /math/<slug>/. slug уникален во всём дереве;
+#   title — название { ru, en }; about — вводный абзац страницы { ru, en } (необязательно);
+#   deep  — только у направления: true — том разбирается по его темам: у каждой темы страница /math/<slug>/<тема>
+#           с текстом разделов тома, взятых в её подтемы (со сносками и формализацией), на странице направления —
+#           карта «куда ушёл каждый раздел его глав». Источник текста остаётся в томе (страницы тем пересобираются).
+#           Решение автора 08.12.2026: том разбирается по дереву; образец — «Алгебра»; ответом 20-А — все направления.
+# Подтема: ru, en — название; tom — места в томе:
+#   IV.4                   — глава целиком (Часть IV, глава 4); 00 — методологическое введение;
+#   IV.4 §Начало заголовка — раздел главы (заголовок второго или третьего уровня) по началу его текста;
+#                            место с двоеточием или запятой в начале заголовка — в кавычках.
+# Страницы направлений, меню раздела и файлы для чтения собирает tools/math/topics.cjs (check | review | build)
+# в рабочей копии сайта; дерево направлений базы читает tools/math/math-cards.cjs. Стандарт — README.md.
+
+outside: [00 §Место тома, 00 §Что том делает, 00 §Порядок чтения, V.1 §Зачем Части V, XII.1 §Куда ведёт]
+
+directions:
+  - tag: Foundations
+    title: {ru: Основания математики, en: Foundations of Mathematics}
+    deep: true
+    sub:
+      - tag: Logic
+        title: {ru: Логика, en: Logic}
+        items:
+          - ru: Проблема начала и положение A = ∃
+            en: The problem of the beginning and the position A = ∃
+            tom: [I.1 §Проблема начала, I.1 §Положение]
+          - ru: Граница формализации первоначала
+            en: The limit of formalizing the first principle
+            tom: [I.1 §Граница формализации, I.1 §Что делать с границей]
+          - ru: Акт различения и его четыре момента
+            en: The act of distinction and its four moments
+            tom: [I.2 §От «есть», I.2 §Структура акта]
+          - ru: Запись Distinction в Rocq и её минимальность
+            en: The Distinction record in Rocq and its minimality
+            tom: [I.2 §Формализация в Rocq, I.2 §Конструкция distinction, I.2 §Минимальность записи]
+          - ru: Prop или bool — логический реализм
+            en: "Prop or bool: logical realism"
+            tom: [I.2 §Почему Prop]
+          - ru: Со-определение A и ¬A
+            en: The co-definition of A and ¬A
+            tom: [I.2 §Со-определение, I.5 §Различие против разделения, I.5 §Формальное выражение, I.5 §Невозможность односторонней, I.5 §Параллели, I.5 §Две методологические]
+          - ru: Отрицание — операция или аспект
+            en: "Negation: an operation or an aspect"
+            tom: [I.5 §Отрицание]
+          - ru: Пять законов логики как теоремы
+            en: The five laws of logic as theorems
+            tom: [I.3 §От структуры к теоремам, I.3 §Объединяющие теоремы]
+          - ru: Закон тождества (L1)
+            en: The law of identity (L1)
+            tom: [I.3 §Закон Тождества]
+          - ru: Закон непротиворечия (L2)
+            en: The law of non-contradiction (L2)
+            tom: [I.3 §Закон Непротиворечия]
+          - ru: Закон исключённого третьего (L3) и аксиома classic
+            en: The law of excluded middle (L3) and the axiom classic
+            tom: [I.3 §Закон Исключённого, I.6 §classic]
+          - ru: Закон достаточного основания (L4) и L4_witness
+            en: The law of sufficient reason (L4) and L4_witness
+            tom: [I.3 §Закон Достаточного, I.6 §L4witness]
+          - ru: Закон порядка (L5)
+            en: The law of order (L5)
+            tom: [I.3 §Закон Порядка]
+          - ru: Парадоксы — ошибки построения
+            en: Paradoxes as construction errors
+            tom: [I.4 §Парадоксы как смешение, X.1 §Правило уровней, X.1 §Парадоксы как категориальные]
+      - tag: MathOntology
+        title: {ru: Онтология математики, en: Ontology of Mathematics}
+        items:
+          - ru: Элементы, роли, правила (E/R/R)
+            en: Elements, Roles, Rules (E/R/R)
+            tom: [I.4 §Три аспекта подробно, I.4 §Двухслойность Rules]
+          - ru: Принципы P1–P4
+            en: Principles P1–P4
+            tom: [I.4 §Четыре принципа]
+          - ru: Иерархия уровней и порождающий порядок
+            en: The hierarchy of levels and the generative order
+            tom: [I.4 §Асимметрия и порождающий, I.4 §Иерархия уровней]
+          - ru: Мета-система и самоприменение E/R/R
+            en: The meta-system and the self-application of E/R/R
+            tom: [I.4 §Мета-система, I.4 §Самоприменение, I.4 §Применение к Distinction]
+          - ru: Статус, роль и передача статуса
+            en: Status, role and the transfer of status
+            tom: [I.6 §Статус]
+          - ru: Статус математических объектов
+            en: The status of mathematical objects
+            tom: [00 §Минимальный онтологический, 00 §Статус математических]
+          - ru: Онтологические позиции тома
+            en: The ontological positions of the volume
+            tom: [I.7 §Онтологические позиции]
+      - tag: FiniteActuality
+        title: {ru: Конечная актуальность и граница финитизации, en: Finite Actuality and the Finitization Boundary}
+        items:
+          - ru: P4 — бесконечность как процесс
+            en: "P4: infinity as a process"
+            tom: [IV.1 §Принцип конечной, IV.1 §Точная формулировка, IV.1 §Откуда берётся, IV.1 §Где P4, IV.1 §Мост к построению]
+          - ru: Бесконечность натурального ряда как схема
+            en: The infinity of the natural numbers as a scheme
+            tom: [II.2 §P4 и бесконечность]
+          - ru: P4 и классические аксиомы
+            en: P4 and the classical axioms
+            tom: [IV.1 §P4 и классические, IV.1 §Что P4 оставляет]
+          - ru: P4 и интуиционизм Брауэра
+            en: P4 and Brouwer's intuitionism
+            tom: [IV.1 §P4 и интуиционизм]
+          - ru: P4 как фильтр — сила деривации
+            en: "P4 as a filter: the strength of derivation"
+            tom: [IV.6]
+          - ru: Граница финитизации — завершающийся процесс и его роль-предел
+            en: "The finitization boundary: a terminating process and its role-limit"
+            tom: [XX.1 §Завершающийся процесс, XX.1 §Одна граница, XX.1 §Граница финитизации есть]
+          - ru: Финитизация без обрезания
+            en: Finitization without truncation
+            tom: [XX.2]
+          - ru: Строить, держать как леса, называть
+            en: Build, hold as scaffolding, name
+            tom: [XX.4]
+          - ru: Процессное прочтение математики — объект становится процессом
+            en: "The process reading of mathematics: the object becomes a process"
+            tom: [XX.5]
+          - ru: Три регистра — доказано, наблюдение, горизонт
+            en: "Three registers: proved, observation, horizon"
+            tom: [XX.6]
+      - tag: SetTheory
+        title: {ru: Теория множеств, en: Set Theory}
+        items:
+          - ru: Множество как режим рассмотрения списка
+            en: A set as a mode of considering a list
+            tom: [I.7 §Множества как режим, II.2 §Список как форма]
+          - ru: Множество как система; принадлежность как роль
+            en: A set as a system; membership as a role
+            tom: [X.1 §Множество как Система]
+          - ru: Счётность как правило-обход
+            en: Countability as a traversal rule
+            tom: [X.2 §Счётность как правило]
+          - ru: Диагональ и несчётность
+            en: The diagonal and uncountability
+            tom: [X.2 §Диагональ как правило, X.2 §Несчётность как правило]
+          - ru: Сравнение мощностей и теорема Шрёдера–Бернштейна
+            en: Comparing cardinalities and the Schröder–Bernstein theorem
+            tom: [X.3 §Сравнение как роль, X.3 §Шрёдер]
+          - ru: Теорема Кантора о мощности
+            en: Cantor's theorem on cardinality
+            tom: [X.3 §Теорема Кантора]
+          - ru: Аксиома выбора — допустимое ядро и запрет
+            en: "The axiom of choice: the admissible core and the prohibition"
+            tom: [X.3 §Где живёт выбор, X.4 §Допустимое ядро, X.4 §Запрет, X.4 §Синтез]
+          - ru: L4 и аксиома выбора; Банах–Тарский
+            en: L4 and the axiom of choice; Banach–Tarski
+            tom: [X.4 §L4 не есть выбор, XIX.6]
+          - ru: Ординалы как процессы
+            en: Ordinals as processes
+            tom: [X.5 §Ординалы как процессы, XVIII.1 §Высота как ординал]
+          - ru: Сильные аксиомы — ATR₀, Π¹₁ и импредикативность
+            en: "Strong axioms: ATR₀, Π¹₁ and impredicativity"
+            tom: [X.5 §ATR, X.5 §Pi^11, X.5 §Бесконечность]
+          - ru: Карта аксиомных цен
+            en: The map of axiom prices
+            tom: [X.6 §Карта аксиомных цен, X.6 §Честная стена, X.6 §Единая E/R/R, X.6 §Закрытие]
+          - ru: Деревья и дихотомия Кантора–Бендиксона
+            en: Trees and the Cantor–Bendixson dichotomy
+            tom: [IV.5 §Деревья и замкнутые, IV.5 §Совершенные поддеревья, IV.5 §Дихотомия]
+          - ru: Континуум-гипотеза — процессное прочтение
+            en: "The continuum hypothesis: the process reading"
+            tom: [IV.5 §Процессное прочтение]
+      - tag: ConstructiveHierarchies
+        title: {ru: Конструктивная математика и иерархии, en: Constructive Mathematics and Hierarchies}
+        items:
+          - ru: Башня роль-типов
+            en: The tower of role-types
+            tom: [XVIII.1 §Башня роль-типов, XVIII.1 §Диагональ на каждом, XVIII.1 §Нет вершины]
+          - ru: Лестница всеведения — LPO
+            en: "The ladder of omniscience: LPO"
+            tom: [XVIII.2]
+          - ru: Детерминированность игр
+            en: The determinacy of games
+            tom: [XVIII.3, X.6 §Ещё доказуемое]
+          - ru: Иерархия как процесс
+            en: Hierarchy as a process
+            tom: [XVIII.5]
+      - tag: Formalization
+        title: {ru: Формализация и теория типов, en: Formalization and Type Theory}
+        items:
+          - ru: Слои формальной работы — аксиома, теорема, производный принцип
+            en: "Layers of formal work: axiom, theorem, derived principle"
+            tom: [I.6 §Слои формальной, I.6 §Деривационная природа, I.6 §Онтологические Законы]
+          - ru: Конструкции Теории Систем и классические объекты
+            en: Constructions of the Theory of Systems and classical objects
+            tom: [I.6 §Конструкции ToS]
+          - ru: Что встроено в исчисление конструкций (CIC)
+            en: What is built into the Calculus of Inductive Constructions (CIC)
+            tom: [I.6 §Что в CIC]
+
+  - tag: Numbers
+    title: {ru: Числа, en: Numbers}
+    deep: true
+    sub:
+      - tag: NaturalNumbers
+        title: {ru: Натуральные числа, en: Natural Numbers}
+        items:
+          - ru: Единица первична, нуль — граница
+            en: One is primary, zero is a boundary
+            tom: [II.1 §Стандартная позиция, II.1 §Позиция Теории Систем, II.1 §Что есть ноль, II.1 §Онтологический порядок, II.1 §Историческая традиция, II.1 §Счёт как присутствие]
+          - ru: Делимость как акт
+            en: Divisibility as an act
+            tom: [II.1 §Делимость как акт]
+          - ru: Счёт как длина списка различий
+            en: Counting as the length of a list of distinctions
+            tom: [II.2 §От одного акта, II.2 §Технический предикат, II.2 §Онтологический предикат, II.2 §Реализуемость, II.2 §Кратность одного]
+          - ru: Иерархический путь — число как уровень
+            en: "The hierarchical path: number as a level"
+            tom: [II.3 §Второй путь, II.3 §Закон L5, II.3 §Иерархия конечна, II.3 §Уровень как число, II.3 §Восхождение]
+          - ru: Бинарный путь — число как количество двоичного выбора
+            en: "The binary path: number as a count of binary choices"
+            tom: [II.4 §Третий путь, II.4 §Двоичность акта, II.4 §Число как количество, II.4 §Двоичная запись]
+          - ru: Структурный путь — число как позиция
+            en: "The structural path: number as a position"
+            tom: [II.5 §Четвёртый путь, II.5 §Структура есть, II.5 §Позиция как число, II.5 §Ряд позиций, II.5 §Система]
+          - ru: Индукция — четыре обоснования
+            en: "Induction: four justifications"
+            tom: [II.2 §Откуда индукция, II.3 §Индукция по уровням, II.4 §Индукция по двоичной, II.5 §Индукция по позициям]
+          - ru: Четыре пути — один ряд
+            en: Four paths, one series
+            tom: [II.3 §Сравнение, II.4 §Сравнение, II.5 §Сравнение, II.5 §Синтез и итог]
+      - tag: Integers
+        title: {ru: Целые числа, en: Integers}
+        items:
+          - ru: Координатная разметка и позитивное существование
+            en: Coordinate marking and positive existence
+            tom: [III.1 §Принцип позитивного, III.1 §Два вопроса, III.1 §Откуда разворачивается]
+          - ru: Опора, шаг и двусторонняя разметка
+            en: Anchor, step and two-sided marking
+            tom: [III.1 §Опора и шаг, III.1 §Двусторонняя]
+          - ru: Конструкция целых и правило знаков
+            en: The construction of the integers and the rule of signs
+            tom: [III.1 §Формальная конструкция, III.1 §Целое число]
+      - tag: RationalNumbers
+        title: {ru: Рациональные числа, en: Rational Numbers}
+        items:
+          - ru: Соразмерность и соразмерная разметка
+            en: Commensurability and commensurate marking
+            tom: [III.2 §Откуда разворачивается, III.2 §Что такое соразмерность, III.2 §Двойной статус]
+          - ru: Деление на нуль как структурная бессмыслица
+            en: Division by zero as structural nonsense
+            tom: [III.2 §Деление на нуль]
+          - ru: Поле рациональных чисел
+            en: The field of rational numbers
+            tom: [III.2 §Формальная конструкция, III.2 §Рациональные числа как поле]
+          - ru: Делимость единичного отрезка
+            en: Divisibility of the unit segment
+            tom: [III.2 §Делимость единичного]
+          - ru: Счётность рациональных — дерево Калкина–Уилфа
+            en: "Countability of the rationals: the Calkin–Wilf tree"
+            tom: [III.3]
+      - tag: IrrationalNumbers
+        title: {ru: Иррациональные числа, en: Irrational Numbers}
+        items:
+          - ru: √2 и бесконечный спуск
+            en: √2 and infinite descent
+            tom: [III.4 §Квадрат, III.4 §Ни одна дробь]
+          - ru: √2 как роль-предел — роль без позиции
+            en: "√2 as a role-limit: a role without a position"
+            tom: [III.4 §Роль]
+          - ru: Корень из двух как процесс; цепная дробь
+            en: The square root of two as a process; the continued fraction
+            tom: [III.4 §Корень из двух, III.4 §Процессов много]
+          - ru: Архимедово свойство
+            en: The Archimedean property
+            tom: [III.4 §Приближение достижимо, V.1 §Архимедовость]
+          - ru: Сжимающиеся интервалы и процесс Коши
+            en: Shrinking intervals and the Cauchy process
+            tom: [III.4 §Сжимающиеся интервалы]
+          - ru: √2, √3, √5 как препятствия финитизации
+            en: √2, √3, √5 as obstacles to finitization
+            tom: [XX.1 §Иррациональные как препятствия]
+      - tag: RealNumbers
+        title: {ru: Действительные числа как процессы, en: Real Numbers as Processes}
+        items:
+          - ru: RealProcess — процесс как тип функций
+            en: "RealProcess: the process as a function type"
+            tom: [IV.2 §От принципа к типу, IV.2 §Голый процесс]
+          - ru: Условие Коши и тип действительного числа
+            en: The Cauchy condition and the type of real numbers
+            tom: [IV.2 §Условие Коши, IV.2 §Тип действительного, IV.2 §Тип построен]
+          - ru: Арифметика и порядок процессов
+            en: Arithmetic and order of processes
+            tom: [IV.2 §Арифметика процессов, IV.3 §Арифметика и порядок]
+          - ru: Признаки сходимости процесса
+            en: Convergence criteria for a process
+            tom: [IV.2 §Структурные признаки]
+          - ru: Точка как класс эквивалентности процессов
+            en: A point as an equivalence class of processes
+            tom: [IV.2 §Когда два процесса, IV.3 §От представителей, IV.3 §Почему точка, IV.3 §Отношение, IV.3 §Класс эквивалентности, IV.3 §Точка как режим, IV.3 §Точка построена]
+          - ru: 0,999… и 1 — два процесса одного класса
+            en: "0.999… and 1: two processes of one class"
+            tom: [II.1 §Процесс и атом, IV.3 §Знаменитый]
+          - ru: Несчётность процессов — трисекция и диагональ
+            en: "Uncountability of processes: trisection and the diagonal"
+            tom: [IV.4]
+          - ru: Процессный континуум — бинарные процессы
+            en: "The process continuum: binary processes"
+            tom: [IV.5 §От количества, IV.5 §Другая модель, IV.5 §Несчётность снова]
+
+  - tag: Algebra
+    title: {ru: Алгебра, en: Algebra}
+    deep: true
+    sub:
+      - tag: FieldTheory
+        title: {ru: Теория полей, en: Field Theory}
+        items:
+          - ru: Поле как роль-расширение
+            en: A field as a role-extension
+            tom: [XI.1 §Поле как роль-расширение, XI.1 §Каркас поля]
+          - ru: Степень расширения как ярус
+            en: The degree of an extension as a tier
+            tom: [XI.1 §Степень как ярус]
+          - ru: Алгебраические числа и минимальный многочлен
+            en: Algebraic numbers and the minimal polynomial
+            tom: [XI.2 §Алгебраическое число, XI.2 §Минимальный многочлен]
+          - ru: Рациональный корневой тест
+            en: The rational root test
+            tom: [XI.2 §Общий рациональный]
+          - ru: Конечные поля F_p
+            en: Finite fields F_p
+            tom: [XI.4 §Конечные поля]
+          - ru: Норменные формы и башня Гурвица
+            en: Norm forms and the Hurwitz tower
+            tom: [XI.4 §Норменные формы]
+          - ru: Алгебраическое замыкание ℚ как процесс
+            en: The algebraic closure of ℚ as a process
+            tom: [XI.6 §Алгебраическое замыкание]
+      - tag: GaloisTheory
+        title: {ru: Теория Галуа, en: Galois Theory}
+        items:
+          - ru: Соответствие Галуа для ℚ(√2, √3)
+            en: The Galois correspondence for ℚ(√2, √3)
+            tom: [XI.5 §Настоящее соответствие]
+          - ru: Группа симметрий корней — от S₃ к S₅
+            en: "The symmetry group of the roots: from S₃ to S₅"
+            tom: [XI.5 §Группа симметрий]
+          - ru: Неразрешимость уравнения пятой степени
+            en: The unsolvability of the quintic
+            tom: [XI.5 §Неразрешимость]
+          - ru: Галуа в Теории Систем — единая картина и карта границ
+            en: "Galois in the Theory of Systems: the unified picture and the map of boundaries"
+            tom: [XI.6 §Галуа-в-ToS, XI.6 §Карта границ]
+      - tag: GroupsSymmetry
+        title: {ru: Группы и симметрии, en: Groups and Symmetries}
+        items:
+          - ru: Группы симметрии над ℚ и элементы конечного порядка
+            en: Symmetry groups over ℚ and elements of finite order
+            tom: [XI.4 §Симметрии и]
+          - ru: Кристаллографическое ограничение
+            en: The crystallographic restriction
+            tom: [XI.3 §Кристаллографическое, XII.3 §Конечные симметрии]
+
+  - tag: Geometry
+    title: {ru: Геометрия, en: Geometry}
+    deep: true
+    sub:
+      - tag: RationalGeometry
+        title: {ru: Рациональная геометрия, en: Rational Geometry}
+        items:
+          - ru: Точки и фигуры в рациональных координатах
+            en: Points and figures in rational coordinates
+            tom: [XII.1 §Точка и фигура]
+          - ru: Обструкции корня — где рациональное упирается
+            en: "Root obstructions: where the rational runs out"
+            tom: [XII.1 §Где рациональное]
+          - ru: Решётки и формула Пика
+            en: Lattices and Pick's formula
+            tom: [XII.1 §Решётка и целочисленная]
+      - tag: Constructions
+        title: {ru: Построения циркулем и линейкой, en: Compass-and-Straightedge Constructions}
+        items:
+          - ru: Конструктивность как достижимость степенью 2
+            en: Constructibility as reachability by degree 2
+            tom: [XI.3 §Конструктивность как]
+          - ru: Греческие задачи на построение
+            en: The Greek construction problems
+            tom: [XI.3 §Греческие невозможности]
+      - tag: DifferentialGeometry
+        title: {ru: Дифференциальная геометрия, en: Differential Geometry}
+        items:
+          - ru: Кривизна как угловой дефект
+            en: Curvature as angular defect
+            tom: [XII.2 §Кривизна как угловой]
+          - ru: Теорема Гаусса–Бонне
+            en: The Gauss–Bonnet theorem
+            tom: [XII.2 §Гаусс]
+          - ru: Многообразие как процесс
+            en: A manifold as a process
+            tom: [XII.2 §Многообразие как процесс]
+          - ru: Геодезическая как роль-экстремаль
+            en: The geodesic as a role-extremal
+            tom: [XII.5 §Геодезическая]
+          - ru: Девиация геодезических и приливы
+            en: Geodesic deviation and tides
+            tom: [XII.5 §Девиация]
+          - ru: Кривизна Редже — дискретная гравитация
+            en: "Regge curvature: discrete gravity"
+            tom: [XII.5 §Редже]
+      - tag: LieTheory
+        title: {ru: Группы и алгебры Ли, en: Lie Groups and Lie Algebras}
+        items:
+          - ru: Рациональные вращения SO(2, ℚ)
+            en: Rational rotations SO(2, ℚ)
+            tom: [XII.3 §Вращение как рациональная]
+          - ru: Кватернионы и накрытие SU(2) → SO(3)
+            en: Quaternions and the covering SU(2) → SO(3)
+            tom: [XII.3 §Кватернионы]
+          - ru: Алгебра Ли so(3) над ℚ
+            en: The Lie algebra so(3) over ℚ
+            tom: [XII.4 §Скобка]
+          - ru: Изоморфизм so(3) ≅ su(2)
+            en: The isomorphism so(3) ≅ su(2)
+            tom: [XII.4 §so(3)]
+          - ru: Экспонента и отображение Кэли
+            en: The exponential and the Cayley map
+            tom: [XII.4 §Экспонента как роль-предел]
+      - tag: GeometryContinuum
+        title: {ru: Геометрия и континуум, en: Geometry and the Continuum}
+        items:
+          - ru: Континуум в геометрии и цена аксиом
+            en: The continuum in geometry and the price of axioms
+            tom: [XII.6 §Континуум]
+          - ru: Синтез и карта границ геометрии
+            en: Synthesis and the map of the boundaries of geometry
+            tom: [XII.6 §Что собрала, XII.6 §Карта границ, XII.6 §Единство сквозь]
+
+  - tag: Topology
+    title: {ru: Топология, en: Topology}
+    deep: true
+    sub:
+      - tag: MetricSpaces
+        title: {ru: Метрические пространства, en: Metric Spaces}
+        items:
+          - ru: Расстояние и аксиомы метрики
+            en: Distance and the metric axioms
+            tom: [V.1 §Расстояние между, V.1 §Абстрактное метрическое]
+          - ru: Расстояния между процессами
+            en: Distances between processes
+            tom: [V.1 §Два процессных, V.1 §Метрика над процессами]
+          - ru: Полнота
+            en: Completeness
+            tom: [V.1 §Полнота]
+      - tag: GeneralTopology
+        title: {ru: Общая топология, en: General Topology}
+        items:
+          - ru: Открытые и замкнутые множества над ℚ
+            en: Open and closed sets over ℚ
+            tom: [V.2 §От метрики к топологии, V.2 §Открытые и замкнутые]
+          - ru: Открытое множество как процесс покрытий
+            en: An open set as a process of covers
+            tom: [V.2 §Открытое множество как процесс]
+          - ru: Отделимость — хаусдорфовость ℚ
+            en: "Separation: ℚ is Hausdorff"
+            tom: [V.2 §Отделимость]
+          - ru: Связность
+            en: Connectedness
+            tom: [V.2 §Связность]
+      - tag: Compactness
+        title: {ru: Компактность, en: Compactness}
+        items:
+          - ru: Компактность над ℚ и число Лебега
+            en: Compactness over ℚ and the Lebesgue number
+            tom: [V.2 §Компактность]
+          - ru: Тотальная ограниченность и ε-сети
+            en: Total boundedness and ε-nets
+            tom: [V.2 §Тотальная ограниченность]
+          - ru: Теорема Больцано–Вейерштрасса
+            en: The Bolzano–Weierstrass theorem
+            tom: [V.2 §Больцано]
+
+  - tag: Analysis
+    title: {ru: Анализ, en: Analysis}
+    deep: true
+    sub:
+      - tag: Continuity
+        title: {ru: Непрерывность, en: Continuity}
+        items:
+          - ru: Непрерывность — определение через δ и ε
+            en: "Continuity: the δ–ε definition"
+            tom: [V.3 §От топологии к непрерывности, V.3 §Непрерывность]
+          - ru: Равномерная непрерывность и липшицевость
+            en: Uniform continuity and the Lipschitz condition
+            tom: [V.3 §Равномерная непрерывность]
+          - ru: Теорема о промежуточном значении
+            en: The intermediate value theorem
+            tom: [V.3 §Теорема о промежуточном, V.3 §IVT на трёх]
+          - ru: Теорема об экстремуме
+            en: The extreme value theorem
+            tom: [V.3 §Теорема об экстремуме, V.3 §EVT]
+          - ru: Равномерный предел непрерывных функций
+            en: The uniform limit of continuous functions
+            tom: [V.3 §Равномерный предел]
+      - tag: DifferentialCalculus
+        title: {ru: Дифференциальное исчисление, en: Differential Calculus}
+        items:
+          - ru: Производная без деления
+            en: The derivative without division
+            tom: [V.4 §Зачем производная]
+          - ru: Правила дифференцирования
+            en: Rules of differentiation
+            tom: [V.4 §Базовые правила, V.4 §Произведение и степень]
+          - ru: Дифференцируемость и непрерывность
+            en: Differentiability and continuity
+            tom: [V.4 §Дифференцируемость влечёт]
+          - ru: Единственность производной и теорема Ферма
+            en: Uniqueness of the derivative and Fermat's theorem
+            tom: [V.4 §Единственность и теорема]
+          - ru: Теорема о среднем
+            en: The mean value theorem
+            tom: [V.4 §Теорема о среднем]
+          - ru: Монотонность и липшицевость из производной
+            en: Monotonicity and Lipschitz bounds from the derivative
+            tom: [V.4 §Следствия]
+      - tag: IntegralCalculus
+        title: {ru: Интегральное исчисление, en: Integral Calculus}
+        items:
+          - ru: Интеграл как процесс накопления
+            en: The integral as a process of accumulation
+            tom: [V.5 §Интеграл как процесс, V.5 §Интеграл простых]
+          - ru: Свойства интеграла
+            en: Properties of the integral
+            tom: [V.5 §Линейность интеграла, V.5 §Монотонность и неотрицательность]
+          - ru: Интегрируемость как свойство Коши
+            en: Integrability as a Cauchy property
+            tom: [V.5 §Сходимость, V.5 §Граница главы]
+          - ru: Вычислительные примеры
+            en: Computational examples
+            tom: [V.5 §Вычислительные примеры]
+          - ru: Основная теорема анализа
+            en: The fundamental theorem of calculus
+            tom: [V.6 §Основная теорема как, V.6 §Сеточная теорема, V.6 §Точные и регулярные, V.6 §Следствия основной]
+          - ru: Интегрирование по частям
+            en: Integration by parts
+            tom: [V.6 §Правило произведения]
+          - ru: Первообразная и замена переменной
+            en: The antiderivative and change of variables
+            tom: [V.6 §Единственность первообразной]
+          - ru: Двойственность производной и интеграла; слабые производные
+            en: The duality of derivative and integral; weak derivatives
+            tom: [V.6 §Двойственность]
+          - ru: Кратные интегралы — теорема Фубини
+            en: "Multiple integrals: Fubini's theorem"
+            tom: [V.7]
+      - tag: FunctionsAsProcesses
+        title: {ru: Функции как процессы, en: Functions as Processes}
+        items:
+          - ru: Реификация — функция как коэффициент-процесс
+            en: "Reification: a function as a coefficient process"
+            tom: [XVI.1 §Онтологическая асимметрия, XVI.1 §Реификация, XVI.1 §Граница Element]
+          - ru: Исчисление формальных рядов — сумма, свёртка, кольцо
+            en: "The calculus of formal series: sum, convolution, ring"
+            tom: [XVI.2 §Сложение, XVI.2 §Кольцевая структура]
+          - ru: Формальная производная и правило Лейбница
+            en: The formal derivative and the Leibniz rule
+            tom: [XVI.2 §Формальная производная, XVI.2 §Правило Лейбница]
+          - ru: Композиция рядов и цепное правило
+            en: Composition of series and the chain rule
+            tom: [XVI.3 §Композиция рядов, XVI.3 §Цепное правило]
+          - ru: Экспонента и логарифм рядов
+            en: The exponential and the logarithm of series
+            tom: [XVI.3 §Структурное сердце, XVI.3 §Формальное сердце]
+          - ru: Число e как процесс
+            en: The number e as a process
+            tom: [VIII.2 §Последовательность]
+          - ru: Процессная экспонента — теорема Мертенса
+            en: "The process exponential: Mertens' theorem"
+            tom: [XVI.4]
+          - ru: Теорема Таннери и уравнение логарифма
+            en: Tannery's theorem and the logarithm equation
+            tom: [XVI.5]
+          - ru: Лестница реификации — число, функция, функционал
+            en: "The ladder of reification: number, function, functional"
+            tom: [XVI.1 §Лестница реификации, XVI.6]
+      - tag: MeasureTheory
+        title: {ru: Теория меры и интеграл Лебега, en: Measure Theory and the Lebesgue Integral}
+        items:
+          - ru: Мера из интеграла
+            en: Measure from the integral
+            tom: [VI.1 §Мера из интеграла, VI.1 §Неотрицательность и конечная, VI.1 §Счётная аддитивность]
+          - ru: Доменно-явная мажоранта
+            en: The domain-explicit majorant
+            tom: [VI.1 §Доменно-явная, VI.4 §Доменно-явная]
+          - ru: Мера Лебега и объём Жордана
+            en: Lebesgue measure and Jordan content
+            tom: [VI.1 §Мера Лебега против]
+          - ru: Мера Лебега на процессном континууме
+            en: Lebesgue measure on the process continuum
+            tom: [VI.2 §Интервал и его, VI.2 §От интервалов, VI.2 §Чем была бы, VI.2 §Мера на всём]
+          - ru: Множества меры нуль — счётное и канторово
+            en: "Null sets: countable sets and the Cantor set"
+            tom: [VI.2 §Множества меры нуль]
+          - ru: Мера без аксиомы выбора
+            en: Measure without the axiom of choice
+            tom: [VI.2 §Что теряется]
+          - ru: Измеримые функции и интеграл Лебега
+            en: Measurable functions and the Lebesgue integral
+            tom: [VI.3]
+          - ru: Теоремы сходимости — Беппо Леви, мажорированная, Фату
+            en: "Convergence theorems: Beppo Levi, dominated, Fatou"
+            tom: [VI.4 §Монотонная сходимость, VI.4 §Мажорированная, VI.4 §Лемма Фату]
+          - ru: Теорема Радона–Никодима
+            en: The Radon–Nikodym theorem
+            tom: [VI.5 §Мартингальная]
+      - tag: FunctionalAnalysis
+        title: {ru: Функциональный анализ, en: Functional Analysis}
+        items:
+          - ru: Пространства L¹ и L²
+            en: The spaces L¹ and L²
+            tom: [VI.5 §L^1, VI.5 §Квадратная]
+          - ru: Неравенство Коши–Шварца
+            en: The Cauchy–Schwarz inequality
+            tom: [VI.5 §Скалярное произведение]
+          - ru: Проекция, теорема Пифагора, неравенство Бесселя
+            en: Projection, the Pythagorean theorem, Bessel's inequality
+            tom: [VI.5 §Наилучшее приближение]
+          - ru: Парсеваль и Рисс–Фишер — полнота
+            en: "Parseval and Riesz–Fischer: completeness"
+            tom: [VI.5 §Парсеваль, VI.5 §Рисс]
+          - ru: Самосопряжённые операторы и спектр
+            en: Self-adjoint operators and the spectrum
+            tom: [VI.6 §Самосопряжённые, VI.6 §Спектр]
+          - ru: Оператор координаты и канонический коммутатор
+            en: The position operator and the canonical commutator
+            tom: [VI.6 §Оператор координаты, VI.6 §Канонический коммутатор]
+          - ru: Сжатие и неподвижная точка
+            en: Contraction and the fixed point
+            tom: [VIII.3 §Оператор Пикара есть сжатие]
+      - tag: HarmonicAnalysis
+        title: {ru: Гармонический анализ, en: Harmonic Analysis}
+        items:
+          - ru: Ортонормированные системы и коэффициенты Фурье
+            en: Orthonormal systems and Fourier coefficients
+            tom: [VII.1 §Ортонормированная система]
+          - ru: Неравенство Бесселя и наилучшее приближение
+            en: Bessel's inequality and best approximation
+            tom: [VII.1 §Наилучшее приближение, VII.4 §Наилучшее приближение]
+          - ru: Равенство Парсеваля и полнота
+            en: Parseval's identity and completeness
+            tom: [VII.1 §Парсеваль]
+          - ru: Преобразование Уолша–Адамара
+            en: The Walsh–Hadamard transform
+            tom: [VII.1 §Конкретная ортогональная, VII.2 §Матрица Адамара, VII.2 §Ортогональность]
+          - ru: Функции Уолша — характеры булева куба
+            en: "Walsh functions: characters of the Boolean cube"
+            tom: [VII.2 §Функции Уолша]
+          - ru: Сохранение энергии — дискретный Планшерель
+            en: "Energy conservation: the discrete Plancherel theorem"
+            tom: [VII.2 §Сохранение энергии]
+          - ru: Тригонометрия и комплексное ДПФ — где граница
+            en: "Trigonometry and the complex DFT: where the boundary lies"
+            tom: [VII.3]
+          - ru: Ряды Фурье в L² — сходимость усечений
+            en: "Fourier series in L²: convergence of truncations"
+            tom: [VII.4 §Сходимость как процесс, VII.4 §Ошибка усечения]
+          - ru: Система Хаара
+            en: The Haar system
+            tom: [VII.4 §Многомасштабная]
+          - ru: Поточечная сходимость и явление Гиббса
+            en: Pointwise convergence and the Gibbs phenomenon
+            tom: [VII.4 §Граница]
+          - ru: Сжатие как спектральное усечение
+            en: Compression as spectral truncation
+            tom: [VII.5 §Сжатие как]
+          - ru: Быстрое преобразование
+            en: The fast transform
+            tom: [VII.5 §Быстрое преобразование]
+          - ru: Свёртка
+            en: Convolution
+            tom: [VII.5 §Свёртка]
+          - ru: Рациональный гармонический анализ — итог
+            en: "Rational harmonic analysis: the summary"
+            tom: [VII.5 §Закрытие]
+      - tag: NonstandardAnalysis
+        title: {ru: Нестандартный анализ, en: Nonstandard Analysis}
+        items:
+          - ru: Бесконечно малое как процесс
+            en: The infinitesimal as a process
+            tom: [XIX.1 §Бесконечно малое —]
+          - ru: Кольцо ростков и идеал бесконечно малых
+            en: The ring of germs and the ideal of infinitesimals
+            tom: [XIX.1 §Кольцо ростков, XIX.1 §Бесконечно малые образуют]
+          - ru: Стандартная часть (тень)
+            en: The standard part (the shadow)
+            tom: [XIX.2 §Тень]
+          - ru: Производная и интеграл через бесконечно малые
+            en: The derivative and the integral through infinitesimals
+            tom: [XIX.2 §Производная через, XIX.2 §Интеграл]
+          - ru: Кольцо, а не поле — один зазор
+            en: "A ring, not a field: one gap"
+            tom: [XIX.3]
+          - ru: Ультрафильтр как движок роль-предела
+            en: The ultrafilter as the engine of the role-limit
+            tom: [XIX.4]
+          - ru: Граница как обратимость; семя negb
+            en: The boundary as invertibility; the seed negb
+            tom: [XIX.5]
+          - ru: Карта математики за границей
+            en: The map of mathematics beyond the boundary
+            tom: [XIX.7]
+
+  - tag: DifferentialEquations
+    title: {ru: Дифференциальные уравнения и математическая физика, en: Differential Equations and Mathematical Physics}
+    deep: true
+    sub:
+      - tag: ODE
+        title: {ru: Обыкновенные дифференциальные уравнения, en: Ordinary Differential Equations}
+        items:
+          - ru: Задача Коши и решение как процесс
+            en: The Cauchy problem and the solution as a process
+            tom: [VIII.1]
+          - ru: Метод Эйлера на рациональной сетке
+            en: Euler's method on a rational grid
+            tom: [VIII.2 §Рациональная сетка, VIII.2 §Два индекса, VIII.2 §Три траектории]
+          - ru: Теорема Пикара–Линделёфа
+            en: The Picard–Lindelöf theorem
+            tom: [VIII.3]
+          - ru: Единственность и непрерывная зависимость
+            en: Uniqueness and continuous dependence
+            tom: [VIII.4 §Единственность как, VIII.4 §Расхождение]
+          - ru: Неравенство Гронуолла
+            en: Grönwall's inequality
+            tom: [VIII.4 §Неравенство Гронуолла, VIII.4 §Множитель роста]
+          - ru: Линейные уравнения — рост и затухание
+            en: "Linear equations: growth and decay"
+            tom: [VIII.5 §Экспонента как процесс, VIII.5 §Линейные уравнения]
+          - ru: Системы уравнений и гармонический осциллятор
+            en: Systems of equations and the harmonic oscillator
+            tom: [VIII.5 §Системы]
+          - ru: Применения — динамика цены
+            en: "Applications: price dynamics"
+            tom: [VIII.5 §Применения]
+          - ru: Единая структура ОДУ
+            en: The unified structure of ODEs
+            tom: [VIII.5 §Синтез Части VIII]
+      - tag: PDE
+        title: {ru: Уравнения в частных производных, en: Partial Differential Equations}
+        items:
+          - ru: Конечные разности и три типа уравнений
+            en: Finite differences and the three types of equations
+            tom: [IX.1]
+          - ru: Уравнение теплопроводности
+            en: The heat equation
+            tom: [IX.2]
+          - ru: Волновое уравнение
+            en: The wave equation
+            tom: [IX.3]
+          - ru: Уравнение переноса
+            en: The transport equation
+            tom: [IX.4 §Схема против, IX.4 §Сохранение массы, IX.4 §Конкретный прогон]
+          - ru: Нелинейность — уравнение Бюргерса и ударные волны
+            en: "Nonlinearity: Burgers' equation and shock waves"
+            tom: [IX.4 §Граница нелинейности]
+          - ru: Уравнения Навье–Стокса
+            en: The Navier–Stokes equations
+            tom: [IX.5]
+      - tag: MathematicalPhysics
+        title: {ru: Математическая физика, en: Mathematical Physics}
+        items:
+          - ru: Незавершённость и квантовая суперпозиция
+            en: Non-completion and quantum superposition
+            tom: [I.6 §Незавершённость, I.7 §Незавершённость]
+          - ru: Квантовый гармонический осциллятор и эволюция
+            en: The quantum harmonic oscillator and evolution
+            tom: [VI.6 §Гармонический осциллятор, VI.6 §Эволюция]
+          - ru: Вентиль Адамара и квантовые вычисления
+            en: The Hadamard gate and quantum computing
+            tom: [VII.2 §Сохранение энергии]
+          - ru: Простые числа и квантовый хаос
+            en: Prime numbers and quantum chaos
+            tom: [XIII.1 §Простые и квантовый]
+          - ru: Спектральная гипотеза
+            en: The spectral hypothesis
+            tom: [XIII.7 §Мост к физике]
+          - ru: Второй закон термодинамики из L5
+            en: The second law of thermodynamics from L5
+            tom: [XVII.4 §Второй закон]
+          - ru: Принцип Ландауэра
+            en: Landauer's principle
+            tom: [XVII.5 §Диадическое, XVII.7 §Принцип Ландауэра]
+          - ru: Квантовая информация
+            en: Quantum information
+            tom: [XVII.7 §Фон-Нейман]
+
+  - tag: NumberTheory
+    title: {ru: Теория чисел, en: Number Theory}
+    deep: true
+    sub:
+      - tag: Primes
+        title: {ru: Простые числа, en: Prime Numbers}
+        items:
+          - ru: Простота как разрешимый предикат
+            en: Primality as a decidable predicate
+            tom: [XIII.1 §Простое число как]
+          - ru: Основная теорема арифметики
+            en: The fundamental theorem of arithmetic
+            tom: [XIII.1 §Простые как атомы]
+          - ru: Бесконечность простых чисел
+            en: The infinitude of primes
+            tom: [XIII.1 §Бесконечность простых]
+          - ru: Распределение простых — функция π(x)
+            en: "The distribution of primes: the function π(x)"
+            tom: [XIII.1 §Распределение простых, XIII.3 §Связь с распределением]
+      - tag: ZetaFunction
+        title: {ru: Дзета-функция, en: The Zeta Function}
+        items:
+          - ru: Дзета как процесс частичных сумм
+            en: Zeta as a process of partial sums
+            tom: [XIII.2 §Определение через, XIII.2 §Сходимость при]
+          - ru: Полюс при s = 1
+            en: The pole at s = 1
+            tom: [XIII.2 §Расходимость]
+          - ru: Комплексное расширение и аналитическое продолжение
+            en: Complex extension and analytic continuation
+            tom: [XIII.2 §Комплексное расширение, XIII.2 §Аналитическое продолжение]
+          - ru: Специальные значения — числа Бернулли, ζ(−1), ζ(3)
+            en: "Special values: Bernoulli numbers, ζ(−1), ζ(3)"
+            tom: [XIII.2 §Специальные значения]
+          - ru: Произведение Эйлера
+            en: The Euler product
+            tom: [XIII.3 §Почему формула, XIII.3 §Конструктивная сторона, XIII.3 §Нет нулей]
+          - ru: Динамическая дзета
+            en: The dynamical zeta function
+            tom: [XIII.3 §Параллель]
+      - tag: RiemannHypothesis
+        title: {ru: Нули дзеты и гипотеза Римана, en: Zeta Zeros and the Riemann Hypothesis}
+        items:
+          - ru: Функциональное уравнение и критическая прямая
+            en: The functional equation and the critical line
+            tom: [XIII.4 §Симметрия, XIII.4 §Структура четвёрки, XIII.4 §Геометрический смысл]
+          - ru: Тривиальные нули
+            en: The trivial zeros
+            tom: [XIII.4 §Тривиальные нули]
+          - ru: Свободная от нулей зона
+            en: The zero-free region
+            tom: [XIII.5 §Свободная от нулей, XIII.5 §Тригонометрическое неравенство, XIII.5 §Свойства зоны]
+          - ru: Функция счёта нулей N(T)
+            en: The zero-counting function N(T)
+            tom: [XIII.5 §Функция счёта нулей]
+          - ru: Явная формула фон Мангольдта
+            en: The von Mangoldt explicit formula
+            tom: [XIII.6]
+          - ru: Гипотеза Римана — три формы
+            en: "The Riemann hypothesis: three forms"
+            tom: [XIII.4 §Гипотеза Римана, XIII.7 §Три формы, XIII.7 §RH как неподвижная, XIII.7 §Карта границ, XIII.7 §Что подготовила]
+
+  - tag: Discrete
+    title: {ru: Дискретная математика, en: Discrete Mathematics}
+    deep: true
+    sub:
+      - tag: Combinatorics
+        title: {ru: Комбинаторика, en: Combinatorics}
+        items:
+          - ru: Счёт как процесс
+            en: Counting as a process
+            tom: [XVII.1 §Счёт как процесс]
+          - ru: Принцип Дирихле
+            en: The pigeonhole principle
+            tom: [XVII.1 §Принцип Дирихле]
+          - ru: Производящие функции
+            en: Generating functions
+            tom: [XVII.1 §Производящие функции]
+          - ru: Конечное — элемент, бесконечное — роль-предел
+            en: The finite is an element, the infinite is a role-limit
+            tom: [XVII.1 §Флагман]
+          - ru: Вполне-квазиупорядоченность (wqo)
+            en: Well-quasi-ordering (wqo)
+            tom: [XVIII.4, X.6 §Ещё доказуемое]
+      - tag: GraphTheory
+        title: {ru: Теория графов, en: Graph Theory}
+        items:
+          - ru: Граф как конечная структура
+            en: A graph as a finite structure
+            tom: [XVII.2 §Граф как конечная]
+          - ru: Связность и ацикличность
+            en: Connectivity and acyclicity
+            tom: [XVII.2 §Связность и ацикличность]
+          - ru: Лапласиан и спектр графа
+            en: The Laplacian and the spectrum of a graph
+            tom: [XVII.2 §Лапласиан]
+          - ru: Дискретная кривизна
+            en: Discrete curvature
+            tom: [XVII.2 §Дискретная кривизна]
+
+  - tag: ProbabilityInformation
+    title: {ru: Вероятность и информация, en: Probability and Information}
+    deep: true
+    sub:
+      - tag: ProbabilityTheory
+        title: {ru: Теория вероятностей, en: Probability Theory}
+        items:
+          - ru: Вероятность как операциональная теория
+            en: Probability as an operational theory
+            tom: [XVII.3 §Вероятность без меры]
+          - ru: Формула Байеса как алгоритм различения
+            en: Bayes' formula as an algorithm of distinction
+            tom: [XVII.3 §Байес]
+          - ru: Заблуждения как структурная невозможность
+            en: Fallacies as a structural impossibility
+            tom: [XVII.3 §Заблуждения]
+          - ru: Концентрация и предельные законы
+            en: Concentration and limit laws
+            tom: [XVII.3 §Концентрация]
+          - ru: Марковские цепи
+            en: Markov chains
+            tom: [XVII.4 §Марковская цепь]
+          - ru: Дважды стохастические матрицы и мажоризация
+            en: Doubly stochastic matrices and majorization
+            tom: [XVII.4 §Дважды-стохастичность]
+          - ru: Случайные блуждания
+            en: Random walks
+            tom: [XVII.4 §Случайные блуждания]
+      - tag: InformationTheory
+        title: {ru: Теория информации, en: Information Theory}
+        items:
+          - ru: Различение как бит
+            en: Distinction as a bit
+            tom: [II.4 §Различение как бит, II.4 §Родство числа]
+          - ru: Энтропия Шеннона
+            en: Shannon entropy
+            tom: [XVII.5 §Энтропия как количество, XVII.5 §Энтропия — единственная]
+          - ru: Взаимная информация и расхождение Кульбака–Лейблера
+            en: Mutual information and the Kullback–Leibler divergence
+            tom: [XVII.5 §Меры связи]
+          - ru: Энтропия — диадическое и иррациональное
+            en: "Entropy: the dyadic and the irrational"
+            tom: [XVII.5 §Диадическое]
+          - ru: Колмогоровская сложность
+            en: Kolmogorov complexity
+            tom: [XVII.6 §Две меры, XVII.6 §Сжатие реализует, XVII.6 §K невычислима]
+          - ru: Мост Шеннон — Колмогоров
+            en: The Shannon–Kolmogorov bridge
+            tom: [XVII.6 §Мост Шеннон]
+          - ru: Информационный принцип неопределённости
+            en: The informational uncertainty principle
+            tom: [XVII.7 §Информационный принцип]
+          - ru: Информация как количество различений
+            en: Information as a quantity of distinctions
+            tom: [XVII.7 §Синтез части]
+
+  - tag: Computation
+    title: {ru: Теория вычислений, en: Theory of Computation}
+    deep: true
+    sub:
+      - tag: Computability
+        title: {ru: Вычислимость, en: Computability}
+        items:
+          - ru: Вычисление как процесс — ограниченная и безграничная остановка
+            en: "Computation as a process: bounded and unbounded halting"
+            tom: [XV.1]
+          - ru: Диагональ и неподвижная точка
+            en: The diagonal and the fixed point
+            tom: [XV.3 §Один двигатель, XV.3 §Одна диагональ]
+          - ru: Проблема остановки
+            en: The halting problem
+            tom: [XV.3 §Программа]
+          - ru: Теорема Райса
+            en: Rice's theorem
+            tom: [XV.3 §Семантика]
+          - ru: Несчётность булева пространства
+            en: The uncountability of the Boolean space
+            tom: [XV.3 §Множество]
+          - ru: Колмогоровская грань — Берри и Чейтин
+            en: "The Kolmogorov facet: Berry and Chaitin"
+            tom: [XV.3 §Сложность]
+          - ru: Вычисление и граница финитизации
+            en: Computation and the finitization boundary
+            tom: [XV.7]
+      - tag: Automata
+        title: {ru: Автоматы и формальные языки, en: Automata and Formal Languages}
+        items:
+          - ru: Конечный автомат и конечная память
+            en: The finite automaton and finite memory
+            tom: [XV.2 §Память как мера, XV.2 §Конечный автомат]
+          - ru: Лемма о накачке
+            en: The pumping lemma
+            tom: [XV.2 §Лемма о накачке]
+          - ru: Стек и язык aⁿbⁿ
+            en: The stack and the language aⁿbⁿ
+            tom: [XV.2 §Язык]
+          - ru: Иерархия Хомского
+            en: The Chomsky hierarchy
+            tom: [XV.2 §Лестница Хомского]
+      - tag: Decidability
+        title: {ru: Разрешимость и редукции, en: Decidability and Reductions}
+        items:
+          - ru: Дискриминант — рациональное собственное значение
+            en: "The discriminant: a rational eigenvalue"
+            tom: [XV.4 §Зеркало диагонали, "XV.4 §Дискриминант: рациональное"]
+          - ru: Редукционный атлас
+            en: The reduction atlas
+            tom: [XV.4 §Редукционный атлас, XX.3]
+          - ru: Выбор без аксиомы выбора
+            en: Choice without the axiom of choice
+            tom: [XV.4 §Выбор без]
+          - ru: Дискриминант как решающая процедура
+            en: The discriminant as a decision procedure
+            tom: [XV.4 §Дискриминант как, XV.4 §Горизонт]
+      - tag: TypesComputation
+        title: {ru: Типы и вычисление, en: Types and Computation}
+        items:
+          - ru: Выражения, типы, шаг редукции
+            en: Expressions, types, the reduction step
+            tom: [XV.5 §Ещё одно лицо, XV.5 §Выражения]
+          - ru: Сохранение типов и прогресс
+            en: Type preservation and progress
+            tom: [XV.5 §Сохранение типов]
+          - ru: Горючее финитизирует редукцию
+            en: Fuel finitizes reduction
+            tom: [XV.5 §Горючее, XV.5 §Зеркало]
+      - tag: Complexity
+        title: {ru: Сложность вычислений, en: Computational Complexity}
+        items:
+          - ru: Сложность как цена финитизации; P и NP
+            en: Complexity as the price of finitization; P and NP
+            tom: [XV.6]
+
+  - tag: CategoryTheory
+    title: {ru: Теория категорий, en: Category Theory}
+    deep: true
+    sub:
+      - tag: Categories
+        title: {ru: Категории, en: Categories}
+        items:
+          - ru: Категория как система высшего порядка
+            en: A category as a higher-order system
+            tom: [XIV.1 §Категория как]
+          - ru: Универсальные конструкции
+            en: Universal constructions
+            tom: [XIV.1 §Универсальные]
+          - ru: Стандартные категории
+            en: Standard categories
+            tom: [XIV.1 §Стандартные]
+          - ru: Категория сетоидов SetoidCat
+            en: The category of setoids SetoidCat
+            tom: [XIV.1 §Конструктивная природа, XIV.1 §Первая новая]
+      - tag: FunctorsYoneda
+        title: {ru: Функторы и лемма Йонеды, en: Functors and the Yoneda Lemma}
+        items:
+          - ru: Функторы
+            en: Functors
+            tom: [XIV.2 §Функтор как]
+          - ru: Естественные преобразования
+            en: Natural transformations
+            tom: [XIV.2 §Естественные преобразования, XIV.2 §Естественный изоморфизм]
+          - ru: Лемма Йонеды и вложение Йонеды
+            en: The Yoneda lemma and the Yoneda embedding
+            tom: [XIV.2 §Представимый, XIV.2 §Вложение Йонеды]
+      - tag: CategoryOfSystems
+        title: {ru: Категория систем, en: The Category of Systems}
+        items:
+          - ru: Категория Sys(L) — системы и морфизмы
+            en: "The category Sys(L): systems and morphisms"
+            tom: [XIV.3 §Система — объект, XIV.3 §Категория]
+          - ru: Инициальный и терминальный объекты
+            en: Initial and terminal objects
+            tom: [XIV.3 §Инициальный]
+          - ru: Функтор Элементов
+            en: The Elements functor
+            tom: [XIV.3 §Функтор Элементов]
+          - ru: Изоморфизм и равенство (P3)
+            en: Isomorphism and equality (P3)
+            tom: [XIV.3 §Ядро P3]
+          - ru: Функторы между уровнями — embed и forget
+            en: "Functors between levels: embed and forget"
+            tom: [XIV.4 §Иерархия уровней, XIV.4 §embed, XIV.4 §forget]
+          - ru: Сопряжение embed ⊣ forget и эквивалентность категорий
+            en: The adjunction embed ⊣ forget and the equivalence of categories
+            tom: [XIV.4 §Сопряжение, XIV.4 §Эквивалентность]
+      - tag: AdjunctionsMonads
+        title: {ru: Сопряжения и монады, en: Adjunctions and Monads}
+        items:
+          - ru: Сопряжение и сохранение пределов
+            en: Adjunction and the preservation of limits
+            tom: [XIV.5 §Общее сопряжение, XIV.5 §Что сохраняет]
+          - ru: Монада
+            en: The monad
+            tom: [XIV.5 §Монада]
+          - ru: Каталог двойственностей
+            en: A catalogue of dualities
+            tom: [XIV.5 §Каталог, XIV.5 §Не всякий мост]
+      - tag: LimitsTopoi
+        title: {ru: "Пределы, процессы, топосы", en: "Limits, Processes, Topoi"}
+        items:
+          - ru: Пределы и копределы как процессы
+            en: Limits and colimits as processes
+            tom: [XIV.6 §Процессное прочтение, XIV.6 §Флагман P4]
+          - ru: Процессная категория
+            en: The process category
+            tom: [XIV.6 §Процессная категория]
+          - ru: Сетоиды как топос
+            en: Setoids as a topos
+            tom: [XIV.6 §Сетоидно-топосное, XIV.6 §Честная граница]
+      - tag: TosAsCategory
+        title: {ru: Теория Систем как категория, en: The Theory of Systems as a Category}
+        items:
+          - ru: Вся E/R/R как категория
+            en: All of E/R/R as a category
+            tom: [XIV.7 §Вся E/R/R, XIV.7 §Иерархия категорий]
+          - ru: Стена вселенных
+            en: The wall of universes
+            tom: [XIV.7 §Стена вселенных]
+          - ru: Мост к теории типов
+            en: The bridge to type theory
+            tom: [XIV.7 §Мост к теории типов]
+          - ru: Карта границ теории категорий
+            en: The map of the boundaries of category theory
+            tom: [XIV.7 §Карта границ]
