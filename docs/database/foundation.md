@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4142 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4147 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -8783,11 +8783,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Digs under the equipartition residual of EnergyAsActualizationRate.v: indifference (undistinguished configs carry equal weight) is derived constructively as the contrapositive of L4 via decidability of Qeq (no classic), and normalization gives the equipartition VALUE 1/N. So equipartition is not a soft separate bottom — its qualitative half IS L4.
 - **Role.** Reduction file in the spacetime/arrow descent: closes the qualitative->quantitative gap EquipartitionBedrock.v flagged. Self-contained (Stdlib QArith only; uses Qeq decidability, NOT classic). Sibling of EquipartitionRule.v / EquipartitionBedrock.v / TierThreeUniversality.v.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lqa Lia
 - **E/R/R.** _Elements:_ конфиги Config; вес weight : Config -> Q (априорная плотность); отношение distinguishes : Config -> Config -> Prop. _Roles:_ L4 = различие веса требует различающей причины (distinguishes); индифферентность = его контрапозиция; нормировка = веса в сумме 1. _Rules:_ L4: ~(weight a == weight b) -> distinguishes a b; индифферентность (выведена): ~distinguishes a b -> weight a == weight b; нормировка: k равных весов в сумме 1 => каждый = 1/k. _P4:_ равнораспределение <= L4 (Достаточное основание) + нормировка — ЯДРОВОЙ закон, не мягкое дно. Качественная половина = L4 (взвесить a над b = провести различение A>B; без основания запрещено). ОСТАТКИ (честно): (1) различимые микросостояния равновероятны нужно равновесие = конец P4-стрелы; (2) энергия=темп — L5/Нётер, спекулятивнее, НЕ формализую; (3) глубоко в интерпретации, тугой ранней структуры тут нет.
 - **Classical counterpart.** The principle of indifference / a-priori equiprobability (Laplace, Jaynes) and statistical-mechanics equipartition are classical; NEW is recasting the QUALITATIVE half as the contrapositive of L4 (Sufficient Reason) — undistinguished alternatives carry equal weight because a weight-difference would require a distinguishing reason — with the 1/N value from normalization.
 - **Tags.** foundation, equipartition, L4, sufficient-reason, indifference, no-classic, reduction, arrow, P4
+- **Notes.** 08.12.2026 (аудит foundation, шаг 18, слово автора «Все А - вноси»: 137-а): слова файла приведены к формулам, в конец добавлен раздел из пяти утверждений и итоговая заметка; прежние формулы не изменены; прежние 93 строки на своих номерах (16 изменены на месте). Заголовок: «indifference as the contrapositive of a premise about weights (L4: the text)». Что держат формулы. «L4» в файле — посылка секции Indifference, записанная прямо о весах: разница весов требует различающего основания; Config, distinguishes и weight произвольны; закон L4 проекта (LawsFromDistinction.v) в формулах файла не стоит, и то, что посылка есть L4 для весов, — чтение текста. indifference_from_L4 — контрапозиция посылки (Qeq разрешимо, без аксиом). Новое: indifference_gives_reason_up_to_double_negation (из безразличия посылка следует с точностью до двойного отрицания); reason_premise_iff_indifference (при разрешимом отношении distinguishes посылка и безразличие равносильны); reason_premise_can_fail (посылка — условие: есть веса, для которых она неверна); total_of_equal_weights и equipartition_of_undistinguished (при посылке, если в конечном списке никакие две альтернативы не различены и веса списка в сумме дают 1, каждый вес равен 1/N; доказано из indifference_from_L4 и equipartition_value — две половины файла соединены настоящей суммой). equipartition_value — формула k * w = 1 -> w = 1/k. Вне формул, как и сказано в шапке: равновероятность различимых микросостояний, равновесие, «энергия = темп». Счётчик: было 3 Qed, стало 8. Цена по Print Assumptions: все 8 утверждений закрыты. Поля title, topic, role и classical_counterpart карточки написаны до шага («Equipartition reduced to L4», «closes the qualitative->quantitative gap»): читать вместе с этой заметкой.
 
 **Lemmas (3):**
 

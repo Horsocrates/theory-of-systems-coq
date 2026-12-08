@@ -9538,7 +9538,7 @@
     "title":  "Equipartition reduced to L4 (Sufficient Reason): indifference = contrapositive of 'a weight-difference needs a distinguishing reason', value 1/N from normalization",
     "topic":  "Digs under the equipartition residual of EnergyAsActualizationRate.v: indifference (undistinguished configs carry equal weight) is derived constructively as the contrapositive of L4 via decidability of Qeq (no classic), and normalization gives the equipartition VALUE 1/N. So equipartition is not a soft separate bottom — its qualitative half IS L4.",
     "role":  "Reduction file in the spacetime/arrow descent: closes the qualitative->quantitative gap EquipartitionBedrock.v flagged. Self-contained (Stdlib QArith only; uses Qeq decidability, NOT classic). Sibling of EquipartitionRule.v / EquipartitionBedrock.v / TierThreeUniversality.v.",
-    "qed":  3,
+    "qed":  8,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -9606,7 +9606,8 @@
                  "reduction",
                  "arrow",
                  "P4"
-             ]
+             ],
+    "notes": "08.12.2026 (аудит foundation, шаг 18, слово автора «Все А - вноси»: 137-а): слова файла приведены к формулам, в конец добавлен раздел из пяти утверждений и итоговая заметка; прежние формулы не изменены; прежние 93 строки на своих номерах (16 изменены на месте). Заголовок: «indifference as the contrapositive of a premise about weights (L4: the text)». Что держат формулы. «L4» в файле — посылка секции Indifference, записанная прямо о весах: разница весов требует различающего основания; Config, distinguishes и weight произвольны; закон L4 проекта (LawsFromDistinction.v) в формулах файла не стоит, и то, что посылка есть L4 для весов, — чтение текста. indifference_from_L4 — контрапозиция посылки (Qeq разрешимо, без аксиом). Новое: indifference_gives_reason_up_to_double_negation (из безразличия посылка следует с точностью до двойного отрицания); reason_premise_iff_indifference (при разрешимом отношении distinguishes посылка и безразличие равносильны); reason_premise_can_fail (посылка — условие: есть веса, для которых она неверна); total_of_equal_weights и equipartition_of_undistinguished (при посылке, если в конечном списке никакие две альтернативы не различены и веса списка в сумме дают 1, каждый вес равен 1/N; доказано из indifference_from_L4 и equipartition_value — две половины файла соединены настоящей суммой). equipartition_value — формула k * w = 1 -> w = 1/k. Вне формул, как и сказано в шапке: равновероятность различимых микросостояний, равновесие, «энергия = темп». Счётчик: было 3 Qed, стало 8. Цена по Print Assumptions: все 8 утверждений закрыты. Поля title, topic, role и classical_counterpart карточки написаны до шага («Equipartition reduced to L4», «closes the qualitative->quantitative gap»): читать вместе с этой заметкой."
 },
 {
     "num":  1879,
