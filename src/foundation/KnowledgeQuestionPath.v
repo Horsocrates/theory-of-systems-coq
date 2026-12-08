@@ -27,7 +27,7 @@
               against-self; honest questioning moves ON the root — and since
               good = logic = order, the honest entrance is good and the
               sophistic one is evil at the entrance of reasoning.
-    STATUS: 26 Qed, 0 Admitted, 0 axioms
+    STATUS: 37 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: July 2026
 
     ============================== E/R/R razbor ==============================
@@ -38,10 +38,10 @@
       no list of systems is complete.
     Roles: root/context/domain questions are functions in the process, not
       forms: the same goal/category may serve either.
-    Elements: finite decidable models; the open chain SNest n is potential,
-      never a completed totality.
+    Elements: small decidable models; the hierarchy is ONE chain given by the
+      definition parent; SNest n is potential, never a completed totality.
     P4 diagnostic: the svod theorem is the formal face of "impossible goal";
-      pointwise-finite ascent with no uniform bound is honest finitism. *)
+      ascent is finite for each system, no uniform bound.  See the CLOSING NOTE. *)
 
 From Stdlib Require Import List Arith Lia Bool.
 Import ListNotations.
@@ -50,7 +50,7 @@ Import ListNotations.
 
 Inductive Tier := TTarget | TProcess | TDomain.
 (* the question of the whole action | the questions of the process |
-   the leading questions of the domains inside the cycle *)
+   the domain questions inside the cycle.  A list of names: no statement uses it *)
 
 Inductive ProcessMove := MRoot | MContext | MAside.
 (* a root step (into the depth, along the root) | a context step (breadth:
@@ -92,11 +92,11 @@ Fixpoint up (k : nat) (s : Sys) : Sys :=
 Definition depth (s : Sys) : nat :=
   match s with SLogic => 0 | SSource => 1 | SLight => 2 | SNest n => 3 + n end.
 
-(* the Source is inside Logic: the filling inside the structure (MP-29) *)
+(* the Source is inside Logic: the filling inside the structure (MP-29) — a line of parent *)
 Theorem source_inside_logic : parent SSource = SLogic.
 Proof. reflexivity. Qed.
 
-(* the top grounds itself: the first ground is the law of ground itself *)
+(* the top grounds itself — a line of parent; in the prose: the first ground is the law of ground *)
 Theorem logic_self_grounded : parent SLogic = SLogic.
 Proof. reflexivity. Qed.
 
@@ -121,8 +121,8 @@ Qed.
 Theorem inside_logic : forall s, exists k, up k s = SLogic.
 Proof. intro s; exists (depth s); apply chain_to_root. Qed.
 
-(* any two systems are connected through the common meta-system:
-   the path between any two points exists — the logical chain (MP-25/26) *)
+(* any two systems are connected through the common meta-system (MP-25/26);
+   the witness here is always SLogic; the nearest one: nearest_common_meta *)
 Theorem path_via_common_meta :
   forall a b, exists c ka kb, up ka a = c /\ up kb b = c.
 Proof.
@@ -130,7 +130,7 @@ Proof.
   split; apply chain_to_root.
 Qed.
 
-(* INWARD the hierarchy is open: under every nested system lies a further one *)
+(* INWARD the hierarchy is open — a line of parent; at every system: inward_open_everywhere *)
 Definition child_of (s t : Sys) : Prop := parent t = s.
 
 Theorem inward_open : forall n, child_of (SNest n) (SNest (S n)).
@@ -171,7 +171,7 @@ Definition is_answer (p : Provenance) : bool :=
 Definition root_shown (p : Provenance) : bool :=
   match p with ShownRoot => true | _ => false end.
 
-(* whatever is an answer carries its root question (V30) *)
+(* whatever is an answer carries its root question (V30): the table is_answer, read back *)
 Theorem answer_has_root :
   forall p, is_answer p = true -> p = ShownRoot \/ p = HiddenRoot.
 Proof.
@@ -206,7 +206,7 @@ Inductive Defect1A :=
 (* loaded question | merged questions | taboo imposed on others |
    self-imposed taboo | context dodge | the impossible goal as a weapon *)
 
-(* every defect of the entrance distorts the intent away from truth (V31) *)
+(* V31: every defect of the entrance distorts the intent away from truth — written in as a constant *)
 Definition intent_of (d : Defect1A) : Intent := ToOther.
 
 Theorem all_defects_distort : forall d, intent_of d = ToOther.
@@ -223,8 +223,8 @@ Proof.
   intro t; destruct t; [exists DLoaded | exists DTabooSelf]; reflexivity.
 Qed.
 
-(* the lock (V32): truth-intent moves ON the root — and the motion along the
-   root is the motion along logic; distorted intent leaves the root *)
+(* the lock (V32), written in as the table motion_of: truth-intent moves ON the
+   root, distorted intent leaves it.  OnRoot is a name: the closing note, item 3 *)
 Inductive Motion := OnRoot | OffRoot.
 
 Definition motion_of (i : Intent) : Motion :=
@@ -259,8 +259,8 @@ Proof.
     + apply in_or_app; right; left; reflexivity.
 Qed.
 
-(* a deep question is legal beyond any current slice: distance is unbounded,
-   the walk merely gets longer (the slice grows along the way) *)
+(* beyond any current slice there is a longer walk: distance is unbounded.
+   The formula: a number above the slice; legality is not an object in it *)
 Theorem deep_beyond_slice :
   forall slice, exists n, slice < n /\ length (walk n) = S n.
 Proof.
@@ -301,3 +301,162 @@ Proof. exists [CWork; CClose]; reflexivity. Qed.
 
 Theorem cycle_closes : exists pre, cycle = pre ++ [CClose].
 Proof. exists [CAsk; CWork]; reflexivity. Qed.
+
+(* ===================================================================== *)
+(*  WHAT THE WORDS PROMISE, AS FORMULAS (added 08.12.2026)                 *)
+(* ===================================================================== *)
+
+(* ---------- the measure of the outward path ---------- *)
+
+(* depth names a system faithfully: two systems of one depth are one system *)
+Theorem depth_inj : forall a b, depth a = depth b -> a = b.
+Proof.
+  intros a b H; destruct a as [ | | | n]; destruct b as [ | | | m];
+    simpl in H; try reflexivity; try discriminate H.
+  injection H as E; rewrite E; reflexivity.
+Qed.
+
+(* one step outward lowers the depth by exactly one (at the top it stays 0) *)
+Theorem depth_parent : forall s, depth (parent s) = pred (depth s).
+Proof.
+  intro s; destruct s as [ | | | n]; try reflexivity.
+  destruct n; reflexivity.
+Qed.
+
+Theorem depth_up : forall k s, depth (up k s) = depth s - k.
+Proof.
+  induction k as [ | k IH]; intro s; simpl.
+  - rewrite Nat.sub_0_r; reflexivity.
+  - rewrite IH, depth_parent; lia.
+Qed.
+
+(* the top is reached exactly when the number of outward steps is at least
+   the depth: depth-many steps are sufficient AND necessary *)
+Theorem up_reaches_logic_iff : forall k s, up k s = SLogic <-> depth s <= k.
+Proof.
+  intros k s; split; intro H.
+  - pose proof (depth_up k s) as D; rewrite H in D; simpl in D; lia.
+  - apply depth_inj; rewrite depth_up; simpl; lia.
+Qed.
+
+(* ascent is finite for each system and has no uniform bound: for every
+   number of steps there is a system which that number does not bring to
+   the top, and which its own depth does *)
+Theorem no_uniform_bound_on_ascent :
+  forall k, exists s, up k s <> SLogic /\ up (depth s) s = SLogic.
+Proof.
+  intro k; exists (SNest k); split.
+  - intro H; apply up_reaches_logic_iff in H; simpl in H; lia.
+  - apply chain_to_root.
+Qed.
+
+(* ---------- the hierarchy of the model is ONE chain ---------- *)
+
+(* of any two systems the one of smaller depth lies on the outward path of
+   the other *)
+Theorem hierarchy_is_a_chain :
+  forall a b, depth a <= depth b -> up (depth b - depth a) b = a.
+Proof.
+  intros a b H; apply depth_inj; rewrite depth_up; lia.
+Qed.
+
+(* hence the NEAREST common meta-system of two systems is one of the two *)
+Theorem nearest_common_meta :
+  forall a b, exists k, up k b = a \/ up k a = b.
+Proof.
+  intros a b; destruct (Nat.le_ge_cases (depth a) (depth b)) as [H | H].
+  - exists (depth b - depth a); left; apply hierarchy_is_a_chain; exact H.
+  - exists (depth a - depth b); right; apply hierarchy_is_a_chain; exact H.
+Qed.
+
+(* without a skip, on the hierarchy itself: every depth between a system
+   and the top is passed on the way out *)
+Theorem root_no_skip :
+  forall s k, k <= depth s -> depth (up (depth s - k) s) = k.
+Proof. intros s k H; rewrite depth_up; lia. Qed.
+
+(* INWARD the hierarchy is open at every system: each has a further system
+   inside, other than itself *)
+Theorem inward_open_everywhere : forall s, exists t, child_of s t /\ t <> s.
+Proof.
+  intro s; destruct s as [ | | | n].
+  - exists SSource; split; [ unfold child_of; reflexivity | discriminate ].
+  - exists SLight; split; [ unfold child_of; reflexivity | discriminate ].
+  - exists (SNest 0); split; [ unfold child_of; reflexivity | discriminate ].
+  - exists (SNest (S n)); split; [ unfold child_of; reflexivity | ].
+    intro E; injection E as E'; exact (Nat.neq_succ_diag_l n E').
+Qed.
+
+(* ---------- the moves of the process on the hierarchy ---------- *)
+
+(* a root move goes one system outward; a context move and an aside keep
+   the place *)
+Definition move_sys (m : ProcessMove) (s : Sys) : Sys :=
+  match m with MRoot => parent s | _ => s end.
+
+Fixpoint run_moves (ms : list ProcessMove) (s : Sys) : Sys :=
+  match ms with [] => s | m :: r => run_moves r (move_sys m s) end.
+
+Fixpoint root_moves (ms : list ProcessMove) : nat :=
+  match ms with
+  | [] => 0
+  | MRoot :: r => S (root_moves r)
+  | _ :: r => root_moves r
+  end.
+
+(* only the root moves advance: a run ends where its root moves alone end *)
+Theorem run_is_up : forall ms s, run_moves ms s = up (root_moves ms) s.
+Proof.
+  induction ms as [ | m r IH]; intro s; simpl.
+  - reflexivity.
+  - destruct m; simpl; apply IH.
+Qed.
+
+(* a run brings a system to the top exactly when it holds at least
+   depth-many root moves *)
+Theorem run_reaches_logic_iff :
+  forall ms s, run_moves ms s = SLogic <-> depth s <= root_moves ms.
+Proof. intros ms s; rewrite run_is_up; apply up_reaches_logic_iff. Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                      *)
+(* ===================================================================== *)
+
+(* 1. THE MODEL.  The hierarchy is the type Sys with the function parent, written by hand
+      as ONE chain: SLogic <- SSource <- SLight <- SNest 0 <- SNest 1 <- ...  "Logic on top,
+      self-grounded", "the Source inside Logic" are written into this definition and read
+      back: source_inside_logic, logic_self_grounded, inward_open are its lines.  The law
+      of sufficient ground is not an object of the file.
+
+   2. WHAT IS PROVED ABOUT THE CHAIN.  The top is the only self-grounded system
+      (self_grounded_unique).  Every system reaches the top (chain_to_root), and the
+      number of steps is measured: depth-many are sufficient and necessary
+      (up_reaches_logic_iff); there is no uniform bound (no_uniform_bound_on_ascent).  No
+      finite list holds all systems (no_svod_of_systems); every system has a further one
+      inside (inward_open_everywhere).  The model is one chain (hierarchy_is_a_chain,
+      nearest_common_meta): it has no two systems side by side, so the "sideways"
+      direction of the context question has no object in it.
+
+   3. THE FOUR "ROOTS".  The word root names four things: the path to the top of the
+      hierarchy (chain_to_root), the constructor ShownRoot, the constructor OnRoot, the
+      list walk.  Joined by formulas of the last section: the moves of the process and
+      the hierarchy (move_sys is defined there: a root move goes one system outward, a
+      context move and an aside keep the place; run_is_up, run_reaches_logic_iff), and
+      "without a skip" on the hierarchy (root_no_skip).  ShownRoot and OnRoot are names:
+      no formula joins them with the hierarchy.
+
+   4. READ BACK FROM THE TABLES.  aside_illegal, legal_two (the table legal_move);
+      answer_has_root, rootless_not_answer, sophistry_conceals, verifiable_shows_root
+      (is_answer, root_shown); all_defects_distort, defect_leaves_root,
+      truth_moves_on_root (intent_of, a constant function, and motion_of);
+      targets_covered (target_of); cycle_opens_with_ask, cycle_closes (the list cycle).
+      In deep_beyond_slice the second conjunct holds for every n.  Tier is a list of
+      names.
+
+   5. THE ETHICS OF THE ENTRANCE.  V31 and V32 stand in the formulas as the two tables
+      of item 4.  "Good = logic = order; the honest entrance is good, the sophistic one
+      is evil at the entrance of reasoning" stands in the prose: good and evil are not
+      objects of the file.  Defect1A has six constructors for the five defects of 1.A:
+      the taboo stands twice (imposed on others / on oneself).
+
+   PRICE (Print Assumptions): every statement of the file is closed (no axioms). *)
