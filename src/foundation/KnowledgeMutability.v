@@ -112,7 +112,7 @@ Theorem variant_change_keeps_identity :
 Proof. intros Inv Var inv_of var_of t [Hinv _]. exact Hinv. Qed.
 
 (** ★ Another essence at the next stage: not the same system (A->not-A); the law of identity is not broken. *)
-Theorem essence_change_breaks_identity :
+Theorem essence_change_is_not_same_system :
   forall {Inv} (inv_of : GenProcess Inv) t,
     essence_change inv_of t -> ~ same_system inv_of t (S t).
 Proof. intros Inv inv_of t H. exact H. Qed.
@@ -476,7 +476,7 @@ Qed.
        forms (essence_constancy_forms); essence_known_as_object is one of the four arrows.
 
     2. READ BACK FROM THE DEFINITIONS.  variant_change_keeps_identity is the first half of the
-       definition variant_change; in essence_change_breaks_identity the premise and the conclusion
+       definition variant_change; in essence_change_is_not_same_system the premise and the conclusion
        are one formula; change_kinds_exclusive follows from the same half.  Every step is rest,
        variant change or essence change (step_is_one_of_three, for decidable equality).
 
@@ -485,8 +485,8 @@ Qed.
        that the essence at the next stage is another one, and then the next stage is not the same
        system.  For a natural system a change of essence is impossible; for a created system the
        essence (its goal) comes from the construction (goal -> rules -> roles -> elements) and may be
-       re-decided: then it is no longer the system that was at the start.  The name
-       essence_change_breaks_identity is a label: KnowledgeFailure.v uses it.
+       re-decided: then it is no longer the system that was at the start.  The statement of
+       this file about that step: essence_change_is_not_same_system.
 
     4. ESSENCE AND VARIANT IN THE FORMULAS.  A process is one value at every stage exactly when it
        never moves (object_iff_never_moves): "essence" and "variant" name the two cases.

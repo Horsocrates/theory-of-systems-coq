@@ -23296,7 +23296,7 @@
     "title": "Five Structurally Distinct Modes of Epistemic Failure and Their Remedies",
     "topic": "Synthesizes five qualitatively distinct failure modes of knowing a system A — recoverable capacity bottleneck (eff = min), categorical mode mismatch (presence vs channels), asymptotic role-limit divergence (g > r), finite stability-window deadline (rate * W < amount), and terminal essence change (A -> not-A) — proving pairwise contrasts in recoverability, finiteness, and identity preservation.",
     "role": "Branch-level synthesis module in foundation importing KnowledgeProcess, KnowledgeDepth, KnowledgeInformation, KnowledgeInsight, and KnowledgeMutability.",
-    "qed": 14,
+    "qed": 22,
     "admitted": 0,
     "axioms": 0,
     "imports": [
@@ -23371,12 +23371,12 @@
         "role": "Переэкспорт сохранения тождества same_system inv_of 0 t внутри окна стабильности t <= W"
       },
       {
-        "name": "mode5_destruction_terminal",
+        "name": "mode5_not_same_system",
         "kind": "Theorem",
         "role": "Пятый режим (разрушение): переэкспорт нарушения same_system inv_of t (S t) при смене сути essence_change"
       },
       {
-        "name": "mode4_persists_mode5_ceases",
+        "name": "mode4_same_system_mode5_not_same",
         "kind": "Theorem",
         "role": "Попарный контраст режимов 4 и 5: вариативное изменение сохраняет same_system, а смена сути разрушает его"
       },
@@ -23415,7 +23415,7 @@
         ]
       },
       {
-        "name": "mode4_persists_mode5_ceases",
+        "name": "mode4_same_system_mode5_not_same",
         "analysis": "Для процессов инварианта inv_of и варианта var_of в момент t объединяет сохранение same_system при variant_change и его нарушение (~ same_system) при essence_change.",
         "tags": [
           "identity-persistence",
@@ -23448,7 +23448,7 @@
       "deadline",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 14 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 15 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 14 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 15 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 21, слово автора «Все А - вноси»: 145-а, 146-а): слова файла приведены к формулам и к слову автора от 08.12.2026 о тождестве (тождество — закон логики, «сломать» его нельзя; при иной сути следующая стадия — не та же система): пятый режим назван «NOT THE SAME SYSTEM», слова «DESTRUCTION», «breaks A=A», «A ceases», «terminal» сняты; 36 строк слов изменены на месте, прежние 252 строки на своих номерах. В конец добавлены раздел из восьми утверждений и итоговая заметка: mode1_shortfall_iff; mode1_remedy_exists_mode2_none (противопоставление режимов 1 и 2 одним утверждением); mode3_never_completes; mode3_no_time_mode4_some_time (противопоставление 3 и 4); mode4_sufficient_time_is_beyond_window; mode4_variant_window (окно конфигурации из слов режима 4); mode4_essence_window (окно сути, соединённое со сроком: его закрывает шаг режима 5); mode5_speaks_about_one_step. Имена заменены (146-а): mode5_destruction_terminal → mode5_not_same_system, mode4_persists_mode5_ceases → mode4_same_system_mode5_not_same. Фактический счёт: 22 Qed, все закрыты (Print Assumptions). Файл никто не импортирует. Что прочитано обратно из определений и что повторено из других файлов — в итоговой заметке файла. Слова полей err, role и analysis этой карточки написаны до сверки и оставлены как были; в списках lemmas и key_lemmas заменены только имена."
   },
   {
     "num": 2030,
@@ -25322,7 +25322,7 @@
         "role": "Вариантное изменение сохраняет тождество системы между шагами t и S t"
       },
       {
-        "name": "essence_change_breaks_identity",
+        "name": "essence_change_is_not_same_system",
         "kind": "Theorem",
         "role": "Сущностное изменение нарушает тождество системы между шагами t и S t"
       },
@@ -25460,7 +25460,7 @@
       "process",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. В constant_essence_completes имя обещает свойство сущности системы, но формулировка (forall c eknown, (forall n, n <= eknown n) -> exists N, c <= eknown N) не упоминает inv_of и сводится к тривиальной оценке на константной функции; variant_diverges буквально переэкспортирует KnowledgeGap.deficit_diverges. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 20, слово автора: 142-а с поправкой о тождестве, 143-а, 144-а): слова файла приведены к формулам, в конец добавлен раздел из девяти утверждений и итоговая заметка; прежние формулы и имена не изменены; прежние 337 строк на своих номерах (62 изменены на месте). Слово автора 08.12.2026: тождество — закон логики, «сломать» его невозможно; у природной системы изменение сути невозможно; у созданной суть (цель) возникает из построения (цель → правила → роли → элементы) и может быть перерешена — тогда это уже не та система, что была в начале. Поэтому слова «breaks identity», «destruction of A», «A is DESTROYED» из комментариев убраны; имя essence_change_breaks_identity оставлено меткой (его использует KnowledgeFailure.v). Что держат формулы. Постоянство сути стоит посылкой invariant_fixed; закон тождества формальным объектом файла не является и в доказательствах не участвует. Прочитано обратно из определений: variant_change_keeps_identity (первая половина определения variant_change), essence_change_breaks_identity (посылка и заключение — одна формула), change_kinds_exclusive. variant_underdetermined верна для всякого булева процесса, в том числе постоянного. constant_essence_completes и variant_diverges — утверждения KnowledgeGap.v под именами этого файла; inv_of и var_of в них нет. stable_window_keeps_identity — тождество внутри заданного окна W. interaction_opens_the_variant — контрапозиция посылки variant_driven на одном шаге; поля познаваемого в формулах нет. Новое: essence_constancy_forms (постоянство сути — одно утверждение в четырёх записях); object_iff_never_moves (процесс есть одно значение на всех стадиях ровно тогда, когда он не движется); fixed_essence_determined_by_one_observation (при посылке постоянства одно наблюдение задаёт суть на всех стадиях); fixedness_not_read_from_record (любая конечная запись булева процесса, неизменной сути в том числе, есть также запись процесса, который не постоянен); window_ends_at_first_essence_change и first_essence_change_unique (первая смена сути — выведенный и единственный момент); same_system_needs_no_window (same_system сравнивает суть на двух стадиях, история между ними в формулу не входит); step_is_one_of_three (шаг — покой, смена проявления или смена сути, при разрешимом равенстве); interaction_need_not_move_the_variant (взаимодействие необходимо, но не достаточно). Счётчик: было 17 Qed, стало 26. Цена по Print Assumptions: все 26 утверждений закрыты. Поля title, topic, role и classical_counterpart карточки написаны до шага («Learnability Dichotomy», «Derives finite stability windows», «bridging … onto system persistence»): читать вместе с этой заметкой."
+    "notes": "Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. В constant_essence_completes имя обещает свойство сущности системы, но формулировка (forall c eknown, (forall n, n <= eknown n) -> exists N, c <= eknown N) не упоминает inv_of и сводится к тривиальной оценке на константной функции; variant_diverges буквально переэкспортирует KnowledgeGap.deficit_diverges. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 20, слово автора: 142-а с поправкой о тождестве, 143-а, 144-а): слова файла приведены к формулам, в конец добавлен раздел из девяти утверждений и итоговая заметка; прежние формулы и имена не изменены; прежние 337 строк на своих номерах (62 изменены на месте). Слово автора 08.12.2026: тождество — закон логики, «сломать» его невозможно; у природной системы изменение сути невозможно; у созданной суть (цель) возникает из построения (цель → правила → роли → элементы) и может быть перерешена — тогда это уже не та система, что была в начале. Поэтому слова «breaks identity», «destruction of A», «A is DESTROYED» из комментариев убраны; имя essence_change_breaks_identity оставлено меткой (его использует KnowledgeFailure.v). Что держат формулы. Постоянство сути стоит посылкой invariant_fixed; закон тождества формальным объектом файла не является и в доказательствах не участвует. Прочитано обратно из определений: variant_change_keeps_identity (первая половина определения variant_change), essence_change_breaks_identity (посылка и заключение — одна формула), change_kinds_exclusive. variant_underdetermined верна для всякого булева процесса, в том числе постоянного. constant_essence_completes и variant_diverges — утверждения KnowledgeGap.v под именами этого файла; inv_of и var_of в них нет. stable_window_keeps_identity — тождество внутри заданного окна W. interaction_opens_the_variant — контрапозиция посылки variant_driven на одном шаге; поля познаваемого в формулах нет. Новое: essence_constancy_forms (постоянство сути — одно утверждение в четырёх записях); object_iff_never_moves (процесс есть одно значение на всех стадиях ровно тогда, когда он не движется); fixed_essence_determined_by_one_observation (при посылке постоянства одно наблюдение задаёт суть на всех стадиях); fixedness_not_read_from_record (любая конечная запись булева процесса, неизменной сути в том числе, есть также запись процесса, который не постоянен); window_ends_at_first_essence_change и first_essence_change_unique (первая смена сути — выведенный и единственный момент); same_system_needs_no_window (same_system сравнивает суть на двух стадиях, история между ними в формулу не входит); step_is_one_of_three (шаг — покой, смена проявления или смена сути, при разрешимом равенстве); interaction_need_not_move_the_variant (взаимодействие необходимо, но не достаточно). Счётчик: было 17 Qed, стало 26. Цена по Print Assumptions: все 26 утверждений закрыты. Поля title, topic, role и classical_counterpart карточки написаны до шага («Learnability Dichotomy», «Derives finite stability windows», «bridging … onto system persistence»): читать вместе с этой заметкой. 08.12.2026 (аудит foundation, шаг 21, слово автора 146-а): имя essence_change_breaks_identity заменено на essence_change_is_not_same_system; формула прежняя, счёт прежний (26 Qed, все закрыты). В файле изменены четыре строки: объявление теоремы и три строки итоговой заметки (слова «the name is a label» сняты). Единственный пользователь имени, KnowledgeFailure.v, обновлён тем же шагом. Слово поля role у этой теоремы в списке lemmas написано до сверки и оставлено как было; заменено только имя."
   },
   {
     "num": 2041,
