@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/probability-information/index|Probability and Information]]: 7 subtopics. The text is assembled from sections of chapters 17.3 and 17.4 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -134,7 +134,7 @@ Motion and its irreversibility are built; in the next chapter the measure of irr
 
 [[math/db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]] · [[math/db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]] · [[math/db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[math/db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[math/db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

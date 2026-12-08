@@ -4,7 +4,7 @@ description: "Теория вычислений › Типы и вычислен
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/computation/index|«Теория вычислений»]]: 3 подтемы. Текст собран из разделов главы 15.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -119,7 +119,7 @@ Element-границу одним терминирующим критерием;
 
 [[math/db/src/Evaluator.v.md|Evaluator.v]] · [[math/db/src/Expressions.v.md|Expressions.v]] · [[math/db/src/Reduction.v.md|Reduction.v]] · [[math/db/src/TypeSafety.v.md|TypeSafety.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

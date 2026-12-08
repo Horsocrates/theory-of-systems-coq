@@ -4,7 +4,7 @@ description: "Алгебра › Теория Галуа: Соответстви
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/algebra/index|«Алгебра»]]: 4 подтемы. Текст собран из разделов глав 11.5 и 11.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -287,7 +287,7 @@ $L/K$, $A_5$-простота, полный Абель–Руффини — тр
 
 [[math/db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[math/db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[math/db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[math/db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

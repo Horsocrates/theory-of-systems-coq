@@ -4,7 +4,7 @@ description: "Основания математики › Логика: Проб
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/foundations/index|«Основания математики»]]: 14 подтем. Текст собран из разделов глав 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 и 10.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -6973,7 +6973,7 @@ ToS не доказывает — речь об *объект-уровневом
 
 [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[math/db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[math/db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[math/db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/IntensionalIdentity.v.md|IntensionalIdentity.v]] · [[math/db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[math/db/src/physics/Orthogonality.v.md|Orthogonality.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

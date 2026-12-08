@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/probability-information/index|Probability and Information]]: 8 subtopics. The text is assembled from sections of chapters 2.4, 17.5, 17.6 and 17.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -250,7 +250,7 @@ The applied triad of the volume is complete. Information, as the number and as t
 
 [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[math/db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[math/db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[math/db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[math/db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]] · [[math/db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/InformationTheory.v.md|InformationTheory.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

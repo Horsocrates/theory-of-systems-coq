@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 6 subtopics. The text is assembled from sections of chapter 5.4 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -472,7 +472,7 @@ One honest remark about the file. `MeanValueTheorem.v` ends with the lemma `mvt_
 
 [[math/db/src/analysis/LHopital.v.md|LHopital.v]] · [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/GradientDescent.v.md|GradientDescent.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessTaylor.v.md|ProcessTaylor.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TaylorSeries.v.md|TaylorSeries.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

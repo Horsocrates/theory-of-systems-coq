@@ -4,7 +4,7 @@ description: "Направление раздела «Математика»: О
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Направление раздела [[math/index|«Математика»]]: 3 темы, 23 подтемы. Подтемы собраны из глав тома I.6, I.7, VI.6, VII.2, VIII.1–VIII.5, IX.1–IX.5, XIII.1, XIII.7, XVII.4, XVII.5, XVII.7; у каждой — места в томе и файлы формализации, на которые эти места ссылаются.
 
@@ -282,4 +282,4 @@ generatedBy: "math-topics"
 
 Файлы формализации направления — [[math/db/differential-equations|страница направления в базе]]: 96 файлов, на которые ссылаются главы направления.
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>

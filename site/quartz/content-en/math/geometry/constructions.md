@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/geometry/index|Geometry]]: 2 subtopics. The text is assembled from sections of chapter 11.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -83,7 +83,7 @@ Let us gather the structure of the chapter in the generating order.
 
 [[math/db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[math/db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[math/db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[math/db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[math/db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

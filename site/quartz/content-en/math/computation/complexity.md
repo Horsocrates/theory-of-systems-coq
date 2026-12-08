@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/computation/index|Theory of Computation]]: 1 subtopic. The text is assembled from sections of chapter 15.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -42,7 +42,7 @@ We hold to this strictly and honestly. In our system this question is *named*—
 
 [[math/db/src/cs/PvsNP_Framing.v.md|PvsNP_Framing.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

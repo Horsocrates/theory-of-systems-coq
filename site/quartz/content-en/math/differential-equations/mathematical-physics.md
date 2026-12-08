@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/differential-equations/index|Differential Equations and Mathematical Physics]]: 8 subtopics. The text is assembled from sections of chapters 1.6, 1.7, 6.6, 7.2, 13.1, 13.7, 17.4, 17.5 and 17.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -445,7 +445,7 @@ The Heisenberg uncertainty cluster (220 machine statements in 18 files) formaliz
 
 [[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[math/db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[math/db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[math/db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]] · [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[math/db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[math/db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

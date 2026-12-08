@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/computation/index|Theory of Computation]]: 4 subtopics. The text is assembled from sections of chapter 15.2 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -105,7 +105,7 @@ and the characterization of context-free languages by pushdown automata are a st
 
 [[math/db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[math/db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]] · [[math/db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]] · [[math/db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[math/db/src/stdlib/Automata.v.md|Automata.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

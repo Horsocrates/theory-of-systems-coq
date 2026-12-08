@@ -4,7 +4,7 @@ description: "Геометрия › Рациональная геометрия
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/geometry/index|«Геометрия»]]: 3 подтемы. Текст собран из разделов главы 12.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -169,7 +169,7 @@ $$
 
 [[math/db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[math/db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[math/db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]] · [[math/db/src/stdlib/PickTheorem.v.md|PickTheorem.v]] · [[math/db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[math/db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

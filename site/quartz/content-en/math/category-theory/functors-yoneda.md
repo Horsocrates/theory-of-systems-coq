@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 3 subtopics. The text is assembled from sections of chapter 14.2 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -104,7 +104,7 @@ that is, *faithfulness* (distinct morphisms give distinct transformations) and *
 
 [[math/db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[math/db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[math/db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[math/db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

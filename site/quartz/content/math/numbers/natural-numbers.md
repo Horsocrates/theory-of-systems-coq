@@ -4,7 +4,7 @@ description: "Числа › Натуральные числа: Единица �
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/numbers/index|«Числа»]]: 8 подтем. Текст собран из разделов глав 2.1, 2.2, 2.3, 2.4 и 2.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -5602,7 +5602,7 @@ $0 \in ℕ$; стандартный же тип `nat` Rocq
 
 [[math/db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitString.v.md|BitString.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/DistinctionSideRole.v.md|DistinctionSideRole.v]] · [[math/db/src/foundation/ERRProcess.v.md|ERRProcess.v]] · [[math/db/src/foundation/FourPathsOneSeries.v.md|FourPathsOneSeries.v]] · [[math/db/src/foundation/IndivisibleDistinction.v.md|IndivisibleDistinction.v]] · [[math/db/src/foundation/L5_NatFromHierarchy.v.md|L5_NatFromHierarchy.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/LevelAscent.v.md|LevelAscent.v]] · [[math/db/src/foundation/LevelNatIso.v.md|LevelNatIso.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/StatusFromERR.v.md|StatusFromERR.v]] · [[math/db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/Roles.v.md|Roles.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

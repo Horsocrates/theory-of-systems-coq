@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/foundations/index|Foundations of Mathematics]]: 7 subtopics. The text is assembled from sections of chapters 0.0, 1.4, 1.6 and 1.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -1654,7 +1654,7 @@ With the formulation of E/R/R we obtain the basis for everything that follows: t
 
 [[math/db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[math/db/src/FormationRules.v.md|FormationRules.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/Judgments.v.md|Judgments.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

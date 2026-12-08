@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 3 subtopics. The text is assembled from sections of chapter 14.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -97,7 +97,7 @@ The classifier classifies *respecting predicates* (constructive subsetoids), *no
 
 [[math/db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[math/db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[math/db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[math/db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[math/db/src/category/SetoidProducts.v.md|SetoidProducts.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[math/db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[math/db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

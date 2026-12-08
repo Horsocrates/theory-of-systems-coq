@@ -4,7 +4,7 @@ description: "Направление раздела «Математика»: Л
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Направление раздела [[math/index|«Математика»]]: 6 тем, 51 подтема. Подтемы собраны из глав тома 00, I.1–I.7, II.2, IV.1, IV.5, IV.6, X.1–X.6, XVIII.1–XVIII.3, XVIII.5, XIX.6, XX.1, XX.2, XX.4–XX.6; у каждой — места в томе и файлы формализации, на которые эти места ссылаются.
 
@@ -454,4 +454,4 @@ generatedBy: "math-topics"
 
 Файлы формализации направления — [[math/db/foundations|страница направления в базе]]: 100 файлов, на которые ссылаются главы направления.
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>

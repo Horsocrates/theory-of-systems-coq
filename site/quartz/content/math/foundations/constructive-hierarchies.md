@@ -4,7 +4,7 @@ description: "Основания математики › Конструктив
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/foundations/index|«Основания математики»]]: 4 подтемы. Текст собран из разделов глав 10.6, 18.1, 18.2, 18.3 и 18.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -552,7 +552,7 @@ P4 актуальны они; завершённая вершина-объект
 
 [[math/db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[math/db/src/foundation/ProcessHierarchyCore.v.md|ProcessHierarchyCore.v]] · [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

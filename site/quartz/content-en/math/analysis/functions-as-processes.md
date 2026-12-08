@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 9 subtopics. The text is assembled from sections of chapters 8.2, 16.1, 16.2, 16.3, 16.4, 16.5 and 16.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -567,7 +567,7 @@ The general rung is a *horizon*, mathematically: the next step of the hierarchy,
 
 [[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[math/db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]] · [[math/db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[math/db/src/FPSEval.v.md|FPSEval.v]] · [[math/db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[math/db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[math/db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[math/db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[math/db/src/PowerSeries.v.md|PowerSeries.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/ProcessExp.v.md|ProcessExp.v]] · [[math/db/src/Tannery.v.md|Tannery.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

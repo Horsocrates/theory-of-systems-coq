@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/number-theory/index|Number Theory]]: 6 subtopics. The text is assembled from sections of chapters 13.4, 13.5, 13.6 and 13.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -313,7 +313,7 @@ The main result is honest: **we have not solved the Riemann Hypothesis, and we s
 
 [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[math/db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[math/db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[math/db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[math/db/src/zeta/RH_FinalAssessment.v.md|RH_FinalAssessment.v]] · [[math/db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[math/db/src/zeta/RH_Phase2_Synthesis.v.md|RH_Phase2_Synthesis.v]] · [[math/db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[math/db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[math/db/src/zeta/WeilPositivity.v.md|WeilPositivity.v]] · [[math/db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]] · [[math/db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[math/db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

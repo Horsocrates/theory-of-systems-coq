@@ -4,7 +4,7 @@ description: "Теория категорий › Сопряжения и мон
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/category-theory/index|«Теория категорий»]]: 3 подтемы. Текст собран из разделов главы 14.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -169,7 +169,7 @@ overclaim; честная карта называет каждый паттер�
 
 [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[math/db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[math/db/src/stdlib/Adjunction.v.md|Adjunction.v]] · [[math/db/src/stdlib/Monad.v.md|Monad.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

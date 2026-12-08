@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 5 subtopics. The text is assembled from sections of chapter 5.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -531,7 +531,7 @@ Chapter 5.3 has taken continuity from the $\delta$-$\varepsilon$ definition to t
 
 [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniformConvergence.v.md|UniformConvergence.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

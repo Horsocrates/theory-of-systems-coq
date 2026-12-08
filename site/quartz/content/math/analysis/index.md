@@ -4,7 +4,7 @@ description: "Направление раздела «Математика»: Н
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Направление раздела [[math/index|«Математика»]]: 8 тем, 67 подтем. Подтемы собраны из глав тома V.3–V.7, VI.1–VI.6, VII.1–VII.5, VIII.2, VIII.3, XVI.1–XVI.6, XIX.1–XIX.5, XIX.7; у каждой — места в томе и файлы формализации, на которые эти места ссылаются.
 
@@ -500,4 +500,4 @@ generatedBy: "math-topics"
 
 Файлы формализации направления — [[math/db/analysis|страница направления в базе]]: 149 файлов, на которые ссылаются главы направления.
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>

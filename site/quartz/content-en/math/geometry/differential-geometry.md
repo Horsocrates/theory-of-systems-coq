@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/geometry/index|Geometry]]: 6 subtopics. The text is assembled from sections of chapters 12.2 and 12.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -176,7 +176,7 @@ Let us assemble the structure of the chapter in the generating order.
 
 [[math/db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[math/db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[math/db/src/physics/GraphCurvature.v.md|GraphCurvature.v]] · [[math/db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[math/db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[math/db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[math/db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]] · [[math/db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[math/db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[math/db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]] · [[math/db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

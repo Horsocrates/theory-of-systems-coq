@@ -4,7 +4,7 @@ description: "Анализ › Функциональный анализ: Про
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 7 подтем. Текст собран из разделов глав 6.5, 6.6 и 8.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -524,7 +524,7 @@ $\sum_{i,j<N}$, уровни и шаги $n=0,1,2,…$ Точный пропаг
 
 [[math/db/src/analysis/CauchySchwarz.v.md|CauchySchwarz.v]] · [[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/analysis/SpectralTheoremCompact.v.md|SpectralTheoremCompact.v]] · [[math/db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[math/db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[math/db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[math/db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorFA.v.md|ProcessOperatorFA.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]] · [[math/db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/topology/index|Topology]]: 4 subtopics. The text is assembled from sections of chapter 5.2 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -301,7 +301,7 @@ Chapter 5.2 has taken the topology of processes from the open ball to the cluste
 
 [[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[math/db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

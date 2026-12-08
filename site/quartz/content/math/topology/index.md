@@ -4,7 +4,7 @@ description: "Направление раздела «Математика»: М
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Направление раздела [[math/index|«Математика»]]: 3 темы, 10 подтем. Подтемы собраны из глав тома V.1, V.2; у каждой — места в томе и файлы формализации, на которые эти места ссылаются.
 
@@ -81,4 +81,4 @@ generatedBy: "math-topics"
 
 Файлы формализации направления — [[math/db/topology|страница направления в базе]]: 27 файлов, на которые ссылаются главы направления.
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>

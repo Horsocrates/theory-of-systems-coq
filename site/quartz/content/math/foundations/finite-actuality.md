@@ -4,7 +4,7 @@ description: "Основания математики › Конечная ак�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/foundations/index|«Основания математики»]]: 10 подтем. Текст собран из разделов глав 2.2, 4.1, 4.6, 20.1, 20.2, 20.4, 20.5 и 20.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -2582,7 +2582,7 @@ P4 актуально лишь проверенное, а горизонт — �
 
 [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[math/db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[math/db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[math/db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[math/db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

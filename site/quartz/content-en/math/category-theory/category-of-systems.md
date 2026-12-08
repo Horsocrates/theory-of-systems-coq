@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 6 subtopics. The text is assembled from sections of chapters 14.3 and 14.4 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -175,7 +175,7 @@ The adjunction of levels is a particular (and “tight”) case. The general not
 
 [[math/db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[math/db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[math/db/src/Roles.v.md|Roles.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]] · [[math/db/src/SystemCategory.v.md|SystemCategory.v]] · [[math/db/src/SystemMorphism.v.md|SystemMorphism.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

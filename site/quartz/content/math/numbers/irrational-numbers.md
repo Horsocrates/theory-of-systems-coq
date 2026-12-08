@@ -4,7 +4,7 @@ description: "Числа › Иррациональные числа: √2 и б
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/numbers/index|«Числа»]]: 6 подтем. Текст собран из разделов глав 3.4, 5.1 и 20.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -1093,7 +1093,7 @@ $\varepsilon$ — и процесс укажет шаг, после которо
 
 [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/foundation/DecidableBoundaryQ.v.md|DecidableBoundaryQ.v]] · [[math/db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Approx.v.md|Sqrt2Approx.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[math/db/src/stdlib/GeneralSqrt.v.md|GeneralSqrt.v]] · [[math/db/src/stdlib/PellDichotomy.v.md|PellDichotomy.v]] · [[math/db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[math/db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[math/db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

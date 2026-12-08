@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/differential-equations/index|Differential Equations and Mathematical Physics]]: 9 subtopics. The text is assembled from sections of chapters 8.1, 8.2, 8.3, 8.4 and 8.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -562,7 +562,7 @@ The final chapter of the Part will gather the threads together: the exponential 
 
 [[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[math/db/src/foundation/KnowledgeDeterminacy.v.md|KnowledgeDeterminacy.v]] · [[math/db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[math/db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[math/db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[math/db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[math/db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[math/db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[math/db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[math/db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[math/db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[math/db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[math/db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[math/db/src/stdlib/LyapunovProcess.v.md|LyapunovProcess.v]] · [[math/db/src/stdlib/ODE.v.md|ODE.v]] · [[math/db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

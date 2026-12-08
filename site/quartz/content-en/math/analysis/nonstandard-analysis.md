@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 8 subtopics. The text is assembled from sections of chapters 19.1, 19.2, 19.3, 19.4, 19.5 and 19.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -376,7 +376,7 @@ With this the part on nonstandard analysis is complete. Its thesis in one line: 
 
 [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[math/db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[math/db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[math/db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]] · [[math/db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[math/db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[math/db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[math/db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

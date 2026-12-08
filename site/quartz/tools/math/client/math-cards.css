@@ -1,5 +1,6 @@
-/* math-cards.css — база формализации (/math/db/): карточки файлов, папки, направления. Подключается элементом <link>
-   на каждой странице базы (tools/math/math-cards.cjs). Цвета — переменные темы Quartz, поэтому светлая и тёмная схемы
+/* math-cards.css — база формализации (/math/db/): карточки файлов, папки, направления; строка разделов и дерево раздела.
+   Подключается элементом <link> на страницах базы (tools/math/math-cards.cjs), направлений и тем (topics.cjs), хаба и
+   глав тома (page-nav.cjs). Цвета — переменные темы Quartz, поэтому светлая и тёмная схемы
    работают сами; свои цвета — только у датчика аудита и подсветки кода. */
 :root{--mc-ok:#2f9e44;--mc-no:#d64545}
 :root[saved-theme="dark"]{--mc-ok:#5cc46c;--mc-no:#f06a6a}
@@ -178,3 +179,25 @@ body:has(link[data-mc-css]) .note-properties{display:none}
 .mc-toc .mc-toc-off{color:var(--gray);opacity:.6;cursor:default}
 .popover .mc-toc{display:none}
 @media print{.mc-toc{display:none}}
+/* дерево раздела в DEV (решение 31-А): левое меню по /math/menu.json; рисует math-cards.js там, где нет слоя темы */
+.mc-sm{flex:0 1 auto;min-height:2.2rem;overflow-y:auto;overscroll-behavior:contain;position:relative;font-size:.9rem;line-height:1.35;scrollbar-width:thin}
+.mc-sm ul{list-style:none;margin:0;padding:0}
+.mc-sm ul ul{margin:.1rem 0 .3rem .45rem;padding-left:.55rem;border-left:1px solid var(--lightgray)}
+.mc-sm ul ul ul{font-size:.94em}
+.mc-sm li{margin:.1rem 0}
+.mc-sm>details>ul>li{margin:.3rem 0}
+.mc-sm summary{display:flex;align-items:baseline;cursor:pointer;list-style:none}
+.mc-sm summary::-webkit-details-marker{display:none}
+.mc-sm summary::before{content:"▸";flex:0 0 1.05rem;color:var(--gray);text-align:center;transition:transform .15s}
+.mc-sm details[open]>summary::before{transform:rotate(90deg)}
+.mc-sm li>a,.mc-sm li>span{display:block;padding-left:1.05rem}
+.mc-sm a{color:var(--darkgray);background:none;font-weight:400;text-decoration:none;border-radius:4px}
+.mc-sm a:hover{color:var(--secondary)}
+.mc-sm span{color:var(--dark)}
+.mc-sm>details>ul>li>a,.mc-sm>details>ul>li>details>summary,.mc-sm>details>ul>li>details>summary>a{color:var(--dark);font-weight:600}
+.mc-sm a[aria-current]{color:var(--secondary);font-weight:600}
+.mc-sm a[aria-current="page"]{background:var(--highlight)}
+.mc-sm .mc-sm-title{margin-bottom:.35rem;color:var(--dark);font-family:var(--headerFont);font-size:1rem;font-weight:700}
+@media all and (max-width:800px){.left.sidebar:has(>.mc-sm){flex-wrap:wrap}.mc-sm{order:99;flex:1 0 100%;overflow:visible;margin-top:.6rem}}
+.popover .mc-sm{display:none}
+@media print{.mc-sm{display:none}}

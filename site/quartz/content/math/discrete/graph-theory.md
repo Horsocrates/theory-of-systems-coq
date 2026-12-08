@@ -4,7 +4,7 @@ description: "Дискретная математика › Теория гра�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/discrete/index|«Дискретная математика»]]: 4 подтемы. Текст собран из разделов главы 17.2 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -125,7 +125,7 @@ Elements; пересечений нет. Самоприменения нет: о
 
 [[math/db/src/stdlib/Graph.v.md|Graph.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

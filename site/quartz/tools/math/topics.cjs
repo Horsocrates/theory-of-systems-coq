@@ -695,10 +695,16 @@ function menuJson(M, opts, deep = new Map()) {
   const slugMap = loadSlugMap(opts.slugs);
   if (!slugMap) M.warnings.push(`таблица адресов прода не найдена (${opts.slugs}): русские адреса в меню — транслит без неё`);
   const prod = makeProdUrl(slugMap, unmapped);
-  const ruUrl = (rel, anchor) => prod(T.pageUrl(rel) + (anchor ? `#${anchor}` : ''));
+  // русский адрес — пара: на проде (транслит и slugs_en.tsv) и в копии DEV (адрес страницы Quartz, кириллица как есть);
+  // url_dev пишется, только когда отличается от url: им рисует дерево наш клиентский код в DEV (решение 31-А), тема его не читает
+  const ruUrl = (rel, anchor) => {
+    const dev = T.pageUrl(rel) + (anchor ? `#${anchor}` : '');
+    return { prod: prod(dev), dev };
+  };
   const enUrl = (rel, anchor) => `/en${T.pageUrl(rel)}${anchor ? `#${anchor}` : ''}`;
   const entry = (ru, en, url, url_en, items) => {
-    const e = { ru, en, url, url_en };
+    const e = { ru, en, url: url ? url.prod : null, url_en };
+    if (url && url.dev !== url.prod) e.url_dev = url.dev;
     if (items && items.length) e.items = items;
     return e;
   };
@@ -750,9 +756,9 @@ function menuJson(M, opts, deep = new Map()) {
     format: 'section-menu/1',
     section: 'math',
     source: 'site/math/taxonomy.yaml + content/math (tools/math/topics.cjs build)',
-    note: 'url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; items — вложенные пункты.',
+    note: 'url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.',
     title: { ru: 'Математика', en: 'Mathematics' },
-    url: ruUrl(hubRel),
+    url: ruUrl(hubRel).prod,
     url_en: enUrl(hubRel),
     groups,
   };

@@ -4,7 +4,7 @@ description: "Теория вычислений › Разрешимость и 
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/computation/index|«Теория вычислений»]]: 4 подтемы. Текст собран из разделов глав 15.4 и 20.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -344,7 +344,7 @@ P4 конечна: актуальны матрицы и их целые коор
 
 [[math/db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[math/db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[math/db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[math/db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[math/db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[math/db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[math/db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[math/db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]] · [[math/db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

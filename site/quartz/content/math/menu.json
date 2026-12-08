@@ -2,7 +2,7 @@
   "format": "section-menu/1",
   "section": "math",
   "source": "site/math/taxonomy.yaml + content/math (tools/math/topics.cjs build)",
-  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; items — вложенные пункты.",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
   "title": {
     "ru": "Математика",
     "en": "Mathematics"
@@ -434,60 +434,70 @@
       "en": "The volume “Mathematics”",
       "url": "/math#tom-matematika",
       "url_en": "/en/math#the-volume-mathematics",
+      "url_dev": "/math#том-математика",
       "items": [
         {
           "ru": "Методологическое введение",
           "en": "Methodological Introduction",
           "url": "/math/volume/00-methodological-introduction",
-          "url_en": "/en/math/volume/00-methodological-introduction"
+          "url_en": "/en/math/volume/00-methodological-introduction",
+          "url_dev": "/math/том-математика/00-методологическое-введение"
         },
         {
           "ru": "I. Перво-различие и законы логики",
           "en": "I. The First Distinction and the Laws of Logic",
           "url": "/math/volume/01-first-distinction-and-laws-of-logic",
           "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic",
+          "url_dev": "/math/том-математика/01-перво-различие-и-законы-логики",
           "items": [
             {
               "ru": "1. Первоначало: A = ∃",
               "en": "1. The First Principle: A = ∃",
               "url": "/math/volume/01-first-distinction-and-laws-of-logic/01-first-principle-a-equals-exists",
-              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/01-first-principle-a-equals-exists"
+              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/01-first-principle-a-equals-exists",
+              "url_dev": "/math/том-математика/01-перво-различие-и-законы-логики/01-первоначало-a-=-∃"
             },
             {
               "ru": "2. Акт различия: запись Distinction",
               "en": "2. The Act of Distinction: The Distinction Record",
               "url": "/math/volume/01-first-distinction-and-laws-of-logic/02-act-of-distinction-and-its-record",
-              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/02-act-of-distinction-and-its-record"
+              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/02-act-of-distinction-and-its-record",
+              "url_dev": "/math/том-математика/01-перво-различие-и-законы-логики/02-акт-различия-запись-distinction"
             },
             {
               "ru": "3. Вывод законов логики из Distinction",
               "en": "3. Deriving the Laws of Logic from Distinction",
               "url": "/math/volume/01-first-distinction-and-laws-of-logic/03-deriving-the-laws-of-logic-from-distinction",
-              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/03-deriving-the-laws-of-logic-from-distinction"
+              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/03-deriving-the-laws-of-logic-from-distinction",
+              "url_dev": "/math/том-математика/01-перво-различие-и-законы-логики/03-вывод-законов-логики-из-distinction"
             },
             {
               "ru": "4. E/R/R: онтология системы",
               "en": "4. E/R/R: The Ontology of a System",
               "url": "/math/volume/01-first-distinction-and-laws-of-logic/04-err-ontology-of-a-system",
-              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/04-err-ontology-of-a-system"
+              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/04-err-ontology-of-a-system",
+              "url_dev": "/math/том-математика/01-перво-различие-и-законы-логики/04-err-онтология-системы"
             },
             {
               "ru": "5. Со-определение A и ¬ A",
               "en": "5. The Co-Definition of A and ¬A",
               "url": "/math/volume/01-first-distinction-and-laws-of-logic/05-co-definition-of-a-and-not-a",
-              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/05-co-definition-of-a-and-not-a"
+              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/05-co-definition-of-a-and-not-a",
+              "url_dev": "/math/том-математика/01-перво-различие-и-законы-логики/05-со-определение-a-и-¬-a"
             },
             {
               "ru": "6. Аксиоматический минимум и механизм статуса",
               "en": "6. The Axiomatic Minimum and the Status Mechanism",
               "url": "/math/volume/01-first-distinction-and-laws-of-logic/06-axiomatic-minimum-and-status-mechanism",
-              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/06-axiomatic-minimum-and-status-mechanism"
+              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/06-axiomatic-minimum-and-status-mechanism",
+              "url_dev": "/math/том-математика/01-перво-различие-и-законы-логики/06-аксиоматический-минимум-и-механизм-статуса"
             },
             {
               "ru": "7. Онтологическое ядро",
               "en": "7. The Ontological Core",
               "url": "/math/volume/01-first-distinction-and-laws-of-logic/07-ontological-core-recurring-motifs",
-              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/07-ontological-core-recurring-motifs"
+              "url_en": "/en/math/volume/01-first-distinction-and-laws-of-logic/07-ontological-core-recurring-motifs",
+              "url_dev": "/math/том-математика/01-перво-различие-и-законы-логики/07-онтологическое-ядро-сквозные-мотивы"
             }
           ]
         },
@@ -496,36 +506,42 @@
           "en": "II. Natural Numbers",
           "url": "/math/volume/02-natural-numbers",
           "url_en": "/en/math/volume/02-natural-numbers",
+          "url_dev": "/math/том-математика/02-натуральные-числа",
           "items": [
             {
               "ru": "1. Первичность единицы",
               "en": "1. The Primacy of One",
               "url": "/math/volume/02-natural-numbers/01-primacy-of-one",
-              "url_en": "/en/math/volume/02-natural-numbers/01-primacy-of-one"
+              "url_en": "/en/math/volume/02-natural-numbers/01-primacy-of-one",
+              "url_dev": "/math/том-математика/02-натуральные-числа/01-первичность-единицы"
             },
             {
               "ru": "2. Счёт как длина списка различий",
               "en": "2. Counting as the Length of a List of Distinctions",
               "url": "/math/volume/02-natural-numbers/02-counting-as-length-of-a-list-of-distinctions",
-              "url_en": "/en/math/volume/02-natural-numbers/02-counting-as-length-of-a-list-of-distinctions"
+              "url_en": "/en/math/volume/02-natural-numbers/02-counting-as-length-of-a-list-of-distinctions",
+              "url_dev": "/math/том-математика/02-натуральные-числа/02-счёт-как-длина-списка-различий"
             },
             {
               "ru": "3. Иерархический путь: число как уровень",
               "en": "3. The Hierarchical Path: Number as Level",
               "url": "/math/volume/02-natural-numbers/03-hierarchical-path-number-as-level",
-              "url_en": "/en/math/volume/02-natural-numbers/03-hierarchical-path-number-as-level"
+              "url_en": "/en/math/volume/02-natural-numbers/03-hierarchical-path-number-as-level",
+              "url_dev": "/math/том-математика/02-натуральные-числа/03-иерархический-путь-число-как-уровень"
             },
             {
               "ru": "4. Бинарный путь: число как количество двоичного выбора",
               "en": "4. The Binary Path: Number as the Count of Binary Choices",
               "url": "/math/volume/02-natural-numbers/04-binary-path-number-as-count-of-binary-choices",
-              "url_en": "/en/math/volume/02-natural-numbers/04-binary-path-number-as-count-of-binary-choices"
+              "url_en": "/en/math/volume/02-natural-numbers/04-binary-path-number-as-count-of-binary-choices",
+              "url_dev": "/math/том-математика/02-натуральные-числа/04-бинарный-путь-число-как-количество-двоичного-выбора"
             },
             {
               "ru": "5. Структурный путь: число как позиция в системе",
               "en": "5. The Structural Path: Number as Position in a System",
               "url": "/math/volume/02-natural-numbers/05-structural-path-number-as-position-in-a-system",
-              "url_en": "/en/math/volume/02-natural-numbers/05-structural-path-number-as-position-in-a-system"
+              "url_en": "/en/math/volume/02-natural-numbers/05-structural-path-number-as-position-in-a-system",
+              "url_dev": "/math/том-математика/02-натуральные-числа/05-структурный-путь-число-как-позиция-в-системе"
             }
           ]
         },
@@ -534,30 +550,35 @@
           "en": "III. From Naturals to Rationals",
           "url": "/math/volume/03-from-naturals-to-rationals",
           "url_en": "/en/math/volume/03-from-naturals-to-rationals",
+          "url_dev": "/math/том-математика/03-от-натуральных-к-рациональным",
           "items": [
             {
               "ru": "1. Целые числа: координатная разметка",
               "en": "1. Integers: Coordinate Marking",
               "url": "/math/volume/03-from-naturals-to-rationals/01-integers-coordinate-marking",
-              "url_en": "/en/math/volume/03-from-naturals-to-rationals/01-integers-coordinate-marking"
+              "url_en": "/en/math/volume/03-from-naturals-to-rationals/01-integers-coordinate-marking",
+              "url_dev": "/math/том-математика/03-от-натуральных-к-рациональным/01-целые-числа-координатная-разметка"
             },
             {
               "ru": "2. Рациональные числа",
               "en": "2. Rational Numbers",
               "url": "/math/volume/03-from-naturals-to-rationals/02-rational-numbers",
-              "url_en": "/en/math/volume/03-from-naturals-to-rationals/02-rational-numbers"
+              "url_en": "/en/math/volume/03-from-naturals-to-rationals/02-rational-numbers",
+              "url_dev": "/math/том-математика/03-от-натуральных-к-рациональным/02-рациональные-числа"
             },
             {
               "ru": "3. Счётность рациональных чисел",
               "en": "3. The Countability of the Rational Numbers",
               "url": "/math/volume/03-from-naturals-to-rationals/03-countability-of-the-rationals",
-              "url_en": "/en/math/volume/03-from-naturals-to-rationals/03-countability-of-the-rationals"
+              "url_en": "/en/math/volume/03-from-naturals-to-rationals/03-countability-of-the-rationals",
+              "url_dev": "/math/том-математика/03-от-натуральных-к-рациональным/03-счётность-рациональных-чисел"
             },
             {
               "ru": "4. От позиции к процессу",
               "en": "4. From Position to Process",
               "url": "/math/volume/03-from-naturals-to-rationals/04-from-position-to-process",
-              "url_en": "/en/math/volume/03-from-naturals-to-rationals/04-from-position-to-process"
+              "url_en": "/en/math/volume/03-from-naturals-to-rationals/04-from-position-to-process",
+              "url_dev": "/math/том-математика/03-от-натуральных-к-рациональным/04-от-позиции-к-процессу"
             }
           ]
         },
@@ -566,42 +587,49 @@
           "en": "IV. Process Real Numbers",
           "url": "/math/volume/04-process-real-numbers",
           "url_en": "/en/math/volume/04-process-real-numbers",
+          "url_dev": "/math/том-математика/04-процессные-действительные-числа",
           "items": [
             {
               "ru": "1. P4: бесконечность как процесс",
               "en": "1. P4: Infinity as Process",
               "url": "/math/volume/04-process-real-numbers/01-p4-infinity-as-process",
-              "url_en": "/en/math/volume/04-process-real-numbers/01-p4-infinity-as-process"
+              "url_en": "/en/math/volume/04-process-real-numbers/01-p4-infinity-as-process",
+              "url_dev": "/math/том-математика/04-процессные-действительные-числа/01-p4-бесконечность-как-процесс"
             },
             {
               "ru": "2. RealProcess как тип",
               "en": "2. RealProcess as a Type",
               "url": "/math/volume/04-process-real-numbers/02-realprocess-as-a-type",
-              "url_en": "/en/math/volume/04-process-real-numbers/02-realprocess-as-a-type"
+              "url_en": "/en/math/volume/04-process-real-numbers/02-realprocess-as-a-type",
+              "url_dev": "/math/том-математика/04-процессные-действительные-числа/02-realprocess-как-тип"
             },
             {
               "ru": "3. Точка как класс эквивалентности процессов",
               "en": "3. The Point as an Equivalence Class of Processes",
               "url": "/math/volume/04-process-real-numbers/03-point-as-equivalence-class-of-processes",
-              "url_en": "/en/math/volume/04-process-real-numbers/03-point-as-equivalence-class-of-processes"
+              "url_en": "/en/math/volume/04-process-real-numbers/03-point-as-equivalence-class-of-processes",
+              "url_dev": "/math/том-математика/04-процессные-действительные-числа/03-точка-как-класс-эквивалентности-процессов"
             },
             {
               "ru": "4. Несчётность процессов",
               "en": "4. The Uncountability of Processes",
               "url": "/math/volume/04-process-real-numbers/04-uncountability-of-processes",
-              "url_en": "/en/math/volume/04-process-real-numbers/04-uncountability-of-processes"
+              "url_en": "/en/math/volume/04-process-real-numbers/04-uncountability-of-processes",
+              "url_dev": "/math/том-математика/04-процессные-действительные-числа/04-несчётность-процессов"
             },
             {
               "ru": "5. Процессный континуум",
               "en": "5. The Process Continuum",
               "url": "/math/volume/04-process-real-numbers/05-process-continuum",
-              "url_en": "/en/math/volume/04-process-real-numbers/05-process-continuum"
+              "url_en": "/en/math/volume/04-process-real-numbers/05-process-continuum",
+              "url_dev": "/math/том-математика/04-процессные-действительные-числа/05-процессный-континуум"
             },
             {
               "ru": "6. P4 как фильтр",
               "en": "6. P4 as a Filter",
               "url": "/math/volume/04-process-real-numbers/06-p4-as-a-filter",
-              "url_en": "/en/math/volume/04-process-real-numbers/06-p4-as-a-filter"
+              "url_en": "/en/math/volume/04-process-real-numbers/06-p4-as-a-filter",
+              "url_dev": "/math/том-математика/04-процессные-действительные-числа/06-p4-как-фильтр"
             }
           ]
         },
@@ -610,48 +638,56 @@
           "en": "V. Topology and Analysis of Processes",
           "url": "/math/volume/05-topology-and-analysis-of-processes",
           "url_en": "/en/math/volume/05-topology-and-analysis-of-processes",
+          "url_dev": "/math/том-математика/05-топология-и-анализ-процессов",
           "items": [
             {
               "ru": "1. Метрика на процессах",
               "en": "1. Metric on Processes",
               "url": "/math/volume/05-topology-and-analysis-of-processes/01-metric-on-processes",
-              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/01-metric-on-processes"
+              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/01-metric-on-processes",
+              "url_dev": "/math/том-математика/05-топология-и-анализ-процессов/01-метрика-на-процессах"
             },
             {
               "ru": "2. Топология и компактность",
               "en": "2. Topology and Compactness",
               "url": "/math/volume/05-topology-and-analysis-of-processes/02-topology-and-compactness",
-              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/02-topology-and-compactness"
+              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/02-topology-and-compactness",
+              "url_dev": "/math/том-математика/05-топология-и-анализ-процессов/02-топология-и-компактность"
             },
             {
               "ru": "3. Непрерывность",
               "en": "3. Continuity",
               "url": "/math/volume/05-topology-and-analysis-of-processes/03-continuity",
-              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/03-continuity"
+              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/03-continuity",
+              "url_dev": "/math/том-математика/05-топология-и-анализ-процессов/03-непрерывность"
             },
             {
               "ru": "4. Производная",
               "en": "4. The Derivative",
               "url": "/math/volume/05-topology-and-analysis-of-processes/04-derivative",
-              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/04-derivative"
+              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/04-derivative",
+              "url_dev": "/math/том-математика/05-топология-и-анализ-процессов/04-производная"
             },
             {
               "ru": "5. Интеграл",
               "en": "5. The Integral",
               "url": "/math/volume/05-topology-and-analysis-of-processes/05-integral",
-              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/05-integral"
+              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/05-integral",
+              "url_dev": "/math/том-математика/05-топология-и-анализ-процессов/05-интеграл"
             },
             {
               "ru": "6. Основная теорема анализа",
               "en": "6. The Fundamental Theorem of Calculus",
               "url": "/math/volume/05-topology-and-analysis-of-processes/06-fundamental-theorem-of-calculus",
-              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/06-fundamental-theorem-of-calculus"
+              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/06-fundamental-theorem-of-calculus",
+              "url_dev": "/math/том-математика/05-топология-и-анализ-процессов/06-основная-теорема-анализа"
             },
             {
               "ru": "7. Теорема Фубини на процессах",
               "en": "7. Fubini’s Theorem on Processes",
               "url": "/math/volume/05-topology-and-analysis-of-processes/07-fubini-theorem-on-processes",
-              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/07-fubini-theorem-on-processes"
+              "url_en": "/en/math/volume/05-topology-and-analysis-of-processes/07-fubini-theorem-on-processes",
+              "url_dev": "/math/том-математика/05-топология-и-анализ-процессов/07-теорема-фубини-на-процессах"
             }
           ]
         },
@@ -660,42 +696,49 @@
           "en": "VI. Measure and Integration",
           "url": "/math/volume/06-measure-and-integration",
           "url_en": "/en/math/volume/06-measure-and-integration",
+          "url_dev": "/math/том-математика/06-меры-и-интегрирование",
           "items": [
             {
               "ru": "1. Мера как процесс приписывания",
               "en": "1. Measure as a Process of Assignment",
               "url": "/math/volume/06-measure-and-integration/01-measure-as-a-process-of-assignment",
-              "url_en": "/en/math/volume/06-measure-and-integration/01-measure-as-a-process-of-assignment"
+              "url_en": "/en/math/volume/06-measure-and-integration/01-measure-as-a-process-of-assignment",
+              "url_dev": "/math/том-математика/06-меры-и-интегрирование/01-мера-как-процесс-приписывания"
             },
             {
               "ru": "2. Мера Лебега на процессном континууме",
               "en": "2. Lebesgue Measure on the Process Continuum",
               "url": "/math/volume/06-measure-and-integration/02-lebesgue-measure-on-the-process-continuum",
-              "url_en": "/en/math/volume/06-measure-and-integration/02-lebesgue-measure-on-the-process-continuum"
+              "url_en": "/en/math/volume/06-measure-and-integration/02-lebesgue-measure-on-the-process-continuum",
+              "url_dev": "/math/том-математика/06-меры-и-интегрирование/02-мера-лебега-на-процессном-континууме"
             },
             {
               "ru": "3. Измеримые функции и интеграл Лебега",
               "en": "3. Measurable Functions and the Lebesgue Integral",
               "url": "/math/volume/06-measure-and-integration/03-measurable-functions-and-the-lebesgue-integral",
-              "url_en": "/en/math/volume/06-measure-and-integration/03-measurable-functions-and-the-lebesgue-integral"
+              "url_en": "/en/math/volume/06-measure-and-integration/03-measurable-functions-and-the-lebesgue-integral",
+              "url_dev": "/math/том-математика/06-меры-и-интегрирование/03-измеримые-функции-и-интеграл-лебега"
             },
             {
               "ru": "4. Теоремы сходимости: монотонная и мажорированная",
               "en": "4. Convergence Theorems: Monotone and Dominated",
               "url": "/math/volume/06-measure-and-integration/04-convergence-theorems-monotone-and-dominated",
-              "url_en": "/en/math/volume/06-measure-and-integration/04-convergence-theorems-monotone-and-dominated"
+              "url_en": "/en/math/volume/06-measure-and-integration/04-convergence-theorems-monotone-and-dominated",
+              "url_dev": "/math/том-математика/06-меры-и-интегрирование/04-теоремы-сходимости-монотонная-и-мажорированная"
             },
             {
               "ru": "5. L¹ и L²: пространства как процессы, полнота как конструируемость",
               "en": "5. L¹ and L²: Spaces as Processes, Completeness as Constructibility",
               "url": "/math/volume/06-measure-and-integration/05-l1-and-l2-spaces-as-processes-completeness-as-constructibility",
-              "url_en": "/en/math/volume/06-measure-and-integration/05-l1-and-l2-spaces-as-processes-completeness-as-constructibility"
+              "url_en": "/en/math/volume/06-measure-and-integration/05-l1-and-l2-spaces-as-processes-completeness-as-constructibility",
+              "url_dev": "/math/том-математика/06-меры-и-интегрирование/05-l^1-и-l^2-пространства-как-процессы,-полнота-как-конструируемость"
             },
             {
               "ru": "6. Операторы на L²: самосопряжённость, спектр и мост в квантовую динамику",
               "en": "6. Operators on L²: Self-Adjointness, Spectrum, and the Bridge to Quantum Dynamics",
               "url": "/math/volume/06-measure-and-integration/06-operators-on-l2-self-adjointness-spectrum-and-bridge-to-quantum-dynamics",
-              "url_en": "/en/math/volume/06-measure-and-integration/06-operators-on-l2-self-adjointness-spectrum-and-bridge-to-quantum-dynamics"
+              "url_en": "/en/math/volume/06-measure-and-integration/06-operators-on-l2-self-adjointness-spectrum-and-bridge-to-quantum-dynamics",
+              "url_dev": "/math/том-математика/06-меры-и-интегрирование/06-операторы-на-l^2-самосопряжённость,-спектр-и-мост-в-квантовую-динамику"
             }
           ]
         },
@@ -704,36 +747,42 @@
           "en": "VII. Harmonic Analysis",
           "url": "/math/volume/07-harmonic-analysis",
           "url_en": "/en/math/volume/07-harmonic-analysis",
+          "url_dev": "/math/том-математика/07-гармонический-анализ",
           "items": [
             {
               "ru": "1. Ортонормированные системы и коэффициенты Фурье",
               "en": "1. Orthonormal Systems and Fourier Coefficients",
               "url": "/math/volume/07-harmonic-analysis/01-orthonormal-systems-and-fourier-coefficients",
-              "url_en": "/en/math/volume/07-harmonic-analysis/01-orthonormal-systems-and-fourier-coefficients"
+              "url_en": "/en/math/volume/07-harmonic-analysis/01-orthonormal-systems-and-fourier-coefficients",
+              "url_dev": "/math/том-математика/07-гармонический-анализ/01-ортонормированные-системы-и-коэффициенты-фурье"
             },
             {
               "ru": "2. Уолш–Адамар: преобразование без трансцендентностей",
               "en": "2. Walsh–Hadamard: A Transform without Transcendentals",
               "url": "/math/volume/07-harmonic-analysis/02-walsh-hadamard-transform-without-transcendentals",
-              "url_en": "/en/math/volume/07-harmonic-analysis/02-walsh-hadamard-transform-without-transcendentals"
+              "url_en": "/en/math/volume/07-harmonic-analysis/02-walsh-hadamard-transform-without-transcendentals",
+              "url_dev": "/math/том-математика/07-гармонический-анализ/02-уолш–адамар-преобразование-без-трансцендентностей"
             },
             {
               "ru": "3. Тригонометрия и комплексный DFT: где граница",
               "en": "3. Trigonometry and the Complex DFT: Where the Boundary Lies",
               "url": "/math/volume/07-harmonic-analysis/03-trigonometry-and-complex-dft-where-the-boundary-lies",
-              "url_en": "/en/math/volume/07-harmonic-analysis/03-trigonometry-and-complex-dft-where-the-boundary-lies"
+              "url_en": "/en/math/volume/07-harmonic-analysis/03-trigonometry-and-complex-dft-where-the-boundary-lies",
+              "url_dev": "/math/том-математика/07-гармонический-анализ/03-тригонометрия-и-комплексный-dft-где-граница"
             },
             {
               "ru": "4. Сходимость рядов Фурье в L²",
               "en": "4. Convergence of Fourier Series in L²",
               "url": "/math/volume/07-harmonic-analysis/04-convergence-of-fourier-series-in-l2",
-              "url_en": "/en/math/volume/07-harmonic-analysis/04-convergence-of-fourier-series-in-l2"
+              "url_en": "/en/math/volume/07-harmonic-analysis/04-convergence-of-fourier-series-in-l2",
+              "url_dev": "/math/том-математика/07-гармонический-анализ/04-сходимость-рядов-фурье-в-l2"
             },
             {
               "ru": "5. Сжатие, быстрое преобразование, свёртка",
               "en": "5. Compression, Fast Transform, Convolution",
               "url": "/math/volume/07-harmonic-analysis/05-compression-fast-transform-convolution",
-              "url_en": "/en/math/volume/07-harmonic-analysis/05-compression-fast-transform-convolution"
+              "url_en": "/en/math/volume/07-harmonic-analysis/05-compression-fast-transform-convolution",
+              "url_dev": "/math/том-математика/07-гармонический-анализ/05-сжатие,-быстрое-преобразование,-свёртка"
             }
           ]
         },
@@ -742,36 +791,42 @@
           "en": "VIII. Ordinary Differential Equations",
           "url": "/math/volume/08-ordinary-differential-equations",
           "url_en": "/en/math/volume/08-ordinary-differential-equations",
+          "url_dev": "/math/том-математика/08-обыкновенные-дифференциальные-уравнения",
           "items": [
             {
               "ru": "1. Задача Коши и решение как процесс",
               "en": "1. The Cauchy Problem and the Solution as a Process",
               "url": "/math/volume/08-ordinary-differential-equations/01-cauchy-problem-and-solution-as-process",
-              "url_en": "/en/math/volume/08-ordinary-differential-equations/01-cauchy-problem-and-solution-as-process"
+              "url_en": "/en/math/volume/08-ordinary-differential-equations/01-cauchy-problem-and-solution-as-process",
+              "url_dev": "/math/том-математика/08-обыкновенные-дифференциальные-уравнения/01-задача-коши-и-решение-как-процесс"
             },
             {
               "ru": "2. Метод Эйлера: решение на сетке",
               "en": "2. Euler’s Method: The Solution on a Grid",
               "url": "/math/volume/08-ordinary-differential-equations/02-euler-method-solution-on-a-grid",
-              "url_en": "/en/math/volume/08-ordinary-differential-equations/02-euler-method-solution-on-a-grid"
+              "url_en": "/en/math/volume/08-ordinary-differential-equations/02-euler-method-solution-on-a-grid",
+              "url_dev": "/math/том-математика/08-обыкновенные-дифференциальные-уравнения/02-метод-эйлера-решение-на-сетке"
             },
             {
               "ru": "3. Пикар–Линделёф: оператор-сжатие на пространстве функций",
               "en": "3. Picard–Lindelöf: A Contraction Operator on a Function Space",
               "url": "/math/volume/08-ordinary-differential-equations/03-picard-lindelof-contraction-on-function-space",
-              "url_en": "/en/math/volume/08-ordinary-differential-equations/03-picard-lindelof-contraction-on-function-space"
+              "url_en": "/en/math/volume/08-ordinary-differential-equations/03-picard-lindelof-contraction-on-function-space",
+              "url_dev": "/math/том-математика/08-обыкновенные-дифференциальные-уравнения/03-пикар–линделёф-оператор-сжатие-на-пространстве-функций"
             },
             {
               "ru": "4. Устойчивость, единственность, неравенство Гронуолла",
               "en": "4. Stability, Uniqueness, Grönwall’s Inequality",
               "url": "/math/volume/08-ordinary-differential-equations/04-stability-uniqueness-gronwall-inequality",
-              "url_en": "/en/math/volume/08-ordinary-differential-equations/04-stability-uniqueness-gronwall-inequality"
+              "url_en": "/en/math/volume/08-ordinary-differential-equations/04-stability-uniqueness-gronwall-inequality",
+              "url_dev": "/math/том-математика/08-обыкновенные-дифференциальные-уравнения/04-устойчивость,-единственность,-неравенство-гронуолла"
             },
             {
               "ru": "5. Экспонента, линейные уравнения, применения",
               "en": "5. The Exponential, Linear Equations, Applications",
               "url": "/math/volume/08-ordinary-differential-equations/05-exponential-linear-equations-applications",
-              "url_en": "/en/math/volume/08-ordinary-differential-equations/05-exponential-linear-equations-applications"
+              "url_en": "/en/math/volume/08-ordinary-differential-equations/05-exponential-linear-equations-applications",
+              "url_dev": "/math/том-математика/08-обыкновенные-дифференциальные-уравнения/05-экспонента,-линейные-уравнения,-применения"
             }
           ]
         },
@@ -780,36 +835,42 @@
           "en": "IX. Partial Differential Equations",
           "url": "/math/volume/09-partial-differential-equations",
           "url_en": "/en/math/volume/09-partial-differential-equations",
+          "url_dev": "/math/том-математика/09-уравнения-в-частных-производных",
           "items": [
             {
               "ru": "1. Решение как процесс на пространственно-временной сетке",
               "en": "1. The Solution as a Process on a Space-Time Grid",
               "url": "/math/volume/09-partial-differential-equations/01-solution-as-process-on-a-space-time-grid",
-              "url_en": "/en/math/volume/09-partial-differential-equations/01-solution-as-process-on-a-space-time-grid"
+              "url_en": "/en/math/volume/09-partial-differential-equations/01-solution-as-process-on-a-space-time-grid",
+              "url_dev": "/math/том-математика/09-уравнения-в-частных-производных/01-решение-как-процесс-на-пространственно-временной-сетке"
             },
             {
               "ru": "2. Уравнение теплопроводности: диффузия как сглаживание",
               "en": "2. The Heat Equation: Diffusion as Smoothing",
               "url": "/math/volume/09-partial-differential-equations/02-heat-equation-diffusion-as-smoothing",
-              "url_en": "/en/math/volume/09-partial-differential-equations/02-heat-equation-diffusion-as-smoothing"
+              "url_en": "/en/math/volume/09-partial-differential-equations/02-heat-equation-diffusion-as-smoothing",
+              "url_dev": "/math/том-математика/09-уравнения-в-частных-производных/02-уравнение-теплопроводности-диффузия-как-сглаживание"
             },
             {
               "ru": "3. Волновое уравнение: распространение",
               "en": "3. The Wave Equation: Propagation",
               "url": "/math/volume/09-partial-differential-equations/03-wave-equation-propagation",
-              "url_en": "/en/math/volume/09-partial-differential-equations/03-wave-equation-propagation"
+              "url_en": "/en/math/volume/09-partial-differential-equations/03-wave-equation-propagation",
+              "url_dev": "/math/том-математика/09-уравнения-в-частных-производных/03-волновое-уравнение-распространение"
             },
             {
               "ru": "4. Перенос и нелинейность",
               "en": "4. Transport and Nonlinearity",
               "url": "/math/volume/09-partial-differential-equations/04-transport-and-nonlinearity",
-              "url_en": "/en/math/volume/09-partial-differential-equations/04-transport-and-nonlinearity"
+              "url_en": "/en/math/volume/09-partial-differential-equations/04-transport-and-nonlinearity",
+              "url_dev": "/math/том-математика/09-уравнения-в-частных-производных/04-перенос-и-нелинейность"
             },
             {
               "ru": "5. Навье–Стокс и синтез",
               "en": "5. Navier–Stokes and Synthesis",
               "url": "/math/volume/09-partial-differential-equations/05-navier-stokes-and-synthesis",
-              "url_en": "/en/math/volume/09-partial-differential-equations/05-navier-stokes-and-synthesis"
+              "url_en": "/en/math/volume/09-partial-differential-equations/05-navier-stokes-and-synthesis",
+              "url_dev": "/math/том-математика/09-уравнения-в-частных-производных/05-навье–стокс-и-синтез"
             }
           ]
         },
@@ -818,42 +879,49 @@
           "en": "X. Set Theory without the Axiom of Choice",
           "url": "/math/volume/10-set-theory-without-the-axiom-of-choice",
           "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice",
+          "url_dev": "/math/том-математика/10-теория-множеств-без-аксиомы-выбора",
           "items": [
             {
               "ru": "1. Множество как Система, а не объект",
               "en": "1. Set as a System, Not an Object",
               "url": "/math/volume/10-set-theory-without-the-axiom-of-choice/01-set-as-a-system-not-an-object",
-              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/01-set-as-a-system-not-an-object"
+              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/01-set-as-a-system-not-an-object",
+              "url_dev": "/math/том-математика/10-теория-множеств-без-аксиомы-выбора/01-множество-как-система,-а-не-объект"
             },
             {
               "ru": "2. Счётность конструктивна; несчётность — правило о процессах",
               "en": "2. Countability Is Constructive; Uncountability Is a Rule about Processes",
               "url": "/math/volume/10-set-theory-without-the-axiom-of-choice/02-countability-is-constructive-uncountability-is-a-rule-about-processes",
-              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/02-countability-is-constructive-uncountability-is-a-rule-about-processes"
+              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/02-countability-is-constructive-uncountability-is-a-rule-about-processes",
+              "url_dev": "/math/том-математика/10-теория-множеств-без-аксиомы-выбора/02-счётность-конструктивна;-несчётность-—-правило-о-процессах"
             },
             {
               "ru": "3. Сравнение мощностей без выбора: Шрёдер–Бернштейн и теорема Кантора",
               "en": "3. Comparing Cardinalities without Choice: Schröder–Bernstein and Cantor’s Theorem",
               "url": "/math/volume/10-set-theory-without-the-axiom-of-choice/03-comparing-cardinalities-without-choice-schroeder-bernstein-and-cantor",
-              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/03-comparing-cardinalities-without-choice-schroeder-bernstein-and-cantor"
+              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/03-comparing-cardinalities-without-choice-schroeder-bernstein-and-cantor",
+              "url_dev": "/math/том-математика/10-теория-множеств-без-аксиомы-выбора/03-сравнение-мощностей-без-выбора-шрёдер–бернштейн-и-теорема-кантора"
             },
             {
               "ru": "4. Аксиома выбора: запрет и переинтерпретация",
               "en": "4. The Axiom of Choice: Exclusion and Reinterpretation",
               "url": "/math/volume/10-set-theory-without-the-axiom-of-choice/04-axiom-of-choice-prohibition-and-reinterpretation",
-              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/04-axiom-of-choice-prohibition-and-reinterpretation"
+              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/04-axiom-of-choice-prohibition-and-reinterpretation",
+              "url_dev": "/math/том-математика/10-теория-множеств-без-аксиомы-выбора/04-аксиома-выбора-запрет-и-переинтерпретация"
             },
             {
               "ru": "5. Ординалы как процессы; башня сильных аксиом (ATR₀, Π¹₁) и её снятие",
               "en": "5. Ordinals as Processes; the Tower of Strong Axioms (ATR₀, Π¹₁) and Its Removal",
               "url": "/math/volume/10-set-theory-without-the-axiom-of-choice/05-ordinals-as-processes-the-tower-of-strong-axioms-and-its-removal",
-              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/05-ordinals-as-processes-the-tower-of-strong-axioms-and-its-removal"
+              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/05-ordinals-as-processes-the-tower-of-strong-axioms-and-its-removal",
+              "url_dev": "/math/том-математика/10-теория-множеств-без-аксиомы-выбора/05-ординалы-как-процессы;-башня-сильных-аксиом-(atr_0,-^1_1)-и-её-снятие"
             },
             {
               "ru": "6. Синтез Части X: что доказуемо без выбора, и карта границ",
               "en": "6. Synthesis of Part X: What Is Provable without Choice, and the Map of Boundaries",
               "url": "/math/volume/10-set-theory-without-the-axiom-of-choice/06-synthesis-what-is-provable-without-choice-and-map-of-boundaries",
-              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/06-synthesis-what-is-provable-without-choice-and-map-of-boundaries"
+              "url_en": "/en/math/volume/10-set-theory-without-the-axiom-of-choice/06-synthesis-what-is-provable-without-choice-and-map-of-boundaries",
+              "url_dev": "/math/том-математика/10-теория-множеств-без-аксиомы-выбора/06-синтез-части-x-что-доказуемо-без-выбора,-и-карта-границ"
             }
           ]
         },
@@ -862,42 +930,49 @@
           "en": "XI. Algebra, Fields, Galois",
           "url": "/math/volume/11-algebra-fields-galois",
           "url_en": "/en/math/volume/11-algebra-fields-galois",
+          "url_dev": "/math/том-математика/11-алгебра,-поля,-галуа",
           "items": [
             {
               "ru": "1. Поле как роль-расширение; степень как ярус",
               "en": "1. Field as Role-Extension; Degree as Tier",
               "url": "/math/volume/11-algebra-fields-galois/01-field-as-role-extension-degree-as-tier",
-              "url_en": "/en/math/volume/11-algebra-fields-galois/01-field-as-role-extension-degree-as-tier"
+              "url_en": "/en/math/volume/11-algebra-fields-galois/01-field-as-role-extension-degree-as-tier",
+              "url_dev": "/math/том-математика/11-алгебра,-поля,-галуа/01-поле-как-роль-расширение;-степень-как-ярус"
             },
             {
               "ru": "2. Алгебраическое число как роль-предел; минимальный многочлен",
               "en": "2. Algebraic Number as Role-Limit; Minimal Polynomial",
               "url": "/math/volume/11-algebra-fields-galois/02-algebraic-number-as-role-limit-minimal-polynomial",
-              "url_en": "/en/math/volume/11-algebra-fields-galois/02-algebraic-number-as-role-limit-minimal-polynomial"
+              "url_en": "/en/math/volume/11-algebra-fields-galois/02-algebraic-number-as-role-limit-minimal-polynomial",
+              "url_dev": "/math/том-математика/11-алгебра,-поля,-галуа/02-алгебраическое-число-как-роль-предел;-минимальный-многочлен"
             },
             {
               "ru": "3. Конструктивность как достижимость степенью 2; греческие невозможности",
               "en": "3. Constructibility as Reachability by Degree 2; Greek Impossibilities",
               "url": "/math/volume/11-algebra-fields-galois/03-constructibility-as-reachability-by-degree-2-greek-impossibilities",
-              "url_en": "/en/math/volume/11-algebra-fields-galois/03-constructibility-as-reachability-by-degree-2-greek-impossibilities"
+              "url_en": "/en/math/volume/11-algebra-fields-galois/03-constructibility-as-reachability-by-degree-2-greek-impossibilities",
+              "url_dev": "/math/том-математика/11-алгебра,-поля,-галуа/03-конструктивность-как-достижимость-степенью-2;-греческие-невозможности"
             },
             {
               "ru": "4. Группы симметрии над Q; норменные формы; конечные поля",
               "en": "4. Symmetry Groups over Q; Norm Forms; Finite Fields",
               "url": "/math/volume/11-algebra-fields-galois/04-symmetry-groups-over-q-norm-forms-finite-fields",
-              "url_en": "/en/math/volume/11-algebra-fields-galois/04-symmetry-groups-over-q-norm-forms-finite-fields"
+              "url_en": "/en/math/volume/11-algebra-fields-galois/04-symmetry-groups-over-q-norm-forms-finite-fields",
+              "url_dev": "/math/том-математика/11-алгебра,-поля,-галуа/04-группы-симметрии-над-q;-норменные-формы;-конечные-поля"
             },
             {
               "ru": "5. Группа Галуа: конкретное соответствие и неразрешимость квинтики",
               "en": "5. Galois Group: Concrete Correspondence and Unsolvability of the Quintic",
               "url": "/math/volume/11-algebra-fields-galois/05-galois-group-concrete-correspondence-and-unsolvability-of-the-quintic",
-              "url_en": "/en/math/volume/11-algebra-fields-galois/05-galois-group-concrete-correspondence-and-unsolvability-of-the-quintic"
+              "url_en": "/en/math/volume/11-algebra-fields-galois/05-galois-group-concrete-correspondence-and-unsolvability-of-the-quintic",
+              "url_dev": "/math/том-математика/11-алгебра,-поля,-галуа/05-группа-галуа-конкретное-соответствие-и-неразрешимость-квинтики"
             },
             {
               "ru": "6. Синтез и карта границ",
               "en": "6. Synthesis and the Map of Boundaries",
               "url": "/math/volume/11-algebra-fields-galois/06-synthesis-and-map-of-boundaries",
-              "url_en": "/en/math/volume/11-algebra-fields-galois/06-synthesis-and-map-of-boundaries"
+              "url_en": "/en/math/volume/11-algebra-fields-galois/06-synthesis-and-map-of-boundaries",
+              "url_dev": "/math/том-математика/11-алгебра,-поля,-галуа/06-синтез-и-карта-границ"
             }
           ]
         },
@@ -906,42 +981,49 @@
           "en": "XII. Geometry, Manifolds, Lie Groups",
           "url": "/math/volume/12-geometry-manifolds-lie-groups",
           "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups",
+          "url_dev": "/math/том-математика/12-геометрия,-многообразия,-группы-ли",
           "items": [
             {
               "ru": "1. Геометрия как рациональная и решёточная структура",
               "en": "1. Geometry as a Rational and Lattice Structure",
               "url": "/math/volume/12-geometry-manifolds-lie-groups/01-geometry-as-rational-and-lattice-structure",
-              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/01-geometry-as-rational-and-lattice-structure"
+              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/01-geometry-as-rational-and-lattice-structure",
+              "url_dev": "/math/том-математика/12-геометрия,-многообразия,-группы-ли/01-геометрия-как-рациональная-и-решёточная-структура"
             },
             {
               "ru": "2. Кривизна как угловой дефект; многообразие как процесс",
               "en": "2. Curvature as Angular Defect; Manifold as Process",
               "url": "/math/volume/12-geometry-manifolds-lie-groups/02-curvature-as-angular-defect-manifold-as-process",
-              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/02-curvature-as-angular-defect-manifold-as-process"
+              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/02-curvature-as-angular-defect-manifold-as-process",
+              "url_dev": "/math/том-математика/12-геометрия,-многообразия,-группы-ли/02-кривизна-как-угловой-дефект;-многообразие-как-процесс"
             },
             {
               "ru": "3. Группы вращений над Q: SO(2), кватернионы, SU(2)",
               "en": "3. Rotation Groups over Q: SO(2), Quaternions, SU(2)",
               "url": "/math/volume/12-geometry-manifolds-lie-groups/03-rotation-groups-over-q-so2-quaternions-su2",
-              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/03-rotation-groups-over-q-so2-quaternions-su2"
+              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/03-rotation-groups-over-q-so2-quaternions-su2",
+              "url_dev": "/math/том-математика/12-геометрия,-многообразия,-группы-ли/03-группы-вращений-над-q-so(2),-кватернионы,-su(2)"
             },
             {
               "ru": "4. Алгебра Ли и инфинитезимальная структура",
               "en": "4. The Lie Algebra and Infinitesimal Structure",
               "url": "/math/volume/12-geometry-manifolds-lie-groups/04-lie-algebra-and-infinitesimal-structure",
-              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/04-lie-algebra-and-infinitesimal-structure"
+              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/04-lie-algebra-and-infinitesimal-structure",
+              "url_dev": "/math/том-математика/12-геометрия,-многообразия,-группы-ли/04-алгебра-ли-и-инфинитезимальная-структура"
             },
             {
               "ru": "5. Геодезические и гравитация дискретно",
               "en": "5. Geodesics and Gravity, Discretely",
               "url": "/math/volume/12-geometry-manifolds-lie-groups/05-geodesics-and-gravity-discretely",
-              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/05-geodesics-and-gravity-discretely"
+              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/05-geodesics-and-gravity-discretely",
+              "url_dev": "/math/том-математика/12-геометрия,-многообразия,-группы-ли/05-геодезические-и-гравитация-дискретно"
             },
             {
               "ru": "6. Синтез и карта границ",
               "en": "6. Synthesis and the Map of Boundaries",
               "url": "/math/volume/12-geometry-manifolds-lie-groups/06-synthesis-and-map-of-boundaries",
-              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/06-synthesis-and-map-of-boundaries"
+              "url_en": "/en/math/volume/12-geometry-manifolds-lie-groups/06-synthesis-and-map-of-boundaries",
+              "url_dev": "/math/том-математика/12-геометрия,-многообразия,-группы-ли/06-синтез-и-карта-границ"
             }
           ]
         },
@@ -950,48 +1032,56 @@
           "en": "XIII. The Zeta Function and Number Theory",
           "url": "/math/volume/13-zeta-function-and-number-theory",
           "url_en": "/en/math/volume/13-zeta-function-and-number-theory",
+          "url_dev": "/math/том-математика/13-дзета-функция-и-теория-чисел",
           "items": [
             {
               "ru": "1. Простые числа в операциональной онтологии",
               "en": "1. Prime Numbers in the Operational Ontology",
               "url": "/math/volume/13-zeta-function-and-number-theory/01-primes-in-operational-ontology",
-              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/01-primes-in-operational-ontology"
+              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/01-primes-in-operational-ontology",
+              "url_dev": "/math/том-математика/13-дзета-функция-и-теория-чисел/01-простые-числа-в-операциональной-онтологии"
             },
             {
               "ru": "2. Дзета-функция как процесс",
               "en": "2. The Zeta Function as a Process",
               "url": "/math/volume/13-zeta-function-and-number-theory/02-zeta-function-as-process",
-              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/02-zeta-function-as-process"
+              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/02-zeta-function-as-process",
+              "url_dev": "/math/том-математика/13-дзета-функция-и-теория-чисел/02-дзета-функция-как-процесс"
             },
             {
               "ru": "3. Произведение Эйлера и связь с простыми",
               "en": "3. The Euler Product and the Link to the Primes",
               "url": "/math/volume/13-zeta-function-and-number-theory/03-euler-product-and-the-link-to-primes",
-              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/03-euler-product-and-the-link-to-primes"
+              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/03-euler-product-and-the-link-to-primes",
+              "url_dev": "/math/том-математика/13-дзета-функция-и-теория-чисел/03-произведение-эйлера-и-связь-с-простыми"
             },
             {
               "ru": "4. Функциональное уравнение",
               "en": "4. The Functional Equation",
               "url": "/math/volume/13-zeta-function-and-number-theory/04-functional-equation",
-              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/04-functional-equation"
+              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/04-functional-equation",
+              "url_dev": "/math/том-математика/13-дзета-функция-и-теория-чисел/04-функциональное-уравнение"
             },
             {
               "ru": "5. Нули дзеты и свободная от нулей зона",
               "en": "5. The Zeros of Zeta and the Zero-Free Region",
               "url": "/math/volume/13-zeta-function-and-number-theory/05-zeta-zeros-and-the-zero-free-region",
-              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/05-zeta-zeros-and-the-zero-free-region"
+              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/05-zeta-zeros-and-the-zero-free-region",
+              "url_dev": "/math/том-математика/13-дзета-функция-и-теория-чисел/05-нули-дзеты-и-свободная-от-нулей-зона"
             },
             {
               "ru": "6. Явная формула фон Мангольдта",
               "en": "6. Von Mangoldt’s Explicit Formula",
               "url": "/math/volume/13-zeta-function-and-number-theory/06-von-mangoldt-explicit-formula",
-              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/06-von-mangoldt-explicit-formula"
+              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/06-von-mangoldt-explicit-formula",
+              "url_dev": "/math/том-математика/13-дзета-функция-и-теория-чисел/06-явная-формула-фон-мангольдта"
             },
             {
               "ru": "7. Гипотеза Римана: три формы и карта границ",
               "en": "7. The Riemann Hypothesis: Three Forms and the Map of Boundaries",
               "url": "/math/volume/13-zeta-function-and-number-theory/07-riemann-hypothesis-three-forms-and-map-of-boundaries",
-              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/07-riemann-hypothesis-three-forms-and-map-of-boundaries"
+              "url_en": "/en/math/volume/13-zeta-function-and-number-theory/07-riemann-hypothesis-three-forms-and-map-of-boundaries",
+              "url_dev": "/math/том-математика/13-дзета-функция-и-теория-чисел/07-гипотеза-римана-три-формы-и-карта-границ"
             }
           ]
         },
@@ -1000,48 +1090,56 @@
           "en": "XIV. The Category of Systems",
           "url": "/math/volume/14-category-of-systems",
           "url_en": "/en/math/volume/14-category-of-systems",
+          "url_dev": "/math/том-математика/14-категория-систем",
           "items": [
             {
               "ru": "1. Категории как метасистемы",
               "en": "1. Categories as Metasystems",
               "url": "/math/volume/14-category-of-systems/01-categories-as-metasystems",
-              "url_en": "/en/math/volume/14-category-of-systems/01-categories-as-metasystems"
+              "url_en": "/en/math/volume/14-category-of-systems/01-categories-as-metasystems",
+              "url_dev": "/math/том-математика/14-категория-систем/01-категории-как-метасистемы"
             },
             {
               "ru": "2. Функторы, естественные преобразования, лемма Йонеды",
               "en": "2. Functors, Natural Transformations, the Yoneda Lemma",
               "url": "/math/volume/14-category-of-systems/02-functors-natural-transformations-yoneda-lemma",
-              "url_en": "/en/math/volume/14-category-of-systems/02-functors-natural-transformations-yoneda-lemma"
+              "url_en": "/en/math/volume/14-category-of-systems/02-functors-natural-transformations-yoneda-lemma",
+              "url_dev": "/math/том-математика/14-категория-систем/02-функторы,-естественные-преобразования,-лемма-йонеды"
             },
             {
               "ru": "3. Категория систем Sys(L)",
               "en": "3. The Category of Systems Sys(L)",
               "url": "/math/volume/14-category-of-systems/03-category-of-systems-sys-l",
-              "url_en": "/en/math/volume/14-category-of-systems/03-category-of-systems-sys-l"
+              "url_en": "/en/math/volume/14-category-of-systems/03-category-of-systems-sys-l",
+              "url_dev": "/math/том-математика/14-категория-систем/03-категория-систем-sys(l)"
             },
             {
               "ru": "4. Функторы между уровнями и сопряжение",
               "en": "4. Functors between Levels and Adjunction",
               "url": "/math/volume/14-category-of-systems/04-functors-between-levels-and-adjunction",
-              "url_en": "/en/math/volume/14-category-of-systems/04-functors-between-levels-and-adjunction"
+              "url_en": "/en/math/volume/14-category-of-systems/04-functors-between-levels-and-adjunction",
+              "url_dev": "/math/том-математика/14-категория-систем/04-функторы-между-уровнями-и-сопряжение"
             },
             {
               "ru": "5. Сопряжения как универсальный язык двойственностей",
               "en": "5. Adjunctions as a Universal Language of Dualities",
               "url": "/math/volume/14-category-of-systems/05-adjunctions-as-a-universal-language-of-dualities",
-              "url_en": "/en/math/volume/14-category-of-systems/05-adjunctions-as-a-universal-language-of-dualities"
+              "url_en": "/en/math/volume/14-category-of-systems/05-adjunctions-as-a-universal-language-of-dualities",
+              "url_dev": "/math/том-математика/14-категория-систем/05-сопряжения-как-универсальный-язык-двойственностей"
             },
             {
               "ru": "6. Процессы как универсальные конструкции; Setoid как топос",
               "en": "6. Processes as Universal Constructions; Setoid as a Topos",
               "url": "/math/volume/14-category-of-systems/06-processes-as-universal-constructions-setoid-as-topos",
-              "url_en": "/en/math/volume/14-category-of-systems/06-processes-as-universal-constructions-setoid-as-topos"
+              "url_en": "/en/math/volume/14-category-of-systems/06-processes-as-universal-constructions-setoid-as-topos",
+              "url_dev": "/math/том-математика/14-категория-систем/06-процессы-как-универсальные-конструкции;-setoid-как-топос"
             },
             {
               "ru": "7. Синтез: вся ToS как категория; мост к теории типов; карта границ",
               "en": "7. Synthesis: All of ToS as a Category; the Bridge to Type Theory; the Map of Boundaries",
               "url": "/math/volume/14-category-of-systems/07-synthesis-all-of-tos-as-a-category-bridge-to-type-theory-map-of-boundaries",
-              "url_en": "/en/math/volume/14-category-of-systems/07-synthesis-all-of-tos-as-a-category-bridge-to-type-theory-map-of-boundaries"
+              "url_en": "/en/math/volume/14-category-of-systems/07-synthesis-all-of-tos-as-a-category-bridge-to-type-theory-map-of-boundaries",
+              "url_dev": "/math/том-математика/14-категория-систем/07-синтез-вся-tos-как-категория;-мост-к-теории-типов;-карта-границ"
             }
           ]
         },
@@ -1050,48 +1148,56 @@
           "en": "XV. Computation and the Finitization Boundary",
           "url": "/math/volume/15-computation-and-the-finitization-boundary",
           "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary",
+          "url_dev": "/math/том-математика/15-вычисления-и-граница-финитизации",
           "items": [
             {
               "ru": "1. Вычисление как финитизация",
               "en": "1. Computation as Finitization",
               "url": "/math/volume/15-computation-and-the-finitization-boundary/01-computation-as-finitization",
-              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/01-computation-as-finitization"
+              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/01-computation-as-finitization",
+              "url_dev": "/math/том-математика/15-вычисления-и-граница-финитизации/01-вычисление-как-финитизация"
             },
             {
               "ru": "2. Конечная память и лестница Хомского",
               "en": "2. Finite Memory and the Chomsky Ladder",
               "url": "/math/volume/15-computation-and-the-finitization-boundary/02-finite-memory-and-the-chomsky-hierarchy",
-              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/02-finite-memory-and-the-chomsky-hierarchy"
+              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/02-finite-memory-and-the-chomsky-hierarchy",
+              "url_dev": "/math/том-математика/15-вычисления-и-граница-финитизации/02-конечная-память-и-лестница-хомского"
             },
             {
               "ru": "3. Одна диагональ: halting, Райс, Кантор, Колмогоров",
               "en": "3. One Diagonal: Halting, Rice, Cantor, Kolmogorov",
               "url": "/math/volume/15-computation-and-the-finitization-boundary/03-one-diagonal-halting-rice-cantor-kolmogorov",
-              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/03-one-diagonal-halting-rice-cantor-kolmogorov"
+              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/03-one-diagonal-halting-rice-cantor-kolmogorov",
+              "url_dev": "/math/том-математика/15-вычисления-и-граница-финитизации/03-одна-диагональ-halting,-райс,-кантор,-колмогоров"
             },
             {
               "ru": "4. Один дискриминант: редукционный атлас и разрешимая сторона",
               "en": "4. One Discriminant: The Reduction Atlas and the Decidable Side",
               "url": "/math/volume/15-computation-and-the-finitization-boundary/04-one-discriminant-reduction-atlas-and-the-decidable-side",
-              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/04-one-discriminant-reduction-atlas-and-the-decidable-side"
+              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/04-one-discriminant-reduction-atlas-and-the-decidable-side",
+              "url_dev": "/math/том-математика/15-вычисления-и-граница-финитизации/04-один-дискриминант-редукционный-атлас-и-разрешимая-сторона"
             },
             {
               "ru": "5. Типобезопасность как fuel-финитизация",
               "en": "5. Type Safety as Fuel Finitization",
               "url": "/math/volume/15-computation-and-the-finitization-boundary/05-type-safety-as-fuel-finitization",
-              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/05-type-safety-as-fuel-finitization"
+              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/05-type-safety-as-fuel-finitization",
+              "url_dev": "/math/том-математика/15-вычисления-и-граница-финитизации/05-типобезопасность-как-fuel-финитизация"
             },
             {
               "ru": "6. Сложность как цена финитизации",
               "en": "6. Complexity as the Price of Finitization",
               "url": "/math/volume/15-computation-and-the-finitization-boundary/06-complexity-as-the-price-of-finitization",
-              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/06-complexity-as-the-price-of-finitization"
+              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/06-complexity-as-the-price-of-finitization",
+              "url_dev": "/math/том-математика/15-вычисления-и-граница-финитизации/06-сложность-как-цена-финитизации"
             },
             {
               "ru": "7. Синтез: одна диагональ, один дискриминант",
               "en": "7. Synthesis: One Diagonal, One Discriminant",
               "url": "/math/volume/15-computation-and-the-finitization-boundary/07-synthesis-one-diagonal-one-discriminant",
-              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/07-synthesis-one-diagonal-one-discriminant"
+              "url_en": "/en/math/volume/15-computation-and-the-finitization-boundary/07-synthesis-one-diagonal-one-discriminant",
+              "url_dev": "/math/том-математика/15-вычисления-и-граница-финитизации/07-синтез-одна-диагональ,-один-дискриминант"
             }
           ]
         },
@@ -1100,42 +1206,49 @@
           "en": "XVI. Function as Process",
           "url": "/math/volume/16-function-as-process",
           "url_en": "/en/math/volume/16-function-as-process",
+          "url_dev": "/math/том-математика/16-функция-как-процесс",
           "items": [
             {
               "ru": "1. Граница финитизации на уровне функций",
               "en": "1. The Finitization Boundary at the Level of Functions",
               "url": "/math/volume/16-function-as-process/01-finitization-boundary-at-the-level-of-functions",
-              "url_en": "/en/math/volume/16-function-as-process/01-finitization-boundary-at-the-level-of-functions"
+              "url_en": "/en/math/volume/16-function-as-process/01-finitization-boundary-at-the-level-of-functions",
+              "url_dev": "/math/том-математика/16-функция-как-процесс/01-граница-финитизации-на-уровне-функций"
             },
             {
               "ru": "2. Исчисление функций-процессов",
               "en": "2. The Calculus of Process Functions",
               "url": "/math/volume/16-function-as-process/02-calculus-of-process-functions",
-              "url_en": "/en/math/volume/16-function-as-process/02-calculus-of-process-functions"
+              "url_en": "/en/math/volume/16-function-as-process/02-calculus-of-process-functions",
+              "url_dev": "/math/том-математика/16-функция-как-процесс/02-исчисление-функций-процессов"
             },
             {
               "ru": "3. Композиция, цепное правило и формальное сердце E∘ L",
               "en": "3. Composition, the Chain Rule, and the Formal Heart E∘L",
               "url": "/math/volume/16-function-as-process/03-composition-chain-rule-and-the-formal-heart-e-l",
-              "url_en": "/en/math/volume/16-function-as-process/03-composition-chain-rule-and-the-formal-heart-e-l"
+              "url_en": "/en/math/volume/16-function-as-process/03-composition-chain-rule-and-the-formal-heart-e-l",
+              "url_dev": "/math/том-математика/16-функция-как-процесс/03-композиция,-цепное-правило-и-формальное-сердце-e∘-l"
             },
             {
               "ru": "4. Процессная экспонента exp_ℝ",
               "en": "4. The Process Exponential exp_ℝ",
               "url": "/math/volume/16-function-as-process/04-process-exponential-exp-r",
-              "url_en": "/en/math/volume/16-function-as-process/04-process-exponential-exp-r"
+              "url_en": "/en/math/volume/16-function-as-process/04-process-exponential-exp-r",
+              "url_dev": "/math/том-математика/16-функция-как-процесс/04-процессная-экспонента-exp_ℝ"
             },
             {
               "ru": "5. Аналитический мост eval и теорема Таннери: замыкание уравнения логарифма",
               "en": "5. The Analytic Bridge eval and Tannery’s Theorem: Closing the Logarithm Equation",
               "url": "/math/volume/16-function-as-process/05-analytic-bridge-eval-and-tannery-theorem-closing-the-logarithm-equation",
-              "url_en": "/en/math/volume/16-function-as-process/05-analytic-bridge-eval-and-tannery-theorem-closing-the-logarithm-equation"
+              "url_en": "/en/math/volume/16-function-as-process/05-analytic-bridge-eval-and-tannery-theorem-closing-the-logarithm-equation",
+              "url_dev": "/math/том-математика/16-функция-как-процесс/05-аналитический-мост-eval-и-теорема-таннери-замыкание-уравнения-логарифма"
             },
             {
               "ru": "6. Лестница реификации: число → функция → функционал",
               "en": "6. The Reification Ladder: Number → Function → Functional",
               "url": "/math/volume/16-function-as-process/06-reification-ladder-number-function-functional",
-              "url_en": "/en/math/volume/16-function-as-process/06-reification-ladder-number-function-functional"
+              "url_en": "/en/math/volume/16-function-as-process/06-reification-ladder-number-function-functional",
+              "url_dev": "/math/том-математика/16-функция-как-процесс/06-лестница-реификации-число-→-функция-→-функционал"
             }
           ]
         },
@@ -1144,48 +1257,56 @@
           "en": "XVII. Discrete Mathematics, Probability, Information",
           "url": "/math/volume/17-discrete-mathematics-probability-information",
           "url_en": "/en/math/volume/17-discrete-mathematics-probability-information",
+          "url_dev": "/math/том-математика/17-дискретная-математика,-вероятность,-информация",
           "items": [
             {
               "ru": "1. Комбинаторика — процессный счёт",
               "en": "1. Combinatorics: Process Counting",
               "url": "/math/volume/17-discrete-mathematics-probability-information/01-combinatorics-process-counting",
-              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/01-combinatorics-process-counting"
+              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/01-combinatorics-process-counting",
+              "url_dev": "/math/том-математика/17-дискретная-математика,-вероятность,-информация/01-комбинаторика-—-процессный-счёт"
             },
             {
               "ru": "2. Теория графов — связность, циклы, кривизна",
               "en": "2. Graph Theory: Connectivity, Cycles, Curvature",
               "url": "/math/volume/17-discrete-mathematics-probability-information/02-graph-theory-connectivity-cycles-curvature",
-              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/02-graph-theory-connectivity-cycles-curvature"
+              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/02-graph-theory-connectivity-cycles-curvature",
+              "url_dev": "/math/том-математика/17-дискретная-математика,-вероятность,-информация/02-теория-графов-—-связность,-циклы,-кривизна"
             },
             {
               "ru": "3. Вероятность как операциональная теория",
               "en": "3. Probability as an Operational Theory",
               "url": "/math/volume/17-discrete-mathematics-probability-information/03-probability-as-an-operational-theory",
-              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/03-probability-as-an-operational-theory"
+              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/03-probability-as-an-operational-theory",
+              "url_dev": "/math/том-математика/17-дискретная-математика,-вероятность,-информация/03-вероятность-как-операциональная-теория"
             },
             {
               "ru": "4. Случайные процессы и марковские цепи",
               "en": "4. Random Processes and Markov Chains",
               "url": "/math/volume/17-discrete-mathematics-probability-information/04-random-processes-and-markov-chains",
-              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/04-random-processes-and-markov-chains"
+              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/04-random-processes-and-markov-chains",
+              "url_dev": "/math/том-математика/17-дискретная-математика,-вероятность,-информация/04-случайные-процессы-и-марковские-цепи"
             },
             {
               "ru": "5. Энтропия Шеннона",
               "en": "5. Shannon Entropy",
               "url": "/math/volume/17-discrete-mathematics-probability-information/05-shannon-entropy",
-              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/05-shannon-entropy"
+              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/05-shannon-entropy",
+              "url_dev": "/math/том-математика/17-дискретная-математика,-вероятность,-информация/05-энтропия-шеннона"
             },
             {
               "ru": "6. Колмогоровская сложность и алгоритмическая информация",
               "en": "6. Kolmogorov Complexity and Algorithmic Information",
               "url": "/math/volume/17-discrete-mathematics-probability-information/06-kolmogorov-complexity-and-algorithmic-information",
-              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/06-kolmogorov-complexity-and-algorithmic-information"
+              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/06-kolmogorov-complexity-and-algorithmic-information",
+              "url_dev": "/math/том-математика/17-дискретная-математика,-вероятность,-информация/06-колмогоровская-сложность-и-алгоритмическая-информация"
             },
             {
               "ru": "7. Принцип неопределённости в информации",
               "en": "7. The Uncertainty Principle in Information",
               "url": "/math/volume/17-discrete-mathematics-probability-information/07-uncertainty-principle-in-information",
-              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/07-uncertainty-principle-in-information"
+              "url_en": "/en/math/volume/17-discrete-mathematics-probability-information/07-uncertainty-principle-in-information",
+              "url_dev": "/math/том-математика/17-дискретная-математика,-вероятность,-информация/07-принцип-неопределённости-в-информации"
             }
           ]
         },
@@ -1194,36 +1315,42 @@
           "en": "XVIII. The Process Hierarchy",
           "url": "/math/volume/18-process-hierarchy",
           "url_en": "/en/math/volume/18-process-hierarchy",
+          "url_dev": "/math/том-математика/18-процессная-иерархия",
           "items": [
             {
               "ru": "1. Восходящая башня роль-типов",
               "en": "1. The Ascending Tower of Role-Types",
               "url": "/math/volume/18-process-hierarchy/01-ascending-tower-of-role-types",
-              "url_en": "/en/math/volume/18-process-hierarchy/01-ascending-tower-of-role-types"
+              "url_en": "/en/math/volume/18-process-hierarchy/01-ascending-tower-of-role-types",
+              "url_dev": "/math/том-математика/18-процессная-иерархия/01-восходящая-башня-роль-типов"
             },
             {
               "ru": "2. Глубина = рунг всеведения",
               "en": "2. Depth = Rung of Omniscience",
               "url": "/math/volume/18-process-hierarchy/02-depth-equals-rung-of-omniscience",
-              "url_en": "/en/math/volume/18-process-hierarchy/02-depth-equals-rung-of-omniscience"
+              "url_en": "/en/math/volume/18-process-hierarchy/02-depth-equals-rung-of-omniscience",
+              "url_dev": "/math/том-математика/18-процессная-иерархия/02-глубина-=-рунг-всеведения"
             },
             {
               "ru": "3. Детерминированность вверх по иерархии",
               "en": "3. Determinacy Up the Hierarchy",
               "url": "/math/volume/18-process-hierarchy/03-determinacy-up-the-hierarchy",
-              "url_en": "/en/math/volume/18-process-hierarchy/03-determinacy-up-the-hierarchy"
+              "url_en": "/en/math/volume/18-process-hierarchy/03-determinacy-up-the-hierarchy",
+              "url_dev": "/math/том-математика/18-процессная-иерархия/03-детерминированность-вверх-по-иерархии"
             },
             {
               "ru": "4. Вполне-квазиупорядоченность как процесс над разрешимым",
               "en": "4. Well-Quasi-Ordering as a Process over the Decidable",
               "url": "/math/volume/18-process-hierarchy/04-well-ordering-as-process-over-the-decidable",
-              "url_en": "/en/math/volume/18-process-hierarchy/04-well-ordering-as-process-over-the-decidable"
+              "url_en": "/en/math/volume/18-process-hierarchy/04-well-ordering-as-process-over-the-decidable",
+              "url_dev": "/math/том-математика/18-процессная-иерархия/04-вполне-упорядоченность-как-процесс-над-разрешимым"
             },
             {
               "ru": "5. Синтез: иерархия есть процесс",
               "en": "5. Synthesis: The Hierarchy Is a Process",
               "url": "/math/volume/18-process-hierarchy/05-synthesis-the-hierarchy-is-a-process",
-              "url_en": "/en/math/volume/18-process-hierarchy/05-synthesis-the-hierarchy-is-a-process"
+              "url_en": "/en/math/volume/18-process-hierarchy/05-synthesis-the-hierarchy-is-a-process",
+              "url_dev": "/math/том-математика/18-процессная-иерархия/05-синтез-иерархия-есть-процесс"
             }
           ]
         },
@@ -1232,48 +1359,56 @@
           "en": "XIX. Nonstandard Analysis over Processes",
           "url": "/math/volume/19-nonstandard-analysis-over-processes",
           "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes",
+          "url_dev": "/math/том-математика/19-нестандартный-анализ-над-процессами",
           "items": [
             {
               "ru": "1. Бесконечно малое как процесс",
               "en": "1. The Infinitesimal as a Process",
               "url": "/math/volume/19-nonstandard-analysis-over-processes/01-infinitesimal-as-process",
-              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/01-infinitesimal-as-process"
+              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/01-infinitesimal-as-process",
+              "url_dev": "/math/том-математика/19-нестандартный-анализ-над-процессами/01-бесконечно-малое-как-процесс"
             },
             {
               "ru": "2. Тень, производная, интеграл: исчисление как одна операция st",
               "en": "2. Shadow, Derivative, Integral: Calculus as One Operation st",
               "url": "/math/volume/19-nonstandard-analysis-over-processes/02-shadow-derivative-integral-calculus-as-one-operation-st",
-              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/02-shadow-derivative-integral-calculus-as-one-operation-st"
+              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/02-shadow-derivative-integral-calculus-as-one-operation-st",
+              "url_dev": "/math/том-математика/19-нестандартный-анализ-над-процессами/02-тень,-производная,-интеграл-исчисление-как-одна-операция-st"
             },
             {
               "ru": "3. Кольцо, а не поле: один зазор — три формы",
               "en": "3. A Ring, Not a Field: One Gap, Three Forms",
               "url": "/math/volume/19-nonstandard-analysis-over-processes/03-a-ring-not-a-field-one-gap-three-forms",
-              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/03-a-ring-not-a-field-one-gap-three-forms"
+              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/03-a-ring-not-a-field-one-gap-three-forms",
+              "url_dev": "/math/том-математика/19-нестандартный-анализ-над-процессами/03-кольцо,-а-не-поле-один-зазор-—-три-формы"
             },
             {
               "ru": "4. Ультрафильтр как role-limit-движок",
               "en": "4. The Ultrafilter as a Role-Limit Engine",
               "url": "/math/volume/19-nonstandard-analysis-over-processes/04-ultrafilter-as-role-limit-engine",
-              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/04-ultrafilter-as-role-limit-engine"
+              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/04-ultrafilter-as-role-limit-engine",
+              "url_dev": "/math/том-математика/19-нестандартный-анализ-над-процессами/04-ультрафильтр-как-role-limit-движок"
             },
             {
               "ru": "5. Граница — это обратимость; одно семя negb",
               "en": "5. The Boundary Is Invertibility; One Seed negb",
               "url": "/math/volume/19-nonstandard-analysis-over-processes/05-the-boundary-is-invertibility-one-seed-negb",
-              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/05-the-boundary-is-invertibility-one-seed-negb"
+              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/05-the-boundary-is-invertibility-one-seed-negb",
+              "url_dev": "/math/том-математика/19-нестандартный-анализ-над-процессами/05-граница-—-это-обратимость;-одно-семя-negb"
             },
             {
               "ru": "6. Иллюзорные конструкции ZFC",
               "en": "6. Illusory Constructions of ZFC",
               "url": "/math/volume/19-nonstandard-analysis-over-processes/06-illusory-constructions-of-zfc",
-              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/06-illusory-constructions-of-zfc"
+              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/06-illusory-constructions-of-zfc",
+              "url_dev": "/math/том-математика/19-нестандартный-анализ-над-процессами/06-иллюзорные-конструкции-zfc"
             },
             {
               "ru": "7. Синтез: карта математики за границей",
               "en": "7. Synthesis: A Map of Mathematics beyond the Boundary",
               "url": "/math/volume/19-nonstandard-analysis-over-processes/07-synthesis-map-of-mathematics-beyond-the-boundary",
-              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/07-synthesis-map-of-mathematics-beyond-the-boundary"
+              "url_en": "/en/math/volume/19-nonstandard-analysis-over-processes/07-synthesis-map-of-mathematics-beyond-the-boundary",
+              "url_dev": "/math/том-математика/19-нестандартный-анализ-над-процессами/07-синтез-карта-математики-за-границей"
             }
           ]
         },
@@ -1282,42 +1417,49 @@
           "en": "XX. The Final Synthesis",
           "url": "/math/volume/20-final-synthesis",
           "url_en": "/en/math/volume/20-final-synthesis",
+          "url_dev": "/math/том-математика/20-заключительный-синтез",
           "items": [
             {
               "ru": "1. Граница финитизации",
               "en": "1. The Finitization Boundary",
               "url": "/math/volume/20-final-synthesis/01-finitization-boundary",
-              "url_en": "/en/math/volume/20-final-synthesis/01-finitization-boundary"
+              "url_en": "/en/math/volume/20-final-synthesis/01-finitization-boundary",
+              "url_dev": "/math/том-математика/20-заключительный-синтез/01-граница-финитизации"
             },
             {
               "ru": "2. Финитизация без обрезания",
               "en": "2. Finitization without Cutoff",
               "url": "/math/volume/20-final-synthesis/02-finitization-without-cutoff",
-              "url_en": "/en/math/volume/20-final-synthesis/02-finitization-without-cutoff"
+              "url_en": "/en/math/volume/20-final-synthesis/02-finitization-without-cutoff",
+              "url_dev": "/math/том-математика/20-заключительный-синтез/02-финитизация-без-обрезания"
             },
             {
               "ru": "3. Редукционный атлас",
               "en": "3. The Reduction Atlas",
               "url": "/math/volume/20-final-synthesis/03-reduction-atlas",
-              "url_en": "/en/math/volume/20-final-synthesis/03-reduction-atlas"
+              "url_en": "/en/math/volume/20-final-synthesis/03-reduction-atlas",
+              "url_dev": "/math/том-математика/20-заключительный-синтез/03-редукционный-атлас"
             },
             {
               "ru": "4. Построить или назвать",
               "en": "4. Construct or Name",
               "url": "/math/volume/20-final-synthesis/04-construct-or-name",
-              "url_en": "/en/math/volume/20-final-synthesis/04-construct-or-name"
+              "url_en": "/en/math/volume/20-final-synthesis/04-construct-or-name",
+              "url_dev": "/math/том-математика/20-заключительный-синтез/04-построить-или-назвать"
             },
             {
               "ru": "5. Карта тома: всё — процесс",
               "en": "5. The Map of the Volume: Everything Is a Process",
               "url": "/math/volume/20-final-synthesis/05-map-of-volume-ii-everything-is-a-process",
-              "url_en": "/en/math/volume/20-final-synthesis/05-map-of-volume-ii-everything-is-a-process"
+              "url_en": "/en/math/volume/20-final-synthesis/05-map-of-volume-ii-everything-is-a-process",
+              "url_dev": "/math/том-математика/20-заключительный-синтез/05-карта-тома-ii-всё-—-процесс"
             },
             {
               "ru": "6. Что доказано, что наблюдение, что горизонт",
               "en": "6. What Is Proved, What Is an Observation, What Is a Horizon",
               "url": "/math/volume/20-final-synthesis/06-what-is-proven-what-is-observation-what-is-horizon",
-              "url_en": "/en/math/volume/20-final-synthesis/06-what-is-proven-what-is-observation-what-is-horizon"
+              "url_en": "/en/math/volume/20-final-synthesis/06-what-is-proven-what-is-observation-what-is-horizon",
+              "url_dev": "/math/том-математика/20-заключительный-синтез/06-что-доказано,-что-наблюдение,-что-горизонт"
             }
           ]
         }

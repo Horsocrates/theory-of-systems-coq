@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/computation/index|Theory of Computation]]: 4 subtopics. The text is assembled from sections of chapters 15.4 and 20.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -213,7 +213,7 @@ With this the synthesis of the finitization boundary (Chapters 20.1–20.3) is c
 
 [[math/db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[math/db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[math/db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[math/db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[math/db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[math/db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[math/db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[math/db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]] · [[math/db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

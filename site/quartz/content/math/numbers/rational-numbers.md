@@ -4,7 +4,7 @@ description: "Числа › Рациональные числа: Соразме
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/numbers/index|«Числа»]]: 5 подтем. Текст собран из разделов глав 3.2 и 3.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -1672,7 +1672,7 @@ $ℕ \to ℚ$ к совокупности конечных программ не
 
 [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/stdlib/RingField.v.md|RingField.v]] · [[math/db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

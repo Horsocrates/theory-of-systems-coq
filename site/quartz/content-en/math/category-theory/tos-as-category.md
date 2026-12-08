@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 4 subtopics. The text is assembled from sections of chapter 14.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -106,7 +106,7 @@ domain axiom**. Universal properties and the laws of the category are theorems, 
 
 [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/Evaluator.v.md|Evaluator.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[math/db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/Progress.v.md|Progress.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[math/db/src/TypeChecker.v.md|TypeChecker.v]] · [[math/db/src/TypeSafety.v.md|TypeSafety.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

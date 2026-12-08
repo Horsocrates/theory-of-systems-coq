@@ -4,7 +4,7 @@ description: "Избранные результаты формализации: 
 generatedBy: "math-cards"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Результаты, отобранные из записей HIGHLIGHTS — журнала результатов проекта — и выверенные для сайта. У каждого — часть тома, где он изложен, и карточки файлов формализации, на которых он держится; звёзды у файла — его уникальность по аналитической базе (до аудита карточки оценка предварительная). Номер H — номер записи в журнале.
 
@@ -100,4 +100,4 @@ generatedBy: "math-cards"
 
 **Файлы формализации:** [[math/db/src/Catalan.v.md|Catalan.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/Catalan_recurrence.v.md|Catalan_recurrence.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/Andre_reflection.v.md|Andre_reflection.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span>
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>

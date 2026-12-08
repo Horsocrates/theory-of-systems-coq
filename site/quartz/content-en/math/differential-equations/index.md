@@ -5,7 +5,7 @@ translationOf: "math/differential-equations/index.md"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A branch of mathematics in the section [[math/index|Mathematics]]: 3 topics, 23 subtopics. The subtopics are drawn from the chapters I.6, I.7, VI.6, VII.2, VIII.1–VIII.5, IX.1–IX.5, XIII.1, XIII.7, XVII.4, XVII.5, XVII.7 of the volume; each comes with its places in the volume and the formalization files these places cite.
 
@@ -283,4 +283,4 @@ The branch is assembled from chapters of the volume. Each section of a chapter g
 
 Formalization files of the branch — [[math/db/differential-equations|the branch page in the database]]: 96 files cited by the chapters of the branch.
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>

@@ -4,7 +4,7 @@ description: "Вероятность и информация › Теория в
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/probability-information/index|«Вероятность и информация»]]: 7 подтем. Текст собран из разделов глав 17.3 и 17.4 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -214,7 +214,7 @@ Elements; пересечений нет. Самоприменения нет: п
 
 [[math/db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]] · [[math/db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]] · [[math/db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[math/db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[math/db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

@@ -5,7 +5,7 @@ translationOf: "math/results.md"
 generatedBy: "math-cards"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Results selected from the HIGHLIGHTS records — the project’s log of results — and checked for the site. Each carries the part of the volume where it is set out and the cards of the formalization files it rests on; the stars of a file give its uniqueness per the analytic database (preliminary until the card’s audit). The number H is the number of the record in the log.
 
@@ -101,4 +101,4 @@ The formula and the recurrence are obtained constructively in three ways—the c
 
 **Formalization files:** [[math/db/src/Catalan.v.md|Catalan.v]] <span class="mc-uq-cell" title="Uniqueness: 2 of 5 · methods"><span class="mc-stars" role="img" aria-label="2 of 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/Catalan_recurrence.v.md|Catalan_recurrence.v]] <span class="mc-uq-cell" title="Uniqueness: 2 of 5 · methods"><span class="mc-stars" role="img" aria-label="2 of 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/Andre_reflection.v.md|Andre_reflection.v]] <span class="mc-uq-cell" title="Uniqueness: 2 of 5 · methods"><span class="mc-stars" role="img" aria-label="2 of 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span>
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>

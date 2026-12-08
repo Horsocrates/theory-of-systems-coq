@@ -6,8 +6,12 @@
 // страницы), подписи — из заголовков Markdown (формулы знаками, как в toc.cjs). От адресов страниц ничего не
 // зависит: на проде адреса английские (русская сборка — транслит и slugs_en.tsv, английская — под /en/), а якоря и
 // ссылки на них web_translit.py переписывает одним и тем же транслитом.
-// Страницы генераторов раздела (база /math/db/, направления, темы) несут строку сами и не трогаются; страница, где
-// строка уже стоит, пропускается — повторный прогон ничего не меняет.
+// Страницы генераторов раздела (база /math/db/, направления, темы, реестр) несут строку и стиль сами; уже
+// обработанная страница пропускается — повторный прогон ничего не меняет. Стиль math-cards ставится на каждую
+// страницу ветки, и на ту, где разделов меньше двух и строки нет: скрипт рисует ещё и дерево раздела в DEV (31-А).
+// Скрипт math-cards — один на страницу, вторым элементом #quartz-root, за #quartz-body (у страниц генераторов —
+// переносится туда из статьи): только так переход SPA с любой страницы создаёт его заново и он выполняется
+// (подробно — в main()).
 //
 //   node tools/math/page-nav.cjs [--lang ru|en] [--public <папка сборки>] [--content <папка контента>] [--dry]
 'use strict';
@@ -18,7 +22,8 @@ const T = require('./tome.cjs');
 const TOC = require('./toc.cjs');
 
 const MARK = 'data-mc-page-nav';
-const OWN = /data-mc-toc|data-mc-css|data-mc-boot/; // страница генератора раздела или строка уже стоит
+const OWN = /data-mc-toc|data-mc-css|data-mc-boot/; // страница генератора раздела: строка и стиль у неё свои
+const BOOT = /<script src="\/math\/db\/assets\/math-cards\.js\?v=[^"]*"[^>]*><\/script>/g; // скрипт math-cards в тексте страницы
 const posix = (p) => p.split(path.sep).join('/');
 
 function options() {
@@ -79,45 +84,66 @@ function main() {
   // Markdown страницы по её адресу в сборке (слаг пути, как у Quartz)
   const mdBySlug = new Map();
   for (const abs of walk(path.join(o.content, 'math'), '.md')) mdBySlug.set(T.pageSlug(posix(path.relative(o.content, abs))), abs);
-  const stat = { pages: 0, done: 0, own: 0, few: 0, odd: 0, items: 0, fallback: 0 };
+  const boot = `<script src="/math/db/assets/math-cards.js?v=${v.jsVersion}" data-mc-boot ${MARK}></script>`;
+  const stat = { pages: 0, done: 0, own: 0, few: 0, odd: 0, items: 0, fallback: 0, again: 0, moved: 0 };
   for (const abs of walk(path.join(o.public, 'math'), '.html')) {
     stat.pages++;
     const html = fs.readFileSync(abs, 'utf8');
-    if (OWN.test(html) || html.includes(MARK)) { stat.own++; continue; }
-    const tree = fromHtml(html);
-    // текст страницы: <article class="popover-hint"> у обычной страницы, <div class="popover-hint"><article> — у
-    // страницы-папки (хаб, части тома); внутри — <div class="markdown-preview-view">
-    const isBox = (n) => n.type === 'element' && classes(n).includes('markdown-preview-view');
-    const art = findNode(tree, (n) => n.tagName === 'article' && (n.children || []).some(isBox))
-      || findNode(tree, (n) => n.tagName === 'article' && classes(n).includes('popover-hint'));
-    if (!art || !art.position) { stat.odd++; continue; }
-    const box = art.children.find(isBox) || art;
-    const heads = box.children.filter((n) => n.type === 'element' && n.tagName === 'h2' && n.properties.id
-      && !classes(n).includes('sr-only'));
-    if (heads.length < 2) { stat.few++; continue; }
-    const md = mdBySlug.get(posix(path.relative(o.public, abs)).replace(/\.html$/, ''));
-    const byId = new Map((md ? T.readPage(fs.readFileSync(md, 'utf8')).all.filter((h) => h.level === 2) : []).map((h) => [h.id, h]));
-    const items = heads.map((n) => {
-      const id = String(n.properties.id);
-      const h = byId.get(id);
-      if (!h) stat.fallback++;
-      const label = h ? TOC.plain(h.text) : headText(n);
-      return { id, label, title: label.length > 28 ? label : '' };
-    });
-    // вставка: строка — в начало текста страницы, скрипт — в конец статьи (как у страниц генераторов)
-    const at = html.indexOf('>', box.position.start.offset) + 1;
-    const end = art.position.end.offset - '</article>'.length;
-    if (at <= 0 || html.slice(end, end + 10) !== '</article>' || at > end) { stat.odd++; continue; }
-    const nav = `<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=${v.cssVersion}" ${MARK}>${TOC.block(items, o.lang)}`;
-    const boot = `<script src="/math/db/assets/math-cards.js?v=${v.jsVersion}" data-mc-boot ${MARK}></script>`;
-    const out = html.slice(0, at) + nav + html.slice(at, end) + boot + html.slice(end);
+    if (html.includes(MARK)) { stat.again++; continue; } // страница уже обработана — повторный прогон её не меняет
+    let out = html;
+    if (OWN.test(html)) stat.own++; // страница генератора: строка и стиль у неё свои
+    else {
+      const tree = fromHtml(html);
+      // текст страницы: <article class="popover-hint"> у обычной страницы, <div class="popover-hint"><article> — у
+      // страницы-папки (хаб, части тома); внутри — <div class="markdown-preview-view">
+      const isBox = (n) => n.type === 'element' && classes(n).includes('markdown-preview-view');
+      const art = findNode(tree, (n) => n.tagName === 'article' && (n.children || []).some(isBox))
+        || findNode(tree, (n) => n.tagName === 'article' && classes(n).includes('popover-hint'));
+      if (!art || !art.position) { stat.odd++; continue; }
+      const box = art.children.find(isBox) || art;
+      // стиль и строка — в начало текста страницы
+      const at = html.indexOf('>', box.position.start.offset) + 1;
+      if (at <= 0 || at > art.position.end.offset) { stat.odd++; continue; }
+      const heads = box.children.filter((n) => n.type === 'element' && n.tagName === 'h2' && n.properties.id
+        && !classes(n).includes('sr-only'));
+      let items = [];
+      if (heads.length < 2) stat.few++; // строка не нужна, но стиль и скрипт — да: скрипт рисует дерево раздела в DEV (31-А)
+      else {
+        const md = mdBySlug.get(posix(path.relative(o.public, abs)).replace(/\.html$/, ''));
+        const byId = new Map((md ? T.readPage(fs.readFileSync(md, 'utf8')).all.filter((h) => h.level === 2) : []).map((h) => [h.id, h]));
+        items = heads.map((n) => {
+          const id = String(n.properties.id);
+          const h = byId.get(id);
+          if (!h) stat.fallback++;
+          const label = h ? TOC.plain(h.text) : headText(n);
+          return { id, label, title: label.length > 28 ? label : '' };
+        });
+        stat.done++;
+        stat.items += items.length;
+      }
+      out = html.slice(0, at) + `<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=${v.cssVersion}" ${MARK}>`
+        + (items.length ? TOC.block(items, o.lang) : '') + html.slice(at);
+    }
+    // скрипт — один на страницу, вторым элементом #quartz-root, сразу за #quartz-body. Переход SPA (micromorph)
+    // сравнивает узлы по местам и выполняет только тот <script>, который создаёт заново на пустом месте или на месте
+    // узла другого вида. В #quartz-root у всех страниц Quartz один #quartz-body, второе место у страниц вне ветки
+    // пусто: с любой из них элемент создаётся заново и выполняется, а при уходе из ветки снимается, ничего не сдвигая.
+    // Другие места не годятся: внутри статьи скрипт при переходе между страницами разного строя (страница-папка и
+    // обычная) копируется вместе со статьёй и не выполняется; в body после #quartz-root стоят скрипты сборки (в HTML
+    // они после </body>, браузер переносит их внутрь) — там место занято чужим <script>, у него лишь меняется адрес.
+    const n = out.length;
+    out = out.replace(BOOT, '');
+    if (out.length !== n) stat.moved++;
+    const b = out.lastIndexOf('</body>'); // конец #quartz-root — последний </div> перед </body>
+    if (b < 6 || out.slice(b - 6, b) !== '</div>') { stat.odd++; continue; }
+    out = out.slice(0, b - 6) + boot + out.slice(b - 6);
     if (!o.dry) fs.writeFileSync(abs, out);
-    stat.done++;
-    stat.items += items.length;
   }
   console.log(`page-nav (${o.lang}): страниц ветки ${stat.pages}; строка поставлена на ${stat.done} (пунктов ${stat.items}`
-    + `${stat.fallback ? `, подпись из страницы — ${stat.fallback}` : ''}); страниц генераторов или уже со строкой ${stat.own}; `
-    + `меньше двух разделов ${stat.few}${stat.odd ? `; не распознано ${stat.odd}` : ''}${o.dry ? ' — пробный прогон, файлы не записаны' : ''}`);
+    + `${stat.fallback ? `, подпись из страницы — ${stat.fallback}` : ''}); меньше двух разделов (без строки) ${stat.few}; `
+    + `страниц генераторов ${stat.own}; скрипт — за #quartz-body на ${stat.pages - stat.again - stat.odd} (из статьи перенесён у ${stat.moved})`
+    + `${stat.again ? `; уже обработано ${stat.again}` : ''}${stat.odd ? `; не распознано ${stat.odd}` : ''}`
+    + `${o.dry ? ' — пробный прогон, файлы не записаны' : ''}`);
 }
 
 main();

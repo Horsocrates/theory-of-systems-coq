@@ -4,7 +4,7 @@ description: "Теория вычислений › Вычислимость: В
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/computation/index|«Теория вычислений»]]: 7 подтем. Текст собран из разделов глав 15.1, 15.3 и 15.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -390,7 +390,7 @@ halting / Райс — мы доказываем *не*разрешимость 
 
 [[math/db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[math/db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]] · [[math/db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]] · [[math/db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[math/db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]] · [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

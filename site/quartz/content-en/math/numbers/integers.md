@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/numbers/index|Numbers]]: 3 subtopics. The text is assembled from sections of chapter 3.1 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -416,7 +416,7 @@ And the chapter has noted a result of ToS’s own that refines the habitual pict
 
 [[math/db/src/CoordinateIntegers.v.md|CoordinateIntegers.v]] · [[math/db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 

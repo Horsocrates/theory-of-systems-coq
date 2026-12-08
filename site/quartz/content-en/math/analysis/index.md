@@ -5,7 +5,7 @@ translationOf: "math/analysis/index.md"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A branch of mathematics in the section [[math/index|Mathematics]]: 8 topics, 67 subtopics. The subtopics are drawn from the chapters V.3–V.7, VI.1–VI.6, VII.1–VII.5, VIII.2, VIII.3, XVI.1–XVI.6, XIX.1–XIX.5, XIX.7 of the volume; each comes with its places in the volume and the formalization files these places cite.
 
@@ -501,4 +501,4 @@ The branch is assembled from chapters of the volume. Each section of a chapter g
 
 Formalization files of the branch — [[math/db/analysis|the branch page in the database]]: 149 files cited by the chapters of the branch.
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>

@@ -4,7 +4,7 @@ description: "Анализ › Теория меры и интеграл Леб�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=a5c6f6c1b6" data-mc-css>
+<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 9 подтем. Текст собран из разделов глав 6.1, 6.2, 6.3, 6.4 и 6.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -882,7 +882,7 @@ $\int|f_n-f|$. Завершённый предел-функция и завер�
 
 [[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/Measure.v.md|Measure.v]] · [[math/db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[math/db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[math/db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[math/db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[math/db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]] · [[math/db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]] · [[math/db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[math/db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[math/db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=4c7eb58b5b" data-mc-boot></script>
+<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
 
 ---
 
