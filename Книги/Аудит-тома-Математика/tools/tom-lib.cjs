@@ -3,7 +3,14 @@ const fs = require('fs'); const path = require('path'); const cp = require('chil
 
 const REPO = 'C:/Users/abary/OneDrive/Desktop/theory-of-systems-coq';
 const BUILD = process.env.TOS_BUILD || 'C:/Users/abary/tos-audit-build';
-const TOM = 'C:/Users/abary/quartz-put-mudrosti/content/Библиотека/Направления/Математика/Том Математика';
+// Страницы сайта (рабочая папка). Раскладка после переноса ветки «Математика» в /math/ (08.12.2026).
+// TOS_CONTENT -- другой корень страниц (например, копия в хранилище: <REPO>/site/quartz/content).
+const CONTENT = process.env.TOS_CONTENT || 'C:/Users/abary/quartz-put-mudrosti/content';
+const TOM = CONTENT + '/math/Том Математика'; // главы тома
+const MATH = CONTENT + '/math';               // раздел /math/: страница направления index.md
+const LIB = CONTENT + '/Библиотека';          // сводные страницы Библиотеки (Формализация.md)
+// Корень страницы записи ведомости: глава тома (поля root нет); 'library' -- от «Библиотека»; 'math' -- от раздела /math/.
+const pageRoot = (root) => (root === 'library' ? module.exports.LIB : root === 'math' ? module.exports.MATH : module.exports.TOM);
 const ROCQ = 'C:/Programs/Rocq-Platform~9.0~2025.08';
 const ENV = Object.assign({}, process.env, { ROCQLIB: ROCQ.replace(/\//g, '\\') + '\\lib\\coq' });
 const QFLAGS = ['-Q', 'src', 'ToS', '-Q', 'Architecture_of_Reasoning', 'ToS_Arch'];
@@ -229,4 +236,4 @@ function chapterRefs(file) {
   return { lines, refs };
 }
 
-module.exports = { REPO, BUILD, TOM, ROCQ, ENV, QFLAGS, sha1, walk, stripComments, buildIndex, fileNums, modOf, printAssumptions, locate, resolveNames, chapterRefs, PROOFY };
+module.exports = { REPO, BUILD, CONTENT, TOM, MATH, LIB, pageRoot, ROCQ, ENV, QFLAGS, sha1, walk, stripComments, buildIndex, fileNums, modOf, printAssumptions, locate, resolveNames, chapterRefs, PROOFY };

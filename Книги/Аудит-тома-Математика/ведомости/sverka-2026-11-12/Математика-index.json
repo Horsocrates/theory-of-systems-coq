@@ -1,6 +1,6 @@
 {
  "batch": "sverka-2026-11-12",
- "chapter": "Направления/Математика/index.md",
+ "chapter": "index.md",
  "checked": "2026-11-12",
  "auto": false,
  "records": [
@@ -50,5 +50,5 @@
    "line": 54
   }
  ],
- "root": "library"
+ "root": "math"
 }

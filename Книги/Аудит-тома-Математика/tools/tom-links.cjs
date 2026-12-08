@@ -34,8 +34,8 @@ function pickDecl(idx, name, fileWanted, chapterPaths) {
 function merge(reviewFile, dry) {
   const rv = JSON.parse(fs.readFileSync(reviewFile, 'utf8'));
   const idx = L.buildIndex(); const nums = L.fileNums();
-  // страница: в томе или (для сводных страниц) от «Библиотека»
-  const pagePath = rv.root === 'library' ? path.dirname(path.dirname(path.dirname(L.TOM))) + '/' + rv.chapter : L.TOM + '/' + rv.chapter;
+  // страница: в томе; для сводных страниц -- от «Библиотека» (root: 'library') или от раздела /math/ (root: 'math')
+  const pagePath = L.pageRoot(rv.root) + '/' + rv.chapter;
   if (!fs.existsSync(pagePath)) throw new Error('страница не найдена: ' + pagePath);
   const { lines, refs } = L.chapterRefs(pagePath);
   const pageText = lines.join('\n').replace(/\s+/g, ' ');
@@ -129,7 +129,7 @@ function stats() {
 // по её цитате (берётся вхождение, ближайшее к прежнему номеру) и переписывает ведомость.
 function relocate(reviewFile) {
   const rv = JSON.parse(fs.readFileSync(reviewFile, 'utf8'));
-  const pagePath = rv.root === 'library' ? path.dirname(path.dirname(path.dirname(L.TOM))) + '/' + rv.chapter : L.TOM + '/' + rv.chapter;
+  const pagePath = L.pageRoot(rv.root) + '/' + rv.chapter;
   const raw = fs.readFileSync(pagePath, 'utf8').replace(/\r\n/g, '\n'); let moved = 0; const lost = [];
   for (const r of rv.records) {
     if (!r.claim) continue;

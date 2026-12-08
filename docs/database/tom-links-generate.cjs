@@ -11,6 +11,7 @@ const cut = (s, n) => { s = cell(s); return s.length > n ? s.slice(0, n - 1) + '
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
 function label(r) {
   if (r.root === 'library') return r.chapter.replace(/\.md$/, '');
+  if (r.root === 'math') return 'math/' + r.chapter.replace(/\.md$/, '');
   const m = r.chapter.match(/^(\d+) [^/]*\/(\d+) (.*)\.md$/);
   return m ? `${ROMAN[+m[1]] || m[1]}.${+m[2]} ${m[3]}` : r.chapter.replace(/\.md$/, '');
 }
@@ -47,7 +48,7 @@ for (const k of chapters) {
   md.push('');
   md.push(`## ${label(list[0])}`);
   md.push('');
-  md.push(`\`${list[0].chapter}\` — записей ${list.length}: ${counts(list)}.`);
+  md.push(`\`${(list[0].root === 'math' ? 'math/' : '') + list[0].chapter}\` — записей ${list.length}: ${counts(list)}.`);
   md.push('');
   const hand = list.filter((r) => !r.auto); const auto = list.filter((r) => r.auto);
   if (hand.length) {
