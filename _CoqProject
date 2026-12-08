@@ -2228,3 +2228,4 @@ src/settheory/RuleSubsequence.v
 src/settheory/HigmanRule.v
 src/settheory/KruskalTheorem.v
 src/foundation/ReasoningConstitution.v
+src/foundation/DistinctionGrowth.v

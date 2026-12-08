@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 5348 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**422 files / 5385 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -15095,4 +15095,44 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 1 (exposition).** Наглядная минимальная 4-состоянийная иллюстрация философского различения логического разрешения («может быть») и актуальной реализации («и есть / но нет»), показывающая на игрушечной системе переходов независимость двух осей и угасание нереализованного потенциала.
 > _Caveat:_ Все определения зашиты на конкретную двухбулеву запись State := { apples : bool; juice : bool }, а все 11 доказательств сводятся к одношаговому разбору булевых значений и n = 0 / S _ (автор сам фиксирует в HONESTY NOTE, что модель служит лишь носителем формулировки, а дихотомия totality_now заложена типом bool).
+
+---
+
+## #2185 - `src/foundation/DistinctionGrowth.v` - score 3 (new-framing)
+
+**The two variants of a new distinction on trees: in width and in depth; what they grow from one leaf**
+
+- **Topic.** Two step relations on FTree: wide_step (a node gets one more part) and deep_step (a leaf gets an inside with two sides); three counts (tree_parts, tree_insides, tree_levels) and what each step does to them; the two steps are different; both embed the old tree into the new one, so a history made of such steps satisfies the growth premise of item (a) of L5_as_Theorem.v; the trees grown from one leaf are exactly the trees in which every node has at least two parts; widths of levels (width_at, level_widths) against the record of role counts of NestedDistinction.v: the widths 2, 3 are widths of a grown tree in two ways, the widths 2, 3, 1 are not widths of a grown tree; one number per level does not determine the tree.
+- **Role.** Direction 7 of the audit of foundation (the author's word of 08.12.2026 on the two variants of a new distinction, decisions 205-a and 211-a). Leaf file: nothing imports it. Gives a source for the growth premise of L5_as_Theorem.v and ties the record of role counts of NestedDistinction.v to trees.
+- **Counts.** Qed 37 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Lia, PeanoNat; settheory.FiniteTreeEmbedding; settheory.TreeEmbedOrder; foundation.L5_as_Theorem; foundation.NestedDistinction
+- **E/R/R.** _Elements:_ деревья различений без меток (FTree); два шага роста; три счёта дерева (частей без внутреннего, имеющих внутреннее, уровней); ширина уровня. _Roles:_ шаг вширь — новое различение в рамках данной системы (у узла ещё одна часть); шаг вглубь — различение внутри уже различённого (у листа внутреннее с двумя сторонами); выращенное дерево — полученное из одного листа такими шагами. _Rules:_ каждый шаг добавляет ровно одну часть; имеющих внутреннее прибавляется только при шаге вглубь; шаг вширь число уровней сохраняет; прежнее дерево вкладывается в новое; из одного листа получаются ровно деревья, где у каждого узла не меньше двух частей. _P4:_ чтением аудита (не формулой автора) являются: два варианта как два шага на дереве; две стороны у нового внутреннего (по roles_are_exactly_two); «число ролей уровня = ширина уровня дерева». Уровень с одной частью двумя вариантами не получается; в NestedDistinction.v рефлексивный уровень назван постулатом. Деревья без меток: стороны А и не-А в них не различены — горизонт.
+- **Classical counterpart.** Elementary combinatorics of finite plane trees: two growth operations (a node gets one more leaf child; a leaf becomes a node with two leaf children) and homeomorphic embedding (Kruskal). The trees in which every inner node has at least two children are known in combinatorics (plane trees with no unary node, counted by the little Schroeder numbers). No classical counterpart for the reading: the two operations as the two variants of a new distinction.
+- **Tags.** foundation, distinction, two-variants, finite-trees, tree-embedding, L5, nested-distinction, audit-reading, 0-axioms
+- **Notes.** Создан 08.12.2026 (аудит слоя foundation, направление 7; решения автора 205-а и 211-а). 37 Qed, 0 Admitted, 0 аксиом; по Print Assumptions все 37 утверждений Closed under the global context. Слово автора приведено в шапке файла дословно; чтение аудита названо чтением в шапке и в итоговой заметке. Связки с уже доказанным (tree_levels_is_tree_depth, tree_size_is_parts_plus_insides, fork_grows_in_width, history_of_distinctions_has_monotone_subsequence, chain_is_not_grown) названы связками.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `wide_step/deep_step/distinction_step` | Inductive/Definition | два шага роста и их объединение |
+| `tree_parts/tree_insides/tree_levels/list_sum_map_split/list_max_map_split` | Fixpoint/Lemma | три счёта дерева |
+| `fold_left_max_is_list_max/fold_left_add_is_list_sum/list_sum_map_add/tree_levels_is_tree_depth/tree_size_is_parts_plus_insides` | Lemma/Theorem | связки со счётами FiniteTreeEmbedding.v |
+| `wide_step_counts/deep_step_counts/the_two_variants_are_different/each_new_distinction_adds_one_part/no_distinction_step_goes_back` | Theorem | что каждый шаг делает со счётами; шаги разные |
+| `list_embed_insert/list_embed_replace/wide_step_embeds/deep_step_embeds` | Lemma/Theorem | оба шага вкладывают прежнее дерево в новое |
+| `grows_by_distinctions/history_of_distinctions_preserves_every_step/history_of_distinctions_has_monotone_subsequence/fork_grows_in_width` | Definition/Theorem/Corollary | история из таких шагов и посылка роста L5; связки |
+| `two_sided/grown/wide_step_two_sided/deep_step_two_sided/grown_is_two_sided/grown_in_place/grown_fork/grown_children/two_sided_is_grown/grown_iff_two_sided/two_sided_node_of_Forall/chain_is_not_grown` | Inductive/Lemma/Theorem | что два варианта дают из одного листа |
+| `width_at/level_widths/list_sum_not_one/two_sided_has_no_level_of_width_one/grown_has_no_level_of_width_one` | Fixpoint/Definition/Lemma/Theorem | ширины уровней; уровня с одной частью у выращенного дерева нет |
+| `tree_24_two_insides/tree_24_one_inside/level_widths_do_not_determine_the_tree/tree_23_first/tree_23_second/widths_23_are_grown_in_two_ways/tree_231/the_record_231_as_widths` | Definition/Theorem | запись «числа по уровням» хранит от дерева только ширины; запись 2, 3, 1 |
+| `example_a_new_part_in_the_system/example_a_distinction_inside_a_part` | Theorem | два примера к слову автора |
+
+**Key lemmas (deep):**
+
+- **`the_two_variants_are_different`** - forall t t', wide_step t t' -> deep_step t t' -> False. Довод счётом: шаг вширь сохраняет число имеющих внутреннее (wide_step_counts), шаг вглубь прибавляет одно (deep_step_counts). _(two-variants, counting, 0-axioms)_
+- **`history_of_distinctions_preserves_every_step`** - grows_by_distinctions D -> forall k, tree_embed (D k) (D (S k)). Посылка пункта (а) L5_as_Theorem.v («каждое следующее дерево содержит прежнее») получена из того, что делает шаг различения; посылкой остаётся «история идёт такими шагами». _(L5, tree-embedding, premise-source, 0-axioms)_
+- **`grown_iff_two_sided`** - forall t, grown t <-> two_sided t. Из одного листа два варианта дают ровно деревья, у которых каждый узел имеет не меньше двух частей. Обратное направление: сначала узел с частями-листьями (шаг вглубь, затем шаги вширь, grown_fork), затем каждая часть на своём месте (grown_in_place, grown_children). _(characterization, two-variants, 0-axioms)_
+- **`the_record_231_as_widths`** - level_widths tree_231 = nd_decomposition sm_distinction, и ни у одного выращенного дерева ширины не равны 2, 3, 1: у выращенного дерева нет уровня с одной частью (grown_has_no_level_of_width_one). Чтение «число ролей уровня = ширина уровня дерева» — чтение аудита. _(nested-distinction, reflexive-level, audit-reading, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Два варианта нового различения из слова автора (08.12.2026) записаны двумя шагами роста на деревьях различений; показано, что шаги разные, что оба сохраняют прежнее (отсюда посылка роста в L5_as_Theorem.v), что из одного листа они дают ровно деревья, где у узла не меньше двух частей, и что запись 2, 3, 1 такими шагами не получается.
+> _Caveat:_ Математика элементарна: операции роста на конечных деревьях и класс деревьев без узлов с одной частью известны в комбинаторике. Чтение двух вариантов как двух шагов и чтение «число ролей уровня = ширина уровня» — чтение аудита, не формула автора. Деревья без меток. О новизне не говорится.
 
