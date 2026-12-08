@@ -21060,7 +21060,7 @@
   "lines": [
    1108
   ],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-01",
@@ -21081,7 +21081,7 @@
   "lines": [
    1108
   ],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-01",
@@ -55966,7 +55966,7 @@
    286,
    1190
   ],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-02",
@@ -55989,7 +55989,7 @@
    1190
   ],
   "auto": true,
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-02",
@@ -56082,7 +56082,7 @@
    286,
    1190
   ],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-02",
@@ -57421,7 +57421,7 @@
   "lines": [
    1190
   ],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-02",
@@ -57443,7 +57443,7 @@
    286,
    1190
   ],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-02",
@@ -133471,7 +133471,7 @@
   "lines": [
    777
   ],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-01",
@@ -133494,7 +133494,7 @@
    1078
   ],
   "auto": true,
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-01",
@@ -133984,7 +133984,7 @@
   "lines": [
    1077
   ],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-01",
@@ -135288,7 +135288,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 2, слово автора): было «иррефлексивность гарантирует отсутствие ∈-циклов». tos_hierarchy_models_meta_pair (MetaPairStrength.v): для порядка уровней нет петли, есть асимметрия, нет циклов любой длины (~ clos_trans Level level_lt L L) и нет бесконечного спуска — всё из level_lt_wf. Closed under the global context. Утверждения — о порядке уровней, а не об отношении element_at.",
   "lines": [],
-  "file_sha": "6b32f71364678c43b7b53e6bb7060d240fa15e3f"
+  "file_sha": "c60e4e2b4781aa9db9a239cfd993992ccc86d18e"
  },
  {
   "batch": "audit-part-10",

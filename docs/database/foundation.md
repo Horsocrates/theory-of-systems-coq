@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4292 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4305 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -3374,11 +3374,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An ElementZ and role-limit, a decide-elementZ, element-or-role-limit, not-both, element-36, role-limit-5/32/-3, and the H1 constructive half is a theorem.
 - **Role.** Vein-A H1 flagship (the constructive dichotomy as a theorem). Self-contained.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ целые (Element=квадрат vs role-limit). _Roles:_ разрешимость = роль (Element ∨ role-limit, не оба). _Rules:_ decide_elementZ; element_or_rolelimit; not_both. _P4:_ конечные целые (Element); «Element ИЛИ role-limit (и не оба)» — ТЕОРЕМА (36=Element, 5/32/-3=role-limit); конструктивная половина H1 доказана.
 - **Classical counterpart.** Deciding whether an integer is a perfect square is classical; NEW is the H1 vein-A flagship statement that the 'constructive half' (element OR role-limit, not both) is a THEOREM (36 element, 5/32/-3 role-limit).
 - **Tags.** foundation, H1, decidable, dichotomy, vein-A, new-framing
+- **Notes.** 08.12.2026 (аудит foundation, шаг 31, слово автора «Все А - делай»: 179-а): слова приведены к формулам на четырёх строках; имя итоговой теоремы оставлено как ярлык. Что держат формулы: decide_elementZ — для всякого целого D вопрос «есть ли у D рациональный квадратный корень» решён без аксиом, обе стороны доказаны конструктивно; места, где исключённое третье становится аксиомой, ни одна формула файла не называет (эта часть H1 стоит в комментариях); not_both по форме «не (A и не-A)», потому что role_limit D определён как ~ ElementZ D; комментарии к примерам называют матрицы, леммы — о числах 36, 5, 32 и −3 (матрицы входят в формулы в H1ConstructivityComputable.v). Новая лемма ElementZ_iff_integer_square: «D — элемент» ровно тогда, когда D — квадрат целого числа. Счёт: шапка называла 11 Qed при 8 утверждениях; стало 9, все без аксиом (Print Assumptions). В конце файла — итоговая заметка.
 
 **Lemmas (2):**
 
@@ -8419,12 +8420,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** The role-limit side of the finitization boundary is a graded ladder of omniscience principles (LLPO<-WLPO<-LPO<-LPO_omega, LPO->MP), proved 0-axiom as Prop-implications; the grading is CONSTRUCTIVE (LEM collapses every rung). Adds the cascade rung LPO_omega (Pi^0_2) and maps ToS boundary-objects to rungs.
 - **Role.** Places DynamicBoundaryLPO.v (N1++, MCT<->LPO) on a ladder; cites constructive RM (Bishop/Ishihara) and disclaims overlap with P4_Eliminates_*. Self-contained (Arith/Lia).
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith, Lia
 - **E/R/R.** _Elements:_ булева последовательность g; пара (a,b); поток-потоков a:nat->nat->bool; предикат fires; конечный поиск. _Roles:_ каждая ступень = сколько завершённой бесконечности требует вопрос; LEM = схлопывающий оракул; квантовая глубина вопроса = номер ступени. _Rules:_ LPO_omega->LPO->WLPO->LLPO, LPO->MP (конструктивный подъём); LEM->LPO, LEM->LPO_omega (классич. схлопывание); строгость = нужна модель (цитата, стоп). _P4:_ глубина видна ТОЛЬКО конструктивно/через P4 — классически лестница плоская. 'P4 тоньше классики' = известный мета-факт, машинно проверен через LEM->..., не открыт.
 - **Classical counterpart.** Constructive reverse mathematics: LPO -> WLPO -> LLPO, LPO -> MP (Bishop, Ishihara) and 'classically all collapse' are standard. NEW only as: a cascade rung LPO_omega with LPO_omega->LPO, and a boundary-object -> rung MAP for the ToS finitization program.
 - **Tags.** foundation, constructive-reverse-math, LPO, omniscience, finitization-boundary, synthesis, new-framing
-- **Notes.** Qed count 9 matches header.
+- **Notes.** Qed count 9 matches header. 08.12.2026 (аудит foundation, шаг 31, слово автора «Все А - делай»: 180-а): слова приведены к формулам на шести строках. Что держат формулы: следования LPO_omega -> LPO -> WLPO -> LLPO, LPO -> MP, LEM -> LPO, LEM -> LPO_omega, все без аксиом (LEM — посылка); строгость ступеней формулой не доказана и в шапке названа цитатой — слова «strictly more» и «genuinely ABOVE» заменены на «at least as much» и «not below»; недоказанные обращения в шапке были названы в обратную сторону, исправлено (LPO -/-> LPO_omega, WLPO -/-> LPO, LLPO -/-> WLPO). Новый раздел (пять утверждений, без аксиом): lpo_iff_wlpo_and_mp (LPO есть в точности WLPO вместе с MP), lem_gives_every_rung (под LEM держатся все пять принципов), LPO_is_the_LPO_of_the_dynamic_boundary (LPO этого файла и LPO файла DynamicBoundaryLPO.v — одно определение), single_flow_rung_is_LPO (MCT_nat <-> LPO: перенос теоремы boundary_frontier_is_lpo), cascade_rung_gives_single_flow (LPO_omega -> MCT_nat). Последние три — связка с уже доказанным в соседнем файле, не новый результат; у файла новая зависимость: From ToS Require foundation.DynamicBoundaryLPO. Счёт: 9 -> 14, все без аксиом. В конце файла — итоговая заметка.
 
 **Lemmas (10):**
 
@@ -14594,12 +14595,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Proves that strict order (irreflexivity + transitivity) suffices for asymmetry and absence of mediated cycles, exhibits (Z, <) as a strict order with infinite descent separating L5 from L4, and proves well-foundedness of Core level_lt.
 - **Role.** Foundational bridge extending GroundedOrderedStructure to Core.Level and supplying level_lt_wf and no_infinite_level_regress to downstream modules.
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Relations, Wellfounded, Arith, Wf_nat, ZArith, Lia; ToS: foundation.GroundedOrderedStructure, TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ Binary dependency relations R, infinite descending chains f : nat -> U, integer countermodel (Z, Z.lt), and Core.Level. _Roles:_ strict_order as the L5/Order role (cycle-freedom) and well_founded as the L4/Sufficient-Ground role (termination / anti-regress). _Rules:_ Strict order alone forbids cycles of any finite length; well-foundedness forbids infinite descent; (Z, <) separates the two; Core level_lt satisfies both. _P4:_ Identifies well-founded termination with the P4 finitization boundary H1 separating (nat, <) from unending descent in (Z, <).
 - **Classical counterpart.** Strict partial/total orders vs well-founded relations (Noetherian/artinian termination, e.g. (N, <) vs (Z, <)); mapped onto the ToS meta-pair L5 (Order) and L4 (Sufficient Ground).
 - **Tags.** foundation, order-theory, well-foundedness, meta-pair, countermodel, levels, 0-axioms
-- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 20 объявлений Closed under the global context. Леммы level_lt_wf и no_infinite_level_regress из этого файла служат опорными зависимостями для LevelAscent.v и KnowledgeTierLink.v. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 20 объявлений Closed under the global context. Леммы level_lt_wf и no_infinite_level_regress из этого файла служат опорными зависимостями для LevelAscent.v и KnowledgeTierLink.v. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 31, слово автора «Все А - делай»: 181-а): слова приведены к формулам на шести строках (знак «=» между обоснованностью и конечным спуском — одна стрелка; «on the SAME order <» — два отношения под одним знаком; четвёртый член итоговой теоремы — обоснованность level_lt, строгий порядок level_lt записан в LawsFromDistinction.v). Новая часть VII «what each strength lacks» (пять утверждений и определение step_rel, без аксиом): total_order_does_not_give_anti_regress (даже тотальный строгий порядок не останавливает спуск: целые числа), step_rel_wf, step_rel_not_transitive, wf_does_not_give_strict_order (обоснованное отношение может не быть строгим порядком: шаг «следующий» на натуральных числах не транзитивен), wf_closure_is_founded_strict_order (транзитивное замыкание обоснованного отношения есть строгий порядок и остаётся обоснованным). Тем самым раздельность доказана с обеих сторон. Чтение аудита, записано в итоговой заметке: запрет петель и циклов несёт и одна обоснованность (meta_pair_demands), строгий порядок добавляет к ней транзитивность. Горизонт: обратная стрелка «бесконечного спуска нет => обоснованность» в общем виде требует классической логики и зависимого выбора. Счёт: 17 -> 22, все без аксиом.
 
 **Lemmas (20):**
 
