@@ -3140,7 +3140,7 @@
     "title": "Gauge from distinction synthesis over Q: SM gauge group, zero free parameters (over-branded)",
     "topic": "SM gauge from distinction, valid ND, SM is valid / minimal depth-2, the decomposition is SM, roles match ERR, SU2 from primary / SU3 from nested / U1 from reflexive, and zero free parameters in gauge.",
     "role": "Distinction->SM synthesis. SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "вложенное различение; SM-калибровка.",
@@ -3161,7 +3161,8 @@
       "claim": "Калибровка из различения над Q: SU3×SU2×U1 из primary/nested/reflexive, ноль свободных параметров.",
       "caveat": "Соответствие настроено на 321; SM-from-distinction OVER-BRANDED, не вывод."
     },
-    "tags": ["foundation", "gauge", "distinction", "over-branded", "methods"]
+    "tags": ["foundation", "gauge", "distinction", "over-branded", "methods"],
+    "notes": "08.12.2026 (аудит foundation, шаг 37, слово автора «все А - делай»: 202-а): слова приведены к формулам на 23 строках. Что держат формулы: sm_gauge_from_distinction, decomposition_is_sm, su2_from_primary, su3_from_nested, u1_from_reflexive, zero_free_parameters_in_gauge, gauge_from_distinction_summary считывают числа, вписанные в sm_distinction, и считают n*n − 1; имя zero_free_parameters_in_gauge — метка (комментарий над теоремой говорит, что формула «ноль параметров» не доказывает). valid_nd — три ограничения NestedDistinction.v и глубина не меньше трёх; sm_minimal_depth2 распаковывает ограничение (граница 3 стоит в посылке). valid_nd набор [2,3,1] не вынуждает: проходит и [2,4,1] (valid_nd_does_not_force_231), и четырёхуровневый [2,3,1,5] (depth_three_premise_is_needed) — обрыв на третьем уровне есть постулат, а не вывод. [2,3,1] доказан при четырёх посылках (four_premises_give_231, мост к gauge_unique из GaugePositReduction.v для записи корневого файла): первое число 2, второе — наименьшее из тех, что не меньше двух и не равны двум, третье 1, уровней три; первое и третье числа заключения — сами посылки, доказано среднее. Посылки о наименьшем и о глубине обе нужны. Шаг «не повторять число ролей первого уровня» назван постулатом о числах (не L1). Отображение в группы — счёт n*n − 1 с отдельной константой для U(1); N ролей → SU(N) — постулат. Имена прежних утверждений не менялись; итоговая заметка в конце файла. 14 Qed (было 12), все замкнуты по Print Assumptions."
   },
   {
     "num": 262,
@@ -5727,7 +5728,7 @@
     "title": "SM gauge group [3,2,1] from nested distinctions (interpretive constraints)",
     "topic": "Defines a NestedDistinction (depth + roles-at-level), the SM distinction sm_distinction with decomposition [2,3,1], total 6 roles and 12 gauge generators, and three constraints (depth1 binary, depth2>=3 no-repeat, depth3 reflexive) it claims [2,3,1] uniquely satisfies — header admits the constraints are 'reasonable but partially interpretive'.",
     "role": "Foundation file 10/14 of the SM-from-distinction chain. Imports Distinction/ERRFromDistinction/LawsFromDistinction; defines nested_distinction_theorem_count := 25. Bottleneck per CLAUDE.md (sm_distinction, gauge_generators).",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["ToS: foundation.Distinction/ERRFromDistinction/LawsFromDistinction", "Stdlib: QArith/Lia/List/PeanoNat"],
     "err": {
       "elements": "NestedDistinction (depth, roles_at); декомпозиция [2,3,1]; всего 6 ролей.",
@@ -5751,7 +5752,8 @@
       "claim": "Формализует нарратив 'калибровочная группа SM [3,2,1] из вложенных различений' с тремя ограничениями, которым [2,3,1] удовлетворяет (всего 6 ролей, 12 генераторов).",
       "caveat": "ОВЕР-БРЕНД 'SM из различения': SU(3)xSU(2)xU(1) и 12 генераторов — эмпирический факт; здесь [2,3,1] не ВЫВОДИТСЯ, а закодирован в sm_distinction, а 'ограничения' (no-repeat/минимальность/терминал-3) частично интерпретативны (header признаёт). Доказательства — reflexivity/lia. Header и nested_distinction_theorem_count=25 расходятся с фактическими 17 Qed (дрейф)."
     },
-    "tags": ["foundation", "standard-model", "nested-distinction", "overbranded", "methods"]
+    "tags": ["foundation", "standard-model", "nested-distinction", "overbranded", "methods"],
+    "notes": "08.12.2026 (аудит foundation, шаг 37, слово автора «все А - делай»: 201-а, 203-а): слова приведены к формулам на 18 строках. Что держат формулы: числа 2, 3, 1 и глубина 3 вписаны в sm_distinction, леммы их считывают; три ограничения — определения, законы L1 и L4 ни в одну формулу не входят, ни одно доказательство не вызывает импортированную лемму. Граница второго уровня «не меньше трёх» есть ровно две посылки — «ролей не меньше двух» и «число не равно числу первого уровня» (depth2_no_repeat_is_two_premises); одной второй посылки мало (no_repeat_alone_does_not_give_the_bound). Вторая посылка — постулат файла о числах: тезис комментария «деление надвое на втором уровне — копия бинарного различения, нарушение L1» снят по слову автора от 08.12.2026 («Два варианта нового различения: новое в рамках данной системы (различие новой планеты в рамках Солнечной Системы) или различие внутри уже различенного (различие внутри атома выводит на новый уровень)»); два примера на натуральных числах: new_distinction_within_the_system_adds_a_part и distinction_inside_the_distinguished_is_new. sm_satisfies_constraints — проверка согласованности: [2,4,1] проходит те же ограничения (constraints_do_not_force_231); ровно три — при посылке о наименьшем (GaugePositReduction.v; для записи этого файла — four_premises_give_231 в GaugeFromDistinctionSynthesis.v). sm_beyond_depth3 верна по последней ветви вписанной функции; обрыв на третьем уровне — постулат. Групп в файле нет: gauge_generators — счёт n*n − 1, для U(1) отдельная константа; N ролей → SU(N) — постулат. Имена прежних утверждений не менялись; итоговая заметка в конце файла. 22 Qed (было 18), все замкнуты по Print Assumptions."
   },
   {
     "num": 332,
@@ -7607,7 +7609,7 @@
   {
     "num": 401, "path": "src/foundation/ThetaFromL2L3.v", "cluster": "foundation",
     "classical_counterpart": "The fact that a complex structure squares to -I (i^2=-1) and that a positive scalar theta with theta^2=1 forces theta=1. Elementary algebra. NEW only as the ToS argument that L2+L3 (complete exclusive binary partition) force theta=1, turning the unit-strength postulate into a theorem (feeding sin^2=3/13).",
-    "title": "theta=1 is a THEOREM from L2+L3: exact round trip => theta^2=1 => theta=1",
+    "title": "theta=1 under two premises: the exact round trip (L2+L3 as read) and theta>0",
     "topic": "Models the connection as theta*i (i = 2x2 [[0,-1],[1,0]], i^2=-I); L2+L3 require an EXACT negation round trip (theta i)^2=-I, forcing theta^2=1 and (with theta>0) theta=1; theta<1 leaves a gap (L3), theta>1 overlap (L2). Then sin^2=3/13 is deductive given the chain.",
     "role": "Self-contained (QArith/Qabs). Supplies the forced theta=1 subtheorem reused by SinThetaWDerivationStatus.v (pillar 1) and the broader sin^2=3/13 cluster. The 'missing link' de-postulating theta=1.",
     "qed": 15, "admitted": 0, "axioms": 0,
