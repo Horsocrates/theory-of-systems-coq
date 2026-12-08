@@ -6,11 +6,11 @@
     A exists), additional = permitted role (filling contingent), form =
     ELEMENT occupying the role; the modal square realized on role statuses;
     the empty cell (a critical characteristic mutable in its essence) as an
-    impossible construction — change of a necessary role is not a change of
-    A but another A; and the four aspects of identity (Ship of Theseus,
-    AR vol. 2 ch. 11) as four criteria over one substrate — machine-checked
-    Hobbes table: no contradiction, different answers to different questions;
-    identity of a process held by its constitution while elements flow.
+    impossible construction — with a necessary role changed there stands
+    not-A taken for A (the author's word of 29.11.2026); the four aspects of
+    identity (Ship of Theseus, AR vol. 2 ch. 11) as four criteria over one
+    record — the Hobbes table computed from its fields, two of them flags
+    written by hand; the ship in time: planks flow, shape and flags stand.
 
     Elements: fillings (element per role — the form); ships (substrate with
               planks, shape, history, recognition); moments of time.
@@ -19,12 +19,12 @@
               functional / conceptual); modal layers on role statuses.
     Rules:    well-manifestedness (necessary filled, forbidden empty);
               same A = same constitution; essence always manifest while A
-              exists; potential status only for permitted roles; change of
-              a necessary role = other A (never an alteration of the same);
+              exists; potential status only for permitted roles; with another
+              status of a necessary role — not the same A (not-A taken for A);
               verdict of "the same?" depends on the criterion — the question
               is incomplete until the criterion is named.
-    Status:   all proved; self-contained (no ToS imports).
-    STATUS: 17 Qed, 0 Admitted, 0 axioms
+    Status:   all proved; self-contained (no ToS imports); what the formulas hold: the closing note.
+    STATUS: 26 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: July 2026
 *)
 
@@ -56,8 +56,8 @@ Definition same_A (c1 c2 : Constitution) : Prop := forall r, c1 r = c2 r.
 Lemma same_A_refl : forall c, same_A c c.
 Proof. intros c r. reflexivity. Qed.
 
-(** The essence is always manifest while A exists: a necessary role
-    cannot stand empty (TZh-V3). *)
+(** The essence is always manifest while A exists (TZh-V3): the first
+    half of the definition well_manifested, read back for one role. *)
 Theorem essence_always_manifest : forall c f r,
   well_manifested c f -> c r = RNecessary -> exists e, f r = Some e.
 Proof. intros c f r W H. destruct (W r) as [Hn _]. exact (Hn H). Qed.
@@ -111,8 +111,8 @@ Theorem permitted_may_be_filled :
   human_c 1 = RPermitted /\ f_full 1 = Some 20.
 Proof. split; [apply human_full_wm | split; reflexivity]. Qed.
 
-(** A1 -> A2: elements change (10 -> 11), the permitted role empties,
-    the constitution is untouched — identity stands. *)
+(** A1 -> A2: elements change (10 -> 11), the permitted role empties; both
+    fillings manifest ONE constitution (the same_A conjunct is reflexivity). *)
 Theorem manifestation_varies_identity_stands :
   same_A human_c human_c /\
   f_full 0 = Some 10 /\ f_sparse 0 = Some 11 /\
@@ -136,9 +136,9 @@ Definition other_c : Constitution :=
 Theorem change_necessary_is_other_A : ~ same_A human_c other_c.
 Proof. intros H. specialize (H 0). simpl in H. discriminate. Qed.
 
-(** The empty cell in general: a critical characteristic mutable in
-    its essence is impossible — changing the status of a necessary
-    role yields ANOTHER A, never an altered same A (TZh-V2). *)
+(** The empty cell in general (TZh-V2): a critical characteristic mutable
+    in its essence is impossible — with another status of a necessary role
+    the constitution is not the same A: not-A taken for A, never A altered. *)
 Theorem critical_mutable_impossible : forall c1 c2 r,
   c1 r = RNecessary -> c2 r <> RNecessary -> ~ same_A c1 c2.
 Proof.
@@ -159,7 +159,7 @@ Definition layer_of (s : RoleStatus) (fill : option nat) : Layer :=
   | RForbidden, _      => LImpossible
   end.
 
-(** All four layers realized on the constitution of one system. *)
+(** The four rows of the table layer_of, read back (on one constitution: section 5). *)
 Theorem square_covered :
   layer_of RNecessary (Some 0) = LNecessary /\
   layer_of RPermitted (Some 0) = LActual /\
@@ -167,12 +167,12 @@ Theorem square_covered :
   layer_of RForbidden None     = LImpossible.
 Proof. repeat split; reflexivity. Qed.
 
-(** A forbidden role is never manifest in a well-manifested A. *)
+(** A forbidden role is never manifest: the second half of well_manifested, read back. *)
 Theorem forbidden_never_manifest : forall c f r,
   well_manifested c f -> c r = RForbidden -> f r = None.
 Proof. intros c f r W H. destruct (W r) as [_ Hf]. exact (Hf H). Qed.
 
-(** The essence sits in the necessary layer whatever its form. *)
+(** The necessary status gives the necessary layer whatever the filling (a row of layer_of). *)
 Theorem essence_layer_stable : forall fill,
   layer_of RNecessary fill = LNecessary.
 Proof. intros [e|]; reflexivity. Qed.
@@ -204,10 +204,10 @@ Definition original   : Ship := mkShip [1; 2; 3] 0 true  true.
 Definition maintained : Ship := mkShip [4; 5; 6] 0 true  true.
 Definition rebuilt    : Ship := mkShip [1; 2; 3] 0 false false.
 
-(** The Hobbes table, machine-checked: the maintained ship is the same
-    functionally and conceptually, the rebuilt one — materially; both
-    are the same structurally. No contradiction: different answers to
-    different questions. *)
+(** The Hobbes table, computed from the fields of three records (the flags
+    continuous and recognized are written by hand): the maintained ship is
+    the same functionally and conceptually, the rebuilt one — materially;
+    both structurally. Different answers to different questions. *)
 Theorem hobbes_table :
   material_same   original maintained = false /\
   material_same   original rebuilt    = true  /\
@@ -227,9 +227,9 @@ Proof. intros H. discriminate H. Qed.
 
 (* ---------------- identity as process ---------------- *)
 
-(** The maintained ship through time: elements flow, the constitution
-    (shape, continuous role-filling) stands — the identity of a
-    process is held by its rule, not by its states. *)
+(** The maintained ship through time: the planks flow; the shape and the
+    flags are constants of ship_at and stand at every t. The reading of the
+    text: the identity of a process is held by its rule, not by its states. *)
 Definition ship_at (t : nat) : Ship :=
   mkShip [t + 1; t + 2; t + 3] 0 true true.
 
@@ -245,12 +245,141 @@ Proof. reflexivity. Qed.
 (** ** 4. Registry entry: change of essence passed off as alteration *)
 (* ================================================================ *)
 
-(** "The same A, just changed in its essence" — the substitution: a
-    different criterion means a different A; there is a role where the
-    constitutions disagree, and identity fails. *)
+(** "The same A, just changed in its essence" — the substitution: with a
+    different criterion there stands not-A taken for A; there is a role
+    where the constitutions disagree, and same_A fails. *)
 Theorem essence_change_is_other_A :
   ~ same_A human_c other_c /\ (exists r, human_c r <> other_c r).
 Proof.
   split; [exact change_necessary_is_other_A |].
   exists 0. simpl. discriminate.
 Qed.
+
+(* ================================================================ *)
+(** ** 5. What the words promise, as formulas (added 08.12.2026)     *)
+(* ================================================================ *)
+
+(** Replace the filling of one role. *)
+Definition set_fill (f : Filling) (r : nat) (x : option nat) : Filling :=
+  fun r' => if Nat.eqb r' r then x else f r'.
+
+Lemma set_fill_same : forall f r x, set_fill f r x r = x.
+Proof. intros f r x. unfold set_fill. rewrite Nat.eqb_refl. reflexivity. Qed.
+
+Lemma set_fill_other : forall f r x r', r' <> r -> set_fill f r x r' = f r'.
+Proof.
+  intros f r x r' H. unfold set_fill.
+  destruct (Nat.eqb r' r) eqn:E; [apply Nat.eqb_eq in E; contradiction | reflexivity].
+Qed.
+
+(** The form may change in every filled role: another element in the
+    same role leaves A well-manifested. *)
+Theorem refilling_keeps_manifestation : forall c f r e e',
+  well_manifested c f -> f r = Some e ->
+  well_manifested c (set_fill f r (Some e')).
+Proof.
+  intros c f r e e' W Hf r'. destruct (Nat.eq_dec r' r) as [-> | Hne].
+  - rewrite set_fill_same. split.
+    + intros _. exists e'. reflexivity.
+    + intros Hc. destruct (W r) as [_ Hforb]. rewrite (Hforb Hc) in Hf. discriminate.
+  - rewrite (set_fill_other f r (Some e') r' Hne). exact (W r').
+Qed.
+
+(** A permitted role may be emptied: A stays well-manifested. *)
+Theorem emptying_permitted_keeps_manifestation : forall c f r,
+  well_manifested c f -> c r = RPermitted ->
+  well_manifested c (set_fill f r None).
+Proof.
+  intros c f r W Hp r'. destruct (Nat.eq_dec r' r) as [-> | Hne].
+  - rewrite set_fill_same. split.
+    + intros Hc. rewrite Hp in Hc. discriminate.
+    + intros _. reflexivity.
+  - rewrite (set_fill_other f r None r' Hne). exact (W r').
+Qed.
+
+(** A necessary role may not: with a necessary role emptied the filling
+    is not a manifestation of A. *)
+Theorem emptying_necessary_breaks_manifestation : forall c f r,
+  c r = RNecessary -> ~ well_manifested c (set_fill f r None).
+Proof.
+  intros c f r Hn W. destruct (W r) as [Hnec _].
+  destruct (Hnec Hn) as [e He]. rewrite set_fill_same in He. discriminate.
+Qed.
+
+(** same_A compares the status of EVERY role: a constitution with another
+    status of any role is not the same A. *)
+Theorem status_change_is_not_same_A : forall c1 c2 r,
+  c1 r <> c2 r -> ~ same_A c1 c2.
+Proof. intros c1 c2 r H Hs. exact (H (Hs r)). Qed.
+
+(** One constitution, two different manifestations. *)
+Theorem one_constitution_two_manifestations :
+  well_manifested human_c f_full /\ well_manifested human_c f_sparse /\
+  (exists r, f_full r <> f_sparse r).
+Proof.
+  split; [apply human_full_wm | split; [apply human_sparse_wm |]].
+  exists 0. simpl. discriminate.
+Qed.
+
+(** The four layers on ONE constitution (human_c), over its two
+    manifestations. *)
+Theorem square_on_one_constitution :
+  layer_of (human_c 0) (f_full 0)   = LNecessary /\
+  layer_of (human_c 1) (f_full 1)   = LActual /\
+  layer_of (human_c 1) (f_sparse 1) = LPotential /\
+  layer_of (human_c 2) (f_full 2)   = LImpossible.
+Proof. split; [| split; [| split]]; reflexivity. Qed.
+
+(** The potential layer occurs only on a permitted role that stands empty. *)
+Theorem potential_only_for_permitted :
+  forall (c : Constitution) (f : Filling) (r : nat),
+  layer_of (c r) (f r) = LPotential -> c r = RPermitted /\ f r = None.
+Proof.
+  intros c f r H. destruct (c r); destruct (f r); simpl in H;
+    try discriminate. split; reflexivity.
+Qed.
+
+(* ================================================================ *)
+(** ** CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD             *)
+(* ================================================================ *)
+
+(** 1. THE MODEL. A constitution gives every role a status (necessary /
+       permitted / forbidden); a filling puts an element or nothing into
+       every role; well_manifested is DEFINED as: necessary roles filled,
+       forbidden roles empty. same_A compares two constitutions role by
+       role and takes no fillings.
+
+    2. READ BACK FROM THE DEFINITIONS. essence_always_manifest and
+       forbidden_never_manifest are the two halves of well_manifested;
+       square_covered and essence_layer_stable are rows of the table
+       layer_of; same_A_refl is reflexivity of the role-by-role equality.
+
+    3. NOT THE SAME A. critical_mutable_impossible,
+       change_necessary_is_other_A and essence_change_is_other_A (its
+       first conjunct repeats the previous one) state ~ same_A: a
+       constitution with another status of a necessary role is not the
+       same A. The words of the text: there stands not-A taken for A (the
+       author's word of 29.11.2026; the formula of 21.07.2026 read
+       "another A", and two theorem names keep it as labels cited by pages).
+       The formula holds for a role of any status
+       (status_change_is_not_same_A): same_A compares every role.
+
+    4. WHAT SINGLES OUT THE NECESSARY ROLE is manifestation: emptying a
+       permitted role keeps well_manifested, emptying a necessary role
+       breaks it (emptying_permitted_keeps_manifestation,
+       emptying_necessary_breaks_manifestation); another element in a
+       filled role of any status keeps it (refilling_keeps_manifestation).
+       One constitution has different manifestations
+       (one_constitution_two_manifestations); the four layers stand on the
+       one constitution human_c (square_on_one_constitution); the potential
+       layer occurs only on a permitted role that stands empty
+       (potential_only_for_permitted).
+
+    5. THE SHIP. hobbes_table, verdict_depends_on_criterion, process_identity
+       and elements_flow are computed from the fields of the record Ship;
+       continuous and recognized are flags written by hand for the three
+       ships. The record Ship is not connected with Constitution / same_A:
+       that the four criteria are four constitutions over one substrate is
+       the reading of the text.
+
+    PRICE (Print Assumptions): every statement of the file is closed (no axioms). *)
