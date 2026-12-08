@@ -2,7 +2,7 @@
 title: "Chapter 7. Synthesis: One Diagonal, One Discriminant"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/15 Вычисления и граница финитизации/07 Синтез одна диагональ, один дискриминант.md"
-sourceBlob: 6ef08bd35b2de4f36d951dab509a7d17b97a43e2
+sourceBlob: c09326fd978eb7279cccb99a8c7219e196eb546d
 translated: 2026-10-20
 status: draft
 ---
@@ -35,7 +35,7 @@ Where exactly the honest tiers run—just as in the finales of the previous part
 
 **0 axioms (dominant).**  The diagonal side (halting, Rice, Cantor over Boolean predicates, Kolmogorov ${}+{}$ the Lawvere root); Element decidability (bounded halting, regular languages, the discriminant atlas, choice without AC); type safety ${}+{}$ fuel; the complexity framework. Everything is machine-checked and 0-axiom.
 
-**classic (L3)${}+{}$L4 — only one face.**  *The uncountability of the completed continuum* (a separate, stronger layer; cf. Part IV). The contrast is the point: halting and Cantor-over-predicates do *not* require classic—the Element side is constructive.
+**classic (L3)${}+{}$L4 — only one face.**  *The dichotomy of the completed continuum*—“at most countable or contains a perfect subset” (a separate, stronger layer; cf. Part IV). The contrast is the point: halting, Cantor-over-predicates, and the uncountability of the interval itself do *not* require classic—the Element side is constructive.
 
 **Zero domain axioms.**  As in Part XIV: not a single subject-matter axiom. The logical price appears only in the layer of the completed continuum (Part IV), not in the computational core of XV.
 
@@ -63,7 +63,7 @@ Where exactly the honest tiers run—just as in the finales of the previous part
 
 **To physics (quantum computation).**  The same Element / role-limit cut applies to quantum processes: a finite circuit depth is an Element, the idealized limit is a role-limit.
 
-**To Part IV (uncountability).**  The ring closes: the uncountability of the completed continuum is *the same* diagonal as halting and Cantor. This is *one diagonal pattern*, but on different formal tiers: the constructive Boolean diagonal in XV (0 axioms) and the classical layer of the completed continuum (L3${}+{}$L4) in IV.
+**To Part IV (uncountability).**  The ring closes: the uncountability of the interval is *the same* diagonal as halting and Cantor, and likewise without assumptions. This is *one diagonal pattern*; the classical layer (L3${}+{}$L4) begins in IV one step further—with the dichotomy of the completed continuum.
 
 **To Part XIV (the category).**  Computation is the finitization kernel of the categorical metalanguage: limits-as-processes (P4) and decidability at a finite stage are its algorithmic face.
 

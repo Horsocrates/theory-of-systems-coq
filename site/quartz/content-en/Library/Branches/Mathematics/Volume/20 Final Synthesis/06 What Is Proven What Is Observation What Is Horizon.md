@@ -2,7 +2,7 @@
 title: "Chapter 6. What Is Proved, What Is an Observation, What Is a Horizon"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md"
-sourceBlob: d596fb19d9eada62d3a0455a38f3b714ffb1acd8
+sourceBlob: 6089e965b7e22a775d704b0ec0d7c3b9b78b83d4
 translated: 2026-10-20
 status: draft
 ---
@@ -29,7 +29,7 @@ Every key statement of our final registry stands in exactly one of the three reg
 
 The solid floor of the volume is its machine core ([[Formalization]]): *not a single* open gap (0 `Admitted`), and all of it on a surprisingly narrow axiom picture[^1].
 
-**Where the classical layer appears.** The Law of Excluded Middle (L3) is used above all in talk of the completed side—of the continuum, of uncountability, of a perfect subset. The witness parameter (connected with $L4$—Sufficient Reason) turns proved existence into a presentable object. The Element side—that of terminating processes—does not require it: it is *zero-axiom*, and this is checkable for each of its summary theorems.
+**Where the classical layer appears.** The Law of Excluded Middle (L3) is used above all in talk of the completed side—of the structure of the continuum, of a perfect subset; the uncountability of the interval itself is proved without assumptions. The witness parameter (connected with $L4$—Sufficient Reason) turns proved existence into a presentable object. The Element side—that of terminating processes—does not require it: it is *zero-axiom*, and this is checkable for each of its summary theorems.
 
 **One honest conditionality.** There is a single place where the volume rests on a domain estimate: in the Navier–Stokes problem regularity stands *conditionally*—on the bound on the triadic interaction, which is honestly named load-bearing[^2]. Elsewhere additional dependencies are either absent or explicitly brought out and checkable.
 

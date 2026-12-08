@@ -2,7 +2,7 @@
 title: "Chapter 1. The Finitization Boundary"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/20 Заключительный синтез/01 Граница финитизации.md"
-sourceBlob: 9c552244f4667ab10eef6e94a029623bed3e468e
+sourceBlob: 9937439ae48a9b66a0f3aac64212d03e576aa787
 translated: 2026-10-20
 status: draft
 ---
@@ -70,7 +70,7 @@ It is essential that in space *only* the number responsible for the trace (twice
 
 Now the main point. Let us look not at the content of the demarcations but at their *axiom price*.
 
-All the listed results of the Element side—the finite orders of rotations, rational probabilities, the crystallographic restriction, the operator no-go—are proved *without axioms*. The very *non-termination* of the role-limit is constructive too: the impossibility of a rational terminus for $\sqrt2,\sqrt3,\sqrt5$ is proved without classical choice. The classical axiom price appears not with the role-limit as a process but where the talk is of a *completed* continuum object: the spectral dichotomy and the uncountability of the interval, in the current formalization, *inherit* the Law of Excluded Middle ($L3$) and the associated witness parameter[^10].
+All the listed results of the Element side—the finite orders of rotations, rational probabilities, the crystallographic restriction, the operator no-go—are proved *without axioms*. The very *non-termination* of the role-limit is constructive too: the impossibility of a rational terminus for $\sqrt2,\sqrt3,\sqrt5$ is proved without classical choice. The classical axiom price appears not with the role-limit as a process but where the talk is of a *completed* continuum object: the spectral dichotomy and the dichotomy of closed collections of processes, in the current formalization, *inherit* the Law of Excluded Middle ($L3$) and the associated witness parameter[^10]. The uncountability of the interval itself is proved without assumptions.
 
 This is no accident.
 

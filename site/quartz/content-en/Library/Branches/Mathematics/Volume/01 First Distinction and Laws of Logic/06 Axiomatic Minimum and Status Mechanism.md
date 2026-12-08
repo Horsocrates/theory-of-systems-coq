@@ -2,7 +2,7 @@
 title: "Chapter 6. The Axiomatic Minimum and the Status Mechanism"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/01 Перво-различие и законы логики/06 Аксиоматический минимум и механизм статуса.md"
-sourceBlob: 3f9d15818aef7f4520ef84125d2126f00f5b81ce
+sourceBlob: ccb0c406ca6789df92de7ba464af5aec31378557
 translated: 2026-10-20
 status: draft
 ---
@@ -1371,8 +1371,7 @@ scheme; but it is not yet backed by a machine-checked registration of the
 whole mechanism.
 
 **A remark on two files: `AC_is_L5` and the exclusion of AC.** 
-Let us separately note a place that requires care—and, apparently,
-synchronization in the repository itself. The file
+Let us separately note a place that requires care. The file
 `P4_Eliminates_AC.v` contains the theorem `AC_is_L5`
 (and the equal theorem `P4_eliminates_AC`):
 
@@ -1385,22 +1384,20 @@ $$
 that is, choice over an *$\mathbb{N}$-indexed* family of nonempty
 lists—the index $i$ ranges over *all* of $\mathbb{N}$, with no finite
 bound. The file `P4ProhibitsAC.v`, by contrast, defines `AC_on_nat` with
-*the same* signature ($\mathbb{N} \to \texttt{list nat}$) and proves that it
-entails completed infinity and is therefore incompatible with $P4$. An
-apparent tension results: one theorem presents $\mathbb{N}$-indexed
-choice as a constructive “$L5$,” the other as something $P4$ does not
-admit. Only the *finite* version is constructively
-indisputable—`finite_choice` with an explicit finite index $n < N$—and it
-is indeed present in both files. The correct position for the volume is
-this: *finite* choice (over a list, over a finite index) is constructive
-and compatible with $P4$; *process* choice over stages is compatible with
-$P4$ only when presented as a stage function, not as a completed graph;
-and the $\mathbb{N}$-indexed theorem `AC_is_L5` in its current form is a
-place that should be reconciled in the repository with `P4ProhibitsAC.v`
-(by restricting `AC_is_L5` to a finite index or by explicitly marking it
-as a statement about a stage-wise, not a completed, function). Until such
-synchronization, the volume must not present the conflict between $P4$ and
-AC as already fully disentangled formally.
+*the same* signature ($\mathbb{N} \to \texttt{list nat}$) and proves that the
+graph of the choice function—the collection of pairs “index, chosen
+value,” taken as a completed whole—is incompatible with $P4$. The tension
+between the files is only apparent here, and the second file disentangles
+it itself. Its theorem `AC_on_nat_as_rule` repeats `AC_is_L5`: choice as
+a *rule*—the head of the list at the presented index—is a theorem. Its
+theorem `completed_graph_contradicts_P4` shows that what is incompatible
+with $P4$ is the *reading* of a function as a completed graph, and this
+holds for the graph of any everywhere-defined function, not only of a
+choice function. The position of the volume is this: *finite* choice
+(over a list, over a finite index) is constructive and compatible with
+$P4$; $\mathbb{N}$-indexed choice is compatible with $P4$ as a rule that
+answers a presented index, and incompatible with $P4$ as a completed
+graph.
 
 Having fixed the status mechanism through $E/R/R$ as a construction that
 performs in ToS the work of the Axiom of Choice without accepting it, let

@@ -2,7 +2,7 @@
 title: "Chapter 4. From Position to Process"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/03 От натуральных к рациональным/04 От позиции к процессу.md"
-sourceBlob: 541430684dc4a7b979c33ff26447a21f091bd1c8
+sourceBlob: ec69e019067a250969ff79e8502abdf25a911aa0
 translated: 2026-10-20
 status: draft
 ---
@@ -1094,7 +1094,7 @@ numbers as processes is the task of Part IV.
 [^15]: The file `Archimedean_ERR.v` states explicitly that the Archimedean property is a statement about processes: for every precision the halving process attains it, and no completed infinity is required for this.
 [^16]: The definition `is_Cauchy` and the theorems of this section are in the file `ShrinkingIntervals_ERR.v` of the ToS Rocq repository. A reservation is in order: different files of the formalization use equivalent technical variants of the Cauchy condition—with indices $n > N$ (as in `ShrinkingIntervals_ERR.v` and `Archimedean_ERR.v`) or with indices $N \le n$ (as in the file `ProcessCore.v`). In substance they express one and the same thing—from some step on, all further terms of the process are mutually close—and they translate into each other by shifting the index by one; the chapter therefore speaks of one property in substance, written in equivalent forms, rather than of a *single* definition.
 [^17]: The theorem `shrinking_interval_Cauchy` of the file `ShrinkingIntervals_ERR.v`: if the width of nested intervals decreases like the halving fractions, then a process that stays inside them satisfies the property `is_Cauchy`. The proof rests on the Archimedean property (§ 4.6).
-[^18]: The difference in the logical environment of the files is also worth noting. The proof of the irrationality of $\sqrt{2}$ (§ 4.2, the file `Sqrt2Irrational.v`) is fully constructive—without the law of excluded middle. The general file `ShrinkingIntervals_ERR.v`, by contrast, works in the classical environment of ToS: it imports `ToS_Axioms` and classical logic (`Classical_Pred_Type`) for some limit arguments, and the comment in the file says so explicitly. This is the use of the already accepted formal layer of ToS—the law of excluded middle $L3$, which belongs to the foundations (Part I)—not a new axiom of the present chapter. The constructiveness of the proof of $\sqrt{2} \notin ℚ$ and the reliance on classical logic in the general theory of shrinking intervals are different statuses, and they should not be conflated.
+[^18]: The difference in the logical environment of the files is also worth noting. The proof of the irrationality of $\sqrt{2}$ (§ 4.2, the file `Sqrt2Irrational.v`) is fully constructive—without the law of excluded middle. The general file `ShrinkingIntervals_ERR.v`, by contrast, works in the classical environment of ToS: it imports `ToS_Axioms` and classical logic (`Classical_Pred_Type`), and the comment in the file says so explicitly. But an environment is not a support: the theorems of the file that the chapter cites (`shrinking_interval_Cauchy`) and that will be needed later (`unit_interval_uncountable_trisect_v2`) are closed under `Print Assumptions`—the axiom `classic` is not applied in their proofs. Importing the classical module and using the law of excluded middle in a proof are different things, and they should not be conflated.
 
 ---
 

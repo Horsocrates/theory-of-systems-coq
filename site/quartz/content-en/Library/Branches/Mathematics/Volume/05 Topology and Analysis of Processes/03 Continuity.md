@@ -2,7 +2,7 @@
 title: "Chapter 3. Continuity"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/05 Топология и анализ процессов/03 Непрерывность.md"
-sourceBlob: 635d1064e7cf184a6a37464bd9411929d3acab47
+sourceBlob: dc57ab273742ed6d1cbb032333cb9c07fca54a7b
 translated: 2026-10-20
 status: draft
 ---
@@ -33,7 +33,7 @@ From this follows a key fact about the structure of the chapter. Both main theor
 
 As in Chapter 5.2, let us agree on words in advance; otherwise the theorems of this chapter will sound more alarming than they should.
 
-The proofs of the intermediate value theorem and the extreme value theorem *use the axiom* `classic`, an object from the file `ToS_Axioms.v`. But `classic` is a *technical Rocq axiom that implements an ontological law of logic* of ToS, not a foreign crutch or a concession to looseness: it is the Law of Excluded Middle, $L3$, in the form in which Rocq accepts it.
+The proof of the extreme value theorem *uses the axiom* `classic`, an object from the file `ToS_Axioms.v`; the intermediate value theorem, as the `Print Assumptions` check showed, does without assumptions. But `classic` is a *technical Rocq axiom that implements an ontological law of logic* of ToS, not a foreign crutch or a concession to looseness: it is the Law of Excluded Middle, $L3$, in the form in which Rocq accepts it.
 
 The difference is one of principle. In purely constructive mathematics the appearance of `classic` would be an admission of weakness. In ToS it is not: $L3$ is a law of logic of ToS, accepted at the level of the system itself (Part I). When a proof “uses `classic`,” it does not depart from rigor: it *explicitly takes into account* that it rests on a law of logic of ToS. Therefore, whenever the chapter marks an appeal to $L3$, this is an *honest accounting of the level*, not an alarm signal. Throughout the rest of the chapter, the recurring reference “as agreed in § 3.1” points here.
 
@@ -41,7 +41,7 @@ The difference is one of principle. In purely constructive mathematics the appea
 
 The chapter goes from the notion to the theorems. First comes continuity as such: its topological face (§ 3.2) and the discussion, central for the chapter, of uniform continuity and the boundary of $ℚ$ (§ 3.3). Then the first great theorem, the intermediate value theorem, through bisection (§ 3.4) and on three levels of typing (§ 3.5). Then the second, the extreme value theorem, through grid refinement (§ 3.6), in two versions of the formalization (§ 3.7). And finally the uniform limit of continuous functions and the summary of the chapter (§ 3.8).
 
-There are nine supporting files, all checked against the repository verbatim. The topological layer of continuity is axiom-free; the intermediate value and extreme value theorems have $L3$ explicitly accounted for.
+There are nine supporting files, all checked against the repository verbatim. The topological layer of continuity and the intermediate value theorem are axiom-free; the extreme value theorem has $L3$ explicitly accounted for.
 
 ## Continuity: The Topological Face
 
@@ -263,7 +263,7 @@ Let us read it carefully: there are two points of precision here at once.
 
 *Second, the conclusion.* The theorem gives not “a point $c$ with $f(c) = 0$” but a process $c$—a Cauchy process lying in $[a,b]$—for which `equiv (apply_to_process f c) (fun _ => 0)`. This means that the process of values $f(c)$ is *equivalent to the zero process*. Not “$f(c)$ is literally zero,” but “the process $f(c)$ is arbitrarily close to zero.” The difference is one of principle and again comes from $P4$: a literal root over $ℚ$ may not exist (it is irrational), but a process whose values under $f$ indistinguishably approach zero *exists* and *has been built*: it is the bisection itself.
 
-And, as agreed in § 3.1, a word about the basis. The proof relies on the Archimedean property of $ℚ$ and, through it, on `classic`, an axiom that comes into the file from `Archimedean_ERR`. As agreed, `classic` is the technical Rocq implementation of $L3$. Appealing to it is an explicit accounting of the level. The choice of a half itself, let us note, is constructive (`Qlt_le_dec`); $L3$ is needed not for the choice but in the Archimedean part of the argument.
+And, as agreed in § 3.1, a word about the basis. The proof relies on the Archimedean property of $ℚ$, and that property is proved constructively: there are no axioms in `Archimedean_ERR`. For `IVT_process` the command `Print Assumptions` answers “Closed under the global context”—the theorem rests on no assumption at all. The choice of a half is constructive (`Qlt_le_dec`), and $L3$ was not needed in this argument.
 
 ## The IVT on Three Levels
 
@@ -277,7 +277,7 @@ On the first level the root was a `RealProcess`: a function $ℕ \to ℚ$, a bar
 
 The main work here is to build *compatibility bridges*. The snag is technical: the Cauchy property is defined in two slightly different ways. `Archimedean_ERR`, where the bisection came from, formulates it through the condition $(m > N)$; `ProcessCore` formulates it through $(N \le m)$. The conditions are equivalent—up to a shift of $N$ by one—but formally they are different predicates, and before carrying the theorem over, one has to prove their equivalence. Having proved it, we obtain the bridges: `cauchy_compat` (the Cauchy properties coincide), `interval_compat` (the definitions of “lying in $[a,b]$” coincide), `equiv_compat` (the definitions of equivalence of processes coincide). Along these bridges the intermediate value theorem is rewritten in the types of `ProcessCore` as `process_IVT`, and `ivt_convergence_rate` fixes the rate, $1/2$. All this is the content of the file `ProcessIVT.v` (175 lines).
 
-There are no new mathematical difficulties at this level: bisection and its convergence have already been proved, and here there is only a careful joining of the theorem to the process language of ToS. Nor does this level bring in axioms of its own: it inherits `classic` from `IVT_ERR`, adding nothing to it.
+There are no new mathematical difficulties at this level: bisection and its convergence have already been proved, and here there is only a careful joining of the theorem to the process language of ToS. Nor does this level bring in axioms: `process_IVT`, like the theorem of `IVT_ERR`, is proved without assumptions.
 
 ### The Level of the Type: The Root as a CauchySeq
 
@@ -462,7 +462,7 @@ The summary of the chapter comes as three lists, following the discipline of the
 **What this rests on.**
 
 - The topological face of continuity, on pure construction, without axioms (`Topology.v`).
-- The intermediate value and extreme value theorems, on $L3$: `classic` comes into `IVT_ERR` through the Archimedean property, and into `EVT_ERR` and `EVT_idx` directly. This is an explicit accounting of the level, not a flaw: `classic` is the technical Rocq implementation of the Law of Excluded Middle of ToS.
+- The intermediate value theorem is proved without assumptions (`IVT_process`, `process_IVT`, `ivt_cauchy_real`); the extreme value theorem, on $L3$: `classic` comes into `EVT_ERR` and `EVT_idx` directly. This is an explicit accounting of the level, not a flaw: `classic` is the technical Rocq implementation of the Law of Excluded Middle of ToS.
 
 **Not built in this chapter.**
 
@@ -480,7 +480,7 @@ Chapter 5.3 has taken continuity from the $\delta$-$\varepsilon$ definition to t
 
 *The summary of the chapter comes in three parts. First: what is built. The topological face of continuity over $ℚ$—the definition, the algebra of continuous functions, the preimage theorem—is built constructively, without axioms, within the file `Topology.v`. Uniform continuity is furnished with a constructive bridge—the Lipschitz property implies uniform continuity—in place of the Heine–Cantor theorem, which is unprovable over $ℚ$. The intermediate value theorem is proved on three levels of typing, the extreme value theorem in two versions; the uniform limit of continuous functions is continuous.*
 
-*Second: what this rests on. The topological face of continuity rests on pure construction. The intermediate value and extreme value theorems rest on $L3$, the Law of Excluded Middle of ToS. The technical Rocq axiom `classic` is an implementation of $L3$; appealing to it is an explicit accounting of the level of a proof, not a departure from rigor.*
+*Second: what this rests on. The topological face of continuity rests on pure construction. The intermediate value theorem is proved without assumptions; the extreme value theorem rests on $L3$, the Law of Excluded Middle of ToS. The technical Rocq axiom `classic` is an implementation of $L3$; appealing to it is an explicit accounting of the level of a proof, not a departure from rigor.*
 
 *Third: what remains open. The Heine–Cantor theorem is false over $ℚ$: this is a mathematical fact. The process of positions of the maximum over $ℚ$ need not be Cauchy; only the convergence of the process of values is proved. The canonical hub file of the theory of continuity has been built (`analysis/Continuity.v`), but the migration of the existing theorems (IVT, EVT) onto it has been postponed for now. The chapter has given continuity and its two theorems; the derivative, which will stand on this basis, is the subject of the next chapter of Part V.*
 

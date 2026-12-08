@@ -2,7 +2,7 @@
 title: "Chapter 4. The Uncountability of Processes"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/04 Процессные действительные числа/04 Несчётность процессов.md"
-sourceBlob: 806219c0752eefdaf43e0b2143f7952a916cdf17
+sourceBlob: 8d20b063521a6dee973a7ca700856527d6eb0d03
 translated: 2026-10-20
 status: draft
 ---
@@ -73,8 +73,8 @@ reformulation of the result is in the file `ProcessUncountable.v`. The
 chapter will keep these two files apart throughout: the first *builds*
 and *proves*, the second *translates* what has been proved into the
 language of the process core. And where the formalization states
-conditions—the regularity of the enumeration, the reliance on classical
-logic—the chapter will state them along with it, without presenting the
+a condition—the regularity of the enumeration—the chapter will state
+it as well, without presenting the
 result as stronger than it is proved.
 
 ## What “Uncountability” Cannot Mean under $P4$
@@ -752,8 +752,8 @@ of the enumeration (`valid_regular`), controllable access to each
 process (§ 4.4). And the most general constitution is $P4$:
 uncountability is a statement *about processes and enumeration*, not
 about a completed set. The honest boundary of the means: the proof rests
-on $L3$ (`classic`), but *not* on the Axiom of Choice and *not* on
-completed infinity (§ 4.8.4 below).
+on no assumption at all—neither on `classic`, nor on the Axiom of Choice,
+nor on completed infinity (§ 4.8.4 below).
 
 *Roles—the significance of positions* (the law $L4$). The enumeration
 $E$ plays the role of the *enumerator*—a process that yields processes
@@ -781,7 +781,7 @@ Let us gather the analysis into a table.
 | trisection: avoid $E(n)$ by a free third | constitution-construction | Rule |
 | `not_equiv`; count by classes | rule of difference | Rule (concr.) |
 | $P4$: uncountability is about processes, not a set | constitution | Rule |
-| laws $L1$–$L5$ (here $L3$) | universal layer | Rule (univ.) |
+| laws $L1$–$L5$ | universal layer | Rule (univ.) |
 
 *Well-formedness.* The labeling is unambiguous: the processes are
 elements, the enumerator and the rival are roles, trisection and
@@ -803,29 +803,33 @@ of a set” into a statement about the *limit of the enumerating
 process*. How many exactly, and how this “surplus” is arranged
 structurally, is the question of Chapter 4.5.
 
-### What It Rests On: Classical Logic
+### What It Rests On: The Compiler’s Check
 
 Honesty requires naming the logical means on which the result rests.
-Both supporting files—`ShrinkingIntervals_ERR.v` and
-`ProcessUncountable.v`—use *classical logic*: the axiom `classic`, the
-law of excluded middle. In `ShrinkingIntervals_ERR.v` this is visible
-directly: the file imports the classical module and is provided with a
-philosophical note on the role of this law; `ProcessUncountable.v`
-inherits the same axiom. The result on the uncountability of processes
-is *not* fully constructive: it rests on $L3$.
+Both supporting theorems—`unit_interval_uncountable_trisect_v2` in
+`ShrinkingIntervals_ERR.v` and `process_uncountable` in
+`ProcessUncountable.v`—have been checked with the command
+`Print Assumptions`, and the answer in both cases is the same: “Closed
+under the global context”—the proof rests on no assumption at all. The
+file `ShrinkingIntervals_ERR.v` imports the classical module and is
+provided with a philosophical note on the role of the law of excluded
+middle, but the axiom `classic` is not applied in the proof of the main
+theorem. The result on the uncountability of processes is
+*constructive*.
 
-This is neither a contradiction nor a defect. Chapter 4.1 showed that
-$L3$—the law of excluded middle—is in ToS one of the accepted laws of
-distinction, not a dubious assumption: a distinction either *is* or *is
-not*; the act of distinction leaves no third. The reliance of
-uncountability on $L3$ means only that the result stands on the same
-logical ground as the whole volume. To name this support is to be exact,
-not to admit a weakness.
+This makes the place of $L3$ in Part IV more exact. Chapter 4.1 showed
+that $L3$—the law of excluded middle—is in ToS one of the accepted laws
+of distinction, not a dubious assumption: a distinction either *is* or
+*is not*; the act of distinction leaves no third. Reliance on it would
+not be a defect. But uncountability does not need it: the diagonal is
+built step by step on decidable rational inequalities. $L3$ enters at
+the next step—in the dichotomy of Chapter 4.5—and there it is named.
 
 ### What Is Not Here: Choice and Completed Infinity
 
-Having named what the result rests on, let us name just as exactly what
-it does *not* rest on—and this is essential. The proof does *not* use
+The check says “no assumptions”; let us name one by one what a reader
+might expect and what the proof does not contain—and this is essential.
+The proof does *not* use
 the *axiom of choice*. The trisection construction does not “choose”
 anything in the problematic sense of the word: it does not take an
 element from an unstructured family of sets. It *branches
@@ -840,8 +844,8 @@ functions, the enumeration is a function yielding functions, the
 diagonal is built step by step, and at each step everything is finite.
 The file `ShrinkingIntervals_ERR.v` checks this by machine: for the key
 theorems it contains `Print Assumptions` commands, which output the list
-of axioms a theorem depends on. Among these dependencies classical logic
-appears, and there appears *neither* a separate axiom of choice *nor* an
+of axioms a theorem depends on. Among these dependencies *nothing*
+appears: neither classical logic, nor a separate axiom of choice, nor an
 axiom of infinity of the set-theoretic, ZFC-like kind. (Let us state it
 exactly: `Print Assumptions` checks the dependencies *of the specified
 theorem*; it does not “scan the whole file”; and what should be spoken
@@ -860,8 +864,8 @@ of infinity, by contrast, postulates a *ready* infinite set as an actual
 object—and this is what the proof does not use. `nat` as the type of the
 steps of a process is compatible with $P4$; completed infinity as an
 object is not. The uncountability of processes has been obtained by
-means of the first kind: classical logic—yes; completed actual
-infinity—no.
+means of the first kind: a rule of generation—yes; completed actual
+infinity—no; and classical logic was not needed for it.
 
 ### The Bridge to Chapter 4.5
 
@@ -903,9 +907,10 @@ in `ShrinkingIntervals_ERR.v`; the process reformulation is in
 `ProcessCore` through the bridge `si_cauchy_compat` and the implication
 `not_equiv_implies_not_process_equiv`. The theorem requires a *regular*
 enumeration—with a known modulus of convergence; for arbitrary Cauchy
-enumerations it is not established. Both files use classical logic
-($L3$, the axiom `classic`); the Axiom of Choice and the axiom of
-infinity are *not* used—trisection is deterministic, and there are no
+enumerations it is not established. Both theorems are proved without
+assumptions (`Print Assumptions`: “Closed under the global context”):
+neither `classic`, nor the Axiom of Choice, nor the axiom of infinity
+is used—trisection is deterministic, and there are no
 completed infinities.*
 
 *Third: what remains open. The process theorem gives

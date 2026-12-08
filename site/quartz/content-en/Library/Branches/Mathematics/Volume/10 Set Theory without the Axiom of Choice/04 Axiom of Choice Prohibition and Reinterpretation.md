@@ -2,7 +2,7 @@
 title: "Chapter 4. The Axiom of Choice: Exclusion and Reinterpretation"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/10 Теория множеств без аксиомы выбора/04 Аксиома выбора запрет и переинтерпретация.md"
-sourceBlob: 078b2c47d46708e7793502422b32a5ec792bcae3
+sourceBlob: ccd5cf480e5f8c081024c4c7d54db40a17794c62
 translated: 2026-10-20
 status: draft
 ---
@@ -30,7 +30,7 @@ An important honest reservation about the *boundary* of this core. The version w
 
 ## The Exclusion: The Completed Choice Graph Is Incompatible with P4
 
-Let us take the full form of choice over $ℕ$: for any family of nonempty lists $F:ℕ\to$ `list` $ℕ$ there exists a function $f:ℕ\toℕ$ with $f(n)\in F(n)$ for *all* $n$. The key point: such an $f$, taken at once over *all* $n$ as a ready object (in the code this completed totality is encoded by `choice_graph`—the completed support of the domain, not a set of pairs with their values), is a *completed infinity*. And P4 (Finite Actuality) requires that at each stage only the finite be actual. A completed infinite collection violates this boundedness—a contradiction.[^4]
+Let us take the full form of choice over $ℕ$: for any family of nonempty lists $F:ℕ\to$ `list` $ℕ$ there exists a function $f:ℕ\toℕ$ with $f(n)\in F(n)$ for *all* $n$. The key point: such an $f$, taken at once over *all* $n$ as a ready object (in the code this is `choice_graph`—a collection of pairs “index, value” that contains a pair at every index), is a *completed infinity*. And P4 (Finite Actuality) requires that at each stage only the finite be actual. A completed infinite collection violates this boundedness—a contradiction.[^4]
 
 Hence already the *nat-indexed* completed-choice form of AC is incompatible with P4—this is stronger than “we do not accept it”; full ZFC-AC contains such an object form all the more, but the formal file records precisely the nat-indexed diagnosis. Here one must draw a precise line between *potential* and *completed* infinity. ToS does not exclude infinite *processes*: potential infinity is fully compatible with P4.[^5] What is excluded is exactly *completed* choice-as-an-object: the graph taken at once, as a whole, as a ready thing. This is the refusal of the Element layer to reify what is legitimate only as a rule-on-demand.
 

@@ -2,7 +2,7 @@
 title: "Chapter 6. P4 as a Filter"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/04 Процессные действительные числа/06 P4 как фильтр.md"
-sourceBlob: 729ea926eae15f3460486b514cf198051fd8ebb5
+sourceBlob: 5cb50bfd2b3b0d32d18a1bf86a5df8796985b534
 translated: 2026-10-20
 status: draft
 ---
@@ -150,15 +150,17 @@ the conclusion of this audit as a set of definitions and checkable
 lemmas (for example, `fully_derived_strongest`), but by itself it
 *scans* nothing.
 
-The file carries the same reservation about the *axiom price*. Its
-theorem `axiom_minimal` asserts in substance: the key results depend
-only on `classic`—that is, on $L3$, the law of excluded middle—while the
-law of sufficient reason `L4_witness` is localized and appears only in
-individual files (the lemma `l4_witness_localized`). The axioms of
-choice, infinity, univalence, and functional extensionality are not
-used. This is a *documented* statement about the audit, based on
-`Print Assumptions`, not a machine check of the whole repository by a
-single command.
+The file carries the same reservation about the *axiom price*. Six key
+results are gathered in it into one proof object—`key_results_hold`—and
+at every build the `Print Assumptions` command answers about it: “Closed
+under the global context”—there are no assumptions. About the whole
+formalization the file speaks in a comment: two logical assumptions are
+at work—`classic`, that is, $L3$, and `L4_witness`, the law of
+sufficient reason, which enters the theorems of nine files, not counting
+the axiom file; the axioms of choice, infinity, univalence, and
+functional extensionality are not used. This is a *documented* statement
+about the audit; it is verified by a complete run of `Print Assumptions`
+over all theorems, not by the file itself.
 
 ## IF-Conditions: Forced / Natural / Chosen
 
@@ -281,17 +283,17 @@ Let us apply both axes to the key results of Parts II–IV.
 
 | Status | Mathematical results of the volume |
 |---|---|
-| 0 axioms, constructively | the countability of $ℚ^{+}$ via the Calkin–Wilf tree (Chapter III.3, `Countability_Q.v`); the irrationality of $\sqrt{2}$ constructively, without $L3$ (Chapter III.4, `Sqrt2Irrational.v`); the basic process constructions `RealProcess`/`is_Cauchy`/`process_equiv` (`ProcessCore.v`) |
-| $L3$ (classic) | the uncountability of processes of the unit interval relative to regular enumerations (Chapter 4.4) |
+| 0 axioms, constructively | the countability of $ℚ^{+}$ via the Calkin–Wilf tree (Chapter III.3, `Countability_Q.v`); the irrationality of $\sqrt{2}$ constructively, without $L3$ (Chapter III.4, `Sqrt2Irrational.v`); the basic process constructions `RealProcess`/`is_Cauchy`/`process_equiv` (`ProcessCore.v`); the uncountability of processes of the unit interval relative to regular enumerations (Chapter 4.4, `ShrinkingIntervals_ERR.v`) |
 | $L3 + L4$ | the Cantor–Bendixson dichotomy for closed collections of binary processes (Chapter 4.5; $L4$ in the countable union) |
 | Choice of model or representation | the binary model $2^{ℕ}$ versus the Cauchy model (Chapter 4.5); the choice of a class representative, the registration of the unit (Chapter II.1), the encoding format |
 
 This slice is honest in both directions. On the one hand, the core of
 the volume stands *cheaply* and *firmly*: the countability of the
 rationals and the irrationality of $\sqrt{2}$ cost not a single axiom
-and are proved constructively; so is process arithmetic. On the other
-hand, two central results of Part IV rest on logical
-axioms—uncountability on $L3$, the dichotomy on $L3$ and $L4$—and this
+and are proved constructively; so is process arithmetic; and the
+uncountability of the processes of the interval is proved without
+assumptions as well. On the other hand, the dichotomy of Part IV rests
+on logical axioms—on $L3$ and $L4$—and this
 must be named, not hidden. And finally, a number of forks are a
 *choice*, not a derivation: which model of the continuum, which
 representative of a class, from which number to count—here ToS chooses

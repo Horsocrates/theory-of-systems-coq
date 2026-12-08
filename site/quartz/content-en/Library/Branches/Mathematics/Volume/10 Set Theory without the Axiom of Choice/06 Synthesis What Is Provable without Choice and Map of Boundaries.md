@@ -2,7 +2,7 @@
 title: "Chapter 6. Synthesis of Part X: What Is Provable without Choice, and the Map of Boundaries"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md"
-sourceBlob: ea207119a3d04c061167666198ff1a48e335c939
+sourceBlob: 6bf220301b952cc9c3fb96d2eed4056fcf07ff54
 translated: 2026-10-20
 status: draft
 ---
@@ -29,8 +29,8 @@ All the results of Part X line up by *price in axioms*. This is laid out as a de
 
 | **Tier (price)** | **Results** |
 |---|---|
-| 0 axioms | the countability of ℚ (Calkin–Wilf); the diagonal (`diagonal_differs`); general Cantor $X\to(X\to\mathtt{bool})$; Cantor–Bendixson; ordinals, $\varepsilon_0$, `wf_ord_lt`, `transfinite_ind` (checked by `Print Assumptions`: Closed); level induction; the `P4_Eliminates`/`Prohibits` cluster—ATR, Infinity, impredicativity |
-| classic (L3) | the uncountability of $[0,1]$ (trisection); Higman; Kruskal (concrete families); finite determinacy |
+| 0 axioms | the countability of ℚ (Calkin–Wilf); the diagonal (`diagonal_differs`); the uncountability of $[0,1]$ (trisection); general Cantor $X\to(X\to\mathtt{bool})$; Cantor–Bendixson; Kruskal (concrete families); ordinals, $\varepsilon_0$, `wf_ord_lt`, `transfinite_ind` (checked by `Print Assumptions`: Closed); level induction; the `P4_Eliminates`/`Prohibits` cluster—ATR, Infinity, impredicativity |
+| classic (L3) | Higman; finite determinacy |
 | classic ${}+{}$ L4 | Schröder–Bernstein; the antisymmetry of cardinalities (`cardinal_antisym`) |
 | computational primitive | the $\Pi^1_1$ reinterpretation—0 logical axioms, but with `eval_program` (`Parameter`) |
 | **Boundary (`PBoundary`)** | the completed actually infinite *object*—the only P4 exclusion (incl. the completed choice graph and $\mathcal{P}(\mathbb{N})$ as an Element; the rule-core of choice is, for us, L5); the process forms of the high theorems (full Kruskal wqo, Borel determinacy)—*not invoked*, not built |

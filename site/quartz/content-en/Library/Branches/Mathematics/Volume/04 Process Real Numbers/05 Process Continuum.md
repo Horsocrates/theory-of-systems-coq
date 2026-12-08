@@ -2,7 +2,7 @@
 title: "Chapter 5. The Process Continuum"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/04 Процессные действительные числа/05 Процессный континуум.md"
-sourceBlob: 53d11737b967fc562e0426de92c3b410513ed6f2
+sourceBlob: 788e3d342a9a747014697b48c60dfc23a3266d71
 translated: 2026-10-20
 status: draft
 ---
@@ -296,9 +296,9 @@ flipped value—and the flipped value is not equal to the original
 
 And here is what is essential. This lemma is proved *without any
 axioms*. The file checks this by machine with the command `Print Assumptions`, and for `diagonal_differs` it shows: not a single
-axiom; the proof is closed. This is a sharp and instructive contrast
-with Chapter 4.4: there the trisection diagonal rested on classical
-logic ($L3$). Here we have a pure construction: `flip` is computed, the
+axiom; the proof is closed. The trisection diagonal of Chapter 4.4 is
+closed in the same way; here the construction is more transparent
+still: `flip` is computed, the
 non-coincidence is checked, and no law of excluded middle is required.
 The binary diagonal is *constructive* in the full sense.
 

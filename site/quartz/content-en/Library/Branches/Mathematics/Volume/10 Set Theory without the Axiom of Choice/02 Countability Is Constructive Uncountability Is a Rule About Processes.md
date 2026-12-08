@@ -2,7 +2,7 @@
 title: "Chapter 2. Countability Is Constructive; Uncountability Is a Rule about Processes"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/10 Теория множеств без аксиомы выбора/02 Счётность конструктивна; несчётность — правило о процессах.md"
-sourceBlob: 3fad7715c7a79cfd95b9a194031a91c2234877fe
+sourceBlob: 04631dcf7038f084d23204e2d4bbeb265d1c499a
 translated: 2026-10-20
 status: draft
 ---
@@ -22,9 +22,9 @@ Neither is a cardinal-object. The diagnosis is the same as in Chapter 4.4 (“un
 
 ### The Intellectual Centerpiece: The Asymmetry of the Axiom Price
 
-The main observation of the chapter is an *asymmetry*: the countability of ℚ and the whole diagonal result over $2^{ℕ}$ are *constructive* (0 axioms; `Countability_Q.v` does not even load classical logic), whereas the uncountability of the *completed* continuum rests on classical logic (L3).[^1] The boundary where the constructive passes into the classical is exactly the boundary between a *finite stage of a process* and the *completed continuum*. L3 is not needed for the diagonal scheme $\forall f$ over binary processes itself—it is constructive; L3 enters only in the *real* trisection version, where the limit of nested intervals is actualized as a completed point of the continuum. The finitization boundary coincides with the boundary of constructivity—this will run through the whole chapter.
+The main observation of the chapter is an *asymmetry*, and the `Print Assumptions` check has drawn it more exactly than expected: the countability of ℚ, the whole diagonal result over $2^{ℕ}$, and the uncountability of the interval $[0,1]$ in the trisection version are *constructive* (0 axioms; `Countability_Q.v` does not even load classical logic), whereas the *structural* statement about the completed side—the dichotomy “at most countable or contains a perfect subset” (Chapter 4.5)—rests on classical logic (L3) and witness extraction.[^1] The boundary where the constructive passes into the classical runs between *resistance to enumeration* and the *classification of the completed side*. L3 is needed neither for the diagonal scheme $\forall f$ over binary processes nor for the trisection: both are built step by step; L3 enters where a closed collection of processes is said to be such-and-such *as a whole*. The finitization boundary coincides with the boundary of constructivity—this will run through the whole chapter.
 
-*Countability and uncountability are role-modes of comparison, not sizes of completed sets. The constructive core (the traversal of ℚ, the diagonal step) is free of axioms; classical logic enters exactly where the completed continuum appears.*
+*Countability and uncountability are role-modes of comparison, not sizes of completed sets. The constructive core (the traversal of ℚ, the diagonal, the trisection) is free of axioms; classical logic enters where the completed side is classified as a whole.*
 
 ## Countability as a Rule-Traversal (Constructively)
 
@@ -53,11 +53,11 @@ The diagonal is a *rule*, not a size. Give it an enumeration—it returns a *fre
 
 From `diagonal_differs` it follows at once: no enumeration *exhausts* the binary processes—for any $f$ the diagonal $d$ is equal to no $f(n)$. This is Cantor’s result over $2^{ℕ}$.[^4] Here $2^{ℕ}$ is the *space of binary processes*, not an already built power set $\mathcal{P}(ℕ)$ in the ZFC sense (10.3 will continue this motif). For the real numbers the same device works in continuous form—*trisection*: from any enumeration of the points of $[0,1]$ one builds a nested sequence of intervals that cuts off every enumerated point, and its limit lies in $[0,1]$ but outside the enumeration. This is how one proves that the interval is uncountable.[^5]
 
-Here is where the honest boundary runs—and it lies not between “the step” and “the quantifier” but between *discrete binary processes* and the *completed real continuum*. Over $2^{ℕ}$ everything is constructive, including the quantifier $\forall f$: `binary_processes_not_enumerable` and `cantor_for_processes` are proved by a pure application of the 0-axiom `diagonal_differs`, without L3. Classical logic enters only in the *real* trisection version: the geometric idea of the step is constructive, but the formal theorem of the uncountability of $[0,1]$ uses L3—when the limit of nested intervals is actualized as a *ready* point of the continuum, and the equality/difference of limit real processes requires classical resolution. In other words, the whole discrete diagonal result over $2^{ℕ}$ is free of axioms; L3 measures out exactly the passage to the completed continuum.
+Here is where the honest boundary runs—and it lies neither between “the step” and “the quantifier” nor between *binary processes* and the *real interval*. Over $2^{ℕ}$ everything is constructive, including the quantifier $\forall f$: `binary_processes_not_enumerable` and `cantor_for_processes` are proved by a pure application of the 0-axiom `diagonal_differs`, without L3. The *real* trisection version is constructive as well: the formal theorem of the uncountability of $[0,1]$ has been checked with the command `Print Assumptions` and rests on no assumption at all—the difference between the diagonal process and every member of the enumeration is exhibited by an explicit stable gap, without classical resolution. In other words, both diagonal results are free of axioms; L3 measures out the next step—the dichotomy of the completed side (Chapter 4.5).
 
-Uncountability, then, is not the size $2^{\aleph_0}$ of some ready set but a *rule*: “processes resist every enumeration.” Over binary processes this rule is constructive in full; the law of excluded middle is needed only where the rule is formulated about the *completed real continuum*.
+Uncountability, then, is not the size $2^{\aleph_0}$ of some ready set but a *rule*: “processes resist every enumeration.” This rule is constructive in full—both over binary processes and over the processes of the interval; the law of excluded middle is needed only where the completed side is classified *as a whole*.
 
-*Uncountability is the role “resisting enumeration”: for any traversal, the rule-diagonal generates a process outside it. Over $2^{ℕ}$ the rule is constructive in full (0 axioms); the completed statement about the real continuum is classical (L3). The finitization boundary is the boundary of constructivity.*
+*Uncountability is the role “resisting enumeration”: for any traversal, the rule-diagonal generates a process outside it. The rule is constructive in full (0 axioms)—over $2^{ℕ}$ and over the interval; what is classical (L3) is the dichotomy of the completed side. The finitization boundary is the boundary of constructivity.*
 
 ## E/R/R Analysis
 
@@ -70,29 +70,29 @@ Uncountability, then, is not the size $2^{\aleph_0}$ of some ready set but a *ru
 **Well-formedness.** The traversal is well-formed as a bijection (injectivity ${}+{}$ surjectivity,
 `Q_positive_countable`); the diagonal is well-formed as a total function different from every row (`diagonal_differs`).
 
-**What it yields.** The countability of ℚ is an executable procedure (0 axioms); Cantor’s result over $2^{ℕ}$ is a consequence of the 0-axiom diagonal; the uncountability of the completed $[0,1]$ is a classical theorem (L3).
+**What it yields.** The countability of ℚ is an executable procedure (0 axioms); Cantor’s result over $2^{ℕ}$ is a consequence of the 0-axiom diagonal; the uncountability of $[0,1]$ is a trisection theorem, likewise without assumptions.
 
 **Diagnosis.** In the P4 ontology of ToS, $\aleph_0$ and $2^{\aleph_0}$ *as cardinal-objects* are a reification of the role of comparison. The question “what is the size of the continuum as a thing” substitutes an Element (a cardinal-number) for a role (resistance to enumeration).
 
-**Honest boundaries.** The asymmetry of the axioms is not cosmetic: the constructive core (the traversal, the diagonal/trisection step) and the classical superstructure (the completed continuum, the quantifier over all enumerations) are separated exactly by the boundary of P4. ToS does not build completed $\aleph$-cardinals; “the cardinality of the continuum as a number” is here not an object but a role-limit question.
+**Honest boundaries.** The asymmetry of the axioms is not cosmetic: the constructive core (the traversal, the diagonal, the trisection) and the classical superstructure (the dichotomy of the completed side) are separated exactly by the boundary of P4. ToS does not build completed $\aleph$-cardinals; “the cardinality of the continuum as a number” is here not an object but a role-limit question.
 
-*Countability is a constructive rule-traversal; uncountability is a rule-resistance with a constructive step and a classical completion. Cardinal-numbers are reified roles of comparison, not Elements.*
+*Countability is a constructive rule-traversal; uncountability is a rule-resistance, likewise constructive; only the classification of the completed side is classical. Cardinal-numbers are reified roles of comparison, not Elements.*
 
 ## Summary and Transition
 
-Countability and uncountability have ceased to be sizes of ready sets. The countability of ℚ is a constructive traversal (`enum_QPos`, 0 axioms); uncountability is the rule-diagonal (`diagonal_differs`, 0 axioms at the step), carried to a completed statement about the continuum by classical logic (`unit_interval_uncountable_trisect_v2`, L3). The finitization boundary has coincided with the boundary of constructivity—an observation to which Part X will keep returning.
+Countability and uncountability have ceased to be sizes of ready sets. The countability of ℚ is a constructive traversal (`enum_QPos`, 0 axioms); uncountability is the rule-diagonal (`diagonal_differs`, 0 axioms at the step), carried to a statement about the interval by trisection (`unit_interval_uncountable_trisect_v2`, likewise 0 axioms). Classical logic enters later—in the dichotomy of the completed side; it is there that the finitization boundary coincides with the boundary of constructivity—an observation to which Part X will keep returning.
 
 Chapter 10.3 will take the next step: *comparing* cardinalities without the Axiom of Choice. If countability and uncountability are roles, then their ordering (*injection* as “$\le$”) is a rule; Schröder–Bernstein makes this $\le$ antisymmetric up to bijection, and Cantor’s general theorem shows that there is no maximal cardinality—and all this without choice.
 
-*Countability is an executable traversal, uncountability a resistance to enumeration; both are rules about processes, not sizes of completed sets. The constructive core is free of axioms; classical logic measures out exactly the completed continuum—not a step more.*
+*Countability is an executable traversal, uncountability a resistance to enumeration; both are rules about processes, not sizes of completed sets. The constructive core is free of axioms; classical logic measures out exactly the classification of the completed side—not a step more.*
 
 ---
 
-[^1]: Countability: `Countability_Q.v`, header “AXIOMS: NONE (not even classic!)”. The diagonal: `diagonal_differs` (`ProcessDiagonal.v`)—the file explicitly prints `Print Assumptions` and gets “Closed under the global context.” The uncountability of $[0,1]$: `unit_interval_uncountable_trisect_v2` (`ShrinkingIntervals_ERR.v`) uses `classic` (L3).
+[^1]: Countability: `Countability_Q.v`, header “AXIOMS: NONE (not even classic!)”. The diagonal: `diagonal_differs` (`ProcessDiagonal.v`)—the file explicitly prints `Print Assumptions` and gets “Closed under the global context.” The uncountability of $[0,1]$: `unit_interval_uncountable_trisect_v2` (`ShrinkingIntervals_ERR.v`)—`Print Assumptions` gives “Closed under the global context.” The dichotomy: `process_continuum_hypothesis` (`ProcessContinuumHypothesis.v`)—`classic` (L3) and `L4_witness`.
 [^2]: `enum_QPos` (`Countability_Q.v`): $ℕ \to$ irreducible positive pairs; `enum_injective` and `enum_surjective` give a bijection, assembled in `Q_positive_countable`; the signed extension to all of $ℚ$ is `enum_Q`. Fully constructive, **0 axioms**.
 [^3]: `diagonal` and `diagonal_differs` (`ProcessDiagonal.v`): $\forall f n,\ \lnot \texttt{bp\_eq} (\texttt{diagonal}  f) (f n)$. Only the involutivity of `flip` (Boolean negation) is used; **0 axioms**—the file prints this.
 [^4]: `binary_processes_not_enumerable` and `cantor_for_processes` (`ProcessDiagonal.v`)—both rest on the 0-axiom `diagonal_differs`.
-[^5]: `unit_interval_uncountable_trisect_v2` (`ShrinkingIntervals_ERR.v`) is the main theorem of the file: $[0,1]$ is uncountable. Here `classic` (L3) is already used.
+[^5]: `unit_interval_uncountable_trisect_v2` (`ShrinkingIntervals_ERR.v`) is the main theorem of the file: $[0,1]$ is uncountable. There are no assumptions: the file imports the classical module, but `classic` is not applied in the proof.
 
 ---
 

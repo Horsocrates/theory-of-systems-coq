@@ -2,7 +2,7 @@
 title: "Chapter 3. One Diagonal: Halting, Rice, Cantor, Kolmogorov"
 lang: en
 translationOf: "Библиотека/Направления/Математика/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md"
-sourceBlob: 47229d1dd6baded40284e8b7fa1ff1897ae6fbbe
+sourceBlob: 1202fd74788e2d0e2bd17dc9159d6df3fdee57b0
 translated: 2026-10-20
 status: draft
 ---
@@ -58,7 +58,7 @@ $$
 
 since $d(a)=\negb(g(a)(a))\neq g(a)(a)$. Hence $d$ is none of the $g(a)$—there is no enumeration of all predicates $A\to\BB$. This is again $b\neq\negb b$, now along the diagonal $a\mapsto g(a)(a)$.[^3]
 
-**The most important distinction (an honest price).**  This diagonal—over the space of *Boolean predicates* $A\to\BB$—is fully **constructive**: neither the Law of Excluded Middle, nor choice, nor a single axiom. But the famous “uncountability of the *continuum*” (of the completed real line) is a *different and stronger* statement: it rests on the classical layer (L3, classic) together with L4 and lives separately. Our system does *not mix* them: the diagonal-over-predicates is 0-axiom, while the uncountability of the completed continuum pays the classical price.[^4]
+**The most important distinction (an honest price).**  This diagonal—over the space of *Boolean predicates* $A\to\BB$—is fully **constructive**: neither the Law of Excluded Middle, nor choice, nor a single axiom. The uncountability of the interval is proved without assumptions in the same way—both over binary processes and in the trisection version over $[0,1]$. But the statement about the *structure* of the completed continuum—the dichotomy “at most countable or contains a perfect subset”—is a *different and stronger* one: it rests on the classical layer (L3, classic) together with L4 and lives separately. Our system does *not mix* them: the diagonal is 0-axiom, while the classification of the completed side pays the classical price.[^4]
 
 ## Semantics: There Is No Decider of Nontrivial Properties (Rice)
 
@@ -105,14 +105,14 @@ These faces are assembled into one machine result: number (Element), program, se
 
 **P4 diagnostics.**  Each face is one and the same category mistake: an attempt to reify a role-limit (a process / limit) into a completed Element decider. Lawvere’s theorem is the *exact formulation* of the impossibility; the four faces are its costumes. The boundary does not “hinder computation”—it *names the scale*: what is captured by a decider, and what is a limit.
 
-**What the chapter has prepared.**  The *first* master structure of the part has been presented: undecidability is one diagonal, its root is the fixed point (Lawvere), four faces (halting / Cantor / Rice / Kolmogorov) plus the paradoxes (Russell / Tarski). Everything is 0-axiom and machine-checked; the only *classical* price is the uncountability of the completed continuum, and it is set apart. Next comes the *mirror*: Chapter 15.4 will present the *positive* master structure—*one discriminant* of the reduction atlas, which draws the decidable (Element) side by one terminating criterion.
+**What the chapter has prepared.**  The *first* master structure of the part has been presented: undecidability is one diagonal, its root is the fixed point (Lawvere), four faces (halting / Cantor / Rice / Kolmogorov) plus the paradoxes (Russell / Tarski). Everything is 0-axiom and machine-checked; the only *classical* price is the dichotomy of the completed continuum, and it is set apart. Next comes the *mirror*: Chapter 15.4 will present the *positive* master structure—*one discriminant* of the reduction atlas, which draws the decidable (Element) side by one terminating criterion.
 
 ---
 
 [^1]: `src/cs/LawvereFixedPoint.v` (**0 axioms**): `point_surjective`, `lawvere_fixed_point`; the theorem `cs_diagonals_are_lawvere` formally assembles the root—`lawvere_fixed_point`, `negb_no_fixpoint`, and the Cantor face; halting / Rice / Kolmogorov use the same $\negb$ engine via `diagonal_defeats_decider`. The seed is `HaltingRoleLimit.negb_no_fixpoint` ($b\neq\negb b$). The universal engine is `src/cs/BoundaryDecidability.diagonal_defeats_decider`: if against every decider there is a self-negating witness, the criterion is role-limit-drawn.
 [^2]: `src/cs/HaltingRoleLimit.v` (**0 axioms**): `no_halting_decider` (there is no decider of self-application under self-programmability, `SelfProgrammable`), `no_total_halting_oracle`. The Element twin is `bounded_halting_decidable` from 15.1.
 [^3]: `src/cs/HaltingRoleLimit.cantor_no_surjection` (**0 axioms**); as a particular case of Lawvere: `LawvereFixedPoint.cantor_via_lawvere`, `nat_fun_not_enumerable`.
-[^4]: The uncountability of the completed continuum is `ProcessDiagonal.binary_processes_not_enumerable`, `ProcessContinuumHypothesis.process_continuum_hypothesis`: the layer L3 (classic)${}+{}$L4, separate and stronger (cf. Part IV). The contrast is honest: `cantor_no_surjection` and halting do NOT require classic—this is what “the Element side is constructive” means.
+[^4]: Uncountability is `ProcessDiagonal.binary_processes_not_enumerable` and `ShrinkingIntervals_ERR.unit_interval_uncountable_trisect_v2`: 0 axioms (`Print Assumptions`: “Closed under the global context”). The dichotomy of the completed side is `ProcessContinuumHypothesis.process_continuum_hypothesis`: the layer L3 (classic)${}+{}$L4, separate and stronger (cf. Part IV). The contrast is honest: `cantor_no_surjection` and halting do NOT require classic—this is what “the Element side is constructive” means.
 [^5]: `src/cs/RiceRoleLimit.v` (**0 axioms**): `trivial_property_element_drawn` (the trivial is an Element, decidable), `RiceDiagonal` and `rice_diagonal_exists` (the self-negating witness), `rice_role_limit`, `rice_no_semantic_decider`.
 [^6]: `src/cs/KolmogorovRoleLimit.v` (**0 axioms**): `incompressible_exists` (Element / counting: for a budget $n$ there is an indescribable object), `kolmogorov_role_limit_drawn` proves the role-limit character of the criterion `Complex` under the Berry / Chaitin diagonal (a particular case of `diagonal_defeats_decider`); this is *not* a theorem on the invariance of $K$ and not a universal machine in full generality.
 [^7]: The formal capstone of the section is `src/cs/ KolmogorovRoleLimit. one_boundary_four_faces`; it extends `BoundaryDecidability. one_boundary_three_faces`; **0 axioms**.
