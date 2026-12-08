@@ -19,7 +19,7 @@
       нет); геометрия считывается с порядка+числа (Sorkin/Маламент). Дно: Правила из Ролей (L5) + нет
       завершённой априорной арены (P4). Уровень: `новое обрамление известного`.
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 6 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

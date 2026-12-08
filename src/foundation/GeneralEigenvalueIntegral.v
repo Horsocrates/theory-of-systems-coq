@@ -28,7 +28,7 @@
       единственный матричный вход D=mhom доказан n≤3, общий n = det-библиотека. ЧЕСТНО локализую разрыв.
       Уровень: `синтез` (общий-n ядро + честная локализация det-входа).
 
-    STATUS: 5 Qed, 0 Admitted, 0 axioms  (builds on algebra.RationalRootTest + foundation.MonicRationalRoot)
+    STATUS: 6 Qed, 0 Admitted, 0 axioms  (builds on algebra.RationalRootTest + foundation.MonicRationalRoot)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    Being distinguished = being witness of own existence
     Rules:    L1 = self-witnessing, L5 = state only grows
     Status:   Foundation
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

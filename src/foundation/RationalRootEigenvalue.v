@@ -27,7 +27,7 @@
       инстансы k=1,2. ЧЕСТНО: движок RRT в pure-root (companion) форме; полный произвольно-монический n×n требует
       ещё вычисления char-полинома (матричная машинерия, не строю). Уровень: `новое обрамление известного`.
 
-    STATUS: 6 Qed, 0 Admitted, 0 axioms  (builds on algebra.RationalRootTest)
+    STATUS: 5 Qed, 0 Admitted, 0 axioms  (builds on algebra.RationalRootTest)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

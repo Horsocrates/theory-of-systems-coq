@@ -38,7 +38,7 @@
    бесконечная глубина = role-limit. Обобщает цепь->дерево (вертикаль+латераль+сохранение). Цепь =
    path-дерево (восстанавливает каскад). Локализуем, не пересекаем.
 
-   STATUS: 11 Qed, 0 Admitted, 0 axioms
+   STATUS: 10 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

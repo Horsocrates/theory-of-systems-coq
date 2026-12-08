@@ -25,7 +25,7 @@
       степени 2,3 решены; общий-k decider (k-й корень над ℤ) — дальше; «role-limit требует РОВНО classic» — мета.
       Уровень: `синтез` (кубический корень над ℤ ⊕ мост GeneralCbrt → degree-3 decider + LEM-теорема).
 
-    STATUS: 14 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralCbrt)
+    STATUS: 13 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralCbrt)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

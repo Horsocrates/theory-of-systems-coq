@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4319 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 5323 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -12,7 +12,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A coupled chain (step/impulse/zero), squared frequencies for a 4-chain, ground proxy, mode spectrum (fundamental, max, degenerate modes), the level ladder, causal wavefront propagation, and faster coupling.
 - **Role.** E/R/R single-system re-derivation (acoustic). Part of the three-formula physics layer. Self-contained (QArith).
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ моды цепочки; импульс; основная частота. _Roles:_ акустическая система = роль (фонон); причинный фронт как роль. _Rules:_ omega_sq_chain4; mode ladder; wavefront_causal. _P4:_ конечная цепочка мод над Q (Element); акустика в E/R/R-форме трёх формул.
 - **Classical counterpart.** The 1D harmonic chain / phonon spectrum and causal wavefront propagation are standard; NEW only as an E/R/R three-formula re-derivation over Q (modes, ladder, causal wavefront from one chain).
@@ -70,7 +70,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** SM hypercharges Y, color/weak/grav/cubic anomalies, the Witten anomaly, all anomalies cancel, hypercharges forced, the SM Vieta relation, electric charges quantized, and proton/neutron charges.
 - **Role.** SM-physics leaf (anomaly cancellation). SM-from-distinction is OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ гиперзаряды Y; аномалии (color/weak/grav/cubic). _Roles:_ сокращение аномалий = роль, фиксирующая гиперзаряды. _Rules:_ all_anomalies_cancel; hypercharges_forced; charges_quantized. _P4:_ конечная проверка над Q (Element); SM-из-различения OVER-BRANDED — доказано лишь сокращение аномалий, не вывод СМ из онтологии.
 - **Classical counterpart.** Gauge/gravitational anomaly cancellation forcing SM hypercharge quantization (Witten, charge quantization) is well-known particle theory; NEW only as an exact rational Coq check — and the 'from distinction' framing is OVER-BRANDED.
@@ -155,7 +155,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Source attracts, antigravity iff conditions, three spatial dimensions, the equation of state, a zero threshold, dust/radiation/positive-pressure attract, lambda antigravity, antigravity needs tension, realizable.
 - **Role.** Gravity/cosmology leaf. Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ источник; уравнение состояния; давление/натяжение. _Roles:_ антигравитация = роль (нарушение SEC); натяжение как роль-источник отталкивания. _Rules:_ antigravity_needs_tension; dust/radiation attracts; lambda_antigravity. _P4:_ конечные оценки над Q (Element); антигравитация требует натяжения.
 - **Classical counterpart.** The strong-energy-condition violation (negative pressure / tension drives repulsive gravity; dust and radiation attract) is standard GR; here a small Q instance.
@@ -183,7 +183,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Inverse cubes, partial sums of zeta(3) (s1..s5), bounds (s5 above 1.185 / below 1.186), Apery convergents, the bracket a3 in (1.202, 1.203), and that zeta(3) brackets the observed value.
 - **Role.** Numerical-constant leaf (E/R/R, machine-verified bracket). Self-contained (QArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ частичные суммы zeta(3); обратные кубы. _Roles:_ константа Апери = role-limit процесса частичных сумм. _Rules:_ apery_3_above_1202; apery_3_below_1203; apery_3_brackets_observed. _P4:_ частичные суммы конечны над Q (Element); zeta(3) — role-limit с машинно-проверенной рациональной скобкой [1.202,1.203].
 - **Classical counterpart.** zeta(3) = Apery's constant ~1.202 and its rational convergents are classical; NEW only as a machine-verified rational bracket placing zeta(3) in [1.202, 1.203] over Q.
@@ -212,7 +212,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Shell capacities 2,8,18,32 and the 2n^2 capacity law, actual atomic periods carrying Aufbau doubling, an application-kind classifier, and the honest finding that not all applications are genuine.
 - **Role.** Honesty/meta leaf auditing the application claims. Periodic-table 2n^2 is OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ ёмкости оболочек (2,8,18,32); виды приложений. _Roles:_ аудит = роль-классификатор подлинности приложений. _Rules:_ capacities_are_2n2; is_genuine; not_all_genuine. _P4:_ конечный аудит над Q (Element); ЧЕСТНО: не все приложения подлинны; 2n² OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — an internal HONESTY audit classifying which applications are genuine derivations vs not, plus the 2,8,18,32 shell capacities (2n^2, which is OVER-BRANDED).
@@ -240,7 +240,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A time step, the initial moment with nothing before it, time going forward, no cycles, entropy increasing (second law, monotone), a time process with an arrow, pred cannot undo succ, no negative time, and thermodynamic = cosmological arrow.
 - **Role.** Distinction-spine leaf (arrow of time). Self-contained.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ временной шаг; начальный момент; энтропия. _Roles:_ стрела времени = роль из асимметрии различения; succ необратим pred. _Rules:_ distinction_creates_arrow; second_law; arrows_agree. _P4:_ конечные временные шаги (Element); стрела времени = асимметрия succ/pred, не дополнительный постулат.
 - **Classical counterpart.** The thermodynamic/cosmological arrow of time from monotone entropy and irreversibility is standard; NEW is the framing that the arrow arises from the asymmetry of distinction itself (pred cannot undo succ), with thermo and cosmo arrows agreeing.
@@ -269,7 +269,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A generation count with monotone arrow, a trajectory where direction is not the sign, generations up but entropy down, a peak start giving no increase, an arrow-aspect/grounding split, and the honest split of what is grounded.
 - **Role.** Honesty/descent leaf for the arrow of time (separates grounded from posited). Uses local section hypothesis (discharged), axioms=0. Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ счётчик поколений; траектория; пик. _Roles:_ обоснование = роль; аспект стрелы vs обоснование = разделение. _Rules:_ direction_not_sign; peak_start_no_increase; aspect_grounding/the_split. _P4:_ конечный счётчик (Element); ЧЕСТНО разделяет обоснованное (направление энтропии) и постулированное (знак).
 - **Classical counterpart.** No direct counterpart — an internal 'descent' file separating what is grounded (entropy direction) from what is not (the sign convention), honest about the gap.
@@ -327,7 +327,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A pi approximation, beta_0 (and SU(3)), the AF condition for SU(3)/SU(2)/SU(N) with 3 generations, monotonicity in N_c, the SU(3)/SU(2) bounds (fail at 9/6 generations), max generations, three is the minimum non-binary, and N_strong=3.
 - **Role.** SM-physics leaf (asymptotic freedom). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ beta_0; число цветов N_c; число поколений. _Roles:_ асимптотическая свобода = роль (знак beta); граница поколений. _Rules:_ af_su3_3gen; af_su3_fails_9; N_strong_is_3. _P4:_ конечные оценки beta над Q (Element); граница max-поколений из знака beta; SM-framing OVER-BRANDED.
 - **Classical counterpart.** The one-loop beta-function sign (asymptotic freedom for SU(N) with few generations, the 11N/3 - 2nf/3 bound) is standard QCD; NEW only as a rational instance bounding the max generations and identifying N_strong=3.
@@ -356,7 +356,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Interval cardinality, geometry from order, geometry tracks order, a metric (symmetric, depending on roles), and relational not fixed-background.
 - **Role.** Foundational leaf (relational geometry, vein-C-flavoured). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ интервалы; порядок; метрика. _Roles:_ геометрия = роль из порядка/отношений, не из фиксированного фона. _Rules:_ geometry_from_order; metric_depends_on_roles; relational_not_fixed_background. _P4:_ конечные интервалы (Element); геометрия реляционна (из ролей), фон не постулируется.
 - **Classical counterpart.** Background independence (geometry from relations/order, not a fixed background) is a GR/quantum-gravity principle; NEW only as a small Q instance where the metric depends on roles and geometry tracks order.
@@ -384,7 +384,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An open box and boundary-kind classifier, the Jarlskog value and sphaleron as role-limits, departure as a different arena, counting role-limits, two finitization walls, a box-status with all-element-derived vs Jarlskog/sphaleron element-derived.
 - **Role.** Baryogenesis-boundary leaf (honest element/role-limit audit, vein-A-flavoured). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ величины бариогенезиса (Jarlskog, сфалерон); статусы. _Roles:_ граница = роль-классификатор (element-derived vs role-limit). _Rules:_ jvalue_role_limit; two_finitization_walls; all_element_derived. _P4:_ конечная классификация (Element); ДВЕ стены финитизации — что выводимо как Element vs остаётся role-limit (честный аудит).
 - **Classical counterpart.** Baryogenesis quantities (Jarlskog, sphaleron rate) are standard; NEW is the ToS framing that classifies which are element-derived vs role-limit ('two finitization walls'), an honest boundary audit.
@@ -412,7 +412,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A bottom type and convergence relation, bottoms/angle/exp/finite converge, all bottoms converge, a perfect-square criterion, non-termination derived, and bottom-3 is a framework law.
 - **Role.** Baryogenesis-boundary leaf (convergence + square criterion, vein-A). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ дны (bottoms) бариогенезиса; критерий квадрата. _Roles:_ сходимость дна = роль; квадратный критерий как роль-решатель. _Rules:_ all_bottoms_converge; bottom1_square_criterion; bottom2_nontermination_derived. _P4:_ конечные дны (Element); сходимость + перфект-квадрат критерий (вена A).
 - **Classical counterpart.** No direct counterpart — a ToS audit showing baryogenesis 'bottoms' converge, with a perfect-square criterion and non-termination derived (vein-A-flavoured boundary).
@@ -440,7 +440,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** CP/B-violation/non-equilibrium factors (all positive), eta transport positive, refining the Jarlskog estimate, eta at 0/1, decreasing, and needing non-equilibrium.
 - **Role.** Baryogenesis leaf (transport/Sakharov product). Self-contained (QArith).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ факторы CP/B-наруш/неравновесия; eta. _Roles:_ перенос = роль-произведение трёх факторов Сахарова. _Rules:_ eta_transport_pos; eta_transport_refines_jarlskog; eta_transport_needs_noneq. _P4:_ конечные факторы над Q (Element); eta как произведение трёх условий Сахарова.
 - **Classical counterpart.** Baryogenesis as a product of CP, B-violation and out-of-equilibrium factors (Sakharov), refining the Jarlskog estimate, is standard; here a rational instance.
@@ -468,7 +468,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A Jarlskog estimate (3-gen positive, 2-gen vanishing, dilution), a coupling kappa, an eta estimate (positive, small), and a five-step chain: distinction asymmetric -> balance impossible -> CP needs 3 gen -> Jarlskog nonzero -> eta positive (Sakharov from distinction).
 - **Role.** Baryogenesis leaf (the foundation->baryon chain). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ Jarlskog; eta; шаги цепочки. _Roles:_ цепочка = роль (различение → асимметрия барионов); 3 поколения нужны для CP. _Rules:_ step3_cp_requires_3gen; step4_jarlskog_nonzero; sakharov_from_distinction. _P4:_ конечные оценки над Q (Element); цепочка различение→барион OVER-BRANDED (Jarlskog≠0 для 3 поколений — реальный факт, вывод из онтологии — нет).
 - **Classical counterpart.** The Jarlskog invariant, its vanishing for <3 generations, and the Sakharov chain to a baryon asymmetry are standard; NEW only as a rational chain from 'distinction asymmetry' to a positive eta (the 'from distinction' framing is OVER-BRANDED).
@@ -496,7 +496,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Curvature components (can be nonzero), a second boundary, boundary-of-boundary = 0, and the Bianchi identity as a theorem.
 - **Role.** Gravity/geometry leaf (Bianchi from dd=0). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 4 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ компоненты кривизны; граница. _Roles:_ тождество Бианки = роль-следствие ∂∂=0. _Rules:_ boundary_of_boundary=0; bianchi_identity; bianchi_is_a_theorem. _P4:_ конечные компоненты (Element); Бианки как ТЕОРЕМА из ∂∂=0, не постулат.
 - **Classical counterpart.** The Bianchi identity as a consequence of 'boundary of a boundary is zero' (dd=0) is standard differential geometry (Misner-Thorne-Wheeler); NEW only as a small Q instance making it a theorem.
@@ -554,7 +554,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Powers of two, the binarity-relativity synthesis, exact binarity, each bit doubles, entropy is count, the cone is causal, simultaneity relative, and the interval invariant.
 - **Role.** Synthesis leaf joining binarity and causal structure. Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ степени двойки; причинный конус; интервал. _Roles:_ узел-синтез: бинарность ↔ относительность. _Rules:_ entropy_is_count; simultaneity_relative; interval_invariant. _P4:_ конечные состояния (Element); связывает бинарность и причинную структуру.
 - **Classical counterpart.** Entropy = bit count, relative simultaneity and interval invariance are standard; here a small synthesis tying binarity to a causal/relativistic cone over Q.
@@ -582,7 +582,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Side binarity (a side is binary), all sides complete with length, a Bit and BitString type, length, adding a bit increments length, a one-bit string, positive bit count, and nonempty bit-string induction.
 - **Role.** Distinction-spine infrastructure (bit strings). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ биты; битовые строки; стороны. _Roles:_ сторона = бинарная роль; строка как последовательность различений. _Rules:_ side_is_binary; add_bit_increments_length; nonempty_bitstring_ind. _P4:_ конечные битовые строки (Element); сторона различения бинарна.
 - **Classical counterpart.** Bit strings and their lengths are elementary; here only the ToS framing that a side is binary and bit strings build up by adding bits.
@@ -610,7 +610,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An antisymmetric i-block (squared, determinant), a 2-block M, the Cayley unitary U_block (column norms, orthogonality), the Gamma block (row/col sums, doubly-stochastic), concrete theta-angle instances, a 3-block, and 'connection makes quantum' / real-vs-block Cayley.
 - **Role.** Vein-D-flavoured foundation leaf (Cayley -> unistochastic, the L1 doubly-stochastic root). One of the larger foundation files (Q20). Self-contained (QArith).
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ антисимметричный блок; Cayley-унитарий U; Gamma=\|U\|² (бистохастика). _Roles:_ преобразование Кэли = роль (блок→унитарий); унистохастика как роль-вероятности. _Rules:_ U_block_2_orth; Gamma_block_DS; connection_makes_quantum. _P4:_ конечные блоки над Q (Element); Кэли превращает антисимметричный блок в бистохастическую (квантовую) матрицу — вена D.
 - **Classical counterpart.** The Cayley transform from a skew/antisymmetric block to a unitary, and unistochastic (doubly-stochastic from \|U_ij\|^2) matrices, are classical; NEW is the explicit Q-arithmetic block instance tying an antisymmetric block via Cayley to a doubly-stochastic matrix ('connection makes quantum').
@@ -641,7 +641,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** The right-neutrino hypercharge (SM-neutral), B-L charges for all fermions, B-L color/weak/grav/cubic anomalies, the grav and cubic deficits, nu_R cancels both, and nu_R forced.
 - **Role.** SM-physics leaf (B-L / right neutrino). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ B-L заряды; правый нейтрино nu_R. _Roles:_ сокращение B-L аномалий = роль, требующая nu_R. _Rules:_ bl_grav_deficit; bl_cubic_deficit; nuR_cancels_both; nuR_forced. _P4:_ конечная проверка над Q (Element); nu_R вынужден сокращением grav+cubic дефицитов; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That a right-handed neutrino with the right B-L charge cancels the residual gravitational and cubic anomalies (B-L gauge anomaly cancellation) is standard; NEW only as a rational check that nu_R is forced.
@@ -669,7 +669,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** The square preserved on the unit circle, the 1-norm growing/shrinking, only the square conserved, a Born-aspect/grounding split, and the honest split.
 - **Role.** Honesty/descent leaf for the Born rule (exponent 2). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ норма (квадрат vs 1-норма); единичная окружность. _Roles:_ правило Борна = роль; обоснованное (квадрат сохраняется) vs постулированное. _Rules:_ only_square_conserved; one_norm_grows/shrinks; the_split. _P4:_ конечные значения над Q (Element); ЧЕСТНО: квадрат — единственная сохраняемая норма (показатель 2 обоснован).
 - **Classical counterpart.** That the squared modulus (not \|.\|^1 or \|.\|^4) is the unique norm conserved under unitary evolution (Born exponent 2) is standard; here an internal 'descent' separating the grounded part (square conserved) from the posited part.
@@ -697,7 +697,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An inner product, squared norm, Born probability at level K, basis states, a superposition, overlaps, Born certain/impossible/half, and that Born probabilities sum to one.
 - **Role.** E/R/R leaf (Born rule from a finite process). Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ скалярное произведение; базисные состояния; суперпозиция. _Roles:_ правило Борна = роль (квадраты перекрытий); вероятности как роли. _Rules:_ born_certain; born_impossible; born_sum_to_one. _P4:_ конечный процесс над Q (Element); вероятности Борна суммируются в 1.
 - **Classical counterpart.** The Born rule (probabilities = squared overlaps, summing to one, certain/impossible on basis states) is standard QM; NEW only as a derivation over a finite Q process.
@@ -725,7 +725,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Carbon Z=6, 1s/2s/2p counts (total 6), subshell capacities, full/partial subshells, p orientations and the 2n^2 capacity formula, Hund's rule (triplet over singlet ground), the 6th ionization (beats Li/He), Slater screening, Z_eff for 2p, valence count, and tetravalence.
 - **Role.** E/R/R atomic-structure leaf (carbon). 2n^2 shells OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 31 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ оболочки 1s/2s/2p; ёмкости; экранирование Слейтера. _Roles:_ правило Хунда = роль (триплет); валентность как роль. _Rules:_ hund_triplet_over_singlet; c_tetravalent; capacity_formula=2n². _P4:_ конечные оценки над Q (Element); углерод в E/R/R-форме; 2n²-ёмкости OVER-BRANDED как «предсказание».
 - **Classical counterpart.** Carbon's electron configuration, shell capacities (2n^2), Hund's rule (triplet ground), Slater screening, tetravalence and the steep 6th ionization are textbook chemistry; NEW only as an exact rational instance (2n^2 shells are OVER-BRANDED).
@@ -755,7 +755,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Dyadic/enstrophy nonnegativity, shell and total NS enstrophy, enstrophy monotone (with witness), a cascade-side type, the truncation side vs closure side, disjoint, and a cascade finitization boundary.
 - **Role.** NS/cascade leaf with a finitization boundary (vein-A). Links to navier_stokes. Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ энстрофия оболочек; стороны каскада. _Roles:_ граница финитизации = роль (truncation vs closure). _Rules:_ enstrophy_monotone; h1_cascade_disjoint; cascade_finitization_boundary. _P4:_ конечные оболочки энстрофии над Q (Element); граница каскада разделяет усечение и замыкание (вена A).
 - **Classical counterpart.** The turbulent energy cascade and enstrophy monotonicity are standard fluid dynamics; NEW is the ToS framing of a 'finitization boundary' splitting the truncation side from the closure side (vein-A-flavoured).
@@ -783,7 +783,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Bernoulli numbers B0/B1/B2/B4 with recursions, zeta(-1) and zeta(-3), and the partial sums diverging.
 - **Role.** Numerical leaf (Bernoulli/Casimir, parallels experimental/BernoulliNumbers). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ числа Бернулли; zeta(-1),(-3). _Roles:_ регуляризация = роль; Бернулли как источник конечного значения. _Rules:_ zeta_minus_one=−1/12; zeta_minus_three; partial_sums_diverge. _P4:_ Бернулли — точные Q-числа (Element); наивные суммы расходятся (role-limit).
 - **Classical counterpart.** zeta(-1)=-1/12, zeta(-3)=1/120 via Bernoulli numbers and the divergence of the naive sums are classical; here a tiny Q instance.
@@ -811,7 +811,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An event, the future cone (self in cone, nearby future, far not in cone, on boundary), past not future, transitivity, a symmetric site, the cone widening, and spacelike separation.
 - **Role.** Causal-structure leaf (the light cone). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ события; будущий конус. _Roles:_ причинный конус = роль-структура порядка; пространственноподобность как роль. _Rules:_ self_in_cone; cone_transitive; spacelike_separation. _P4:_ конечные события (Element); причинный конус как порядок, расширяется со стадией.
 - **Classical counterpart.** The causal (future/past light) cone, its transitivity and spacelike separation are standard relativity; here a small Q/graph instance.
@@ -839,7 +839,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A causal-before relation (irreflexive, transitive, antisymmetric), an interval with cardinality, order says connected, number adds scale, relabeling preserves order, translation preserves count, and order+number = frame-free geometry.
 - **Role.** Causal-structure leaf (causal-set geometry, vein-C-flavoured). Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ причинный порядок; интервал; кардинальность. _Roles:_ геометрия = роль из порядка+числа; перемаркировка/трансляция как симметрии. _Rules:_ relabel_preserves_order; translate_preserves_count; order_plus_number_is_frame_free_geometry. _P4:_ конечные интервалы (Element); геометрия из порядка+счёта, без фоновых координат (вена-C-смежно).
 - **Classical counterpart.** Causal-set theory (geometry from a partial order + counting) and the slogan 'order + number = geometry' are known (Sorkin et al.); NEW only as a small Q instance where relabeling preserves order and translation preserves count (frame-free geometry).
@@ -867,7 +867,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A causal edge type and sign, a squared interval, space same-stage/reversible/symmetric/positive, time forward/irreversible/negative, the Lorentzian signature in d dimensions, signature 3+1, counting negatives, and one time dimension.
 - **Role.** Causal-structure leaf (Lorentzian signature). Self-contained (QArith).
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ причинные рёбра (знак); интервал. _Roles:_ сигнатура = роль из знаков рёбер; время необратимо, пространство симметрично. _Rules:_ space_positive; time_negative; one_time_dimension; signature_3plus1. _P4:_ конечные рёбра над Q (Element); лоренцева сигнатура 3+1 из знаков (одно время).
 - **Classical counterpart.** The Lorentzian (3+1) signature with one time dimension (time irreversible, space reversible) is standard; NEW is deriving the signature from a causal edge-sign (space symmetric/positive, time forward/negative) over Q.
@@ -895,7 +895,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Step 1 L5 to partial order, step 2 not a total order, step 3 causal to signature, step 4 one time dimension / signature 3+1, L5 to causal to Lorentzian, no backward causation, not Euclidean.
 - **Role.** Synthesis leaf joining L5 to the Lorentzian signature. Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ L5-порядок; причинная структура; сигнатура. _Roles:_ узел-синтез: L5 → причинность → лоренцева структура. _Rules:_ L5_to_causal_to_lorentzian; no_backward_causation; not_euclidean. _P4:_ конечная цепочка (Element); L5 → лоренцева 3+1 (не евклидова).
 - **Classical counterpart.** The chain from a partial causal order to a Lorentzian (3+1, no backward causation, not Euclidean) structure is standard; here a synthesis tying L5 to the signature.
@@ -923,7 +923,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Color/weak/grav/cubic anomalies, Y_L/ud-sum/Y_e forced, family anomalies, a ud-discriminant-square condition, family ud sum/product, unique ud roots, the SM anomaly-free, a framework posit and a normalization posit, charges just/grounded on two posits.
 - **Role.** SM-physics leaf (charge lattice) with explicit honest posits. SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ гиперзаряды; аномалии; дискриминант ud. _Roles:_ сокращение аномалий = роль-фиксатор; ДВА явных постулата (framework+normalization). _Rules:_ ud_discriminant_square; sm_anomaly_free; charges_two_posits. _P4:_ конечная решётка зарядов над Q (Element); ЧЕСТНО: заряды опираются на 2 постулата, не чистый вывод; перфект-квадрат дискриминант (вена A).
 - **Classical counterpart.** The hypercharge lattice fixed by anomaly cancellation (with a discriminant-square condition for rational roots) is standard; NEW is the HONEST framing that the charges rest on two explicit posits (framework + normalization), not a pure derivation.
@@ -952,7 +952,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Trace, second invariant, determinant, characteristic coefficients, the characteristic homogeneous form equals the matrix's, a rational 3x3 eigenvalue is an integer, and a diag(2,3,5) example with integer eigenvalue 2.
 - **Role.** Vein-A-flavoured leaf (rational-root theorem for 3x3). Self-contained (QArith/ZArith).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith ZArith
 - **E/R/R.** _Elements:_ характеристический многочлен 3x3; собственные значения. _Roles:_ рациональный корень монического целого многочлена = роль (обязан быть целым). _Rules:_ rational_eigenvalue_3x3_is_integer; charhom_eq_mhom. _P4:_ конечные 3x3 над Z/Q (Element); рациональное собственное значение целочисленно (рациональный корень = вена A).
 - **Classical counterpart.** That a rational eigenvalue of a 3x3 integer matrix (monic integer characteristic polynomial) must be an integer is the rational-root theorem; NEW only as an explicit Q/Z 3x3 instance (vein-A-flavoured).
@@ -980,7 +980,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** General 321 content, linear/cubic conditions, the SM satisfies both and is a general 321, charge quantization gives/has the SM, the trivial vectorlike solution, scaling preserves anomaly-freedom, SM unique chiral, charge quantization determines SM, SM cubic nontrivial.
 - **Role.** SM-physics leaf (chiral anomaly uniqueness). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ 321-содержание; линейное/кубическое условия; вектороподобные решения. _Roles:_ хиральность = роль (нетривиальное анти-аномальное решение); квантование зарядов фиксирует СМ. _Rules:_ sm_unique_chiral; charge_quantization_determines_sm; scaled_sm_anomaly_free. _P4:_ конечная проверка над Q (Element); СМ-уникальность хирального решения; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That the SM hypercharge content is essentially the unique chiral anomaly-free 321 solution (up to scaling), with charge quantization determining it, is known; NEW only as a rational Coq check (the 'from distinction' framing is OVER-BRANDED).
@@ -1009,7 +1009,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Having an unpaired charge, the SM is strongly chiral, vectorlike is not chiral, L2 implies chirality, chirality is L2 and respects L2, vectorlike rejected, SM passes chirality, and several unpaired/paired charge checks.
 - **Role.** Distinction->SM bridge leaf (chirality as L2). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ непарные/парные заряды; вектороподобное содержание. _Roles:_ хиральность = L2-роль (непарный заряд); вектороподобное отвергается. _Rules:_ chirality_is_L2; vectorlike_rejected; sm_passes_chirality. _P4:_ конечная проверка зарядов над Q (Element); хиральность = L2-свойство; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That the SM is chiral (fermions have unpaired gauge charges; vectorlike content is non-chiral) is standard; NEW is the ToS framing that chirality IS the L2 (exclusive-distinction) property — vectorlike content is rejected.
@@ -1037,7 +1037,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An attention width, a potential, a gap (at 3/5/10/20, growing), ratios growing, and inexhaustibility at 6/10/20.
 - **Role.** Foundational leaf (combinatorial growth / inexhaustibility). Self-contained (QArith).
-- **Counts.** Qed 0 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ ширина внимания; потенциал; зазор. _Roles:_ комбинаторный рост = роль (зазор растёт сверхлинейно). _Rules:_ gap_grows; ratio_grows; inexhaustible. _P4:_ конечные значения над Q (Element); потенциал растёт сверхлинейно (неисчерпаем).
 - **Classical counterpart.** That a combinatorial potential grows super-linearly (the gap widens, ratio grows, 'inexhaustible') is elementary; here a small Q instance about attention width.
@@ -1065,7 +1065,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A doubly-stochastic 2x2/3x3 test, uniform DS matrices, U2/U3 column norms and orthogonality, Gamma2/Gamma3 rows/cols doubly-stochastic, a history with different/intermediate paths, indivisibility, complete N=2/N=3 chains, and a grand synthesis.
 - **Role.** Vein-D-flavoured leaf (DS from connection, with BlockCayleyUnistochastic). Self-contained (QArith).
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ бистохастические матрицы; история путей. _Roles:_ связь = роль, замыкающая бистохастическую цепь; неделимость как роль. _Rules:_ Gamma2_is_DS; Gamma3_is_DS; paths_indivisible. _P4:_ конечные DS-матрицы над Q (Element); связь замыкает полную цепь (вена D).
 - **Classical counterpart.** Doubly-stochastic matrices from a unitary (\|U_ij\|^2) and indivisibility of a chain are standard; NEW is the Q instance tying a 'connection' to a complete DS chain ('grand synthesis') with intermediate-via paths.
@@ -1094,7 +1094,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A Pell determinant equality and sign, sign from product, a consecutive gap, r above/below, brackets root, and a gap example; the continuum limit is real.
 - **Role.** Vein-C leaf (continuum as bracketing process). Self-contained (QArith).
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ Pell-детерминант; рациональные приближения; скобка корня. _Roles:_ континуум-предел = role-limit процесса скобок. _Rules:_ brackets_root; sign_from_product; continuum_limit_is_real. _P4:_ рациональные приближения конечны (Element); континуум-предел РЕАЛЕН как процесс скобок (role-limit, вена C).
 - **Classical counterpart.** Bracketing an irrational (Pell/sqrt) root by rational approximants with a sign-change criterion is classical; NEW is the vein-C framing that the continuum limit is REAL as a bracketing process.
@@ -1122,7 +1122,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An unbounded positive kq, a volume estimate (upper/lower), a continuum-limit error, an example (low/exact/error), and the continuum limit constructive.
 - **Role.** Vein-C leaf (continuum as constructive process). Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ оценка объёма; граница ошибки. _Roles:_ континуум-предел = role-limit конструктивного процесса. _Rules:_ vol_estimate_upper/lower; continuum_limit_error; continuum_limit_constructive. _P4:_ конечные оценки над Q (Element); континуум-предел конструктивен с явной границей ошибки (вена C).
 - **Classical counterpart.** Constructive approximation of a continuum quantity (a volume) with an explicit error bound is classical; NEW is the vein-C framing of the continuum limit as a constructive process.
@@ -1150,7 +1150,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Pell sequences (px, py with successors), Pell values, sqrt2 never reached, a positivity, an injectivity, r^2 close to but not equal to 2, and the continuum limit as a role-limit.
 - **Role.** Vein-C flagship leaf (sqrt2 as role-limit, the sharp 'never reached'). Self-contained (QArith).
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ последовательности Пелля (px,py); приближения r к √2. _Roles:_ √2 = role-limit (приближается, никогда не достигается). _Rules:_ sqrt2_never_reached; r_sq_close; r_sq_ne_2. _P4:_ каждое приближение r рационально и конечно (Element); √2 — role-limit (r²≠2 всегда, sqrt2_never_reached) — РЕЗКАЯ вена C.
 - **Classical counterpart.** That sqrt(2) is irrational and is only approached (never equalled) by rational Pell convergents is classical; NEW is the SHARP vein-C statement 'sqrt2_never_reached' — the continuum value is a role-limit, never an actual rational element.
@@ -1179,7 +1179,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A count-kind and derivation type, mechanisms cover, distinct count mechanisms, all derivations exact, charge derivations, an H1-side wall type, and the counting side disjoint from the H1 side.
 - **Role.** Synthesis/meta leaf (counting-side vs H1-wall classification). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ механизмы счёта; стороны (counting vs H1-wall). _Roles:_ узел-синтез: счётная сторона (точная) vs H1-стена. _Rules:_ all_derivations_exact; h1_disjoint; counting_side_synthesis. _P4:_ конечная классификация (Element); счётная сторона точна, дизъюнктна со стеной H1.
 - **Classical counterpart.** No direct counterpart — an internal synthesis classifying the 'counting side' derivation mechanisms (all exact) vs the H1 wall side (disjoint).
@@ -1207,7 +1207,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An equal-diagonal discriminant, a symmetric-equal-diagonal square/element, Yang-Mills is symmetric-equal-diagonal, the discriminant excess is a gap square, a lever equal-diagonal element, and a broken-diagonal role-limit.
 - **Role.** Vein-A leaf (discriminant forces element). Self-contained (QArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ симметричная матрица с равной диагональю; дискриминант. _Roles:_ равная диагональ = роль, форсирующая Element (перфект-квадрат); сломанная диагональ = role-limit. _Rules:_ symmetric_equal_diag_square; disc_excess_is_gap_square; lever_broken_diag_role_limit. _P4:_ конечные матрицы над Q (Element); равная диагональ → перфект-квадрат дискриминант → Element; сломанная → role-limit (вена A).
 - **Classical counterpart.** That a symmetric matrix with equal diagonal has a perfect-square discriminant (a real/rational element) is elementary; NEW is the vein-A framing that 'equal-diagonal forces an element' while a broken diagonal is a role-limit.
@@ -1235,7 +1235,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Squared couplings, sin^2 from couplings, a cancellation constant C, sin^2 is a DOF ratio, wrong-if-g-not-g2 / wrong-if-g4 checks, alpha_EM tree, alpha_inv tree, and a general C cancellation.
 - **Role.** SM-physics leaf (Weinberg angle as DOF ratio). sin^2(theta_W)=3/13 OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ константы связи (квадраты); sin²θ_W. _Roles:_ угол Вайнберга = роль (отношение степеней свободы). _Rules:_ sin2_is_DOF_ratio; C_cancels; alpha_inv_tree. _P4:_ конечные константы над Q (Element); sin²θ_W как DOF-отношение; sin²θ_W=3/13 OVER-BRANDED.
 - **Classical counterpart.** That the Weinberg angle sin^2(theta_W) can be written as a degree-of-freedom ratio (and the tree-level value) is a known relation; NEW only as a rational E/R/R instance — and sin^2(theta_W)=3/13 is OVER-BRANDED.
@@ -1263,7 +1263,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An n-mixing, three-generation mixing and CP, a Jarlskog product, concrete Jarlskog values (3-4-5 and 5-12-13, rational and positive), and a J-value descent.
 - **Role.** Baryogenesis/CP leaf (Jarlskog magnitudes). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ смешивание (n-gen); Jarlskog-произведение. _Roles:_ CP-магнитуда = роль (Jarlskog для 3 поколений). _Rules:_ three_gen_cp; jarlskog_345_positive; jvalue_descent. _P4:_ конечные Jarlskog-значения над Q (Element); CP-магнитуда из 3 поколений (Пифагоровы тройки).
 - **Classical counterpart.** The Jarlskog invariant as a product of mixing factors (nonzero for 3 generations) is standard; here a small rational 'descent' computing concrete Jarlskog values.
@@ -1291,7 +1291,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A creation synthesis, two distinct mechanisms, a super-linear potential, surplus at steps 5-6/9-10/19-20, step grows, matter exceeds consciousness, and void constructive.
 - **Role.** Synthesis/meta leaf (creation mechanisms). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ механизмы творения; излишек. _Roles:_ узел-синтез: два механизма творения; пустота конструктивна. _Rules:_ two_mechanisms_distinct; potential_superlinear; void_constructive. _P4:_ конечные шаги над Q (Element); пустота конструктивна (рождает излишек).
 - **Classical counterpart.** No direct counterpart — an internal synthesis on two creation mechanisms (super-linear potential, surplus growth) and 'void constructive'.
@@ -1319,7 +1319,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Being mode-3, elements at modes 1/2/3, a cube gives a rational mode, cubic-two reduces, a square gives element-2, a degree-2 golden role-limit, a boundary-degree type, degree stratified, and a cubic spectral boundary.
 - **Role.** Vein-A leaf (degree-stratified element/role-limit boundary). Self-contained (QArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ моды (кубические/квадратичные); степень. _Roles:_ степень = роль-стратификатор границы (куб → Element, deg-2 золотое → role-limit). _Rules:_ cube_gives_rational_mode; deg2_role_limit_golden; cubic_spectral_boundary. _P4:_ конечные моды над Q (Element); куб даёт рациональную моду (Element), deg-2 золотое сечение — role-limit (вена A по степени).
 - **Classical counterpart.** That a cubic gives a rational mode while degree-2 (golden-ratio) is irrational is elementary algebra; NEW is the vein-A framing of a degree-stratified 'spectral boundary' (cubic element vs deg-2 role-limit).
@@ -1347,7 +1347,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** is_square over Z (boolean, reflection), a discriminant over Z, a coupling element (boolean, decidable), deciding the diagonal element, deciding the golden role-limit, and a decidable finitization boundary.
 - **Role.** Vein-A flagship (the decidable finitization boundary over Z). Self-contained (ZArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ дискриминант над Z; перфект-квадрат тест. _Roles:_ is_square = РАЗРЕШИМАЯ роль-решатель (Element vs role-limit). _Rules:_ coupling_element_decidable; decide_diagonal_element; decide_golden_role_limit. _P4:_ конечный разрешимый тест над Z (Element); is_square РЕШАЕТ границу финитизации (диагональ=Element, золотое=role-limit) — ФЛАГМАН вены A.
 - **Classical counterpart.** Deciding whether an integer is a perfect square (hence whether a discriminant gives a rational root) is classical; NEW is the vein-A flagship framing: a DECIDABLE finitization boundary where is_square decides element vs role-limit (the golden case).
@@ -1375,7 +1375,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A relatively-prime square, a square quotient, is_square_Q (boolean), Z<->Q square bridges, reflection, deciding the quarter element (a square), the half role-limit, and a decidable finitization boundary over Q.
 - **Role.** Vein-A flagship (the decidable finitization boundary over Q, lifting DecidableBoundary to rationals). Self-contained (QArith).
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ рациональный перфект-квадрат тест (числитель/знаменатель). _Roles:_ is_square_Q = РАЗРЕШИМАЯ роль-решатель над Q. _Rules:_ is_square_Q_reflect; quarter_is_square; half_is_role_limit. _P4:_ конечный разрешимый тест над Q (Element); is_square_Q РЕШАЕТ границу (1/4=Element, 1/2=role-limit) — ФЛАГМАН вены A над Q.
 - **Classical counterpart.** Deciding whether a rational is a perfect square (reduced numerator and denominator both squares) is classical; NEW is the vein-A flagship over Q: is_square_Q decides element (quarter) vs role-limit (half).
@@ -1403,7 +1403,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A degree-2 quantity preserved (at a point), degrees 1/3/4 broken, a degree type, preserved, and only degree-2 preserved.
 - **Role.** Foundational leaf (degree-2 specialness, vein-A-adjacent). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ величины степени 1/2/3/4. _Roles:_ степень 2 = особая роль (сохраняется); другие степени ломаются. _Rules:_ deg2_preserved; only_deg2_preserved; degree_two_special. _P4:_ конечные величины над Q (Element); только степень 2 сохраняется.
 - **Classical counterpart.** That a degree-2 (quadratic) map has special preservation properties not shared by degrees 1/3/4 is elementary; NEW only as a small Q instance ('only deg-2 preserved').
@@ -1431,7 +1431,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A warrant strength and classifier, counts of rung-2/rung-3/numerology/falsified/non-empirical, genuine-confirmed, a warrant total, ToS never fully forced, ToS reaches rung 2, and the summit is rung 2.
 - **Role.** Honesty/demarcation meta leaf. Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ уровни обоснования (warrant rungs); счётчики. _Roles:_ демаркация = роль-классификатор; ToS достигает rung-2, не форсирована полностью. _Rules:_ tos_never_fully_forced; tos_summit_is_rung_2; count_numerology. _P4:_ конечная классификация (Element); ЧЕСТНО: ToS на rung-2, не полностью вынуждена (калибровка против over-claim).
 - **Classical counterpart.** No direct counterpart — an internal demarcation audit (Popper-flavoured warrant rungs) honestly classifying ToS claims and concluding 'ToS reaches rung 2, is never fully forced'.
@@ -1459,7 +1459,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A q-sum, a departure partial (at 0, stabilizes, terminates, finite value), a boundary-kind, departure-kind, and departure not a role-limit.
 - **Role.** Wall-taxonomy leaf (departure terminates = element). Self-contained (QArith).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ departure-сумма; частичные суммы. _Roles:_ departure = роль, терминирующая к конечному значению (Element). _Rules:_ departure_stabilizes; departure_terminates; departure_not_role_limit. _P4:_ конечные суммы (Element); departure терминирует → Element, НЕ role-limit.
 - **Classical counterpart.** No direct counterpart — a ToS audit showing a 'departure' quantity terminates to a finite value (an element, not a role-limit).
@@ -1487,7 +1487,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A departure process (terminates, value determined), an exp process (never stabilizes), a wall type, is-fundamental-wall, departure not fundamental, departure is the fourth type, and genuine walls are fundamental.
 - **Role.** Wall-taxonomy leaf (departure = 4th non-fundamental wall). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ departure/exp процессы; типы стен. _Roles:_ стена = роль-тип; departure — 4-й НЕ фундаментальный тип. _Rules:_ departure_terminates; exp_never_stabilizes; departure_not_fundamental. _P4:_ конечные процессы (Element); departure терминирует (не фундаментальная стена), exp не стабилизируется (фундаментальная).
 - **Classical counterpart.** No direct counterpart — a ToS wall-taxonomy audit classifying 'departure' as a fourth, non-fundamental wall type (genuine walls are fundamental).
@@ -1515,7 +1515,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Regions, gauge/endo dimensions, depths 0-3 (depth-3/4 fixpoints), the gauge groups SU2/SU3/U1 at depth 3, total gauge, an endo fixpoint, no new beyond 2, SM predicted, binary at depth 0, ternary at depth 1, and fixpoint stability.
 - **Role.** Distinction->SM leaf (depth fixpoint -> gauge group). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ глубины вложенности; калибровочные размерности. _Roles:_ фиксточка глубины = роль (SM на глубине 3); нет нового за глубиной 2. _Rules:_ depth3_fixpoint; no_new_beyond_2; SM_predicted. _P4:_ конечные глубины (Element); SM-калибровка на глубине-3 фиксточке; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS nesting-depth fixpoint argument concluding the SM gauge group (SU3xSU2xU1) at depth 3 with no new structure beyond depth 2 (SM-from-distinction OVER-BRANDED).
@@ -1543,7 +1543,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Depth sufficient for matter (depths 1/2 insufficient, 3 sufficient), CP requires depth 3, depth bounded by terminal, SM depth is 3, depth exactly three (minimum sufficient), the gauge group unique from minimality, repetition kills uniqueness, three generations from depth 3, and depth 3 enables CP.
 - **Role.** Distinction->SM leaf (depth-3 necessity). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ глубина вложенности; материя/CP/поколения. _Roles:_ глубина-3 = роль-необходимость (материя, CP, 3 поколения). _Rules:_ depth_exactly_three; cp_requires_depth3; three_gen_from_depth3. _P4:_ конечная глубина (Element); глубина=3 как минимум для материи/CP; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that nesting depth must be exactly 3 (for matter/CP/3 generations), with the gauge group from minimality (SM-from-distinction OVER-BRANDED).
@@ -1571,7 +1571,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A match always available, the neutrino value with a non-unique match, sin^2 selected, an evidence/confirmed-prediction classifier, counts of evidence, n derived vs n numerological.
 - **Role.** Honesty/meta leaf (derived vs numerological audit). Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ константы; совпадения (derived vs numerological). _Roles:_ аудит = роль-классификатор подлинности вывода. _Rules:_ neutrino_match_nonunique; n_derived; n_numerological. _P4:_ конечная классификация (Element); ЧЕСТНО: часть «совпадений» нумерологичны (neutrino_match_nonunique), не выводы.
 - **Classical counterpart.** No direct counterpart — an internal HONESTY audit distinguishing genuinely derived constants from numerological matches (e.g. the neutrino value match is non-unique).
@@ -1599,7 +1599,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Scalars, minors, cofactors, a fold determinant, a determinant congruence mod b, the characteristic matrix, a general-n rational-eigenvalue-is-integer theorem, a diag(2,3) eigenvalue-2 example, and 'determinant closes general n'.
 - **Role.** Vein-A leaf (rational-root theorem, general n). Generalizes CharPolyEigenvalue3. Self-contained.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ n×n целые матрицы; характеристический многочлен; миноры. _Roles:_ рациональный корень монического char-многочлена = роль (обязан быть целым). _Rules:_ rational_eigenvalue_nxn_is_integer; det_congr_mod_b; determinant_closes_general_n. _P4:_ конечные n×n матрицы над Z (Element); рациональное собственное значение целочисленно для ЛЮБОГО n (вена A).
 - **Classical counterpart.** The rational-root theorem generalized to n x n integer matrices (a rational eigenvalue of an integer matrix is an integer, via the monic characteristic polynomial) is classical; NEW only as a general-n Coq instance (vein-A-flavoured).
@@ -1627,7 +1627,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A relation, an order isomorphism, number/order relabel invariance, an antichain, three points, a swap (an order iso, involutive), concrete number invariance, the head label not invariant, and diffeo = relabel invariance.
 - **Role.** Relational-geometry leaf (diffeo = relabeling, vein-C-flavoured). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ отношения порядка; точки; перестановки (swap). _Roles:_ диффеоморфизм = роль-перемаркировка (сохраняет порядок/число). _Rules:_ order_relabel_invariant; number_invariant_concrete; diffeo_is_relabel_invariance. _P4:_ конечные точки (Element); диффео = перемаркировка — порядок/число инвариантны, метки нет (вена C).
 - **Classical counterpart.** That a diffeomorphism is a relabeling (gauge) preserving order/number but not labels — the relational/background-independent view — is standard; NEW only as a small Q instance (an order isomorphism via swaps).
@@ -1683,7 +1683,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Triangular numbers, the metric DOF as triangular, D=4 derived/clamped, a stability posit, D=4 just/grounded, D=4 one new posit, an ERR-level for dimension/DOF-model, and the DOF model bundling both.
 - **Role.** Honesty/posit-reduction leaf for dimension. Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ треугольные числа; метрические DOF; D=4. _Roles:_ редукция постулатов = роль; D=4 на ОДНОМ новом постулате (стабильность). _Rules:_ metric_dof_triangular; D4_one_new_posit; stability_posit. _P4:_ конечные DOF (Element); ЧЕСТНО: D=4 опирается на 1 явный постулат стабильности, не чистый вывод.
 - **Classical counterpart.** No direct counterpart — an HONEST posit-reduction showing D=4 rests on one new posit (a stability posit), the metric DOF being triangular.
@@ -1711,7 +1711,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Dimension is an element (16, 8), a between-powers role-limit (5, 7), and dimension is a finitization boundary.
 - **Role.** Vein-A/C leaf (dimension as finitization boundary). Self-contained (QArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ размерности (степени vs между-степенные). _Roles:_ целая размерность = Element (степень); между-степенная = role-limit. _Rules:_ dim_is_element; between_powers_role_limit; dimension_is_finitization_boundary. _P4:_ конечные размерности (Element); целая размерность=Element, дробная между степенями=role-limit — размерность как граница финитизации (вена A/C).
 - **Classical counterpart.** No classical counterpart — the vein-A/C statement that an integer dimension is an element (a perfect power) while a value between powers is a role-limit (dimension is a finitization boundary).
@@ -1738,7 +1738,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A Fin (finite) flag, a discriminant-is-square test, a boost-345 finite element vs a boost-P finite role-limit, a compact disc not square, type doesn't fix Fin, a dimension locus with rank-preserving up-iteration, and three axes.
 - **Role.** Dimension-classification leaf (with a vein-A discriminant test). Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ типы преобразований (compact/noncompact/null); дискриминант. _Roles:_ тип = роль (rotation/boost/shear); finite-test через перфект-квадрат. _Rules:_ boost345_fin_element; boostP_fin_rolelimit; disc_is_square. _P4:_ конечные преобразования над Q (Element); finite-статус через перфект-квадрат дискриминант (вена A): boost345=Element, boostP=role-limit.
 - **Classical counterpart.** Classifying transformations as compact/noncompact/null (rotation/boost/shear) preserving definite/indefinite forms is standard Lie-group geometry; NEW only as a Q instance with a discriminant-square 'finite element' test.
@@ -1766,7 +1766,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A DimType (compact/noncompact/null), rotation compact / boost noncompact / shear null, compact preserves definite / noncompact indefinite, a locus with step up/down/flip-type, nesting changes rank but preserves type, type preserves rank, axes commute, and flip-type involutive.
 - **Role.** Dimension-classification leaf (type vs rank, two axes). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ типы преобразований; ранг; локус. _Roles:_ тип (compact/noncompact/null) и ранг = две независимые оси. _Rules:_ nesting_changes_rank; nesting_preserves_type; axes_commute. _P4:_ конечные локусы (Element); тип и ранг — две коммутирующие оси классификации.
 - **Classical counterpart.** Classifying transformation types (compact/noncompact/null) preserving definite/indefinite/degenerate forms, with a nesting that preserves type but changes rank, is standard; here a Q instance.
@@ -1794,7 +1794,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Minimal Clifford dimension at d=1/2/3, the Dirac dimension, dirac_d3 is 4, a 2x2 matrix algebra, sigma1/sigma3, anticommutator, sigma13 anticommutator components, and Pauli anticommute.
 - **Role.** Spin/Dirac leaf (Clifford dimension). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ алгебра Клиффорда; матрицы Паули sigma1/sigma3. _Roles:_ размерность Дирака = роль (минимальный спинор); антикоммутатор как роль. _Rules:_ dirac_d3_is_4; pauli_anticommute; clifford_min_dim. _P4:_ конечные 2×2 матрицы (Element); минимальная размерность Дирака = 4 в d=3+1.
 - **Classical counterpart.** The minimal Clifford-algebra / Dirac spinor dimension in d dimensions (4 in d=3+1) and Pauli-matrix anticommutation are standard; here a Q instance.
@@ -1822,7 +1822,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A 2x2 matrix and determinant, a hopping term, the Wilson-Dirac 2-determinant (factored), a zero mode at m=0, a doubler at m=-2, only two zeros, and a nonzero kernel vector.
 - **Role.** Lattice-fermion leaf (Wilson-Dirac doubling). Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ решёточный оператор Вильсона-Дирака; детерминант. _Roles:_ нулевая мода = роль (m=0); дублёр = роль (m=-2). _Rules:_ zero_mode_at_m0; doubler_at_m_neg2; only_two_zeros. _P4:_ конечная 2×2 решётка (Element); нулевая мода m=0 и дублёр m=-2 (удвоение фермионов).
 - **Classical counterpart.** The Wilson-Dirac operator on a lattice with a massless zero mode and a doubler at m=-2 (fermion doubling) is standard lattice gauge theory; here a 2x2 Q instance.
@@ -1850,7 +1850,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Metric/conformal/volume DOF (all 4), order+number DOF = 4, a discrete-geometry/chain-geometry, a claim-status type, the Hauptvermutung is open, and three pieces proven.
 - **Role.** Synthesis/meta leaf (discrete geometry) with an honest open-problem flag. Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ DOF (метрика/конформ/объём); порядок+число. _Roles:_ узел-синтез: геометрия из порядка+числа; Hauptvermutung ОТКРЫТА. _Rules:_ order_plus_number_dof_4; hauptvermutung_is_open; three_pieces_proven. _P4:_ конечные DOF (Element); ЧЕСТНО: 3 части доказаны, Hauptvermutung открыта (не over-claim).
 - **Classical counterpart.** Reconstructing geometry from order + number (metric/conformal/volume DOF) is the causal-set program; NEW only as a synthesis that HONESTLY flags the Hauptvermutung as open (three pieces proven).
@@ -1878,7 +1878,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A characteristic value, has-rational-eigenvalue, a Q-discriminant, the discriminant-is-square, the eig<->square bridge both ways, rational-eigenvalue-iff-disc-square, a decision procedure over Z, boost-345 has an eigenvalue, and Fibonacci has none.
 - **Role.** Vein-A leaf (discriminant decides rational eigenvalue, the 'iff'). Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ дискриминант 2×2; собственные значения. _Roles:_ перфект-квадрат дискриминант = роль-решатель (рациональное с.з. ⟺ квадрат). _Rules:_ rational_eigenvalue_iff_disc_square; decide_rational_eigenvalue_Z; fibonacci_no_eig. _P4:_ конечные дискриминанты над Q (Element); рациональное с.з. ⟺ дискриминант-квадрат (РЕШАЕМО): boost345 имеет, Фибоначчи (золотое) — нет (вена A, ⟺).
 - **Classical counterpart.** That a 2x2 matrix has a rational eigenvalue iff its discriminant is a perfect square is elementary; NEW is the vein-A 'complete' framing with a decision procedure and a sharp contrast (boost-345 has an eigenvalue, Fibonacci/golden does not).
@@ -1938,7 +1938,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Distinction sharpness (at 0/1/2, bounded), coherence (positive, plus sharpness), measurement completing (at 9, 99, eventually, concrete), valid/complementary weights, and the Born rule as the distinction weight.
 - **Role.** Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Self-contained (QArith).
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ острота различения (sharpness); когерентность. _Roles:_ различение = процесс (sharpness+coherence); измерение = роль-завершение. _Rules:_ measurement_eventually_completes; coherence_plus_sharpness; born_rule_is_distinction_weight. _P4:_ каждая стадия остроты конечна (Element); измерение ЗАВЕРШАЕТСЯ как процесс (role-limit); правило Борна = вес различения (вена C).
 - **Classical counterpart.** Modelling measurement as a sharpening process and the Born weights as complementary is standard QM intuition; NEW is the vein-C framing that a distinction is a PROCESS (sharpness + coherence) whose measurement eventually completes, with the Born rule as the distinction weight.
@@ -1968,7 +1968,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Repeats-at / no-repetition, SM no repetition, minimal ND, SM is minimal, nontrivial depth, depth-2/3 nontrivial/terminal, the minimal depth-2 is 3, uniqueness 321 (strong), SM total is 6, SM unique minimal, all different, and uniqueness gives generators.
 - **Role.** Distinction->SM leaf (321 from minimal distinction). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ вложенные различения; глубина; повторение. _Roles:_ минимальное не-повторяющееся различение = роль (321); генераторы из уникальности. _Rules:_ sm_unique_minimal; uniqueness_321; three_gen_from... _P4:_ конечная глубина (Element); 321 из минимального не-повторяющегося различения; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that the minimal non-repeating nested distinction has depth-2 structure 3-2-1 giving the SM '321', uniquely (SM-from-distinction OVER-BRANDED).
@@ -1996,7 +1996,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Dimension D, metric/gauge/total DOF (10/3/13), sin^2/kappa/alpha from DOF, sin^2 = 3/13, kappa = 1/10, alpha_EM = 3/130, alpha_inv > 43, sin^2 matches experiment, error < 1 per-mille.
 - **Role.** SM-physics leaf (DOF-ratio constants). sin^2(theta_W)=3/13 OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ степени свободы (метрика 10 / калибровка 3 / всего 13). _Roles:_ константы = роли-отношения DOF (sin²θ_W, kappa, alpha). _Rules:_ sin2_is_3_over_13; kappa_is_1_over_10; alpha_EM_is_3_over_130. _P4:_ конечный подсчёт DOF (Element); sin²θ_W=3/13 OVER-BRANDED (древесная оценка ~0.19% от PDG, не предсказание).
 - **Classical counterpart.** Writing sin^2(theta_W) and alpha as degree-of-freedom ratios at tree level is a known relation; NEW only as a rational instance — and sin^2(theta_W)=3/13, kappa=1/10, alpha=3/130 are OVER-BRANDED tree estimates.
@@ -2024,7 +2024,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A scale-flow (nondecreasing, bounded-above/unbounded), a flow element vs role-limit, a linear flow (element/role-limit sides, correct), a boundary representation, static/structured-flow decidable, and general-flow undecidable.
 - **Role.** Vein-A leaf (the DYNAMIC decidable boundary, with an honest undecidable case). Self-contained (QArith).
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ потоки (scale-flow); ограниченные/неограниченные. _Roles:_ динамическая граница = роль-решатель (поток→Element vs role-limit). _Rules:_ structured_flow_decidable; general_flow_undecidable; flow_element/flow_role_limit. _P4:_ конечные потоки над Q (Element); СТРУКТУРИРОВАННЫЕ потоки решаемы (Element vs role-limit), ОБЩИЕ — честно неразрешимы (вена A, динамическая граница).
 - **Classical counterpart.** Deciding whether a bounded monotone sequence converges is constructively non-trivial; NEW is the vein-A framing of a DYNAMIC finitization boundary: structured flows are decidable (element vs role-limit), but general flows are honestly undecidable.
@@ -2053,7 +2053,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A nat-flow (nondecreasing, bounded, eventually-const, monotone), eventually-const bounded, ge-id unbounded, const/id flows, a flow-kind, a decidable side, eventually-const/dominates-id decidable, and general r.e. undecidable.
 - **Role.** Vein-A leaf (decidability frontier of flows, the honest boundary). Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ nat-потоки (eventually-const / dominates-id). _Roles:_ фронтир разрешимости = роль; решаемая сторона vs общий r.e. случай. _Rules:_ ev_const_decidable; dominates_id_decidable; general_re_undecidable. _P4:_ конечные потоки (Element); фронтир: eventually-const/dominates-id РЕШАЕМЫ, общий r.e. — неразрешим (вена A).
 - **Classical counterpart.** Constructive frontier of decidability for monotone sequences; NEW is the vein-A framing where eventually-constant / dominates-id flows are decidable but the general r.e. case is undecidable.
@@ -2081,7 +2081,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A nat-flow (nondecreasing, bounded, eventually-const, monotone), LPO, MCT_nat, any-true (monotone, last, spec), an LPO flow, MCT implies LPO and LPO implies MCT, and the boundary frontier is LPO.
 - **Role.** Vein-A flagship (the dynamic boundary = LPO, the sharp constructive characterization). Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ nat-потоки; LPO; MCT. _Roles:_ динамическая граница = роль, ЭКВИВАЛЕНТНАЯ LPO. _Rules:_ mct_implies_lpo; lpo_implies_mct; boundary_frontier_is_lpo. _P4:_ конечные потоки (Element); ДИНАМИЧЕСКАЯ граница финитизации ⟺ LPO — резкая конструктивная характеризация (вена A).
 - **Classical counterpart.** The Limited Principle of Omniscience (LPO) and the Monotone Convergence Theorem are constructive-analysis staples; NEW is the SHARP identification that the dynamic finitization boundary (deciding if a bounded monotone flow is element vs role-limit) IS equivalent to LPO.
@@ -2109,7 +2109,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Gauge roles/generators, gauge terminates, is-element-finite, gauge bounded, gauge not monotone, total roles/generators, a gauge flux that telescopes, and the flux total.
 - **Role.** Distinction->SM leaf (gauge hierarchy as element-finite flow). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ калибровочная иерархия (роли/генераторы); поток flux. _Roles:_ калибровка = роль-поток (терминирующий, ограниченный = Element). _Rules:_ gauge_is_element_finite; gauge_flux_telescopes; gauge_terminates. _P4:_ конечная калибровочная иерархия (Element); калибровка = element-finite поток (терминирует); SM-framing OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that the gauge hierarchy is an element-finite (terminating, bounded) flow whose flux telescopes (SM-from-distinction OVER-BRANDED).
@@ -2137,7 +2137,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A symmetric 2-tensor, Einstein preserves symmetry, a field with divergence and scaling, divergence scales, conservation from Bianchi, and Einstein is a rule-element coupling.
 - **Role.** Gravity leaf (Einstein equation as ERR coupling). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 4 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ симметричный 2-тензор; поле; дивергенция. _Roles:_ уравнение Эйнштейна = роль-связь правило↔элемент; сохранение из Бианки. _Rules:_ einstein_preserves_symmetry; conservation_from_bianchi; einstein_is_rule_element_coupling. _P4:_ конечные тензоры (Element); сохранение из тождества Бианки (∂∂=0); Эйнштейн как ERR-связь.
 - **Classical counterpart.** That the Einstein tensor is symmetric and divergence-free (conservation from the Bianchi identity) is standard GR; NEW only as the ToS framing of Einstein's equation as a rule-element coupling.
@@ -2165,7 +2165,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A 2x2 matrix (trace, determinant), hydrogen/helium kinetic matrices and energies (diagonal, negative), distinct energies, helium lower, trace = eigenvalue sum, determinant = eigenvalue product, content determines trace, and various trace identities.
 - **Role.** E/R/R atomic-energy leaf (energy from matrix content). Self-contained (QArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ 2×2 матрицы (H/He); след/детерминант. _Roles:_ энергия = роль из содержания матрицы (след=сумма с.з.). _Rules:_ trace_is_eigenvalue_sum; content_determines_trace; helium_lower. _P4:_ конечные 2×2 матрицы над Q (Element); энергия из следа (содержания матрицы).
 - **Classical counterpart.** That a diagonal Hamiltonian's trace is the eigenvalue sum and the determinant the product (energy from the matrix content) is elementary linear algebra; here a Q instance for H/He.
@@ -2193,7 +2193,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A 2x2 energy matrix, e-trace, energy from content, energy from trace, distinct energies, zero content = zero energy, trace additive, energy scales, H/He energies, He lower than H, a unique ground state, and trace invariant.
 - **Role.** Synthesis leaf (energy from trace). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ энергетическая матрица; след. _Roles:_ узел-синтез: энергия = след содержания. _Rules:_ synth_energy_from_trace; synth_He_lower_than_H; synth_trace_invariant_diag. _P4:_ конечные матрицы над Q (Element); энергия из следа, инвариантного к диагонали.
 - **Classical counterpart.** Energy as the trace of a content matrix (additive, scaling, He below H, trace invariant) is elementary; here a synthesis over Q.
@@ -2221,7 +2221,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Powers of two over Q, Ising counts 1-5, Ising doubles, step counts, and positivity.
 - **Role.** Thermodynamic leaf (exact entropy = bit count). Self-contained (QArith).
-- **Counts.** Qed 0 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ Изинг-микросостояния; степени двойки. _Roles:_ энтропия = роль-счёт (удваивается на спин). _Rules:_ ising_doubles; pow_Q_positive. _P4:_ конечные степени двойки над Q (Element); энтропия = точный счёт (2^n).
 - **Classical counterpart.** That an Ising/binary system's microstate count doubles per spin (entropy = bit count, 2^n) is elementary statistical mechanics; here a tiny Q instance.
@@ -2248,7 +2248,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An equal-pair uniform, sectors partition, an indistinguishability posit, an equivariance posit, indifference opened/grounded (two parts), sectors/locality posits, reference opened/grounded, an ERR-law atom, equivariance shadows L2, locality shadows P1, and atoms are framework-affine.
 - **Role.** Honesty/bedrock leaf for equipartition (explicit posits). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ секторы; постулаты (неразличимость, эквивариантность). _Roles:_ равнораспределение = роль на ЯВНЫХ постулатах, «тенящих» L1/L2/P1. _Rules:_ indistinguishability_posit; equivariance_shadows_L2; locality_shadows_P1. _P4:_ конечные секторы (Element); ЧЕСТНО: равнораспределение опирается на явные постулаты (тени законов), не чистый вывод.
 - **Classical counterpart.** The principle of indifference / equipartition (uniform over indistinguishable sectors) is classical; NEW is the HONEST framing that it rests on explicit posits (indistinguishability, equivariance) that 'shadow' L1/L2/P1.
@@ -2276,7 +2276,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Equipartition quantum, weight forced, equipartition normalizes, kappa is quantum, sin^2 is a multiple, metric-4 nonzero, kappa forced by indifference, an indifference posit and a reference posit, and the DOF rule just/grounded (two parts).
 - **Role.** Honesty leaf for the equipartition/DOF rule (two posits). sin^2 context OVER-BRANDED. Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ квант равнораспределения; вес; kappa. _Roles:_ правило DOF = роль на ДВУХ постулатах (безразличие, опорная точка). _Rules:_ kappa_forced_by_indifference; dof_rule_two_parts; weight_forced. _P4:_ конечные веса (Element); ЧЕСТНО: правило DOF опирается на 2 постулата; sin² контекст OVER-BRANDED.
 - **Classical counterpart.** Equipartition fixing a uniform quantum weight (and kappa, sin^2 multiples) is the principle of indifference applied; NEW is the HONEST framing that the DOF rule rests on two posits (indifference, reference).
@@ -2304,7 +2304,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An ERR automorphism, identity (is id), composition (map, id-left/right, associative), inverse (inv-left), automorphism generator counts (1/2/3 gen, U1/SM total), and an automorphism synthesis.
 - **Role.** ERR-machinery leaf (automorphisms = gauge). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ ERR-автоморфизмы; генераторы. _Roles:_ автоморфизм ERR = роль-калибровка (генераторы SM). _Rules:_ err_aut_compose; aut_compose_assoc; sm_aut_total. _P4:_ конечная группа автоморфизмов (Element); ERR-автоморфизмы = калибровочные генераторы; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That automorphisms of a structure form a group (identity, composition, associativity, inverse) and gauge symmetries are automorphisms is standard; NEW is the ToS framing that the ERR automorphisms generate the SM gauge generators (SM-from-distinction OVER-BRANDED).
@@ -2332,7 +2332,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Physics-to-ERR (well-formed, has all three), sound/QM well-formed ERR, compression as physics (well-formed), DFT is DFT, a gamma process (zero preserves, one kills, half partial), decoherence = damping, observer/compressor keep, observer = compressor (discarded modes), and four bijections.
 - **Role.** ERR-machinery leaf (cross-domain ERR bijections). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ системы (физика/звук/сжатие/DFT); ERR-структура. _Roles:_ узел-биекция: разные системы = одна well-formed ERR. _Rules:_ physics_to_err_well_formed; decoherence_eq_damping; observer_eq_compressor. _P4:_ конечные системы (Element); физика/сжатие/наблюдатель — все well-formed ERR (четыре биекции).
 - **Classical counterpart.** No classical counterpart — a ToS file showing several systems (physics, sound, compression, DFT, decoherence/damping, observer/compressor) are all well-formed ERR, via four bijections.
@@ -2360,7 +2360,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** ERR objects (primary/ternary/reflexive), morphisms (identity, map, composition, self-compose), block morphisms (bid is id, bcompose, associative, id-left/right), and object sizes/role-counts.
 - **Role.** ERR-machinery leaf (the ERR category). Parallels category/ cluster. Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ ERR-объекты (primary/ternary/reflexive); морфизмы. _Roles:_ категория = роль-каркас ERR-объектов. _Rules:_ err_bcompose_assoc; err_bid_left/right; err_category_synthesis. _P4:_ конечные ERR-объекты (Element); образуют категорию (id/композиция/ассоциативность).
 - **Classical counterpart.** That objects with identity/composition/associativity form a category is standard; NEW only as the ToS instance where ERR objects (primary/ternary/reflexive) with their morphisms form a category.
@@ -2388,7 +2388,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** ERR is Wilson (matches at 1/2), an observable count, a chain length starting at ERR, a gap from ERR (positive, sub-1), and sin^2 from ERR (positive, sub-half).
 - **Role.** ERR-machinery leaf (ERR<->Wilson computation, with ERRWilsonBridge). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ ERR-наблюдаемая; Wilson-действие; зазор. _Roles:_ ERR = роль-вычисление (= Wilson); зазор из ERR. _Rules:_ err_is_wilson; gap_from_err; gap_positive. _P4:_ конечная ERR-цепь над Q (Element); ERR=Wilson, зазор положителен (<1).
 - **Classical counterpart.** No classical counterpart — a ToS bridge equating the ERR observable to the Wilson action, yielding a positive sub-1 gap and a sub-half sin^2.
@@ -2445,7 +2445,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Nested-distinction-to-ERR (primary/ternary/reflexive), automorphism = gauge, SM generators via automorphism, distinction is a category, gauge is automorphism, and generators match the SM.
 - **Role.** ERR-machinery synthesis (distinction->ERR->gauge). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ вложенное различение; ERR; автоморфизмы. _Roles:_ узел-синтез: различение→ERR, автоморфизм=калибровка. _Rules:_ aut_eq_gauge; gauge_is_automorphism; generators_match_sm. _P4:_ конечная конструкция (Element); различение→ERR→калибровка; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** That gauge symmetry is the automorphism group of a structure is standard; NEW only as a synthesis mapping nested distinction -> ERR and automorphism -> gauge generators (SM-from-distinction OVER-BRANDED).
@@ -2532,7 +2532,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Gate signals, raw scores, a status, an integrity gate (compute, valid), a weight, an ERR entity, valid signals/scores/gate (passes, positive weight), invalid (fails, zero weight), a zero-gate law, self-ref fails (zero weight), order-violation fails, and valid entity is a candidate.
 - **Role.** ERR-machinery leaf (the integrity-gate process, vein-E-adjacent: self-ref blocked). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ ERR-сущность; сигналы/оценки; вес. _Roles:_ интегрити-гейт = роль-вентиль (валидное→вес>0, само-ссылка→0). _Rules:_ valid_gate_passes; self_ref_zero_weight; order_violation_fails. _P4:_ конечный вентиль (Element); валидная ERR→положительный вес, само-ссылка/нарушение порядка→0 (вена-E-смежно).
 - **Classical counterpart.** No classical counterpart — a ToS integrity-gate process that assigns a weight to an ERR entity (valid passes/positive weight, invalid/self-ref/order-violation fail with zero weight).
@@ -2589,7 +2589,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A gauge config, a 2cos approximation, an ERR path-sum-2 and scaled ERR/Wilson actions, agreement at N=0/1/2 (vacuum both zero, ERR equals Wilson), 2cos even/zero/bounded, and 2-2cos.
 - **Role.** ERR-machinery leaf (ERR<->Wilson action, with ERRComputationBridge). Links to gauge/. Self-contained.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ калибровочная конфигурация; ERR path-sum; Wilson-действие. _Roles:_ ERR path-sum = роль (= масштаб. Wilson-действие). _Rules:_ err_equals_wilson_N1; err_equals_wilson_N2; two_minus_two_cos. _P4:_ конечные конфигурации над Q (Element); ERR path-sum = масштабированное Wilson-действие на N=0/1/2.
 - **Classical counterpart.** The Wilson lattice gauge action (2-2cos plaquette) is standard; NEW is the ToS bridge equating an ERR path-sum to the (scaled) Wilson action at concrete lattice sizes.
@@ -2617,7 +2617,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Local CP phases, CP phase exists/derived, two-gen no CP, three-gen one CP, a Jarlskog estimate (positive, decreasing), eta from Jarlskog (positive derived), and eta as a transport asymmetry.
 - **Role.** Baryogenesis leaf (eta from Jarlskog). Self-contained (QArith).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ CP-фазы; Jarlskog; eta. _Roles:_ eta = роль из Jarlskog (асимметрия переноса); 3 поколения для CP. _Rules:_ three_gen_one_cp; eta_from_jarlskog; eta_positive_derived. _P4:_ конечные Jarlskog-оценки над Q (Element); eta из Jarlskog (3 поколения).
 - **Classical counterpart.** That CP requires 3 generations (Jarlskog nonzero) and the baryon asymmetry eta follows from it as a transport asymmetry is standard; here a rational instance.
@@ -2645,7 +2645,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** chi, chi of a cube, all Platonic solids are spheres, chi invariant under edge split / diagonal add, chi genus, chi determines genus, and sphere/torus distinct.
 - **Role.** Topology leaf (Euler characteristic). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ эйлерова характеристика chi; род. _Roles:_ chi = роль-инвариант (определяет род). _Rules:_ chi_determines_genus; sphere_torus_distinct; chi_split_edge. _P4:_ конечные комплексы (Element); chi инвариантна, определяет род (сфера≠тор).
 - **Classical counterpart.** The Euler characteristic chi, its invariance under edge splits / diagonal adds, and chi determining genus (sphere vs torus) are classical topology; here a Q instance.
@@ -2673,7 +2673,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A rational factorial, an e-partial, scaling, a scaled bridge, e excludes a rational, 3/2 excluded, the e-process is a role-limit, and e is a role-limit.
 - **Role.** Vein-C leaf (e as role-limit, sibling of ContinuumLimitRoleLimit/sqrt2). Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ частичные факториальные суммы e; приближения. _Roles:_ e = role-limit (приближается, не достигает рационального). _Rules:_ e_excludes_rational; three_halves_excluded; e_is_role_limit. _P4:_ каждая частичная сумма рациональна и конечна (Element); e — role-limit (исключает рациональные, three_halves_excluded) — вена C.
 - **Classical counterpart.** That e (Euler's number) is irrational — its partial factorial-sum approximations never equal a rational like 3/2 — is classical; NEW is the vein-C statement 'e is a role-limit' (the process approaches but never reaches a rational).
@@ -2701,7 +2701,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A logistic step/iteration, fixed points at r=2/3/7.2, a period-72 cycle (period-2 at 7.2), period-4 consistency, the first bifurcation exact, a period-2 discriminant (a rational square at 7.2), no period-2 below 3 / exists above 3, and delta loose/tight brackets (delta in (4,5)).
 - **Role.** Numerical/chaos leaf (Feigenbaum, with a vein-A discriminant). Self-contained (QArith).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ логистическое отображение; неподвижные точки; дискриминант period-2. _Roles:_ бифуркация = роль (period-2 при r>3); delta как role-limit с рациональной скобкой. _Rules:_ first_bifurcation_exact; period_2_exists_above_3; disc_at_72_is_rational_square. _P4:_ конечные итерации над Q (Element); первая бифуркация точна (r=3), delta зажата в (4,5); period-2 решается дискриминантом (вена A).
 - **Classical counterpart.** The logistic-map period-doubling, the first bifurcation at r=3 and the Feigenbaum constant delta~4.669 are classical chaos theory; NEW is the vein-A touch (the period-2 discriminant is a rational square above r=3) plus a machine-verified rational bracket delta in (4,5).
@@ -2731,7 +2731,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A source/audit, is-posited, n-posited, rides-on-model, gauge-group/generation-count audits, gauge-group/generation ride, audit upgraded (implies old), upgraded gauge/generation, and a posited-flag resolves.
 - **Role.** Honesty/posit-audit leaf (the named framework floor). Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ источники; постулаты (калибровка, число поколений). _Roles:_ аудит = роль-классификатор постулатов (что постулировано до upgrade). _Rules:_ gauge_group_rides; generation_rides; posited_flag_resolves. _P4:_ конечный аудит (Element); ЧЕСТНО: калибровка и число поколений постулированы (ride on model), пока не upgraded.
 - **Classical counterpart.** No classical counterpart — an internal posit audit naming the framework 'floor': the gauge group and generation count are posited (ride on a model) until upgraded.
@@ -2759,7 +2759,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A lattice trace, lattice compatibility, lattice traces are integers, order-5 has no integer trace / is not a lattice, the crystallographic orders, lattice invariant under / count invariant under, frame-free, count is frame-free, lattice not frame-free, lattice symmetry partial vs count symmetry total, and 'the refutation shows the path'.
 - **Role.** Vein-A/D leaf (crystallographic restriction; HIGHLIGHTS H2 'sqrt5/order-5 forbidden symmetry'). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ решёточные следы; кристаллографические порядки. _Roles:_ счёт = роль-полная симметрия (frame-free); решётка — частичная. _Rules:_ lattice_traces_are_integers; order5_not_lattice; count_is_frame_free. _P4:_ конечные следы (Element); порядок-5 НЕ имеет целого следа (запрещён кристаллографией), счёт frame-free, решётка частична (вена A/D).
 - **Classical counterpart.** The crystallographic restriction (only orders 1,2,3,4,6 have integer lattice traces; order-5 is forbidden) is classical; NEW is the vein-A/D framing that counting is frame-free (total symmetry) while the lattice is only partial — 'the refutation shows the path'.
@@ -2788,7 +2788,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A framework element, the framework floor (size, nonempty), a descent, descent bottoms, kappa/eta terminate, every descent terminates in the framework, P4 in both, irreducible axioms, and framework convergence.
 - **Role.** Synthesis/meta leaf (descents converge to the floor). Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ элементы фреймворка; спуски (kappa, eta). _Roles:_ сходимость = роль (всякий спуск терминирует в полу фреймворка). _Rules:_ every_descent_terminates_in_framework; kappa_terminates; irreducible_axioms. _P4:_ конечный пол фреймворка (Element); всякий спуск терминирует в неприводимых аксиомах (P4 в обоих).
 - **Classical counterpart.** No classical counterpart — a ToS audit that every descent (kappa, eta) terminates in the framework floor, with P4 in both and irreducible axioms.
@@ -2816,7 +2816,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A decay step, decay after, gamma-zero (eternal), gamma-one (instant), gamma-half (monotone), decoherence/damping/compression steps, three are one, and a quantum-classical spectrum.
 - **Role.** Synthesis leaf (decoherence=damping=compression). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ затухание (gamma); декогеренция/демпфирование/сжатие. _Roles:_ узел-синтез: три процесса = один gamma-распад. _Rules:_ three_are_one; decoherence_step=damping_step=compression_step. _P4:_ конечные шаги затухания (Element); декогеренция=затухание=сжатие (один gamma).
 - **Classical counterpart.** That decoherence, damping and lossy compression are the same exponential-decay process (gamma) is a known analogy; NEW only as a Q instance ('three are one').
@@ -2844,7 +2844,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** SM gauge from distinction, valid ND, SM is valid / minimal depth-2, the decomposition is SM, roles match ERR, SU2 from primary / SU3 from nested / U1 from reflexive, and zero free parameters in gauge.
 - **Role.** Distinction->SM synthesis. SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ вложенное различение; SM-калибровка. _Roles:_ узел-синтез: SU2/SU3/U1 из primary/nested/reflexive различения. _Rules:_ sm_gauge_from_distinction; zero_free_parameters_in_gauge. _P4:_ конечная конструкция (Element); SM-калибровка из различения; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS synthesis claiming the SM gauge group SU3xSU2xU1 from nested distinction (SU2 from primary, SU3 from nested, U1 from reflexive) with zero free parameters (SM-from-distinction OVER-BRANDED).
@@ -2872,7 +2872,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An i-block (order not 2, i^4, i != -i, det 1, unitary columns/cross), a swap block, and gauge group minimality.
 - **Role.** Distinction->SM leaf (minimal gauge generator). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ i-блок; swap-блок. _Roles:_ минимальный калибровочный генератор = роль (i-блок, порядок 4). _Rules:_ i_order_not_2; i_det_one; i_unitary. _P4:_ конечные блоки над Q (Element); i-блок = минимальный неабелев генератор (порядок 4, унитарен).
 - **Classical counterpart.** That the imaginary-unit block i (order 4, det 1, unitary) is the minimal nonabelian gauge generator is standard SU(2) algebra; here a Q instance.
@@ -2900,7 +2900,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A distinction-level, is-endpoint / participates-in-mixing, SU2/U1 endpoints, SU3 not endpoint, SU2/U1 mix, SU3 separated, exactly two mix, separation not confinement, and separation is structural.
 - **Role.** Distinction->SM leaf (gauge level separation). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ уровни различения; калибровочные факторы. _Roles:_ разделение = роль (SU3 структурно отделена, SU2/U1 смешиваются). _Rules:_ exactly_two_mix; SU3_separated; separation_is_structural. _P4:_ конечные уровни (Element); ровно два фактора смешиваются (SU2/U1), SU3 отделена структурно; SM-framing OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that exactly two of the three gauge factors mix (SU2/U1 endpoints) and SU3 is separated structurally (not by confinement).
@@ -2928,7 +2928,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A depth-3 decomposition, genuine distinction, no-repeat-binary, primary binary, is-minimal, L4 minimal level-1, reflexive terminal, the minimal level-1 is 3, gauge unique, SM f/primary/reflexive/L4, generators, three posits (L1/L4/reflexive), and gauge just/grounded.
 - **Role.** Honesty/posit-reduction leaf for the gauge group. Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ декомпозиция глубины-3; постулаты (L1/L4/reflexive). _Roles:_ редукция постулатов = роль; калибровка на ТРЁХ постулатах. _Rules:_ gauge_three_posits; gauge_unique; min_level1_is_3. _P4:_ конечная декомпозиция (Element); ЧЕСТНО: калибровка опирается на 3 постулата (L1/L4/reflexive).
 - **Classical counterpart.** No classical counterpart — an HONEST posit-reduction showing the gauge group rests on three posits (L1, L4, reflexive) after the minimal depth-2 derivation.
@@ -2956,7 +2956,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A general eigenvalue-integral, the monic-mod-b characteristic homogeneous form, a monic root via the general argument, n=4/n=7 examples, and general eigenvalue integrality.
 - **Role.** Vein-A leaf (rational-root, general n; with DeterminantModB). Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ char-многочлен общего n; собственные значения. _Roles:_ рациональный корень монического char-многочлена = роль (целочислен). _Rules:_ monic_root_via_general; general_eigenvalue_integrality. _P4:_ конечные char-многочлены (Element); рациональное с.з. целочисленно для общего n (вена A).
 - **Classical counterpart.** The rational-root theorem for the monic characteristic polynomial (a rational eigenvalue of an integer matrix is an integer) at general n is classical; here a Q instance via mod-b.
@@ -2983,7 +2983,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A general Hermitian H (symmetric, extends the block, diagonal freedom), iH (antisymmetric, reduces to block), parameter counts (N=2/N=3/general, N(N-1)/2), concrete entries, different from block Cayley, Cayley levels, general covers block, Cayley dense in U(N), and P4 all-unistochastic.
 - **Role.** Vein-D leaf (general Hermitian Cayley, dense in U(N); generalizes BlockCayleyUnistochastic). One of the larger foundation files (Q12). Self-contained (QArith).
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ общая эрмитова H; iH (антисимметрична); Cayley-параметры. _Roles:_ общий Cayley = роль (плотен в U(N)); унистохастика как роль. _Rules:_ cayley_dense_in_UN; p4_all_unistochastic; general_covers_block. _P4:_ конечные параметры над Q (Element); общий Cayley плотен в U(N), ВСЕ унистохастичны — вена D (обобщение блочного).
 - **Classical counterpart.** The Cayley transform of a general Hermitian (here antisymmetric/imaginary) matrix to a unitary, and unistochastic matrices being dense in the doubly-stochastic ones, are classical; NEW is the explicit Q parametrization with a parameter count and 'P4: all unistochastic / Cayley dense in U(N)'.
@@ -3011,7 +3011,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** n_cp_phases, has_cp_violation, no CP for 1/2 generations, yes CP for 3/4, min generations for CP, three is minimum, L4 stops at 3, no CP below 3, CP from 3, phase counts grow, and three generations match experiment.
 - **Role.** Distinction->SM leaf (generations from L4; CLAUDE.md key defs n_cp_phases/min_generations_for_cp). CP-needs-3 real, count-cap OVER-BRANDED. Self-contained.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ число CP-фаз; число поколений. _Roles:_ поколения = роль; L4 ограничивает 3; CP требует ≥3. _Rules:_ min_generations_for_cp; three_is_minimum; L4_stops_at_3. _P4:_ конечный счёт фаз (Element); CP требует ≥3 поколений (РЕАЛЬНО); L4-ограничение сверху OVER-BRANDED.
 - **Classical counterpart.** That CP violation requires >=3 fermion generations (the Jarlskog/CKM phase needs 3) is standard particle physics; NEW is the ToS framing that L4 caps the count at 3 (the SM-from-distinction part is OVER-BRANDED, but CP-needs-3 is real).
@@ -3039,7 +3039,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** n_cp_phases, CP false at 2 / true at 3, no CP below 3, a generations lower bound, L4 minimal generations, generations unique, three is L4-minimal, a framework posit and an L4-min posit, count just, exactly-3 just (two posits), and exactly costs one more posit.
 - **Role.** Honesty/posit-reduction leaf for generations. Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ CP-фазы; число поколений; постулаты. _Roles:_ редукция = роль; «ровно 3» на ДВУХ постулатах (framework + L4-min). _Rules:_ exactly3_two_posits; generations_lower_bound; exactly_costs_one_more_posit. _P4:_ конечный счёт (Element); ЧЕСТНО: нижняя граница 3 обоснована, «ровно 3» стоит +1 постулат.
 - **Classical counterpart.** No classical counterpart — an HONEST posit-reduction showing 'exactly 3 generations' rests on two posits (framework + L4-minimality) beyond the CP lower bound.
@@ -3067,7 +3067,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Three generations derived, the derivation chain, three-gen physics, two-gen insufficient, four-gen unnecessary, and experimental match.
 - **Role.** Distinction->SM synthesis (three generations). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ поколения; цепочка вывода. _Roles:_ узел-синтез: три поколения «выведены». _Rules:_ three_generations_derived; two_gen_insufficient; four_gen_unnecessary. _P4:_ конечная цепочка (Element); три поколения; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a synthesis claiming three generations derived (two insufficient, four unnecessary) matching experiment (SM-from-distinction OVER-BRANDED).
@@ -3094,7 +3094,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An antisymmetric M_2, Cayley_2 (orthogonal rows/cols), a Gamma_2, concrete entries, an antisymmetric M_3, U_3 Cayley (orthogonal rows), and Gamma_3 rows/cols.
 - **Role.** Vein-D leaf (graph -> unitary via Cayley; with BlockCayleyUnistochastic/GeneralHermitianCayley). Self-contained (QArith).
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ антисимметричная M (граф); Cayley-унитарий; Gamma=\|U\|². _Roles:_ граф = роль (связность); Cayley превращает в унитарий. _Rules:_ cayley_2_orth; U_3_orth_row; Gamma бистохастична. _P4:_ конечные графы над Q (Element); Cayley антисимметричного графа → унитарий → бистохастика (вена D).
 - **Classical counterpart.** The Cayley transform of an antisymmetric graph adjacency to a unitary, with the resulting \|U\|^2 doubly-stochastic, is classical; NEW only as an explicit Q 2x2/3x3 instance (vein D).
@@ -3122,7 +3122,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A gravity object/side, gravity richly formalized, the continuum is a role-limit, a pathology side, all pathologies are continuum, graviton self-energy/UV dissolves, singularity dissolves, vacuum density / lambda dissolves.
 - **Role.** Gravity leaf (pathologies as role-limits, vein-C). Honest reframing. Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ гравитационные объекты; патологии (UV/сингулярность/Lambda). _Roles:_ континуум = role-limit; патологии живут на стороне континуума. _Rules:_ continuum_is_role_limit; uv_dissolves; singularity_dissolves; lambda_dissolves. _P4:_ конечная (element) сторона гравитации (Element); патологии (UV/сингулярность/Lambda) суть континуум-role-limit, РАСТВОРЯЮТСЯ в финитном (вена C) — переобрамление, не решение.
 - **Classical counterpart.** The UV divergence of perturbative quantum gravity, the singularity and the cosmological-constant problem are real open problems; NEW is the P4/vein-C framing that these pathologies are continuum role-limits that 'dissolve' in the finite (element) picture — honest reframing, not a solution.
@@ -3150,7 +3150,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An observable, a cutoff, bounded/unbounded, cutoff unbounded, dominates-cutoff unbounded, bounded/unbounded exclusive, Newton/vac-density/UV/lambda/singularity observables, UV/lambda/singularity unbounded, an H1 pathology UV, a sort (disjoint), and gravity sort.
 - **Role.** Vein-A leaf (gravity pathology sort by boundedness; with GravityFinitization). Self-contained.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ гравитационные наблюдаемые; cutoff. _Roles:_ сортировка = роль (bounded=Element vs unbounded=патология). _Rules:_ uv_unbounded; lambda_unbounded; sing_unbounded; sort_disjoint. _P4:_ конечные наблюдаемые (Element); UV/Lambda/сингулярность НЕОГРАНИЧЕНЫ (role-limit), Newton ограничен (Element) — вена A сортировка.
 - **Classical counterpart.** No classical counterpart — a vein-A sort of gravity observables into bounded (element) vs unbounded (role-limit/pathology), classifying UV/lambda/singularity as unbounded.
@@ -3178,7 +3178,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A physical system with gravitational/inertial charge and gauge coupling, several systems, the equivalence principle, universal free fall, gravity universal / no screening, gauge selective / signed / ratio not universal, neutral still gravitates, and gravity is a rule not a role.
 - **Role.** Gravity leaf (equivalence principle as rule-universality). Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ физические системы; гравитационный/калибровочный заряды. _Roles:_ гравитация = ПРАВИЛО (универсальна), калибровка = роль (селективна). _Rules:_ universal_free_fall; gravity_no_screening; gravity_is_rule_not_role. _P4:_ конечные системы (Element); гравитация универсальна (правило), калибровка селективна/знаковая (роль).
 - **Classical counterpart.** The equivalence principle (universal free fall, gravity couples to everything, no screening) vs selective/signed gauge coupling is standard GR; NEW is the ToS framing 'gravity is a rule, not a role'.
@@ -3206,7 +3206,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A triangular number, symmetric/antisymmetric square dimensions, spin-2/1/0 dimensions, the tensor splits, sym^2(3) is graviton + dilaton, antisym^2(3) is so(3), and kappa.
 - **Role.** Gravity leaf (graviton as sym-square gauge; the 'double copy' hypothesis H3). Uses a local section hypothesis (discharged), axioms=0. Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ тензорное произведение спин-1; симм/антисимм квадрат. _Roles:_ симметричный квадрат = роль (гравитон+дилатон); double-copy гипотеза H3. _Rules:_ sym2_3_is_graviton_plus_dilaton; antisym2_3_is_so3; gravity_is_sym_square_gauge. _P4:_ конечные размерности (Element); гравитон = симм. квадрат калибровки (H3 — локальная гипотеза, разряжена, axioms=0).
 - **Classical counterpart.** That the symmetric square of a spin-1 (vector) gives spin-2 (graviton) + spin-0 (dilaton) — the 'double copy' / tensor decomposition — is standard; NEW only as a small Q instance (uses a local section hypothesis H3, discharged; axioms=0).
@@ -3234,7 +3234,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Trace/det/discriminant (tr^2-4det), several SL(2) elements (rot-345/90, boost-345/P, parabolic), elliptic/hyperbolic/parabolic types, rotations preserve Euclid / boosts preserve Minkowski, on-circle/on-hyperbola, isometries, boost-345 discriminant a square, 32 not a square, timelike/null/spacelike-345, and GR-QFT one discriminant.
 - **Role.** Vein-A leaf (one discriminant unifies GR/QFT transformation types). Comment 'HYPOTHESIS' false-positive (axioms=0). Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ SL(2)-элементы; дискриминант tr²−4det. _Roles:_ дискриминант = роль-классификатор (elliptic/hyperbolic/parabolic = rotation/boost/null). _Rules:_ boost345_disc_square; rot345_elliptic; boost345_hyperbolic; gr_qft_one_discriminant. _P4:_ конечные SL(2)-элементы над Q (Element); ОДИН дискриминант классифицирует и поворот (QFT/евклид) и буст (GR/Минковский) — вена A.
 - **Classical counterpart.** The classification of SL(2) elements as elliptic/hyperbolic/parabolic by the trace discriminant (tr^2-4det), with rotations elliptic (Euclidean isometries) and boosts hyperbolic (Minkowski isometries), is classical; NEW is the vein-A bridge that one discriminant unifies GR (boost/Minkowski) and QFT (rotation/Euclidean), e.g. boost-345 has a square discriminant.
@@ -3262,7 +3262,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A sector/plane, involves-time, plane sectors, is-boost/is-rot, n-boosts/n-rots, Lorentz 6 generators, three boosts + three rotations, boost iff time, boost sector hyperbolic/Minkowski, rotation sector elliptic/Euclid, rotations are SU(2) generators, SU(2) compact and gauge, and the lightcone boundary.
 - **Role.** Synthesis leaf (Lorentz = GR boosts + QFT rotations; with GRQFTDiscriminantBridge). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ секторы Лоренца; бусты/повороты. _Roles:_ узел-синтез: 6 генераторов = 3 буста (GR) + 3 поворота (QFT/SU2). _Rules:_ lorentz_6_generators; boost_iff_time; rotations_are_su2_generators. _P4:_ конечные секторы (Element); Лоренц = 3 буста (гиперболич./Минковский) + 3 поворота (эллиптич./евклид/SU2).
 - **Classical counterpart.** That the Lorentz group has 6 generators (3 boosts, 3 rotations), boosts involve time (hyperbolic/Minkowski), rotations are SU(2) (elliptic/Euclidean/compact gauge) is standard; here a synthesis over Q.
@@ -3290,7 +3290,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A z-sequence and membership, divide-abs-le, gcd-1/relatively-prime bridges, root candidates, a boolean decider (sound, complete), decide-algebraic-element, and concrete cases (quad true, sqrt(1/2) false, cubic true).
 - **Role.** Vein-A H1 flagship (the constructivity-boundary decider; HIGHLIGHTS H1 'finitization boundary = constructivity boundary'). Self-contained.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ кандидаты корней; целочисленные последовательности. _Roles:_ decider = РАЗРЕШИМАЯ роль (алгебраический Element vs role-limit). _Rules:_ decideb_sound; decideb_complete; decide_alg_element. _P4:_ конечные кандидаты (Element); ПОЛНЫЙ+КОРРЕКТНЫЙ решатель: квадрат=Element, sqrt(1/2)=role-limit, куб=Element — вена A H1 (граница конструктивности).
 - **Classical counterpart.** The rational-root test (a decidable procedure for whether a polynomial has a rational/algebraic root via bounded candidate denominators) is classical; NEW is the H1 vein-A flagship framing: a sound+complete DECIDER for 'is this an algebraic element vs a role-limit' (quad yes, sqrt(1/2) no, cubic yes).
@@ -3318,7 +3318,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A polynomial-homomorphism, length-snoc, p divides trail, lead/q-div-lead, a rational root, the rational-root criterion, a bounded denominator, an AlgElement, relatively-prime 1/2, quad is element, and sqrt(1/2) is a role-limit.
 - **Role.** Vein-A H1 leaf (the algebraic element boundary; with H1AlgebraicDecider). Self-contained.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ алгебраические значения; кандидаты корней. _Roles:_ алгебраический Element = роль (проходит рациональный-корневой критерий). _Rules:_ rational_root_criterion; denominator_bounded; sqrt_half_role_limit. _P4:_ конечные кандидаты (Element); алгебраическое значение = Element ⟺ проходит критерий: квадрат=Element, sqrt(1/2)=role-limit (вена A H1).
 - **Classical counterpart.** The rational-root criterion (numerator divides the constant, denominator divides the lead) bounding algebraic roots is classical; NEW is the H1 vein-A framing that an algebraic value is an 'element' iff it passes (quad is element, sqrt(1/2) is a role-limit).
@@ -3346,7 +3346,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A boolean is-element-b (correct, reflected), a boolean is-role-limit-b (correct), the Z-discriminant, a sort-matrix, sorts of boost-345/Fibonacci/Pell/order-6, runs at 36/5, and H1 sort is computable.
 - **Role.** Vein-A H1 leaf (computable element-sort with reflection). Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ матрицы (boost345/Fibonacci/Pell/order6); дискриминанты. _Roles:_ computable-тест = роль (Element vs role-limit, булева рефлексия). _Rules:_ is_element_b_correct; is_element_reflect; H1_sort_is_computable. _P4:_ конечные матрицы (Element); ВЫЧИСЛИМЫЙ тест с рефлексией сортирует boost345/Fibonacci/Pell/order6 на Element vs role-limit (вена A H1).
 - **Classical counterpart.** Boolean-reflected decidability of perfect-square / integer-trace tests is standard; NEW is the H1 vein-A framing of a COMPUTABLE element-test with reflection that sorts boost-345/Fibonacci/Pell/order-6 matrices into element vs role-limit.
@@ -3403,7 +3403,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A CubeElement vs cube-role-limit, cubeelement-iff-int-cube, a boolean is-cube-nat (correct), Z-to-nat cube, int-cube-iff-abs, decide-cubeelement, cube-element-or-role-limit, cube-not-both, cube-element-8, and cube-role-limits 2/3/5/9.
 - **Role.** Vein-A H1 leaf (cube version of the boundary). Self-contained.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ целые (Element=куб vs role-limit). _Roles:_ куб-разрешимость = роль (cube-Element ∨ role-limit). _Rules:_ decide_cubeelement; cube_element_or_rolelimit; cube_not_both. _P4:_ конечные целые (Element); перфект-куб граница: 8=Element, 2/3/5/9=role-limit (вена A H1, степень 3).
 - **Classical counterpart.** Deciding whether an integer is a perfect cube is classical; NEW is the H1 vein-A extension to cubes (cube-element vs role-limit, 8 element, 2/3/5/9 role-limit).
@@ -3431,7 +3431,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A z-power-abs, z-power-ge-base, a root-abs bound, root candidates (membership), is-kth-power (correct), decide-perfect-power, perfect-power-or-not, and concrete cases (sq-36 yes / sq-5 no, cube-8 yes / cube-2 no / cube-(-8) yes, quart-16 yes / quart-5 no).
 - **Role.** Vein-A H1 leaf (uniform-degree perfect-power decider). Self-contained.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ целые (Element=перфект-k-степень vs role-limit); все степени. _Roles:_ uniform-решатель = роль (одна процедура для всех степеней). _Rules:_ is_kth_power_correct; decide_perfect_power; perfect_power_or_not. _P4:_ конечные кандидаты (Element); ОДИН решатель перфект-k-степени для ВСЕХ степеней (sq/cube/quart): 36/8/16=Element, 5/2/5=role-limit (вена A H1).
 - **Classical counterpart.** Deciding whether an integer is a perfect k-th power is classical; NEW is the H1 vein-A UNIFORM result: one decision procedure handles all degrees (square/cube/quartic), bounding roots.
@@ -3459,7 +3459,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A q-power (numerator/denominator/morphism/inject), rational-kth-power-is-perfect, a QkthElement (iff int power), decide-QkthElement, Qkth-element-or-not, and cases (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).
 - **Role.** Vein-A H1 leaf (the boundary lifted to Q, uniform degree; caps the H1 cluster). Self-contained (QArith).
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ рациональные (Element=перфект-k-степень над Q vs role-limit). _Roles:_ uniform-решатель над Q = роль (числитель И знаменатель — k-степени). _Rules:_ rational_kth_power_is_perfect; decide_QkthElement; Qkth_element_or_not. _P4:_ конечные рациональные (Element); H1-граница ПОДНЯТА на Q, равномерно по степени: sqrt(36)/cbrt(8)=Element, cbrt(2)/sqrt(5)/quart(5)=role-limit (вена A).
 - **Classical counterpart.** That a rational is a perfect k-th power iff its reduced numerator and denominator both are is classical; NEW is the H1 vein-A LIFT to Q with a uniform decider (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).
@@ -3515,7 +3515,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A diagonal-spectrum element, hydrogen-like (element), a He CI matrix and discriminant, the He CI eigenvalue is rational iff a square, the He square iff 117, helium role-limit, and the helium-vs-hydrogen boundary.
 - **Role.** Vein-A atomic leaf (He spectral boundary via discriminant). Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ спектр гелия (CI); дискриминант. _Roles:_ перфект-квадрат дискриминант = роль (He с.з. рационально ⟺ квадрат). _Rules:_ heCI_eigenvalue_iff_square; helium_role_limit; helium_vs_hydrogen_boundary. _P4:_ конечная CI-матрица He над Q (Element); He с.з. рационально ⟺ дискриминант-квадрат (He=role-limit, H=Element) — вена A.
 - **Classical counterpart.** That a CI helium eigenvalue is rational iff its discriminant is a perfect square (else a role-limit) is an instance of the rational-eigenvalue criterion; NEW is the vein-A application to the He vs H spectral boundary.
@@ -3543,7 +3543,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Z=2, He+ energies (ground/excited/scaled), screening sigma and Z_eff, a variational energy (below -2, above -3, above the naive sum), a positive correlation correction, second/first ionization, first < second, ionization ratio > 2, Pauli-allowed states, He 1s^2 same-spin forbidden, ortho/para He, and Pauli symmetric.
 - **Role.** E/R/R atomic-structure leaf (helium). Self-contained (QArith).
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ He (Z=2); вариационная энергия; экранирование. _Roles:_ правило Паули = роль (1s² антисимметрия); ионизация как роль. _Rules:_ he_1s2_same_spin_forbidden; ionization_ratio_above_2; correlation_is_positive. _P4:_ конечные оценки над Q (Element); гелий в E/R/R-форме (вариация, Паули, ионизация).
 - **Classical counterpart.** Helium structure — variational ground state, screening/Z_eff, correlation correction, the two ionization energies, Pauli (para/ortho), the ionization ratio > 2 — is textbook; NEW only as an exact rational instance.
@@ -3571,7 +3571,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A Laplacian trace/determinant/discriminant, an eigenvalue, is-square-Q, the spectrum is rational iff the discriminant is a square, a Laplacian diagonal element, a Laplacian golden discriminant, a spectrum side, and the spectrum H1 disjoint.
 - **Role.** Vein-A leaf (Laplacian spectral boundary). Self-contained (QArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ граф-лапласиан; дискриминант спектра. _Roles:_ перфект-квадрат дискриминант = роль (спектр рационален ⟺ квадрат). _Rules:_ spectrum_rational_iff_disc_square; laplacian_golden_disc; spectrum_h1_disjoint. _P4:_ конечный лапласиан над Q (Element); спектр рационален ⟺ дискриминант-квадрат (диагональ=Element, золотой=role-limit) — вена A.
 - **Classical counterpart.** That a graph-Laplacian's spectrum is rational iff its discriminant is a perfect square (else a golden/irrational role-limit) is an instance of the rational-eigenvalue criterion; NEW is the vein-A framing of the Laplacian spectral boundary disjoint from the H1 wall.
@@ -3599,7 +3599,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Free/bound/binding energies, bound below free, positive binding, atom is emergent (emergent info = binding), angular states, degeneracy at n=1..4/10, degeneracy is n^2, total states with spin, the periodic row, and selection rules (s->p/p->s/p->d/d->p allowed, s->s/s->d/p->p/s->f forbidden).
 - **Role.** E/R/R atomic-structure leaf (hydrogen). Self-contained.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ уровни водорода; угловые состояния. _Roles:_ вырождение = роль (n²); правила отбора как роли. _Rules:_ degeneracy_is_n_squared; s_to_p_allowed; s_to_s_forbidden. _P4:_ конечные уровни (Element); n²-вырождение, правила отбора; атом эмерджентен (binding=emergent info).
 - **Classical counterpart.** Hydrogen structure — binding energy, n^2 degeneracy, selection rules (s->p allowed, s->s forbidden), the periodic row — is textbook; NEW only as an exact rational instance with 'atom is emergent'.
@@ -3628,7 +3628,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Hydrogen energy levels, the ground minimum, ionization, transitions (Lyman alpha/beta/gamma, Balmer alpha/beta), the 2-1 level ratio, Lyman alpha is 75% of ionization, and the Balmer/Lyman wavelength ratio.
 - **Role.** E/R/R single-system leaf (hydrogen spectrum, verifiable ratios per CLAUDE.md). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ уровни водорода; переходы (Lyman/Balmer). _Roles:_ спектральная серия = роль; отношения длин волн как роли. _Rules:_ lyman_alpha_is_75pct_ionization; balmer_lyman_wavelength_ratio; level_ratio_2_1. _P4:_ конечные уровни (Element); Lyman/Balmer отношения точны над Q (верифицируемо: CLAUDE.md Lyman/Balmer=27/5).
 - **Classical counterpart.** The hydrogen spectrum, Lyman/Balmer series and their wavelength ratios are textbook; NEW only as exact rational ratios (e.g. Lyman/Balmer) in E/R/R form (a verifiable prediction per CLAUDE.md).
@@ -3684,7 +3684,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A scale-flow (nondecreasing, bounded/unbounded), flow element vs role-limit, element excludes role-limit, a constant-element flow, an interaction (foundational), a finite side vs closure side, every interaction has a boundary, and directions distinct.
 - **Role.** Vein-A leaf (inter-level boundary calculus). Self-contained (QArith).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ межуровневые взаимодействия; потоки. _Roles:_ граница = роль (всякое взаимодействие имеет границу: finite vs closure). _Rules:_ every_interaction_has_boundary; flow_element; flow_role_limit. _P4:_ конечные потоки над Q (Element); ВСЯКОЕ межуровневое взаимодействие имеет границу (finite=Element vs closure=role-limit) — вена A.
 - **Classical counterpart.** No classical counterpart — a vein-A 'inter-level calculus' where every interaction between levels has a boundary (finite side vs closure side; element vs role-limit flow).
@@ -3712,7 +3712,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** n-angles/n-phases, CP count derived, CKM params for 3 gen, a wall type, J is a bare hierarchy, J same as lambda, and the taxonomy closed under J.
 - **Role.** Wall-taxonomy leaf (J-factor). Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ J-фактор (Jarlskog); CKM-параметры. _Roles:_ J = роль-стена (bare hierarchy, как lambda). _Rules:_ j_is_bare_hierarchy; j_same_as_lambda; taxonomy_closed_under_j. _P4:_ конечные параметры (Element); J-фактор = bare-hierarchy стена, таксономия замкнута под J.
 - **Classical counterpart.** No classical counterpart — a ToS wall-taxonomy audit placing the Jarlskog J-factor as a 'bare hierarchy' wall (same as lambda), closing the taxonomy under J.
@@ -3740,7 +3740,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A K-leaf, a kappa chain, a D4 chain, is-extra, named-in-floor, kappa one extra, D4 zero extra, stability carried by P4, kappa laws in the floor, and the chain never zero.
 - **Role.** Honesty/posit-chain leaf (kappa). Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ kappa-цепь; D4-цепь; постулаты. _Roles:_ цепь = роль (kappa = +1 постулат, D4 = 0 лишних). _Rules:_ kappa_one_extra; d4_zero_extra; stability_carried_by_P4. _P4:_ конечная цепь (Element); ЧЕСТНО: kappa — один лишний постулат, стабильность несёт P4.
 - **Classical counterpart.** No classical counterpart — a ToS posit-chain audit showing kappa is one extra posit while D4 is zero-extra, with stability carried by P4 and kappa's laws in the floor.
@@ -3767,7 +3767,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Metric/gauge DOF (4/3), DOF sum, kappa, kappa-4, sin^2w, a D4 posit and a DOF-model posit, kappa just/grounded, and kappa two posits.
 - **Role.** Honesty/posit-reduction leaf (kappa). sin^2w context OVER-BRANDED. Self-contained.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ метрические/калибровочные DOF; kappa. _Roles:_ редукция = роль; kappa на ДВУХ постулатах (D4 + DOF-модель). _Rules:_ kappa_two_posits; D4_posit; dof_model_posit. _P4:_ конечные DOF (Element); ЧЕСТНО: kappa опирается на 2 постулата; sin²w-контекст OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — an HONEST posit-reduction showing kappa=1/10 rests on two posits (D4 + DOF model) beyond the metric/gauge DOF.
@@ -3823,7 +3823,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Chain steps L2-to-chirality, chirality-to-spin, spin-to-Dirac, lattice-zero-mode; no-chirality-no-Dirac, wrong dimension, integer vs half, the L2-to-Dirac chain, and each step necessary.
 - **Role.** Distinction->SM synthesis (L2->Dirac). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ цепочка L2→хиральность→спин→Дирак. _Roles:_ узел-синтез: L2 порождает структуру Дирака. _Rules:_ L2_to_dirac_chain; no_chirality_no_dirac; chain_each_step_necessary. _P4:_ конечная цепочка (Element); L2→Дирак; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** The chain L2(chirality)->spin->Dirac->lattice-zero-mode is a re-telling of how chirality forces the Dirac structure; NEW only as a ToS synthesis (SM-from-distinction OVER-BRANDED).
@@ -3911,7 +3911,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A distinction set with membership/subset, L5 preservation, conserved, L5 conservation, an energy distinction (10 at 0/1/2, 20 at 1, preserved, grows), info never lost, a charge distinction (conserved), a momentum distinction (conserved), and conservation monotone.
 - **Role.** L5-law leaf (L5 -> conservation laws). Self-contained.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ множества различений (энергия/заряд/импульс). _Roles:_ L5-сохранение = роль; сохраняемые величины = L5-сохранённые. _Rules:_ L5_conservation; info_never_lost; charge_conserved. _P4:_ конечные множества (Element); законы сохранения (энергия/заряд/импульс, информация) из L5 (сохранение различений).
 - **Classical counterpart.** Conservation laws (energy/charge/momentum, information never lost) as monotone invariants are standard; NEW is deriving them from L5 (preservation of distinctions): conserved quantities are exactly the L5-preserved ones.
@@ -3939,7 +3939,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A distinction set with membership/subset, L5 preservation, permutations, sub-chains 01/12/23/34, membership at various stages, lengths, and the L5 grand synthesis.
 - **Role.** L5-law synthesis node. Self-contained.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ множества различений; цепи подмножеств. _Roles:_ узел-синтез: L5-монотонное сохранение. _Rules:_ L5_pres'; L5_grand_synthesis. _P4:_ конечные множества (Element); агрегат L5-сохранения.
 - **Classical counterpart.** No classical counterpart — a synthesis node tying the L5 monotone-preservation results (membership, subset chains, permutations) into one grand statement.
@@ -3995,7 +3995,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A Level type, level-to-nat / nat-to-level (roundtrips), levels 0/1/2, Peano zero, successor injective, base not successor, level order/size, hierarchy irreflexive/transitive, decidable equality, and the order 0<1<2.
 - **Role.** L5-law leaf (nat from the level hierarchy; with L5/Core). Self-contained.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ уровни (Level); натуральные числа. _Roles:_ иерархия уровней = роль (изоморфна nat: Пеано). _Rules:_ level_nat_level; lsucc_injective; level_lt_trans. _P4:_ конечные уровни (Element); nat ВЫВОДИТСЯ из иерархии уровней L5 (Пеано: 0, инъективный succ, строгий порядок).
 - **Classical counterpart.** That a well-founded level hierarchy is isomorphic to the naturals (Peano: zero, injective successor, strict order) is standard; NEW is deriving nat FROM the L5 distinction hierarchy.
@@ -4023,7 +4023,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A synthesis aspect, phase-3 duality, conserved, phase-4 conservation (concrete), phase-5 energy (commutative, distinct), resolve, phase-6 resolution (total, deterministic), the L5 phases grand synthesis, and phases consistent.
 - **Role.** L5-law synthesis node. Self-contained.
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ фазы L5 (дуальность/сохранение/энергия/разрешение). _Roles:_ узел-синтез: фазы L5 согласованы. _Rules:_ L5_phases_grand_synthesis; phases_consistent. _P4:_ конечные фазы (Element); агрегат фаз L5.
 - **Classical counterpart.** No classical counterpart — a synthesis node tying the L5 'phases' (duality, conservation, energy, resolution) into one consistent statement.
@@ -4107,7 +4107,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An effective hbar (at 0/1/2/3), RG monotone (01/12/23), hbar positive, a classical-limit bound (small), an RG fixed point, RG preserves positivity, RG ratios, and hbar bounded below.
 - **Role.** L5-law leaf (L5 <-> RG flow). Self-contained (QArith).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ эффективный hbar; RG-поток. _Roles:_ RG-поток = роль (hbar к классическому пределу); фиксточка. _Rules:_ rg_monotone; classical_limit_small; rg_fixed_point. _P4:_ конечные значения hbar над Q (Element); hbar монотонно бежит к классическому пределу (RG-фиксточка, положителен).
 - **Classical counterpart.** An effective hbar running monotonically toward a classical limit (RG fixed point, positivity) is a standard semiclassical picture; here a small Q instance connecting L5 to RG flow.
@@ -4135,7 +4135,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A structured distinction (level/index/finer/coarse/fine/finest), finer-than relations, finer transitive/irreflexive/asymmetric, structure preserved, identity/shift/compose preserve, an object-map preserving monotone, decidable equality, const not preserving, and shift-zero identity.
 - **Role.** L5-law leaf (structure preservation under refinement). Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ структурированные различения (finer/coarser); порядок измельчения. _Roles:_ сохранение структуры = роль (порядок измельчения сохраняется отображениями). _Rules:_ struct_preserved; sd_finer_trans; shift_preserves. _P4:_ конечные различения (Element); порядок измельчения (строгий частичный) сохраняется структурными отображениями (id/shift/compose).
 - **Classical counterpart.** That a refinement (finer-than) order is a strict partial order preserved by structure-maps (identity, shift, compose) is standard order theory; NEW only as the L5 structure-preservation instance.
@@ -4191,7 +4191,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Equation-of-state parameters (matter/radiation/lambda/threshold), matter positive / lambda negative, antigravity iff w, a Newton G, accelerations (matter/lambda), lambda acceleration positive, the acceleration ratio, and lambda antigravity computed.
 - **Role.** Gravity/cosmology leaf (lambda antigravity). Self-contained (QArith).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ параметры уравнения состояния; ускорение. _Roles:_ Lambda = роль (антигравитация при w<−1/3). _Rules:_ antigravity_iff_w; accel_lambda_positive; lambda_antigravity_computed. _P4:_ конечные параметры над Q (Element); Lambda даёт положительное (отталкивающее) ускорение.
 - **Classical counterpart.** That a negative-pressure (w<-1/3) component gives positive (repulsive) acceleration while matter/radiation give negative is standard FRW dynamics; here a small Q instance for lambda.
@@ -4219,7 +4219,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** kappa, lambda at scale K, kappa^2, lambda at K0/K1, lambda always positive / never zero / decreasing, a lambda hierarchy, lambda from scale, different lambda, and the lambda structure.
 - **Role.** Cosmology leaf (lambda prediction). Self-contained (QArith).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ kappa; Lambda на масштабе K. _Roles:_ Lambda = роль (всегда положительна, бежит с масштабом). _Rules:_ lambda_always_positive; lambda_never_zero; lambda_hierarchy. _P4:_ конечные значения Lambda над Q (Element); Lambda всегда положительна, убывает, бежит с масштабом.
 - **Classical counterpart.** Predicting a small positive cosmological constant that runs with scale is standard cosmology; NEW only as a kappa^2-based Q instance (lambda always positive, never zero, decreasing, hierarchy).
@@ -4372,7 +4372,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Defines three GeometricLevels (pointwise/first-deriv/second-deriv) with DOF formulas, and proves the 4D values 10 (symmetric metric, Level 0) and 20 (Riemann, Level 2), asserting U(1)_Y acts at Level 0 so n_ambient=10.
 - **Role.** Self-contained (Lia/PeanoNat). Companion to MetricDOFJustification.v; both feed the sin^2(theta_W)=3/13 narrative. No downstream dependents.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Lia; Stdlib: PeanoNat
 - **E/R/R.** _Elements:_ GeometricLevel; DOF_at_level; U1_level; n_ambient. _Roles:_ U(1)_Y = поточечно = Level 0; Риман = Level 2. _Rules:_ локальная симметрия действует на Level 0; n_metric=10 'выведено'. _P4:_ конечные натуральные DOF-счёты (Element); 'почему 10' = выбор уровня действия симметрии (интерпретативно).
 - **Classical counterpart.** Symmetric-tensor (10), Riemann (20) and Lorentz (6) DOF counts in 4D are elementary differential geometry; NEW only as a labelling that names U(1)_Y as acting at 'geometric Level 0' to justify picking the 10-count — a justification driving the over-branded sin^2(theta_W)=3/13 claim.
@@ -4586,7 +4586,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Proves the 4D DOF counts (sym=10, Riemann=20, Lorentz=6), computes sin2_with_ambient(3,ambient) for each, and argues only ambient=10 gives 3/13 ~ 0.2308 within 1% of the observed 0.2312, plus a kappa-chain alpha_EM/kappa = sin^2(theta_W).
 - **Role.** Self-contained (QArith/Qabs/Lia/ZArith/Lqa). Companion to LevelStructure.v; the numerical core of the project's most over-branded physics claim. No downstream dependents.
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith/Qabs/Lia/ZArith/Lqa
 - **E/R/R.** _Elements:_ sym_tensor_dim/riemann_dim/lorentz_dim; sin2_with_ambient; kappa, alpha_EM. _Roles:_ U(1)_Y действует на КОМПОНЕНТЫ метрики (симм. тензор), не на производные/изометрии. _Rules:_ локальная симметрия поточечна => Level 0 => ambient=10; только 10 даёт 3/13. _P4:_ конечные Q-вычисления (Element); 'только метрика совпадает с опытом' — подгонка ambient под желаемое число.
 - **Classical counterpart.** Symmetric-tensor (10), Riemann (20), Lorentz (6) DOF counts and a Weinberg-angle ratio are standard; this file's sin^2(theta_W)=3/13 'matching experiment' is an OVER-BRANDED numerical coincidence — the ambient count 10 is hand-picked precisely because only it yields 3/13.
@@ -4738,7 +4738,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Decomposes the 'posited minimal length' into three components: existence is P4 (framework floor, not new), structure is a theorem (length_of_count determined by the unit L(1), forced by additivity), and value is a vacuous gauge — so none is a new physical postulate.
 - **Role.** Imports foundation.MinimalLengthIsUnit. The 'true floor' of the MinimalLength* honesty cluster; refines the earlier 'Posited' tags. No downstream dependents.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** ToS: foundation.MinimalLengthIsUnit; Stdlib: QArith; Stdlib: Lqa
 - **E/R/R.** _Elements:_ length g n=(length g 1)*n; значение калибровочно; нет нового поста. _Roles:_ существование = P4 (пол); структура = теорема; значение = калибровка; ни одно = новый физ. постулат. _Rules:_ минимальная длина не добавляет поста: P4 (существование) + теорема (структура) + калибровка (значение). _P4:_ 'постулат' расщепляется: Существование=P4 (рамочный пол, не новое), Структура=теорема (линейность из аддитивности), Значение=пустая калибровка.
 - **Classical counterpart.** That a linear measure is determined by its value at 1 (additivity => linearity) and that units are conventions are elementary; NEW only as a conceptual decomposition arguing the minimal length adds NO new physical posit (existence=P4, structure=theorem, value=gauge).
@@ -4860,7 +4860,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Defines a NestedDistinction (depth + roles-at-level), the SM distinction sm_distinction with decomposition [2,3,1], total 6 roles and 12 gauge generators, and three constraints (depth1 binary, depth2>=3 no-repeat, depth3 reflexive) it claims [2,3,1] uniquely satisfies — header admits the constraints are 'reasonable but partially interpretive'.
 - **Role.** Foundation file 10/14 of the SM-from-distinction chain. Imports Distinction/ERRFromDistinction/LawsFromDistinction; defines nested_distinction_theorem_count := 25. Bottleneck per CLAUDE.md (sm_distinction, gauge_generators).
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** ToS: foundation.Distinction/ERRFromDistinction/LawsFromDistinction; Stdlib: QArith/Lia/List/PeanoNat
 - **E/R/R.** _Elements:_ NestedDistinction (depth, roles_at); декомпозиция [2,3,1]; всего 6 ролей. _Roles:_ depth1=бинарно(SU(2)); depth2=тернарно(SU(3)); depth3=рефлексивно(U(1)). _Rules:_ sm_distinction; gauge_generators=N^2-1; sm_total=6; генераторы 8+3+1=12. _P4:_ [2,3,1] — 'единственное' решение под ограничениями (no-repeat/минимальность/терминал-3), но ограничения ЧАСТИЧНО ИНТЕРПРЕТАТИВНЫ (header честно).
 - **Classical counterpart.** The SM gauge group SU(3)xSU(2)xU(1) with 8+3+1=12 generators is empirical fact; this file's 'derivation' of [3,2,1] from nested distinctions rests on partially-interpretive constraints (no-repetition, minimality, terminal-at-3) the header itself flags as not forced — an over-branded 'SM from distinction' claim.
@@ -5172,7 +5172,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Inductive Ord with OLim:(nat->Ord), nat embedding, omega, ord_add/mul/exp by recursion on b, the omega-tower, epsilon_0 = OLim omega_tower, an ord_lt relation, plus arithmetic identities and concrete computations.
 - **Role.** Foundational ordinal type; replicated (partially) into P4_Eliminates_ATR.v. Self-contained (Lia/FunctionalExtensionality).
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Lia, ZArith, List, FunctionalExtensionality
 - **E/R/R.** _Elements:_ Ord (OZero/OSucc/OLim); nat_to_ord; omega; epsilon_0. _Roles:_ OLim f = предел процесса f: nat->Ord; ord_lt = порядок. _Rules:_ структурная рекурсия по второму аргументу; ord_add/mul/exp; omega_tower. _P4:_ ординалы = ПРОЦЕССЫ; epsilon_0 = предел башни omega,omega^omega,... -- потенциальный, не завершённый объект.
 - **Classical counterpart.** Constructive ordinal notations (OZero/OSucc/OLim), ordinal +/*/exp by recursion on the second argument, omega, the omega-tower, and epsilon_0 are textbook ordinal arithmetic (Cantor normal form notations); NEW only as the P4 'ordinals = processes, OLim = limit of nat->Ord' reading.
@@ -5238,7 +5238,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Cantor-Bendixson-style CB_step and a generic iterate_pred over Ord (OLim = forall-k over fundamental sequence); proves zero/succ/limit equations, CB=iterate equivalence, finite-stage unfolding.
 - **Role.** P4 'eliminates classical axioms' series; uses an inline copy of Ord. Self-contained (List/Lia/PeanoNat).
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, Lia, PeanoNat
 - **E/R/R.** _Elements:_ Ord (инлайн); CB_step; CB_transfinite; iterate_pred. _Roles:_ структурная рекурсия по alpha устраняет аксиому ATR0; предельная стадия = пересечение по фундам. последовательности. _Rules:_ проверяльщик завершимости Coq -- единственный нужный принцип; OLim => forall k. _P4:_ трансфинитная рекурсия = Fixpoint на индуктивном Ord (Element-конструкция стадия-за-стадией), не завершённая иерархия.
 - **Classical counterpart.** ATR0 (arithmetical transfinite recursion) is a genuine subsystem of reverse mathematics; here transfinite iteration of a predicate operator along an ordinal NOTATION is a Coq Fixpoint on the inductive Ord. This is NOT ATR0 (which concerns recursion along arbitrary well-orderings / hyperarithmetic sets), only iteration along built-in ordinal notations.
@@ -5271,7 +5271,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Shows nat-induction, strong induction, factorial, partial sums, constant-sequence convergence, and finite-list boundedness all work via nat_rect without a completed infinite set; P4 reads nat as a generating rule.
 - **Role.** P4 'eliminates classical axioms' series. Self-contained (Lia/PeanoNat/List).
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Lia, PeanoNat, List
 - **E/R/R.** _Elements:_ partial_sum; factorial; converges; finite list. _Roles:_ индукция = встроенное правило, не аксиома; nat = правило-генератор. _Rules:_ всё (суммы, пределы, сходимость) работает через nat_rect, не через 'множество всех nat'. _P4:_ nat = ПРАВИЛО (индукция), не ОБЪЕКТ (завершённое множество); каждый n конечен (n<S n).
 - **Classical counterpart.** That nat is an inductive type with induction/recursion built in (not the set-theoretic Axiom of Infinity) is standard type theory; strong induction, factorial, partial sums, and finite-list boundedness are elementary. The 'P4 eliminates Infinity' framing is philosophical.
@@ -5303,7 +5303,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Defines forall/exists over functions as forall/exists over program codes via Parameter eval_program; proves closure (conjunction/disjunction), negation (uses classic), and a 'hierarchy collapse' that holds only on eval_program's range.
 - **Role.** P4 'eliminates classical axioms' series. The ONLY file in this batch with a Parameter (eval_program). Uses Classical_Prop. June 2026 wave-4 vacuity rollback: program_exists was exists c, c = c (vacuous) -> inhabited Program.
-- **Counts.** Qed 15 / Admitted 0 / axioms 1
+- **Counts.** Qed 17 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: Lia, PeanoNat, List, Classical_Prop
 - **E/R/R.** _Elements:_ Program=nat; eval_program (Parameter); P4_forall/exists_function. _Roles:_ второй порядок над функциями сведён к первому над кодами программ. _Rules:_ каждая функция = код программы, так forall f = forall c:nat. _P4:_ при P4 функция = ПРОЦЕСС = программа; квантификация над функциями = над nat-кодами (арифметика).
 - **Classical counterpart.** The claim 'every function nat->nat is a program code, so Pi-1-1 collapses to arithmetic' is FALSE classically (Pi-1-1 / hyperarithmetic hierarchy is a genuine proper hierarchy; not every function is computable). This file uses an abstract Parameter eval_program and only restricts quantification to its range — it does NOT collapse the real hierarchy.
@@ -5336,7 +5336,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Defines CompletedInfSet, P4_stage_bounded, a bridge to stage-0 actuality; derives False from their conjunction; shows potential infinity is compatible, and prohibition is stronger than reinterpretation.
 - **Role.** Hub of the P4Prohibits* cluster (imported by P4ProhibitsAC, P4ProhibitsImpredicative, P4ProhibitionSynthesis). Self-contained (PeanoNat/Lia).
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: PeanoNat, Lia
 - **E/R/R.** _Elements:_ CompletedInfSet; P4_stage_bounded; potential_infinity; bridge. _Roles:_ P4 (конечная актуальность) → ограничение на каждой стадии → противоречие с завершённой ∞. _Rules:_ completed_inf + P4_bounded + bridge → False. _P4:_ завершённая бесконечность НЕсовместима с P4 (мост делает все элементы актуальными на стадии 0, но стадия 0 ограничена); потенциальная -- совместима.
 - **Classical counterpart.** The 'contradiction' is engineered: a CompletedInfSet (every n holds) plus a bridge forcing all members 'actual at stage 0' plus a stage-0 bound trivially clashes. This is not a deep result about infinity — it is a definitional inconsistency between three chosen predicates. Potential vs actual infinity is a classical philosophical distinction.
@@ -5399,7 +5399,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** AC_on_nat yields a choice function whose graph is a CompletedInfSet (trivially: graph := fun _ => True), which P4 prohibits; finite_choice on {0..N-1} via head-of-list survives and is deterministic.
 - **Role.** Part of P4Prohibits cluster; imports P4CompletedInfinity. The 'eliminate' counterpart is P4_Eliminates_AC.v.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: PeanoNat, Lia, List; ToS: foundation.P4CompletedInfinity
 - **E/R/R.** _Elements:_ AC_on_nat; choice_graph; finite_choice; L5_choose. _Roles:_ полный AC требует завершённого индекс-множества, P4 это запрещает; финитный выбор = голова списка. _Rules:_ AC_on_nat + P4 → completed_inf → противоречие. _P4:_ полный AC даёт завершённый бесконечный объект (граф выбора), запрещённый P4; финитный выбор (L5) сохраняется.
 - **Classical counterpart.** AC-on-nat is consistent with ZF (and follows from countable choice / is weak); the 'choice graph is a completed infinite set, hence prohibited' argument is an engineered clash with P4CompletedInfinity, not a real inconsistency of AC. Finite L5 choice being constructive is trivial.
@@ -5430,7 +5430,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** russell_contradiction_without_P1 (standard Russell False), P1_blocks_russell (irreflexivity makes Russell's criterion trivially all), and nat as stage-bounded inductive type compatible with P4.
 - **Role.** Part of P4Prohibits cluster; imports P4CompletedInfinity. Self-contained otherwise (PeanoNat/Lia). June 2026 wave-4 vacuity rollback: nat_is_inductive was exists m, n = m (vacuous) -> every n is 0 or a successor (real inductive structure).
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: PeanoNat, Lia; ToS: foundation.P4CompletedInfinity
 - **E/R/R.** _Elements:_ impredicative_prop; russell_criterion; member; nat_staged_actual. _Roles:_ импредикативность требует завершённой тотальности, P4 это запрещает; P1 (иерархия) блокирует самочленство. _Rules:_ P1 (иерархия) + P4 (конечность) растворяют Russell. _P4:_ 'все множества' = завершённая тотальность (запрещена P4); индуктивные типы строятся стадия-за-стадией (совместимы).
 - **Classical counterpart.** Russell's paradox and its resolution by a cumulative hierarchy / type stratification (irreflexive membership) is the textbook foundations result; the 'P4 prohibits impredicativity because all-sets is a completed totality' framing is philosophical, and the actual proofs are the standard Russell derivation.
@@ -5843,7 +5843,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Counting from distinctions starts at 1 (one distinction), 0 is the conceptually posterior absence; successor = a new distinction; 1 is the Q unit and generates Q. The numerical order 0<1 and the conceptual order are stated as dual.
 - **Role.** Builds on foundation.Distinction and foundation.AsymmetricDistinction (distinction_of). Philosophical-foundation file (File 6 of 9); supplies the 1-before-0 framing reused in narrative layers.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia List PeanoNat; ToS: foundation.Distinction, foundation.AsymmetricDistinction
 - **E/R/R.** _Elements:_ ToS_nat; счёт различений; 1 = первое различение, 0 = отсутствие. _Roles:_ 1 = первый акт (positive\|negative); 0 = отрицание/отсутствие, логически позднее. _Rules:_ one_is_first; zero_is_absence; succ = новое различение; 1 порождает Q. _P4:_ счёт начинается с конечного 1 различения (Element); 0 требует объяснения ОТСУТСТВИЯ — концептуально позже; каждый nat конечен.
 - **Classical counterpart.** Standard arithmetic builds nat from 0 (Peano: 0 first, 1 = S 0) and treats 1 as the multiplicative unit / generator of Q. NEW only as a philosophical reframing ('1 conceptually prior to 0' from distinction); the math content is elementary nat/Q facts.
@@ -6129,7 +6129,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Generalizes the 2x2 'discriminant a perfect square' eigenvalue criterion to n x n via the rational root theorem: a rational eigenvalue p/q satisfying a pure characteristic equation lambda^(k+1)=m (companion of x^(k+1)-m) is an integer (q=1). The 2x2 (sqrt2) and degree-3 (cbrt2) are the k=1,2 instances.
 - **Role.** Builds on algebra.RationalRootTest (nth_root_integer_or_irrational, coprime_div_pow_unit, the general Gauss lemma). The n x n frontier of the eigenvalue-rationality criterion; honestly notes the full arbitrary-monic case needs heavier matrix machinery.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith Lia Znumtheory; ToS: algebra.RationalRootTest
 - **E/R/R.** _Elements:_ целочисл. матрица; char-уравнение lambda^(k+1)=m (companion); рациональное собств. значение p/q. _Roles:_ рациональное собств. значение <=> рациональный корень монического char-полинома (критерий = RRT). _Rules:_ чистый корень lambda^(k+1)=m в низших членах => q=1 (целое), через лемму Гаусса (coprime_div_pow_unit). _P4:_ рациональное собств. значение => ЦЕЛОЕ (делит det) => разрешимо (конечно много кандидатов); 2x2 (sqrt2) и куб (cbrt2) = инстансы k=1,2.
 - **Classical counterpart.** The Rational Root Theorem / Gauss's lemma (a rational root of a monic integer polynomial is an integer); irrationality of sqrt2 and cbrt2 (Delian doubling). NEW only as the eigenvalue framing (companion matrix, pure root) and the in-repo assembly.
@@ -6289,7 +6289,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Symbolic 2D-over-Q chain: Levi-Civita Christoffel (first kind) from metric derivatives is torsion-free (symmetric in mu,nu); Riemann from Gamma is antisymmetric in mu,nu; a constant metric gives Gamma=0 gives Riemann=0 (flatness DERIVED). Closes metric->Gamma->Riemann; RicciContraction took Riemann as given.
 - **Role.** Self-contained (QArith/Lqa); step 5 (closing) of the field-level gravity lift, feeding RicciContraction (step 4). Metric derivatives carried as free variables (not lattice differences); metric-compatibility not proved.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lqa
 - **E/R/R.** _Elements:_ компоненты метрики g_mn и её производных dg (носители геометрии). _Roles:_ индексы/направления; связность Gamma — как Роли переносятся (перенос вдоль направления). _Rules:_ Gamma = 1/2 g^-1 dg (Леви-Чивита, без кручения); Riemann = dG-dG+GG (кривизна из связности); постоянная метрика => Gamma=0 => Riemann=0. _P4:_ метрика->Gamma->Riemann->Ricci->G замкнута; Riemann более не данность. Контраст с d^2=0 (Бианки): GG-член = кривизна (некоммутативность переноса). Символьная 2D-модель над Q; метрик-совместимость nabla g=0 не доказана.
 - **Classical counterpart.** Standard differential geometry: Levi-Civita Christoffel symbols from the metric (torsion-free), the Riemann tensor R=dGamma-dGamma+Gamma*Gamma, flat metric => zero curvature. NEW only as a symbolic 2D Q sketch with metric derivatives as free variables; closes the in-repo metric->Riemann chain.
@@ -6385,7 +6385,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Unifies two arenas as monotone scale flows f:nat->Q: the NS truncated enstrophy is non-decreasing (Element if bounded / role-limit at the alpha=2 wall), the RG sub-critical flow is non-increasing (convergent Element), the RG super-critical flow is non-decreasing (runaway role-limit). The Element/role-limit boundary = the closure of a monotone scale flow.
 - **Role.** Builds on foundation.ShellCascadeNS (enstrophy_monotone), foundation.CascadeBoundary, foundation.RGCascadeReal (rg_sub_decreasing, rg_super_increasing). CAPSTONE of the scale-hierarchy/cascade direction; the first 'dynamization of the ToS hierarchy'.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia Lqa; ToS: foundation.ShellCascadeNS, foundation.CascadeBoundary, foundation.RGCascadeReal
 - **E/R/R.** _Elements:_ два scale-процесса (Omega_N, rg_iterate); две FlowSides. _Roles:_ две арены (энергия / связь) как инстансы одного монотонного scale-потока. _Rules:_ scale-flow монотонен в своём режиме; граница = его замыкание (ограничено=Element / убегает=role-limit); обе арены подчиняются. _P4:_ обе арены = монотонные scale-процессы; граница Element/role-limit единообразно = ЗАМЫКАНИЕ монотонного потока. Стена alpha=2 и континуумный предел РГ = ОДИН role-limit. Локализуем, не пересекаем.
 - **Classical counterpart.** No single classical result — abstracts two scale-flow phenomena (Navier-Stokes enstrophy cascade, RG coupling flow) under one monotone-flow umbrella. The individual arenas mirror standard turbulence-cascade and RG-flow theory.
@@ -7307,7 +7307,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Proves ord_lt (from Ordinal.v) is well-founded via acc_succ + structural induction on Ord, then derives transfinite induction, transfinite recursion, nat-induction as a special case, and induction at OZero/OSucc/omega/epsilon_0.
 - **Role.** Set-theory foundation. Imports Ordinal.v + Stdlib Wellfounded. Provides transfinite_ind/transfinite_rec for downstream ordinal reasoning. 0 new axioms (key claim).
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Wellfounded; ToS: Ordinal
 - **E/R/R.** _Elements:_ Ord (OZero/OSucc/OLim), ord_lt, точки доступности Acc. _Roles:_ well_founded ord_lt = порядок-роль; принцип индукции/рекурсии вдоль порядка. _Rules:_ acc_succ; wf_ord_lt (ТЕОРЕМА); transfinite_ind; transfinite_rec. _P4:_ well-foundedness ВЫВЕДЕНА из структурной индукции (конструктивно, без нового аксиома); ординалы = нотации (потенциальная, не завершённая бесконечность); Print Assumptions = classic + L4_witness.
 - **Classical counterpart.** Transfinite induction/recursion over ordinal notations and well-foundedness of ord_lt — classical set theory; HERE wf_ord_lt is a THEOREM (structural induction on the inductive Ord), introducing NO new axiom beyond classic+L4_witness.
@@ -7469,7 +7469,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Lawvere's theorem (point-surjection A->(A->B) forces every g:B->B to have a fixed point) and its contrapositive no-go; instantiated with B=bool, g=negb to prove Cantor (no onto A->(A->bool)), no_universal_decider (halting), russell (membership table) by IDENTICAL proofs; Goedel tagged/cited (logical negation, provability model not built).
 - **Role.** Direction Delta3 / uniqueness D (paradox-diagonal unification). Self-contained, 0 axioms, fully constructive (pointwise surjectivity, no funext). Cites ShrinkingIntervals (Cantor) and src/cs/HaltingRoleLimit (halting); ties to H1 role-limit boundary.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Bool
 - **E/R/R.** _Elements:_ тип объекта A; двузначное B (bool) и его эндокарта; диагональный элемент f a0 a0. _Roles:_ диагональ fun a => g(f a a) = порождатель role-limit; g без неподв. точки (negb/неотрицание) = несовпадение; четыре парадокса = инстансы одной теоремы. _Rules:_ lawvere (point-сюръекция => фикс-точка); lawvere_diagonal (fixed-point-free g блокирует сюръекцию); заблокированная сюръекция = role-limit-объект. _P4:_ диагональ = универсальный порождатель role-limit (граница H1: enumerable A = Element, un-enumerable A->B = role-limit); Cantor=halting=Russell машинно ОДНА теорема; формализует уникальность D.
 - **Classical counterpart.** Lawvere's fixed-point theorem (1969) and the observation that Cantor / halting / Russell / Goedel are one diagonal — KNOWN; NEW as a single 0-axiom constructive Coq proof literally instantiating Cantor=halting=Russell with identical proofs (B=bool, g=negb), formalizing the project's uniqueness D.
@@ -7501,7 +7501,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Scale flows nat->Q with the dichotomy element_excludes_role_limit (bounded vs unbounded); the two directions (generation up = nondecreasing, convergence down = nonincreasing) as the two signs of monotonicity, demonstrated on step u=u^2 (u=2 escapes to 256, u=1/2 descends to 1/256, u=1 fixed); a registry of five directions H1-H4+Cascade with Element/role-limit verdicts.
 - **Role.** Final synthesis capstone (direction N5) over the hierarchy/cascade cluster. Standalone (Stdlib only). Replicates dichotomy from InterLevelCalculus.v; registry entries proved in their own files.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia Lqa
 - **E/R/R.** _Elements:_ потоки nat->Q; step-карта u\|->u^2; пять тегов направлений; вердикты. _Roles:_ две направленности (генерация вверх / сходимость вниз); пять инстансов; граница Element/role-limit. _Rules:_ element_excludes_role_limit (монот.+огранич = Element XOR монот.+неогранич = role-limit); две направленности = два знака монотонности; одна граница. _P4:_ спина уровней сделана динамической, одно исчисление, одна граница; вверх u=2 убегает (role-limit), вниз u=1/2 к полу 0 (Element), u=1 фикс (стена); организующий капстоун (последним).
 - **Classical counterpart.** No classical theorem; an organizing synthesis capstone. The one genuine general result is a boundedness dichotomy (a monotone flow can't be both bounded and unbounded) reused from InterLevelCalculus.v; the rest is a witnessed registry of five 'directions' over Q.
@@ -7563,7 +7563,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Replicates rho_vac(K)=1/(1+K) (>0, necessary); homogeneity + first law force p=-rho (w=-1), hence the gravitational source rho+3p = -2rho < 0 at every scale K (antigravity), with magnitude decreasing with K but sign robust.
 - **Role.** Foundation/cosmology file connecting hint (1) to VacuumNecessity's cc_process. Self-contained (Stdlib only; cc_process replicated). Synthesis-level (links vacuum-necessity + antigravity condition).
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lqa ZArith Lia
 - **E/R/R.** _Elements:_ rho_vac(K)=1/(1+K) (содержание вакуума, >0 необходимо). _Roles:_ давление p = напряжение содержания по направлениям; источник rho+3p. _Rules:_ vacuum_eos (p=-rho); vacuum_source_value (rho+3p=-2rho); vacuum_is_antigravity (<0). _P4:_ вакуум>0 НЕОБХОДИМ (VacuumNecessity) + p=-rho (гомогенность) => антигравитация структурно неизбежна; магнитуда -2rho(K) убывает с K (CC-резолюция), знак робастен.
 - **Classical counterpart.** Dark-energy equation of state p = -rho (w=-1) from homogeneity + first law, giving the Friedmann source rho+3p = -2rho < 0 (repulsion) — standard cosmology; here applied to the framework's own positive vacuum density.
@@ -7746,7 +7746,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** vol_D D s := s^D (number = volume); 1D recovers H19 (linear), 4D gives s^4; dimension recovered from doubling (vol_D D (2s)=2^D*vol_D D s, Myrheim-Meyer); same D sets metric DOF (4->10, Malament); unique-manifold limit (Hauptvermutung) marked Conjectural.
 - **Role.** Q3 of the open agenda; extends NumberIsVolume (H19) and Malament DOF (H20) to D dims. Standalone (Stdlib Arith/Lia). Honestly separates Proven core from Conjectural wall.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith Lia
 - **E/R/R.** _Elements:_ vol_D D s := s^D; vol_D 1 s = s (H19); vol_D D (2s)=2^D vol_D D s; metric_dof 4 = 10. _Roles:_ счёт интервала = объём (любая D); показатель масштабирования = размерность D; та же D задаёт DOF D(D+1)/2. _Rules:_ vol_is_count; dimension_from_scaling; dim4_dof10; hauptvermutung_open. _P4:_ ядро Q3 делается над nat -- number=volume на D измерений (объём causal diamond=s^D), размерность из счёта (Мирхейм-Мейер); СТЕНА: полная Hauptvermutung открыта (Conjectural, честно помечено).
 - **Classical counterpart.** Causal-set 'number = volume' and the Myrheim-Meyer dimension estimator (count ~ s^D, doubling => x2^D) and Malament metric DOF D(D+1)/2 — known causal-set theory; the Hauptvermutung (sprinkling -> unique manifold) is honestly marked OPEN/Conjectural.
@@ -7872,7 +7872,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Three steps: U(1)_Y geometric (depth-2 reflexive = phase), SU(3) confined (excluded from EW mixing), mixing = DOF fraction by P1; r = dim(SU2)/n_metric = 3/10, sin^2 = r/(1+r) = 3/13 = 0.2308, vs observed 0.2312 (error < 1/1000); other DOF choices (8/10,1/10,3/4,3/8) shown to miss.
 - **Role.** Foundation 'closes the last gap in sin^2(theta_W)=3/13'. Reused by ThreeFormulasBridge.v and ProcessRGWeinberg context. Standalone (Stdlib only). The project's flagship over-branded numerical claim.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith List Bool Lqa
 - **E/R/R.** _Elements:_ калибровочные DOF (dim SU2=3); метрические DOF (n_metric=10); угол смешивания. _Roles:_ внутренние (SU(2)) vs внешние (метрика) Правила; U(1)_Y геометрический; SU(3) конфайнирован. _Rules:_ U1_is_geometric; SU3_confined; r_is_3_over_10; sin2_is_3_over_13. _P4:_ конечный DOF-счёт над Q (Element); sin^2 = доля DOF = 3/13; ноль свободных параметров В ЦЕПОЧКЕ, но три структурных отождествления — модельный вход E/R/R, не вывод из электрослабой теории.
 - **Classical counterpart.** The Weinberg angle sin^2(theta_W); HERE 'derived' as a DOF fraction dim(SU2)/(dim(SU2)+n_metric)=3/13 via three structural identifications (U(1)_Y geometric, SU(3) confined, P1 equal-weight g^2 ~ 1/dim). Numerically 0.231 (~0.2% from observed) but the identifications are NOT standard electroweak theory.
@@ -7971,7 +7971,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** The number 3/5 was proved three times in three clusters: cayley_at_1 (analysis), U00/born_rule_p2 (physics), and the 3-4-5 Schrodinger rotation cosine (process, cited). This file states once that they are the same number and (3/5)^2+(4/5)^2=1 is simultaneously Cayley-on-circle, Born p=2 normalization, and Schrodinger isometry.
 - **Role.** Cross-cluster observation tying analysis/physics/process via 3/5; strengthens H63 (6th Cayley vein). Imports analysis.FourierCayleyConnection + physics.BornRuleFromUnitarity.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** ToS: analysis.FourierCayleyConnection; ToS: physics.BornRuleFromUnitarity; Stdlib: QArith, Qabs, Lqa
 - **E/R/R.** _Elements:_ число 3/5 (= U00 Борна = cayley_eigenvalue 1 = косинус 3-4-5 поворота); пифагоров партнёр 4/5; тождество (3/5)^2+(4/5)^2=1. _Roles:_ 3/5 в роли Born-амплитуды U00; Cayley-образа C(1); косинуса Шрёдингер-поворота (изометрия); 4/5=пифагоров партнёр. _Rules:_ born_entry_is_cayley_at_1 (U00=C(1)); one_identity_three_readings (тождество=Cayley-окружность=Born p=2=Шрёдингер-изометрия). _P4:_ одно рацио-число и одно пифагорово тождество несут три физ-роли (Борн/Кэли/Шрёдингер) в трёх кластерах; ранее трижды независимо, теперь сшито.
 - **Classical counterpart.** The (3,4,5) Pythagorean triple and (3/5)^2+(4/5)^2=1 are elementary. Purely the observation that one number/identity carries the Born rule, the Cayley transfer eigenvalue, and the Schrodinger isometry across three clusters.
@@ -8101,7 +8101,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** two_square at unit norm = SO(2,Q) closure (= rotation_compose_closed; the n=2 rung carrying vein F's geometry arm + the 3-4-5 object); four_square at unit norm = unit-quaternion/SU(2) closure (Spin(3), double cover of SO(3,Q)); eight_square = octonion Moufang loop. By Hurwitz only n=1,2,4,8 -- the Element-side rotation-group construction terminates at the octonions (dims 3,5,6,7 have no normed multiplication), a meta-finitization.
 - **Role.** Cross-cluster bridge (stdlib HurwitzTower norm-form tower <-> rational rotation groups SO(2,Q)/SU(2)) -- candidate 8th thread; ties q-kinematics and vein F. Imports stdlib.HurwitzTower + stdlib.RationalRotationGroup.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** ToS: stdlib.HurwitzTower; ToS: stdlib.RationalRotationGroup; Stdlib: QArith, Lqa, ZArith
 - **E/R/R.** _Elements:_ тождества суммы n квадратов (n=1,2,4,8); единичные элементы R/C/H/O; конкретные единицы (3/5,4/5) при n=2 и (1/2,1/2,1/2,1/2) при n=4. _Roles:_ норм-форма мультипликативна = ЗАМЫКАНИЕ группы вращений на каждой размерности; n=2 -> SO(2,Q), n=4 -> SU(2)/Spin(3), n=8 -> октонионный Moufang-loop; {1,2,4,8} = конечный список Element-размерностей. _Rules:_ n2_rung_is_SO2Q_closure (two_square\|unit = rotation_compose_closed); unit_quaternion_closed (four_square\|unit = SU(2)); Гурвиц => только n=1,2,4,8 (мета-финитизация, терминус O). _P4:_ Element-конструкция групп вращений из норм-форм существует РОВНО в dim 1,2,4,8 (Гурвиц) — конечная башня, обрывающаяся на октонионах; dim 3,5,6,7 — role-limit (нет норм-деления). Тот же n=2-рунг несёт вену F (Cayley-точка in SO(2,Q)) и 3-4-5.
 - **Classical counterpart.** The two/four/eight-square identities (Brahmagupta/Euler/Degen), Hurwitz's theorem (normed division algebras only in dim 1,2,4,8), and the R->C->H->O ladder are classical; HurwitzTower.v already proves the identities. NEW only as the literal identification of each Hurwitz rung with the rational-rotation closure law + unification with vein F / q-kinematics.
@@ -8819,7 +8819,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Rolls back the 'wall' of Borel/Martin determinacy: on a FINITE game tree the winner ('whoever moves') is computed by BACKWARD INDUCTION (mover_wins) as a total computable bool, with no iterated-power-set tower. The completed infinite tower is the ZFC packaging; the Borel extension is a process-indexed role-type hierarchy (NOT-yet-invoked-as-process), not a wall.
 - **Role.** Part of the process-hierarchy / former-walls direction. Self-contained (Stdlib List Bool). Cited by FormerWallsLedger.v (the WBorelTower entry) and the companion FiniteWqoPigeonhole.v; the full ascent lives in DeterminacyAscent.v (finite rung 0-ax + open rung = LPO).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List Bool
 - **E/R/R.** _Elements:_ конечные деревья игры GameTree (GLeaf bool \| GNode list), позиции, партии. _Roles:_ стратегия = процесс (правило позиция -> ход); детерминированность = роль «у кого выигрыш» (тотальный bool). _Rules:_ обратная индукция mover_wins: узел выигрышен <=> есть ребёнок, после которого ПРОТИВНИК (теперь ходящий) проигрывает (orb (negb ...)); тотальность mover_wins => детерминированность. _P4:_ завершённая бесконечность здесь = упаковка башни итерированных степеней; конечная игра свободна (mover_wins — тотальная вычислимая функция). Борелевское расширение = процессно-индексированная иерархия роль-типов, НЕ привлечено как процесс, не стена.
 - **Classical counterpart.** Borel determinacy (Martin's theorem) classically climbs a COMPLETED tower of iterated power sets (Borel hierarchy up to ~omega_1); the finite-tree case here is the elementary BACKWARD-INDUCTION / Zermelo theorem (every finite game is determined). NEW is only the P4 framing: the completed tower is a ZFC-packaging artifact, not a P4 wall.
@@ -9333,7 +9333,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Stage 4 of the Process-Hierarchy direction: over (ℕ,≤) no bad sequence exists, any order-reflecting ℕ-measure pulls back wqo, and the Nash-Williams minimal-bad-sequence choice becomes the deterministic least-successor process dc_chain — all 0-axiom, with full Kruskal flagged as a horizon-ascent (Π¹₁-CA₀), not a binary wall.
 - **Role.** Process-Hierarchy / determinacy-ascent file. Imports settheory.KruskalTree (is_wqo, wqo_nat_le) and cs.CountableDependentChoiceFree (dc_chain, next, next_least) — a BRIDGE that re-uses the vein-B no-DC chain to give the wqo method a process reading. Companion to ProcessHierarchy*/Determinacy*/FormerWalls*.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: PeanoNat Arith Lia; ToS: settheory.KruskalTree; ToS: cs.CountableDependentChoiceFree
 - **E/R/R.** _Elements:_ последовательность f : nat→A; ℕ-мера h : A→nat; разрешимое тотальное R : nat→nat→bool. _Roles:_ good-пара = роль «свидетель wqo»; наименьший-преемник = роль, назначаемая ПРАВИЛОМ (не свободный выбор); ℕ-мера = спина рунга. _Rules:_ wqo_nat_le (фундированный спуск, 0-ax); над ℕ плохой последовательности нет; ℕ-мера, отражающая порядок ⟹ wqo (pullback); dc_chain = минимальный детерминированный шаг (без DC). _P4:_ над разрешимым/ℕ-измеримым и теорема (wqo), и метод (минимально-плохой выбор) — терминирующие 0-ax процессы; общий Крускал = consistency-strength горизонт-подъём (Π¹₁-CA₀), градуированный разрешимостью пространства, а НЕ бинарная стена.
 - **Classical counterpart.** Well-quasi-orders, Nash-Williams' minimal-bad-sequence engine, and Higman/Kruskal's tree theorem are classical (the minimal-bad-sequence argument classically needs Dependent Choice; full Kruskal sits at Π¹₁-CA₀). The pullback fact 'an order-reflecting ℕ-measure ⟹ wqo' and well-foundedness of (ℕ,≤) are textbook. NEW is only the ToS process re-packaging: over a DECIDABLE / ℕ-measurable order, both the wqo theorem AND its minimal-bad-sequence METHOD are 0-axiom terminating processes (least-successor, no DC), with full Kruskal honestly localized as a consistency-strength horizon-ascent rather than a wall.

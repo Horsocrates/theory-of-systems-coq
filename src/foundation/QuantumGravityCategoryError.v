@@ -25,7 +25,7 @@
       конечный процесс (решётка), без фона/расходимостей. Уровень: `новое обрамление известного` (структурная
       причина неперенормируемости = путаница уровней Rule/Role; точные размерности — стандартная КТП).
 
-    STATUS: 13 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 12 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

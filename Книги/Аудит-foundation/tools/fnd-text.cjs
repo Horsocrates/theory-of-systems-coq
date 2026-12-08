@@ -24,9 +24,10 @@ const out = [];
 for (const f of L.walk(L.REPO + '/' + PREFIX.replace(/\/[^/]*$/, ''), '.v', []).map((p) => p.replace(/\\/g, '/').replace(L.REPO + '/', '')).filter((p) => p.startsWith(PREFIX)).sort()) {
   const raw = fs.readFileSync(L.REPO + '/' + f, 'utf8').replace(/\r\n/g, '\n');
   const body = L.stripComments(raw);
-  // шапка — первый комментарий файла целиком, с учётом вложенных комментариев
+  // шапка — весь ведущий ряд комментариев файла (до первой строки кода), с учётом вложенных комментариев;
+  // до шага 33 брался только первый комментарий, и шапка из однострочных комментариев читалась не вся
   let header = '';
-  { const s0 = raw.search(/\S/); if (s0 >= 0 && raw.startsWith('(*', s0)) { let d = 0, i = s0; for (; i < raw.length; i++) { if (raw.startsWith('(*', i)) { d++; i++; } else if (raw.startsWith('*)', i)) { d--; i++; if (d === 0) { i++; break; } } } header = raw.slice(s0, i); } }
+  { let d = 0, i = 0; for (; i < raw.length; i++) { if (raw.startsWith('(*', i)) { d++; i++; } else if (d > 0 && raw.startsWith('*)', i)) { d--; i++; } else if (d === 0 && /\S/.test(raw[i])) break; } header = raw.slice(0, i); }
   const r = { file: f, lines: raw.split('\n').length };
   r.qed = (body.match(/\bQed\./g) || []).length; r.defined = (body.match(/\bDefined\./g) || []).length;
   r.admitted = (body.match(/\bAdmitted\./g) || []).length;

@@ -5,7 +5,7 @@
     Rules:    If connection = θ·i, then (θi)² = -θ²I.
               L2+L3 require (θi)² = -I (exact negation).
               Therefore θ² = 1. With θ>0: θ = 1.
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     ★★★★★ THIS IS THE MISSING LINK ★★★★★

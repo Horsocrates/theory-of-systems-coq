@@ -1,6 +1,7 @@
 (* L5_CoreSynthesis.v *)
 (* E/R/R: Elements = all L5 constructs, Roles = grand theorem, Rules = synthesis *)
 (* Standalone — only Stdlib imports *)
+(* STATUS: 15 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import List.
 From Stdlib Require Import Nat.

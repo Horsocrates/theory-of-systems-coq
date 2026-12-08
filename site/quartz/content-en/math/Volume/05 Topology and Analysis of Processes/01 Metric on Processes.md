@@ -337,6 +337,16 @@ Cauchy`: this distinction is exactly what separates the logical property from th
 
 Therefore the chapter formulates this cautiously. Not “a Cauchy proof already is an algorithm,” but this: in the ToS reading, a Cauchy proof *points to* a rule for finding the cutoff; and for a computable implementation of this rule an *explicit* modulus or a regular variant of the Cauchy property is useful. The ontological thesis that in ToS existence and constructibility draw close remains in force as an expression of the processuality of the ontology of ToS and as an *interpretation*—but it is not an automatic property of every Prop proof, and the chapter does not pass it off as one.
 
+### Completeness of the Space of Classes: The Theorem and Its Price
+
+The distinction drawn above receives an exact expression in the formalization. The file `RealPointComplete.v` proves the completeness of the space of classes `RealPoint`—in its own notation. A sequence of points is said to draw together (`class_cauchy`) if the distance `rp_dist` between its far members—and this distance is itself a point—is in the end no greater than any $\varepsilon$; a point $L$ is its limit (`class_limit`) if the distance from the far members to $L$ is small in the same way. Both formulations are correct on classes: replacing the representatives does not change them (`class_cauchy_compat`, `class_limit_compat`).
+
+The limit is built by a diagonal: from the $k$-th point one approximation is taken—at that point’s own cutoff, after which its tail departs no farther than a quantity tending to zero. The diagonal process is a Cauchy process and serves as the limit (`diag_idx_converges`). The whole price of the theorem lies in where the cutoff comes from.
+
+If the representatives are regular—the rate of convergence of each is known in advance (`is_Regular_Cauchy`)—the cutoff is computed, and the theorem `regular_class_complete` rests on no assumption at all. If the representatives are arbitrary, the cutoff of each point has to be *extracted* from the proof of its Cauchy property—from the statement “there exists an index.” This is the work of the Law of Sufficient Reason: the theorem `class_complete_L4` stands on `L4_witness`, applied to a countable family of points, and on it alone; it does not need `classic`.
+
+Two caveats. The distance `rp_dist` takes its values in points, not in rational numbers, so the abstract predicate `is_complete_metric`—it is written for a rational-valued distance—does not literally apply to the space of classes: completeness is proved in the notation `class_cauchy` / `class_limit`. And the limit here is a process, assembled by a rule from the stages of the given processes; completeness is a property of this rule, not a property of a completed totality of points.
+
 ### What Remains
 
 Let us draw a line under the section. Completeness in Chapter 5.1 is a *notion*: the definition `is_complete_metric`, clean and checkable. The application of this notion to a concrete process space—a proof that one space of classes or another is complete—has *not been carried out* in the supporting files of the chapter and is honestly left as a direction. This is the “infrastructure mode” of which § 1.1 gave warning: the notion is built, the boundary is named, and neither is passed off as the other.

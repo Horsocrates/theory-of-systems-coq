@@ -1,6 +1,6 @@
 (** * PhotonThreeFormulas.v -- Photon (edge field at causal limit) as E/R/R
 
-    STATUS: 22 Qed, 0 Admitted, 0 new axioms
+    STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     ===================================================================

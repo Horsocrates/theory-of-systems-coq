@@ -23,7 +23,7 @@
       целочисленный уровень ∀k; ℚ-мост связан на k=2,3 (GeneralSqrt/GeneralCbrt); общий-k ℚ-мост = механический
       лифт движка GeneralRoot. Уровень: `синтез` (k-й корень над ℤ ∀k ⊕ zpow GeneralRoot → degree-uniform decider).
 
-    STATUS: 13 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralRoot)
+    STATUS: 15 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralRoot)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

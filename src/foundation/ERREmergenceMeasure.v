@@ -38,7 +38,7 @@
       parity_roles / prod_rel-eq / full (ERREmergenceTaxonomy).  Self-contained (nat/bool/list).
       0 axioms.
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms
+    STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -161,7 +161,7 @@ Print Assumptions err_emergence_measure.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  9 Qed, 0 Admitted, 0 axioms.                                             *)
+(*  8 Qed, 0 Admitted, 0 axioms.                                             *)
 (*  A numeric MEASURE of emergence (deepens ERREmergenceTaxonomy / EmergenceSystem):*)
 (*  emergence_measure base R = count of relation-pairs over bool*bool where R *)
 (*  deviates from the baseline (a Hamming distance to the product).           *)

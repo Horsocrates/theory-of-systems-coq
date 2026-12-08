@@ -47,7 +47,7 @@
    ДОКАЗАН (sqrt(1/2) не в ℚ) через completeness. Теория чисел = GeneralSqrt-содержание, реплицировано
    (stale .vo). Genuine — полная ℚ-разрешимость границы. P4: решатель терминирует (Z.sqrt).
 
-   STATUS: 8 Qed, 0 Admitted, 0 axioms
+   STATUS: 9 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

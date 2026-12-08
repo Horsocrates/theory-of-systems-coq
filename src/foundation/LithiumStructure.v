@@ -1,6 +1,6 @@
 (** * LithiumStructure.v -- Lithium: first system with forced shell filling
 
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 27 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     ===================================================================

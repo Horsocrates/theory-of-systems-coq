@@ -3,7 +3,7 @@
     Roles:    distinction requires energy, flat space impossible
     Rules:    vacuum_positive, cc_is_process, cc_not_constant
     Status:   Foundation File 7 of 9
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -200,4 +200,4 @@ Proof.
   - exact no_uv_divergence_K0.
 Qed.
 
-Definition vacuum_necessity_theorem_count := 20%nat.
+Definition vacuum_necessity_theorem_count := 15%nat.

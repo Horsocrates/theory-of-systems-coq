@@ -2,6 +2,7 @@
 (* E: Event, in_future_cone *)
 (* R: Cone = set of causally reachable events *)
 (* R: Boundary = lightlike. Inside = timelike. Outside = spacelike. *)
+(* STATUS: 9 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import QArith Lia ZArith.
 From Stdlib Require Import Lqa.

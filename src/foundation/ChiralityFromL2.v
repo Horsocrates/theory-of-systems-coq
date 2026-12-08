@@ -3,7 +3,7 @@
     Roles:    L2 (non-contradiction) → left ≠ right → chirality
     Rules:    Vector-like violates distinction asymmetry → rejected
     Status:   Foundation File 19 of 22
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 17 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -282,4 +282,4 @@ Proof.
   - exact chirality_respects_L2.
 Qed.
 
-Definition chirality_theorem_count := 20%nat.
+Definition chirality_theorem_count := 17%nat.

@@ -3,7 +3,7 @@
     Roles:    Unite observer, time, L5 in one theorem
     Rules:    13-conjunct synthesis
     Status:   Foundation
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -49,7 +49,7 @@
     vacuum's Role w=-1 (p=-rho, PROVEN in VacuumIsAntigravity.v).  Restoring w=-1 gives rho_Lambda=const and an
     EVOLVING Omega_Lambda (matches data); the smallness then returns to the free-magnitude value-wall.
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 8 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

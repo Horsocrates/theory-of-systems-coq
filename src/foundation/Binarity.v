@@ -2,6 +2,7 @@
 (* E: Side (Marked/Unmarked), two_pow, microstates *)
 (* R: the two constructors differ (L2_exclusive), there is no third (L3_exhaustive); two_pow doubles *)
 (* R: Thesis: binary = derived from distinction. Here: Side is declared with two constructors. *)
+(* STATUS: 20 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import QArith Lia ZArith List Bool.
 From Stdlib Require Import Lqa.

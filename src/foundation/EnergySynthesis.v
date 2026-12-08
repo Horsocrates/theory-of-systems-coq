@@ -1,7 +1,7 @@
 (* EnergySynthesis.v *)
 (* E/R/R: Elements = energy concepts, Roles = energy-content synthesis, Rules = spectral invariance *)
 (* Standalone — only Stdlib imports *)
-(* STATUS: 15 Qed, 0 Admitted, 0 axioms *)
+(* STATUS: 11 Qed, 0 Admitted, 0 axioms *)
 (* Author: Horsocrates | Date: March 2026 *)
 
 From Stdlib Require Import QArith.

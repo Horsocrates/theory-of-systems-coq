@@ -55,7 +55,7 @@
 (*    Process (P4):   the procedure as a P4-process — but the diagonal  *)
 (*                    breaks termination guarantees.                     *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 6 Qed, 0 Admitted, 0 axioms.                                    *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

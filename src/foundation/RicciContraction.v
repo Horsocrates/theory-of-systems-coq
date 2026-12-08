@@ -23,7 +23,7 @@
       D=4); Riemann как данность — символы Кристоффеля из связности НЕ выведены (шаг 5). Уровень:
       `новое обрамление известного`.
 
-    STATUS: 8 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 9 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

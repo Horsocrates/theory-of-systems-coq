@@ -3,7 +3,7 @@
     Roles:    measurement = distinction process converging
     Rules:    no collapse postulate, no branching, no mystery
     Status:   Foundation File 15 of 18
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -145,4 +145,4 @@ Proof.
   - exact no_sharp_boundary.
 Qed.
 
-Definition measurement_synthesis_theorem_count := 15%nat.
+Definition measurement_synthesis_theorem_count := 8%nat.

@@ -2,7 +2,7 @@
     Elements: FieldOnGraph (E-formula), SpectralDecomp (R-formula), Evolution (R-formula)
     Roles:    E = what exists, R = what it means, R = how it changes
     Rules:    THREE formulas + graph = entire physics
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:    9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE DEDUCTIVE CHAIN:

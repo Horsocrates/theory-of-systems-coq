@@ -5,6 +5,7 @@
 (*                                                                           *)
 (*  E/R/R: Elements = matrix entries; Roles = row/col stochastic;            *)
 (*         Rules = stationary condition pi*T = pi.                           *)
+(*  STATUS: 22 Qed, 0 Admitted, 0 axioms                                     *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.

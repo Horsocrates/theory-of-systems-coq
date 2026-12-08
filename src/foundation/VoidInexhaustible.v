@@ -1,7 +1,7 @@
 (* VoidInexhaustible.v *)
 (* The void is inexhaustible: surplus grows without bound *)
 (* E: K actualized, R: K(K-1)/2 surplus pairs, R: ratio surplus/K → ∞ *)
-(* All Qed, no Admitted. Standalone. *)
+(* STATUS: 13 Qed, 0 Admitted, 0 axioms. Standalone. *)
 
 From Stdlib Require Import QArith Lia ZArith.
 From Stdlib Require Import Lqa.

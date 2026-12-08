@@ -3,7 +3,7 @@
     Roles:    L4 (sufficient reason) stops at minimum sufficient
     Rules:    3 = min generations for CP violation, L4 stops at 3
     Status:   Foundation File 12 of 14
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -184,4 +184,4 @@ Proof.
   - reflexivity.
 Qed.
 
-Definition generations_theorem_count := 20%nat.
+Definition generations_theorem_count := 12%nat.

@@ -25,7 +25,7 @@
       (моделирующий вход); vacuum>0 доказано; 1/(1+K) — placeholder (VacuumNecessity отмечает). Не предсказание
       значения Lambda. Уровень: `синтез` (связь vacuum-necessity + antigravity-condition).
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only; cc_process replicated)
+    STATUS: 10 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only; cc_process replicated)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

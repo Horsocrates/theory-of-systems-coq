@@ -1,6 +1,6 @@
 (** * HydrogenStructure.v -- Composition + degeneracy + selection rules
 
-    STATUS: 22 Qed, 0 Admitted, 0 new axioms
+    STATUS: 24 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     ===================================================================

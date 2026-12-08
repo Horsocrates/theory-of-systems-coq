@@ -30,7 +30,7 @@
       закрыта. ЧЕСТНО: «role-limit требует РОВНО classic» всё ещё аксиом-бюджет/мета; общий сорт неразрешим (halting).
       Уровень: `синтез` (общий-k ℚ-мост ⊕ H37-целочисленный decider).
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralRoot + foundation.H1GeneralDegreeConstructivity)
+    STATUS: 14 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralRoot + foundation.H1GeneralDegreeConstructivity)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

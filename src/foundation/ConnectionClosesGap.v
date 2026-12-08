@@ -7,7 +7,7 @@
               indivisible dynamics (from L5)
     RULES:    Zero-Gate checks structural completeness;
               Gtotal = gERR AND gLevels AND gOrder
-*)
+    STATUS:   27 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List Bool.
 From Stdlib Require Import Lqa.

@@ -54,7 +54,7 @@
    eventually-const — ровно неконструктивный шаг (= halting). Genuine-глубже N1.1. ЧЕСТНО: неконструктивное
    направление = край (цитата), не доказываю; конструктивные направления + свидетели доказаны.
 
-   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   STATUS: 11 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

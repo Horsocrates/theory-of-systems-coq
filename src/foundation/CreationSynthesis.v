@@ -1,7 +1,7 @@
 (* CreationSynthesis.v *)
 (* Synthesis: Two Mechanisms of Creation — unified summary *)
 (* E: energies, R: analysis+synthesis, R: void inexhaustible *)
-(* All Qed, no Admitted. Standalone. *)
+(* STATUS: 9 Qed, 0 Admitted, 0 axioms. Standalone. *)
 
 From Stdlib Require Import QArith Lia ZArith List Bool.
 From Stdlib Require Import Lqa.

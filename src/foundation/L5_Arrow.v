@@ -1,6 +1,7 @@
 (* L5_Arrow.v *)
 (* E/R/R: Elements = stages+distinctions, Roles = arrow/irreversibility, Rules = forward-only *)
 (* Standalone — only Stdlib imports *)
+(* STATUS: 14 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import List.
 From Stdlib Require Import Nat.

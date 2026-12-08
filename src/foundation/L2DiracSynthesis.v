@@ -2,7 +2,7 @@
     Elements: all chain links
     Roles:    each step is a theorem from the previous
     Rules:    chain is necessary (each step required)
-    STATUS:   11 Qed, 0 Admitted, 0 new axioms
+    STATUS:    9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE COMPLETE CHAIN:

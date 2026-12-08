@@ -34,7 +34,7 @@
    Энстрофия = монотонный процесс; ограниченность-в-замыкании = стена alpha=2 = role-limit, не решена.
    Локализуем, НЕ пересекаем. Родная математика каскадов = H1.
 
-   STATUS: 8 Qed, 0 Admitted, 0 axioms
+   STATUS: 9 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

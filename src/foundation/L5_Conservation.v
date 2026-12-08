@@ -1,7 +1,7 @@
 (* L5_Conservation.v *)
 (* E/R/R: Elements = CDistSets, Roles = conservation laws, Rules = L5 preservation implies conservation *)
 (* Standalone — only Stdlib imports *)
-(* STATUS: 25 Qed, 0 Admitted, 0 axioms *)
+(* STATUS: 24 Qed, 0 Admitted, 0 axioms *)
 (* Author: Horsocrates | Date: March 2026 *)
 
 From Stdlib Require Import List.

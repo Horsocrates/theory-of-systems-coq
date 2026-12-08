@@ -1,6 +1,7 @@
 (* L5_Preservation.v *)
 (* E/R/R: Elements = DistSets, Roles = L5_preservation, Rules = monotonicity laws *)
 (* Standalone — only Stdlib imports *)
+(* STATUS: 29 Qed, 0 Admitted, 0 axioms *)
 (* NOTE: L5-PRESERVATION (D(K)⊆D(K+1)) is a premise of the theorems of this file.
    Derived (settheory/KruskalTheorem.v, 2026-12-06): every history of finite
    TREES preserves along a sub-history — Kruskal's theorem (tree embedding);

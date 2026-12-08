@@ -33,7 +33,7 @@
       НЕ «перенос сущности». Уровень: `синтез + новое обрамление` (полная identity, которую SuperdenseCoding
       лишь намекал, + метафизическое прочтение подсказки ②).
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 8 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

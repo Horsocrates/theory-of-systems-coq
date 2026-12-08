@@ -28,7 +28,7 @@
       Римана с индексами; свёртка до ∇G=0 — в смежном файле. Уровень: `новое обрамление известного`
       (∂²=0⟹Бианки классический в дискретной геометрии; вклад = E/R/R-прочтение + закрытие постулата).
 
-    STATUS: 5 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 4 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

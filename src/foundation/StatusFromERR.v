@@ -2,7 +2,7 @@
     Elements: compare_entities, find_primary, assign_all_statuses
     Roles:    PrimaryMax = unique winner via L5 (leftmost among max weight)
     Rules:    weight comparison + legacy_idx tie-breaking = L5-Resolution
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE STATUS MACHINE:

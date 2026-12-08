@@ -220,4 +220,4 @@ Proof.
   - exact one_generates_Q.
 Qed.
 
-Definition primality_theorem_count := 20%nat.
+Definition primality_theorem_count := 19%nat.

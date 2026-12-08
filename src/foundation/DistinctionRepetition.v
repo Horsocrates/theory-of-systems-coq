@@ -309,4 +309,4 @@ Proof.
   - reflexivity.
 Qed.
 
-Definition distinction_repetition_count := 30%nat.
+Definition distinction_repetition_count := 21%nat.

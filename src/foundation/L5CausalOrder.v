@@ -2,7 +2,7 @@
     Elements: CausalEvent, causally_precedes
     Roles:    L5 ORDER → partial order → causal structure
     Rules:    reflexive, antisymmetric, transitive = partial order
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     KEY CLAIM: L5 order IS the causal structure.

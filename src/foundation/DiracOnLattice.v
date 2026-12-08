@@ -2,7 +2,7 @@
     Elements: hop_2, wd_2, det_2 (standalone, no process/ import)
     Roles:    hopping → Wilson-Dirac → determinant → zero modes
     Rules:    det(WD(m)) = m(m+2), zero at m=0 (physical), m=-2 (doubler)
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:    9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     LATTICE DIRAC:

@@ -2,6 +2,7 @@
 (* E: two_pow_Q, entropy ratios *)
 (* R: Each distinction adds exactly k ln(2) to entropy *)
 (* R: S = k |D| ln(2) — exact, model-independent *)
+(* STATUS: 14 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import QArith Lia ZArith.
 From Stdlib Require Import Lqa.

@@ -52,7 +52,7 @@
    (идентичные доказательства). Диагональ = универсальный порождатель role-limit (= граница H1: enumerable A =
    Element, un-enumerable A->B = role-limit). Формализует уникальность D. ЧЕСТНО: Lawvere известна; Gödel = цитата.
 
-   STATUS: 8 Qed, 0 Admitted, 0 axioms
+   STATUS: 9 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

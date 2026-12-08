@@ -3,7 +3,7 @@
     Roles:    Λ ∝ 1/K⁴ × κ², naturally small at large K
     Rules:    Λ > 0 always, Λ decreases, no fine-tuning
     Status:   Foundation File 16 of 18
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -179,4 +179,4 @@ Proof.
   - split; [exact lambda_K0 | exact lambda_K1].
 Qed.
 
-Definition lambda_prediction_theorem_count := 20%nat.
+Definition lambda_prediction_theorem_count := 11%nat.

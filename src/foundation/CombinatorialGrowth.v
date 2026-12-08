@@ -1,7 +1,7 @@
 (* CombinatorialGrowth.v *)
 (* Combinatorial growth of potential vs finite attention *)
 (* E: K energies, R: K(K-1)/2 pairs, R: gap = potential - attention *)
-(* All Qed, no Admitted. Standalone. *)
+(* STATUS: 13 Qed, 0 Admitted, 0 axioms. Standalone. *)
 
 From Stdlib Require Import QArith Lia ZArith.
 From Stdlib Require Import Lqa.

@@ -2,6 +2,7 @@
 (* E: tpow, Minkowski intervals, simultaneity booleans *)
 (* R: Binarity + Relativity unified from L2+L3+L5 *)
 (* R: Shannon bit = 1 distinction. Landauer = cost of L5 violation. *)
+(* STATUS: 9 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import QArith Lia ZArith List Bool.
 From Stdlib Require Import Lqa.

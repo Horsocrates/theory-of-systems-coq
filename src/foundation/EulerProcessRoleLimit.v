@@ -34,7 +34,7 @@
       рационального» ⟹ роль-предел, не Element. Третий слой границы: Element ⊂ алгебр.role-limit(разрешим) ⊂ трансц.role-limit(только процесс).
       Уровень: `новая теорема` (сепарация e-процесса от ℚ — в репо была лишь постулирована) + `синтез` (P4-обрамление, слои границы).
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (self-contained: QArith / Lqa / Lia / ZArith / Factorial)
+    STATUS: 10 Qed, 0 Admitted, 0 axioms  (self-contained: QArith / Lqa / Lia / ZArith / Factorial)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

@@ -55,7 +55,7 @@
    ВПЕРВЫЕ ПОСТРОЕНА). golden машинно РЕШЁН role-limit (vm_compute=false). P4: решатель терминирует (Z.sqrt).
    ЧЕСТНО: ℤ-граница полна; ℚ-лифт completeness ридёт на GeneralSqrt. Genuine НОВОЕ — decision procedure.
 
-   STATUS: 6 Qed, 0 Admitted, 0 axioms
+   STATUS: 5 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

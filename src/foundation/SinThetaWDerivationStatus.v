@@ -43,7 +43,7 @@
       непрерывной постдикции, но НЕ «полностью вынуждено» (мост = идентификация, не теорема; остаточный честный зазор изолирован).
       Уровень: `синтез+наблюдение` (реюз θ=1 и wrong_X; НОВОЕ: дискретно-vs-непрерывно апгрейд тени, единственность отбора, счёт опор).
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (builds on foundation.ThetaFromL2L3 + foundation.WeinbergAngleDerivation)
+    STATUS: 8 Qed, 0 Admitted, 0 axioms  (builds on foundation.ThetaFromL2L3 + foundation.WeinbergAngleDerivation)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

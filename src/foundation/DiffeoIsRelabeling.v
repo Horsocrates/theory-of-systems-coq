@@ -20,7 +20,7 @@
       = «калибровка гравитации» = тот же Aut, что калибровочные группы (ERRAutomorphism). Дно: тождество есть
       СУЩНОСТЬ не ИМЯ (P3) + порядок структурен, имена произвольны (L5). Уровень: `новое обрамление известного`.
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 7 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

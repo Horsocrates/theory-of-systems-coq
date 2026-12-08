@@ -3,7 +3,7 @@
     Roles:    Time does NOT preexist observation. Time = sequence of state changes.
     Rules:    Before first act: no changes -> no time. Arrow = growth direction.
     Status:   Foundation
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

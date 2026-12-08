@@ -31176,7 +31176,7 @@
    1944
   ],
   "auto": true,
-  "file_sha": "b450eb8faf0acedabbd401db8bc0b6fb05fcd006"
+  "file_sha": "489008aadb6b2b7e9a81f8429d33851b7251ce2b"
  },
  {
   "batch": "audit-part-01",
@@ -31198,7 +31198,7 @@
    1944
   ],
   "auto": true,
-  "file_sha": "b450eb8faf0acedabbd401db8bc0b6fb05fcd006"
+  "file_sha": "489008aadb6b2b7e9a81f8429d33851b7251ce2b"
  },
  {
   "batch": "audit-part-01",
@@ -32362,7 +32362,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 10, слово автора): было «собирает Barandes-style correspondence». grand_synthesis — конъюнкция трёх числовых проверок; Closed under the global context.",
   "lines": [],
-  "file_sha": "61311955b4e4c50f683457d7fdfa35505ded7bb1"
+  "file_sha": "21a3c414b96b06bb94bd463fcbbfee52178a0825"
  },
  {
   "batch": "audit-part-01",
@@ -32401,7 +32401,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "`distinction_sharpness K := K/(K+1)` (:41), `coherence K := 1/(K+1)` (:81) — две функции номера шага; запись `Distinction` в утверждения файла не входит. Доказано: значения при K = 0, 1, 2, положительность, сумма равна 1 (`coherence_plus_sharpness`, :104), порог 1/5 на шаге 9; общая теорема о завершении для любого eps оставлена под `Abort` (:139–151). 17 Qed, все утверждения — Closed under the global context.",
-  "file_sha": "a4959807a69fb502fb56b5ee01eb881215313efa"
+  "file_sha": "21b0a3fa77bda61886d877787fccf2e7a3f51d6d"
  },
  {
   "batch": "audit-part-01",
@@ -32419,7 +32419,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "`is_quantum K := 1/2 < coherence K` (:80), `is_classical K := coherence K <= 1/2` (:83); доказано `is_quantum 0`, `is_classical 2`, `coherence 1 == 1/2`. Слово «формулирует» точно: мост задан порогом 1/2 на функции 1/(K+1). 8 Qed, все утверждения — Closed under the global context.",
-  "file_sha": "98aacf70c6485a47c593fcd311b3df621ae28b73"
+  "file_sha": "a23c1f765fd178781bf5cbb36164773fd9dc522d"
  },
  {
   "batch": "audit-part-01",
@@ -32459,7 +32459,7 @@
    743
   ],
   "auto": true,
-  "file_sha": "61311955b4e4c50f683457d7fdfa35505ded7bb1"
+  "file_sha": "21a3c414b96b06bb94bd463fcbbfee52178a0825"
  },
  {
   "batch": "audit-part-01",
@@ -33303,7 +33303,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 14.11 (Часть III, шаг 1, слово автора): было «натуральный ряд и его устройство выведены и доказаны». Тип nat берётся готовым; чтение записано и проверено (после аудита Части II — без допущений: CountingPresence.v, FourPathsOneSeries.v). Согласовано со словами Главы II.1.",
   "lines": [],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-03",
@@ -33347,7 +33347,7 @@
    1089
   ],
   "auto": true,
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-03",
@@ -33369,7 +33369,7 @@
    1090
   ],
   "auto": true,
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-03",
@@ -49277,7 +49277,7 @@
   "theorem": "euler_traj_const_exact",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 79,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem euler_traj_const_exact : forall (a y0 : Q) (N k : nat), euler_traj (f_const a) y0 N k == y0 + a * grid N k.",
   "assumptions": "Closed under the global context",
@@ -49321,7 +49321,7 @@
   "theorem": "euler_traj_exp_sandwich_all",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 191,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_traj_exp_sandwich_all : forall N : nat, 2 <= euler_traj f_identity 1 (S N) (S N) /\\ euler_traj f_identity 1 (S N) (S N) < 3.",
   "assumptions": "Closed under the global context",
@@ -49499,7 +49499,7 @@
   "theorem": "euler_traj_const_exact",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 79,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem euler_traj_const_exact : forall (a y0 : Q) (N k : nat), euler_traj (f_const a) y0 N k == y0 + a * grid N k.",
   "assumptions": "Closed under the global context",
@@ -49542,7 +49542,7 @@
   "theorem": "euler_quadratic_error_general",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 122,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_quadratic_error_general : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 N N == 1 / inject_Z (Z.of_nat N).",
   "assumptions": "Closed under the global context",
@@ -49563,7 +49563,7 @@
   "theorem": "euler_quadratic_underestimates",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 129,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_quadratic_underestimates : forall N : nat, (0 < N)%nat -> euler_traj f_two_t 0 N N < 1.",
   "assumptions": "Closed under the global context",
@@ -49584,7 +49584,7 @@
   "theorem": "euler_quadratic_error_decreases",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 140,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_quadratic_error_decreases : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 (S N) (S N) < 1 - euler_traj f_two_t 0 N N.",
   "assumptions": "Closed under the global context",
@@ -49626,7 +49626,7 @@
   "theorem": "euler_traj_exp_closed",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 159,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem euler_traj_exp_closed : forall (y0 : Q) (N k : nat), euler_traj f_identity y0 N k == y0 * qpow (1 + 1 / inject_Z (Z.of_nat N)) k.",
   "assumptions": "Closed under the global context",
@@ -49687,7 +49687,7 @@
   "theorem": "exp1_ladder",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 669,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_ladder : forall N : nat, 2 <= exp1_process N /\\ exp1_process N < exp1_process (S N) /\\ exp1_process (S N) < 3.",
   "assumptions": "Closed under the global context",
@@ -49706,7 +49706,7 @@
   "theorem": "exp1_increasing",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 657,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_increasing : forall N : nat, exp1_process N < exp1_process (S N).",
   "assumptions": "Closed under the global context",
@@ -49748,7 +49748,7 @@
   "theorem": "exp1_is_euler_traj",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 176,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem exp1_is_euler_traj : forall N : nat, exp1_process N == euler_traj f_identity 1 (S N) (S N).",
   "assumptions": "Closed under the global context",
@@ -49790,7 +49790,7 @@
   "theorem": "exp1_upper",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 601,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_upper : forall N : nat, exp1_process N < 3.",
   "assumptions": "Closed under the global context",
@@ -49811,7 +49811,7 @@
   "theorem": "exp1_modulus",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 699,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (exp1_process m - exp1_process n) < 3 / inject_Z (Z.of_nat (S N0)).",
   "assumptions": "Closed under the global context",
@@ -49832,7 +49832,7 @@
   "theorem": null,
   "file": "src/process/ProcessExpLadder.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2075,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -49850,7 +49850,7 @@
   "theorem": "exp1_ladder",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 669,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_ladder : forall N : nat, 2 <= exp1_process N /\\ exp1_process N < exp1_process (S N) /\\ exp1_process (S N) < 3.",
   "assumptions": "Closed under the global context",
@@ -49909,7 +49909,7 @@
   "theorem": "field",
   "file": "src/foundation/KnowledgeDeterminacy.v",
   "file_line": 106,
-  "file_num": null,
+  "file_num": 2023,
   "kind": "Definition",
   "statement": "Definition field (r : Reading) (ws : list nat) : list nat := map r ws.",
   "assumptions": "не применимо (тактика)",
@@ -49948,7 +49948,7 @@
   "theorem": null,
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2133,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -49966,7 +49966,7 @@
   "theorem": null,
   "file": "src/process/ProcessExpLadder.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2075,
   "kind": null,
   "statement": null,
   "assumptions": "все объявления четырёх файлов (PicardLindelof.v — 23 утверждения, EulerTrajectoryGeneral.v — 19 объявлений, ProcessExpProcess.v — 12 утверждений, ProcessExpLadder.v — 44 объявления): Closed under the global context",
@@ -50171,7 +50171,7 @@
   "theorem": "euler_traj_const_exact",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 79,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem euler_traj_const_exact : forall (a y0 : Q) (N k : nat), euler_traj (f_const a) y0 N k == y0 + a * grid N k.",
   "assumptions": "Closed under the global context",
@@ -50257,7 +50257,7 @@
   "theorem": "euler_quadratic_error_decreases",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 140,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_quadratic_error_decreases : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 (S N) (S N) < 1 - euler_traj f_two_t 0 N N.",
   "assumptions": "Closed under the global context",
@@ -50278,7 +50278,7 @@
   "theorem": "euler_quadratic_error_general",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 122,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_quadratic_error_general : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 N N == 1 / inject_Z (Z.of_nat N).",
   "assumptions": "Closed under the global context",
@@ -50299,7 +50299,7 @@
   "theorem": "euler_quadratic_underestimates",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 129,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_quadratic_underestimates : forall N : nat, (0 < N)%nat -> euler_traj f_two_t 0 N N < 1.",
   "assumptions": "Closed under the global context",
@@ -50320,7 +50320,7 @@
   "theorem": "euler_traj_quadratic_closed",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 105,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem euler_traj_quadratic_closed : forall N k : nat, euler_traj f_two_t 0 N k == grid N k * grid N k - grid N k * (1 / inject_Z (Z.of_nat N)).",
   "assumptions": "Closed under the global context",
@@ -50363,7 +50363,7 @@
   "theorem": "euler_traj_exp_closed",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 159,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem euler_traj_exp_closed : forall (y0 : Q) (N k : nat), euler_traj f_identity y0 N k == y0 * qpow (1 + 1 / inject_Z (Z.of_nat N)) k.",
   "assumptions": "Closed under the global context",
@@ -50500,7 +50500,7 @@
   "lines": [
    285
   ],
-  "file_sha": "170bb990b980de78cface099e49023dfff5bc0ef"
+  "file_sha": "97834b981caf44fd47290655a2d5d1787f2b06d9"
  },
  {
   "batch": "audit-part-08",
@@ -50521,7 +50521,7 @@
   "lines": [
    285
   ],
-  "file_sha": "170bb990b980de78cface099e49023dfff5bc0ef"
+  "file_sha": "97834b981caf44fd47290655a2d5d1787f2b06d9"
  },
  {
   "batch": "audit-part-08",
@@ -50531,7 +50531,7 @@
   "theorem": "euler_exp_ladder_modulus",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 210,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem euler_exp_ladder_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (euler_exp_ladder m - euler_exp_ladder n) < 3 / inject_Z (Z.of_nat (S N0)).",
   "assumptions": "Closed under the global context",
@@ -50552,7 +50552,7 @@
   "theorem": "euler_traj_exp_increasing",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 200,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_traj_exp_increasing : forall N : nat, euler_traj f_identity 1 (S N) (S N) < euler_traj f_identity 1 (S (S N)) (S (S N)).",
   "assumptions": "Closed under the global context",
@@ -50573,7 +50573,7 @@
   "theorem": "euler_traj_exp_sandwich_all",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 191,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Corollary",
   "statement": "Corollary euler_traj_exp_sandwich_all : forall N : nat, 2 <= euler_traj f_identity 1 (S N) (S N) /\\ euler_traj f_identity 1 (S N) (S N) < 3.",
   "assumptions": "Closed under the global context",
@@ -50615,7 +50615,7 @@
   "theorem": "exp1_increasing",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 657,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_increasing : forall N : nat, exp1_process N < exp1_process (S N).",
   "assumptions": "Closed under the global context",
@@ -50636,7 +50636,7 @@
   "theorem": "exp1_is_Cauchy",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 729,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_is_Cauchy : is_Cauchy exp1_process.",
   "assumptions": "Closed under the global context",
@@ -50657,7 +50657,7 @@
   "theorem": "exp1_is_euler_traj",
   "file": "src/analysis/EulerTrajectoryGeneral.v",
   "file_line": 176,
-  "file_num": null,
+  "file_num": 2133,
   "kind": "Theorem",
   "statement": "Theorem exp1_is_euler_traj : forall N : nat, exp1_process N == euler_traj f_identity 1 (S N) (S N).",
   "assumptions": "Closed under the global context",
@@ -50678,7 +50678,7 @@
   "theorem": "exp1_modulus",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 699,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (exp1_process m - exp1_process n) < 3 / inject_Z (Z.of_nat (S N0)).",
   "assumptions": "Closed under the global context",
@@ -50699,7 +50699,7 @@
   "theorem": "exp1_upper",
   "file": "src/process/ProcessExpLadder.v",
   "file_line": 601,
-  "file_num": null,
+  "file_num": 2075,
   "kind": "Theorem",
   "statement": "Theorem exp1_upper : forall N : nat, exp1_process N < 3.",
   "assumptions": "Closed under the global context",
@@ -50720,7 +50720,7 @@
   "theorem": null,
   "file": "src/process/ProcessExpLadder.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2075,
   "kind": null,
   "statement": null,
   "assumptions": "все объявления трёх файлов (ProcessExpProcess.v — 12 утверждений, ProcessExpLadder.v — 44 объявления, EulerTrajectoryGeneral.v — 19 объявлений): Closed under the global context",
@@ -50816,7 +50816,7 @@
    285
   ],
   "auto": true,
-  "file_sha": "170bb990b980de78cface099e49023dfff5bc0ef"
+  "file_sha": "97834b981caf44fd47290655a2d5d1787f2b06d9"
  },
  {
   "batch": "audit-part-08",
@@ -54210,7 +54210,7 @@
    1476,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54245,7 +54245,7 @@
    1476,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54280,7 +54280,7 @@
    1476,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54304,7 +54304,7 @@
    723,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54352,7 +54352,7 @@
    860,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54379,7 +54379,7 @@
    860,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54423,7 +54423,7 @@
    723,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54447,7 +54447,7 @@
    723,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54550,7 +54550,7 @@
    1476,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54577,7 +54577,7 @@
    860,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54601,7 +54601,7 @@
    993,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54623,7 +54623,7 @@
    779,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54687,7 +54687,7 @@
    797,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54713,7 +54713,7 @@
    972,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54761,7 +54761,7 @@
    972,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54787,7 +54787,7 @@
    972,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54813,7 +54813,7 @@
    972,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54858,7 +54858,7 @@
    993,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54882,7 +54882,7 @@
    993,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54906,7 +54906,7 @@
    993,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -54988,7 +54988,7 @@
    993,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -55479,7 +55479,7 @@
    1476,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -55525,7 +55525,7 @@
    1506
   ],
   "auto": true,
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -55560,7 +55560,7 @@
    1476,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -55624,7 +55624,7 @@
    779,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -55646,7 +55646,7 @@
    797,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -55689,7 +55689,7 @@
    993,
    1506
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -57894,7 +57894,7 @@
   "claim": "Если стороны акта представлены типом `Side` с конструкторами `Marked` и `Unmarked`, то $L3$ *исчерпывает* именно это заданное пространство: всякий элемент типа `Side` есть *либо* `Marked`, *либо* `Unmarked`, и иного типом не предусмотрено.",
   "theorem": "L3_exhaustive",
   "file": "src/foundation/Binarity.v",
-  "file_line": 16,
+  "file_line": 17,
   "file_num": 179,
   "kind": "Lemma",
   "statement": "Lemma L3_exhaustive : forall s : Side, s = Marked \\/ s = Unmarked.",
@@ -57909,7 +57909,7 @@
    1121,
    1121
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -57918,7 +57918,7 @@
   "claim": "В файле `Binarity.v` Rocq-репозитория ToS стороны различения представлены не выводом из `Distinction`, а *отдельным* типом: объявлен `Inductive Side := Marked | Unmarked` — тип с двумя конструкторами",
   "theorem": "Side",
   "file": "src/foundation/Binarity.v",
-  "file_line": 11,
+  "file_line": 12,
   "file_num": 179,
   "kind": "Inductive",
   "statement": "Inductive Side := Marked | Unmarked.",
@@ -57947,7 +57947,7 @@
    1122,
    1123
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -57965,7 +57965,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Binarity.v подключает только стандартную библиотеку (QArith, Lia, ZArith, List, Bool, Lqa; :6–7); записи Distinction в файле нет. Связи между типом Side и записью Distinction нет и в остальных файлах src (Binarity.v подключён одним файлом — BitString.v). Мост проверен в пробном файле: у всякого различения положена ровно одна сторона типа Side (distinction_has_exactly_one_side: существование — из поля exhaustive, единственность — из exclusive), Closed under the global context.",
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -58038,7 +58038,7 @@
   "claim": "в `Binarity.v` это обоснование *фиксируется* через отдельный тип `Side` с двумя конструкторами и две леммы о них: `L2_exclusive` (`Marked <> Unmarked` — конструкторы различны) и `L3_exhaustive` (`forall s : Side, s = Marked \\/ s = Unmarked` — всякий элемент типа исчерпывается двумя случаями).",
   "theorem": "L2_exclusive",
   "file": "src/foundation/Binarity.v",
-  "file_line": 13,
+  "file_line": 14,
   "file_num": 179,
   "kind": "Lemma",
   "statement": "Lemma L2_exclusive : Marked <> Unmarked.",
@@ -58052,7 +58052,7 @@
    1011,
    1121
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -58061,7 +58061,7 @@
   "claim": "в `Binarity.v` это обоснование *фиксируется* через отдельный тип `Side` с двумя конструкторами и две леммы о них: `L2_exclusive` (`Marked <> Unmarked` — конструкторы различны) и `L3_exhaustive` (`forall s : Side, s = Marked \\/ s = Unmarked` — всякий элемент типа исчерпывается двумя случаями).",
   "theorem": "L3_exhaustive",
   "file": "src/foundation/Binarity.v",
-  "file_line": 16,
+  "file_line": 17,
   "file_num": 179,
   "kind": "Lemma",
   "statement": "Lemma L3_exhaustive : forall s : Side, s = Marked \\/ s = Unmarked.",
@@ -58076,7 +58076,7 @@
    1121,
    1121
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -58085,7 +58085,7 @@
   "claim": "Двоичность, таким образом, не *выведена* в коде из записи `Distinction` — она *задана* типом `Side` и *подтверждена* двумя леммами, отвечающими $L2$ и $L3$.",
   "theorem": "Side",
   "file": "src/foundation/Binarity.v",
-  "file_line": 11,
+  "file_line": 12,
   "file_num": 179,
   "kind": "Inductive",
   "statement": "Inductive Side := Marked | Unmarked.",
@@ -58114,7 +58114,7 @@
    1122,
    1123
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -58216,7 +58216,7 @@
   "claim": "Формально это фиксирует тип `Side` из `Binarity.v` — два конструктора и две леммы, отвечающие $L2$ и $L3$.",
   "theorem": "Side",
   "file": "src/foundation/Binarity.v",
-  "file_line": 11,
+  "file_line": 12,
   "file_num": 179,
   "kind": "Inductive",
   "statement": "Inductive Side := Marked | Unmarked.",
@@ -58245,7 +58245,7 @@
    1122,
    1123
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -58254,7 +58254,7 @@
   "claim": "В текущем репозитории уже есть формальные *заготовки* этого моста: файл `Binarity.v` содержит функции `two_pow` и `microstates` и леммы о том, что добавление ещё одного различения *удваивает* число возможных состояний (рост числа состояний как $2^K$).",
   "theorem": "two_pow",
   "file": "src/foundation/Binarity.v",
-  "file_line": 23,
+  "file_line": 24,
   "file_num": 179,
   "kind": "Fixpoint",
   "statement": "Fixpoint two_pow (K : nat) : nat := match K with | O => 1%nat | S K' => (2 * two_pow K')%nat end.",
@@ -58269,7 +58269,7 @@
    1046,
    1123
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -58278,7 +58278,7 @@
   "claim": "Это — арифметические леммы о степенях двойки плюс комментарии, намечающие связь с энтропией;",
   "theorem": "microstates",
   "file": "src/foundation/Binarity.v",
-  "file_line": 53,
+  "file_line": 54,
   "file_num": 179,
   "kind": "Definition",
   "statement": "Definition microstates (n : nat) : nat := two_pow n.",
@@ -58293,7 +58293,7 @@
    1046,
    1123
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -58388,7 +58388,7 @@
   "claim": "Полный физический вывод энтропийных законов в них ещё не содержится и относится к физике.",
   "theorem": "microstates",
   "file": "src/foundation/Binarity.v",
-  "file_line": 53,
+  "file_line": 54,
   "file_num": 179,
   "kind": "Definition",
   "statement": "Definition microstates (n : nat) : nat := two_pow n.",
@@ -58403,7 +58403,7 @@
    1046,
    1123
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -58707,7 +58707,7 @@
   "lines": [
    475
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -58747,7 +58747,7 @@
    476
   ],
   "auto": true,
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -59163,7 +59163,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Шапка Binarity.v (:2–4): «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth», «R: Binary = derived from distinction. Shannon bit = 1 distinction.» Третья строка шапки и комментарий :62 («Binary code DERIVED from L2+L3») говорят больше, чем код и чем глава: в коде Side не выводится, а глава различает структурный бит и бит Шеннона.",
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -59190,7 +59190,7 @@
   "claim": "$L2$ удерживает их раздельными (`L2_exclusive`: `Marked` $\\neq$ `Unmarked`), $L3$ исчерпывает рамку (`L3_exhaustive`: всякая сторона есть та или другая).",
   "theorem": "L2_exclusive",
   "file": "src/foundation/Binarity.v",
-  "file_line": 13,
+  "file_line": 14,
   "file_num": 179,
   "kind": "Lemma",
   "statement": "Lemma L2_exclusive : Marked <> Unmarked.",
@@ -59204,7 +59204,7 @@
    1011,
    1121
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -59213,7 +59213,7 @@
   "claim": "$L2$ удерживает их раздельными (`L2_exclusive`: `Marked` $\\neq$ `Unmarked`), $L3$ исчерпывает рамку (`L3_exhaustive`: всякая сторона есть та или другая).",
   "theorem": "L3_exhaustive",
   "file": "src/foundation/Binarity.v",
-  "file_line": 16,
+  "file_line": 17,
   "file_num": 179,
   "kind": "Lemma",
   "statement": "Lemma L3_exhaustive : forall s : Side, s = Marked \\/ s = Unmarked.",
@@ -59228,7 +59228,7 @@
    1121,
    1121
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -59258,7 +59258,7 @@
   "claim": "Сюда же — правило роста: $K$ бит дают $2^K$ исходов (`two_pow`, `microstates`), но это заготовка иной задачи (§ 4.4.3).",
   "theorem": "two_pow",
   "file": "src/foundation/Binarity.v",
-  "file_line": 23,
+  "file_line": 24,
   "file_num": 179,
   "kind": "Fixpoint",
   "statement": "Fixpoint two_pow (K : nat) : nat := match K with | O => 1%nat | S K' => (2 * two_pow K')%nat end.",
@@ -59273,7 +59273,7 @@
    1046,
    1123
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -59303,7 +59303,7 @@
   "claim": "Стороны ToS не выводит из различения, а задаёт отдельным типом `Side`, двоичность которого *обоснована* законами $L2$/$L3$ (§ 4.2).",
   "theorem": "Side",
   "file": "src/foundation/Binarity.v",
-  "file_line": 11,
+  "file_line": 12,
   "file_num": 179,
   "kind": "Inductive",
   "statement": "Inductive Side := Marked | Unmarked.",
@@ -59332,7 +59332,7 @@
    1122,
    1123
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -59423,7 +59423,7 @@
   "claim": "Имеющаяся в `Binarity.v` лемма `exactly_two_sides` по формулировке совпадает с `L3_exhaustive` (она и доказана через неё) и потому фиксирует лишь исчерпанность, не различие сторон.",
   "theorem": "exactly_two_sides",
   "file": "src/foundation/Binarity.v",
-  "file_line": 19,
+  "file_line": 20,
   "file_num": 179,
   "kind": "Lemma",
   "statement": "Lemma exactly_two_sides : forall s : Side, s = Marked \\/ s = Unmarked.",
@@ -59435,7 +59435,7 @@
   "lines": [
    1121
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -59537,7 +59537,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Сноска 3 (знак — стр. 976). Шапка Binarity.v:2–3: «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth». Шапка не имеет принятого в проекте вида (нет строк Roles и STATUS); действительный счёт файла — 17 Qed, 0 Axiom.",
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -59945,7 +59945,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -59988,7 +59988,7 @@
   "lines": [
    538
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -60262,7 +60262,7 @@
    1088,
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -60338,7 +60338,7 @@
    1088,
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -60959,7 +60959,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "3068ec49047b9aaba0508ad2daf9d05233048e35"
+  "file_sha": "156cecf5992fcc8dc2421c5f61f163dd97eef575"
  },
  {
   "batch": "audit-part-02",
@@ -60983,7 +60983,7 @@
    1088,
    1089
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61046,7 +61046,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61067,7 +61067,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61088,7 +61088,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "3068ec49047b9aaba0508ad2daf9d05233048e35"
+  "file_sha": "156cecf5992fcc8dc2421c5f61f163dd97eef575"
  },
  {
   "batch": "audit-part-02",
@@ -61130,7 +61130,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61151,7 +61151,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61175,7 +61175,7 @@
    1088,
    1089
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61235,7 +61235,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Направление стоит в комментарии шапки (ERRProcess.v:15–16: «Rules → determine → Roles → distinguish → Elements»); в определениях файла оно выражено порядком вычисления: сигналы → ворота → вес и статус. Файл: 12 Qed (в шапке — 15), аксиом нет.",
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61259,7 +61259,7 @@
    1089
   ],
   "auto": true,
-  "file_sha": "3068ec49047b9aaba0508ad2daf9d05233048e35"
+  "file_sha": "156cecf5992fcc8dc2421c5f61f163dd97eef575"
  },
  {
   "batch": "audit-part-02",
@@ -61280,7 +61280,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61304,7 +61304,7 @@
    1088,
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61411,7 +61411,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61432,7 +61432,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61453,7 +61453,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "4f0949a793be4a7726e17f831201c8aef8df6395"
+  "file_sha": "1b90a6fb25c60d37d83cabb95ad7c316ac40fe85"
  },
  {
   "batch": "audit-part-02",
@@ -61474,7 +61474,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "3068ec49047b9aaba0508ad2daf9d05233048e35"
+  "file_sha": "156cecf5992fcc8dc2421c5f61f163dd97eef575"
  },
  {
   "batch": "audit-part-02",
@@ -68933,7 +68933,7 @@
   "theorem": "lebesgue_step_agrees",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 608,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem lebesgue_step_agrees : forall a b f (Hf : inside a b f), a < b -> PL.lebesgue_process (step_eval f) a b ~~ on_integral (step_to_l1_on a b f Hf).",
   "assumptions": "Closed under the global context",
@@ -68977,7 +68977,7 @@
   "theorem": "step_riemann_equiv",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 266,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem step_riemann_equiv : forall f a b, a < b -> inside a b f -> riemann_process (step_eval f) a b ~~ const_process (SI.step_fun_integral f).",
   "assumptions": "Closed under the global context",
@@ -69066,7 +69066,7 @@
   "theorem": "L1On",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 521,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Record",
   "statement": "Record L1On (a b : Q) := mkL1On { on_seq : nat -> SI.StepFun; on_inside : forall n, inside a b (on_seq n); on_cauchy : forall eps : Q, 0 < eps -> exists N : nat, forall m n : nat, (N <= m)%nat -> (N <= n)%nat -> l1_close a b (on_seq m) (on_seq n) eps }.",
   "assumptions": "Closed under the global context",
@@ -69087,7 +69087,7 @@
   "theorem": "l1_on_integral_is_Cauchy",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 538,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_integral_is_Cauchy : forall a b (F : L1On a b), a < b -> is_Cauchy (on_integral F).",
   "assumptions": "Closed under the global context",
@@ -69176,7 +69176,7 @@
   "theorem": "l1_on_equiv",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 549,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Definition",
   "statement": "Definition l1_on_equiv {a b : Q} (F G : L1On a b) : Prop := forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> l1_close a b (on_seq F n) (on_seq G n) eps.",
   "assumptions": "Closed under the global context",
@@ -69198,7 +69198,7 @@
   "theorem": "l1_on_equiv_equivalence",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 554,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_equiv_equivalence : forall a b, (forall F : L1On a b, l1_on_equiv F F) /\\ (forall F G : L1On a b, l1_on_equiv F G -> l1_on_equiv G F) /\\ (forall F G K : L1On a b, l1_on_equiv F G -> l1_on_equiv G K -> l1_on_equiv F K).",
   "assumptions": "Closed under the global context",
@@ -69258,7 +69258,7 @@
   "theorem": "l1_on_equiv_equivalence",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 554,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_equiv_equivalence : forall a b, (forall F : L1On a b, l1_on_equiv F F) /\\ (forall F G : L1On a b, l1_on_equiv F G -> l1_on_equiv G F) /\\ (forall F G K : L1On a b, l1_on_equiv F G -> l1_on_equiv G K -> l1_on_equiv F K).",
   "assumptions": "Closed under the global context",
@@ -69279,7 +69279,7 @@
   "theorem": "l1_on_integral_is_Cauchy",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 538,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_integral_is_Cauchy : forall a b (F : L1On a b), a < b -> is_Cauchy (on_integral F).",
   "assumptions": "Closed under the global context",
@@ -69617,7 +69617,7 @@
   "theorem": "step_fun_integral_scale",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 312,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Lemma",
   "statement": "Lemma step_fun_integral_scale : forall c f, SI.step_fun_integral (SI.step_fun_scale c f) == c * SI.step_fun_integral f.",
   "assumptions": "Closed under the global context",
@@ -69638,7 +69638,7 @@
   "theorem": "step_fun_integral_scale",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 312,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Lemma",
   "statement": "Lemma step_fun_integral_scale : forall c f, SI.step_fun_integral (SI.step_fun_scale c f) == c * SI.step_fun_integral f.",
   "assumptions": "Closed under the global context",
@@ -69659,7 +69659,7 @@
   "theorem": "step_integral_depends_on_function",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 362,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem step_integral_depends_on_function : forall f g : SI.StepFun, (forall x, step_eval f x == step_eval g x) -> SI.step_fun_integral f == SI.step_fun_integral g.",
   "assumptions": "Closed under the global context",
@@ -69680,7 +69680,7 @@
   "theorem": "step_integral_monotone",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 350,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem step_integral_monotone : forall f g : SI.StepFun, (forall x, step_eval f x <= step_eval g x) -> SI.step_fun_integral f <= SI.step_fun_integral g.",
   "assumptions": "Closed under the global context",
@@ -69701,7 +69701,7 @@
   "theorem": "step_integral_monotone",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 350,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem step_integral_monotone : forall f g : SI.StepFun, (forall x, step_eval f x <= step_eval g x) -> SI.step_fun_integral f <= SI.step_fun_integral g.",
   "assumptions": "Closed under the global context",
@@ -69845,7 +69845,7 @@
   "theorem": "l1_close",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 450,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Definition",
   "statement": "Definition l1_close (a b : Q) (f g : SI.StepFun) (eps : Q) : Prop := exists h : SI.StepFun, inside a b h /\\ (forall x, step_eval h x == step_eval f x - step_eval g x) /\\ SI.step_fun_norm h < eps.",
   "assumptions": "Closed under the global context",
@@ -69866,7 +69866,7 @@
   "theorem": "l1_close_same_function",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 507,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Lemma",
   "statement": "Lemma l1_close_same_function : forall a b f g eps, 0 < eps -> (forall x, step_eval f x == step_eval g x) -> l1_close a b f g eps.",
   "assumptions": "Closed under the global context",
@@ -69885,7 +69885,7 @@
   "theorem": "l1_integral_cauchy_aligned",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 1008,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_integral_cauchy_aligned : forall f : L1.L1Process, l1_aligned f -> is_Cauchy (L1.l1_integral_approx f).",
   "assumptions": "Closed under the global context",
@@ -69906,7 +69906,7 @@
   "theorem": "l1_process_integral_unbounded",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 1162,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Example",
   "statement": "Example l1_process_integral_unbounded : exists f : L1.L1Process, (forall M : nat, inject_Z (Z.of_nat M) <= L1.l1_integral_approx f M) /\\ ~ is_Cauchy (L1.l1_integral_approx f).",
   "assumptions": "Closed under the global context",
@@ -69927,7 +69927,7 @@
   "theorem": "L1On",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 521,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Record",
   "statement": "Record L1On (a b : Q) := mkL1On { on_seq : nat -> SI.StepFun; on_inside : forall n, inside a b (on_seq n); on_cauchy : forall eps : Q, 0 < eps -> exists N : nat, forall m n : nat, (N <= m)%nat -> (N <= n)%nat -> l1_close a b (on_seq m) (on_seq n) eps }.",
   "assumptions": "Closed under the global context",
@@ -69948,7 +69948,7 @@
   "theorem": "L1On",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 521,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Record",
   "statement": "Record L1On (a b : Q) := mkL1On { on_seq : nat -> SI.StepFun; on_inside : forall n, inside a b (on_seq n); on_cauchy : forall eps : Q, 0 < eps -> exists N : nat, forall m n : nat, (N <= m)%nat -> (N <= n)%nat -> l1_close a b (on_seq m) (on_seq n) eps }.",
   "assumptions": "Closed under the global context",
@@ -70072,7 +70072,7 @@
   "theorem": "l1_on_equiv_integral",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 576,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_equiv_integral : forall a b (F G : L1On a b), a < b -> l1_on_equiv F G -> on_integral F ~~ on_integral G.",
   "assumptions": "Closed under the global context",
@@ -70094,7 +70094,7 @@
   "theorem": "l1_on_integral_is_Cauchy",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 538,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_integral_is_Cauchy : forall a b (F : L1On a b), a < b -> is_Cauchy (on_integral F).",
   "assumptions": "Closed under the global context",
@@ -70115,7 +70115,7 @@
   "theorem": "l1_on_integral_is_Cauchy",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 538,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_integral_is_Cauchy : forall a b (F : L1On a b), a < b -> is_Cauchy (on_integral F).",
   "assumptions": "Closed under the global context",
@@ -70158,7 +70158,7 @@
   "theorem": null,
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2082,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -70176,7 +70176,7 @@
   "theorem": "on_integral",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 534,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Definition",
   "statement": "Definition on_integral {a b : Q} (F : L1On a b) : RealProcess := fun n => SI.step_fun_integral (on_seq F n).",
   "assumptions": "Closed under the global context",
@@ -70241,7 +70241,7 @@
   "theorem": "series_l1",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 769,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Definition",
   "statement": "Definition series_l1 (a b : Q) (s : nat -> SI.Step) (Hin : forall k, a <= SI.step_left (s k) /\\ SI.step_right (s k) <= b) (Hsum : summable s) : L1On a b.",
   "assumptions": "Closed under the global context",
@@ -70262,7 +70262,7 @@
   "theorem": "staircase",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 842,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Definition",
   "statement": "Definition staircase : L1On 0 1 := series_l1 0 1 stair_step stair_inside stair_summable.",
   "assumptions": "Closed under the global context",
@@ -70283,7 +70283,7 @@
   "theorem": "staircase_beyond_every_stage",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 872,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Example",
   "statement": "Example staircase_beyond_every_stage : forall n, ~ l1_on_equiv staircase (step_to_l1_on 0 1 (prefix stair_step n) (inside_prefix 0 1 stair_step stair_inside n)).",
   "assumptions": "Closed under the global context",
@@ -70304,7 +70304,7 @@
   "theorem": "step_to_l1_on",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 586,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Definition",
   "statement": "Definition step_to_l1_on (a b : Q) (f : SI.StepFun) (Hf : inside a b f) : L1On a b.",
   "assumptions": "Closed under the global context",
@@ -70325,7 +70325,7 @@
   "theorem": "distinguishable",
   "file": "src/process/ProcessMeasureIntervals.v",
   "file_line": 744,
-  "file_num": null,
+  "file_num": 2085,
   "kind": "Definition",
   "statement": "Definition distinguishable (A : RealProcess -> Prop) : Prop := forall eps, 0 < eps -> exists (l : list (Q * Q)) (lo hi : nat -> Q), (exists b, chain b l) /\\ (forall k, lo k <= hi k) /\\ (forall x, sym_diff A l x -> exists k, proc_in_closed x (lo k) (hi k)) /\\ (forall N, q_sum (fun k => hi k - lo k) N < eps).",
   "assumptions": "Closed under the global context",
@@ -70363,7 +70363,7 @@
   "theorem": null,
   "file": "src/process/ProcessMeasureIntervals.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2085,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -70385,7 +70385,7 @@
   "theorem": "l1_on_equiv",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 549,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Definition",
   "statement": "Definition l1_on_equiv {a b : Q} (F G : L1On a b) : Prop := forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> l1_close a b (on_seq F n) (on_seq G n) eps.",
   "assumptions": "Closed under the global context",
@@ -70407,7 +70407,7 @@
   "theorem": "l1_on_equiv_equivalence",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 554,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_equiv_equivalence : forall a b, (forall F : L1On a b, l1_on_equiv F F) /\\ (forall F G : L1On a b, l1_on_equiv F G -> l1_on_equiv G F) /\\ (forall F G K : L1On a b, l1_on_equiv F G -> l1_on_equiv G K -> l1_on_equiv F K).",
   "assumptions": "Closed under the global context",
@@ -70428,7 +70428,7 @@
   "theorem": "l1_on_equiv_equivalence",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 554,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_equiv_equivalence : forall a b, (forall F : L1On a b, l1_on_equiv F F) /\\ (forall F G : L1On a b, l1_on_equiv F G -> l1_on_equiv G F) /\\ (forall F G K : L1On a b, l1_on_equiv F G -> l1_on_equiv G K -> l1_on_equiv F K).",
   "assumptions": "Closed under the global context",
@@ -70449,7 +70449,7 @@
   "theorem": "l1_on_equiv_integral",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 576,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Theorem",
   "statement": "Theorem l1_on_equiv_integral : forall a b (F G : L1On a b), a < b -> l1_on_equiv F G -> on_integral F ~~ on_integral G.",
   "assumptions": "Closed under the global context",
@@ -70488,7 +70488,7 @@
   "theorem": "one_not_equiv_zero",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 677,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Example",
   "statement": "Example one_not_equiv_zero : ~ l1_on_equiv (step_to_l1_on 0 1 (const_step 1) (inside_const_step 1)) (zero_on 0 1).",
   "assumptions": "Closed under the global context",
@@ -70509,7 +70509,7 @@
   "theorem": "point_differs_but_equivalent",
   "file": "src/process/ProcessL1Integrable.v",
   "file_line": 699,
-  "file_num": null,
+  "file_num": 2082,
   "kind": "Example",
   "statement": "Example point_differs_but_equivalent : forall a b c (Hcc : c <= c) (Ha : a <= c) (Hb : c <= b), l1_on_equiv (step_to_l1_on a b [SI.mkStep 1 c c Hcc] (inside_point a b c Hcc Ha Hb)) (zero_on a b) /\\ step_eval [SI.mkStep 1 c c Hcc] c == 1 /\\ step_eval [] c == 0.",
   "assumptions": "Closed under the global context",
@@ -95425,7 +95425,7 @@
   "theorem": "norm_tower_units_ladder",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 874,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem norm_tower_units_ladder : (forall a : Q, a*a == 1 <-> (a == 1 \\/ a == - (1))) /\\ (forall A B : Mat2, SO2Q A -> SO2Q B -> SO2Q (Mat2_mul A B) /\\ Mat2_eq (Mat2_mul A B) (Mat2_mul B A)) /\\ (forall a b : H, Hunit a -> Hunit b -> Hunit (Hmul a b)) /\\ (forall a b c : H, Heq (Hmul (Hmul a b) c) (Hmul a (Hmul b c))) /\\ ~ (forall a b : H, Hunit a -> Hunit b -> Heq (Hmul a b) (Hmul b a)) /\\ (forall a b : O8, Ounit a -> Ounit b -> Ounit (Omul a b)) /\\ (forall x y z : O8, Oeq (Omul z (Omul x (Omul z y))) (Omul (Omul (Omul z x) z) y)) /\\ ~ (forall a b c : O8, Ounit a -> Ounit b -> Ounit c -> Oeq (Omul (Omul a b) c) (Omul a (Omul b c))).",
   "assumptions": "Closed under the global context",
@@ -95509,7 +95509,7 @@
   "theorem": "qhalf_rotation_has_order_3",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 571,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem qhalf_rotation_has_order_3 : Hunit qhalf /\\ (forall v : H, Heq (conjugate_action qhalf (conjugate_action qhalf (conjugate_action qhalf v))) v) /\\ ~ Heq (conjugate_action qhalf qi) qi.",
   "assumptions": "Closed under the global context",
@@ -95530,7 +95530,7 @@
   "theorem": "no_rational_quaternion_of_order5",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 656,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem no_rational_quaternion_of_order5 : forall q : H, hx (Hpow5 q) == 0 -> hy (Hpow5 q) == 0 -> hz (Hpow5 q) == 0 -> hx q == 0 /\\ hy q == 0 /\\ hz q == 0.",
   "assumptions": "Closed under the global context",
@@ -95551,7 +95551,7 @@
   "theorem": "order5_quaternion_forces_golden",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 627,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem order5_quaternion_forces_golden : forall q : H, hx (Hpow5 q) == 0 -> hy (Hpow5 q) == 0 -> hz (Hpow5 q) == 0 -> ~ (hx q == 0 /\\ hy q == 0 /\\ hz q == 0) -> exists g : Q, g * g == g + 1.",
   "assumptions": "Closed under the global context",
@@ -95777,7 +95777,7 @@
   "theorem": "unit_octonions_moufang_loop",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 839,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem unit_octonions_moufang_loop : (forall a b : O8, Ounit a -> Ounit b -> Ounit (Omul a b)) /\\ Ounit Oone /\\ (forall a : O8, Oeq (Omul Oone a) a) /\\ (forall a : O8, Oeq (Omul a Oone) a) /\\ (forall a : O8, Ounit a -> Ounit (Oconj a)) /\\ (forall a b : O8, Ounit a -> Oeq (Omul (Oconj a) (Omul a b)) b /\\ Oeq (Omul (Omul b a) (Oconj a)) b) /\\ (forall x y z : O8, Oeq (Omul z (Omul x (Omul z y))) (Omul (Omul (Omul z x) z) y)) /\\ ~ (forall a b c : O8, Ounit a -> Ounit b -> Ounit c -> Oeq (Omul (Omul a b) c) (Omul a (Omul b c))).",
   "assumptions": "Closed under the global context",
@@ -95798,7 +95798,7 @@
   "theorem": "unit_quaternions_form_group",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 500,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem unit_quaternions_form_group : (forall a b : H, Hunit a -> Hunit b -> Hunit (Hmul a b)) /\\ (forall a b c : H, Heq (Hmul (Hmul a b) c) (Hmul a (Hmul b c))) /\\ Hunit Hone /\\ (forall a : H, Heq (Hmul Hone a) a) /\\ (forall a : H, Heq (Hmul a Hone) a) /\\ (forall a : H, Hunit a -> Hunit (Hconj a) /\\ Heq (Hmul a (Hconj a)) Hone /\\ Heq (Hmul (Hconj a) a) Hone).",
   "assumptions": "Closed under the global context",
@@ -95836,7 +95836,7 @@
   "theorem": "norm_tower_units_ladder",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 874,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem norm_tower_units_ladder : (forall a : Q, a*a == 1 <-> (a == 1 \\/ a == - (1))) /\\ (forall A B : Mat2, SO2Q A -> SO2Q B -> SO2Q (Mat2_mul A B) /\\ Mat2_eq (Mat2_mul A B) (Mat2_mul B A)) /\\ (forall a b : H, Hunit a -> Hunit b -> Hunit (Hmul a b)) /\\ (forall a b c : H, Heq (Hmul (Hmul a b) c) (Hmul a (Hmul b c))) /\\ ~ (forall a b : H, Hunit a -> Hunit b -> Heq (Hmul a b) (Hmul b a)) /\\ (forall a b : O8, Ounit a -> Ounit b -> Ounit (Omul a b)) /\\ (forall x y z : O8, Oeq (Omul z (Omul x (Omul z y))) (Omul (Omul (Omul z x) z) y)) /\\ ~ (forall a b c : O8, Ounit a -> Ounit b -> Ounit c -> Oeq (Omul (Omul a b) c) (Omul a (Omul b c))).",
   "assumptions": "Closed under the global context",
@@ -95857,7 +95857,7 @@
   "theorem": "unit_one_closed",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Lemma",
   "statement": "Lemma unit_one_closed : forall a b : Q, a*a == 1 -> b*b == 1 -> (a*b)*(a*b) == 1.",
   "assumptions": "Closed under the global context",
@@ -95913,7 +95913,7 @@
   "theorem": "fp_inv_r",
   "file": "src/algebra/PrimeField.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem fp_inv_r : forall p a, is_prime p -> ~ cong p a 0 -> cong p (a * a ^ (p - 2)) 1.",
   "assumptions": "Closed under the global context",
@@ -95997,7 +95997,7 @@
   "theorem": "residue_order_divides",
   "file": "src/algebra/PrimeField.v",
   "file_line": 474,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Corollary",
   "statement": "Corollary residue_order_divides : forall p a, is_prime p -> 1 <= a <= p - 1 -> exists k, is_order p a k /\\ Nat.divide k (p - 1).",
   "assumptions": "Closed under the global context",
@@ -96040,7 +96040,7 @@
   "theorem": "Fp_field",
   "file": "src/algebra/PrimeField.v",
   "file_line": 185,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Definition",
   "statement": "Definition Fp_field (p : nat) (Hp : is_prime p) : RingField.Field := RingField.mkField (Fp_ring p (prime_ge_1 p Hp)) (fun a => a ^ (p - 2)) (fun x x' Hx => cong_pow p x x' (p - 2) Hx) (fun x Hx => fp_inv_r p x Hp Hx).",
   "assumptions": "Closed under the global context",
@@ -96061,7 +96061,7 @@
   "theorem": "Fp_exactly_p_classes",
   "file": "src/algebra/PrimeField.v",
   "file_line": 237,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem Fp_exactly_p_classes : forall p, 1 <= p -> forall a, exists r, r < p /\\ cong p a r /\\ forall s, s < p -> cong p a s -> s = r.",
   "assumptions": "Closed under the global context",
@@ -96082,7 +96082,7 @@
   "theorem": "Fp_field",
   "file": "src/algebra/PrimeField.v",
   "file_line": 185,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Definition",
   "statement": "Definition Fp_field (p : nat) (Hp : is_prime p) : RingField.Field := RingField.mkField (Fp_ring p (prime_ge_1 p Hp)) (fun a => a ^ (p - 2)) (fun x x' Hx => cong_pow p x x' (p - 2) Hx) (fun x Hx => fp_inv_r p x Hp Hx).",
   "assumptions": "Closed under the global context",
@@ -96103,7 +96103,7 @@
   "theorem": "Fp_residues_field",
   "file": "src/algebra/PrimeField.v",
   "file_line": 341,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem Fp_residues_field : forall p, is_prime p -> (forall a b, fp_add p a b < p /\\ fp_mul p a b < p) /\\ (forall a b, fp_add p a b = fp_add p b a) /\\ (forall a b c, fp_add p (fp_add p a b) c = fp_add p a (fp_add p b c)) /\\ (forall a, a < p -> fp_add p 0 a = a) /\\ (forall a, a < p -> fp_add p a ((p - a) mod p) = 0) /\\ (forall a b, fp_mul p a b = fp_mul p b a) /\\ (forall a b c, fp_mul p (fp_mul p a b) c = fp_mul p a (fp_mul p b c)) /\\ (forall a, a < p -> fp_mul p 1 a = a) /\\ (forall a b c, fp_mul p a (fp_add p b c) = fp_add p (fp_mul p a b) (fp_mul p a c)) /\\ 0 <> 1 mod p /\\ (forall a, 1 <= a <= p - 1 -> 1 <= (a ^ (p - 2)) mod p <= p - 1 /\\ fp_mul p a ((a ^ (p - 2)) mod p) = 1) /\\ (forall b, ",
   "assumptions": "Closed under the global context",
@@ -96124,7 +96124,7 @@
   "theorem": "residue_order_divides",
   "file": "src/algebra/PrimeField.v",
   "file_line": 474,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Corollary",
   "statement": "Corollary residue_order_divides : forall p a, is_prime p -> 1 <= a <= p - 1 -> exists k, is_order p a k /\\ Nat.divide k (p - 1).",
   "assumptions": "Closed under the global context",
@@ -96146,7 +96146,7 @@
   "theorem": "F5_orders",
   "file": "src/algebra/PrimeField.v",
   "file_line": 527,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem F5_orders : is_order 5 1 1 /\\ is_order 5 2 4 /\\ is_order 5 3 4 /\\ is_order 5 4 2.",
   "assumptions": "Closed under the global context",
@@ -96167,7 +96167,7 @@
   "theorem": "F5_units_cyclic",
   "file": "src/algebra/PrimeField.v",
   "file_line": 556,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem F5_units_cyclic : forall a, 1 <= a <= 4 -> exists k, k < 4 /\\ (2 ^ k) mod 5 = a.",
   "assumptions": "Closed under the global context",
@@ -96188,7 +96188,7 @@
   "theorem": "F7_orders",
   "file": "src/algebra/PrimeField.v",
   "file_line": 536,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem F7_orders : is_order 7 1 1 /\\ is_order 7 2 3 /\\ is_order 7 3 6 /\\ is_order 7 4 3 /\\ is_order 7 5 6 /\\ is_order 7 6 2.",
   "assumptions": "Closed under the global context",
@@ -96209,7 +96209,7 @@
   "theorem": "F7_units_cyclic",
   "file": "src/algebra/PrimeField.v",
   "file_line": 563,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem F7_units_cyclic : forall a, 1 <= a <= 6 -> exists k, k < 6 /\\ (3 ^ k) mod 7 = a.",
   "assumptions": "Closed under the global context",
@@ -96247,7 +96247,7 @@
   "theorem": "fp_inv_r",
   "file": "src/algebra/PrimeField.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem fp_inv_r : forall p a, is_prime p -> ~ cong p a 0 -> cong p (a * a ^ (p - 2)) 1.",
   "assumptions": "Closed under the global context",
@@ -96268,7 +96268,7 @@
   "theorem": "norm_tower_units_ladder",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 874,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem norm_tower_units_ladder : (forall a : Q, a*a == 1 <-> (a == 1 \\/ a == - (1))) /\\ (forall A B : Mat2, SO2Q A -> SO2Q B -> SO2Q (Mat2_mul A B) /\\ Mat2_eq (Mat2_mul A B) (Mat2_mul B A)) /\\ (forall a b : H, Hunit a -> Hunit b -> Hunit (Hmul a b)) /\\ (forall a b c : H, Heq (Hmul (Hmul a b) c) (Hmul a (Hmul b c))) /\\ ~ (forall a b : H, Hunit a -> Hunit b -> Heq (Hmul a b) (Hmul b a)) /\\ (forall a b : O8, Ounit a -> Ounit b -> Ounit (Omul a b)) /\\ (forall x y z : O8, Oeq (Omul z (Omul x (Omul z y))) (Omul (Omul (Omul z x) z) y)) /\\ ~ (forall a b c : O8, Ounit a -> Ounit b -> Ounit c -> Oeq (Omul (Omul a b) c) (Omul a (Omul b c))).",
   "assumptions": "Closed under the global context",
@@ -96289,7 +96289,7 @@
   "theorem": "Fp_field",
   "file": "src/algebra/PrimeField.v",
   "file_line": 185,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Definition",
   "statement": "Definition Fp_field (p : nat) (Hp : is_prime p) : RingField.Field := RingField.mkField (Fp_ring p (prime_ge_1 p Hp)) (fun a => a ^ (p - 2)) (fun x x' Hx => cong_pow p x x' (p - 2) Hx) (fun x Hx => fp_inv_r p x Hp Hx).",
   "assumptions": "Closed under the global context",
@@ -96327,7 +96327,7 @@
   "theorem": "Fp_field",
   "file": "src/algebra/PrimeField.v",
   "file_line": 185,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Definition",
   "statement": "Definition Fp_field (p : nat) (Hp : is_prime p) : RingField.Field := RingField.mkField (Fp_ring p (prime_ge_1 p Hp)) (fun a => a ^ (p - 2)) (fun x x' Hx => cong_pow p x x' (p - 2) Hx) (fun x Hx => fp_inv_r p x Hp Hx).",
   "assumptions": "Closed under the global context",
@@ -96348,7 +96348,7 @@
   "theorem": "residue_order_divides",
   "file": "src/algebra/PrimeField.v",
   "file_line": 474,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Corollary",
   "statement": "Corollary residue_order_divides : forall p a, is_prime p -> 1 <= a <= p - 1 -> exists k, is_order p a k /\\ Nat.divide k (p - 1).",
   "assumptions": "Closed under the global context",
@@ -96370,7 +96370,7 @@
   "theorem": "SO2Q_group",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 279,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem SO2Q_group : (forall A B, SO2Q A -> SO2Q B -> SO2Q (Mat2_mul A B)) /\\ SO2Q Mat2_id /\\ (forall A, Mat2_eq (Mat2_mul Mat2_id A) A) /\\ (forall A, Mat2_eq (Mat2_mul A Mat2_id) A) /\\ (forall A B C, Mat2_eq (Mat2_mul (Mat2_mul A B) C) (Mat2_mul A (Mat2_mul B C))) /\\ (forall A, SO2Q A -> SO2Q (Mat2_transpose A) /\\ Mat2_eq (Mat2_mul A (Mat2_transpose A)) Mat2_id /\\ Mat2_eq (Mat2_mul (Mat2_transpose A) A) Mat2_id) /\\ (forall A B, SO2Q A -> SO2Q B -> Mat2_eq (Mat2_mul A B) (Mat2_mul B A)).",
   "assumptions": "Closed under the global context",
@@ -96391,7 +96391,7 @@
   "theorem": "unit_octonions_moufang_loop",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 839,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem unit_octonions_moufang_loop : (forall a b : O8, Ounit a -> Ounit b -> Ounit (Omul a b)) /\\ Ounit Oone /\\ (forall a : O8, Oeq (Omul Oone a) a) /\\ (forall a : O8, Oeq (Omul a Oone) a) /\\ (forall a : O8, Ounit a -> Ounit (Oconj a)) /\\ (forall a b : O8, Ounit a -> Oeq (Omul (Oconj a) (Omul a b)) b /\\ Oeq (Omul (Omul b a) (Oconj a)) b) /\\ (forall x y z : O8, Oeq (Omul z (Omul x (Omul z y))) (Omul (Omul (Omul z x) z) y)) /\\ ~ (forall a b c : O8, Ounit a -> Ounit b -> Ounit c -> Oeq (Omul (Omul a b) c) (Omul a (Omul b c))).",
   "assumptions": "Closed under the global context",
@@ -96412,7 +96412,7 @@
   "theorem": "unit_one_is_pm1",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 118,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Lemma",
   "statement": "Lemma unit_one_is_pm1 : forall a : Q, a*a == 1 <-> (a == 1 \\/ a == - (1)).",
   "assumptions": "Closed under the global context",
@@ -96431,7 +96431,7 @@
   "theorem": "unit_quaternions_form_group",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 500,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem unit_quaternions_form_group : (forall a b : H, Hunit a -> Hunit b -> Hunit (Hmul a b)) /\\ (forall a b c : H, Heq (Hmul (Hmul a b) c) (Hmul a (Hmul b c))) /\\ Hunit Hone /\\ (forall a : H, Heq (Hmul Hone a) a) /\\ (forall a : H, Heq (Hmul a Hone) a) /\\ (forall a : H, Hunit a -> Hunit (Hconj a) /\\ Heq (Hmul a (Hconj a)) Hone /\\ Heq (Hmul (Hconj a) a) Hone).",
   "assumptions": "Closed under the global context",
@@ -96452,7 +96452,7 @@
   "theorem": "fp_inv_r",
   "file": "src/algebra/PrimeField.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem fp_inv_r : forall p a, is_prime p -> ~ cong p a 0 -> cong p (a * a ^ (p - 2)) 1.",
   "assumptions": "Closed under the global context",
@@ -96473,7 +96473,7 @@
   "theorem": "Fp_field",
   "file": "src/algebra/PrimeField.v",
   "file_line": 185,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Definition",
   "statement": "Definition Fp_field (p : nat) (Hp : is_prime p) : RingField.Field := RingField.mkField (Fp_ring p (prime_ge_1 p Hp)) (fun a => a ^ (p - 2)) (fun x x' Hx => cong_pow p x x' (p - 2) Hx) (fun x Hx => fp_inv_r p x Hp Hx).",
   "assumptions": "Closed under the global context",
@@ -96494,7 +96494,7 @@
   "theorem": "fp_inv_r",
   "file": "src/algebra/PrimeField.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem fp_inv_r : forall p a, is_prime p -> ~ cong p a 0 -> cong p (a * a ^ (p - 2)) 1.",
   "assumptions": "Closed under the global context",
@@ -96636,7 +96636,7 @@
   "theorem": null,
   "file": "src/algebra/QuadraticFieldsQ.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1956,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -96679,7 +96679,7 @@
   "theorem": "Qi_field",
   "file": "src/algebra/QuadraticFieldsQ.v",
   "file_line": 155,
-  "file_num": null,
+  "file_num": 1956,
   "kind": "Definition",
   "statement": "Definition Qi_field : Field := QD_field (-(1)) no_sq_neg1.",
   "assumptions": "Closed under the global context",
@@ -96738,7 +96738,7 @@
   "theorem": "qhalf_action_formula",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 539,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem qhalf_action_formula : forall w x y z : Q, Heq (conjugate_action qhalf (mkH w x y z)) (mkH w z x y).",
   "assumptions": "Closed under the global context",
@@ -96759,7 +96759,7 @@
   "theorem": "qhalf_rotation_has_order_3",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 571,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem qhalf_rotation_has_order_3 : Hunit qhalf /\\ (forall v : H, Heq (conjugate_action qhalf (conjugate_action qhalf (conjugate_action qhalf v))) v) /\\ ~ Heq (conjugate_action qhalf qi) qi.",
   "assumptions": "Closed under the global context",
@@ -96780,7 +96780,7 @@
   "theorem": "no_rational_quaternion_of_order5",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 656,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem no_rational_quaternion_of_order5 : forall q : H, hx (Hpow5 q) == 0 -> hy (Hpow5 q) == 0 -> hz (Hpow5 q) == 0 -> hx q == 0 /\\ hy q == 0 /\\ hz q == 0.",
   "assumptions": "Closed under the global context",
@@ -96818,7 +96818,7 @@
   "theorem": "order5_quaternion_forces_golden",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 627,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem order5_quaternion_forces_golden : forall q : H, hx (Hpow5 q) == 0 -> hy (Hpow5 q) == 0 -> hz (Hpow5 q) == 0 -> ~ (hx q == 0 /\\ hy q == 0 /\\ hz q == 0) -> exists g : Q, g * g == g + 1.",
   "assumptions": "Closed under the global context",
@@ -96860,7 +96860,7 @@
   "theorem": "rational_quaternion_pow5_one",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 694,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem rational_quaternion_pow5_one : forall q : H, Heq (Hpow5 q) Hone -> Heq q Hone.",
   "assumptions": "Closed under the global context",
@@ -96881,7 +96881,7 @@
   "theorem": null,
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1952,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -96920,7 +96920,7 @@
   "theorem": "unit_octonions_moufang_loop",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 839,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem unit_octonions_moufang_loop : (forall a b : O8, Ounit a -> Ounit b -> Ounit (Omul a b)) /\\ Ounit Oone /\\ (forall a : O8, Oeq (Omul Oone a) a) /\\ (forall a : O8, Oeq (Omul a Oone) a) /\\ (forall a : O8, Ounit a -> Ounit (Oconj a)) /\\ (forall a b : O8, Ounit a -> Oeq (Omul (Oconj a) (Omul a b)) b /\\ Oeq (Omul (Omul b a) (Oconj a)) b) /\\ (forall x y z : O8, Oeq (Omul z (Omul x (Omul z y))) (Omul (Omul (Omul z x) z) y)) /\\ ~ (forall a b c : O8, Ounit a -> Ounit b -> Ounit c -> Oeq (Omul (Omul a b) c) (Omul a (Omul b c))).",
   "assumptions": "Closed under the global context",
@@ -96963,7 +96963,7 @@
   "theorem": "unit_quaternions_form_group",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 500,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem unit_quaternions_form_group : (forall a b : H, Hunit a -> Hunit b -> Hunit (Hmul a b)) /\\ (forall a b c : H, Heq (Hmul (Hmul a b) c) (Hmul a (Hmul b c))) /\\ Hunit Hone /\\ (forall a : H, Heq (Hmul Hone a) a) /\\ (forall a : H, Heq (Hmul a Hone) a) /\\ (forall a : H, Hunit a -> Hunit (Hconj a) /\\ Heq (Hmul a (Hconj a)) Hone /\\ Heq (Hmul (Hconj a) a) Hone).",
   "assumptions": "Closed under the global context",
@@ -97005,7 +97005,7 @@
   "theorem": "gap_eig_iff_elementZ",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 410,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem gap_eig_iff_elementZ : forall eps del : Z, has_rat_eig (gap_tr (inject_Z eps) (inject_Z del)) (gap_det (inject_Z eps) (inject_Z del)) <-> ElementZ (gap_disc_Z eps del).",
   "assumptions": "Closed under the global context",
@@ -97089,7 +97089,7 @@
   "theorem": "gap_matrix_eigenvalue_decidable_Z",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 431,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Corollary",
   "statement": "Corollary gap_matrix_eigenvalue_decidable_Z : forall eps del : Z, { exists lam : Q, Mat2_eigen (gap_matrix (inject_Z eps) (inject_Z del)) lam } + { ~ exists lam : Q, Mat2_eigen (gap_matrix (inject_Z eps) (inject_Z del)) lam }.",
   "assumptions": "Closed under the global context",
@@ -97110,7 +97110,7 @@
   "theorem": "gap_matrix_gate",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 471,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem gap_matrix_gate : forall eps del : Q, ~ (eps == 0 /\\ del == 0) -> ((exists lam : Q, Mat2_eigen (gap_matrix eps del) lam) <-> exists g : Q, ~ g == 0 /\\ SO2Q (rot (eps / g, del / g))).",
   "assumptions": "Closed under the global context",
@@ -97205,7 +97205,7 @@
   "theorem": "rot_mul",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 206,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem rot_mul : forall z w : Q * Q, Mat2_eq (Mat2_mul (rot z) (rot w)) (rot (rcompose z w)).",
   "assumptions": "Closed under the global context",
@@ -97226,7 +97226,7 @@
   "theorem": "SO2Q_group",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 279,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem SO2Q_group : (forall A B, SO2Q A -> SO2Q B -> SO2Q (Mat2_mul A B)) /\\ SO2Q Mat2_id /\\ (forall A, Mat2_eq (Mat2_mul Mat2_id A) A) /\\ (forall A, Mat2_eq (Mat2_mul A Mat2_id) A) /\\ (forall A B C, Mat2_eq (Mat2_mul (Mat2_mul A B) C) (Mat2_mul A (Mat2_mul B C))) /\\ (forall A, SO2Q A -> SO2Q (Mat2_transpose A) /\\ Mat2_eq (Mat2_mul A (Mat2_transpose A)) Mat2_id /\\ Mat2_eq (Mat2_mul (Mat2_transpose A) A) Mat2_id) /\\ (forall A B, SO2Q A -> SO2Q B -> Mat2_eq (Mat2_mul A B) (Mat2_mul B A)).",
   "assumptions": "Closed under the global context",
@@ -97247,7 +97247,7 @@
   "theorem": "SO2Q_iff_unit_of_rung2",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 181,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem SO2Q_iff_unit_of_rung2 : forall A : Mat2, SO2Q A <-> (unit2 (e11 A, e21 A) /\\ Mat2_eq A (rot (e11 A, e21 A))).",
   "assumptions": "Closed under the global context",
@@ -97311,7 +97311,7 @@
   "theorem": "norm_tower_units_ladder",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 874,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Theorem",
   "statement": "Theorem norm_tower_units_ladder : (forall a : Q, a*a == 1 <-> (a == 1 \\/ a == - (1))) /\\ (forall A B : Mat2, SO2Q A -> SO2Q B -> SO2Q (Mat2_mul A B) /\\ Mat2_eq (Mat2_mul A B) (Mat2_mul B A)) /\\ (forall a b : H, Hunit a -> Hunit b -> Hunit (Hmul a b)) /\\ (forall a b c : H, Heq (Hmul (Hmul a b) c) (Hmul a (Hmul b c))) /\\ ~ (forall a b : H, Hunit a -> Hunit b -> Heq (Hmul a b) (Hmul b a)) /\\ (forall a b : O8, Ounit a -> Ounit b -> Ounit (Omul a b)) /\\ (forall x y z : O8, Oeq (Omul z (Omul x (Omul z y))) (Omul (Omul (Omul z x) z) y)) /\\ ~ (forall a b c : O8, Ounit a -> Ounit b -> Ounit c -> Oeq (Omul (Omul a b) c) (Omul a (Omul b c))).",
   "assumptions": "Closed under the global context",
@@ -97349,7 +97349,7 @@
   "theorem": "unit_one_closed",
   "file": "src/algebra/NormTowerUnits.v",
   "file_line": 115,
-  "file_num": null,
+  "file_num": 1952,
   "kind": "Lemma",
   "statement": "Lemma unit_one_closed : forall a b : Q, a*a == 1 -> b*b == 1 -> (a*b)*(a*b) == 1.",
   "assumptions": "Closed under the global context",
@@ -97412,7 +97412,7 @@
   "theorem": "Fp_has_inverses",
   "file": "src/algebra/PrimeField.v",
   "file_line": 316,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem Fp_has_inverses : forall p, is_prime p -> has_inverses p (fun a => (a ^ (p - 2)) mod p).",
   "assumptions": "Closed under the global context",
@@ -97433,7 +97433,7 @@
   "theorem": "fp_inv_r",
   "file": "src/algebra/PrimeField.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem fp_inv_r : forall p a, is_prime p -> ~ cong p a 0 -> cong p (a * a ^ (p - 2)) 1.",
   "assumptions": "Closed under the global context",
@@ -97454,7 +97454,7 @@
   "theorem": "general_inverse_is_inv5",
   "file": "src/algebra/PrimeField.v",
   "file_line": 503,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Lemma",
   "statement": "Lemma general_inverse_is_inv5 : forall a, 1 <= a <= 4 -> (a ^ (5 - 2)) mod 5 = inv5 a.",
   "assumptions": "Closed under the global context",
@@ -97475,7 +97475,7 @@
   "theorem": "general_inverse_is_inv7",
   "file": "src/algebra/PrimeField.v",
   "file_line": 509,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Lemma",
   "statement": "Lemma general_inverse_is_inv7 : forall a, 1 <= a <= 6 -> (a ^ (7 - 2)) mod 7 = inv7 a.",
   "assumptions": "Closed under the global context",
@@ -97580,7 +97580,7 @@
   "theorem": null,
   "file": "src/algebra/PrimeField.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -97625,7 +97625,7 @@
   "theorem": "zero_no_inverse_general",
   "file": "src/algebra/PrimeField.v",
   "file_line": 303,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem zero_no_inverse_general : forall p b, 2 <= p -> fp_mul p 0 b <> 1.",
   "assumptions": "Closed under the global context",
@@ -97688,7 +97688,7 @@
   "theorem": "residue_order_divides",
   "file": "src/algebra/PrimeField.v",
   "file_line": 474,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Corollary",
   "statement": "Corollary residue_order_divides : forall p a, is_prime p -> 1 <= a <= p - 1 -> exists k, is_order p a k /\\ Nat.divide k (p - 1).",
   "assumptions": "Closed under the global context",
@@ -97710,7 +97710,7 @@
   "theorem": "residue_order_divides",
   "file": "src/algebra/PrimeField.v",
   "file_line": 474,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Corollary",
   "statement": "Corollary residue_order_divides : forall p a, is_prime p -> 1 <= a <= p - 1 -> exists k, is_order p a k /\\ Nat.divide k (p - 1).",
   "assumptions": "Closed under the global context",
@@ -97732,7 +97732,7 @@
   "theorem": "F5_orders",
   "file": "src/algebra/PrimeField.v",
   "file_line": 527,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem F5_orders : is_order 5 1 1 /\\ is_order 5 2 4 /\\ is_order 5 3 4 /\\ is_order 5 4 2.",
   "assumptions": "Closed under the global context",
@@ -97753,7 +97753,7 @@
   "theorem": "F5_units_cyclic",
   "file": "src/algebra/PrimeField.v",
   "file_line": 556,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem F5_units_cyclic : forall a, 1 <= a <= 4 -> exists k, k < 4 /\\ (2 ^ k) mod 5 = a.",
   "assumptions": "Closed under the global context",
@@ -97774,7 +97774,7 @@
   "theorem": "F7_orders",
   "file": "src/algebra/PrimeField.v",
   "file_line": 536,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem F7_orders : is_order 7 1 1 /\\ is_order 7 2 3 /\\ is_order 7 3 6 /\\ is_order 7 4 3 /\\ is_order 7 5 6 /\\ is_order 7 6 2.",
   "assumptions": "Closed under the global context",
@@ -97795,7 +97795,7 @@
   "theorem": "F7_units_cyclic",
   "file": "src/algebra/PrimeField.v",
   "file_line": 563,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem F7_units_cyclic : forall a, 1 <= a <= 6 -> exists k, k < 6 /\\ (3 ^ k) mod 7 = a.",
   "assumptions": "Closed under the global context",
@@ -97858,7 +97858,7 @@
   "theorem": "Fp_exactly_p_classes",
   "file": "src/algebra/PrimeField.v",
   "file_line": 237,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem Fp_exactly_p_classes : forall p, 1 <= p -> forall a, exists r, r < p /\\ cong p a r /\\ forall s, s < p -> cong p a s -> s = r.",
   "assumptions": "Closed under the global context",
@@ -97879,7 +97879,7 @@
   "theorem": "Fp_field",
   "file": "src/algebra/PrimeField.v",
   "file_line": 185,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Definition",
   "statement": "Definition Fp_field (p : nat) (Hp : is_prime p) : RingField.Field := RingField.mkField (Fp_ring p (prime_ge_1 p Hp)) (fun a => a ^ (p - 2)) (fun x x' Hx => cong_pow p x x' (p - 2) Hx) (fun x Hx => fp_inv_r p x Hp Hx).",
   "assumptions": "Closed under the global context",
@@ -97900,7 +97900,7 @@
   "theorem": "Fp_residues_field",
   "file": "src/algebra/PrimeField.v",
   "file_line": 341,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem Fp_residues_field : forall p, is_prime p -> (forall a b, fp_add p a b < p /\\ fp_mul p a b < p) /\\ (forall a b, fp_add p a b = fp_add p b a) /\\ (forall a b c, fp_add p (fp_add p a b) c = fp_add p a (fp_add p b c)) /\\ (forall a, a < p -> fp_add p 0 a = a) /\\ (forall a, a < p -> fp_add p a ((p - a) mod p) = 0) /\\ (forall a b, fp_mul p a b = fp_mul p b a) /\\ (forall a b c, fp_mul p (fp_mul p a b) c = fp_mul p a (fp_mul p b c)) /\\ (forall a, a < p -> fp_mul p 1 a = a) /\\ (forall a b c, fp_mul p a (fp_add p b c) = fp_add p (fp_mul p a b) (fp_mul p a c)) /\\ 0 <> 1 mod p /\\ (forall a, 1 <= a <= p - 1 -> 1 <= (a ^ (p - 2)) mod p <= p - 1 /\\ fp_mul p a ((a ^ (p - 2)) mod p) = 1) /\\ (forall b, ",
   "assumptions": "Closed under the global context",
@@ -97943,7 +97943,7 @@
   "theorem": "order_pow_one_iff",
   "file": "src/algebra/PrimeField.v",
   "file_line": 410,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Theorem",
   "statement": "Theorem order_pow_one_iff : forall p a k n, 2 <= p -> is_order p a k -> ((a ^ n) mod p = 1 <-> Nat.divide k n).",
   "assumptions": "Closed under the global context",
@@ -97964,7 +97964,7 @@
   "theorem": "residue_order_divides",
   "file": "src/algebra/PrimeField.v",
   "file_line": 474,
-  "file_num": null,
+  "file_num": 1954,
   "kind": "Corollary",
   "statement": "Corollary residue_order_divides : forall p a, is_prime p -> 1 <= a <= p - 1 -> exists k, is_order p a k /\\ Nat.divide k (p - 1).",
   "assumptions": "Closed under the global context",
@@ -99792,7 +99792,7 @@
   "lines": [
    1839
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -99813,7 +99813,7 @@
   "lines": [
    1839
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -99834,7 +99834,7 @@
   "lines": [
    154
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -99876,7 +99876,7 @@
   "lines": [
    154
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100075,7 +100075,7 @@
   "claim": "Точнее это последнее утверждение формализуется не через доказательства, а через *роль-сторону* — так (файл `DistinctionSideRole.v`; тип сторон `Side := Marked | Unmarked` взят из `Binarity.v`):",
   "theorem": "Side",
   "file": "src/foundation/Binarity.v",
-  "file_line": 11,
+  "file_line": 12,
   "file_num": 179,
   "kind": "Inductive",
   "statement": "Inductive Side := Marked | Unmarked.",
@@ -100087,7 +100087,7 @@
   "lines": [
    1952
   ],
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -100133,7 +100133,7 @@
    1952
   ],
   "auto": true,
-  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
+  "file_sha": "895c1a22604557d907aabaabb5c8068b48e14837"
  },
  {
   "batch": "audit-part-02",
@@ -100399,7 +100399,7 @@
   "lines": [
    464
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100420,7 +100420,7 @@
   "lines": [
    466
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100528,7 +100528,7 @@
   "lines": [
    557
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100603,7 +100603,7 @@
    643,
    1261
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100632,7 +100632,7 @@
    643,
    1261
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100653,7 +100653,7 @@
   "lines": [
    557
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100765,7 +100765,7 @@
   "lines": [
    566
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100794,7 +100794,7 @@
    643,
    1261
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -100914,7 +100914,7 @@
    643,
    1261
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101006,7 +101006,7 @@
    643,
    1261
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101151,7 +101151,7 @@
    847,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101192,7 +101192,7 @@
    837,
    883
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101214,7 +101214,7 @@
    841,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101236,7 +101236,7 @@
    847,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101259,7 +101259,7 @@
    847,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101282,7 +101282,7 @@
    884,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101303,7 +101303,7 @@
   "lines": [
    850
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101329,7 +101329,7 @@
    853,
    881
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101355,7 +101355,7 @@
    853,
    881
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101380,7 +101380,7 @@
    851,
    882
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101402,7 +101402,7 @@
    837,
    883
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101425,7 +101425,7 @@
    884,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -101607,7 +101607,7 @@
    643,
    1261
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -102079,7 +102079,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Шапка PrimalityOfOne.v:2–4: Elements: ToS_nat, primality of 1, distinction-based counting; Roles: 1 = first distinction, 0 = absence of distinction; Rules: one_is_first, zero_from_absence, succ_from_distinction. Пересказ верен; это комментарий, а не объявления (см. записи стр. 1816–1818, 1837).",
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -102100,7 +102100,7 @@
   "lines": [
    1839
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -102403,7 +102403,7 @@
    1936
   ],
   "auto": true,
-  "file_sha": "b2a3e78adb2fe018fec1ebe263c964fe4403aacf"
+  "file_sha": "e04b93a63e0b070f2a17902356bae37e293494fd"
  },
  {
   "batch": "audit-part-02",
@@ -102798,7 +102798,7 @@
    847,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -102820,7 +102820,7 @@
    841,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -102843,7 +102843,7 @@
    847,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -102866,7 +102866,7 @@
    884,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -102889,7 +102889,7 @@
    884,
    1954
   ],
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -102907,7 +102907,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть II, шаг 1, слово автора): названо, где объявлены три правила шапки и ToS_nat.",
-  "file_sha": "e0b2040a04bff85c7c24fbcc5c00bf4eb1080f35"
+  "file_sha": "b967bd1c9f8a1b395c69ecdf5f4c457df1cf7437"
  },
  {
   "batch": "audit-part-02",
@@ -119487,7 +119487,7 @@
   "theorem": null,
   "file": "src/Sqrt2Processes.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -119518,7 +119518,7 @@
   "theorem": "newton_strictly_improves",
   "file": "src/Sqrt2Processes.v",
   "file_line": 410,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_strictly_improves : forall n : nat, sqrt2_quality (sqrt2_newton (S n)) < sqrt2_quality (sqrt2_newton n).",
   "assumptions": "Closed under the global context",
@@ -119539,7 +119539,7 @@
   "theorem": "newton_quality_bound",
   "file": "src/Sqrt2Processes.v",
   "file_line": 361,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Lemma",
   "statement": "Lemma newton_quality_bound : forall n : nat, Qabs (sqrt2_newton n * sqrt2_newton n - 2) * SI.Qpow2 n <= 1.",
   "assumptions": "Closed under the global context",
@@ -119626,7 +119626,7 @@
   "theorem": "gives_sqrt2",
   "file": "src/Sqrt2Processes.v",
   "file_line": 127,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Definition",
   "statement": "Definition gives_sqrt2 (R : nat -> Q) : Prop := PC.is_Cauchy R /\\ sq_to_2 R.",
   "assumptions": "Closed under the global context",
@@ -119647,7 +119647,7 @@
   "theorem": "gives_pos_sqrt2",
   "file": "src/Sqrt2Processes.v",
   "file_line": 131,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Definition",
   "statement": "Definition gives_pos_sqrt2 (R : nat -> Q) : Prop := (forall n : nat, 0 <= R n) /\\ sq_to_2 R.",
   "assumptions": "Closed under the global context",
@@ -119670,7 +119670,7 @@
   "theorem": "gives_sqrt2_opp",
   "file": "src/Sqrt2Processes.v",
   "file_line": 232,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem gives_sqrt2_opp : forall R : nat -> Q, gives_sqrt2 R -> gives_sqrt2 (fun n => - R n).",
   "assumptions": "Closed under the global context",
@@ -119691,7 +119691,7 @@
   "theorem": "cf_gives_pos_sqrt2",
   "file": "src/Sqrt2Processes.v",
   "file_line": 300,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem cf_gives_pos_sqrt2 : gives_pos_sqrt2 sqrt2_cf.",
   "assumptions": "Closed under the global context",
@@ -119712,7 +119712,7 @@
   "theorem": "newton_gives_pos_sqrt2",
   "file": "src/Sqrt2Processes.v",
   "file_line": 396,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_gives_pos_sqrt2 : gives_pos_sqrt2 sqrt2_newton.",
   "assumptions": "Closed under the global context",
@@ -119733,7 +119733,7 @@
   "theorem": "pos_sqrt2_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 193,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem pos_sqrt2_Cauchy : forall R : nat -> Q, gives_pos_sqrt2 R -> PC.is_Cauchy R.",
   "assumptions": "Closed under the global context",
@@ -119756,7 +119756,7 @@
   "theorem": "sqrt2_bisect_gives_pos_sqrt2",
   "file": "src/Sqrt2Processes.v",
   "file_line": 506,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem sqrt2_bisect_gives_pos_sqrt2 : gives_pos_sqrt2 sqrt2_bisect.",
   "assumptions": "Closed under the global context",
@@ -119990,7 +119990,7 @@
   "theorem": "quality_comparable",
   "file": "src/Sqrt2Processes.v",
   "file_line": 84,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Lemma",
   "statement": "Lemma quality_comparable : forall K : nat, sqrt2_quality (sqrt2_newton K) <= sqrt2_quality (sqrt2_cf K) \\/ sqrt2_quality (sqrt2_cf K) < sqrt2_quality (sqrt2_newton K).",
   "assumptions": "Closed under the global context",
@@ -120217,7 +120217,7 @@
   "theorem": "pos_sqrt2_unique",
   "file": "src/Sqrt2Processes.v",
   "file_line": 170,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S.",
   "assumptions": "Closed under the global context",
@@ -120260,7 +120260,7 @@
   "theorem": "cf_bisect_equiv",
   "file": "src/Sqrt2Processes.v",
   "file_line": 544,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem cf_bisect_equiv : PC.process_equiv sqrt2_cf sqrt2_bisect.",
   "assumptions": "Closed under the global context",
@@ -120279,7 +120279,7 @@
   "theorem": "newton_bisect_equiv",
   "file": "src/Sqrt2Processes.v",
   "file_line": 541,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_bisect_equiv : PC.process_equiv sqrt2_newton sqrt2_bisect.",
   "assumptions": "Closed under the global context",
@@ -120300,7 +120300,7 @@
   "theorem": "newton_cf_equiv",
   "file": "src/Sqrt2Processes.v",
   "file_line": 538,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_cf_equiv : PC.process_equiv sqrt2_newton sqrt2_cf.",
   "assumptions": "Closed under the global context",
@@ -120322,7 +120322,7 @@
   "theorem": "sqrt2_bisect",
   "file": "src/Sqrt2Processes.v",
   "file_line": 441,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Definition",
   "statement": "Definition sqrt2_bisect : nat -> Q := SI.bisect_process sqrt2_choose sqrt2_start.",
   "assumptions": "Closed under the global context",
@@ -120520,7 +120520,7 @@
   "theorem": "sqrt2_bisect_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 445,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect.",
   "assumptions": "Closed under the global context",
@@ -120565,7 +120565,7 @@
   "theorem": "sqrt2_bisect_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 445,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect.",
   "assumptions": "Closed under the global context",
@@ -120586,7 +120586,7 @@
   "theorem": "cf_Cauchy_SI",
   "file": "src/Sqrt2Processes.v",
   "file_line": 534,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem cf_Cauchy_SI : SI.is_Cauchy sqrt2_cf.",
   "assumptions": "Closed under the global context",
@@ -120607,7 +120607,7 @@
   "theorem": "cf_eq_sx",
   "file": "src/Sqrt2Processes.v",
   "file_line": 294,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Lemma",
   "statement": "Lemma cf_eq_sx : forall k : nat, sqrt2_cf k == sx k.",
   "assumptions": "Closed under the global context",
@@ -120628,7 +120628,7 @@
   "theorem": "newton_Cauchy_SI",
   "file": "src/Sqrt2Processes.v",
   "file_line": 531,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_Cauchy_SI : SI.is_Cauchy sqrt2_newton.",
   "assumptions": "Closed under the global context",
@@ -120649,7 +120649,7 @@
   "theorem": "newton_quality_bound",
   "file": "src/Sqrt2Processes.v",
   "file_line": 361,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Lemma",
   "statement": "Lemma newton_quality_bound : forall n : nat, Qabs (sqrt2_newton n * sqrt2_newton n - 2) * SI.Qpow2 n <= 1.",
   "assumptions": "Closed under the global context",
@@ -120690,7 +120690,7 @@
   "theorem": "pos_sqrt2_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 193,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem pos_sqrt2_Cauchy : forall R : nat -> Q, gives_pos_sqrt2 R -> PC.is_Cauchy R.",
   "assumptions": "Closed under the global context",
@@ -120713,7 +120713,7 @@
   "theorem": "sqrt2_bisect_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 445,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect.",
   "assumptions": "Closed under the global context",
@@ -120734,7 +120734,7 @@
   "theorem": "newton_Cauchy_SI",
   "file": "src/Sqrt2Processes.v",
   "file_line": 531,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_Cauchy_SI : SI.is_Cauchy sqrt2_newton.",
   "assumptions": "Closed under the global context",
@@ -120776,7 +120776,7 @@
   "theorem": "newton_gives_pos_sqrt2",
   "file": "src/Sqrt2Processes.v",
   "file_line": 396,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_gives_pos_sqrt2 : gives_pos_sqrt2 sqrt2_newton.",
   "assumptions": "Closed under the global context",
@@ -120818,7 +120818,7 @@
   "theorem": "gives_pos_sqrt2",
   "file": "src/Sqrt2Processes.v",
   "file_line": 131,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Definition",
   "statement": "Definition gives_pos_sqrt2 (R : nat -> Q) : Prop := (forall n : nat, 0 <= R n) /\\ sq_to_2 R.",
   "assumptions": "Closed under the global context",
@@ -121114,7 +121114,7 @@
   "theorem": "newton_cf_equiv",
   "file": "src/Sqrt2Processes.v",
   "file_line": 538,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem newton_cf_equiv : PC.process_equiv sqrt2_newton sqrt2_cf.",
   "assumptions": "Closed under the global context",
@@ -121136,7 +121136,7 @@
   "theorem": "pos_sqrt2_unique",
   "file": "src/Sqrt2Processes.v",
   "file_line": 170,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S.",
   "assumptions": "Closed under the global context",
@@ -121388,7 +121388,7 @@
   "theorem": "sqrt2_bisect",
   "file": "src/Sqrt2Processes.v",
   "file_line": 441,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Definition",
   "statement": "Definition sqrt2_bisect : nat -> Q := SI.bisect_process sqrt2_choose sqrt2_start.",
   "assumptions": "Closed under the global context",
@@ -121410,7 +121410,7 @@
   "theorem": "sqrt2_bisect_Cauchy",
   "file": "src/Sqrt2Processes.v",
   "file_line": 445,
-  "file_num": null,
+  "file_num": 2130,
   "kind": "Theorem",
   "statement": "Theorem sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect.",
   "assumptions": "Closed under the global context",
@@ -121633,7 +121633,7 @@
    1081
   ],
   "auto": true,
-  "file_sha": "19e96480340f8a4a8dc9fbffd810fa77227607f2"
+  "file_sha": "7f7dfd1bd418f363ca9f48df0431a9711694b59c"
  },
  {
   "batch": "audit-part-03",
@@ -121654,7 +121654,7 @@
   "lines": [
    1081
   ],
-  "file_sha": "19e96480340f8a4a8dc9fbffd810fa77227607f2"
+  "file_sha": "7f7dfd1bd418f363ca9f48df0431a9711694b59c"
  },
  {
   "batch": "audit-part-03",
@@ -121740,7 +121740,7 @@
    1081
   ],
   "auto": true,
-  "file_sha": "19e96480340f8a4a8dc9fbffd810fa77227607f2"
+  "file_sha": "7f7dfd1bd418f363ca9f48df0431a9711694b59c"
  },
  {
   "batch": "audit-part-03",
@@ -142867,7 +142867,7 @@
    413
   ],
   "auto": true,
-  "file_sha": "49eaf7a2b17001a29ca721c8993b0b4228561a4f"
+  "file_sha": "88c2134faa890c171db57cad23f658703dfb2258"
  },
  {
   "batch": "audit-part-04",
@@ -154263,7 +154263,7 @@
    243
   ],
   "auto": true,
-  "file_sha": "869caaaf4e1e888f1e2848728adc7a1e910ea16f"
+  "file_sha": "89cf71df024d7fbe6099f80f743d46635abc6ef4"
  },
  {
   "batch": "audit-part-13",

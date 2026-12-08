@@ -42,7 +42,7 @@
       K_cosmo (возраст), P4-естественный датум, не подгонка. ЧЕСТНО: 10^61 НЕ выведено; посит растворяется в
       «часы тикнули K раз». Уровень: «новое обрамление» — тонкая настройка Λ → космический счёт стадий.
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 8 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

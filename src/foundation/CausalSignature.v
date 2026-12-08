@@ -2,7 +2,7 @@
     Elements: CEdgeType (Space|Time), cedge_sign, interval_sq
     Roles:    space=reversible(+1), time=irreversible(-1)
     Rules:    exactly one negative direction = Lorentzian (-,+,+,+)
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     WHY LORENTZIAN:

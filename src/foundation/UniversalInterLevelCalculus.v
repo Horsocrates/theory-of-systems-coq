@@ -55,7 +55,7 @@
    вниз u=1/2 к полу 0 (Element), u=1 фикс (стена). ЧЕСТНО: организующий капстоун (последним); единств. genuine
    общая теорема = дихотомия (reused); регистр = перечисление; конкретика = демонстрация. Край.
 
-   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   STATUS: 8 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

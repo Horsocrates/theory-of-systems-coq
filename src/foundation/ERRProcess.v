@@ -2,7 +2,7 @@
     Elements: ERREntity with properties (signals, scores, domain)
     Roles:    Status (PrimaryMax, SecondaryMax, Candidate, Invalid, HistoricalMax)
     Rules:    Zero-Gate (4-component AND) → Weight → L5-comparison → Status
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE KEY INSIGHT (missing from previous formalization):

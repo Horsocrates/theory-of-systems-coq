@@ -1,6 +1,6 @@
 (** * PlanckBridge.v -- E = hv as a bridge between photon three-formulas and experiment
 
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     Our PhotonThreeFormulas.v works in natural units (hbar = 1):

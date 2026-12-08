@@ -50,7 +50,7 @@
    разрешимым классом = дин. аналог Chomsky (regular ⊂ general) для процессов. Локализуем фронтир.
    ЧЕСТНО: линейный класс прост; ценность = трихотомия; общий-неразрешимый цитирован.
 
-   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   STATUS: 11 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

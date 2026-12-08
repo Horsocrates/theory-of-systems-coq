@@ -3,7 +3,7 @@
     Roles:    distinction asymmetry -> matter asymmetry
     Rules:    balance_impossible, eta_positive, baryogenesis_from_distinction
     Status:   Foundation File 8 of 9
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -162,4 +162,4 @@ Proof.
   - exact distinction_asymmetric.
 Qed.
 
-Definition matter_asymmetry_theorem_count := 15%nat.
+Definition matter_asymmetry_theorem_count := 10%nat.

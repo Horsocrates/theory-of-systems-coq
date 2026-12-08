@@ -30,7 +30,7 @@
       вопрос про рациональное собств. значение целой 2×2 — решающая теорема; атлас исчерпан (один инвариант Δ полон
       и вычислим). ЧЕСТНО: 2×2 (вентиль атласа); общие n×n — дальше. Уровень: `синтез`.
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (builds on foundation.H1ConstructivityDecidable)
+    STATUS: 8 Qed, 0 Admitted, 0 axioms  (builds on foundation.H1ConstructivityDecidable)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

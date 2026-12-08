@@ -3,7 +3,7 @@
     Roles:    β₀ > 0 requires 11·N_c > 2·N_f → constrains gauge group
     Rules:    L4 (minimality) → N = 3 = minimum non-binary
     Status:   Foundation File 20 of 22
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 17 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -168,4 +168,4 @@ Proof.
   - exact af_su3_fails_9.
 Qed.
 
-Definition af_theorem_count := 20%nat.
+Definition af_theorem_count := 17%nat.

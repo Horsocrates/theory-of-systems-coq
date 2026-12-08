@@ -2,7 +2,7 @@
     Elements: all causal structure results
     Roles:    L5 ORDER → partial order → signature (-,+,+,+)
     Rules:    each step is a theorem, not assumption
-    STATUS:   11 Qed, 0 Admitted, 0 new axioms
+    STATUS:    8 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE CHAIN:

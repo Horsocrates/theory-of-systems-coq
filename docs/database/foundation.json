@@ -7,7 +7,7 @@
     "title": "Acoustic chain in E/R/R three-formula form over Q",
     "topic": "A coupled chain (step/impulse/zero), squared frequencies for a 4-chain, ground proxy, mode spectrum (fundamental, max, degenerate modes), the level ladder, causal wavefront propagation, and faster coupling.",
     "role": "E/R/R single-system re-derivation (acoustic). Part of the three-formula physics layer. Self-contained (QArith).",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "моды цепочки; импульс; основная частота.",
@@ -71,7 +71,7 @@
     "title": "Anomaly charge quantization over Q: hypercharges forced by anomaly cancellation",
     "topic": "SM hypercharges Y, color/weak/grav/cubic anomalies, the Witten anomaly, all anomalies cancel, hypercharges forced, the SM Vieta relation, electric charges quantized, and proton/neutron charges.",
     "role": "SM-physics leaf (anomaly cancellation). SM-from-distinction is OVER-BRANDED. Self-contained (QArith).",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "гиперзаряды Y; аномалии (color/weak/grav/cubic).",
@@ -165,7 +165,7 @@
     "title": "Antigravity condition over Q: repulsion needs tension",
     "topic": "Source attracts, antigravity iff conditions, three spatial dimensions, the equation of state, a zero threshold, dust/radiation/positive-pressure attract, lambda antigravity, antigravity needs tension, realizable.",
     "role": "Gravity/cosmology leaf. Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "источник; уравнение состояния; давление/натяжение.",
@@ -196,7 +196,7 @@
     "title": "Apery constant in E/R/R form over Q: zeta(3) bracketed",
     "topic": "Inverse cubes, partial sums of zeta(3) (s1..s5), bounds (s5 above 1.185 / below 1.186), Apery convergents, the bracket a3 in (1.202, 1.203), and that zeta(3) brackets the observed value.",
     "role": "Numerical-constant leaf (E/R/R, machine-verified bracket). Self-contained (QArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 19, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "частичные суммы zeta(3); обратные кубы.",
@@ -228,7 +228,7 @@
     "title": "Applications audit over Q: which derivations are genuine (honesty meta + 2n^2 shells)",
     "topic": "Shell capacities 2,8,18,32 and the 2n^2 capacity law, actual atomic periods carrying Aufbau doubling, an application-kind classifier, and the honest finding that not all applications are genuine.",
     "role": "Honesty/meta leaf auditing the application claims. Periodic-table 2n^2 is OVER-BRANDED. Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "ёмкости оболочек (2,8,18,32); виды приложений.",
@@ -259,7 +259,7 @@
     "title": "Arrow of time from distinction over Q: irreversibility from succ/pred asymmetry",
     "topic": "A time step, the initial moment with nothing before it, time going forward, no cycles, entropy increasing (second law, monotone), a time process with an arrow, pred cannot undo succ, no negative time, and thermodynamic = cosmological arrow.",
     "role": "Distinction-spine leaf (arrow of time). Self-contained.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "временной шаг; начальный момент; энтропия.",
@@ -291,7 +291,7 @@
     "title": "Arrow grounding descent over Q: what is grounded vs posited in the arrow",
     "topic": "A generation count with monotone arrow, a trajectory where direction is not the sign, generations up but entropy down, a peak start giving no increase, an arrow-aspect/grounding split, and the honest split of what is grounded.",
     "role": "Honesty/descent leaf for the arrow of time (separates grounded from posited). Uses local section hypothesis (discharged), axioms=0. Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "счётчик поколений; траектория; пик.",
@@ -355,7 +355,7 @@
     "title": "Asymptotic freedom bound over Q: max generations, N_strong=3",
     "topic": "A pi approximation, beta_0 (and SU(3)), the AF condition for SU(3)/SU(2)/SU(N) with 3 generations, monotonicity in N_c, the SU(3)/SU(2) bounds (fail at 9/6 generations), max generations, three is the minimum non-binary, and N_strong=3.",
     "role": "SM-physics leaf (asymptotic freedom). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "beta_0; число цветов N_c; число поколений.",
@@ -387,7 +387,7 @@
     "title": "Background independence over Q: geometry from order, metric from roles",
     "topic": "Interval cardinality, geometry from order, geometry tracks order, a metric (symmetric, depending on roles), and relational not fixed-background.",
     "role": "Foundational leaf (relational geometry, vein-C-flavoured). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "интервалы; порядок; метрика.",
@@ -418,7 +418,7 @@
     "title": "Baryogenesis boundary over Q: element-derived vs role-limit (two walls)",
     "topic": "An open box and boundary-kind classifier, the Jarlskog value and sphaleron as role-limits, departure as a different arena, counting role-limits, two finitization walls, a box-status with all-element-derived vs Jarlskog/sphaleron element-derived.",
     "role": "Baryogenesis-boundary leaf (honest element/role-limit audit, vein-A-flavoured). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "величины бариогенезиса (Jarlskog, сфалерон); статусы.",
@@ -449,7 +449,7 @@
     "title": "Baryogenesis boundary convergence over Q: bottoms converge, square criterion",
     "topic": "A bottom type and convergence relation, bottoms/angle/exp/finite converge, all bottoms converge, a perfect-square criterion, non-termination derived, and bottom-3 is a framework law.",
     "role": "Baryogenesis-boundary leaf (convergence + square criterion, vein-A). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "дны (bottoms) бариогенезиса; критерий квадрата.",
@@ -480,7 +480,7 @@
     "title": "Baryogenesis transport over Q: eta from CP x B-violation x non-equilibrium",
     "topic": "CP/B-violation/non-equilibrium factors (all positive), eta transport positive, refining the Jarlskog estimate, eta at 0/1, decreasing, and needing non-equilibrium.",
     "role": "Baryogenesis leaf (transport/Sakharov product). Self-contained (QArith).",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "факторы CP/B-наруш/неравновесия; eta.",
@@ -511,7 +511,7 @@
     "title": "Baryon asymmetry from foundation over Q: Sakharov chain to positive eta",
     "topic": "A Jarlskog estimate (3-gen positive, 2-gen vanishing, dilution), a coupling kappa, an eta estimate (positive, small), and a five-step chain: distinction asymmetric -> balance impossible -> CP needs 3 gen -> Jarlskog nonzero -> eta positive (Sakharov from distinction).",
     "role": "Baryogenesis leaf (the foundation->baryon chain). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "Jarlskog; eta; шаги цепочки.",
@@ -542,7 +542,7 @@
     "title": "Bianchi from boundary over Q: dd=0 gives the Bianchi identity",
     "topic": "Curvature components (can be nonzero), a second boundary, boundary-of-boundary = 0, and the Bianchi identity as a theorem.",
     "role": "Gravity/geometry leaf (Bianchi from dd=0). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 4, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "компоненты кривизны; граница.",
@@ -606,7 +606,7 @@
     "title": "Binarity-relativity synthesis over Q: entropy=count, simultaneity relative, interval invariant",
     "topic": "Powers of two, the binarity-relativity synthesis, exact binarity, each bit doubles, entropy is count, the cone is causal, simultaneity relative, and the interval invariant.",
     "role": "Synthesis leaf joining binarity and causal structure. Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "степени двойки; причинный конус; интервал.",
@@ -637,7 +637,7 @@
     "title": "Bit string over Q: sides are binary, length by adding bits",
     "topic": "Side binarity (a side is binary), all sides complete with length, a Bit and BitString type, length, adding a bit increments length, a one-bit string, positive bit count, and nonempty bit-string induction.",
     "role": "Distinction-spine infrastructure (bit strings). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "биты; битовые строки; стороны.",
@@ -668,7 +668,7 @@
     "title": "Block-Cayley unistochastic over Q: antisymmetric block -> unitary -> doubly-stochastic",
     "topic": "An antisymmetric i-block (squared, determinant), a 2-block M, the Cayley unitary U_block (column norms, orthogonality), the Gamma block (row/col sums, doubly-stochastic), concrete theta-angle instances, a 3-block, and 'connection makes quantum' / real-vs-block Cayley.",
     "role": "Vein-D-flavoured foundation leaf (Cayley -> unistochastic, the L1 doubly-stochastic root). One of the larger foundation files (Q20). Self-contained (QArith).",
-    "qed": 20, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "антисимметричный блок; Cayley-унитарий U; Gamma=|U|² (бистохастика).",
@@ -702,7 +702,7 @@
     "title": "B-L neutrino over Q: right-handed neutrino forced by anomaly cancellation",
     "topic": "The right-neutrino hypercharge (SM-neutral), B-L charges for all fermions, B-L color/weak/grav/cubic anomalies, the grav and cubic deficits, nu_R cancels both, and nu_R forced.",
     "role": "SM-physics leaf (B-L / right neutrino). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "B-L заряды; правый нейтрино nu_R.",
@@ -733,7 +733,7 @@
     "title": "Born rule descent over Q: only the square is conserved",
     "topic": "The square preserved on the unit circle, the 1-norm growing/shrinking, only the square conserved, a Born-aspect/grounding split, and the honest split.",
     "role": "Honesty/descent leaf for the Born rule (exponent 2). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "норма (квадрат vs 1-норма); единичная окружность.",
@@ -764,7 +764,7 @@
     "title": "Born rule from process over Q: probabilities sum to one",
     "topic": "An inner product, squared norm, Born probability at level K, basis states, a superposition, overlaps, Born certain/impossible/half, and that Born probabilities sum to one.",
     "role": "E/R/R leaf (Born rule from a finite process). Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "скалярное произведение; базисные состояния; суперпозиция.",
@@ -795,7 +795,7 @@
     "title": "Carbon structure over Q: shells, Hund triplet, Slater screening, tetravalence",
     "topic": "Carbon Z=6, 1s/2s/2p counts (total 6), subshell capacities, full/partial subshells, p orientations and the 2n^2 capacity formula, Hund's rule (triplet over singlet ground), the 6th ionization (beats Li/He), Slater screening, Z_eff for 2p, valence count, and tetravalence.",
     "role": "E/R/R atomic-structure leaf (carbon). 2n^2 shells OVER-BRANDED. Self-contained (QArith).",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 31, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "оболочки 1s/2s/2p; ёмкости; экранирование Слейтера.",
@@ -828,7 +828,7 @@
     "title": "Cascade boundary over Q: truncation side vs closure side (finitization boundary)",
     "topic": "Dyadic/enstrophy nonnegativity, shell and total NS enstrophy, enstrophy monotone (with witness), a cascade-side type, the truncation side vs closure side, disjoint, and a cascade finitization boundary.",
     "role": "NS/cascade leaf with a finitization boundary (vein-A). Links to navier_stokes. Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "энстрофия оболочек; стороны каскада.",
@@ -859,7 +859,7 @@
     "title": "Casimir-Bernoulli over Q: zeta(-1)=-1/12, zeta(-3) via Bernoulli",
     "topic": "Bernoulli numbers B0/B1/B2/B4 with recursions, zeta(-1) and zeta(-3), and the partial sums diverging.",
     "role": "Numerical leaf (Bernoulli/Casimir, parallels experimental/BernoulliNumbers). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "числа Бернулли; zeta(-1),(-3).",
@@ -890,7 +890,7 @@
     "title": "Causal cone over Q: future cone, transitivity, spacelike separation",
     "topic": "An event, the future cone (self in cone, nearby future, far not in cone, on boundary), past not future, transitivity, a symmetric site, the cone widening, and spacelike separation.",
     "role": "Causal-structure leaf (the light cone). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "события; будущий конус.",
@@ -921,7 +921,7 @@
     "title": "Causal-order geometry over Q: order + number = frame-free geometry",
     "topic": "A causal-before relation (irreflexive, transitive, antisymmetric), an interval with cardinality, order says connected, number adds scale, relabeling preserves order, translation preserves count, and order+number = frame-free geometry.",
     "role": "Causal-structure leaf (causal-set geometry, vein-C-flavoured). Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "причинный порядок; интервал; кардинальность.",
@@ -952,7 +952,7 @@
     "title": "Causal signature over Q: Lorentzian 3+1 from causal edge signs",
     "topic": "A causal edge type and sign, a squared interval, space same-stage/reversible/symmetric/positive, time forward/irreversible/negative, the Lorentzian signature in d dimensions, signature 3+1, counting negatives, and one time dimension.",
     "role": "Causal-structure leaf (Lorentzian signature). Self-contained (QArith).",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "причинные рёбра (знак); интервал.",
@@ -983,7 +983,7 @@
     "title": "Causal-structure synthesis over Q: L5 -> causal -> Lorentzian",
     "topic": "Step 1 L5 to partial order, step 2 not a total order, step 3 causal to signature, step 4 one time dimension / signature 3+1, L5 to causal to Lorentzian, no backward causation, not Euclidean.",
     "role": "Synthesis leaf joining L5 to the Lorentzian signature. Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "L5-порядок; причинная структура; сигнатура.",
@@ -1014,7 +1014,7 @@
     "title": "Charge lattice theory over Q: charges grounded on two honest posits",
     "topic": "Color/weak/grav/cubic anomalies, Y_L/ud-sum/Y_e forced, family anomalies, a ud-discriminant-square condition, family ud sum/product, unique ud roots, the SM anomaly-free, a framework posit and a normalization posit, charges just/grounded on two posits.",
     "role": "SM-physics leaf (charge lattice) with explicit honest posits. SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "гиперзаряды; аномалии; дискриминант ud.",
@@ -1046,7 +1046,7 @@
     "title": "Characteristic-polynomial eigenvalue 3x3 over Q: rational eigenvalue is integer",
     "topic": "Trace, second invariant, determinant, characteristic coefficients, the characteristic homogeneous form equals the matrix's, a rational 3x3 eigenvalue is an integer, and a diag(2,3,5) example with integer eigenvalue 2.",
     "role": "Vein-A-flavoured leaf (rational-root theorem for 3x3). Self-contained (QArith/ZArith).",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith ZArith"],
     "err": {
       "elements": "характеристический многочлен 3x3; собственные значения.",
@@ -1077,7 +1077,7 @@
     "title": "Chiral anomaly uniqueness over Q: SM is the unique chiral 321 solution",
     "topic": "General 321 content, linear/cubic conditions, the SM satisfies both and is a general 321, charge quantization gives/has the SM, the trivial vectorlike solution, scaling preserves anomaly-freedom, SM unique chiral, charge quantization determines SM, SM cubic nontrivial.",
     "role": "SM-physics leaf (chiral anomaly uniqueness). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "321-содержание; линейное/кубическое условия; вектороподобные решения.",
@@ -1109,7 +1109,7 @@
     "title": "Chirality from L2 over Q: chirality is the L2 (unpaired-charge) property",
     "topic": "Having an unpaired charge, the SM is strongly chiral, vectorlike is not chiral, L2 implies chirality, chirality is L2 and respects L2, vectorlike rejected, SM passes chirality, and several unpaired/paired charge checks.",
     "role": "Distinction->SM bridge leaf (chirality as L2). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "непарные/парные заряды; вектороподобное содержание.",
@@ -1140,7 +1140,7 @@
     "title": "Combinatorial growth over Q: super-linear gap, inexhaustible",
     "topic": "An attention width, a potential, a gap (at 3/5/10/20, growing), ratios growing, and inexhaustibility at 6/10/20.",
     "role": "Foundational leaf (combinatorial growth / inexhaustibility). Self-contained (QArith).",
-    "qed": 0, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "ширина внимания; потенциал; зазор.",
@@ -1171,7 +1171,7 @@
     "title": "Connection closes gap over Q: doubly-stochastic chains from a connection",
     "topic": "A doubly-stochastic 2x2/3x3 test, uniform DS matrices, U2/U3 column norms and orthogonality, Gamma2/Gamma3 rows/cols doubly-stochastic, a history with different/intermediate paths, indivisibility, complete N=2/N=3 chains, and a grand synthesis.",
     "role": "Vein-D-flavoured leaf (DS from connection, with BlockCayleyUnistochastic). Self-contained (QArith).",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 27, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "бистохастические матрицы; история путей.",
@@ -1203,7 +1203,7 @@
     "title": "Continuum limit is real over Q: bracketing a root (vein C)",
     "topic": "A Pell determinant equality and sign, sign from product, a consecutive gap, r above/below, brackets root, and a gap example; the continuum limit is real.",
     "role": "Vein-C leaf (continuum as bracketing process). Self-contained (QArith).",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "Pell-детерминант; рациональные приближения; скобка корня.",
@@ -1234,7 +1234,7 @@
     "title": "Continuum limit process over Q: constructive volume with error bound",
     "topic": "An unbounded positive kq, a volume estimate (upper/lower), a continuum-limit error, an example (low/exact/error), and the continuum limit constructive.",
     "role": "Vein-C leaf (continuum as constructive process). Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "оценка объёма; граница ошибки.",
@@ -1265,7 +1265,7 @@
     "title": "Continuum limit as role-limit over Q: sqrt(2) is never reached (vein C)",
     "topic": "Pell sequences (px, py with successors), Pell values, sqrt2 never reached, a positivity, an injectivity, r^2 close to but not equal to 2, and the continuum limit as a role-limit.",
     "role": "Vein-C flagship leaf (sqrt2 as role-limit, the sharp 'never reached'). Self-contained (QArith).",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "последовательности Пелля (px,py); приближения r к √2.",
@@ -1297,7 +1297,7 @@
     "title": "Counting-side synthesis over Q: exact derivation mechanisms vs H1 wall",
     "topic": "A count-kind and derivation type, mechanisms cover, distinct count mechanisms, all derivations exact, charge derivations, an H1-side wall type, and the counting side disjoint from the H1 side.",
     "role": "Synthesis/meta leaf (counting-side vs H1-wall classification). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "механизмы счёта; стороны (counting vs H1-wall).",
@@ -1328,7 +1328,7 @@
     "title": "Coupling element forcing over Q: equal-diagonal forces an element (vein A)",
     "topic": "An equal-diagonal discriminant, a symmetric-equal-diagonal square/element, Yang-Mills is symmetric-equal-diagonal, the discriminant excess is a gap square, a lever equal-diagonal element, and a broken-diagonal role-limit.",
     "role": "Vein-A leaf (discriminant forces element). Self-contained (QArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "симметричная матрица с равной диагональю; дискриминант.",
@@ -1359,7 +1359,7 @@
     "title": "Coupling from E/R/R over Q: sin^2(theta_W) as a DOF ratio (over-branded)",
     "topic": "Squared couplings, sin^2 from couplings, a cancellation constant C, sin^2 is a DOF ratio, wrong-if-g-not-g2 / wrong-if-g4 checks, alpha_EM tree, alpha_inv tree, and a general C cancellation.",
     "role": "SM-physics leaf (Weinberg angle as DOF ratio). sin^2(theta_W)=3/13 OVER-BRANDED. Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "константы связи (квадраты); sin²θ_W.",
@@ -1390,7 +1390,7 @@
     "title": "CP magnitude descent over Q: concrete Jarlskog values",
     "topic": "An n-mixing, three-generation mixing and CP, a Jarlskog product, concrete Jarlskog values (3-4-5 and 5-12-13, rational and positive), and a J-value descent.",
     "role": "Baryogenesis/CP leaf (Jarlskog magnitudes). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "смешивание (n-gen); Jarlskog-произведение.",
@@ -1421,7 +1421,7 @@
     "title": "Creation synthesis over Q: two mechanisms, void constructive",
     "topic": "A creation synthesis, two distinct mechanisms, a super-linear potential, surplus at steps 5-6/9-10/19-20, step grows, matter exceeds consciousness, and void constructive.",
     "role": "Synthesis/meta leaf (creation mechanisms). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "механизмы творения; излишек.",
@@ -1452,7 +1452,7 @@
     "title": "Cubic coupling spectrum over Q: degree-stratified spectral boundary (vein A)",
     "topic": "Being mode-3, elements at modes 1/2/3, a cube gives a rational mode, cubic-two reduces, a square gives element-2, a degree-2 golden role-limit, a boundary-degree type, degree stratified, and a cubic spectral boundary.",
     "role": "Vein-A leaf (degree-stratified element/role-limit boundary). Self-contained (QArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "моды (кубические/квадратичные); степень.",
@@ -1483,7 +1483,7 @@
     "title": "Decidable boundary over Z: is_square decides element vs role-limit (vein A flagship)",
     "topic": "is_square over Z (boolean, reflection), a discriminant over Z, a coupling element (boolean, decidable), deciding the diagonal element, deciding the golden role-limit, and a decidable finitization boundary.",
     "role": "Vein-A flagship (the decidable finitization boundary over Z). Self-contained (ZArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
       "elements": "дискриминант над Z; перфект-квадрат тест.",
@@ -1514,7 +1514,7 @@
     "title": "Decidable boundary over Q: is_square_Q decides element vs role-limit (vein A flagship)",
     "topic": "A relatively-prime square, a square quotient, is_square_Q (boolean), Z<->Q square bridges, reflection, deciding the quarter element (a square), the half role-limit, and a decidable finitization boundary over Q.",
     "role": "Vein-A flagship (the decidable finitization boundary over Q, lifting DecidableBoundary to rationals). Self-contained (QArith).",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "рациональный перфект-квадрат тест (числитель/знаменатель).",
@@ -1545,7 +1545,7 @@
     "title": "Degree-two special over Q: only degree 2 is preserved",
     "topic": "A degree-2 quantity preserved (at a point), degrees 1/3/4 broken, a degree type, preserved, and only degree-2 preserved.",
     "role": "Foundational leaf (degree-2 specialness, vein-A-adjacent). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "величины степени 1/2/3/4.",
@@ -1576,7 +1576,7 @@
     "title": "Demarcation closure over Q: ToS reaches rung 2, never fully forced (honest)",
     "topic": "A warrant strength and classifier, counts of rung-2/rung-3/numerology/falsified/non-empirical, genuine-confirmed, a warrant total, ToS never fully forced, ToS reaches rung 2, and the summit is rung 2.",
     "role": "Honesty/demarcation meta leaf. Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "уровни обоснования (warrant rungs); счётчики.",
@@ -1607,7 +1607,7 @@
     "title": "Departure descent over Q: departure terminates to a finite element",
     "topic": "A q-sum, a departure partial (at 0, stabilizes, terminates, finite value), a boundary-kind, departure-kind, and departure not a role-limit.",
     "role": "Wall-taxonomy leaf (departure terminates = element). Self-contained (QArith).",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "departure-сумма; частичные суммы.",
@@ -1638,7 +1638,7 @@
     "title": "Departure wall descent over Q: departure is a fourth, non-fundamental wall",
     "topic": "A departure process (terminates, value determined), an exp process (never stabilizes), a wall type, is-fundamental-wall, departure not fundamental, departure is the fourth type, and genuine walls are fundamental.",
     "role": "Wall-taxonomy leaf (departure = 4th non-fundamental wall). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "departure/exp процессы; типы стен.",
@@ -1669,7 +1669,7 @@
     "title": "Depth fixpoint over Q: SM gauge group at depth 3, nothing new beyond 2",
     "topic": "Regions, gauge/endo dimensions, depths 0-3 (depth-3/4 fixpoints), the gauge groups SU2/SU3/U1 at depth 3, total gauge, an endo fixpoint, no new beyond 2, SM predicted, binary at depth 0, ternary at depth 1, and fixpoint stability.",
     "role": "Distinction->SM leaf (depth fixpoint -> gauge group). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "глубины вложенности; калибровочные размерности.",
@@ -1700,7 +1700,7 @@
     "title": "Depth-three necessity over Q: depth exactly 3 for matter, CP, 3 generations",
     "topic": "Depth sufficient for matter (depths 1/2 insufficient, 3 sufficient), CP requires depth 3, depth bounded by terminal, SM depth is 3, depth exactly three (minimum sufficient), the gauge group unique from minimality, repetition kills uniqueness, three generations from depth 3, and depth 3 enables CP.",
     "role": "Distinction->SM leaf (depth-3 necessity). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "глубина вложенности; материя/CP/поколения.",
@@ -1731,7 +1731,7 @@
     "title": "Derived vs numerological over Q: honest count of which constants are derived",
     "topic": "A match always available, the neutrino value with a non-unique match, sin^2 selected, an evidence/confirmed-prediction classifier, counts of evidence, n derived vs n numerological.",
     "role": "Honesty/meta leaf (derived vs numerological audit). Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "константы; совпадения (derived vs numerological).",
@@ -1762,7 +1762,7 @@
     "title": "Determinant mod B over Q: rational eigenvalue of an integer n x n matrix is integer",
     "topic": "Scalars, minors, cofactors, a fold determinant, a determinant congruence mod b, the characteristic matrix, a general-n rational-eigenvalue-is-integer theorem, a diag(2,3) eigenvalue-2 example, and 'determinant closes general n'.",
     "role": "Vein-A leaf (rational-root theorem, general n). Generalizes CharPolyEigenvalue3. Self-contained.",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
       "elements": "n×n целые матрицы; характеристический многочлен; миноры.",
@@ -1793,7 +1793,7 @@
     "title": "Diffeomorphism is relabeling over Q: order/number invariant, labels not",
     "topic": "A relation, an order isomorphism, number/order relabel invariance, an antichain, three points, a swap (an order iso, involutive), concrete number invariance, the head label not invariant, and diffeo = relabel invariance.",
     "role": "Relational-geometry leaf (diffeo = relabeling, vein-C-flavoured). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "отношения порядка; точки; перестановки (swap).",
@@ -1855,7 +1855,7 @@
     "title": "Dimension posit reduction over Q: D=4 rests on one honest posit",
     "topic": "Triangular numbers, the metric DOF as triangular, D=4 derived/clamped, a stability posit, D=4 just/grounded, D=4 one new posit, an ERR-level for dimension/DOF-model, and the DOF model bundling both.",
     "role": "Honesty/posit-reduction leaf for dimension. Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "треугольные числа; метрические DOF; D=4.",
@@ -1886,7 +1886,7 @@
     "title": "Dimension role-limit over Q: integer dimension is an element, between-powers is a role-limit",
     "topic": "Dimension is an element (16, 8), a between-powers role-limit (5, 7), and dimension is a finitization boundary.",
     "role": "Vein-A/C leaf (dimension as finitization boundary). Self-contained (QArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "размерности (степени vs между-степенные).",
@@ -1916,7 +1916,7 @@
     "title": "Dimension three axes over Q: compact/noncompact/null with a finite-element test",
     "topic": "A Fin (finite) flag, a discriminant-is-square test, a boost-345 finite element vs a boost-P finite role-limit, a compact disc not square, type doesn't fix Fin, a dimension locus with rank-preserving up-iteration, and three axes.",
     "role": "Dimension-classification leaf (with a vein-A discriminant test). Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "типы преобразований (compact/noncompact/null); дискриминант.",
@@ -1947,7 +1947,7 @@
     "title": "Dimension two axes over Q: type vs rank classification",
     "topic": "A DimType (compact/noncompact/null), rotation compact / boost noncompact / shear null, compact preserves definite / noncompact indefinite, a locus with step up/down/flip-type, nesting changes rank but preserves type, type preserves rank, axes commute, and flip-type involutive.",
     "role": "Dimension-classification leaf (type vs rank, two axes). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "типы преобразований; ранг; локус.",
@@ -1978,7 +1978,7 @@
     "title": "Dirac from spin over Q: minimal Clifford dimension is 4, Pauli anticommute",
     "topic": "Minimal Clifford dimension at d=1/2/3, the Dirac dimension, dirac_d3 is 4, a 2x2 matrix algebra, sigma1/sigma3, anticommutator, sigma13 anticommutator components, and Pauli anticommute.",
     "role": "Spin/Dirac leaf (Clifford dimension). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "алгебра Клиффорда; матрицы Паули sigma1/sigma3.",
@@ -2009,7 +2009,7 @@
     "title": "Dirac on lattice over Q: zero mode at m=0, doubler at m=-2",
     "topic": "A 2x2 matrix and determinant, a hopping term, the Wilson-Dirac 2-determinant (factored), a zero mode at m=0, a doubler at m=-2, only two zeros, and a nonzero kernel vector.",
     "role": "Lattice-fermion leaf (Wilson-Dirac doubling). Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "решёточный оператор Вильсона-Дирака; детерминант.",
@@ -2040,7 +2040,7 @@
     "title": "Discrete-geometry synthesis over Q: three pieces proven, Hauptvermutung open (honest)",
     "topic": "Metric/conformal/volume DOF (all 4), order+number DOF = 4, a discrete-geometry/chain-geometry, a claim-status type, the Hauptvermutung is open, and three pieces proven.",
     "role": "Synthesis/meta leaf (discrete geometry) with an honest open-problem flag. Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "DOF (метрика/конформ/объём); порядок+число.",
@@ -2071,7 +2071,7 @@
     "title": "Discriminant complete eigenvalue over Q: rational eigenvalue iff discriminant is a square (vein A)",
     "topic": "A characteristic value, has-rational-eigenvalue, a Q-discriminant, the discriminant-is-square, the eig<->square bridge both ways, rational-eigenvalue-iff-disc-square, a decision procedure over Z, boost-345 has an eigenvalue, and Fibonacci has none.",
     "role": "Vein-A leaf (discriminant decides rational eigenvalue, the 'iff'). Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "дискриминант 2×2; собственные значения.",
@@ -2137,7 +2137,7 @@
     "title": "Distinction as process over Q: sharpness, coherence, Born rule as distinction weight (vein C)",
     "topic": "Distinction sharpness (at 0/1/2, bounded), coherence (positive, plus sharpness), measurement completing (at 9, 99, eventually, concrete), valid/complementary weights, and the Born rule as the distinction weight.",
     "role": "Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Self-contained (QArith).",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "острота различения (sharpness); когерентность.",
@@ -2170,7 +2170,7 @@
     "title": "Distinction repetition over Q: minimal non-repeating depth gives 321, uniquely",
     "topic": "Repeats-at / no-repetition, SM no repetition, minimal ND, SM is minimal, nontrivial depth, depth-2/3 nontrivial/terminal, the minimal depth-2 is 3, uniqueness 321 (strong), SM total is 6, SM unique minimal, all different, and uniqueness gives generators.",
     "role": "Distinction->SM leaf (321 from minimal distinction). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "вложенные различения; глубина; повторение.",
@@ -2201,7 +2201,7 @@
     "title": "DOF counting over Q: sin^2(theta_W)=3/13 etc. as DOF ratios (over-branded)",
     "topic": "Dimension D, metric/gauge/total DOF (10/3/13), sin^2/kappa/alpha from DOF, sin^2 = 3/13, kappa = 1/10, alpha_EM = 3/130, alpha_inv > 43, sin^2 matches experiment, error < 1 per-mille.",
     "role": "SM-physics leaf (DOF-ratio constants). sin^2(theta_W)=3/13 OVER-BRANDED. Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "степени свободы (метрика 10 / калибровка 3 / всего 13).",
@@ -2232,7 +2232,7 @@
     "title": "Dynamic boundary decidable over Q: structured flows decidable, general flows undecidable (vein A)",
     "topic": "A scale-flow (nondecreasing, bounded-above/unbounded), a flow element vs role-limit, a linear flow (element/role-limit sides, correct), a boundary representation, static/structured-flow decidable, and general-flow undecidable.",
     "role": "Vein-A leaf (the DYNAMIC decidable boundary, with an honest undecidable case). Self-contained (QArith).",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "потоки (scale-flow); ограниченные/неограниченные.",
@@ -2264,7 +2264,7 @@
     "title": "Dynamic boundary frontier over Q: the decidable frontier of monotone flows (vein A)",
     "topic": "A nat-flow (nondecreasing, bounded, eventually-const, monotone), eventually-const bounded, ge-id unbounded, const/id flows, a flow-kind, a decidable side, eventually-const/dominates-id decidable, and general r.e. undecidable.",
     "role": "Vein-A leaf (decidability frontier of flows, the honest boundary). Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "nat-потоки (eventually-const / dominates-id).",
@@ -2295,7 +2295,7 @@
     "title": "Dynamic boundary is LPO over Q: the finitization frontier equals LPO",
     "topic": "A nat-flow (nondecreasing, bounded, eventually-const, monotone), LPO, MCT_nat, any-true (monotone, last, spec), an LPO flow, MCT implies LPO and LPO implies MCT, and the boundary frontier is LPO.",
     "role": "Vein-A flagship (the dynamic boundary = LPO, the sharp constructive characterization). Self-contained.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "nat-потоки; LPO; MCT.",
@@ -2326,7 +2326,7 @@
     "title": "Dynamized gauge hierarchy over Q: gauge is an element-finite flow",
     "topic": "Gauge roles/generators, gauge terminates, is-element-finite, gauge bounded, gauge not monotone, total roles/generators, a gauge flux that telescopes, and the flux total.",
     "role": "Distinction->SM leaf (gauge hierarchy as element-finite flow). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "калибровочная иерархия (роли/генераторы); поток flux.",
@@ -2357,7 +2357,7 @@
     "title": "Einstein rule-element coupling over Q: conservation from Bianchi",
     "topic": "A symmetric 2-tensor, Einstein preserves symmetry, a field with divergence and scaling, divergence scales, conservation from Bianchi, and Einstein is a rule-element coupling.",
     "role": "Gravity leaf (Einstein equation as ERR coupling). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 4, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "симметричный 2-тензор; поле; дивергенция.",
@@ -2388,7 +2388,7 @@
     "title": "Energy from content over Q: trace = eigenvalue sum, content determines energy",
     "topic": "A 2x2 matrix (trace, determinant), hydrogen/helium kinetic matrices and energies (diagonal, negative), distinct energies, helium lower, trace = eigenvalue sum, determinant = eigenvalue product, content determines trace, and various trace identities.",
     "role": "E/R/R atomic-energy leaf (energy from matrix content). Self-contained (QArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "2×2 матрицы (H/He); след/детерминант.",
@@ -2419,7 +2419,7 @@
     "title": "Energy synthesis over Q: energy from trace, He below H",
     "topic": "A 2x2 energy matrix, e-trace, energy from content, energy from trace, distinct energies, zero content = zero energy, trace additive, energy scales, H/He energies, He lower than H, a unique ground state, and trace invariant.",
     "role": "Synthesis leaf (energy from trace). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "энергетическая матрица; след.",
@@ -2450,7 +2450,7 @@
     "title": "Entropy exact over Q: Ising microstates double (2^n)",
     "topic": "Powers of two over Q, Ising counts 1-5, Ising doubles, step counts, and positivity.",
     "role": "Thermodynamic leaf (exact entropy = bit count). Self-contained (QArith).",
-    "qed": 0, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "Изинг-микросостояния; степени двойки.",
@@ -2480,7 +2480,7 @@
     "title": "Equipartition bedrock over Q: equipartition rests on honest posits shadowing the laws",
     "topic": "An equal-pair uniform, sectors partition, an indistinguishability posit, an equivariance posit, indifference opened/grounded (two parts), sectors/locality posits, reference opened/grounded, an ERR-law atom, equivariance shadows L2, locality shadows P1, and atoms are framework-affine.",
     "role": "Honesty/bedrock leaf for equipartition (explicit posits). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "секторы; постулаты (неразличимость, эквивариантность).",
@@ -2511,7 +2511,7 @@
     "title": "Equipartition rule over Q: kappa forced by indifference (two honest posits)",
     "topic": "Equipartition quantum, weight forced, equipartition normalizes, kappa is quantum, sin^2 is a multiple, metric-4 nonzero, kappa forced by indifference, an indifference posit and a reference posit, and the DOF rule just/grounded (two parts).",
     "role": "Honesty leaf for the equipartition/DOF rule (two posits). sin^2 context OVER-BRANDED. Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "квант равнораспределения; вес; kappa.",
@@ -2542,7 +2542,7 @@
     "title": "ERR automorphism over Q: ERR automorphisms = gauge generators",
     "topic": "An ERR automorphism, identity (is id), composition (map, id-left/right, associative), inverse (inv-left), automorphism generator counts (1/2/3 gen, U1/SM total), and an automorphism synthesis.",
     "role": "ERR-machinery leaf (automorphisms = gauge). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "ERR-автоморфизмы; генераторы.",
@@ -2573,7 +2573,7 @@
     "title": "ERR bijections over Q: physics/compression/observer all well-formed ERR",
     "topic": "Physics-to-ERR (well-formed, has all three), sound/QM well-formed ERR, compression as physics (well-formed), DFT is DFT, a gamma process (zero preserves, one kills, half partial), decoherence = damping, observer/compressor keep, observer = compressor (discarded modes), and four bijections.",
     "role": "ERR-machinery leaf (cross-domain ERR bijections). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "системы (физика/звук/сжатие/DFT); ERR-структура.",
@@ -2604,7 +2604,7 @@
     "title": "ERR category over Q: ERR objects and morphisms form a category",
     "topic": "ERR objects (primary/ternary/reflexive), morphisms (identity, map, composition, self-compose), block morphisms (bid is id, bcompose, associative, id-left/right), and object sizes/role-counts.",
     "role": "ERR-machinery leaf (the ERR category). Parallels category/ cluster. Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "ERR-объекты (primary/ternary/reflexive); морфизмы.",
@@ -2635,7 +2635,7 @@
     "title": "ERR computation bridge over Q: ERR = Wilson, positive gap",
     "topic": "ERR is Wilson (matches at 1/2), an observable count, a chain length starting at ERR, a gap from ERR (positive, sub-1), and sin^2 from ERR (positive, sub-half).",
     "role": "ERR-machinery leaf (ERR<->Wilson computation, with ERRWilsonBridge). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "ERR-наблюдаемая; Wilson-действие; зазор.",
@@ -2698,7 +2698,7 @@
     "title": "ERR gauge-functor synthesis over Q: distinction -> ERR, automorphism = gauge",
     "topic": "Nested-distinction-to-ERR (primary/ternary/reflexive), automorphism = gauge, SM generators via automorphism, distinction is a category, gauge is automorphism, and generators match the SM.",
     "role": "ERR-machinery synthesis (distinction->ERR->gauge). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "вложенное различение; ERR; автоморфизмы.",
@@ -2794,7 +2794,7 @@
     "title": "ERR process over Q: integrity gate assigns weight, blocks self-reference",
     "topic": "Gate signals, raw scores, a status, an integrity gate (compute, valid), a weight, an ERR entity, valid signals/scores/gate (passes, positive weight), invalid (fails, zero weight), a zero-gate law, self-ref fails (zero weight), order-violation fails, and valid entity is a candidate.",
     "role": "ERR-machinery leaf (the integrity-gate process, vein-E-adjacent: self-ref blocked). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "ERR-сущность; сигналы/оценки; вес.",
@@ -2857,7 +2857,7 @@
     "title": "ERR-Wilson bridge over Q: ERR path-sum = scaled Wilson action",
     "topic": "A gauge config, a 2cos approximation, an ERR path-sum-2 and scaled ERR/Wilson actions, agreement at N=0/1/2 (vacuum both zero, ERR equals Wilson), 2cos even/zero/bounded, and 2-2cos.",
     "role": "ERR-machinery leaf (ERR<->Wilson action, with ERRComputationBridge). Links to gauge/. Self-contained.",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "калибровочная конфигурация; ERR path-sum; Wilson-действие.",
@@ -2888,7 +2888,7 @@
     "title": "Eta from lattice over Q: baryon eta from the Jarlskog transport asymmetry",
     "topic": "Local CP phases, CP phase exists/derived, two-gen no CP, three-gen one CP, a Jarlskog estimate (positive, decreasing), eta from Jarlskog (positive derived), and eta as a transport asymmetry.",
     "role": "Baryogenesis leaf (eta from Jarlskog). Self-contained (QArith).",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "CP-фазы; Jarlskog; eta.",
@@ -2919,7 +2919,7 @@
     "title": "Euler characteristic over Q: chi determines genus (sphere vs torus)",
     "topic": "chi, chi of a cube, all Platonic solids are spheres, chi invariant under edge split / diagonal add, chi genus, chi determines genus, and sphere/torus distinct.",
     "role": "Topology leaf (Euler characteristic). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "эйлерова характеристика chi; род.",
@@ -2950,7 +2950,7 @@
     "title": "Euler's e as a role-limit over Q: e excludes the rationals (vein C)",
     "topic": "A rational factorial, an e-partial, scaling, a scaled bridge, e excludes a rational, 3/2 excluded, the e-process is a role-limit, and e is a role-limit.",
     "role": "Vein-C leaf (e as role-limit, sibling of ContinuumLimitRoleLimit/sqrt2). Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "частичные факториальные суммы e; приближения.",
@@ -2981,7 +2981,7 @@
     "title": "Feigenbaum in E/R/R over Q: period-2 via discriminant, delta bracketed in (4,5)",
     "topic": "A logistic step/iteration, fixed points at r=2/3/7.2, a period-72 cycle (period-2 at 7.2), period-4 consistency, the first bifurcation exact, a period-2 discriminant (a rational square at 7.2), no period-2 below 3 / exists above 3, and delta loose/tight brackets (delta in (4,5)).",
     "role": "Numerical/chaos leaf (Feigenbaum, with a vein-A discriminant). Self-contained (QArith).",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 24, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "логистическое отображение; неподвижные точки; дискриминант period-2.",
@@ -3014,7 +3014,7 @@
     "title": "Foundation named floor over Q: which choices are posited (honest audit)",
     "topic": "A source/audit, is-posited, n-posited, rides-on-model, gauge-group/generation-count audits, gauge-group/generation ride, audit upgraded (implies old), upgraded gauge/generation, and a posited-flag resolves.",
     "role": "Honesty/posit-audit leaf (the named framework floor). Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "источники; постулаты (калибровка, число поколений).",
@@ -3045,7 +3045,7 @@
     "title": "Frame-free finitization over Q: crystallographic restriction, order-5 forbidden, count is frame-free",
     "topic": "A lattice trace, lattice compatibility, lattice traces are integers, order-5 has no integer trace / is not a lattice, the crystallographic orders, lattice invariant under / count invariant under, frame-free, count is frame-free, lattice not frame-free, lattice symmetry partial vs count symmetry total, and 'the refutation shows the path'.",
     "role": "Vein-A/D leaf (crystallographic restriction; HIGHLIGHTS H2 'sqrt5/order-5 forbidden symmetry'). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "решёточные следы; кристаллографические порядки.",
@@ -3077,7 +3077,7 @@
     "title": "Framework convergence over Q: every descent terminates in the floor",
     "topic": "A framework element, the framework floor (size, nonempty), a descent, descent bottoms, kappa/eta terminate, every descent terminates in the framework, P4 in both, irreducible axioms, and framework convergence.",
     "role": "Synthesis/meta leaf (descents converge to the floor). Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "элементы фреймворка; спуски (kappa, eta).",
@@ -3108,7 +3108,7 @@
     "title": "Gamma unification over Q: decoherence = damping = compression",
     "topic": "A decay step, decay after, gamma-zero (eternal), gamma-one (instant), gamma-half (monotone), decoherence/damping/compression steps, three are one, and a quantum-classical spectrum.",
     "role": "Synthesis leaf (decoherence=damping=compression). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "затухание (gamma); декогеренция/демпфирование/сжатие.",
@@ -3139,7 +3139,7 @@
     "title": "Gauge from distinction synthesis over Q: SM gauge group, zero free parameters (over-branded)",
     "topic": "SM gauge from distinction, valid ND, SM is valid / minimal depth-2, the decomposition is SM, roles match ERR, SU2 from primary / SU3 from nested / U1 from reflexive, and zero free parameters in gauge.",
     "role": "Distinction->SM synthesis. SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "вложенное различение; SM-калибровка.",
@@ -3170,7 +3170,7 @@
     "title": "Gauge group minimality over Q: the i-block as minimal generator",
     "topic": "An i-block (order not 2, i^4, i != -i, det 1, unitary columns/cross), a swap block, and gauge group minimality.",
     "role": "Distinction->SM leaf (minimal gauge generator). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "i-блок; swap-блок.",
@@ -3201,7 +3201,7 @@
     "title": "Gauge level separation over Q: exactly two factors mix, SU3 structurally separated",
     "topic": "A distinction-level, is-endpoint / participates-in-mixing, SU2/U1 endpoints, SU3 not endpoint, SU2/U1 mix, SU3 separated, exactly two mix, separation not confinement, and separation is structural.",
     "role": "Distinction->SM leaf (gauge level separation). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "уровни различения; калибровочные факторы.",
@@ -3232,7 +3232,7 @@
     "title": "Gauge posit reduction over Q: gauge group rests on three honest posits",
     "topic": "A depth-3 decomposition, genuine distinction, no-repeat-binary, primary binary, is-minimal, L4 minimal level-1, reflexive terminal, the minimal level-1 is 3, gauge unique, SM f/primary/reflexive/L4, generators, three posits (L1/L4/reflexive), and gauge just/grounded.",
     "role": "Honesty/posit-reduction leaf for the gauge group. Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "декомпозиция глубины-3; постулаты (L1/L4/reflexive).",
@@ -3263,7 +3263,7 @@
     "title": "General eigenvalue integral over Q: rational eigenvalue is integer (general n)",
     "topic": "A general eigenvalue-integral, the monic-mod-b characteristic homogeneous form, a monic root via the general argument, n=4/n=7 examples, and general eigenvalue integrality.",
     "role": "Vein-A leaf (rational-root, general n; with DeterminantModB). Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
       "elements": "char-многочлен общего n; собственные значения.",
@@ -3293,7 +3293,7 @@
     "title": "General Hermitian Cayley over Q: dense in U(N), all unistochastic (vein D)",
     "topic": "A general Hermitian H (symmetric, extends the block, diagonal freedom), iH (antisymmetric, reduces to block), parameter counts (N=2/N=3/general, N(N-1)/2), concrete entries, different from block Cayley, Cayley levels, general covers block, Cayley dense in U(N), and P4 all-unistochastic.",
     "role": "Vein-D leaf (general Hermitian Cayley, dense in U(N); generalizes BlockCayleyUnistochastic). One of the larger foundation files (Q12). Self-contained (QArith).",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "общая эрмитова H; iH (антисимметрична); Cayley-параметры.",
@@ -3324,7 +3324,7 @@
     "title": "Generations from L4 over Q: 3 is the minimum for CP (CLAUDE.md key def)",
     "topic": "n_cp_phases, has_cp_violation, no CP for 1/2 generations, yes CP for 3/4, min generations for CP, three is minimum, L4 stops at 3, no CP below 3, CP from 3, phase counts grow, and three generations match experiment.",
     "role": "Distinction->SM leaf (generations from L4; CLAUDE.md key defs n_cp_phases/min_generations_for_cp). CP-needs-3 real, count-cap OVER-BRANDED. Self-contained.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "число CP-фаз; число поколений.",
@@ -3355,7 +3355,7 @@
     "title": "Generations posit reduction over Q: 'exactly 3' rests on two honest posits",
     "topic": "n_cp_phases, CP false at 2 / true at 3, no CP below 3, a generations lower bound, L4 minimal generations, generations unique, three is L4-minimal, a framework posit and an L4-min posit, count just, exactly-3 just (two posits), and exactly costs one more posit.",
     "role": "Honesty/posit-reduction leaf for generations. Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "CP-фазы; число поколений; постулаты.",
@@ -3386,7 +3386,7 @@
     "title": "Generations synthesis over Q: three generations derived (over-branded)",
     "topic": "Three generations derived, the derivation chain, three-gen physics, two-gen insufficient, four-gen unnecessary, and experimental match.",
     "role": "Distinction->SM synthesis (three generations). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "поколения; цепочка вывода.",
@@ -3416,7 +3416,7 @@
     "title": "Graph unitary over Q: Cayley of an antisymmetric graph gives a unitary (vein D)",
     "topic": "An antisymmetric M_2, Cayley_2 (orthogonal rows/cols), a Gamma_2, concrete entries, an antisymmetric M_3, U_3 Cayley (orthogonal rows), and Gamma_3 rows/cols.",
     "role": "Vein-D leaf (graph -> unitary via Cayley; with BlockCayleyUnistochastic/GeneralHermitianCayley). Self-contained (QArith).",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "антисимметричная M (граф); Cayley-унитарий; Gamma=|U|².",
@@ -3447,7 +3447,7 @@
     "title": "Gravity finitization over Q: pathologies are continuum role-limits that dissolve (vein C)",
     "topic": "A gravity object/side, gravity richly formalized, the continuum is a role-limit, a pathology side, all pathologies are continuum, graviton self-energy/UV dissolves, singularity dissolves, vacuum density / lambda dissolves.",
     "role": "Gravity leaf (pathologies as role-limits, vein-C). Honest reframing. Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "гравитационные объекты; патологии (UV/сингулярность/Lambda).",
@@ -3478,7 +3478,7 @@
     "title": "Gravity H1 decision over Q: sort gravity pathologies by boundedness (vein A)",
     "topic": "An observable, a cutoff, bounded/unbounded, cutoff unbounded, dominates-cutoff unbounded, bounded/unbounded exclusive, Newton/vac-density/UV/lambda/singularity observables, UV/lambda/singularity unbounded, an H1 pathology UV, a sort (disjoint), and gravity sort.",
     "role": "Vein-A leaf (gravity pathology sort by boundedness; with GravityFinitization). Self-contained.",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "гравитационные наблюдаемые; cutoff.",
@@ -3509,7 +3509,7 @@
     "title": "Gravity rule universality over Q: gravity is a rule (universal), gauge is selective",
     "topic": "A physical system with gravitational/inertial charge and gauge coupling, several systems, the equivalence principle, universal free fall, gravity universal / no screening, gauge selective / signed / ratio not universal, neutral still gravitates, and gravity is a rule not a role.",
     "role": "Gravity leaf (equivalence principle as rule-universality). Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "физические системы; гравитационный/калибровочный заряды.",
@@ -3540,7 +3540,7 @@
     "title": "Gravity sym-square gauge over Q: graviton + dilaton from the symmetric square",
     "topic": "A triangular number, symmetric/antisymmetric square dimensions, spin-2/1/0 dimensions, the tensor splits, sym^2(3) is graviton + dilaton, antisym^2(3) is so(3), and kappa.",
     "role": "Gravity leaf (graviton as sym-square gauge; the 'double copy' hypothesis H3). Uses a local section hypothesis (discharged), axioms=0. Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "тензорное произведение спин-1; симм/антисимм квадрат.",
@@ -3571,7 +3571,7 @@
     "title": "GR-QFT discriminant bridge over Q: one discriminant classifies rotation/boost (vein A)",
     "topic": "Trace/det/discriminant (tr^2-4det), several SL(2) elements (rot-345/90, boost-345/P, parabolic), elliptic/hyperbolic/parabolic types, rotations preserve Euclid / boosts preserve Minkowski, on-circle/on-hyperbola, isometries, boost-345 discriminant a square, 32 not a square, timelike/null/spacelike-345, and GR-QFT one discriminant.",
     "role": "Vein-A leaf (one discriminant unifies GR/QFT transformation types). Comment 'HYPOTHESIS' false-positive (axioms=0). Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 27, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "SL(2)-элементы; дискриминант tr²−4det.",
@@ -3602,7 +3602,7 @@
     "title": "GR-QFT synthesis over Q: Lorentz 6 generators = 3 boosts (GR) + 3 rotations (QFT)",
     "topic": "A sector/plane, involves-time, plane sectors, is-boost/is-rot, n-boosts/n-rots, Lorentz 6 generators, three boosts + three rotations, boost iff time, boost sector hyperbolic/Minkowski, rotation sector elliptic/Euclid, rotations are SU(2) generators, SU(2) compact and gauge, and the lightcone boundary.",
     "role": "Synthesis leaf (Lorentz = GR boosts + QFT rotations; with GRQFTDiscriminantBridge). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "секторы Лоренца; бусты/повороты.",
@@ -3633,7 +3633,7 @@
     "title": "H1 algebraic decider over Q: sound+complete decider for algebraic element vs role-limit (vein A, HIGHLIGHTS H1)",
     "topic": "A z-sequence and membership, divide-abs-le, gcd-1/relatively-prime bridges, root candidates, a boolean decider (sound, complete), decide-algebraic-element, and concrete cases (quad true, sqrt(1/2) false, cubic true).",
     "role": "Vein-A H1 flagship (the constructivity-boundary decider; HIGHLIGHTS H1 'finitization boundary = constructivity boundary'). Self-contained.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
       "elements": "кандидаты корней; целочисленные последовательности.",
@@ -3664,7 +3664,7 @@
     "title": "H1 algebraic element over Q: rational-root criterion defines the element boundary (vein A)",
     "topic": "A polynomial-homomorphism, length-snoc, p divides trail, lead/q-div-lead, a rational root, the rational-root criterion, a bounded denominator, an AlgElement, relatively-prime 1/2, quad is element, and sqrt(1/2) is a role-limit.",
     "role": "Vein-A H1 leaf (the algebraic element boundary; with H1AlgebraicDecider). Self-contained.",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
       "elements": "алгебраические значения; кандидаты корней.",
@@ -3695,7 +3695,7 @@
     "title": "H1 constructivity computable over Q: a computable element-test sorts matrices (vein A)",
     "topic": "A boolean is-element-b (correct, reflected), a boolean is-role-limit-b (correct), the Z-discriminant, a sort-matrix, sorts of boost-345/Fibonacci/Pell/order-6, runs at 36/5, and H1 sort is computable.",
     "role": "Vein-A H1 leaf (computable element-sort with reflection). Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
       "elements": "матрицы (boost345/Fibonacci/Pell/order6); дискриминанты.",
@@ -3758,7 +3758,7 @@
     "title": "H1 cubic constructivity over Z: perfect-cube element boundary (vein A)",
     "topic": "A CubeElement vs cube-role-limit, cubeelement-iff-int-cube, a boolean is-cube-nat (correct), Z-to-nat cube, int-cube-iff-abs, decide-cubeelement, cube-element-or-role-limit, cube-not-both, cube-element-8, and cube-role-limits 2/3/5/9.",
     "role": "Vein-A H1 leaf (cube version of the boundary). Self-contained.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
       "elements": "целые (Element=куб vs role-limit).",
@@ -3789,7 +3789,7 @@
     "title": "H1 general-degree constructivity over Z: uniform perfect-power decider (vein A)",
     "topic": "A z-power-abs, z-power-ge-base, a root-abs bound, root candidates (membership), is-kth-power (correct), decide-perfect-power, perfect-power-or-not, and concrete cases (sq-36 yes / sq-5 no, cube-8 yes / cube-2 no / cube-(-8) yes, quart-16 yes / quart-5 no).",
     "role": "Vein-A H1 leaf (uniform-degree perfect-power decider). Self-contained.",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
       "elements": "целые (Element=перфект-k-степень vs role-limit); все степени.",
@@ -3820,7 +3820,7 @@
     "title": "H1 rational-degree uniform over Q: perfect-power element boundary on the rationals (vein A)",
     "topic": "A q-power (numerator/denominator/morphism/inject), rational-kth-power-is-perfect, a QkthElement (iff int power), decide-QkthElement, Qkth-element-or-not, and cases (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).",
     "role": "Vein-A H1 leaf (the boundary lifted to Q, uniform degree; caps the H1 cluster). Self-contained (QArith).",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "рациональные (Element=перфект-k-степень над Q vs role-limit).",
@@ -3882,7 +3882,7 @@
     "title": "Helium boundary over Q: He eigenvalue rational iff discriminant is a square (vein A)",
     "topic": "A diagonal-spectrum element, hydrogen-like (element), a He CI matrix and discriminant, the He CI eigenvalue is rational iff a square, the He square iff 117, helium role-limit, and the helium-vs-hydrogen boundary.",
     "role": "Vein-A atomic leaf (He spectral boundary via discriminant). Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "спектр гелия (CI); дискриминант.",
@@ -3913,7 +3913,7 @@
     "title": "Helium structure over Q: variational ground state, Pauli, ionization ratio",
     "topic": "Z=2, He+ energies (ground/excited/scaled), screening sigma and Z_eff, a variational energy (below -2, above -3, above the naive sum), a positive correlation correction, second/first ionization, first < second, ionization ratio > 2, Pauli-allowed states, He 1s^2 same-spin forbidden, ortho/para He, and Pauli symmetric.",
     "role": "E/R/R atomic-structure leaf (helium). Self-contained (QArith).",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 23, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "He (Z=2); вариационная энергия; экранирование.",
@@ -3944,7 +3944,7 @@
     "title": "Hierarchy Laplacian over Q: spectrum rational iff discriminant is a square (vein A)",
     "topic": "A Laplacian trace/determinant/discriminant, an eigenvalue, is-square-Q, the spectrum is rational iff the discriminant is a square, a Laplacian diagonal element, a Laplacian golden discriminant, a spectrum side, and the spectrum H1 disjoint.",
     "role": "Vein-A leaf (Laplacian spectral boundary). Self-contained (QArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "граф-лапласиан; дискриминант спектра.",
@@ -3975,7 +3975,7 @@
     "title": "Hydrogen structure over Q: n^2 degeneracy, selection rules, atom is emergent",
     "topic": "Free/bound/binding energies, bound below free, positive binding, atom is emergent (emergent info = binding), angular states, degeneracy at n=1..4/10, degeneracy is n^2, total states with spin, the periodic row, and selection rules (s->p/p->s/p->d/d->p allowed, s->s/s->d/p->p/s->f forbidden).",
     "role": "E/R/R atomic-structure leaf (hydrogen). Self-contained.",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 24, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "уровни водорода; угловые состояния.",
@@ -4007,7 +4007,7 @@
     "title": "Hydrogen three formulas over Q: Lyman/Balmer ratios (verifiable)",
     "topic": "Hydrogen energy levels, the ground minimum, ionization, transitions (Lyman alpha/beta/gamma, Balmer alpha/beta), the 2-1 level ratio, Lyman alpha is 75% of ionization, and the Balmer/Lyman wavelength ratio.",
     "role": "E/R/R single-system leaf (hydrogen spectrum, verifiable ratios per CLAUDE.md). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "уровни водорода; переходы (Lyman/Balmer).",
@@ -4069,7 +4069,7 @@
     "title": "Inter-level calculus over Q: every interaction has a boundary (vein A)",
     "topic": "A scale-flow (nondecreasing, bounded/unbounded), flow element vs role-limit, element excludes role-limit, a constant-element flow, an interaction (foundational), a finite side vs closure side, every interaction has a boundary, and directions distinct.",
     "role": "Vein-A leaf (inter-level boundary calculus). Self-contained (QArith).",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "межуровневые взаимодействия; потоки.",
@@ -4100,7 +4100,7 @@
     "title": "J-factor descent over Q: the Jarlskog factor as a bare-hierarchy wall",
     "topic": "n-angles/n-phases, CP count derived, CKM params for 3 gen, a wall type, J is a bare hierarchy, J same as lambda, and the taxonomy closed under J.",
     "role": "Wall-taxonomy leaf (J-factor). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "J-фактор (Jarlskog); CKM-параметры.",
@@ -4131,7 +4131,7 @@
     "title": "Kappa framework chain over Q: kappa is one extra posit (honest)",
     "topic": "A K-leaf, a kappa chain, a D4 chain, is-extra, named-in-floor, kappa one extra, D4 zero extra, stability carried by P4, kappa laws in the floor, and the chain never zero.",
     "role": "Honesty/posit-chain leaf (kappa). Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "kappa-цепь; D4-цепь; постулаты.",
@@ -4161,7 +4161,7 @@
     "title": "Kappa posit reduction over Q: kappa rests on two honest posits",
     "topic": "Metric/gauge DOF (4/3), DOF sum, kappa, kappa-4, sin^2w, a D4 posit and a DOF-model posit, kappa just/grounded, and kappa two posits.",
     "role": "Honesty/posit-reduction leaf (kappa). sin^2w context OVER-BRANDED. Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "метрические/калибровочные DOF; kappa.",
@@ -4223,7 +4223,7 @@
     "title": "L2-Dirac synthesis over Q: L2 -> chirality -> spin -> Dirac chain",
     "topic": "Chain steps L2-to-chirality, chirality-to-spin, spin-to-Dirac, lattice-zero-mode; no-chirality-no-Dirac, wrong dimension, integer vs half, the L2-to-Dirac chain, and each step necessary.",
     "role": "Distinction->SM synthesis (L2->Dirac). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "цепочка L2→хиральность→спин→Дирак.",
@@ -4361,7 +4361,7 @@
     "title": "L5 conservation over Q: energy/charge/momentum conserved from L5",
     "topic": "A distinction set with membership/subset, L5 preservation, conserved, L5 conservation, an energy distinction (10 at 0/1/2, 20 at 1, preserved, grows), info never lost, a charge distinction (conserved), a momentum distinction (conserved), and conservation monotone.",
     "role": "L5-law leaf (L5 -> conservation laws). Self-contained.",
-    "qed": 14, "admitted": 0, "axioms": 0,
+    "qed": 24, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "множества различений (энергия/заряд/импульс).",
@@ -4392,7 +4392,7 @@
     "title": "L5 core synthesis over Q: the L5 monotone-preservation grand statement",
     "topic": "A distinction set with membership/subset, L5 preservation, permutations, sub-chains 01/12/23/34, membership at various stages, lengths, and the L5 grand synthesis.",
     "role": "L5-law synthesis node. Self-contained.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "множества различений; цепи подмножеств.",
@@ -4454,7 +4454,7 @@
     "title": "L5 nat from hierarchy over Q: the naturals from the L5 level hierarchy",
     "topic": "A Level type, level-to-nat / nat-to-level (roundtrips), levels 0/1/2, Peano zero, successor injective, base not successor, level order/size, hierarchy irreflexive/transitive, decidable equality, and the order 0<1<2.",
     "role": "L5-law leaf (nat from the level hierarchy; with L5/Core). Self-contained.",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "уровни (Level); натуральные числа.",
@@ -4485,7 +4485,7 @@
     "title": "L5 phases synthesis over Q: the L5 phases consistent",
     "topic": "A synthesis aspect, phase-3 duality, conserved, phase-4 conservation (concrete), phase-5 energy (commutative, distinct), resolve, phase-6 resolution (total, deterministic), the L5 phases grand synthesis, and phases consistent.",
     "role": "L5-law synthesis node. Self-contained.",
-    "qed": 3, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "фазы L5 (дуальность/сохранение/энергия/разрешение).",
@@ -4578,7 +4578,7 @@
     "title": "L5 RG connection over Q: effective hbar runs to a classical limit",
     "topic": "An effective hbar (at 0/1/2/3), RG monotone (01/12/23), hbar positive, a classical-limit bound (small), an RG fixed point, RG preserves positivity, RG ratios, and hbar bounded below.",
     "role": "L5-law leaf (L5 <-> RG flow). Self-contained (QArith).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "эффективный hbar; RG-поток.",
@@ -4609,7 +4609,7 @@
     "title": "L5 structure preservation over Q: refinement order preserved by maps",
     "topic": "A structured distinction (level/index/finer/coarse/fine/finest), finer-than relations, finer transitive/irreflexive/asymmetric, structure preserved, identity/shift/compose preserve, an object-map preserving monotone, decidable equality, const not preserving, and shift-zero identity.",
     "role": "L5-law leaf (structure preservation under refinement). Self-contained.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "структурированные различения (finer/coarser); порядок измельчения.",
@@ -4671,7 +4671,7 @@
     "title": "Lambda antigravity computation over Q: lambda gives positive acceleration",
     "topic": "Equation-of-state parameters (matter/radiation/lambda/threshold), matter positive / lambda negative, antigravity iff w, a Newton G, accelerations (matter/lambda), lambda acceleration positive, the acceleration ratio, and lambda antigravity computed.",
     "role": "Gravity/cosmology leaf (lambda antigravity). Self-contained (QArith).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "параметры уравнения состояния; ускорение.",
@@ -4702,7 +4702,7 @@
     "title": "Lambda prediction over Q: a small positive lambda running with scale",
     "topic": "kappa, lambda at scale K, kappa^2, lambda at K0/K1, lambda always positive / never zero / decreasing, a lambda hierarchy, lambda from scale, different lambda, and the lambda structure.",
     "role": "Cosmology leaf (lambda prediction). Self-contained (QArith).",
-    "qed": 2, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "kappa; Lambda на масштабе K.",
@@ -4805,7 +4805,7 @@
     "title": "Three-fifths unification over Q: 3/5 is Cayley(1), the Born entry U00, and the 3-4-5 Schrodinger cosine - one identity, three roles",
     "topic": "The number 3/5 was proved three times in three clusters: cayley_at_1 (analysis), U00/born_rule_p2 (physics), and the 3-4-5 Schrodinger rotation cosine (process, cited). This file states once that they are the same number and (3/5)^2+(4/5)^2=1 is simultaneously Cayley-on-circle, Born p=2 normalization, and Schrodinger isometry.",
     "role": "Cross-cluster observation tying analysis/physics/process via 3/5; strengthens H63 (6th Cayley vein). Imports analysis.FourierCayleyConnection + physics.BornRuleFromUnitarity.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["ToS: analysis.FourierCayleyConnection", "ToS: physics.BornRuleFromUnitarity", "Stdlib: QArith, Qabs, Lqa"],
     "err": {
       "elements": "число 3/5 (= U00 Борна = cayley_eigenvalue 1 = косинус 3-4-5 поворота); пифагоров партнёр 4/5; тождество (3/5)^2+(4/5)^2=1.",
@@ -4947,7 +4947,7 @@
     "title": "Norm-form tower bridge: the Hurwitz tower (n=1,2,4,8) IS the rational-rotation closure ladder (n=2->SO(2,Q), n=4->SU(2)); Hurwitz {1,2,4,8} = why rotation groups close exactly there (candidate 8th thread)",
     "topic": "two_square at unit norm = SO(2,Q) closure (= rotation_compose_closed; the n=2 rung carrying vein F's geometry arm + the 3-4-5 object); four_square at unit norm = unit-quaternion/SU(2) closure (Spin(3), double cover of SO(3,Q)); eight_square = octonion Moufang loop. By Hurwitz only n=1,2,4,8 -- the Element-side rotation-group construction terminates at the octonions (dims 3,5,6,7 have no normed multiplication), a meta-finitization.",
     "role": "Cross-cluster bridge (stdlib HurwitzTower norm-form tower <-> rational rotation groups SO(2,Q)/SU(2)) -- candidate 8th thread; ties q-kinematics and vein F. Imports stdlib.HurwitzTower + stdlib.RationalRotationGroup.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["ToS: stdlib.HurwitzTower", "ToS: stdlib.RationalRotationGroup", "Stdlib: QArith, Lqa, ZArith"],
     "err": {
       "elements": "тождества суммы n квадратов (n=1,2,4,8); единичные элементы R/C/H/O; конкретные единицы (3/5,4/5) при n=2 и (1/2,1/2,1/2,1/2) при n=4.",
@@ -5187,7 +5187,7 @@
     "title": "Geometric levels: why n_metric = D(D+1)/2 = 10 (Level 0), not 20",
     "topic": "Defines three GeometricLevels (pointwise/first-deriv/second-deriv) with DOF formulas, and proves the 4D values 10 (symmetric metric, Level 0) and 20 (Riemann, Level 2), asserting U(1)_Y acts at Level 0 so n_ambient=10.",
     "role": "Self-contained (Lia/PeanoNat). Companion to MetricDOFJustification.v; both feed the sin^2(theta_W)=3/13 narrative. No downstream dependents.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lia", "Stdlib: PeanoNat"],
     "err": {
       "elements": "GeometricLevel; DOF_at_level; U1_level; n_ambient.",
@@ -5428,7 +5428,7 @@
       "rules": "локальная симметрия поточечна => Level 0 => ambient=10; только 10 даёт 3/13.",
       "p4": "конечные Q-вычисления (Element); 'только метрика совпадает с опытом' — подгонка ambient под желаемое число."
     },
-    "qed": 16, "admitted": 0, "axioms": 0,
+    "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith/Qabs/Lia/ZArith/Lqa"],
     "lemmas": [
       {"name": "sym_tensor_dim/sym_dim_2/3/4", "kind": "Definition/Lemma", "role": "симм.тензор D(D+1)/2; D=4 -> 10"},
@@ -5589,7 +5589,7 @@
     "title": "Minimal length adds no new posit: existence=P4, structure=theorem, value=gauge",
     "topic": "Decomposes the 'posited minimal length' into three components: existence is P4 (framework floor, not new), structure is a theorem (length_of_count determined by the unit L(1), forced by additivity), and value is a vacuous gauge — so none is a new physical postulate.",
     "role": "Imports foundation.MinimalLengthIsUnit. The 'true floor' of the MinimalLength* honesty cluster; refines the earlier 'Posited' tags. No downstream dependents.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["ToS: foundation.MinimalLengthIsUnit", "Stdlib: QArith", "Stdlib: Lqa"],
     "err": {
       "elements": "length g n=(length g 1)*n; значение калибровочно; нет нового поста.",
@@ -5723,7 +5723,7 @@
     "title": "SM gauge group [3,2,1] from nested distinctions (interpretive constraints)",
     "topic": "Defines a NestedDistinction (depth + roles-at-level), the SM distinction sm_distinction with decomposition [2,3,1], total 6 roles and 12 gauge generators, and three constraints (depth1 binary, depth2>=3 no-repeat, depth3 reflexive) it claims [2,3,1] uniquely satisfies — header admits the constraints are 'reasonable but partially interpretive'.",
     "role": "Foundation file 10/14 of the SM-from-distinction chain. Imports Distinction/ERRFromDistinction/LawsFromDistinction; defines nested_distinction_theorem_count := 25. Bottleneck per CLAUDE.md (sm_distinction, gauge_generators).",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["ToS: foundation.Distinction/ERRFromDistinction/LawsFromDistinction", "Stdlib: QArith/Lia/List/PeanoNat"],
     "err": {
       "elements": "NestedDistinction (depth, roles_at); декомпозиция [2,3,1]; всего 6 ролей.",
@@ -5965,7 +5965,7 @@
     "title": "Constructive ordinal arithmetic + epsilon_0: ordinals as limit processes (P4)",
     "topic": "Inductive Ord with OLim:(nat->Ord), nat embedding, omega, ord_add/mul/exp by recursion on b, the omega-tower, epsilon_0 = OLim omega_tower, an ord_lt relation, plus arithmetic identities and concrete computations.",
     "role": "Foundational ordinal type; replicated (partially) into P4_Eliminates_ATR.v. Self-contained (Lia/FunctionalExtensionality).",
-    "qed": 20, "admitted": 0, "axioms": 0,
+    "qed": 24, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lia, ZArith, List, FunctionalExtensionality"],
     "err": {"elements":"Ord (OZero/OSucc/OLim); nat_to_ord; omega; epsilon_0.","roles":"OLim f = предел процесса f: nat->Ord; ord_lt = порядок.","rules":"структурная рекурсия по второму аргументу; ord_add/mul/exp; omega_tower.","p4":"ординалы = ПРОЦЕССЫ; epsilon_0 = предел башни omega,omega^omega,... -- потенциальный, не завершённый объект."},
     "lemmas": [
@@ -6009,7 +6009,7 @@
     "title": "Transfinite predicate iteration along Ord notations as a Coq Fixpoint (claimed ATR0 elimination)",
     "topic": "Cantor-Bendixson-style CB_step and a generic iterate_pred over Ord (OLim = forall-k over fundamental sequence); proves zero/succ/limit equations, CB=iterate equivalence, finite-stage unfolding.",
     "role": "P4 'eliminates classical axioms' series; uses an inline copy of Ord. Self-contained (List/Lia/PeanoNat).",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, Lia, PeanoNat"],
     "err": {"elements":"Ord (инлайн); CB_step; CB_transfinite; iterate_pred.","roles":"структурная рекурсия по alpha устраняет аксиому ATR0; предельная стадия = пересечение по фундам. последовательности.","rules":"проверяльщик завершимости Coq -- единственный нужный принцип; OLim => forall k.","p4":"трансфинитная рекурсия = Fixpoint на индуктивном Ord (Element-конструкция стадия-за-стадией), не завершённая иерархия."},
     "lemmas": [
@@ -6031,7 +6031,7 @@
     "title": "nat as inductive RULE not completed SET: induction, recursion, finite boundedness",
     "topic": "Shows nat-induction, strong induction, factorial, partial sums, constant-sequence convergence, and finite-list boundedness all work via nat_rect without a completed infinite set; P4 reads nat as a generating rule.",
     "role": "P4 'eliminates classical axioms' series. Self-contained (Lia/PeanoNat/List).",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lia, PeanoNat, List"],
     "err": {"elements":"partial_sum; factorial; converges; finite list.","roles":"индукция = встроенное правило, не аксиома; nat = правило-генератор.","rules":"всё (суммы, пределы, сходимость) работает через nat_rect, не через 'множество всех nat'.","p4":"nat = ПРАВИЛО (индукция), не ОБЪЕКТ (завершённое множество); каждый n конечен (n<S n)."},
     "lemmas": [
@@ -6052,7 +6052,7 @@
     "title": "Pi-1-1 'collapse' to arithmetic via an abstract program-evaluator Parameter (caveat: questionable)",
     "topic": "Defines forall/exists over functions as forall/exists over program codes via Parameter eval_program; proves closure (conjunction/disjunction), negation (uses classic), and a 'hierarchy collapse' that holds only on eval_program's range.",
     "role": "P4 'eliminates classical axioms' series. The ONLY file in this batch with a Parameter (eval_program). Uses Classical_Prop. June 2026 wave-4 vacuity rollback: program_exists was exists c, c = c (vacuous) -> inhabited Program.",
-    "qed": 15, "admitted": 0, "axioms": 1,
+    "qed": 17, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: Lia, PeanoNat, List, Classical_Prop"],
     "err": {"elements":"Program=nat; eval_program (Parameter); P4_forall/exists_function.","roles":"второй порядок над функциями сведён к первому над кодами программ.","rules":"каждая функция = код программы, так forall f = forall c:nat.","p4":"при P4 функция = ПРОЦЕСС = программа; квантификация над функциями = над nat-кодами (арифметика)."},
     "lemmas": [
@@ -6074,7 +6074,7 @@
     "title": "P4 prohibits (not just replaces) completed infinity: a stage-bound vs all-at-once contradiction",
     "topic": "Defines CompletedInfSet, P4_stage_bounded, a bridge to stage-0 actuality; derives False from their conjunction; shows potential infinity is compatible, and prohibition is stronger than reinterpretation.",
     "role": "Hub of the P4Prohibits* cluster (imported by P4ProhibitsAC, P4ProhibitsImpredicative, P4ProhibitionSynthesis). Self-contained (PeanoNat/Lia).",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat, Lia"],
     "err": {"elements":"CompletedInfSet; P4_stage_bounded; potential_infinity; bridge.","roles":"P4 (конечная актуальность) → ограничение на каждой стадии → противоречие с завершённой ∞.","rules":"completed_inf + P4_bounded + bridge → False.","p4":"завершённая бесконечность НЕсовместима с P4 (мост делает все элементы актуальными на стадии 0, но стадия 0 ограничена); потенциальная -- совместима."},
     "lemmas": [
@@ -6115,7 +6115,7 @@
     "title": "P4 prohibits full AC-on-nat (via completed-infinity bridge), preserves finite L5 choice",
     "topic": "AC_on_nat yields a choice function whose graph is a CompletedInfSet (trivially: graph := fun _ => True), which P4 prohibits; finite_choice on {0..N-1} via head-of-list survives and is deterministic.",
     "role": "Part of P4Prohibits cluster; imports P4CompletedInfinity. The 'eliminate' counterpart is P4_Eliminates_AC.v.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat, Lia, List", "ToS: foundation.P4CompletedInfinity"],
     "err": {"elements":"AC_on_nat; choice_graph; finite_choice; L5_choose.","roles":"полный AC требует завершённого индекс-множества, P4 это запрещает; финитный выбор = голова списка.","rules":"AC_on_nat + P4 → completed_inf → противоречие.","p4":"полный AC даёт завершённый бесконечный объект (граф выбора), запрещённый P4; финитный выбор (L5) сохраняется."},
     "lemmas": [
@@ -6135,7 +6135,7 @@
     "title": "P4 + P1 dissolve Russell: irreflexive membership blocks self-reference, inductive types compatible",
     "topic": "russell_contradiction_without_P1 (standard Russell False), P1_blocks_russell (irreflexivity makes Russell's criterion trivially all), and nat as stage-bounded inductive type compatible with P4.",
     "role": "Part of P4Prohibits cluster; imports P4CompletedInfinity. Self-contained otherwise (PeanoNat/Lia). June 2026 wave-4 vacuity rollback: nat_is_inductive was exists m, n = m (vacuous) -> every n is 0 or a successor (real inductive structure).",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat, Lia", "ToS: foundation.P4CompletedInfinity"],
     "err": {"elements":"impredicative_prop; russell_criterion; member; nat_staged_actual.","roles":"импредикативность требует завершённой тотальности, P4 это запрещает; P1 (иерархия) блокирует самочленство.","rules":"P1 (иерархия) + P4 (конечность) растворяют Russell.","p4":"'все множества' = завершённая тотальность (запрещена P4); индуктивные типы строятся стадия-за-стадией (совместимы)."},
     "lemmas": [
@@ -6477,7 +6477,7 @@
     "title": "Primality of one: 1 = first distinction, 0 = absence (ToS counting reframing)",
     "topic": "Counting from distinctions starts at 1 (one distinction), 0 is the conceptually posterior absence; successor = a new distinction; 1 is the Q unit and generates Q. The numerical order 0<1 and the conceptual order are stated as dual.",
     "role": "Builds on foundation.Distinction and foundation.AsymmetricDistinction (distinction_of). Philosophical-foundation file (File 6 of 9); supplies the 1-before-0 framing reused in narrative layers.",
-    "qed": 15, "admitted": 0, "axioms": 0,
+    "qed": 19, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia List PeanoNat", "ToS: foundation.Distinction, foundation.AsymmetricDistinction"],
     "err": {
       "elements": "ToS_nat; счёт различений; 1 = первое различение, 0 = отсутствие.",
@@ -6790,7 +6790,7 @@
     "title": "Rational root theorem in the eigenvalue framing: a rational eigenvalue of an integer matrix is integer",
     "topic": "Generalizes the 2x2 'discriminant a perfect square' eigenvalue criterion to n x n via the rational root theorem: a rational eigenvalue p/q satisfying a pure characteristic equation lambda^(k+1)=m (companion of x^(k+1)-m) is an integer (q=1). The 2x2 (sqrt2) and degree-3 (cbrt2) are the k=1,2 instances.",
     "role": "Builds on algebra.RationalRootTest (nth_root_integer_or_irrational, coprime_div_pow_unit, the general Gauss lemma). The n x n frontier of the eigenvalue-rationality criterion; honestly notes the full arbitrary-monic case needs heavier matrix machinery.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia Znumtheory", "ToS: algebra.RationalRootTest"],
     "err": {
       "elements": "целочисл. матрица; char-уравнение lambda^(k+1)=m (companion); рациональное собств. значение p/q.",
@@ -6965,7 +6965,7 @@
     "title": "Riemann from connection: Christoffel from metric (torsion-free), Riemann from Gamma, flat=>zero curvature",
     "topic": "Symbolic 2D-over-Q chain: Levi-Civita Christoffel (first kind) from metric derivatives is torsion-free (symmetric in mu,nu); Riemann from Gamma is antisymmetric in mu,nu; a constant metric gives Gamma=0 gives Riemann=0 (flatness DERIVED). Closes metric->Gamma->Riemann; RicciContraction took Riemann as given.",
     "role": "Self-contained (QArith/Lqa); step 5 (closing) of the field-level gravity lift, feeding RicciContraction (step 4). Metric derivatives carried as free variables (not lattice differences); metric-compatibility not proved.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lqa"],
     "err": {
       "elements": "компоненты метрики g_mn и её производных dg (носители геометрии).",
@@ -7070,7 +7070,7 @@
     "title": "Scale-hierarchy synthesis: NS energy cascade and RG coupling flow are one monotone scale flow",
     "topic": "Unifies two arenas as monotone scale flows f:nat->Q: the NS truncated enstrophy is non-decreasing (Element if bounded / role-limit at the alpha=2 wall), the RG sub-critical flow is non-increasing (convergent Element), the RG super-critical flow is non-decreasing (runaway role-limit). The Element/role-limit boundary = the closure of a monotone scale flow.",
     "role": "Builds on foundation.ShellCascadeNS (enstrophy_monotone), foundation.CascadeBoundary, foundation.RGCascadeReal (rg_sub_decreasing, rg_super_increasing). CAPSTONE of the scale-hierarchy/cascade direction; the first 'dynamization of the ToS hierarchy'.",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia Lqa", "ToS: foundation.ShellCascadeNS, foundation.CascadeBoundary, foundation.RGCascadeReal"],
     "err": {
       "elements": "два scale-процесса (Omega_N, rg_iterate); две FlowSides.",
@@ -7800,7 +7800,7 @@
     "title": "Transfinite induction PROVEN (no axiom): well-foundedness of ord_lt by structural induction",
     "topic": "Proves ord_lt (from Ordinal.v) is well-founded via acc_succ + structural induction on Ord, then derives transfinite induction, transfinite recursion, nat-induction as a special case, and induction at OZero/OSucc/omega/epsilon_0.",
     "role": "Set-theory foundation. Imports Ordinal.v + Stdlib Wellfounded. Provides transfinite_ind/transfinite_rec for downstream ordinal reasoning. 0 new axioms (key claim).",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Wellfounded", "ToS: Ordinal"],
     "err": {
       "elements": "Ord (OZero/OSucc/OLim), ord_lt, точки доступности Acc.",
@@ -7977,7 +7977,7 @@
     "title": "The universal diagonal (Lawvere): Cantor = halting = Russell as ONE machine-checked instance",
     "topic": "Lawvere's theorem (point-surjection A->(A->B) forces every g:B->B to have a fixed point) and its contrapositive no-go; instantiated with B=bool, g=negb to prove Cantor (no onto A->(A->bool)), no_universal_decider (halting), russell (membership table) by IDENTICAL proofs; Goedel tagged/cited (logical negation, provability model not built).",
     "role": "Direction Delta3 / uniqueness D (paradox-diagonal unification). Self-contained, 0 axioms, fully constructive (pointwise surjectivity, no funext). Cites ShrinkingIntervals (Cantor) and src/cs/HaltingRoleLimit (halting); ties to H1 role-limit boundary.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Bool"],
     "err": {
       "elements": "тип объекта A; двузначное B (bool) и его эндокарта; диагональный элемент f a0 a0.",
@@ -8012,7 +8012,7 @@
     "title": "Universal inter-level interaction calculus: the level-spine as one monotone-flow structure",
     "topic": "Scale flows nat->Q with the dichotomy element_excludes_role_limit (bounded vs unbounded); the two directions (generation up = nondecreasing, convergence down = nonincreasing) as the two signs of monotonicity, demonstrated on step u=u^2 (u=2 escapes to 256, u=1/2 descends to 1/256, u=1 fixed); a registry of five directions H1-H4+Cascade with Element/role-limit verdicts.",
     "role": "Final synthesis capstone (direction N5) over the hierarchy/cascade cluster. Standalone (Stdlib only). Replicates dichotomy from InterLevelCalculus.v; registry entries proved in their own files.",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia Lqa"],
     "err": {
       "elements": "потоки nat->Q; step-карта u|->u^2; пять тегов направлений; вердикты.",
@@ -8080,7 +8080,7 @@
     "title": "The framework vacuum is necessarily antigravity: positive + homogeneous => rho+3p = -2rho < 0",
     "topic": "Replicates rho_vac(K)=1/(1+K) (>0, necessary); homogeneity + first law force p=-rho (w=-1), hence the gravitational source rho+3p = -2rho < 0 at every scale K (antigravity), with magnitude decreasing with K but sign robust.",
     "role": "Foundation/cosmology file connecting hint (1) to VacuumNecessity's cc_process. Self-contained (Stdlib only; cc_process replicated). Synthesis-level (links vacuum-necessity + antigravity condition).",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lqa ZArith Lia"],
     "err": {
       "elements": "rho_vac(K)=1/(1+K) (содержание вакуума, >0 необходимо).",
@@ -8281,7 +8281,7 @@
     "title": "Volume = number in D dimensions: count s^D, dimension from scaling, Hauptvermutung open",
     "topic": "vol_D D s := s^D (number = volume); 1D recovers H19 (linear), 4D gives s^4; dimension recovered from doubling (vol_D D (2s)=2^D*vol_D D s, Myrheim-Meyer); same D sets metric DOF (4->10, Malament); unique-manifold limit (Hauptvermutung) marked Conjectural.",
     "role": "Q3 of the open agenda; extends NumberIsVolume (H19) and Malament DOF (H20) to D dims. Standalone (Stdlib Arith/Lia). Honestly separates Proven core from Conjectural wall.",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith Lia"],
     "err": {
       "elements": "vol_D D s := s^D; vol_D 1 s = s (H19); vol_D D (2s)=2^D vol_D D s; metric_dof 4 = 10.",
@@ -8419,7 +8419,7 @@
     "title": "sin^2(theta_W) = 3/13 as a degrees-of-freedom fraction over Q (DOF counting, zero free parameters)",
     "topic": "Three steps: U(1)_Y geometric (depth-2 reflexive = phase), SU(3) confined (excluded from EW mixing), mixing = DOF fraction by P1; r = dim(SU2)/n_metric = 3/10, sin^2 = r/(1+r) = 3/13 = 0.2308, vs observed 0.2312 (error < 1/1000); other DOF choices (8/10,1/10,3/4,3/8) shown to miss.",
     "role": "Foundation 'closes the last gap in sin^2(theta_W)=3/13'. Reused by ThreeFormulasBridge.v and ProcessRGWeinberg context. Standalone (Stdlib only). The project's flagship over-branded numerical claim.",
-    "qed": 21, "admitted": 0, "axioms": 0,
+    "qed": 23, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Bool Lqa"],
     "err": {
       "elements": "калибровочные DOF (dim SU2=3); метрические DOF (n_metric=10); угол смешивания.",
@@ -9622,7 +9622,7 @@
     "title":  "Finite-game determinacy rolls back to backward induction on a finite tree: a total computable function, no completed tower",
     "topic":  "Rolls back the 'wall' of Borel/Martin determinacy: on a FINITE game tree the winner ('whoever moves') is computed by BACKWARD INDUCTION (mover_wins) as a total computable bool, with no iterated-power-set tower. The completed infinite tower is the ZFC packaging; the Borel extension is a process-indexed role-type hierarchy (NOT-yet-invoked-as-process), not a wall.",
     "role":  "Part of the process-hierarchy / former-walls direction. Self-contained (Stdlib List Bool). Cited by FormerWallsLedger.v (the WBorelTower entry) and the companion FiniteWqoPigeonhole.v; the full ascent lives in DeterminacyAscent.v (finite rung 0-ax + open rung = LPO).",
-    "qed":  2,
+    "qed":  9,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -11168,7 +11168,7 @@
     "title":  "wqo as a process over decidable orders: minimal-bad-sequence selection without Dependent Choice (0 axioms)",
     "topic":  "Stage 4 of the Process-Hierarchy direction: over (ℕ,≤) no bad sequence exists, any order-reflecting ℕ-measure pulls back wqo, and the Nash-Williams minimal-bad-sequence choice becomes the deterministic least-successor process dc_chain — all 0-axiom, with full Kruskal flagged as a horizon-ascent (Π¹₁-CA₀), not a binary wall.",
     "role":  "Process-Hierarchy / determinacy-ascent file. Imports settheory.KruskalTree (is_wqo, wqo_nat_le) and cs.CountableDependentChoiceFree (dc_chain, next, next_least) — a BRIDGE that re-uses the vein-B no-DC chain to give the wqo method a process reading. Companion to ProcessHierarchy*/Determinacy*/FormerWalls*.",
-    "qed":  4,
+    "qed":  5,
     "admitted":  0,
     "axioms":  0,
     "imports":  [

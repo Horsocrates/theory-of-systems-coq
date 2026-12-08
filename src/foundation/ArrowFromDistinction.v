@@ -3,7 +3,7 @@
     Roles:    asymmetry -> direction, distinction -> ordering
     Rules:    time_from_distinction, second_law_structural
     Status:   Foundation File 9 of 9
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -199,4 +199,4 @@ Proof.
   - exact arrows_agree.
 Qed.
 
-Definition arrow_theorem_count := 20%nat.
+Definition arrow_theorem_count := 16%nat.

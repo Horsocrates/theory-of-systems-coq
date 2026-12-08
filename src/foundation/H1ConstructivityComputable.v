@@ -21,7 +21,7 @@
       бежит и сортирует матрицы атласа по Δ. ЧЕСТНО: степень 2; степень-3 (H8) — следующий рунг (инфра GeneralCbrt
       готова). Уровень: `синтез` (вычислимая+рефлективная форма decide_elementZ + запуск как вентиль атласа).
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

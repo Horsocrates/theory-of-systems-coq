@@ -3,7 +3,7 @@
     Roles:    [3,2,1] + chiral + anomaly cancellation → SM content UNIQUE
     Rules:    Trivial solution (Y=0) is vector-like → rejected by chirality
     Status:   Foundation File 21 of 22
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -271,4 +271,4 @@ Proof.
   - exact sm_has_cq.
 Qed.
 
-Definition chiral_anomaly_theorem_count := 25%nat.
+Definition chiral_anomaly_theorem_count := 16%nat.

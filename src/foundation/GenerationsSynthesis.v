@@ -3,7 +3,7 @@
     Roles:    synthesis of L4 + CP → 3 gen
     Rules:    3 = minimum for CP = L4 stops here
     Status:   Foundation File 13 of 14
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -121,4 +121,4 @@ Proof.
   - repeat split; reflexivity.
 Qed.
 
-Definition generations_synthesis_theorem_count := 10%nat.
+Definition generations_synthesis_theorem_count := 7%nat.

@@ -38,7 +38,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 32 | `src/analysis/Continuity.v` | 6 | 1 | 0 |
 | — | `src/analysis/DiscreteBolzanoWeierstrass.v` | 3 | 1 | 0 |
 | 33 | `src/analysis/DominatedConvergence.v` | 6 | 1 | 0 |
-| — | `src/analysis/EulerTrajectoryGeneral.v` | 19 | 1 | 0 |
+| 2133 | `src/analysis/EulerTrajectoryGeneral.v` | 19 | 1 | 0 |
 | 35 | `src/analysis/FourierBasis.v` | 1 | 1 | 0 |
 | 36 | `src/analysis/FourierBranchSynthesis.v` | 1 | 1 | 0 |
 | 42 | `src/analysis/FourierLaplacian.v` | 1 | 1 | 0 |
@@ -143,7 +143,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 277 | `src/foundation/H1AlgebraicDecider.v` | 3 | 3 | 0 |
 | 278 | `src/foundation/H1AlgebraicElement.v` | 3 | 2 | 1 |
 | 290 | `src/foundation/IndivisibleDistinction.v` | 2 | 1 | 0 |
-| — | `src/foundation/KnowledgeDeterminacy.v` | 1 | 1 | 0 |
+| 2023 | `src/foundation/KnowledgeDeterminacy.v` | 1 | 1 | 0 |
 | 298 | `src/foundation/L5_as_Theorem.v` | 1 | 1 | 0 |
 | 302 | `src/foundation/L5_NatFromHierarchy.v` | 14 | 2 | 0 |
 | 1885 | `src/foundation/LandauerFromP4.v` | 1 | 1 | 0 |
@@ -296,7 +296,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/process/ProcessEulerCayleyUnification.v` | 19 | 2 | 0 |
 | — | `src/process/ProcessEulerRefinement.v` | 11 | 2 | 0 |
 | 773 | `src/process/ProcessEVT.v` | 8 | 1 | 0 |
-| — | `src/process/ProcessExpLadder.v` | 32 | 4 | 0 |
+| 2075 | `src/process/ProcessExpLadder.v` | 32 | 4 | 0 |
 | 776 | `src/process/ProcessExpProcess.v` | 11 | 3 | 0 |
 | 779 | `src/process/ProcessFastWalsh.v` | 9 | 1 | 0 |
 | — | `src/process/ProcessFastWalshCost.v` | 8 | 1 | 0 |
@@ -323,7 +323,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/process/ProcessHeatProcess.v` | 26 | 2 | 0 |
 | 850 | `src/process/ProcessIntegral.v` | 29 | 3 | 0 |
 | 852 | `src/process/ProcessIVT.v` | 11 | 1 | 0 |
-| — | `src/process/ProcessL1Integrable.v` | 45 | 3 | 0 |
+| 2082 | `src/process/ProcessL1Integrable.v` | 45 | 3 | 0 |
 | 856 | `src/process/ProcessL2Bessel.v` | 4 | 1 | 0 |
 | 857 | `src/process/ProcessL2BesselGeneral.v` | 9 | 2 | 0 |
 | 858 | `src/process/ProcessL2CauchySchwarz.v` | 8 | 1 | 0 |
@@ -1302,7 +1302,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/analysis/EulerTrajectoryGeneral.v`
+## #2133 — `src/analysis/EulerTrajectoryGeneral.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -2555,21 +2555,21 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | II.4 Бинарный путь число как количество двоичного выбора, стр. 996 | верно | Шапка Binarity.v (:2–4): «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth», «R: Binary = derived from distinction. Shannon bit = 1 distinction.» Третья строка шапки и комментарий :62 («Binary code DERIVED from L2+L3») говорят больше, чем код и чем глава: в коде Side не выводится, а глава различает структурный бит и бит Шеннона. |
 | _файл целиком_ |  |  | II.4 Бинарный путь число как количество двоичного выбора, стр. 1123 | верно | Сноска 3 (знак — стр. 976). Шапка Binarity.v:2–3: «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth». Шапка не имеет принятого в проекте вида (нет строк Roles и STATUS); действительный счёт файла — 17 Qed, 0 Axiom. |
 | _файл целиком_ | файл |  | III.1 Целые числа координатная разметка, стр. 1090 | верно | упоминание файла; проверено существование |
-| `Side` (11) | Inductive | Closed under the global context | II.1 Первичность единицы, стр. 1952 | верно | Inductive Side := Marked \| Unmarked (Binarity.v:11); DistinctionSide определён через него. |
-| `Side` (11) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 122, 160, 162, 185, 192, 198, 199, 201 | верно | Inductive Side := Marked \| Unmarked. (Binarity.v:11) — дословно. Типов с именем Side в src шесть; глава называет файл Binarity.v. |
-| `Side` (11) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 122, 160, 162, 185, 192, 198, 199, 201 | верно | Статус назван честно: обе леммы суть свойства объявления индуктивного типа (discriminate; destruct), законы посылками в них не входят. С 13.11.2026 для самой записи Distinction различие сторон — теорема: sides_distinct : forall D, positive D <> negative D и sides_not_equivalent (DistinctionCoDefinition.v:125, :117; используют оба поля), «третьего нет» из со-определения — binarity_from_codefinition (:193); все Closed under the global context. К типу Side эти теоремы не относятся. |
-| `Side` (11) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 122, 160, 162, 185, 192, 198, 199, 201 | верно | Binarity.v:11, :13, :16. Третья лемма о сторонах в том же файле, exactly_two_sides (:19), повторяет L3_exhaustive (сноска 1 главы). |
-| `Side` (11) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 122, 160, 162, 185, 192, 198, 199, 201 | верно | Согласуется с кодом: Side — отдельный индуктивный тип (Binarity.v:11); обоснование законами дано в прозе § 4.2, в коде — две леммы о конструкторах без посылок-законов. |
-| `L2_exclusive` (13) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 193, 1011, 1121 | верно | Lemma L2_exclusive : Marked <> Unmarked (Binarity.v:13), доказательство — discriminate. Closed under the global context. Формулировка главы дословна. |
-| `L2_exclusive` (13) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 193, 1011, 1121 | верно | Lemma L2_exclusive : Marked <> Unmarked (Binarity.v:13). Closed under the global context. |
-| `L3_exhaustive` (16) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 194, 1013, 1121, 1121 | верно | Lemma L3_exhaustive : forall s : Side, s = Marked \/ s = Unmarked (Binarity.v:16); доказательство — разбор случаев индуктивного типа (destruct s). Closed under the global context: закон исключённого третьего (Classical_Prop.classic) в лемму не входит, исчерпанность есть свойство объявления типа. Глава говорит это словами «иного типом не предусмотрено». |
-| `L3_exhaustive` (16) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 194, 1013, 1121, 1121 | верно | Lemma L3_exhaustive : forall s : Side, s = Marked \/ s = Unmarked (Binarity.v:16), доказательство — destruct s. Closed under the global context. Формулировка главы дословна. |
-| `L3_exhaustive` (16) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 194, 1013, 1121, 1121 | верно | Lemma L3_exhaustive : forall s : Side, s = Marked \/ s = Unmarked (Binarity.v:16). Closed under the global context. |
-| `exactly_two_sides` (19) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 1121 | верно | Сноска 1 (знак — стр. 199). Lemma exactly_two_sides : forall s : Side, s = Marked \/ s = Unmarked (Binarity.v:19), Proof. exact L3_exhaustive. Qed. Closed under the global context. Оценка главы точна. |
-| `two_pow` (23) | Fixpoint | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 377, 1018, 1046, 1123 | верно | Fixpoint two_pow (Binarity.v:23) — функция 2^K; Definition microstates (n : nat) : nat := two_pow n (:53); new_dist_doubles : microstates (S K) = 2 * microstates K (:58) и pow_double (:68) — раскрытие определения two_pow (simpl; reflexivity). «Число состояний» здесь по определению есть 2^K: объекта, состояния которого считались бы, в файле нет. Слово «заготовки» это покрывает. |
-| `two_pow` (23) | Fixpoint | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 377, 1018, 1046, 1123 | верно | two_pow K — функция 2^K (Binarity.v:23), microstates := two_pow (:53); с типом BitString они не связаны, утверждения о числе записей длины K в src нет. Статус «заготовка» назван. Связь проверена в пробном файле (Closed under the global context): перечисление записей длины K полно, без повторов и имеет длину microstates K (bitstrings_of_length_count); всякое такое перечисление имеет длину two_pow K (bitstrings_count_is_forced). |
-| `microstates` (53) | Definition | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 378, 1018, 1046, 1123 | верно | исправлено 14.11 (Часть II, шаг 5, слово автора): было «комбинаторные». Леммы Binarity.v о two_pow (pow_monotone, pow_positive, pow_double, new_dist_doubles и значения) — арифметика функции 2^K; счёта объектов в них нет. Все Closed under the global context. |
-| `microstates` (53) | Definition | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 378, 1018, 1046, 1123 | верно | Верно: в Binarity.v и BitStringCount.v об энтропии — только комментарии; теорем нет. |
+| `Side` (12) | Inductive | Closed under the global context | II.1 Первичность единицы, стр. 1952 | верно | Inductive Side := Marked \| Unmarked (Binarity.v:11); DistinctionSide определён через него. |
+| `Side` (12) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 122, 160, 162, 185, 192, 198, 199, 201 | верно | Inductive Side := Marked \| Unmarked. (Binarity.v:11) — дословно. Типов с именем Side в src шесть; глава называет файл Binarity.v. |
+| `Side` (12) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 122, 160, 162, 185, 192, 198, 199, 201 | верно | Статус назван честно: обе леммы суть свойства объявления индуктивного типа (discriminate; destruct), законы посылками в них не входят. С 13.11.2026 для самой записи Distinction различие сторон — теорема: sides_distinct : forall D, positive D <> negative D и sides_not_equivalent (DistinctionCoDefinition.v:125, :117; используют оба поля), «третьего нет» из со-определения — binarity_from_codefinition (:193); все Closed under the global context. К типу Side эти теоремы не относятся. |
+| `Side` (12) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 122, 160, 162, 185, 192, 198, 199, 201 | верно | Binarity.v:11, :13, :16. Третья лемма о сторонах в том же файле, exactly_two_sides (:19), повторяет L3_exhaustive (сноска 1 главы). |
+| `Side` (12) | Inductive | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 122, 160, 162, 185, 192, 198, 199, 201 | верно | Согласуется с кодом: Side — отдельный индуктивный тип (Binarity.v:11); обоснование законами дано в прозе § 4.2, в коде — две леммы о конструкторах без посылок-законов. |
+| `L2_exclusive` (14) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 193, 1011, 1121 | верно | Lemma L2_exclusive : Marked <> Unmarked (Binarity.v:13), доказательство — discriminate. Closed under the global context. Формулировка главы дословна. |
+| `L2_exclusive` (14) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 193, 1011, 1121 | верно | Lemma L2_exclusive : Marked <> Unmarked (Binarity.v:13). Closed under the global context. |
+| `L3_exhaustive` (17) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 194, 1013, 1121, 1121 | верно | Lemma L3_exhaustive : forall s : Side, s = Marked \/ s = Unmarked (Binarity.v:16); доказательство — разбор случаев индуктивного типа (destruct s). Closed under the global context: закон исключённого третьего (Classical_Prop.classic) в лемму не входит, исчерпанность есть свойство объявления типа. Глава говорит это словами «иного типом не предусмотрено». |
+| `L3_exhaustive` (17) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 194, 1013, 1121, 1121 | верно | Lemma L3_exhaustive : forall s : Side, s = Marked \/ s = Unmarked (Binarity.v:16), доказательство — destruct s. Closed under the global context. Формулировка главы дословна. |
+| `L3_exhaustive` (17) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 194, 1013, 1121, 1121 | верно | Lemma L3_exhaustive : forall s : Side, s = Marked \/ s = Unmarked (Binarity.v:16). Closed under the global context. |
+| `exactly_two_sides` (20) | Lemma | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 1121 | верно | Сноска 1 (знак — стр. 199). Lemma exactly_two_sides : forall s : Side, s = Marked \/ s = Unmarked (Binarity.v:19), Proof. exact L3_exhaustive. Qed. Closed under the global context. Оценка главы точна. |
+| `two_pow` (24) | Fixpoint | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 377, 1018, 1046, 1123 | верно | Fixpoint two_pow (Binarity.v:23) — функция 2^K; Definition microstates (n : nat) : nat := two_pow n (:53); new_dist_doubles : microstates (S K) = 2 * microstates K (:58) и pow_double (:68) — раскрытие определения two_pow (simpl; reflexivity). «Число состояний» здесь по определению есть 2^K: объекта, состояния которого считались бы, в файле нет. Слово «заготовки» это покрывает. |
+| `two_pow` (24) | Fixpoint | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 377, 1018, 1046, 1123 | верно | two_pow K — функция 2^K (Binarity.v:23), microstates := two_pow (:53); с типом BitString они не связаны, утверждения о числе записей длины K в src нет. Статус «заготовка» назван. Связь проверена в пробном файле (Closed under the global context): перечисление записей длины K полно, без повторов и имеет длину microstates K (bitstrings_of_length_count); всякое такое перечисление имеет длину two_pow K (bitstrings_count_is_forced). |
+| `microstates` (54) | Definition | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 378, 1018, 1046, 1123 | верно | исправлено 14.11 (Часть II, шаг 5, слово автора): было «комбинаторные». Леммы Binarity.v о two_pow (pow_monotone, pow_positive, pow_double, new_dist_doubles и значения) — арифметика функции 2^K; счёта объектов в них нет. Все Closed under the global context. |
+| `microstates` (54) | Definition | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 378, 1018, 1046, 1123 | верно | Верно: в Binarity.v и BitStringCount.v об энтропии — только комментарии; теорем нет. |
 
 ---
 
@@ -3359,7 +3359,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/KnowledgeDeterminacy.v`
+## #2023 — `src/foundation/KnowledgeDeterminacy.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -6524,7 +6524,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/process/ProcessExpLadder.v`
+## #2075 — `src/process/ProcessExpLadder.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -7109,7 +7109,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/process/ProcessL1Integrable.v`
+## #2082 — `src/process/ProcessL1Integrable.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -9652,7 +9652,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/Sqrt2Processes.v`
+## #2130 — `src/Sqrt2Processes.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|

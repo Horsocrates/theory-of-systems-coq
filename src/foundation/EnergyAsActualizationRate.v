@@ -42,7 +42,7 @@
       (мягчайший ToS-принцип), единицы. Мост не чужероден — это слой скоростей ToS + мягкий принцип. Уровень:
       `редукция тепло-моста к ToS-процесс-скорости + равнораспределение + названные остатки`.
 
-    STATUS: 6 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 5 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
