@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 5323 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 5330 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -327,11 +327,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A pi approximation, beta_0 (and SU(3)), the AF condition for SU(3)/SU(2)/SU(N) with 3 generations, monotonicity in N_c, the SU(3)/SU(2) bounds (fail at 9/6 generations), max generations, three is the minimum non-binary, and N_strong=3.
 - **Role.** SM-physics leaf (asymptotic freedom). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ beta_0; число цветов N_c; число поколений. _Roles:_ асимптотическая свобода = роль (знак beta); граница поколений. _Rules:_ af_su3_3gen; af_su3_fails_9; N_strong_is_3. _P4:_ конечные оценки beta над Q (Element); граница max-поколений из знака beta; SM-framing OVER-BRANDED.
 - **Classical counterpart.** The one-loop beta-function sign (asymptotic freedom for SU(N) with few generations, the 11N/3 - 2nf/3 bound) is standard QCD; NEW only as a rational instance bounding the max generations and identifying N_strong=3.
 - **Tags.** foundation, asymptotic-freedom, qcd, over-branded, methods
+- **Notes.** 08.12.2026 (аудит foundation, шаг 35, слово автора «Все А - делай»: 198-а): слова приведены к формулам на 10 строках. Что держат формулы: af_condition N_c n_gen — неравенство 4 * n_gen < 11 * N_c; при заданном N_c оно ограничивает число поколений сверху (8 при N_c = 3, 5 при N_c = 2), при трёх поколениях — N_c снизу. Число цветов условие не выделяет: при трёх поколениях оно выполнено для 2, 4, 5 и всякого N_c >= 2; N_strong_is_3 — имя, формула держит три факта о числе 3. three_is_min_nonbinary — факт о натуральных числах (3 — наименьшее число, большее 2); порог «больше двух» и выбор наименьшего — посылки, названными посылками они стоят в GaugePositReduction.v (no_repeat_binary, L4_minimal_level1, min_level1_is_3). Вложенное различение, конфайнмент и L4 ни в одну формулу файла не входят. Новый раздел (два утверждения, без аксиом): beta_0_pos_iff_af (при двух сортах кварков на поколение beta_0 положителен тогда и только тогда, когда условие выполнено — для всех N_c и n_gen; прежде связь была проверена в одной точке) и af_three_gen_iff (при трёх поколениях условие выполнено тогда и только тогда, когда N_c >= 2). В конце файла — итоговая заметка. Счёт: 19 Qed (было 17), все без аксиом.
 
 **Lemmas (3):**
 
@@ -3011,11 +3012,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** n_cp_phases, has_cp_violation, no CP for 1/2 generations, yes CP for 3/4, min generations for CP, three is minimum, L4 stops at 3, no CP below 3, CP from 3, phase counts grow, and three generations match experiment.
 - **Role.** Distinction->SM leaf (generations from L4; CLAUDE.md key defs n_cp_phases/min_generations_for_cp). CP-needs-3 real, count-cap OVER-BRANDED. Self-contained.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ число CP-фаз; число поколений. _Roles:_ поколения = роль; L4 ограничивает 3; CP требует ≥3. _Rules:_ min_generations_for_cp; three_is_minimum; L4_stops_at_3. _P4:_ конечный счёт фаз (Element); CP требует ≥3 поколений (РЕАЛЬНО); L4-ограничение сверху OVER-BRANDED.
 - **Classical counterpart.** That CP violation requires >=3 fermion generations (the Jarlskog/CKM phase needs 3) is standard particle physics; NEW is the ToS framing that L4 caps the count at 3 (the SM-from-distinction part is OVER-BRANDED, but CP-needs-3 is real).
 - **Tags.** foundation, generations, cp, over-branded, methods
+- **Notes.** 08.12.2026 (аудит foundation, шаг 35, слово автора «Все А - делай»: 195-а): слова приведены к формулам на 14 строках. Что держат формулы: формула n_cp_phases n = (n-1)(n-2)/2 взята из физики определением; доказано, что нарушения CP нет при n <= 2 (no_cp_below_3) и есть от трёх (cp_from_3), то есть нижняя граница «не меньше трёх». Закон L4 («остановиться на наименьшем достаточном») стоит в комментариях и ни в одну формулу не входит: L4_stops_at_3 — имя, формула держит пять сосчитанных значений; четвёртое поколение счётом не исключено (yes_cp_4gen); импорт LawsFromDistinction не использован ни одним утверждением. Константа min_generations_for_cp — число 3 по определению. Опытное число (LEP) стоит в комментарии, в формулы не входит. Новый раздел (два утверждения, без аксиом): cp_violation_iff_at_least_3 (нарушение CP есть тогда и только тогда, когда поколений не меньше трёх: нижняя граница и открытость всех чисел от трёх) и min_generations_is_least (константа — наименьшее число с нарушением CP). Итог: «ровно три» = нижняя граница (доказана) + берётся наименьшее (посылка; названной посылкой она стоит в GenerationsPositReduction.v). В конце файла — итоговая заметка. Счёт: 14 Qed (было 12), все без аксиом.
 
 **Lemmas (2):**
 
@@ -3039,11 +3041,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** n_cp_phases, CP false at 2 / true at 3, no CP below 3, a generations lower bound, L4 minimal generations, generations unique, three is L4-minimal, a framework posit and an L4-min posit, count just, exactly-3 just (two posits), and exactly costs one more posit.
 - **Role.** Honesty/posit-reduction leaf for generations. Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ CP-фазы; число поколений; постулаты. _Roles:_ редукция = роль; «ровно 3» на ДВУХ постулатах (framework + L4-min). _Rules:_ exactly3_two_posits; generations_lower_bound; exactly_costs_one_more_posit. _P4:_ конечный счёт (Element); ЧЕСТНО: нижняя граница 3 обоснована, «ровно 3» стоит +1 постулат.
 - **Classical counterpart.** No classical counterpart — an HONEST posit-reduction showing 'exactly 3 generations' rests on two posits (framework + L4-minimality) beyond the CP lower bound.
 - **Tags.** foundation, honesty, generations, posit-reduction, methods
+- **Notes.** 08.12.2026 (аудит foundation, шаг 35, слово автора «Все А - делай»: 197-а): слова приведены к формулам на 9 строках. Что держат формулы: generations_lower_bound (для нарушения CP нужно не меньше трёх поколений), generations_unique (наименьшее число поколений с нарушением CP равно трём) и three_is_L4_minimal; L4-минимальность входит посылкой, определённой как наименьший элемент множества (is_minimal), из закона L4 она формулой не выводится. Слова «цена постулата сосчитана» приведены к «записана в ведомость»: count_just и exactly3_just — два дерева, записанные рукой, леммы считают их листья (2 = 1 + 1); деревья не связаны с теоремами файла никаким отношением, а framework_posit и L4min_posit — один и тот же терм Posit. Новый раздел (два утверждения, без аксиом): cp_4_true (при четырёх поколениях нарушение CP есть) и minimality_premise_is_needed (с посылкой минимальности число равно трём; без неё из нарушения CP «три» не следует) — утверждение о самой посылке, а не о ведомости. В конце файла — итоговая заметка. Счёт: 12 Qed (было 10), все без аксиом.
 
 **Lemmas (2):**
 
@@ -3067,11 +3070,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Three generations derived, the derivation chain, three-gen physics, two-gen insufficient, four-gen unnecessary, and experimental match.
 - **Role.** Distinction->SM synthesis (three generations). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ поколения; цепочка вывода. _Roles:_ узел-синтез: три поколения «выведены». _Rules:_ three_generations_derived; two_gen_insufficient; four_gen_unnecessary. _P4:_ конечная цепочка (Element); три поколения; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a synthesis claiming three generations derived (two insufficient, four unnecessary) matching experiment (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, generations, synthesis, over-branded, methods
+- **Notes.** 08.12.2026 (аудит foundation, шаг 35, слово автора «Все А - делай»: 196-а): слова приведены к формулам на 16 строках. Что держат формулы: семь прежних утверждений — значения счёта при n от 1 до 4 и константа min_generations_for_cp, равная трём по определению; three_generations_derived и experimental_match — имена (первое держит 3 = 3 и два значения, второе — 3 = 3). В цепочке шапки шаги 2–4 доказаны (GenerationsFromL4.v), шаг 1 (асимметрия требует нарушения CP) и шаг 5 (L4: остановиться на наименьшем достаточном) ни в одну формулу файла не входят; four_gen_unnecessary показывает, что нарушение CP есть и при трёх, и при четырёх — запрета четвёртого поколения в формулах нет; three_gen_physics держит одну фазу и сумму 1 + 3 = 4; опытное число стоит в комментарии. Ссылка шапки исправлена: balance_impossible стоит в MatterAsymmetry.v. Новое утверждение (без аксиом): generations_forced_open_selected — вынуждено (для нарушения CP нужно не меньше трёх поколений), открыто (счёт не исключает ни одного числа от трёх), выбрано (если число поколений — наименьшее с нарушением CP, оно равно трём; посылка «берётся наименьшее» — шаг 5 цепочки, здесь не выводится). В конце файла — итоговая заметка. Счёт: 8 Qed (было 7), все без аксиом.
 
 **Lemmas (1):**
 

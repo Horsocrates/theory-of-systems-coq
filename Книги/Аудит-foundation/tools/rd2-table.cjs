@@ -185,6 +185,15 @@ o.push('- Свод находок: `чтение-законы-2/находки.t
 o.push('- Задание помощникам: `чтение-законы-2/задание-помощникам.md`; механические факты: `чтение-законы-2/факты-группа-*.md`.');
 o.push('- Инструменты: `tools/rd2-facts.cjs`, `tools/rd2-table.cjs`, `tools/blk-findings.cjs`, `tools/blk-check-quotes.cjs`.');
 o.push('');
+// раздел 6 «Ход исправлений» ведётся шагами (скрипты шагов дописывают строки); при пересборке таблицы он сохраняется
+{
+  const P6 = A + '06 Второе чтение («Законы Логики») — таблица расхождений.md';
+  if (fs.existsSync(P6)) {
+    const old = fs.readFileSync(P6, 'utf8').split(/\r?\n/);
+    const i6 = old.findIndex((l) => l.startsWith('## 6. Ход исправлений'));
+    if (i6 >= 0) { const keep = old.slice(i6); while (keep.length && keep[keep.length - 1] === '') keep.pop(); o.push(...keep, ''); }
+  }
+}
 fs.writeFileSync(A + '06 Второе чтение («Законы Логики») — таблица расхождений.md', o.join(NL));
 console.log('файлов ' + per.size + '; находок ' + findings.length + ' (' + tot.s + ' / ' + tot.u + ' / ' + tot.m + '); без находок ' + cnt('находок нет') + ', только мелкие ' + cnt('только мелкие') + ', слова шире ' + cnt('ядро доказано, слова шире') + ', существенное ' + cnt('существенное расхождение'));
 console.log('объявлений ' + decls + '; на classic ' + onClassic + ' в ' + filesClassic.size + ' файлах; на L4_witness ' + onL4);
