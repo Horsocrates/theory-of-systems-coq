@@ -23581,7 +23581,7 @@
     "title": "Quantitative Epistemic Gap Race, Phase Transition at g = r, and Self-Deepening",
     "topic": "Upgrades qualitative anti-omniscience to a quantitative comparison between available knowable field n and recorded knowledge known n: proves linear bounds, permanent deficit for r <= g, unbounded divergence for r < g, finite completion for bounded fields, and rate-independent non-shrinking of the gap when each new record opens at least as much knowable as it closes.",
     "role": "Foundational quantitative engine of the Theory-of-Knowledge branch (stdlib PeanoNat/Lia only), imported by KnowledgeInformation, KnowledgeFinitization, KnowledgeMutability, and KnowledgeFailure.",
-    "qed": 9,
+    "qed": 16,
     "admitted": 0,
     "axioms": 0,
     "imports": [
@@ -23699,7 +23699,7 @@
       "rate-race",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 32, слово автора «Все А - делай»: 183-а): слова приведены к формулам на тринадцати строках; тезис автора §8 («догнать нельзя по построению») в шапке оставлен дословно. Что держат формулы: считаются три режима — поле обгоняет (при r <= g знание не обгоняет поле: deficit_never_vanishes; при r < g зазор расходится: deficit_diverges), ограниченное поле достигается на каком-то шаге (knowledge_completes_when_bounded), при самоуглублении зазор не меньше начального. Новая часть V (семь утверждений, без аксиом) ставит порог g = r с обеих сторон: deficit_strictly_positive_forever (строгий старт и r <= g — дефицит строго положителен на каждом шаге, и при r = g), acquisition_faster_catches_for_good (пол приобретения r, потолок роста g, g < r — поле поймано с некоторого шага), gap_constant_at_threshold (равные скорости — зазор стоит), linear_race_threshold (три случая одной формулой для линейной гонки), self_deepening_gap_step (зазор не падает ни на одном шаге), self_deepening_open_gap_stays_open (открытый зазор остаётся открытым), self_deepening_admits_level_race (ровный старт допускает ровную гонку и над неограниченным полем). «Завершается» в формуле — одно касание; устойчивое понятие «поймано насовсем» стоит в KnowledgeFinitization.v — в заметке указатели. Перекрёстные ссылки шапки — проза: файл импортирует одну стандартную библиотеку. Счёт: 9 -> 16, все без аксиом."
   },
   {
     "num": 2032,
@@ -25902,7 +25902,7 @@
     "title": "Knowledge-How as Process Prefix Witnessing, Anti-Omniscience, and Transfer",
     "topic": "Formalizes knowledge-how of a discrete process p : GenProcess A at budget n as its ordered observation prefix of length n. Proves append-only growth, stage-wise knowability along the way (forall m, exists N) alongside failure of completed-object omniscience (~ exists N, forall m), routes irrevocability through L5_Arrow.cannot_unmake_distinction, and contrasts founded-chain transfer of constant values (knowledge-that) with diagonal underdetermination of finite prefixes (knowledge-how).",
     "role": "Core F-39 spine of the Theory-of-Knowledge branch, bridging L5_Arrow and GroundedOrderedStructure and imported across KnowledgeMutability, KnowledgeReflection, and KnowledgeSynthesis.",
-    "qed": 24,
+    "qed": 31,
     "admitted": 0,
     "axioms": 0,
     "imports": [
@@ -26144,7 +26144,7 @@
       "testimony",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 24 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 24 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 32, слово автора «Все А - делай»: 184-а): слова приведены к формулам на тринадцати строках («an unbounded process» -> «a process (any process)»; «diagonal generator» -> «a value other than the observed one»; «a root exists» снято с комментария к формуле); тезис автора §6 в комментарии к transfer_asymmetry оставлен дословно. Что держат формулы: блок засвидетельствования по witnessed_iff — порядок натуральных чисел, от процесса не зависит и верен для постоянного процесса; процесс читает запись. Новая часть VI (семь утверждений, без аксиом): witnessed_does_not_read_the_process; record_determines_stages_below и record_holds_exactly_the_stages_below (запись бюджета n содержит ровно стадии ниже n); copy_rule_record_determines_process (среди процессов, подчинённых правилу копирования, запись одной стадии определяет процесс) и rival_is_off_the_copy_rule (соперник с той же записью и иной следующей стадией правилу не подчинён); founded_chain_has_root_when_decidable (корень существует, где решён вопрос «опирается ли свидетельство на другое») и root_of_every_founded_chain_iff_excluded_middle (корень у всякого свидетельства всякой обоснованной цепи равносилен исключённому третьему). Чтение аудита, помечено в заметке файла и показано автору: передаётся запись вместе с правилом; одна запись правила не содержит. Повторы: witnessing_monotone и knowledge_irrevocable — одна формула. Счёт: 24 -> 31, все без аксиом."
   },
   {
     "num": 2045,
