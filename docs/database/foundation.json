@@ -573,7 +573,7 @@
     "title": "Binarity over Q: each distinction doubles the microstates (2^n)",
     "topic": "A two-sided distinction (L2 exclusive, L3 exhaustive), exactly two sides, powers of two (monotone, positive, strict), microstates, more distinctions = more states, and a new distinction doubles the count.",
     "role": "Distinction-spine leaf (binarity -> 2^n). Self-contained.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "две стороны различения; микросостояния.",
@@ -595,7 +595,8 @@
       "claim": "Бинарность над Q: ровно две стороны (L2 исключающая, L3 исчерпывающая), каждое различение удваивает микросостояния (2^n).",
       "caveat": "2^n микросостояний — элементарная комбинаторика/информация; вклад — привязка к L2/L3-онтологии, не новый результат."
     },
-    "tags": ["foundation", "binarity", "distinction", "new-framing"]
+    "tags": ["foundation", "binarity", "distinction", "new-framing"],
+    "notes": "08.12.2026 (аудит foundation, шаг 28, слово автора «Все А - делай»: 165-а): слова файла приведены к формулам; 7 строк изменены на месте, прежние 82 строки на своих номерах, имена и формулы прежних лемм не менялись (на них ссылаются том и пять файлов-импортёров). Что держат формулы: тип Side объявлен с двумя конструкторами, L2_exclusive и L3_exhaustive читают это объявление — двоичность в файле вложена объявлением типа; exactly_two_sides повторяет L3_exhaustive. microstates n по определению есть two_pow n; new_dist_doubles и pow_double — определяющее равенство функции; состояния в файле не перечисляются. Настоящий счёт записей из K сторон (ровно two_pow K при любом перечислении; ещё одна сторона удваивает) стоит в BitStringCount.v; связь стороны с завершённым актом различения — exactly_one_side_holds в DistinctionSideRole.v. Новое (3 леммы без аксиом): соседние значения различаются строго (pow_strict_step), строгая монотонность (pow_strict_mono), значение определяет число сторон (pow_injective); прежняя pow_strict_monotone сравнивает K с K+2. В прозе, без формулы в файле: Ландауэр, энтропия, закон L5. Цена: все 20 утверждений замкнуты."
   },
   {
     "num": 180,
@@ -12842,7 +12843,7 @@
     "title": "Splitting L3 into Constructive Binarity and Classical Totality",
     "topic": "Separates the Law of Excluded Middle into constructive binarity (no third truth value, ~~(P \\/ ~P) on propositions and PendingDistinction) and classical totality (universal side-assignment via classic). Defines actualize to turn a PendingDistinction plus a disjunction witness into a completed Distinction.",
     "role": "Foundational logical bridge clarifying exactly where Classical_Prop.classic enters Distinction.distinction_of and introducing PendingDistinction for downstream co-definition and potentiality modules.",
-    "qed": 9,
+    "qed": 16,
     "admitted": 0,
     "axioms": 0,
     "imports": [
@@ -12980,7 +12981,7 @@
       "totality",
       "classic"
     ],
-    "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 14 объявлений 11 Closed under the global context; опираются на аксиомы (3): classic_decides, totality_completes, distinction_of_is_actualization. Локально в файле вводится двухэлементный тип Side := Pos | Neg (отличный по именам конструкторов от Side := Marked | Unmarked в Binarity.v). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 14 объявлений 11 Closed under the global context; опираются на аксиомы (3): classic_decides, totality_completes, distinction_of_is_actualization. Локально в файле вводится двухэлементный тип Side := Pos | Neg (отличный по именам конструкторов от Side := Marked | Unmarked в Binarity.v). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 28, слово автора «Все А - делай»: 166-а): слова файла приведены к формулам; 20 строк изменены на месте, прежние 217 строк на своих номерах, имена и формулы прежних теорем не менялись (на них ссылаются том, страница «Формализация» и два файла-импортёра). Что держат формулы: L3_binarity верна для всякого высказывания и посылок не читает; pending_binarity читает одну половину со-определения и есть L3_binarity для положительной стороны (pending_sides_are_P_or_not_P); запись PendingDistinction — высказывание вместе со вторым, равносильным его отрицанию, и «незавершённость» полем записи не выражена. Новый раздел 7 (7 утверждений без аксиом): тип двух клеток Side связан с актами — завершённый акт занимает ровно одну клетку (completed_occupies_exactly_one_cell), незавершённый никогда не две (pending_never_two_cells; читает поле p_exclusive), а «ни одной клетки» для него опровержимо (pending_no_cell_is_refutable); исключительность следует из со-определения (codef_gives_exclusive); клетка незавершённого акта находится ровно тогда, когда его положительная сторона решена (pending_cell_iff_decided); «у каждого незавершённого акта клетка уже есть» равносильно закону исключённого третьего, обе стороны без аксиомы (every_pending_has_cell_iff_excluded_middle). Недоказуемость тотальности в исчислении и модели Крипке — ссылка на внешний факт, не утверждение файла; формула, опровергнутая в TotalityNow.v, classic не содержит. Цена: classic_decides, totality_completes и distinction_of_is_actualization — на Classical_Prop.classic; остальные 13 утверждений замкнуты."
   },
   {
     "num": 1960,
@@ -31083,7 +31084,7 @@
     "title": "Two-Boolean Step Model of Expiring Potential and Branching Futures",
     "topic": "Encodes a 4-state boolean step system (State := { apples : bool; juice : bool }) separating logical permission ('permitted' := apples) from ontological realization ('realized' := juice) under a 3-rule transition relation Step (make, rot, stay). Exhibits independence of the two axes, non-deterministic branching from s0, expiry of unrealized potential along rot_run, and refutation of the universal 'eternalism' liveness property.",
     "role": "Self-contained philosophical illustration module in foundation (depending only on Stdlib.Bool and paired conceptually with BinarityVsTotality.v) providing a minimal concrete witness model for the canon thesis that totality applies to the present slice rather than the future.",
-    "qed": 11,
+    "qed": 19,
     "admitted": 0,
     "axioms": 0,
     "imports": [
@@ -31248,6 +31249,6 @@
       "exposition",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 21 объявлений Closed under the global context. Имена теорем (freedom_two_continuations, future_not_readable, eternalism_refuted, totality_now, totality_is_about_now) звучат как общие модально-онтологические результаты о свободе воли, этернализме и тотальности настоящего, тогда как их Coq-формулировки относятся исключительно к захардкоженной 4-элементной модели { apples : bool; juice : bool } (при этом в конце файла присутствует явная авторская оговорка HONESTY NOTE об иллюстративном статусе модели). Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 21 объявлений Closed under the global context. Имена теорем (freedom_two_continuations, future_not_readable, eternalism_refuted, totality_now, totality_is_about_now) звучат как общие модально-онтологические результаты о свободе воли, этернализме и тотальности настоящего, тогда как их Coq-формулировки относятся исключительно к захардкоженной 4-элементной модели { apples : bool; juice : bool } (при этом в конце файла присутствует явная авторская оговорка HONESTY NOTE об иллюстративном статусе модели). Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 28, слово автора «Все А - делай»: 167-а): шапка файла — канон автора от 31.07.2026 — не менялась (в ней заменено только число утверждений); в оговорке в конце одно слово: довод проведён на этой модели, а не «в любом таком мире»; прежние 209 строк на своих номерах, имена и формулы прежних теорем не менялись. Что держат формулы: все утверждения — о модели из четырёх состояний (две булевы оси) и трёх видов шага. eternalism говорит: разрешённое на шаге 0 осуществится на каком-то шаге всякого законного хода; eternalism_refuted это опровергает; ни classic, ни дизъюнкции высказывания и его отрицания в формуле нет. totality_now — дихотомия булева значения, верная для любого состояния, в том числе для состояний будущих шагов; «о сейчас, и никогда о будущем» держит ветвление шага. Новый раздел 8 (8 утверждений без аксиом): встречается любая пара значений двух осей (every_pair_of_axis_values_occurs); всякий шаг гасит разрешение, и всякий законный ход после первого шага стоит на месте (step_ends_permission, lawful_run_settles); ветвятся ровно состояния с носителем и без продукта — одно из четырёх (branching_iff); на каждом отдельном законном ходе вопрос «осуществится ли разрешённое?» имеет ответ, потому что ход — вся запись событий (on_each_run_the_answer_is_defined), и никакая функция наличного состояния этого ответа на всех ходах не даёт (present_does_not_answer). Опровергнуто: «ответ всегда да» и «настоящее даёт ответ». Цена: все 19 утверждений замкнуты."
   }
 ]

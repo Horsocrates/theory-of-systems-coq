@@ -17726,7 +17726,7 @@
   "lines": [
    1284
   ],
-  "file_sha": "4e35edf9bd25d3aef8ed6b7ffa3eb3f17afa90dd"
+  "file_sha": "99478dfffcb320019867b31402ee3dbf48d219ef"
  },
  {
   "batch": "audit-part-01",
@@ -17774,7 +17774,7 @@
    1343
   ],
   "auto": true,
-  "file_sha": "4e35edf9bd25d3aef8ed6b7ffa3eb3f17afa90dd"
+  "file_sha": "99478dfffcb320019867b31402ee3dbf48d219ef"
  },
  {
   "batch": "audit-part-01",
@@ -17795,7 +17795,7 @@
   "lines": [
    1284
   ],
-  "file_sha": "4e35edf9bd25d3aef8ed6b7ffa3eb3f17afa90dd"
+  "file_sha": "99478dfffcb320019867b31402ee3dbf48d219ef"
  },
  {
   "batch": "audit-part-01",
@@ -17978,7 +17978,7 @@
    1343
   ],
   "auto": true,
-  "file_sha": "b7c851fefba0bb5b9e89550931d22ff4b878caf4"
+  "file_sha": "8919c1b270da470ec48f8a7fc36e58b3df062c82"
  },
  {
   "batch": "audit-part-01",
@@ -25089,7 +25089,7 @@
   "checked": "2026-11-13",
   "note": "Глава теорему не называет; опора в формализации — distinction_of_is_actualization (:191): distinction_of P = actualize (pending_of P) (classic P) — аксиома входит только аргументом-назначением. Что без неё не обойтись: из существования различения с положительной стороной P для всякого P следует исключённое третье (Check.v, every_prop_distinguishes_gives_EM — Closed). Недоказуемость исключённого третьего в CIC — метатеоретический факт, в Rocq не проверяется.",
   "lines": [],
-  "file_sha": "4e35edf9bd25d3aef8ed6b7ffa3eb3f17afa90dd"
+  "file_sha": "99478dfffcb320019867b31402ee3dbf48d219ef"
  },
  {
   "batch": "audit-part-01",
@@ -25108,7 +25108,7 @@
   "checked": "2026-11-13",
   "note": "Глава определение не называет; pending_of P := mkPending P (~ P) (iff_refl (~ P)) (fun H => …) (:117) задаёт по одной пропозиции стороны, со-определение и несовместность — Closed under the global context; исчерпанность добавляет `actualize … (classic P)`.",
   "lines": [],
-  "file_sha": "4e35edf9bd25d3aef8ed6b7ffa3eb3f17afa90dd"
+  "file_sha": "99478dfffcb320019867b31402ee3dbf48d219ef"
  },
  {
   "batch": "audit-part-01",
@@ -26937,7 +26937,7 @@
   "lines": [
    119
   ],
-  "file_sha": "4e35edf9bd25d3aef8ed6b7ffa3eb3f17afa90dd"
+  "file_sha": "99478dfffcb320019867b31402ee3dbf48d219ef"
  },
  {
   "batch": "audit-part-01",
@@ -30280,7 +30280,7 @@
   "lines": [
    1863
   ],
-  "file_sha": "b7c851fefba0bb5b9e89550931d22ff4b878caf4"
+  "file_sha": "8919c1b270da470ec48f8a7fc36e58b3df062c82"
  },
  {
   "batch": "audit-part-01",
@@ -30345,7 +30345,7 @@
    1863
   ],
   "auto": true,
-  "file_sha": "b7c851fefba0bb5b9e89550931d22ff4b878caf4"
+  "file_sha": "8919c1b270da470ec48f8a7fc36e58b3df062c82"
  },
  {
   "batch": "audit-part-01",
@@ -30367,7 +30367,7 @@
    1863
   ],
   "auto": true,
-  "file_sha": "4e35edf9bd25d3aef8ed6b7ffa3eb3f17afa90dd"
+  "file_sha": "99478dfffcb320019867b31402ee3dbf48d219ef"
  },
  {
   "batch": "audit-part-01",
@@ -30388,7 +30388,7 @@
   "lines": [
    1863
   ],
-  "file_sha": "b7c851fefba0bb5b9e89550931d22ff4b878caf4"
+  "file_sha": "8919c1b270da470ec48f8a7fc36e58b3df062c82"
  },
  {
   "batch": "audit-part-01",
@@ -33369,7 +33369,7 @@
    1090
   ],
   "auto": true,
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-03",
@@ -57909,7 +57909,7 @@
    1121,
    1121
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -57947,7 +57947,7 @@
    1122,
    1123
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -57965,7 +57965,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Binarity.v подключает только стандартную библиотеку (QArith, Lia, ZArith, List, Bool, Lqa; :6–7); записи Distinction в файле нет. Связи между типом Side и записью Distinction нет и в остальных файлах src (Binarity.v подключён одним файлом — BitString.v). Мост проверен в пробном файле: у всякого различения положена ровно одна сторона типа Side (distinction_has_exactly_one_side: существование — из поля exhaustive, единственность — из exclusive), Closed under the global context.",
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -58052,7 +58052,7 @@
    1011,
    1121
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -58076,7 +58076,7 @@
    1121,
    1121
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -58114,7 +58114,7 @@
    1122,
    1123
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -58245,7 +58245,7 @@
    1122,
    1123
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -58269,7 +58269,7 @@
    1046,
    1123
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -58293,7 +58293,7 @@
    1046,
    1123
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -58403,7 +58403,7 @@
    1046,
    1123
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -59163,7 +59163,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Шапка Binarity.v (:2–4): «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth», «R: Binary = derived from distinction. Shannon bit = 1 distinction.» Третья строка шапки и комментарий :62 («Binary code DERIVED from L2+L3») говорят больше, чем код и чем глава: в коде Side не выводится, а глава различает структурный бит и бит Шеннона.",
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -59204,7 +59204,7 @@
    1011,
    1121
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -59228,7 +59228,7 @@
    1121,
    1121
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -59273,7 +59273,7 @@
    1046,
    1123
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -59332,7 +59332,7 @@
    1122,
    1123
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -59435,7 +59435,7 @@
   "lines": [
    1121
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -59537,7 +59537,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Сноска 3 (знак — стр. 976). Шапка Binarity.v:2–3: «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth». Шапка не имеет принятого в проекте вида (нет строк Roles и STATUS); действительный счёт файла — 17 Qed, 0 Axiom.",
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -100087,7 +100087,7 @@
   "lines": [
    1952
   ],
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",
@@ -100133,7 +100133,7 @@
    1952
   ],
   "auto": true,
-  "file_sha": "be2dba377dbfc9b37c63437cf00ba2fd68bbef61"
+  "file_sha": "e5f06108399520e23f8ea5103f9da5db1e786ff9"
  },
  {
   "batch": "audit-part-02",

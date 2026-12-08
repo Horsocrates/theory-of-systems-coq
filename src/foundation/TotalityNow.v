@@ -39,7 +39,7 @@
                 the future is event-shaped, not read off the present.
 
     Sister file: BinarityVsTotality.v (the L3 split; pending/actualize).
-    STATUS: 11 Qed, 0 Admitted, 0 axioms
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: July 2026
 *)
 
@@ -201,9 +201,158 @@ Qed.
    weight lives in the adjudicated canon. What the model proves
    irreducibly: independence of the two axes, expiry of unrealized
    potential, non-functionality of the future, and the falsity of
-   eternalism within any such step-world.                                *)
+   eternalism within this step-world.                                    *)
 
 Print Assumptions freedom_two_continuations.
 Print Assumptions potential_expires.
 Print Assumptions eternalism_refuted.
 Print Assumptions totality_is_about_now.
+
+(* ========================================================================= *)
+(*  8. The model measured (audit, 08.12.2026): the two axes over all         *)
+(*     states; the lifetime of the permission on every lawful run; which     *)
+(*     states branch; the question "will it be realized?" on one run and     *)
+(*     as a function of the present.                                         *)
+(* ========================================================================= *)
+
+Definition lawful_run (run : nat -> State) : Prop :=
+  forall n, Step (run n) (run (S n)).
+
+(** The two axes over all states: every pair of values occurs. *)
+
+Theorem every_pair_of_axis_values_occurs :
+  forall a b : bool, exists s : State, permitted s = a /\ realized s = b.
+Proof. intros a b. exists (mkState a b). split; reflexivity. Qed.
+
+(** Every step ends the permission: after any event the carriers are gone. *)
+
+Theorem step_ends_permission :
+  forall s s' : State, Step s s' -> permitted s' = false.
+Proof.
+  intros s s' H. destruct H as [s H | s H | s H].
+  - reflexivity.
+  - reflexivity.
+  - exact H.
+Qed.
+
+Lemma step_from_no_apples :
+  forall s s' : State, Step s s' -> apples s = false -> s' = s.
+Proof.
+  intros s s' H. destruct H as [s H | s H | s H]; intro Ha.
+  - rewrite H in Ha. discriminate Ha.
+  - rewrite H in Ha. discriminate Ha.
+  - reflexivity.
+Qed.
+
+Lemma step_from_apples :
+  forall s s' : State, Step s s' -> apples s = true ->
+    s' = s_juice \/ s' = mkState false (juice s).
+Proof.
+  intros s s' H. destruct H as [s H | s H | s H]; intro Ha.
+  - left. reflexivity.
+  - right. reflexivity.
+  - rewrite H in Ha. discriminate Ha.
+Qed.
+
+(** A lawful run settles after its first step: all later states are the
+    state of step 1. In this model the permission lives one step at most. *)
+
+Theorem lawful_run_settles :
+  forall run : nat -> State, lawful_run run -> forall n, run (S n) = run 1.
+Proof.
+  intros run L n. induction n as [| n IH]; [ reflexivity | ].
+  rewrite <- IH. apply step_from_no_apples; [ exact (L (S n)) | ].
+  exact (step_ends_permission _ _ (L n)).
+Qed.
+
+(** Which states branch: exactly those with the carrier present and the
+    product absent (of the four states: one, s0). *)
+
+Theorem branching_iff :
+  forall s : State,
+    (exists s1 s2, Step s s1 /\ Step s s2 /\ s1 <> s2) <->
+    (apples s = true /\ juice s = false).
+Proof.
+  intro s. split.
+  - intros [s1 [s2 [H1 [H2 Hne]]]]. destruct s as [a j]. destruct a.
+    + split; [ reflexivity | ]. destruct j; [ | reflexivity ].
+      exfalso. apply Hne.
+      destruct (step_from_apples _ _ H1 eq_refl) as [E1 | E1];
+        destruct (step_from_apples _ _ H2 eq_refl) as [E2 | E2];
+        rewrite E1, E2; reflexivity.
+    + exfalso. apply Hne.
+      rewrite (step_from_no_apples _ _ H1 eq_refl).
+      rewrite (step_from_no_apples _ _ H2 eq_refl). reflexivity.
+  - intros [Ha Hj]. destruct s as [a j]. simpl in Ha, Hj. subst a j.
+    exists s_juice, s_rot. exact freedom_two_continuations.
+Qed.
+
+(** On one lawful run the question "will it be realized?" has its answer:
+    a run is the whole record of the events. *)
+
+Theorem on_each_run_the_answer_is_defined :
+  forall run : nat -> State, lawful_run run ->
+    (exists n, realized (run n) = true) \/ (forall n, realized (run n) = false).
+Proof.
+  intros run L.
+  destruct (realized (run 0)) eqn:E0; [ left; exists 0; exact E0 | ].
+  destruct (realized (run 1)) eqn:E1; [ left; exists 1; exact E1 | ].
+  right. intro n. destruct n as [| n]; [ exact E0 | ].
+  rewrite (lawful_run_settles run L n). exact E1.
+Qed.
+
+(** The present does not choose the run: no function of the present state
+    answers that question on all lawful runs. *)
+
+Theorem present_does_not_answer :
+  ~ exists answer : State -> bool,
+      forall run : nat -> State, lawful_run run ->
+        (answer (run 0) = true <-> exists n, realized (run n) = true).
+Proof.
+  intros [answer H].
+  pose proof (H make_run make_run_traj) as Hm.
+  pose proof (H rot_run rot_run_traj) as Hr.
+  assert (A : answer s0 = true)
+    by (apply (proj2 Hm); exact realization_happens_on_make).
+  destruct (proj1 Hr A) as [n Hn]. destruct n; discriminate Hn.
+Qed.
+
+Print Assumptions on_each_run_the_answer_is_defined.
+Print Assumptions present_does_not_answer.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The model. One world of four states (two booleans) and three kinds    *)
+(*     of step. Every statement of the file is about this model; the canon   *)
+(*     is in the prose (see the honesty note above).                         *)
+(*  2. The two axes. permitted_without_realized and                          *)
+(*     realized_without_permission_left give the fields of two states.       *)
+(*     every_pair_of_axis_values_occurs: every pair of values occurs, by     *)
+(*     the construction of State as a pair.                                  *)
+(*  3. The future. freedom_two_continuations and future_not_readable: one    *)
+(*     state (s0) has two different lawful successors. branching_iff:        *)
+(*     exactly the states with the carrier present and the product absent    *)
+(*     branch; of the four states, one. present_does_not_answer: no          *)
+(*     function of the present state answers, on all lawful runs, whether    *)
+(*     the permitted will be realized.                                       *)
+(*  4. The lifetime. potential_expires is about the run rot_run.             *)
+(*     step_ends_permission, lawful_run_settles: in this model every step    *)
+(*     ends the permission, and every lawful run stays in the state of its   *)
+(*     first step.                                                           *)
+(*  5. Eternalism. The formula eternalism says: what is permitted at step 0  *)
+(*     is realized at some step of every lawful run. eternalism_refuted      *)
+(*     refutes it. The formula contains no disjunction of a proposition and  *)
+(*     its negation, no classic, no decided of the sister file.              *)
+(*     on_each_run_the_answer_is_defined: on each single lawful run the      *)
+(*     question whether the permitted will be realized has its answer, yes   *)
+(*     or no; a run is the whole record of the events. What is refuted:      *)
+(*     that the answer is always yes, and that the present gives the         *)
+(*     answer.                                                               *)
+(*  6. Totality now. totality_now is the dichotomy of the type bool; it      *)
+(*     holds for every state, the states of later steps included. That       *)
+(*     totality is about now and never about the future is carried by item   *)
+(*     3, not by this formula.                                               *)
+(*                                                                           *)
+(*  PRICE: all 19 statements are closed (no axioms).                         *)
+(* ========================================================================= *)
