@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4189 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4201 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -12965,12 +12965,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Identifies bounded-field epistemic completion (element_side -> learnable) and outrunning-field divergence (role_limit_side -> unlearnable_as_totality) with the repository-wide H1 finitization boundary, proving the two regimes are disjoint and bundling them with process non-totality and irrationality of log2(3) (2^n <> 3).
 - **Role.** Cross-thread bridge in foundation connecting KnowledgeGap and KnowledgeProcess with stdlib.DyadicBits under the H1 constructivity thesis.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: PeanoNat, Lia; ToS: foundation.KnowledgeGap, foundation.KnowledgeProcess, stdlib.DyadicBits
 - **E/R/R.** _Elements:_ Sequences field, known : nat -> nat, step rates r and g, general processes p : GenProcess A, and dyadic powers 2^n vs ternary count 3. _Roles:_ element_side as finite/completable knowable; role_limit_side as unbounded outrunning process; trit (3 configurations) as off-dyadic anchor. _Rules:_ Bounded field with steady intake completes; r < g growth diverges; element_side and role_limit_side are mutually exclusive; ~ known_as_object p and ~ exists n, 2^n = 3. _P4:_ Frames completed epistemic totality of an unbounded process as an uninhabited role-limit while finite-cap domains terminate as concrete Elements.
 - **Classical counterpart.** Constructive learnability / inductive inference (finite identification in the limit vs divergent horizon) and incommensurability of log2(3); here aligned with the ToS H1 Element vs role-limit boundary.
 - **Tags.** foundation, epistemology, finitization, H1-boundary, trit, 0-axioms
-- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 24, слово автора «Все А - делай»: 150-а): слова файла приведены к формулам; 37 строк изменены на месте, прежняя 151 строка на своих номерах, имена и формулы прежних определений и теорем не менялись (файл импортирует KnowledgeSynthesis.v). Заглавное «граница обучаемости ЕСТЬ граница финитизации» и «обучаемость = финитизация = конструктивность» названы чтением: формулы держат два хода в одну сторону и непересечение сторон. В конец добавлены раздел из одиннадцати утверждений с одной леммой и итоговая заметка: sides_not_exhaustive (стороны всех пар не покрывают); learnable_beyond_element_side и unlearnable_beyond_role_limit_side (ни у одного хода нет обратного); role_limit_caught_only_at_start, role_limit_strict_start_not_learnable (на стороне роль-предела поле догоняется только на нулевой стадии); learnable_is_one_touch (learnable — одно касание: есть пара, которая одновременно learnable и unlearnable_as_totality); определение caught_for_good (догнано с некоторой стадии и далее; сборка аудита, не формула автора), caught_for_good_learnable, element_side_caught_for_good, prefix_bounded, caught_for_good_excludes_divergence, boundary_with_the_stable_notion (с устойчивым понятием две стороны противоположны); as_object_counts_stages (known_as_object процесс не читает: один номер стадии больше всех номеров; ложно для всякого процесса). Фактический счёт: 18 Qed, все закрыты (Print Assumptions). Слово «роль-предел» называет в файле три не связанные формулами вещи (сторона, стадии, трит); связь с границами других ветвей — в прозе. Слова полей title, topic, role, err и роли в списке lemmas этой карточки написаны до сверки и оставлены как были.
 
 **Lemmas (10):**
 
