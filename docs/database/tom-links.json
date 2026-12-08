@@ -22760,7 +22760,7 @@
   "checked": "2026-11-13",
   "note": "`level_no_top : forall M, exists L, ~ (L << M \\/ L = M)` (:75), `no_universal_level` (:83); шаг вверх — `P1_level_step : forall l, l << LS l` (foundation/PrinciplesFromLaws.v:63). Closed under the global context.",
   "lines": [],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-01",
@@ -23929,7 +23929,7 @@
   "lines": [
    2229
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-01",
@@ -23995,7 +23995,7 @@
    2229
   ],
   "auto": true,
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-01",
@@ -24059,7 +24059,7 @@
   "lines": [
    2229
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-01",
@@ -29192,7 +29192,7 @@
    1944
   ],
   "auto": true,
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -29213,7 +29213,7 @@
   "lines": [
    1417
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -29234,7 +29234,7 @@
   "lines": [
    1414
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -29255,7 +29255,7 @@
   "lines": [
    1415
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -29276,7 +29276,7 @@
   "lines": [
    1420
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -29297,7 +29297,7 @@
   "lines": [
    1424
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -29318,7 +29318,7 @@
   "lines": [
    1422
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -29339,7 +29339,7 @@
   "lines": [
    1422
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -31133,7 +31133,7 @@
   "lines": [
    1944
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -31154,7 +31154,7 @@
   "lines": [
    1944
   ],
-  "file_sha": "9297f6ddcf9ffba3b7bbc0cc4bb0bc76377737ba"
+  "file_sha": "dc5505bf913862303d0b917d21198fab47e488be"
  },
  {
   "batch": "audit-part-01",
@@ -31468,7 +31468,7 @@
   "lines": [
    343
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-01",
@@ -31555,7 +31555,7 @@
    343
   ],
   "auto": true,
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-01",
@@ -55944,7 +55944,7 @@
   "lines": [
    1193
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56261,7 +56261,7 @@
   "checked": "2026-11-13",
   "note": "На основном типе: level_nat_level и nat_level_nat (LevelNatIso.v:43, :46) — взаимно обратные отображения; level_to_nat_LS : level_to_nat (LS l) = S (level_to_nat l) (:50, reflexivity). При этом изоморфизме L1 переходит в 0. Closed under the global context. Глава на LevelNatIso.v не ссылается (см. запись стр. 574).",
   "lines": [],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56282,7 +56282,7 @@
   "lines": [
    586
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56456,7 +56456,7 @@
   "lines": [
    586
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56533,7 +56533,7 @@
    547,
    1193
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56556,7 +56556,7 @@
    582
   ],
   "auto": true,
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56684,7 +56684,7 @@
   "checked": "2026-11-13",
   "note": "Два объявления: TheoryOfSystems_Core_ERR.v:59 и L5_NatFromHierarchy.v:13. С 12.06.2026 изоморфизм двух типов записан явно: core_to_hier, hier_to_core и леммы core_hier_core, hier_core_hier (LevelNatIso.v:128–144). Closed under the global context.",
   "lines": [],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56705,7 +56705,7 @@
   "lines": [
    585
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56726,7 +56726,7 @@
   "lines": [
    586
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -56857,7 +56857,7 @@
   "lines": [
    1194
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-02",
@@ -56899,7 +56899,7 @@
   "lines": [
    1194
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-02",
@@ -56941,7 +56941,7 @@
   "lines": [
    1194
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-02",
@@ -57013,7 +57013,7 @@
   "lines": [
    1194
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-02",
@@ -57122,7 +57122,7 @@
   "lines": [
    1193
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -57161,7 +57161,7 @@
   "lines": [
    585
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -57180,7 +57180,7 @@
   "checked": "2026-11-13",
   "note": "О конструкторе LS основного типа: level_to_nat_LS (LevelNatIso.v:50), взаимная обратность (:43, :46). О копии — L5_NatFromHierarchy.v:29, :32. Closed under the global context.",
   "lines": [],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -57334,7 +57334,7 @@
   "lines": [
    1193
   ],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -57633,7 +57633,7 @@
   "lines": [
    1194
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-02",
@@ -57655,7 +57655,7 @@
    1194
   ],
   "auto": true,
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-02",
@@ -58816,7 +58816,7 @@
    1016,
    1045
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -58948,7 +58948,7 @@
    1016,
    1045
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -59841,7 +59841,7 @@
   "theorem": "pos_number",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 174,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Definition",
   "statement": "Definition pos_number (p : Position) : nat := Datatypes.S p.",
   "assumptions": "не применимо (объявления в формализации нет)",
@@ -59850,7 +59850,7 @@
   "checked": "2026-11-13",
   "note": "Объявления pos_number в src нет, и страница это говорит (сноска 3). Определение и оба равенства проверены в пробном файле (pos_number_examples, reflexivity).",
   "lines": [],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -59860,7 +59860,7 @@
   "theorem": "S",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 402,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Variable",
   "statement": "Variable S : StructuredSystem L.",
   "assumptions": "не применимо (конструктор стандартной библиотеки)",
@@ -59874,7 +59874,7 @@
    638,
    646
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60026,7 +60026,7 @@
   "theorem": "four_bases_are_one",
   "file": "src/foundation/FourPathsOneSeries.v",
   "file_line": 65,
-  "file_num": null,
+  "file_num": 2015,
   "kind": "Theorem",
   "statement": "Theorem four_bases_are_one : forall D : Distinction, length [D] = 1 /\\ level_depth L1 = 1 /\\ bit_length one_bit = 1 /\\ pos_number 0 = 1.",
   "assumptions": "Closed under the global context",
@@ -60047,7 +60047,7 @@
   "theorem": "four_steps_are_S",
   "file": "src/foundation/FourPathsOneSeries.v",
   "file_line": 69,
-  "file_num": null,
+  "file_num": 2015,
   "kind": "Theorem",
   "statement": "Theorem four_steps_are_S : (forall (Ds : list Distinction) (D : Distinction), length (add_distinction Ds D) = S (length Ds)) /\\ (forall l : Level, level_depth (LS l) = S (level_depth l)) /\\ (forall (b : Bit) (bs : BitString), bit_length (add_bit b bs) = S (bit_length bs)) /\\ (forall p : Position, pos_number (S p) = S (pos_number p)).",
   "assumptions": "Closed under the global context",
@@ -60068,7 +60068,7 @@
   "theorem": null,
   "file": "src/foundation/FourPathsOneSeries.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2015,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -60091,7 +60091,7 @@
   "theorem": "four_ranges_coincide",
   "file": "src/foundation/FourPathsOneSeries.v",
   "file_line": 86,
-  "file_num": null,
+  "file_num": 2015,
   "kind": "Theorem",
   "statement": "Theorem four_ranges_coincide : forall n : nat, (distinction_count_from_one n <-> 1 <= n) /\\ ((exists l : Level, level_depth l = n) <-> 1 <= n) /\\ ((exists bs : BitString, bs <> [] /\\ bit_length bs = n) <-> 1 <= n) /\\ ((exists p : Position, pos_number p = n) <-> 1 <= n).",
   "assumptions": "Closed under the global context",
@@ -60112,7 +60112,7 @@
   "theorem": "four_paths_one_series",
   "file": "src/foundation/FourPathsOneSeries.v",
   "file_line": 174,
-  "file_num": null,
+  "file_num": 2015,
   "kind": "Theorem",
   "statement": "Theorem four_paths_one_series : forall (Ds : list Distinction) (bs : BitString), presented Ds -> binary_record Ds bs -> level_depth (level_of_count Ds) = length Ds /\\ bit_length bs = length Ds /\\ pos_number (position_of_level (level_of_count Ds)) = length Ds.",
   "assumptions": "Closed under the global context",
@@ -60134,7 +60134,7 @@
   "theorem": "one_more_act_moves_all_four",
   "file": "src/foundation/FourPathsOneSeries.v",
   "file_line": 193,
-  "file_num": null,
+  "file_num": 2015,
   "kind": "Theorem",
   "statement": "Theorem one_more_act_moves_all_four : forall (Ds : list Distinction) (bs : BitString) (D : Distinction) (s : Side), presented Ds -> binary_record Ds bs -> side_holds D s -> length (add_distinction Ds D) = S (length Ds) /\\ level_of_count (add_distinction Ds D) = LS (level_of_count Ds) /\\ binary_record (add_distinction Ds D) (add_bit s bs) /\\ position_of_level (level_of_count (add_distinction Ds D)) = S (position_of_level (level_of_count Ds)).",
   "assumptions": "Closed under the global context",
@@ -60183,7 +60183,7 @@
   "theorem": "pos_number",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 174,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Definition",
   "statement": "Definition pos_number (p : Position) : nat := Datatypes.S p.",
   "assumptions": "не применимо (объявления в формализации нет)",
@@ -60192,7 +60192,7 @@
   "checked": "2026-11-13",
   "note": "Объявления pos_number в src нет (страница говорит это в сноске 3, стр. 350). В пробном файле индукция по номеру с базой 1 получена из nat-индукции по индексу (number_ind_from_one, Closed under the global context).",
   "lines": [],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60296,7 +60296,7 @@
   "theorem": null,
   "file": "src/foundation/StructuralPath.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -60314,7 +60314,7 @@
    1089
   ],
   "auto": true,
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60391,7 +60391,7 @@
   "theorem": "four_paths_one_series",
   "file": "src/foundation/FourPathsOneSeries.v",
   "file_line": 174,
-  "file_num": null,
+  "file_num": 2015,
   "kind": "Theorem",
   "statement": "Theorem four_paths_one_series : forall (Ds : list Distinction) (bs : BitString), presented Ds -> binary_record Ds bs -> level_depth (level_of_count Ds) = length Ds /\\ bit_length bs = length Ds /\\ pos_number (position_of_level (level_of_count Ds)) = length Ds.",
   "assumptions": "Closed under the global context",
@@ -60413,7 +60413,7 @@
   "theorem": "four_paths_one_series",
   "file": "src/foundation/FourPathsOneSeries.v",
   "file_line": 174,
-  "file_num": null,
+  "file_num": 2015,
   "kind": "Theorem",
   "statement": "Theorem four_paths_one_series : forall (Ds : list Distinction) (bs : BitString), presented Ds -> binary_record Ds bs -> level_depth (level_of_count Ds) = length Ds /\\ bit_length bs = length Ds /\\ pos_number (position_of_level (level_of_count Ds)) = length Ds.",
   "assumptions": "Closed under the global context",
@@ -60655,7 +60655,7 @@
   "theorem": "first_occupied_position",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 105,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Definition",
   "statement": "Definition first_occupied_position {L : Level} (S : StructuredSystem L) (p : Position) : Prop := position_occupied S p /\\ forall q, position_occupied S q -> p <= q.",
   "assumptions": "не применимо (объявления в формализации нет)",
@@ -60666,7 +60666,7 @@
   "lines": [
    1085
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60676,7 +60676,7 @@
   "theorem": "first_occupied_position_unique",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 148,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Theorem",
   "statement": "Theorem first_occupied_position_unique : forall (L : Level) (S : StructuredSystem L) p q, first_occupied_position S p -> first_occupied_position S q -> p = q.",
   "assumptions": "Closed under the global context",
@@ -60687,7 +60687,7 @@
   "lines": [
    1085
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60697,7 +60697,7 @@
   "theorem": "first_position_iff_nonempty",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 160,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Theorem",
   "statement": "Theorem first_position_iff_nonempty : forall (L : Level) (S : StructuredSystem L), nonempty_structured S <-> exists p, first_occupied_position S p.",
   "assumptions": "Closed under the global context",
@@ -60708,7 +60708,7 @@
   "lines": [
    1085
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60718,7 +60718,7 @@
   "theorem": "nonempty_structured",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 102,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Definition",
   "statement": "Definition nonempty_structured {L : Level} (S : StructuredSystem L) : Prop := exists p, position_occupied S p.",
   "assumptions": "не применимо (объявления в формализации нет)",
@@ -60729,7 +60729,7 @@
   "lines": [
    1085
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60739,7 +60739,7 @@
   "theorem": "normalized",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 170,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Definition",
   "statement": "Definition normalized {L : Level} (S : StructuredSystem L) : Prop := forall p q, q <= p -> position_occupied S p -> position_occupied S q.",
   "assumptions": "Closed under the global context",
@@ -60750,7 +60750,7 @@
   "lines": [
    1085
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60760,7 +60760,7 @@
   "theorem": "normalized_first_number_one",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 186,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Theorem",
   "statement": "Theorem normalized_first_number_one : forall (L : Level) (S : StructuredSystem L), normalized S -> nonempty_structured S -> exists p, first_occupied_position S p /\\ pos_number p = 1.",
   "assumptions": "Closed under the global context",
@@ -60771,7 +60771,7 @@
   "lines": [
    1085
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60800,7 +60800,7 @@
   "theorem": "sparse_first_is_5",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 197,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Lemma",
   "statement": "Lemma sparse_first_is_5 : first_occupied_position sparse_ss 5 /\\ pos_number 5 = 6.",
   "assumptions": "Closed under the global context",
@@ -60811,7 +60811,7 @@
   "lines": [
    1085
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60821,7 +60821,7 @@
   "theorem": "number_ind_from_one",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 229,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Lemma",
   "statement": "Lemma number_ind_from_one : forall P : nat -> Prop, P 1 -> (forall n, 1 <= n -> P n -> P (Datatypes.S n)) -> forall n, 1 <= n -> P n.",
   "assumptions": "Closed under the global context",
@@ -60832,7 +60832,7 @@
   "lines": [
    1086
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60842,7 +60842,7 @@
   "theorem": "pos_number",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 174,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Definition",
   "statement": "Definition pos_number (p : Position) : nat := Datatypes.S p.",
   "assumptions": "не применимо (объявления в формализации нет)",
@@ -60851,7 +60851,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 14.11 (Часть II, шаг 6, слово автора) (формализацией): Definition pos_number (p : Position) : nat := S p (src/foundation/StructuralPath.v).",
   "lines": [],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60861,7 +60861,7 @@
   "theorem": "pos_number_injective",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 221,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Lemma",
   "statement": "Lemma pos_number_injective : forall p q, pos_number p = pos_number q -> p = q.",
   "assumptions": "Closed under the global context",
@@ -60872,7 +60872,7 @@
   "lines": [
    1086
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60882,7 +60882,7 @@
   "theorem": "pos_number_onto_positive",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 218,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Lemma",
   "statement": "Lemma pos_number_onto_positive : forall n, 1 <= n -> exists p, pos_number p = n.",
   "assumptions": "Closed under the global context",
@@ -60893,7 +60893,7 @@
   "lines": [
    1086
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60903,7 +60903,7 @@
   "theorem": "pos_number_positive",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 215,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Lemma",
   "statement": "Lemma pos_number_positive : forall p, 1 <= pos_number p.",
   "assumptions": "Closed under the global context",
@@ -60914,7 +60914,7 @@
   "lines": [
    1086
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -60993,7 +60993,7 @@
   "theorem": "candidate_iff_positive_weight",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 386,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Theorem",
   "statement": "Theorem candidate_iff_positive_weight : forall id lg sig sc, 1 <= rs_current_domain sc -> (ent_status (process_entity id lg sig sc) = Candidate <-> 0 < ent_weight (process_entity id lg sig sc)).",
   "assumptions": "Closed under the global context",
@@ -61004,7 +61004,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -61014,7 +61014,7 @@
   "theorem": "candidate_iff_positive_weight",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 386,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Theorem",
   "statement": "Theorem candidate_iff_positive_weight : forall id lg sig sc, 1 <= rs_current_domain sc -> (ent_status (process_entity id lg sig sc) = Candidate <-> 0 < ent_weight (process_entity id lg sig sc)).",
   "assumptions": "Closed under the global context",
@@ -61025,7 +61025,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -61098,7 +61098,7 @@
   "theorem": "find_primary_spec",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 462,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Theorem",
   "statement": "Theorem find_primary_spec : forall (es : list ERREntity) (p : ERREntity), find_primary es = Some p -> In p es /\\ gate_valid (ent_gate p) = true /\\ (forall e, In e es -> gate_valid (ent_gate e) = true -> ent_weight e < ent_weight p \\/ (ent_weight e = ent_weight p /\\ ent_legacy_idx p <= ent_legacy_idx e)).",
   "assumptions": "Closed under the global context",
@@ -61109,7 +61109,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -61206,7 +61206,7 @@
   "theorem": "measured_role_first",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 409,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Theorem",
   "statement": "Theorem measured_role_first : forall (positions : list Position) (default : Position), (exists p, In p (role_candidates L S fits positions) /\\ p <= default) -> exists e, ss_assignment L S (resolve_role L S fits positions default) = Some e /\\ threshold <= measure e /\\ (forall q e', In q positions -> ss_assignment L S q = Some e' -> threshold <= measure e' -> resolve_role L S fits positions default <= q).",
   "assumptions": "Closed under the global context",
@@ -61217,7 +61217,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -61358,7 +61358,7 @@
   "theorem": "resolve_role_first_candidate",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 291,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Theorem",
   "statement": "Theorem resolve_role_first_candidate : forall (L : Level) (S : StructuredSystem L) (decide : crit_domain L (sys_criterion L (ss_base L S)) -> bool) (positions : list Position) (default : Position), (exists p, In p (role_candidates L S decide positions) /\\ p <= default) -> In (resolve_role L S decide positions default) positions /\\ (exists e, ss_assignment L S (resolve_role L S decide positions default) = Some e /\\ decide e = true) /\\ (forall q, In q (role_candidates L S decide positions) -> resolve_role L S decide positions default <= q).",
   "assumptions": "Closed under the global context",
@@ -61369,7 +61369,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -61379,7 +61379,7 @@
   "theorem": "resolve_role_opt",
   "file": "src/foundation/StructuralPath.v",
   "file_line": 560,
-  "file_num": null,
+  "file_num": 2066,
   "kind": "Definition",
   "statement": "Definition resolve_role_opt (L : Level) (S : StructuredSystem L) (decide : crit_domain L (sys_criterion L (ss_base L S)) -> bool) (positions : list Position) : option Position := l5_resolve_gen (role_candidates L S decide positions).",
   "assumptions": "Closed under the global context",
@@ -61390,7 +61390,7 @@
   "lines": [
    1088
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -101057,7 +101057,7 @@
    1181,
    1950
   ],
-  "file_sha": "b051e5e38f4da497a59d8370e81114476d1c4e86"
+  "file_sha": "3dfb98c87eec9171bf21e40fd20e1ab9c8f32fa2"
  },
  {
   "batch": "audit-part-02",
@@ -101128,7 +101128,7 @@
   "checked": "2026-11-13",
   "note": "Для типа Level ядра взаимно обратные отображения доказаны: level_nat_level, nat_level_nat (LevelNatIso.v:43, :46, Closed under the global context); для отдельной копии типа — L5_NatFromHierarchy.v:29, :32. Общее утверждение («каким бы он ни был») показано на одном примере, как и сказано.",
   "lines": [],
-  "file_sha": "43ce4ecdc05338407e8afdde49e3eed5989ccca5"
+  "file_sha": "ae2e8225e14d20d177b7ed2512ca04e86374634e"
  },
  {
   "batch": "audit-part-02",
@@ -134028,7 +134028,7 @@
    1082
   ],
   "auto": true,
-  "file_sha": "d14ad32e5769307fe8d1918b8f02089cbb3c9581"
+  "file_sha": "610d53d5720c25d23670db7108c5f981d06bae52"
  },
  {
   "batch": "audit-part-01",
@@ -135155,7 +135155,7 @@
   "lines": [
    187
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -135309,7 +135309,7 @@
   "lines": [
    146
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -135330,7 +135330,7 @@
   "lines": [
    146
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -135768,7 +135768,7 @@
   "lines": [
    185
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -135789,7 +135789,7 @@
   "lines": [
    185
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -135959,7 +135959,7 @@
   "lines": [
    187
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -135980,7 +135980,7 @@
   "lines": [
    187
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -135998,7 +135998,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "level_lt_wf : well_founded level_lt (TransfiniteInductionLevel.v:32); level_strong_induction (:39): forall P, (forall L, (forall L', L' << L -> P L') -> P L) -> forall L, P L. Оба — Closed under the global context. В файле 6 Qed, 0 Axiom, 0 Parameter.",
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -140957,7 +140957,7 @@
   "lines": [
    174
   ],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -141044,7 +141044,7 @@
    174
   ],
   "auto": true,
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",
@@ -149131,7 +149131,7 @@
   "checked": "2026-11-12",
   "note": "level_strong_induction (TransfiniteInductionLevel.v:39), level_lt_wf (:32), no_universal_level (:72) — Closed. Реестр (RTransfiniteLevel = PZero) называет опорой no_universal_level — согласовано.",
   "lines": [],
-  "file_sha": "02275c51df7b85060e6c54a9d4857d3916686aa9"
+  "file_sha": "ea3918bdd6d15f85b80910e804c6eae94fba5b46"
  },
  {
   "batch": "audit-part-10",

@@ -136,7 +136,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1880 | `src/foundation/FiniteWqoPigeonhole.v` | 1 | 1 | 0 |
 | 1849 | `src/foundation/FixedPointTaxonomy.v` | 5 | 1 | 0 |
 | 1881 | `src/foundation/FormerWallsLedger.v` | 5 | 1 | 0 |
-| — | `src/foundation/FourPathsOneSeries.v` | 8 | 1 | 0 |
+| 2015 | `src/foundation/FourPathsOneSeries.v` | 8 | 1 | 0 |
 | 1841 | `src/foundation/GapPythagoreanBoundary.v` | 6 | 2 | 0 |
 | 2016 | `src/foundation/GraphTransitionN2.v` | 4 | 1 | 0 |
 | 2017 | `src/foundation/GroundedOrderedStructure.v` | 1 | 1 | 0 |
@@ -3283,7 +3283,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/FourPathsOneSeries.v`
+## #2015 — `src/foundation/FourPathsOneSeries.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -4249,7 +4249,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/foundation/StructuralPath.v`
+## #2066 — `src/foundation/StructuralPath.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|

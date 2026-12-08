@@ -13,8 +13,8 @@
 
     G2: well-founded / strong induction over Level (level_lt_wf,
         level_strong_induction).
-    G3: no level lies above all levels — the "set of all ordinals" /
-        Burali-Forti paradox dissolves structurally: the successor LS of any
+    G3: no level lies above all levels: a "level of all levels" is impossible
+        by construction (an analogue of Burali-Forti): the successor LS of any
         candidate top escapes it (level_no_top, no_universal_level).
 
     E/R/R reading: the hierarchy is a RULE (the foundation order), not a
@@ -79,7 +79,7 @@ Proof.
 Qed.
 
 (* Hence there is NO universal level above-or-equal to every level.
-   The "level of all levels" cannot exist (Burali-Forti, dissolved). *)
+   The "level of all levels" is impossible by construction (Burali-Forti analogue). *)
 Theorem no_universal_level :
   ~ exists Top : Level, forall L : Level, L << Top \/ L = Top.
 Proof.
@@ -129,3 +129,38 @@ Proof.
   intro Hl. destruct (Hno l Hl) as [l' [Hl' Hlt]].
   exact (IH l' Hlt Hl').
 Qed.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The induction. level_lt_wf and level_strong_induction: the order of   *)
+(*     the levels is well-founded through the rank level_depth. Level is     *)
+(*     the natural numbers under another name (LevelNatIso.v:                *)
+(*     core_level_is_peano; LevelAscent.v: level_lt_iff_depth_lt), so this   *)
+(*     is the strong induction of the natural numbers. No level here stands  *)
+(*     after infinitely many levels; the word transfinite in the name of     *)
+(*     the file points to the sister file TransfiniteInduction.v (ordinal    *)
+(*     notations).                                                           *)
+(*  2. No top. level_no_top and no_universal_level say: every level has a    *)
+(*     next one, neither below it nor equal to it. A level of all levels is  *)
+(*     impossible by construction. The collection of all ordinals of         *)
+(*     Burali-Forti is not formed in this file; the statement is its         *)
+(*     analogue for this hierarchy.                                          *)
+(*  3. The label. criterion_label_never_own_level reads the field            *)
+(*     crit_level_valid of the record Criterion (the label is declared       *)
+(*     below the level) and irreflexivity. The label is a free field: any    *)
+(*     content carries any admissible label (level_label_is_free in          *)
+(*     PrinciplesFromLawsDerived.v). On the base level L1 there is no        *)
+(*     criterion at all (SystemCategory.L1_criterion_absurd).                *)
+(*  4. Russell. russell_blocked_every_level is the diagonal argument. The    *)
+(*     level L enters it only as the index of the type System L; the same    *)
+(*     holds on any type with any relation                                   *)
+(*     (cs/RussellViaLawvere.russell_no_universal_set). What the hierarchy   *)
+(*     itself excludes is a level below itself: P1_no_self_membership in     *)
+(*     Core_ERR, the irreflexivity of the order.                             *)
+(*  5. The foundation form. level_foundation_form follows from the strong    *)
+(*     induction: in a nonempty collection of levels not every member has a  *)
+(*     member below it. It does not hand over a least member.                *)
+(*                                                                           *)
+(*  PRICE: all 9 statements are closed (no axioms).                          *)
+(* ========================================================================= *)

@@ -22,17 +22,17 @@
               when the maximum changes; (4) the status passes on only at a
               strict excess; (5) the status of the maximum has exactly one
               holder at every stage; (6) the example of the chapter, nine
-              stages, by computation; (7) a process of general form is never
-              completed: every stage is extended by the next, and no finite
-              list holds all the stages.
+              stages, by computation; (7) for a process of general form:
+              every stage is extended by the next (the defining equation), and
+              for every finite list there is a stage longer than it.
     P4 diagnostic ("could it be otherwise?"): nothing infinite is used — every
               state is finite and depends on the passed values only; the
-              process may continue. Forced: uniqueness of the holder and the
-              invariant. NOT forced: the carrier of the values — here nat, as
-              in the chapter's example; an arbitrary decidable order is a
-              generalization not made here.
+              process may continue. Forced: the invariant — which position
+              holds the status; that the holder is one is by the record (one
+              field). NOT forced: the carrier of the values — here nat, as in
+              the chapter; an arbitrary decidable order is not made here.
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 27 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: November 2026
 *)
 
@@ -209,7 +209,7 @@ Definition status_of (st : StatusState) (j : nat) : StatusRole :=
   else if existsb (Nat.eqb j) (st_repeats st) then RoleRepeatMaximum
   else RoleBaseOnly.
 
-(** At every stage the status of the maximum has exactly one holder. *)
+(** In every state the status of the maximum has one holder: the position in the field. *)
 Theorem status_maximum_unique : forall st j,
   status_of st j = RoleMaximum <-> j = st_max_pos st.
 Proof.
@@ -259,11 +259,157 @@ Theorem gen_process_stage_extends : forall (A : Type) (p : GenProcess A) (n : na
   gp_prefix p (S n) = gp_prefix p n ++ [gp_observe p n].
 Proof. intros. reflexivity. Qed.
 
-(** No finite list holds all the stages: for every list there is a stage
-    longer than it. "Infinity is a process, not an object" as a theorem
-    about [GenProcess]. *)
+(** For every finite list there is a stage longer than it: the numbers of
+    the stages are unbounded; the values of p are not read. Thesis of the
+    prose: infinity is a process, not an object (see the closing note). *)
 Theorem gen_process_never_completed : forall (A : Type) (p : GenProcess A) (l : list A),
   exists n, length l < length (gp_prefix p n).
 Proof.
   intros A p l. exists (S (length l)). rewrite gp_prefix_length. lia.
 Qed.
+
+(* ========================================================================= *)
+(*  3. WHAT THE RULES DECIDE AND WHAT THE DEFINITIONS DECIDE                 *)
+(* ========================================================================= *)
+
+(** Who holds the status is decided by the values passed: at stage n the
+    holder is the first position among 1..n where the greatest of the passed
+    values stands. This is the invariant read as a characterization of the
+    status; [status_maximum_unique] alone holds for every state, reachable
+    or not. *)
+Theorem holder_is_the_first_greatest : forall p n st j,
+  status_run p n = Some st ->
+  (status_of st j = RoleMaximum <->
+   (1 <= j <= n /\
+    (forall k, k < n -> p k <= p (j - 1)) /\
+    (forall k, k < j - 1 -> p k < p (j - 1)))).
+Proof.
+  intros p n st j Hrun.
+  destruct (status_run_inv p n st Hrun) as [Hpos [Hval [Hmax [Hfirst _]]]].
+  rewrite status_maximum_unique. split.
+  - intro E. subst j. rewrite Hval. split; [exact Hpos |]. split; assumption.
+  - intros [Hj [Hall Hbefore]].
+    destruct (Nat.lt_trichotomy j (st_max_pos st)) as [Hlt | [Heq | Hgt]].
+    + exfalso. assert (H1 : j - 1 < st_max_pos st - 1) by lia.
+      specialize (Hfirst (j - 1) H1).
+      assert (H2 : st_max_pos st - 1 < n) by lia.
+      specialize (Hall (st_max_pos st - 1) H2). rewrite Hval in Hall. lia.
+    + exact Heq.
+    + exfalso. assert (H1 : st_max_pos st - 1 < j - 1) by lia.
+      specialize (Hbefore (st_max_pos st - 1) H1). rewrite Hval in Hbefore.
+      assert (H2 : j - 1 < n) by lia.
+      specialize (Hmax (j - 1) H2). lia.
+Qed.
+
+(** The status passes on exactly at a strict excess: both directions. *)
+Theorem holder_moves_iff_strict_excess : forall p n st st',
+  status_run p n = Some st -> status_run p (S n) = Some st' ->
+  (st_max_pos st' <> st_max_pos st <-> st_max_val st < p n).
+Proof.
+  intros p n st st' H H'. split.
+  - exact (status_holder_changes_only_on_strict_excess p n st st' H H').
+  - intro Hlt. rewrite (status_reset_on_new_max p n st H Hlt) in H'.
+    injection H' as E. subst st'. simpl.
+    destruct (status_run_inv p n st H) as [Hpos _]. lia.
+Qed.
+
+Lemma strictly_growing_lt : forall p : nat -> nat,
+  (forall k, p k < p (S k)) -> forall n k, k < n -> p k < p n.
+Proof.
+  intros p Hg n. induction n as [| n IH]; intros k Hk; [lia |].
+  destruct (Nat.eq_dec k n) as [E | Hne].
+  - subst k. apply Hg.
+  - assert (Hkn : k < n) by lia. specialize (IH k Hkn). specialize (Hg n). lia.
+Qed.
+
+(** The status is a role, and whether a position keeps it depends on the
+    values. In a strictly growing process no position keeps the status: at
+    every stage the holder is the newest position. *)
+Theorem growing_process_passes_status_at_every_step : forall p : nat -> nat,
+  (forall k, p k < p (S k)) ->
+  forall n st, status_run p (S n) = Some st -> st_max_pos st = S n.
+Proof.
+  intros p Hg n st Hrun. symmetry.
+  apply (proj1 (status_maximum_unique st (S n))).
+  apply (proj2 (holder_is_the_first_greatest p (S n) st (S n) Hrun)).
+  replace (S n - 1) with n by lia.
+  split; [lia |]. split.
+  - intros k Hk. destruct (Nat.eq_dec k n) as [E | Hne]; [subst k; lia |].
+    assert (Hkn : k < n) by lia.
+    pose proof (strictly_growing_lt p Hg n k Hkn). lia.
+  - intros k Hk. exact (strictly_growing_lt p Hg n k Hk).
+Qed.
+
+(** In a process that never exceeds its first value the first position
+    keeps the status at every stage. *)
+Theorem bounded_by_first_keeps_status : forall p : nat -> nat,
+  (forall k, p k <= p 0) ->
+  forall n st, status_run p (S n) = Some st -> st_max_pos st = 1.
+Proof.
+  intros p Hb n st Hrun. symmetry.
+  apply (proj1 (status_maximum_unique st 1)).
+  apply (proj2 (holder_is_the_first_greatest p (S n) st 1 Hrun)).
+  simpl. split; [lia |]. split.
+  - intros k _. apply Hb.
+  - intros k Hk. lia.
+Qed.
+
+(** [gen_process_never_completed] reads the numbers of the stages only: it
+    is the same statement as "for every list there is a number greater than
+    its length". The values of the process do not enter. *)
+Theorem never_completed_reads_only_the_numbers :
+  forall (A : Type) (p : GenProcess A) (l : list A),
+    (exists n, length l < length (gp_prefix p n)) <-> (exists n, length l < n).
+Proof.
+  intros A p l. split; intros [n H]; exists n.
+  - rewrite gp_prefix_length in H. exact H.
+  - rewrite gp_prefix_length. exact H.
+Qed.
+
+(** A form that reads the stages themselves: no finite list has every stage
+    as its beginning. *)
+Theorem no_list_begins_with_every_stage :
+  forall (A : Type) (p : GenProcess A) (l : list A),
+    ~ (forall n, exists r, l = gp_prefix p n ++ r).
+Proof.
+  intros A p l H. destruct (H (S (length l))) as [r Hr].
+  apply (f_equal (@length A)) in Hr.
+  rewrite length_app, gp_prefix_length in Hr. lia.
+Qed.
+
+Print Assumptions holder_is_the_first_greatest.
+Print Assumptions no_list_begins_with_every_stage.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The automaton. status_run_inv is the content, by induction on the     *)
+(*     stages: the value of the holder is the greatest of the values         *)
+(*     passed; the holder is the first position where it stands; the         *)
+(*     repeats are exactly the later positions with that value.              *)
+(*     status_reset_on_new_max and                                           *)
+(*     status_holder_changes_only_on_strict_excess read one step.            *)
+(*  2. One holder. status_maximum_unique holds for every state, reachable    *)
+(*     or not: the state has one field for the holder, and status_of         *)
+(*     compares with it. Who the holder is — that is decided by the rules:   *)
+(*     holder_is_the_first_greatest. The status passes on exactly at a       *)
+(*     strict excess: holder_moves_iff_strict_excess.                        *)
+(*  3. The status is a role. Whether a position keeps it depends on the      *)
+(*     values: in a strictly growing process the newest position holds it    *)
+(*     at every stage (growing_process_passes_status_at_every_step); in a    *)
+(*     process that never exceeds its first value the first position keeps   *)
+(*     it (bounded_by_first_keeps_status). The example of the chapter:       *)
+(*     example_sixth_gains_and_loses.                                        *)
+(*  4. A process of general form. gen_process_stage_extends is the defining  *)
+(*     equation of gp_prefix. gen_process_never_completed says: for every    *)
+(*     list there is a stage longer than it. The n-th stage has length n,    *)
+(*     so this is the unboundedness of the numbers                           *)
+(*     (never_completed_reads_only_the_numbers); it holds for a constant     *)
+(*     process as well. no_list_begins_with_every_stage reads the stages     *)
+(*     themselves: no finite list has every stage as its beginning.          *)
+(*     GenProcess A is the type nat -> A: the whole function is given as     *)
+(*     one term. That infinity is a process and not an object is the thesis  *)
+(*     of the prose; the formulas say that no stage is the last one.         *)
+(*                                                                           *)
+(*  PRICE: all 27 statements are closed (no axioms).                         *)
+(* ========================================================================= *)

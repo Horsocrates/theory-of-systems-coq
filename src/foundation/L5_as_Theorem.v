@@ -62,7 +62,7 @@
       L5-ORDER. "Logic has sequence and hierarchy."
       This cannot be derived — it IS the structure of distinction.
 
-    STATUS: 15 Qed, 0 Admitted; 13 closed, 1 on classic, 1 on classic and L4_witness
+    STATUS: 19 Qed, 0 Admitted; 17 closed, 1 on classic, 1 on classic and L4_witness
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -80,8 +80,8 @@ From ToS Require Import settheory.KruskalTheorem.
 
 (** A distinction history is an infinite sequence of finite trees,
     representing the evolving structure of distinctions over time.
-    Each tree captures the current state of all distinctions made
-    by an observer at that moment. *)
+    Reading: a tree is the state of the distinctions made at that moment.
+    The trees carry no labels: tree_embed compares the FORM of two trees. *)
 Definition DistinctionHistory := nat -> FTree.
 
 (** A distinction history has a monotone subsequence if there is a
@@ -110,7 +110,7 @@ Qed.
 (** ** L5 from specific families                                       *)
 (* ================================================================== *)
 
-(** L5 holds when distinctions form a chain sequence *)
+(** One given history, the chains in their order: the identity subsequence *)
 Lemma L5_from_chains :
   forall D : DistinctionHistory,
   (forall k, D k = chain k) ->
@@ -123,7 +123,7 @@ Proof.
     apply chain_embed_succ.
 Qed.
 
-(** L5 holds when distinctions form a fork sequence *)
+(** One given history, the forks in their order: the identity subsequence *)
 Lemma L5_from_forks :
   forall D : DistinctionHistory,
   (forall k, D k = fork k) ->
@@ -234,7 +234,7 @@ Proof. intro D. exact (kruskal_monotone_subseq D). Qed.
 (** ** Constant histories: trivial resolution                          *)
 (* ================================================================== *)
 
-(** A constant distinction history trivially resolves *)
+(** A constant history: tree_embed is reflexive, any increasing indices will do *)
 Lemma L5_constant :
   forall t : FTree,
   has_monotone_subsequence (fun _ => t).
@@ -259,7 +259,7 @@ Proof.
   - apply Hmon.
 Qed.
 
-(** L5 resolution exists for any growing history (pair form) *)
+(** The formula of growing_history_has_pair under an older name; resolution is not in it *)
 Lemma L5_resolution_exists :
   forall D : DistinctionHistory,
   (forall k, tree_embed (D k) (D (S k))) ->
@@ -342,10 +342,98 @@ Qed.
     SUBTLETY:
       Kruskal gives: ∃ SUBSEQUENCE with monotone embeddings.
       Full L5-PRESERVATION: EVERY step preserves (identity subsequence).
-      The gap between the two is not closed in this file: no statement here
-      connects the choice of a subsequence with preservation at every step;
+      The gap between the two is real: a history with a monotone
+      sub-history may lose at a step (subsequence_does_not_give_every_step);
       preservation at every step stays a premise (item (c) of the header).
 
       A reading, not a theorem of this file:
       L5-PRESERVATION = Kruskal (existence) + L5-Resolution (selection).
 *)
+
+(* ================================================================== *)
+(** ** A sub-history does not give every step: a witness               *)
+(* ================================================================== *)
+
+(** A step from a leaf always preserves: the leaf embeds into every tree.
+    The trees carry no labels, so [tree_embed] compares forms. *)
+Lemma leaf_step_preserves :
+  forall (D : DistinctionHistory) (i : nat),
+  D i = FLeaf -> tree_embed (D i) (D (S i)).
+Proof. intros D i H. rewrite H. apply embed_leaf_anything. Qed.
+
+(** A history that goes back and forth: the one-node chain at the even
+    steps, the leaf at the odd ones. *)
+Definition back_and_forth : DistinctionHistory :=
+  fun k => if Nat.even k then chain 1 else FLeaf.
+
+(** At every even step the next tree does not contain the form of the
+    current one: the premise of growth fails. *)
+Lemma back_and_forth_loses_at_even_steps :
+  forall k, Nat.even k = true ->
+  ~ tree_embed (back_and_forth k) (back_and_forth (S k)).
+Proof.
+  intros k Hk. unfold back_and_forth.
+  rewrite Nat.even_succ, <- Nat.negb_even, Hk. simpl.
+  apply no_node_in_leaf.
+Qed.
+
+(** It has a monotone sub-history all the same — the odd steps; no axiom
+    is used: the leaf embeds into the leaf. *)
+Lemma back_and_forth_has_monotone_subsequence :
+  has_monotone_subsequence back_and_forth.
+Proof.
+  unfold has_monotone_subsequence, has_monotone_subseq.
+  assert (E : forall m, back_and_forth (S (2 * m)) = FLeaf).
+  { intro m. unfold back_and_forth.
+    rewrite Nat.even_succ, <- Nat.negb_even, Nat.even_mul. reflexivity. }
+  exists (fun k => S (2 * k)). split.
+  - intro k. lia.
+  - intro k. rewrite !E. apply tree_embed_refl.
+Qed.
+
+(** The gap named in the closing comment is real: a monotone sub-history
+    does not give preservation at every step. *)
+Theorem subsequence_does_not_give_every_step :
+  exists D : DistinctionHistory,
+    has_monotone_subsequence D /\ ~ (forall k, tree_embed (D k) (D (S k))).
+Proof.
+  exists back_and_forth. split.
+  - exact back_and_forth_has_monotone_subsequence.
+  - intro H. exact (back_and_forth_loses_at_even_steps 0 eq_refl (H 0)).
+Qed.
+
+Print Assumptions subsequence_does_not_give_every_step.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The trees. FTree has no labels: a tree carries the form of the        *)
+(*     distinctions made, not which distinctions they are. tree_embed s t    *)
+(*     says that the form s occurs inside the form t; the leaf embeds into   *)
+(*     every tree (embed_leaf_anything, leaf_step_preserves). That what has  *)
+(*     been distinguished stays distinguished is the reading; the formula    *)
+(*     says that the earlier form occurs in the later one.                   *)
+(*  2. With the premise of growth (item (a) of the header).                  *)
+(*     L5_from_consecutive, growing_history_has_monotone_subsequence,        *)
+(*     growing_history_has_pair and L5_resolution_exists return the          *)
+(*     premise; the last two have one formula. L5_from_chains and            *)
+(*     L5_from_forks are each about one given history. L5_constant is the    *)
+(*     reflexivity of tree_embed. l5_as_theorem_synthesis collects these     *)
+(*     cases only. The names beginning with L5 are kept: the volume cites    *)
+(*     them.                                                                 *)
+(*  3. With no premise of growth (items (b), (c)).                           *)
+(*     preservation_pair_any_chains, preservation_pair_any_forks,            *)
+(*     preservation_pair_depth_le1 are closed.                               *)
+(*     preservation_pair_any_history is the theorem of Kruskal, on classic;  *)
+(*     any_history_has_monotone_subsequence is on classic and L4_witness.    *)
+(*  4. The gap. A monotone sub-history does not give preservation at every   *)
+(*     step: back_and_forth has a monotone sub-history and loses at every    *)
+(*     even step (subsequence_does_not_give_every_step, closed).             *)
+(*     Preservation at every step stays a premise.                           *)
+(*  5. In the prose, no formula in this file: L5-Resolution as the           *)
+(*     selection of the sub-history; finiteness derived from order.          *)
+(*                                                                           *)
+(*  PRICE: 19 statements: 17 closed; preservation_pair_any_history on        *)
+(*         classic; any_history_has_monotone_subsequence on classic and      *)
+(*         L4_witness.                                                       *)
+(* ========================================================================= *)
