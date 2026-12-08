@@ -2750,7 +2750,8 @@
       "claim": "База знаний ERR над Q: логика статусов (primary уникален, обновление весов), L2/L3 обосновывают well-formedness, цепь конституций логика→математика→физика.",
       "caveat": "Иерархия конституций — внутренняя ToS-онтология; систематизация, не новый формальный результат."
     },
-    "tags": ["foundation", "ERR", "logic-math-physics", "new-framing"]
+    "tags": ["foundation", "ERR", "logic-math-physics", "new-framing"],
+    "notes": "08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в шапке файла счёт «20 Qed» заменён на «36 Qed» (в файле тридцать шесть строк Qed.); формулы не менялись."
   },
   {
     "num": 249,
@@ -2823,7 +2824,7 @@
     "title": "ERR well-formedness over Q: Russell/Liar/Grelling ill-formed, decidably (vein E)",
     "topic": "An ERR category with equality, an ERR system, no-self-reference, rules-above-elements, is-well-formed, nat/Russell/Liar/Grelling systems, nat/chess well-formed, Russell/Liar/Grelling ill-formed, well-formed implies no self-ref, and decidable well-formedness.",
     "role": "Vein-E leaf (paradoxes ill-formed, decidably; the ERR analogue of Soundness.russell_untypable). Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "ERR-системы (nat/chess vs Russell/Liar/Grelling).",
@@ -2844,7 +2845,8 @@
       "claim": "Разрешимая well-formedness ERR над Q (вена E): Russell/Liar/Grelling ill-formed (само-ссылка), nat/chess well-formed — парадоксы блокируются структурно и разрешимо.",
       "caveat": "Разрешение Russell/Liar через типы/уровни классично (Russell/Tarski); вклад — единый разрешимый ERR-критерий well-formedness, не новый результат."
     },
-    "tags": ["foundation", "well-formedness", "russell", "decidable", "vein-E", "new-framing"]
+    "tags": ["foundation", "well-formedness", "russell", "decidable", "vein-E", "new-framing"],
+    "notes": "08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в шапке файла счёт «12 Qed» заменён на «9 Qed» (в файле девять строк Qed.); формулы не менялись. Число Qed этой карточки (было 4) приведено к фактическому счёту: 9."
   },
   {
     "num": 252,
@@ -13380,7 +13382,7 @@
       "boolean-model",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Имена category_mistake_iff и switch_invalidates звучат содержательнее своих формулировок: первая является свойством andb_false_iff, вторая — проверкой неравенства первых компонент двух первых пар в списке (nat * nat). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Имена category_mistake_iff и switch_invalidates звучат содержательнее своих формулировок: первая является свойством andb_false_iff, вторая — проверкой неравенства первых компонент двух первых пар в списке (nat * nat). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): слова над comparable_downward приведены к формуле — стороны, сравнимые на уровне, сравнимы на каждом более общем уровне, вплоть до данных (в файле меньший rank — данные); формулы не менялись."
   },
   {
     "num": 1962,
@@ -27142,7 +27144,7 @@
       "total-order",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 37 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 37 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в итоговой рамке слова «the horizontal Law of Order, derived not posited» заменены на «the horizontal Law of Order by the table rank» — порядок операций в файле задан таблицей rank (depends_before o1 o2 := rank o1 < rank o2), и доказано, что он строгий и линейный; формулы не менялись."
   },
   {
     "num": 2048,

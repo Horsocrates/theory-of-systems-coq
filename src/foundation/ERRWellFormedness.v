@@ -3,7 +3,7 @@
     Roles:    a construction is well-formed iff every component occupies
               exactly one E/R/R category with no cross-category self-reference
     Rules:    from Law of Order paper §7 / ERR Framework §7
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     FROM THE PAPER (§7, Well-Formedness Criterion):

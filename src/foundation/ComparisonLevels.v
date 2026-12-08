@@ -99,9 +99,9 @@ Proof.
   intros l a b. unfold comparable_at. apply andb_comm.
 Qed.
 
-(** Checking descends the ladder: sides comparable at a floor are
-    comparable at every floor below it (for well-formed sides) —
-    the top-down order of the operation is sound. *)
+(** Sides comparable at a floor are comparable at every more general
+    floor, up to data (for well-formed sides): the order of the
+    operation from data down to characteristics is sound. *)
 Theorem comparable_downward :
   forall (a b : Profile),
     wellformed a -> wellformed b ->

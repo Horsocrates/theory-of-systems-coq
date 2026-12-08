@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 4173 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
+**421 files / 4178 Qed.** Score distribution: s5=0 / s4=26 / s3=121 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -2477,6 +2477,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ ERR-статусы; уровни системы (logic/math/physics). _Roles:_ база знаний = роль (логика статусов ERR, иерархия конституций). _Rules:_ constitution_from_previous; logic_math_physics_chain; L2_L3_ground_well_formedness. _P4:_ конечная база статусов (Element); трёхуровневая цепь логика→математика→физика конституций.
 - **Classical counterpart.** No classical counterpart — a ToS knowledge-base file laying out the ERR status logic, the L2/L3 well-formedness, and a three-level (logic/math/physics) constitution chain.
 - **Tags.** foundation, ERR, logic-math-physics, new-framing
+- **Notes.** 08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в шапке файла счёт «20 Qed» заменён на «36 Qed» (в файле тридцать шесть строк Qed.); формулы не менялись.
 
 **Lemmas (3):**
 
@@ -2558,11 +2559,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** An ERR category with equality, an ERR system, no-self-reference, rules-above-elements, is-well-formed, nat/Russell/Liar/Grelling systems, nat/chess well-formed, Russell/Liar/Grelling ill-formed, well-formed implies no self-ref, and decidable well-formedness.
 - **Role.** Vein-E leaf (paradoxes ill-formed, decidably; the ERR analogue of Soundness.russell_untypable). Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ ERR-системы (nat/chess vs Russell/Liar/Grelling). _Roles:_ well-formedness = роль (нет само-ссылки, правила над элементами); РАЗРЕШИМА. _Rules:_ no_self_reference; russell_ill_formed; well_formedness_decidable. _P4:_ конечные ERR-системы (Element); парадоксальные (Russell/Liar/Grelling) ill-formed, разрешимо (вена E).
 - **Classical counterpart.** Russell's paradox, the Liar and Grelling-Nelson are resolved by type/level stratification (no self-reference); NEW is the DECIDABLE ERR well-formedness check that classifies nat/chess as well-formed and Russell/Liar/Grelling as ill-formed.
 - **Tags.** foundation, well-formedness, russell, decidable, vein-E, new-framing
+- **Notes.** 08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в шапке файла счёт «12 Qed» заменён на «9 Qed» (в файле девять строк Qed.); формулы не менялись. Число Qed этой карточки (было 4) приведено к фактическому счёту: 9.
 
 **Lemmas (2):**
 
@@ -9874,7 +9876,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ Four DataLevel constructors, boolean floor profiles (DataLevel -> bool), and tagged relation pairs (nat * nat) _Roles:_ Comparison floor l, side profiles a and b, and measure tag (fst r) attached to collected comparison records _Rules:_ Downward monotonicity (wellformed), conjunction comparability (comparable_at), and measure-tag uniformity across a relation list (valid) _P4:_ Strictly finite four-step enum and finite lists of nat pairs with decidable boolean predicates
 - **Classical counterpart.** Rylean category-mistake / multi-sorted measurement theory and monotone boolean filters on a 4-element chain {0,1,2,3}.
 - **Tags.** foundation, comparison, data-levels, boolean-model, 0-axioms
-- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Имена category_mistake_iff и switch_invalidates звучат содержательнее своих формулировок: первая является свойством andb_false_iff, вторая — проверкой неравенства первых компонент двух первых пар в списке (nat * nat). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Имена category_mistake_iff и switch_invalidates звучат содержательнее своих формулировок: первая является свойством andb_false_iff, вторая — проверкой неравенства первых компонент двух первых пар в списке (nat * nat). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): слова над comparable_downward приведены к формуле — стороны, сравнимые на уровне, сравнимы на каждом более общем уровне, вплоть до данных (в файле меньший rank — данные); формулы не менялись.
 
 **Lemmas (18):**
 
@@ -13909,7 +13911,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ Finite enumerations Place (5 constructors), Op (6 constructors), Domain (6 constructors), Source (External \| Derived), and natural network sizes n : nat. _Roles:_ place : Op -> Place as structural locus map, dom_of/op_of as domain-operation isomorphism, rank as consumption order, and step_size/run as monotonic node counters. _Rules:_ place is surjective with EdgeRelation splitting into Frame and Relate; depends_before is a strict total order 0 < 1 < 2 < 3 < 4 < 5; only Register and Synthesize increment node count. _P4:_ Models discursive reasoning over finite append-only operation traces (run_mono: n <= run os n) with no deletion operator and finite decidable strata.
 - **Classical counterpart.** Classical faculties of discursive thought (apprehension, judgment, inference) and Bloom-like cognitive taxonomies; here organized as a 6-to-5 surjection onto structural network places with a strict linear dependency rank.
 - **Tags.** foundation, knowledge, reasoning, domains, total-order, 0-axioms
-- **Notes.** Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 37 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+- **Notes.** Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 37 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в итоговой рамке слова «the horizontal Law of Order, derived not posited» заменены на «the horizontal Law of Order by the table rank» — порядок операций в файле задан таблицей rank (depends_before o1 o2 := rank o1 < rank o2), и доказано, что он строгий и линейный; формулы не менялись.
 
 **Lemmas (37):**
 
