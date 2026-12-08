@@ -2,7 +2,7 @@
 title: Branches
 lang: en
 translationOf: "Библиотека/Направления/index.md"
-sourceBlob: d7865f06df61491bc9be9fbf4aa743098dbff7d2
+sourceBlob: 50d850cd46580a5b1742443c4653c9fb0b45b58c
 translated: 2026-12-01
 status: draft
 ---
@@ -15,7 +15,7 @@ Eight branches of the [[Library]], unfolding from one common ground—[[Logic]];
 - [[Architecture of Reasoning]]
 - [[Ethics]]
 - [[Social Systems]] (in development)
-- [[Mathematics]]
+- [[math/index|Mathematics]]
 
 ---
 

@@ -4,7 +4,7 @@ aliases:
   - Library
 lang: en
 translationOf: "Библиотека/index.md"
-sourceBlob: 2a078c04f24ceb7a0d404bb30e5388a27b7beb03
+sourceBlob: e4e166c66cf4e33824baa8fd1ff962d5ed8cc087
 translated: 2026-12-01
 status: draft
 ---
@@ -32,13 +32,13 @@ From one common root—[[Logic]]—the branches unfold toward the main questions
 
 **[[Social Systems]]—how to build together.** A branch in development: its pages are a draft still to be expanded; the meanings are being unfolded in a separate strand of work.
 
-**[[Mathematics]]—how to count.** Mathematics is the language for describing logical laws: the laws exist, and they are discovered, not invented. A number is the result of an act of observation, information about a distinction made; the natural series is a process of generation, a real number a process of approximation; infinity is a process, finite at every step. The finitization boundary coincides with the boundary of constructivity—a line running through the whole volume, proved in the decidable cases. Attached to the branch is the volume “Mathematics.”
+**[[math/index|Mathematics]]—how to count.** Mathematics is the language for describing logical laws: the laws exist, and they are discovered, not invented. A number is the result of an act of observation, information about a distinction made; the natural series is a process of generation, a real number a process of approximation; infinity is a process, finite at every step. The finitization boundary coincides with the boundary of constructivity—a line running through the whole volume, proved in the decidable cases. Attached to the branch is the volume “Mathematics.”
 
 ## Collections
 
 Attached to the branches are their large collections, which can also be read on their own.
 
-- **The volume “Mathematics”**—from the first distinction and the laws of logic to the final synthesis, by parts and chapters ([[Mathematics#The Volume “Mathematics”|“Mathematics”]]); each part rests on its own code files, and the points of support are on [[Formalization#The Volume “Mathematics”: An Extended Reading|“Formalization”]].
+- **The volume “Mathematics”**—from the first distinction and the laws of logic to the final synthesis, by parts and chapters ([[math/index#The Volume “Mathematics”|“Mathematics”]]); each part rests on its own code files, and the points of support are on [[Formalization#The Volume “Mathematics”: An Extended Reading|“Formalization”]].
 - **The derivation of ethics** is the page [[Ethics]] itself: the numbered chain of its derivation from “*A* exists”; its application is the [[Code of Ethics]].
 - **The [[Fallacy Catalog]]**—fallacies by type of violation of the architecture; **the [[Paradox Catalog]]**—analyses by category; **the [[Domains]]**—the six regions of the work of thought ([[Architecture of Reasoning]]).
 
@@ -54,7 +54,7 @@ The fourth corner of the modal square—“is not, and cannot be”—does not e
 
 **The pages of the branches share one frame:** an opening sentence, the etymology, the definition—and a “Summary” at the end; the pages of the laws follow a single form; many pages analyze their subject as a system—Rules, Roles, Elements; cases are set in collapsible blocks. The relation of the [[Theory of Systems]] to the other branches is a derivation, not a reference: they take their architecture from it. “Proved” means a theorem of a model on the page [[Formalization]]; “the limit of the derivation” marks an exact boundary: what has been established and what remains open.
 
-**Two routes.** From the ground—across the branches: [[Logic]] → [[Metaphysics]] → [[Theory of Systems]] → [[Epistemology]] → [[Architecture of Reasoning]] → [[Ethics]] → [[Social Systems]] → [[Mathematics]]. From a question: what is?—[[Metaphysics]] · how is a whole arranged?—[[Theory of Systems]] · how do we know?—[[Epistemology]] · how to reason without failures?—[[Architecture of Reasoning]] · how to choose?—[[Ethics]] · how to build together?—[[Social Systems]] · how to count?—[[Mathematics]].
+**Two routes.** From the ground—across the branches: [[Logic]] → [[Metaphysics]] → [[Theory of Systems]] → [[Epistemology]] → [[Architecture of Reasoning]] → [[Ethics]] → [[Social Systems]] → [[math/index|Mathematics]]. From a question: what is?—[[Metaphysics]] · how is a whole arranged?—[[Theory of Systems]] · how do we know?—[[Epistemology]] · how to reason without failures?—[[Architecture of Reasoning]] · how to choose?—[[Ethics]] · how to build together?—[[Social Systems]] · how to count?—[[math/index|Mathematics]].
 
 **Unhurriedly.** The pages are dense: each sentence is a step of derivation, and the next step stands on the previous one. They are best read slowly, and after reading one should give oneself time for reflection: return to the question of what has been understood and what it rests on. Ideally—meditation on what has been read: to hold what has been understood at the center of attention until it becomes one’s own. Understanding is more than knowledge: knowledge requires only holding information—remembering; understanding requires holding the structure itself as well: why it is so.
 

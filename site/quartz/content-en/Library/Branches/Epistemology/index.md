@@ -7,7 +7,7 @@ aliases:
   - Depth
 lang: en
 translationOf: "Библиотека/Направления/Эпистемология/index.md"
-sourceBlob: f6ee2b5edc960120ed13f085a4205c813fc80560
+sourceBlob: 16175b0550991d83e6be69d44c90725748760dc9
 translated: 2026-10-11
 status: draft
 ---
@@ -93,7 +93,7 @@ Hence the going-through rests on the whole course. Knowledge-about taken from th
 
 Why, then, is knowledge-how necessarily a process? Because such is its Sufficient Reason—that by which it holds. **The ground of knowledge-how is the going-through.** And the going-through is by its very nature extended: the stages go in their own order and their own time, one after another, and the ground forms as they are gone through. Knowledge-how is there exactly to the extent that it has been gone through; it cannot be taken ready-made, in a single moment.
 
-More than that—in an unbounded process knowledge-how does not reach its limit at all, and this is seen from the count. While the process goes on, behind every stage gone through stands the next: for every step *n* there is a step *n+1*. And since after every step there is a next, **there is no step at which everything has been gone through**. **The fullness of knowledge-how is not an attainable quantity but a receding limit**: it embraces the whole process only in its course. In the [[Theory of Systems#The Boundary of the Theory: The Role-Limit|Theory of Systems]] such a limit is called a role-limit—a role that no step occupies. And here for the first time a trait shows through on which all that follows rests: **there is no actual infinity**—this is the principle of Finite Actuality: every system is finite at every moment. There is the infinity of process—a process with no last step, open to continuation; a completed infinity, gathered at once into a ready “everything,” there is not. On this distinction process mathematics also stands—a branch of the Theory of Systems ([[Mathematics]]).
+More than that—in an unbounded process knowledge-how does not reach its limit at all, and this is seen from the count. While the process goes on, behind every stage gone through stands the next: for every step *n* there is a step *n+1*. And since after every step there is a next, **there is no step at which everything has been gone through**. **The fullness of knowledge-how is not an attainable quantity but a receding limit**: it embraces the whole process only in its course. In the [[Theory of Systems#The Boundary of the Theory: The Role-Limit|Theory of Systems]] such a limit is called a role-limit—a role that no step occupies. And here for the first time a trait shows through on which all that follows rests: **there is no actual infinity**—this is the principle of Finite Actuality: every system is finite at every moment. There is the infinity of process—a process with no last step, open to continuation; a completed infinity, gathered at once into a ready “everything,” there is not. On this distinction process mathematics also stands—a branch of the Theory of Systems ([[math/index|Mathematics]]).
 
 From this comes a strict constraint on how this knowledge is taken. Since its only ground is the going-through, the path to knowledge-how is one: to go through. The one who watches meets the process and reads about it; the one who goes becomes it and goes through. Both are at first hand, both are processes; they are set apart by the position of the witness—outside the knowable or inside it. To know-how is to have gone through, and there is no other way.
 

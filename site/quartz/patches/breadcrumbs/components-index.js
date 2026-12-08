@@ -251,7 +251,7 @@ var Breadcrumbs_default = ((opts) => {
     if (!pathNodes) {
       return null;
     }
-    const suppressedFolderPages = ["библиотека/направления/математика/том-математика"];
+    const suppressedFolderPages = ["math/том-математика"];
     const crumbs = pathNodes.map((node, idx) => {
       const crumb = formatCrumb(node.displayName, slug2, simplifySlug(node.slug));
       if (idx === 0) {

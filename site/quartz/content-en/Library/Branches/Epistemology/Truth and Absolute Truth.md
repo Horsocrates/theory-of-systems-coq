@@ -2,7 +2,7 @@
 title: Truth and Absolute Truth
 lang: en
 translationOf: "Библиотека/Направления/Эпистемология/Правда и истина.md"
-sourceBlob: 450ff0008644914c88b680c561fa00f132c075f4
+sourceBlob: 609f6b09f5765d2ffb6fac217e11b52601cc78c3
 translated: 2026-10-12
 status: draft
 ---
@@ -121,7 +121,7 @@ Knowledge has levels: knowledge-that and understanding. True knowledge is unders
 
 **There is nothing to meet.** The potential is what can be but is not: the action—the cause that would carry it to “can be—and is”—has not yet been performed ([[Sufficient Reason]]). There is a truth of it—it is there exactly as a possibility. But the filling is known by a meeting with a form—a manifestation that corresponds to the filling; the potential has no manifestation yet, and so there is no meeting. Hence absolute truth about the potential is two-faced.
 
-**As structure** it is open to reasoning. Logic presents itself and is connected; to follow logic is true. Mathematics is the language for describing logical laws: the laws exist, and they are discovered, not invented ([[Mathematics]]). What can be by structure is known before any experience.
+**As structure** it is open to reasoning. Logic presents itself and is connected; to follow logic is true. Mathematics is the language for describing logical laws: the laws exist, and they are discovered, not invented ([[math/index|Mathematics]]). What can be by structure is known before any experience.
 
 **As filling** it requires a meeting with a form that is not yet there. Without such a meeting, representation builds a **projection**: the witness models the unknown from what it knows—and it has no information about what is not yet there. A projection in itself is legitimate: it is a [[Metaphysics#Thought|thought-form]] of the layer “can be, but is not,” and declared in this status it is honest. The substitution begins with the appropriation of a status: the possible is declared to be what is. By orientation it has two faces—without intent an honest error, with intent a lie.
 

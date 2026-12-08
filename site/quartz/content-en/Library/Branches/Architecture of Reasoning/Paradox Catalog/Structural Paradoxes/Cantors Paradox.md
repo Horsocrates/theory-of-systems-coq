@@ -2,7 +2,7 @@
 title: "Cantor’s Paradox"
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Каталог парадоксов/Структурные парадоксы/Парадокс Кантора.md"
-sourceBlob: d2f355b5bbf0b4b3c08529cd8c9ff2ee0d19216b
+sourceBlob: b981941df02a25a5d568bcf2f8ce415eb49484e7
 translated: 2026-10-20
 status: draft
 description: "The set of all sets (the universal set)"
@@ -44,7 +44,7 @@ Together with Russell and Burali-Forti—the crisis of foundations: the naive pr
 
 ## Why There Is No Paradox
 
-There is no “set of all sets”—not by decree but by its kind: “all sets” is not an object but a *process of generation*, open to continuation; the power set is one of its steps, and there is no outcome of “all the steps” as an object ([[Mathematics|actual infinity]] is the same entry in the registry of the impossible). Cantor himself said this in his own language: Ω is an “inconsistent multiplicity,” not to be gathered into a whole; ZF formalizes the same by the unconstructibility of U, and the classes of NBG by a legitimized two-level structure. Separate the levels, and there is no contradiction: Cantor’s theorem remains true for every *given* set; it was itself that very generating step which proves that the process does not complete. And the honest boundary of our reading: the diagonal as a technique is flawless; the dispute begins where from “cannot be enumerated” one infers “one completed infinity is larger than another”—an interpretation beyond the theorem, analyzed in the branch [[Mathematics]].
+There is no “set of all sets”—not by decree but by its kind: “all sets” is not an object but a *process of generation*, open to continuation; the power set is one of its steps, and there is no outcome of “all the steps” as an object ([[math/index|actual infinity]] is the same entry in the registry of the impossible). Cantor himself said this in his own language: Ω is an “inconsistent multiplicity,” not to be gathered into a whole; ZF formalizes the same by the unconstructibility of U, and the classes of NBG by a legitimized two-level structure. Separate the levels, and there is no contradiction: Cantor’s theorem remains true for every *given* set; it was itself that very generating step which proves that the process does not complete. And the honest boundary of our reading: the diagonal as a technique is flawless; the dispute begins where from “cannot be enumerated” one infers “one completed infinity is larger than another”—an interpretation beyond the theorem, analyzed in the branch [[math/index|Mathematics]].
 
 ## Lesson
 

@@ -2,7 +2,7 @@
 title: Logic
 lang: en
 translationOf: "Библиотека/Направления/Логика/index.md"
-sourceBlob: 30fcbefefe68f722619b7131f61026691288da23
+sourceBlob: 95d22c84ab17d5a054283161134b282f2e87a52a
 translated: 2026-10-14
 status: draft
 ---
@@ -196,7 +196,7 @@ From the five laws four principles are derived, on which the [[Theory of Systems
 
 Set theory begins with the undefined notions of set and membership; the [[Theory of Systems]] begins with distinction and derives the concept of system as organized multiplicity.
 
-**Infinity as process.** What exists is the successor operation and the process of generating numbers; “the set of all natural numbers” is a manner of speaking for this unbounded process. Hence: the comparison of infinities is a comparison of rates and structures of generation; the continuum is an indefinitely refinable structure (between any two reals, new ones can be distinguished: the process of refinement is unbounded); analysis is limit, continuity, and convergence in terms of what can be achieved by a continued process. Mathematics proceeds in full rigor with potential infinity—this is the course of the [[Mathematics]] branch.
+**Infinity as process.** What exists is the successor operation and the process of generating numbers; “the set of all natural numbers” is a manner of speaking for this unbounded process. Hence: the comparison of infinities is a comparison of rates and structures of generation; the continuum is an indefinitely refinable structure (between any two reals, new ones can be distinguished: the process of refinement is unbounded); analysis is limit, continuity, and convergence in terms of what can be achieved by a continued process. Mathematics proceeds in full rigor with potential infinity—this is the course of the [[math/index|Mathematics]] branch.
 
 ## The Architecture of Reasoning
 

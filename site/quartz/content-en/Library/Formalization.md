@@ -127,7 +127,7 @@ A process either terminates in an element or remains a role-limit. That the fini
 
 ## Selected Results: Support and Price
 
-*The rows of the showcase on the page [[Mathematics#Selected Results|“Mathematics”]]: level, part of the volume, price, and support in the code.*
+*The rows of the showcase on the page [[math/index#Selected Results|“Mathematics”]]: level, part of the volume, price, and support in the code.*
 
 | Result | Level | Part | Price | Support in the code |
 |---|---|---|---|---|
@@ -145,7 +145,7 @@ A process either terminates in an element or remains a role-limit. That the fini
 
 ## The Volume “Mathematics”: An Extended Reading
 
-The formal base and the volume [[Mathematics|“Mathematics”]] are two sides of one corpus: the volume unfolds in prose what stands here as code, and each of its parts rests on its own `src/` files. Points of support:
+The formal base and the volume [[math/index|“Mathematics”]] are two sides of one corpus: the volume unfolds in prose what stands here as code, and each of its parts rests on its own `src/` files. Points of support:
 
 - **The axiomatic minimum**—how the status “Law/Principle” differs from the status “axiom” and what exactly is accepted on top of CIC: [[06 Axiomatic Minimum and Status Mechanism|Part I, Chapter 6]].
 - **Real numbers as processes**—`RealProcess := nat → Q` in prose: [[01 P4 Infinity as Process|Part IV, Chapter 1]].
@@ -265,6 +265,6 @@ All the code is open: [github.com/Horsocrates/theory-of-systems-coq](https://git
 
 ---
 
-Navigation: ← [[Mathematics]] · [[What Is Not and Cannot Be]] →
+Navigation: ← [[math/index|Mathematics]] · [[What Is Not and Cannot Be]] →
 
 [^1]: Horsocrates. *Theory of Systems: A First-Principles Foundation for Mathematics*. 2026. — [philpapers.org/rec/HORTOS](https://philpapers.org/rec/HORTOS).

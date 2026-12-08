@@ -2,7 +2,7 @@
 title: Prologue
 lang: en
 translationOf: "Библиотека/Направления/Архитектура Рассуждения/Пролог.md"
-sourceBlob: a3feeff20940d548f3fa2d1d960078a1f66d490c
+sourceBlob: 83d2601ab3765e1444afb0ee032a9c07ec8e4911
 translated: 2026-12-01
 status: draft
 ---
@@ -252,4 +252,4 @@ Navigation: ← [[Architecture of Reasoning|Branch overview]] · [[Question]] �
 
 [^2]: *N* is the base size of the inner shape in objects 1, 3, and 4.
 
-[^3]: On constructions that turn absence or an uncompleted process into a present object, see [[What Is Not and Cannot Be]] and [[Mathematics]].
+[^3]: On constructions that turn absence or an uncompleted process into a present object, see [[What Is Not and Cannot Be]] and [[math/index|Mathematics]].

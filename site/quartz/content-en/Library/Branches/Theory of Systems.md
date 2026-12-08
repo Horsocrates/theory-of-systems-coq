@@ -6,7 +6,7 @@ aliases:
   - Efficiency
 lang: en
 translationOf: "Библиотека/Направления/Теория Систем.md"
-sourceBlob: ffd87d18642d921b1f0e0757e2454ba7bc93fe19
+sourceBlob: 526511e4e251afb8801b6d006959f625186004a4
 translated: 2026-10-14
 status: draft
 ---
@@ -141,7 +141,7 @@ Every theory has a boundary—what it cannot do—and a theory is obliged to sho
 
 **The role-limit.** A process has a direction—“where it is all going”: approximations to the square root of two, to a maximum, to a completed corpus. The direction is a role in the system of the process, but no step of the rules occupies it: at every step there is an element-approximation and no element-arrival. A role-limit is a role that no element occupies at any step: approach without arrival. Here too the rules give; they do not forbid: they list what can be done, and a step that would occupy this role is not on the list; “it will not be occupied” is a conclusion of the observer, held by the completeness of the rules—a theorem about the system of the same kind as “it will not grow” in dynamics.
 
-**Where it is seen.** On this page the boundary has shown itself twice: the attractor of dynamics is a role-limit; the tower of levels is a vertical with no limiting storey. Its third face is the corpus of what is known: a process with no completed “everything” ([[Epistemology]]). Its mathematical faces—the square root of two for fractions, uncountability, the undecidability of the halting problem—live in the system of mathematics ([[Mathematics]]).
+**Where it is seen.** On this page the boundary has shown itself twice: the attractor of dynamics is a role-limit; the tower of levels is a vertical with no limiting storey. Its third face is the corpus of what is known: a process with no completed “everything” ([[Epistemology]]). Its mathematical faces—the square root of two for fractions, uncountability, the undecidability of the halting problem—live in the system of mathematics ([[math/index|Mathematics]]).
 
 **The boundary cannot be removed.** To remove it would be to remove Finite Actuality—to cease to be the Theory of Systems. And “a process declared to have arrived”—an occupied role-limit—is a construction of the impossible ([[What Is Not and Cannot Be]]). The boundary is proved: a process that terminates gives an element; one that does not terminate gives a role-limit; approach without arrival is a theorem ([[Formalization]]).
 
@@ -155,7 +155,7 @@ Every theory has a boundary—what it cannot do—and a theory is obliged to sho
 - **[[Epistemology]]**—slice ≠ fullness: what returns is the slice, not the state—derived in dynamics; field and slice, pool and list are one mechanics of seeing.
 - **[[Ethics]]**—lives in soft systems: where a wrong choice is possible; an ethically rightly built system is right assignment to roles (the section on the goal of a system, above).
 - **[[Architecture of Reasoning]]**—reasoning is a system; an oversight is born in the domain of recognition: there the list is drawn up from which the operator then chooses; well-formedness is checkable: a paradoxical construction is an error of construction.
-- **[[Mathematics]]**—a system of records of acts of observation (above—the place of mathematics); its processes carry the analysis of the trunk, its categorical model the check of the core.
+- **[[math/index|Mathematics]]**—a system of records of acts of observation (above—the place of mathematics); its processes carry the analysis of the trunk, its categorical model the check of the core.
 
 Properties and observables are, moreover, of full standing in the theory itself: existence → essence → knowability—the branches take them from the trunk.
 

@@ -23,7 +23,7 @@ const plugin = name => cfg.plugins.find(p => p.source === `github:quartz-communi
 const explorer = plugin('explorer');
 if (explorer) {
   explorer.options.sortFn = `(a, b) => {
-  const w = { "path-of-wisdom": 0.5, "charter": 1, "code-of-ethics": 1.5, "library": 2, "contacts": 99, "branches": 10, "logic": 51, "metaphysics": 52, "theory-of-systems": 53, "epistemology": 54, "ethics": 55, "social-systems": 55.5, "architecture-of-reasoning": 56, "mathematics": 57, "prologue": 42, "question": 43, "domains": 44, "fallacy-catalog": 90, "paradox-catalog": 91, "formalization": 14, "what-is-not-and-cannot-be": 15, "identity": 71, "non-contradiction": 72, "excluded-middle": 73, "sufficient-reason": 74, "order": 75, "philosophy": 76 };
+  const w = { "path-of-wisdom": 0.5, "charter": 1, "code-of-ethics": 1.5, "library": 2, "contacts": 99, "branches": 10, "logic": 51, "metaphysics": 52, "theory-of-systems": 53, "epistemology": 54, "ethics": 55, "social-systems": 55.5, "architecture-of-reasoning": 56, "math": 57, "prologue": 42, "question": 43, "domains": 44, "fallacy-catalog": 90, "paradox-catalog": 91, "formalization": 14, "what-is-not-and-cannot-be": 15, "identity": 71, "non-contradiction": 72, "excluded-middle": 73, "sufficient-reason": 74, "order": 75, "philosophy": 76 };
   const wa = w[a.slugSegment] ?? 50;
   const wb = w[b.slugSegment] ?? 50;
   if (wa !== wb) return wa - wb;
@@ -34,7 +34,7 @@ if (explorer) {
 }
 `;
   explorer.options.filterFn = '(node) => node.slugSegment !== "tags"\n';
-  explorer.options.mapFn = '(node) => { if (node.slugSegment === "mathematics" || node.slugSegment === "epistemology") { node.isFolder = false; } return node; }\n';
+  explorer.options.mapFn = '(node) => { if (node.slugSegment === "math" || node.slugSegment === "epistemology") { node.isFolder = false; } return node; }\n';
 }
 
 // CNAME пишет только русская сборка.

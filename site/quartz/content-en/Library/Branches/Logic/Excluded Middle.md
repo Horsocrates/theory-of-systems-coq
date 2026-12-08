@@ -4,7 +4,7 @@ aliases:
   - Law of Excluded Middle
 lang: en
 translationOf: "Библиотека/Направления/Логика/Исключённое третье.md"
-sourceBlob: 9ed49674ee8107c0b3a83a6b4e0442046cddd1b1
+sourceBlob: 030cd7dbf5c2fa217bdaaf15c2afd042dacd3f7d
 translated: 2026-10-09
 status: draft
 ---
@@ -101,8 +101,8 @@ Navigation: ← [[Non-Contradiction]] · [[Sufficient Reason]] →
 
 [^6]: Hilbert, D. “Die Grundlagen der Mathematik,” *Abhandlungen aus dem mathematischen Seminar der Hamburgischen Universität* 6 (1928): 80: “Dieses Tertium non datur dem Mathematiker zu nehmen, wäre etwa, wie wenn man dem Astronomen das Fernrohr oder dem Boxer den Gebrauch der Fäuste untersagen wollte” (our translation).
 
-[^7]: The distinction between actual and potential infinity goes back to Aristotle: *Physics* III.6, 206a14–25—the infinite exists potentially, as an uncompletable process rather than a finished collection. Cantor’s theory of transfinite numbers (1895–1897) introduced actual infinity as a legitimate object; it was against this step that Brouwer protested. Potential infinity is adopted here; process mathematics stands on it ([[Mathematics]]).
+[^7]: The distinction between actual and potential infinity goes back to Aristotle: *Physics* III.6, 206a14–25—the infinite exists potentially, as an uncompletable process rather than a finished collection. Cantor’s theory of transfinite numbers (1895–1897) introduced actual infinity as a legitimate object; it was against this step that Brouwer protested. Potential infinity is adopted here; process mathematics stands on it ([[math/index|Mathematics]]).
 
 [^8]: Aristotle, *Metaphysics* IV.7, 1011b25–27: the definition of the true and the false comes immediately after the formula of the law.
 
-[^9]: The derivation of counting from the act of distinction is developed in the branch [[Mathematics]]. Kindred moves in history: in Husserl (*Philosophie der Arithmetik*, 1891) number is derived from collective combination (*kollektive Verbindung*); in Badiou (*L’Être et l’événement*, 1988), from the operation of “count-as-one.” The starting point here is different: the act of distinction itself.
+[^9]: The derivation of counting from the act of distinction is developed in the branch [[math/index|Mathematics]]. Kindred moves in history: in Husserl (*Philosophie der Arithmetik*, 1891) number is derived from collective combination (*kollektive Verbindung*); in Badiou (*L’Être et l’événement*, 1988), from the operation of “count-as-one.” The starting point here is different: the act of distinction itself.
