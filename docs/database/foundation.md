@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5385 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
+**422 files / 5392 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -1006,15 +1006,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #196 - `src/foundation/ChiralityFromL2.v` - score 2 (new-framing)
 
-**Chirality from L2 over Q: chirality is the L2 (unpaired-charge) property**
+**Chirality over Q: the SM charge table has an unpaired charge, a vector-like pair has none; L2 is in no proof**
 
 - **Topic.** Having an unpaired charge, the SM is strongly chiral, vectorlike is not chiral, L2 implies chirality, chirality is L2 and respects L2, vectorlike rejected, SM passes chirality, and several unpaired/paired charge checks.
 - **Role.** Distinction->SM bridge leaf (chirality as L2). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ непарные/парные заряды; вектороподобное содержание. _Roles:_ хиральность = L2-роль (непарный заряд); вектороподобное отвергается. _Rules:_ chirality_is_L2; vectorlike_rejected; sm_passes_chirality. _P4:_ конечная проверка зарядов над Q (Element); хиральность = L2-свойство; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That the SM is chiral (fermions have unpaired gauge charges; vectorlike content is non-chiral) is standard; NEW is the ToS framing that chirality IS the L2 (exclusive-distinction) property — vectorlike content is rejected.
 - **Tags.** foundation, chirality, L2, over-branded, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 39, слово автора «Все А - делай»: 212-а, 214-а): слова приведены к формулам на 22 строках. Что держат формулы: has_unpaired_charge — проверка списка пар (заряд, кратность): есть вид, у которого нет пары с противоположным зарядом и той же кратностью; левого и правого в типе нет, один вид с ненулевым зарядом проверку проходит (nonzero_single_chiral). Таблица Стандартной модели проверку проходит (sm_is_chiral_strong), вектороподобная пара — нет (vectorlike_not_chiral): оба — вычисления на вписанных списках (ProcessAnomalyCancel.v). Закон L2 ни в одно доказательство не входит: L2_implies_chirality отбрасывает посылку (intros _), а посылка верна сама по себе (the_premise_of_L2_implies_chirality_holds — связка с L2_canonical); для вектороподобной пары та же импликация неверна (L2_does_not_give_chirality_of_a_vectorlike_pair) — закон верен для обоих видов списков, какой список дан — данные. chirality_is_L2 — has_unpaired_charge, записанное развёрнуто; chirality_respects_L2 имеет вид A → A (chirality_is_L2_unfolds); vectorlike_rejected и sm_passes_chirality повторяют vectorlike_not_chiral и sm_is_chiral_strong под вторыми именами. sm_all_unpaired: для каждого вида НЕКОТОРЫЙ вид не его пара (свидетель — сам вид); сильная форма: ни у одного вида таблицы нет вида с противоположным зарядом при любой кратности (sm_no_species_has_an_antipartner). Что вектороподобная теория «смешивает A и не-A» и что хиральность — «L2, ставший физикой», — чтение комментариев, в формулах его нет; имена с L2 — метки. Слова «VIOLATES distinction asymmetry», «violates the spirit of L2» заменены. Qed 17 → 21, все 21 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки со словами «chirality IS the L2 property» описывают прежнее чтение и ждут слова автора.
 
 **Lemmas (2):**
 
@@ -3826,15 +3827,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #296 - `src/foundation/L2DiracSynthesis.v` - score 2 (methods)
 
-**L2-Dirac synthesis over Q: L2 -> chirality -> spin -> Dirac chain**
+**Five computations read as the chain chirality -> spin -> Dirac -> lattice; spin 1/2 iff dimension 2; four components iff d = 2 or 3**
 
 - **Topic.** Chain steps L2-to-chirality, chirality-to-spin, spin-to-Dirac, lattice-zero-mode; no-chirality-no-Dirac, wrong dimension, integer vs half, the L2-to-Dirac chain, and each step necessary.
 - **Role.** Distinction->SM synthesis (L2->Dirac). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ цепочка L2→хиральность→спин→Дирак. _Roles:_ узел-синтез: L2 порождает структуру Дирака. _Rules:_ L2_to_dirac_chain; no_chirality_no_dirac; chain_each_step_necessary. _P4:_ конечная цепочка (Element); L2→Дирак; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** The chain L2(chirality)->spin->Dirac->lattice-zero-mode is a re-telling of how chirality forces the Dirac structure; NEW only as a ToS synthesis (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, L2, dirac, over-branded, methods
+- **Notes.** 09.12.2026 (аудит foundation, шаг 39, слово автора «Все А - делай»: 213-а, 214-а): слова приведены к формулам на 29 строках. Что держат формулы: L2_to_dirac_chain — конъюнкция пяти вычислений, ни одно не выведено из другого (доказательство — пять ссылок). Шаг 1 — «1 < 2»: min_chiral_dim := 2 вписано (SpinFromChirality.v); L2 и ChiralityFromL2.v не подключены и ни в одну формулу файла не входят. Что по формулам необходимо: спин 1/2 бывает при размерности 2 и только при ней (spin_half_iff_dim_two); что хиральности нужна размерность 2 — вписанная константа. dirac_dim спина не читает; dirac_dim d = 4 ровно при d = 2 и d = 3 (dirac_dim_four_iff) — четыре компоненты размерность три не выделяют. Числа шапки 1 и 4 при d = 1 и d = 5 — значения clifford_min_dim; dirac_dim даёт там 2 и 8 (dimensions_at_d1_and_d5). Решёточный шаг: определитель матрицы 2×2 равен нулю при m = 0 и при m = −2 (doubler_at_m_neg2, only_two_zeros в DiracOnLattice.v); слово «chiral» для этого нуля — чтение. chain_each_step_necessary — три вычисления о других константах; «каждый шаг необходим» — чтение. В новом разделе подключён Stdlib PeanoNat. Qed 9 → 12, все 12 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки со словами о цепи «L2 → … → Dirac» описывают прежнее чтение и ждут слова автора.
 
 **Lemmas (2):**
 
