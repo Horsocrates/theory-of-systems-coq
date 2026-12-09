@@ -1,7 +1,7 @@
 (* L5_Conservation.v *)
-(* E/R/R: Elements = CDistSets, Roles = conservation laws, Rules = L5 preservation implies conservation *)
+(* E/R/R: Elements = CDistSets, Roles = a member that stays (reading: conservation), Rules = L5_pres *)
 (* Standalone — only Stdlib imports *)
-(* STATUS: 24 Qed, 0 Admitted, 0 axioms *)
+(* STATUS: 30 Qed, 0 Admitted, 0 axioms (what the formulas hold: the closing note at the end) *)
 (* Author: Horsocrates | Date: March 2026 *)
 
 From Stdlib Require Import List.
@@ -44,7 +44,7 @@ Proof.
       * assert (K0 = S K') as Heq by lia. rewrite <- Heq. exact H0.
 Qed.
 
-(** * Concrete D_energy chain *)
+(** * A concrete chain D_energy (the name is a label: the lists hold the numbers 10, 20, 30, 40) *)
 
 Definition D_energy (K : nat) : CDistSet :=
   match K with
@@ -86,7 +86,7 @@ Proof.
     + simpl in H. discriminate.
 Qed.
 
-(** * Unitarity: information never lost *)
+(** * The lengths of the D_energy lists do not decrease (the reading: information never lost) *)
 
 Lemma D_energy_grows : forall K,
   (length (D_energy K) <= length (D_energy (S K)))%nat.
@@ -144,7 +144,7 @@ Proof. apply L5_conservation. exact momentum_pres. vm_compute. reflexivity. Qed.
 Lemma momentum_conserved_3 : conserved D_momentum 3 0.
 Proof. apply L5_conservation. exact momentum_pres. vm_compute. reflexivity. Qed.
 
-(** * Conservation is transitive *)
+(** * A conserved number stays conserved from any later stage (the premise L5_pres is not read) *)
 
 Lemma conservation_monotone :
   forall (D : nat -> CDistSet) (q : nat) (K0 K1 : nat),
@@ -184,7 +184,7 @@ Qed.
 Lemma chas_nil : forall d, chas [] d = false.
 Proof. intros. vm_compute. reflexivity. Qed.
 
-(** * L5_pres implies multi-step subset *)
+(** * L5_pres implies multi-step subset (the content of L5_conservation, for all members at once) *)
 
 Lemma L5_pres_multi : forall (D : nat -> CDistSet) (K1 K2 : nat),
   L5_pres D -> (K1 <= K2)%nat -> c_subset (D K1) (D K2).
@@ -196,12 +196,12 @@ Proof.
     + assert (K1 = S K2') by lia. subst. apply c_subset_refl.
 Qed.
 
-(** * D_energy at stage 3 has all from stage 0 *)
+(** * D_energy at stage 3 has the number 10 of stage 0 *)
 
 Lemma energy_has_10_at_3 : chas (D_energy 3) 10 = true.
 Proof. vm_compute. reflexivity. Qed.
 
-(** * Conservation is preserved by subset *)
+(** * The second part of the definition conserved, as a lemma *)
 
 Lemma conserved_weaken :
   forall (D : nat -> CDistSet) (q : nat) (K0 K1 : nat),
@@ -210,7 +210,7 @@ Proof.
   intros D q K0 K1 [_ Hf] HK. apply Hf. exact HK.
 Qed.
 
-(** * Concrete: D_energy is L5_pres for first 3 steps *)
+(** * Concrete: the third inclusion step of D_energy (the whole chain: energy_pres below) *)
 
 Lemma energy_pres_2_3 : c_subset (D_energy 2) (D_energy 3).
 Proof.
@@ -220,3 +220,82 @@ Proof.
   destruct (d =? 20)%nat eqn:E2; simpl in *; try exact H; try discriminate.
   destruct (d =? 30)%nat eqn:E3; simpl in *; try exact H; try discriminate.
 Qed.
+
+(** * December 2026: the whole chain, the converse, and what the premise does *)
+
+(** From stage 3 on the D_energy list is one and the same. *)
+Lemma energy_pres_from_3 : forall K,
+  c_subset (D_energy (S (S (S K)))) (D_energy (S (S (S (S K))))).
+Proof. intros K d H. exact H. Qed.
+
+(** The whole chain D_energy is monotone: the premise of the theorem holds for it. *)
+Theorem energy_pres : L5_pres D_energy.
+Proof.
+  intro K. destruct K as [| [| [| K]]].
+  - exact energy_pres_0_1.
+  - exact energy_pres_1_2.
+  - exact energy_pres_2_3.
+  - exact (energy_pres_from_3 K).
+Qed.
+
+(** So the theorem applies to D_energy, as it does to D_charge and D_momentum. *)
+Theorem energy_conserved_10 : conserved D_energy 10 0.
+Proof. apply L5_conservation; [ exact energy_pres | vm_compute; reflexivity ]. Qed.
+
+(** The converse: that every present number is conserved is the premise L5_pres itself. *)
+Theorem conservation_of_all_that_is_present_is_the_premise : forall D : nat -> CDistSet,
+  L5_pres D <-> (forall (q K0 : nat), chas (D K0) q = true -> conserved D q K0).
+Proof.
+  intro D. split.
+  - intros H q K0 Hq. exact (L5_conservation D q K0 H Hq).
+  - intros H K d Hd. destruct (H d K Hd) as [_ Hall]. apply Hall. lia.
+Qed.
+
+(** Growing lengths (as in D_energy_grows and info_never_lost) do not keep the members: here is
+    a chain whose lengths grow and which is not L5-preserving. *)
+Theorem growing_length_does_not_keep_the_members :
+  exists D : nat -> CDistSet,
+    (forall K, length (D K) <= length (D (S K))) /\ ~ L5_pres D.
+Proof.
+  exists (fun K => match K with O => [1] | S _ => [2; 3] end).
+  split.
+  - intro K. destruct K as [| K]; simpl; lia.
+  - intro H. specialize (H 0 1 eq_refl). discriminate H.
+Qed.
+
+(** The statement of conservation_monotone without the premise it does not read. *)
+Lemma a_conserved_number_stays_conserved_from_a_later_stage :
+  forall (D : nat -> CDistSet) (q : nat) (K0 K1 : nat),
+    conserved D q K0 -> K0 <= K1 -> conserved D q K1.
+Proof.
+  intros D q K0 K1 [_ Hall] HK. split.
+  - apply Hall. exact HK.
+  - intros K HK'. apply Hall. lia.
+Qed.
+
+(** * Closing note: WHAT THE FORMULAS OF THIS FILE HOLD *)
+
+(** (Audit of foundation, second reading, step 48, December 2026.)
+    1. CDistSet is a list of numbers; chas is membership; L5_pres says: each list of the chain is
+       contained in the next one.  L5_conservation: under this premise a number present at stage K0
+       is present at every later stage.  L5_pres_multi is the same content for all members at once.
+       The same fact on their own copies of the definitions: L5_Preservation.distinction_permanent,
+       L5_Arrow.cannot_unmake_distinction, perm' of L5_CoreSynthesis.v, history_in_current of
+       L5_Indivisible.v.
+    2. The converse holds (conservation_of_all_that_is_present_is_the_premise): conservation of
+       every present number is the premise L5_pres in another form.  A chain that drops a member
+       does not satisfy the premise: growing_length_does_not_keep_the_members here, and, on its
+       copy of the definitions, L5_CoreSynthesis.a_history_that_drops_a_member_is_not_L5_preserving.
+    3. D_energy, D_charge, D_momentum are chains of lists of numbers; the names are labels.  For
+       all three the premise is proved (energy_pres, charge_pres, momentum_pres) and the theorem
+       is applied (energy_conserved_10, charge_conserved, momentum_conserved_5 and _3).
+    4. D_energy_grows and info_never_lost compare lengths of the lists.  Growing lengths do not
+       keep the members (growing_length_does_not_keep_the_members).
+    5. conservation_monotone does not read its premise L5_pres
+       (a_conserved_number_stays_conserved_from_a_later_stage is the statement without it);
+       conserved_weaken is the second part of the definition conserved.
+    6. The reading: L5 preservation implies conservation laws; energy, charge and momentum are
+       conserved; unitarity.  The formulas hold: a monotone chain of lists keeps its members.  A
+       quantity that stays the same under a dynamics, and unitarity, are in no formula of this
+       file; the law L5 enters as the premise L5_pres.
+    PRICE: all 30 statements are closed under the global context. *)

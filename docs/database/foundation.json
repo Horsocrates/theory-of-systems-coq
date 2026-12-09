@@ -4374,10 +4374,10 @@
     "path": "src/foundation/L5_Conservation.v",
     "cluster": "foundation",
     "classical_counterpart": "Conservation laws (energy/charge/momentum, information never lost) as monotone invariants are standard; NEW is deriving them from L5 (preservation of distinctions): conserved quantities are exactly the L5-preserved ones.",
-    "title": "L5 conservation over Q: energy/charge/momentum conserved from L5",
+    "title": "A monotone chain of lists of numbers keeps its members, and keeping every present member is the monotonicity itself; three example chains labelled energy, charge, momentum; the reading: L5 preservation implies conservation laws",
     "topic": "A distinction set with membership/subset, L5 preservation, conserved, L5 conservation, an energy distinction (10 at 0/1/2, 20 at 1, preserved, grows), info never lost, a charge distinction (conserved), a momentum distinction (conserved), and conservation monotone.",
     "role": "L5-law leaf (L5 -> conservation laws). Self-contained.",
-    "qed": 24, "admitted": 0, "axioms": 0,
+    "qed": 30, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "множества различений (энергия/заряд/импульс).",
@@ -4398,7 +4398,8 @@
       "claim": "L5-сохранение над Q: законы сохранения (энергия/заряд/импульс, информация не теряется) из L5 (сохранение различений) — конститутивный порядок порождает инварианты.",
       "caveat": "Законы сохранения как монотонные инварианты стандартны; вклад — их вывод из закона L5, не новый физический результат."
     },
-    "tags": ["foundation", "L5", "conservation", "new-framing"]
+    "tags": ["foundation", "L5", "conservation", "new-framing"],
+    "notes": "09.12.2026 (аудит foundation, шаг 48, слово автора «Все А - делай»: 252-а): слова приведены к формулам на 9 строках. Что держат формулы: CDistSet — список чисел, chas — вхождение, L5_pres — посылка «каждый список цепочки содержится в следующем»; L5_conservation — при этой посылке число, вошедшее на этапе K0, есть на всех следующих этапах (L5_pres_multi — то же для всех чисел разом; тот же факт на своих копиях определений — distinction_permanent в L5_Preservation.v, cannot_unmake_distinction в L5_Arrow.v, perm' в L5_CoreSynthesis.v, history_in_current в L5_Indivisible.v). D_energy, D_charge, D_momentum — цепочки списков чисел, имена — подписи. D_energy_grows и info_never_lost сравнивают длины списков; conservation_monotone свою посылку L5_pres не читает; conserved_weaken — вторая часть определения conserved. Новое (всё без аксиом): energy_pres_from_3, energy_pres — вся цепочка D_energy монотонна; energy_conserved_10 — теорема применена к D_energy; conservation_of_all_that_is_present_is_the_premise — «всякое вошедшее число сохраняется» равносильно посылке L5_pres; growing_length_does_not_keep_the_members — длины растут, а цепочка вхождение не хранит; a_conserved_number_stays_conserved_from_a_later_stage — conservation_monotone без нечитаемой посылки. Величины, неизменной при динамике, и унитарности в формулах файла нет; закон L5 входит посылкой L5_pres; «L5 preservation implies conservation laws» названо чтением. Итоговая заметка в конце файла. 24 -> 30 Qed."
   },
   {
     "num": 300,
@@ -4468,10 +4469,10 @@
     "path": "src/foundation/L5_NatFromHierarchy.v",
     "cluster": "foundation",
     "classical_counterpart": "That a well-founded level hierarchy is isomorphic to the naturals (Peano: zero, injective successor, strict order) is standard; NEW is deriving nat FROM the L5 distinction hierarchy.",
-    "title": "L5 nat from hierarchy over Q: the naturals from the L5 level hierarchy",
+    "title": "A type with a base and a successor (a copy of the levels declared in this file) is in bijection with nat; its order is irreflexive and transitive; the reading: the naturals from the level hierarchy (L5)",
     "topic": "A Level type, level-to-nat / nat-to-level (roundtrips), levels 0/1/2, Peano zero, successor injective, base not successor, level order/size, hierarchy irreflexive/transitive, decidable equality, and the order 0<1<2.",
     "role": "L5-law leaf (nat from the level hierarchy; with L5/Core). Self-contained.",
-    "qed": 15, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "уровни (Level); натуральные числа.",
@@ -4492,7 +4493,8 @@
       "claim": "Nat из иерархии над Q: натуральные числа изоморфны иерархии уровней L5 (Пеано: 0, инъективный succ, строгий порядок).",
       "caveat": "Изоморфизм well-founded иерархии и nat стандартен; вклад — вывод nat из L5-иерархии, не новый результат."
     },
-    "tags": ["foundation", "L5", "nat", "new-framing"]
+    "tags": ["foundation", "L5", "nat", "new-framing"],
+    "notes": "09.12.2026 (аудит foundation, шаг 48, слово автора «Все А - делай»: 253-а): слова приведены к формулам на 4 строках (строка разметки шапки не менялась). Что держат формулы: Level в этом файле — собственный индуктивный тип (начало LBase и следующий LSucc, объявление того же вида, что nat); level_nat_level и nat_level_nat — два перевода взаимно обратны; level_0_nat и peano_zero — одна формула после раскрытия level_0; lsucc_injective и base_not_succ — свойства конструкторов индуктивного типа; level_lt_size даёт одно направление (порядок уровней переходит в порядок чисел); hierarchy_irrefl и level_lt_trans — порядок иррефлексивен и транзитивен. Тип уровней ядра (L1, LS) — другое объявление; два типа отождествлены в LevelNatIso.v (core_to_hier, hier_to_core, core_to_hier_order); порядок в обе стороны — LevelNatIso.level_lt_iff_nat_lt, отсутствие бесконечного спуска — level_lt_wf (MetaPairStrength.v, TransfiniteInductionLevel.v), единственность счёта — LevelNatIso.level_count_is_unique. Новое (без аксиом): level_size_is_level_to_nat — два счётчика уровня суть одна функция. Закон L5 в формулы файла не входит; «натуральные числа из иерархии уровней (L5)» названо чтением. Итоговая заметка в конце файла. 15 -> 16 Qed."
   },
   {
     "num": 303,
@@ -4624,10 +4626,10 @@
     "path": "src/foundation/L5_StructurePreservation.v",
     "cluster": "foundation",
     "classical_counterpart": "That a refinement (finer-than) order is a strict partial order preserved by structure-maps (identity, shift, compose) is standard order theory; NEW only as the L5 structure-preservation instance.",
-    "title": "L5 structure preservation over Q: refinement order preserved by maps",
+    "title": "The finer relation on pairs (level, index) compares levels only; the maps that keep it are closed under identity and composition, and for maps of levels this is strict monotonicity exactly; the reading: L5 as preservation of structure",
     "topic": "A structured distinction (level/index/finer/coarse/fine/finest), finer-than relations, finer transitive/irreflexive/asymmetric, structure preserved, identity/shift/compose preserve, an object-map preserving monotone, decidable equality, const not preserving, and shift-zero identity.",
     "role": "L5-law leaf (structure preservation under refinement). Self-contained.",
-    "qed": 15, "admitted": 0, "axioms": 0,
+    "qed": 19, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "структурированные различения (finer/coarser); порядок измельчения.",
@@ -4648,7 +4650,8 @@
       "claim": "L5-сохранение структуры над Q: порядок измельчения (строгий частичный) сохраняется отображениями (id/shift/compose), const не сохраняет.",
       "caveat": "Сохранение частичного порядка отображениями — стандартная теория порядка; L5-инстанс без нового результата."
     },
-    "tags": ["foundation", "L5", "refinement-order", "methods"]
+    "tags": ["foundation", "L5", "refinement-order", "methods"],
+    "notes": "09.12.2026 (аудит foundation, шаг 48, слово автора «Все А - делай»: 254-а): слова приведены к формулам на 3 строках (в шапке «functor» заменено на «closure»). Что держат формулы: SDistinction — пара чисел (уровень, индекс); sd_finer сравнивает уровни и индекса не читает — отношение транзитивно, иррефлексивно, асимметрично; struct_preserved f — отображение f хранит отношение sd_finer: тождество, сдвиг, композиция и удвоение его хранят, постоянное отображение — нет. Категория и функтор в файле не определены: id_preserves и compose_preserves — замкнутость struct_preserved относительно тождества и композиции. Новое (всё без аксиом): two_distinctions_of_one_level_are_not_comparable — два различения одного уровня несравнимы при любых индексах; sd_finer_is_not_a_linear_order — порядок строгий и частичный; a_level_map_preserves_structure_iff_it_is_strictly_monotone — для отображения уровней «хранить структуру» есть строгая монотонность, в точности (обращение sd_map_preserves_monotone); a_structure_preserving_map_keeps_levels_apart — хранящее отображение уровней не склеивает. Закон L5 в формулы файла не входит; «L5 как сохранение структуры» названо чтением. Итоговая заметка в конце файла. 15 -> 19 Qed."
   },
   {
     "num": 308,

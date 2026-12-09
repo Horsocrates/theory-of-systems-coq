@@ -56435,7 +56435,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "L5_NatFromHierarchy.v — 15 Qed: взаимно обратные отображения (:29, :32), lsucc_injective (:55), base_not_succ (:58), level_lt_size (:75), hierarchy_irrefl (:84), level_lt_trans (:89), level_eq_dec (:102). Все Closed under the global context. На основном типе то же — foundation/LevelNatIso.v (15 Qed), сводная теорема core_level_is_peano (:150).",
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -56509,7 +56509,7 @@
    547,
    1193
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -56580,7 +56580,7 @@
    547,
    1193
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -56644,7 +56644,7 @@
   "lines": [
    1193
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -56665,7 +56665,7 @@
   "lines": [
    549
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -56747,7 +56747,7 @@
   "lines": [
    1193
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -56786,7 +56786,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Допущений нет: все объявления L5_NatFromHierarchy.v и LevelNatIso.v — Closed under the global context. Теоремы говорят о двух объявленных индуктивных типах и о `nat` стандартной библиотеки; общей теоремы о всякой структуре «основание и следование» в репозитории нет (набросок проверен: Check2.v, every_hierarchy_is_numbered_from_one). См. «Сомнительные места», п. 2.",
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -57140,7 +57140,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "L5_NatFromHierarchy.v:2 — «E/R/R: Elements = Levels, Roles = hierarchy encoding, Rules = nat isomorphism + irreflexivity». Разметка стоит в комментарии; формальной записи E/R/R (таблицы ERRSystem) для системы уровней в репозитории нет.",
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -57202,7 +57202,7 @@
    1093,
    1134
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -57356,7 +57356,7 @@
    1093,
    1134
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -57569,7 +57569,7 @@
   "lines": [
    1193
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -57591,7 +57591,7 @@
    1193
   ],
   "auto": true,
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -57761,7 +57761,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Шапка — L5_NatFromHierarchy.v:2; Level и level_depth — TheoryOfSystems_Core_ERR.v:59, :78. Файл-якорь основного файла не подключает: его разметка относится к собственной копии типа.",
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
@@ -59803,7 +59803,7 @@
   "lines": [
    343
   ],
-  "file_sha": "4f515f8af9e3a7615050de76468284efc0b0292d"
+  "file_sha": "9ebd98b8af29356dab84cf81efe9bb883d3ca5ef"
  },
  {
   "batch": "audit-part-02",
