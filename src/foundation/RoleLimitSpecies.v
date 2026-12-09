@@ -6,23 +6,23 @@
     Roles:    RegularLimit (bounded, Species I — does not escape) vs
               SingularLimit (unbounded, Species II — escapes). These are the TWO
               strata of the finitization boundary H1.
-    Rules:    the partition is EXHAUSTIVE only via L3 (excluded middle on
-              boundedness) — species_dichotomy is an instance of `classic`.
+    Rules:    the partition is EXHAUSTIVE via L3 (excluded middle on
+              boundedness): species_dichotomy rests on `classic`; it gives LPO.
               The dial is the per-step growth ratio: c<1 (subcritical) FORCES
               Species I (decay_regular); r>1 (supercritical) FORCES Species II;
-              r=1 (critical/marginal) — neither certificate fires, finer structure
-              decides (cap is bounded, lin is unbounded, BOTH at the margin).
+              the margin (the reading: r=1) — neither certificate holds, and both
+              species occur there (cap is bounded, lin is unbounded).
     P4:       finite stages are actual & bounded; "uniform-over-stages bound" is a
-              statement over ALL stages = the role-limit = potential. NS enstrophy
-              is the r=1 critical member: classified by L3 (regular-or-singular),
-              but WHICH side is the Millennium gap.
+              statement over ALL stages = the role-limit = potential. The reading: NS
+              enstrophy is the critical member; the formula is the dichotomy for any
+              sequence (ns_is_classified). WHICH side is the Millennium gap.
 
     Interlock (no duplication): Species I's strongest certificate IS the project's
     Banach machinery, reused verbatim — is_cauchy (CauchyReal) and iterate_is_cauchy
     (FixedPoint) feed cauchy_regular / contraction_regular. RegularLimit (bounded)
     sits ABOVE Cauchy as the weaker, blow-up-relevant predicate.
 
-    STATUS: 39 Qed, 0 Admitted, 0 axioms beyond `classic` (L3)
+    STATUS: 46 Qed, 0 Admitted, 0 axioms beyond `classic` (L3; 4 statements rest on it)
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -64,7 +64,7 @@ Proof.
     + exact Hle.
 Qed.
 
-(** ★ The partition {Species I, Species II} is exhaustive — and this IS L3. ★ *)
+(** ★ The partition {Species I, Species II} is exhaustive — on `classic` (L3); it gives LPO. ★ *)
 Theorem species_dichotomy : forall N, RegularLimit N \/ SingularLimit N.
 Proof.
   intro N. destruct (classic (RegularLimit N)) as [H | H].
@@ -149,7 +149,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: witnesses — both species inhabited, BOTH at the margin r=1 *)
+(*  Part IV: witnesses — both species (the margin r=1: a reading)       *)
 (* ================================================================== *)
 
 (** Archimedean: nat is unbounded in Q. *)
@@ -199,7 +199,7 @@ Qed.
 Lemma halfpow_regular : RegularLimit halfpow.
 Proof. apply (decay_regular halfpow (1#2) halfpow_decay). Qed.
 
-(** Marginal (r=1) Species-I witness: cap n = 2 - 1/(n+1) -> 2, bounded by 2. *)
+(** Marginal (the reading: r=1) Species-I witness: cap n = 2 - 1/(n+1) -> 2, bounded by 2. *)
 Definition cap (n : nat) : Q := 2 - / inject_Z (Z.of_nat (S n)).
 
 Lemma cap_regular : RegularLimit cap.
@@ -210,7 +210,7 @@ Proof.
   lra.
 Qed.
 
-(** Marginal (r=1) Species-II witness: lin n = n, unbounded but sub-geometric. *)
+(** Marginal (the reading: r=1) Species-II witness: lin n = n, unbounded but sub-geometric. *)
 Definition lin (n : nat) : Q := inject_Z (Z.of_nat n).
 
 Lemma lin_singular : SingularLimit lin.
@@ -428,13 +428,13 @@ Theorem canonical_witnesses : RegularLimit basel /\ SingularLimit harmonic.
 Proof. split; [ exact basel_regular | exact harmonic_singular ]. Qed.
 
 (* ================================================================== *)
-(*  Part V: NS placement (honest — classified by L3, which-side open)   *)
+(*  Part V: the dichotomy under the name of NS (which side: open)       *)
 (* ================================================================== *)
 
-(** Let Omega K be the enstrophy of the K-truncation (each finite — the
-    Galerkin energy bound). "No blow-up / global regularity" IS RegularLimit Omega.
-    By species_dichotomy (L3) NS is DEFINITELY one species; criticality (r=1) means
-    neither dial certificate fires — that undecided disjunct is the Millennium gap. *)
+(** The reading: Omega K is the enstrophy of the K-truncation (each finite — the
+    Galerkin energy bound), and "no blow-up / global regularity" is RegularLimit Omega.
+    In the formula Omega is ANY sequence of rationals: this is species_dichotomy (L3)
+    under the name of NS.  Which disjunct holds for NS is the Millennium gap. *)
 Definition ns_regular (Omega : nat -> Q) : Prop := RegularLimit Omega.
 
 Theorem ns_is_classified : forall Omega, ns_regular Omega \/ SingularLimit Omega.
@@ -445,12 +445,12 @@ Proof. intro Omega. unfold ns_regular. apply species_dichotomy. Qed.
 (* ================================================================== *)
 
 Theorem role_limit_species_capstone :
-  (forall N, RegularLimit N \/ SingularLimit N) /\                  (* exhaustive = L3 *)
+  (forall N, RegularLimit N \/ SingularLimit N) /\                  (* exhaustive: on L3 *)
   (forall N, RegularLimit N -> ~ SingularLimit N) /\                (* exclusive *)
   (forall N c, decays_geometrically N c -> RegularLimit N) /\       (* subcritical -> I *)
   (forall N r, grows_geometrically N r -> SingularLimit N) /\       (* supercritical -> II *)
   (forall a, is_cauchy a -> RegularLimit (fun n => Qabs (a n))) /\  (* convergent -> bounded *)
-  RegularLimit cap /\ SingularLimit lin.                            (* r=1: BOTH species *)
+  RegularLimit cap /\ SingularLimit lin.                            (* the margin: both *)
 Proof.
   repeat split.
   - exact species_dichotomy.
@@ -467,8 +467,165 @@ Print Assumptions role_limit_species_capstone.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  39 Qed, 0 Admitted, 0 axioms beyond classic (L3).                         *)
-(*  H1 stratified: Species I (bounded, dissolved-by-process) vs Species II    *)
-(*  (unbounded, the open analytic stratum). NS enstrophy = r=1 critical       *)
-(*  member, classified by L3, decided by finer structure (cancellation).      *)
+(*  46 Qed, 0 Admitted, 0 axioms beyond classic (L3); see the closing note.   *)
+(*  H1 stratified: Species I (bounded: one bound for all) vs Species II       *)
+(*  (unbounded, the open analytic stratum). Reading: NS enstrophy is the      *)
+(*  critical member; the formula is the dichotomy for any sequence.           *)
 (* ========================================================================= *)
+
+(* ================================================================== *)
+(*  DECEMBER 2026: THE PRICE OF THE DICHOTOMY; THE MARGIN             *)
+(* ================================================================== *)
+
+(** What decay_regular reads: of c < 1 it uses only that the sequence
+    does not increase. *)
+Theorem a_nonincreasing_sequence_is_regular :
+  forall N : nat -> Q, (forall n, N (S n) <= N n) -> RegularLimit N.
+Proof.
+  intros N H. exists (N O). intro n.
+  induction n as [| n IH]; [ apply Qle_refl | ].
+  apply Qle_trans with (N n); [ apply H | exact IH ].
+Qed.
+
+(** The price of exhaustiveness.  The dichotomy over all sequences gives
+    the limited principle of omniscience: for a boolean sequence, either
+    some value is true or all are false. *)
+Fixpoint seen_true (f : nat -> bool) (n : nat) : bool :=
+  match n with O => f O | S m => orb (seen_true f m) (f (S m)) end.
+
+Lemma seen_true_spec : forall f n,
+  seen_true f n = true -> exists k, f k = true.
+Proof.
+  intros f n. induction n as [| n IH]; simpl.
+  - intro H. exists O. exact H.
+  - destruct (seen_true f n) eqn:E; simpl.
+    + intros _. apply IH; first [ exact E | reflexivity ].
+    + intro H. exists (S n). exact H.
+Qed.
+
+Lemma seen_true_at : forall f k n,
+  (k <= n)%nat -> f k = true -> seen_true f n = true.
+Proof.
+  intros f k n Hle Hk. induction n as [| n IH].
+  - assert (E : k = O) by lia. subst k. exact Hk.
+  - simpl. destruct (Nat.eq_dec k (S n)) as [E | E].
+    + subst k. rewrite Hk. destruct (seen_true f n); reflexivity.
+    + rewrite IH by lia. reflexivity.
+Qed.
+
+Theorem the_dichotomy_over_all_sequences_gives_LPO :
+  (forall N : nat -> Q, RegularLimit N \/ SingularLimit N) ->
+  forall f : nat -> bool, (exists n, f n = true) \/ (forall n, f n = false).
+Proof.
+  intros D f.
+  destruct (D (fun n => if seen_true f n then inject_Z (Z.of_nat n) else 0))
+    as [[M HM] | Hs].
+  - right. intro k. destruct (f k) eqn:Ek; [ exfalso | reflexivity ].
+    destruct (Q_unbounded_nat M) as [n Hn].
+    specialize (HM (n + k)%nat). cbv beta in HM.
+    assert (Hseen : seen_true f (n + k) = true)
+      by (apply (seen_true_at f k); [ lia | exact Ek ]).
+    rewrite Hseen in HM.
+    assert (Hmono : inject_Z (Z.of_nat n) <= inject_Z (Z.of_nat (n + k)))
+      by (rewrite <- Zle_Qle; lia).
+    lra.
+  - left. destruct (Hs 0) as [n Hn]. cbv beta in Hn.
+    destruct (seen_true f n) eqn:E.
+    + exact (seen_true_spec f n E).
+    + exfalso. exact (Qlt_irrefl 0 Hn).
+Qed.
+
+(** The margin.  cap grows at every step. *)
+Lemma cap_increases : forall n : nat, cap n < cap (S n).
+Proof.
+  intro n. unfold cap.
+  assert (Ha : 0 < inject_Z (Z.of_nat (S n))) by apply injZ_S_pos.
+  assert (Hb : 0 < inject_Z (Z.of_nat (S (S n)))) by apply injZ_S_pos.
+  assert (Hlt : inject_Z (Z.of_nat (S n)) < inject_Z (Z.of_nat (S (S n))))
+    by (rewrite (injZ_S_succ (S n)); lra).
+  apply (proj1 (Qinv_lt_contravar _ _ Ha Hb)) in Hlt. lra.
+Qed.
+
+(** Neither certificate holds for cap, nor for any shift of it. *)
+Theorem neither_certificate_holds_for_cap_or_its_shifts :
+  forall k : nat,
+    (forall c, ~ decays_geometrically (fun n => cap (n + k)) c)
+    /\ (forall r, ~ grows_geometrically (fun n => cap (n + k)) r).
+Proof.
+  intro k. split.
+  - intros c Hd. pose proof (decay_monotone _ c Hd 0%nat) as H. cbv beta in H.
+    pose proof (cap_increases (0 + k)) as Hi.
+    change (S 0 + k)%nat with (S (0 + k)) in H. lra.
+  - intros r Hg. apply growth_singular in Hg.
+    apply (regular_not_singular (fun n => cap (n + k))); [ | exact Hg ].
+    destruct cap_regular as [M HM]. exists M. intro n. apply HM.
+Qed.
+
+(** Neither certificate holds for lin, nor for any shift of it. *)
+Theorem neither_certificate_holds_for_lin_or_its_shifts :
+  forall k : nat,
+    (forall c, ~ decays_geometrically (fun n => lin (n + k)) c)
+    /\ (forall r, ~ grows_geometrically (fun n => lin (n + k)) r).
+Proof.
+  intro k. split.
+  - intros c Hd. pose proof (decay_monotone _ c Hd 0%nat) as H. cbv beta in H.
+    unfold lin in H. change (S 0 + k)%nat with (S (0 + k)) in H.
+    rewrite injZ_S_succ in H. lra.
+  - intros r (Hr & _ & Hstep).
+    assert (Hpos : 0 < r - 1) by lra.
+    destruct (Q_unbounded_nat (1 / (r - 1))) as [n Hn].
+    specialize (Hstep n). cbv beta in Hstep. unfold lin in Hstep.
+    change (S n + k)%nat with (S (n + k)) in Hstep.
+    rewrite injZ_S_succ in Hstep.
+    set (A := inject_Z (Z.of_nat (n + k))) in *.
+    assert (HnA : inject_Z (Z.of_nat n) <= A)
+      by (unfold A; rewrite <- Zle_Qle; lia).
+    assert (Hmul : 1 / (r - 1) * (r - 1) < A * (r - 1)).
+    { apply (proj2 (Qmult_lt_r _ _ (r - 1) Hpos)). lra. }
+    assert (Hone : 1 / (r - 1) * (r - 1) == 1) by (field; lra).
+    assert (Hring : r * A == A * (r - 1) + A) by ring.
+    lra.
+Qed.
+
+(* ================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                 *)
+(* ================================================================== *)
+
+(** (Audit of foundation, second reading, step 53, December 2026.)
+    1. The two species.  RegularLimit N: one bound for all stages.
+       SingularLimit N: every bound is exceeded.  They exclude one another
+       without any axiom (regular_not_singular).
+    2. Exhaustiveness.  not_regular_singular and species_dichotomy rest on
+       classic: this is sufficiency.  The price from below is a formula
+       too: the dichotomy over all sequences gives the limited principle of
+       omniscience (the_dichotomy_over_all_sequences_gives_LPO, closed
+       under the global context; the same formula is named LPO in
+       DynamicBoundaryLPO.v and RoleLimitLadder.v, not imported here).
+       That the dichotomy IS L3 is the reading: classic suffices, and no
+       less than LPO is needed.
+    3. The certificates.  decays_geometrically gives Species I
+       (decay_regular), and of c < 1 the proof uses only that the sequence
+       does not increase (a_nonincreasing_sequence_is_regular).
+       grows_geometrically with r > 1 gives Species II (growth_singular).
+       A Cauchy sequence is bounded in absolute value (cauchy_regular,
+       contraction_regular: the machinery of CauchyReal and FixedPoint).
+    4. The margin.  The ratio r of a sequence is not defined in this file;
+       r = 1 is the reading.  What the formulas hold: for cap and for lin,
+       and for every shift of each, neither certificate holds
+       (neither_certificate_holds_for_cap_or_its_shifts,
+       neither_certificate_holds_for_lin_or_its_shifts); cap is of
+       Species I and lin of Species II (cap_regular, lin_singular).
+       The other witnesses: halfpow and basel are of Species I, pow2 and
+       harmonic of Species II (halfpow_regular, pow2_singular,
+       canonical_witnesses).
+    5. NS.  ns_regular is RegularLimit under another name, and
+       ns_is_classified is species_dichotomy for any sequence Omega.  The
+       enstrophy, the truncation K and the equation are in no formula of
+       this file.  The neighbour navier_stokes/GalerkinFiniteRegularity.v
+       proves the bound over time at each fixed K (on the premise
+       energy_decreasing) and repeats the dichotomy; the sequence indexed
+       by K that the reading calls Omega is constructed in neither file.
+       Which species it has is the horizon.
+    PRICE: 4 statements rest on classic (not_regular_singular,
+    species_dichotomy, ns_is_classified, role_limit_species_capstone);
+    the other 42 are closed under the global context. *)

@@ -30,7 +30,7 @@
       закрыта. ЧЕСТНО: «role-limit требует РОВНО classic» всё ещё аксиом-бюджет/мета; общий сорт неразрешим (halting).
       Уровень: `синтез` (общий-k ℚ-мост ⊕ H37-целочисленный decider).
 
-    STATUS: 14 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralRoot + foundation.H1GeneralDegreeConstructivity)
+    STATUS: 19 Qed, 0 Admitted, 0 axioms  (on stdlib.GeneralRoot + H1GeneralDegreeConstructivity; closing note)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
@@ -155,7 +155,7 @@ Proof. rewrite QkthElement_iff_intpower, <- (is_kth_power_correct 3%nat 5). vm_c
       (iff)        the ℚ predicate ∃r:ℚ, rᵏ⁺¹=D equals the integer one ∃m:ℤ, mᵏ⁺¹=D;
       (decidable)  the ℚ-level sort is a constructive total decider at EVERY degree;
       (LEM = thm)  hence the LEM-instance is a theorem at every ℚ degree, 0-axiom;
-      (concrete)   √36, ∛8 Element ; ∛2 (Delian), √5, ⁴√5 role-limit — all at the ℚ level.
+      (concrete)   √36, ∛8 Element ; ∛2 (Delian), √5 role-limit — at the ℚ level (⁴√5: qkth_quart5_no).
     So H1's degree-uniform constructive half is now at full ℚ resolution, not just integer.  Honest: the
     "role-limit needs exactly classic" direction remains axiom-budget meta, and the GENERAL sort is
     undecidable (halting) — decidability holds exactly on the computable-criterion classes. *)
@@ -176,3 +176,79 @@ Proof.
   split. exact qkth_cbrt2_no.
   exact qkth_sqrt5_no.
 Qed.
+
+(* ===================================================================== *)
+(*  DECEMBER 2026: THE UNIFORM PREDICATE AT FIXED AND AT ALL DEGREES     *)
+(* ===================================================================== *)
+
+(** At degree 2 the uniform predicate is the one of GeneralSqrt and of H1ConstructivityDecidable. *)
+Theorem at_degree_two_the_uniform_predicate_is_the_quadratic_one :
+  forall D : Z, QkthElement 1%nat D <-> exists r : Q, (r * r == inject_Z D)%Q.
+Proof.
+  intro D. unfold QkthElement. split; intros [r Hr]; exists r; rewrite <- Hr; simpl; ring.
+Qed.
+
+(** At degree 3 it is the one of GeneralCbrt and of H1CubicConstructivity (CubeElement). *)
+Theorem at_degree_three_the_uniform_predicate_is_the_cubic_one :
+  forall D : Z, QkthElement 2%nat D <-> exists r : Q, (r * r * r == inject_Z D)%Q.
+Proof.
+  intro D. unfold QkthElement. split; intros [r Hr]; exists r; rewrite <- Hr; simpl; ring.
+Qed.
+
+(** At degree 1 every integer is an Element: the boundary begins at degree 2. *)
+Theorem at_degree_one_every_integer_is_an_element : forall D : Z, QkthElement 0%nat D.
+Proof. intro D. exists (inject_Z D). simpl. ring. Qed.
+
+Lemma two_is_not_a_perfect_power_from_degree_two :
+  forall (k : nat) (m : Z), zpow m (S (S k)) <> 2.
+Proof.
+  intros k m H.
+  assert (Ha : zpow (Z.abs m) (S (S k)) = 2) by (rewrite <- zpow_abs, H; reflexivity).
+  destruct (Z_le_dec (Z.abs m) 1) as [Hs | Hb].
+  - assert (Hc : Z.abs m = 0 \/ Z.abs m = 1) by (pose proof (Z.abs_nonneg m); lia).
+    destruct Hc as [Hc | Hc]; rewrite Hc in Ha.
+    + simpl in Ha. discriminate.
+    + rewrite zpow_one in Ha. discriminate.
+  - assert (Hge : Z.abs m <= zpow (Z.abs m) (S k)) by (apply zpow_ge_base; lia).
+    change (zpow (Z.abs m) (S (S k))) with (Z.abs m * zpow (Z.abs m) (S k)) in Ha.
+    nia.
+Qed.
+
+(** At EVERY degree from 2 on both sides are inhabited: 1 is an Element and 2 is not (no root
+    of 2 of a degree from 2 on is rational). *)
+Theorem both_sides_are_inhabited_at_every_degree_from_two :
+  forall k : nat, QkthElement (S k) 1 /\ ~ QkthElement (S k) 2.
+Proof.
+  intro k. split.
+  - apply QkthElement_iff_intpower. exists 1. apply zpow_one.
+  - intro HC. apply QkthElement_iff_intpower in HC. destruct HC as [m Hm].
+    exact (two_is_not_a_perfect_power_from_degree_two k m Hm).
+Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                    *)
+(* ===================================================================== *)
+
+(** (Audit of foundation, second reading, step 53, December 2026.)
+    1. The bridge.  rational_kth_power_is_perfect: if the (k+1)-th power of a rational is the
+       integer n, then n is the (k+1)-th power of an integer (through qpow_num, qpow_den and
+       GeneralRoot.perfect_kth_power_criterion).  QkthElement_iff_intpower puts it in both
+       directions; decide_QkthElement and Qkth_element_or_not carry the decider of
+       H1GeneralDegreeConstructivity.v to the rationals at every degree.
+    2. The capstone H1_rational_degree_uniform holds the bridge, the equivalence, the uniform
+       excluded middle and four runs: 36 and 5 at degree 2, 8 and 2 at degree 3.  The run for 5 at
+       degree 4 is the separate example qkth_quart5_no.
+    3. At fixed degrees the uniform predicate is the one written out in the neighbours: at degree 2
+       that of GeneralSqrt and of H1ConstructivityDecidable.v
+       (at_degree_two_the_uniform_predicate_is_the_quadratic_one), at degree 3 that of GeneralCbrt
+       and of H1CubicConstructivity.v (at_degree_three_the_uniform_predicate_is_the_cubic_one).
+       Those files are not imported; the right sides are written out.
+    4. At all degrees.  At degree 1 every integer is an Element
+       (at_degree_one_every_integer_is_an_element).  From degree 2 on both sides are inhabited at
+       every degree: 1 is an Element and 2 is not
+       (both_sides_are_inhabited_at_every_degree_from_two).
+    5. The radicand D is an integer; the root is sought among the rationals.  For a rational
+       radicand no statement is made in this file.
+    6. In no formula of this file: H1, role-limit as a notion, the need of classic for the other
+       side.  The header itself names that direction as open (axiom budget, meta).
+    PRICE: all 19 statements are closed under the global context. *)

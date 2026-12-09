@@ -23,7 +23,7 @@
       целочисленный уровень ∀k; ℚ-мост связан на k=2,3 (GeneralSqrt/GeneralCbrt); общий-k ℚ-мост = механический
       лифт движка GeneralRoot. Уровень: `синтез` (k-й корень над ℤ ∀k ⊕ zpow GeneralRoot → degree-uniform decider).
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralRoot)
+    STATUS: 22 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralRoot; see the closing note)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
@@ -159,10 +159,10 @@ Proof. vm_compute. reflexivity. Qed.
 (** H1's constructive half, DEGREE-UNIFORM:
       (decidable)  at EVERY degree k+1 the integer perfect-power sort is a constructive total decider;
       (LEM = thm)  hence `(∃m, mᵏ⁺¹=D) ∨ ¬(…)` is a THEOREM at every degree, 0-axiom;
-      (runs)       the sort executes: deg 2 (36 Element, 5 role-limit), deg 3 (8, −8 Element; 2 role-limit),
-                   deg 4 (16 Element, 5 role-limit) — each by `vm_compute`.
-    So the Element side is constructively decidable degree-uniformly — the H8 degree-stratification realized
-    not tier-by-tier but at all degrees at once.  Honest: this is the INTEGER level for all k; the ℚ-level
+      (runs)       the sort executes: deg 2 (36 Element, 5 role-limit), deg 3 (8 Element; 2 role-limit),
+                   deg 4 (16 Element) — by `vm_compute`; −8, and 5 at deg 4: pp_cube_neg8, pp_quart_5.
+    So the Element side is constructively decidable degree-uniformly (the reading: the H8 stratification,
+    all degrees at once; comparing degrees: the closing section).  Honest: INTEGER level; the ℚ-level
     link is established at k=2,3 (GeneralSqrt/GeneralCbrt bridges), and the general-k ℚ-bridge is the
     mechanical lift of GeneralRoot's `perfect_kth_power_criterion`. *)
 Theorem H1_degree_uniform_decidable :
@@ -180,3 +180,85 @@ Proof.
   split. vm_compute; reflexivity.
   vm_compute; reflexivity.
 Qed.
+
+(* ===================================================================== *)
+(*  DECEMBER 2026: HOW THE DEGREES COMPARE                               *)
+(* ===================================================================== *)
+
+Lemma zpow_add : forall (m : Z) (a b : nat), zpow m (a + b) = zpow m a * zpow m b.
+Proof.
+  intros m a b. induction a as [| a IH].
+  - change (zpow m b = 1 * zpow m b). ring.
+  - cbn [Nat.add zpow]. rewrite IH. ring.
+Qed.
+
+Lemma zpow_zpow : forall (m : Z) (a b : nat), zpow (zpow m a) b = zpow m (a * b).
+Proof.
+  intros m a b. induction b as [| b IH].
+  - rewrite Nat.mul_0_r. reflexivity.
+  - simpl. rewrite IH, Nat.mul_succ_r, (Nat.add_comm (a * b) a), zpow_add. reflexivity.
+Qed.
+
+(** Divisibility of degrees: a power of degree a*b is a power of degree b. *)
+Theorem a_power_of_degree_a_times_b_is_a_power_of_degree_b :
+  forall (a b : nat) (D : Z), (exists m : Z, zpow m (a * b) = D) -> exists m : Z, zpow m b = D.
+Proof. intros a b D [m Hm]. exists (zpow m a). rewrite zpow_zpow. exact Hm. Qed.
+
+(** Without divisibility: 9 is a square and not a cube, 8 is a cube and not a square (the decider
+    of this file runs both ways).  Neither class contains the other. *)
+Theorem the_classes_of_degrees_two_and_three_do_not_contain_each_other :
+  ((exists m : Z, zpow m 2 = 9) /\ ~ (exists m : Z, zpow m 3 = 9))
+  /\ ((exists m : Z, zpow m 3 = 8) /\ ~ (exists m : Z, zpow m 2 = 8)).
+Proof.
+  split; split.
+  - apply is_kth_power_correct. vm_compute. reflexivity.
+  - intro H. apply is_kth_power_correct in H. vm_compute in H. discriminate.
+  - apply is_kth_power_correct. vm_compute. reflexivity.
+  - intro H. apply is_kth_power_correct in H. vm_compute in H. discriminate.
+Qed.
+
+Lemma zpow_nonneg : forall (a : Z) (k : nat), 0 <= a -> 0 <= zpow a k.
+Proof.
+  intros a k Ha. induction k as [| k IH]; simpl; [ lia | apply Z.mul_nonneg_nonneg; assumption ].
+Qed.
+
+(** The parity fact that the two-sided search does not need: at an even degree a negative
+    integer is not a power. *)
+Theorem a_negative_integer_is_not_a_power_of_even_degree :
+  forall (j : nat) (D : Z), D < 0 -> ~ (exists m : Z, zpow m (2 * S j) = D).
+Proof.
+  intros j D HD [m Hm]. rewrite <- zpow_zpow in Hm.
+  assert (H0 : 0 <= zpow (zpow m 2) (S j)).
+  { apply zpow_nonneg. simpl. rewrite Z.mul_1_r. apply Z.square_nonneg. }
+  lia.
+Qed.
+
+(** Degree 1: every integer is a power, so the boundary begins at degree 2. *)
+Theorem at_degree_one_every_integer_is_a_power : forall D : Z, exists m : Z, zpow m 1 = D.
+Proof. intro D. exists D. simpl. apply Z.mul_1_r. Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                    *)
+(* ===================================================================== *)
+
+(** (Audit of foundation, second reading, step 53, December 2026.)
+    1. The decider.  A root of m^(k+1) = D is bounded by |D| (root_abs_bound), so the search over
+       the candidates of both signs up to |D| is total (root_cands, In_root_cands), and
+       is_kth_power_correct ties the boolean to the predicate at every degree k+1.  From it come
+       decide_perfect_power and perfect_power_or_not.
+    2. The capstone H1_degree_uniform_decidable holds the uniform excluded middle and five runs of
+       the decider: 36 and 5 at degree 2, 8 and 2 at degree 3, 16 at degree 4.  The runs for -8 at
+       degree 3 and for 5 at degree 4 are the separate examples pp_cube_neg8 and pp_quart_5.
+    3. How the degrees compare.  A power of degree a*b is a power of degree b
+       (a_power_of_degree_a_times_b_is_a_power_of_degree_b); at degrees 2 and 3 neither class
+       contains the other (the_classes_of_degrees_two_and_three_do_not_contain_each_other).  The
+       general converse (no inclusion without divisibility) is not stated.
+    4. The edges.  At degree 1 every integer is a power
+       (at_degree_one_every_integer_is_a_power): the boundary begins at degree 2.  At an even
+       degree a negative integer is not a power
+       (a_negative_integer_is_not_a_power_of_even_degree); the search needs no such case analysis.
+    5. This file is the INTEGER level.  The link to the rationals at every degree is proved in
+       H1RationalDegreeUniform.v (the comment of the capstone calls it the mechanical lift).
+    6. In no formula of this file: H1, H8, Element, role-limit, stratification.  These words are the
+       reading of the predicate exists m, zpow m (S k) = D and of its negation.
+    PRICE: all 22 statements are closed under the global context. *)

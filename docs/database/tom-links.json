@@ -58487,7 +58487,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "BitString.v: Bit (:49), BitString (:50), bit_length (:52), add_bit (:54); add_bit_increments_length (:56), one_bit_length (:63), nonempty_positive_count (:69). Файл подключает foundation.Binarity и List, Bool, Lia стандартной библиотеки (:22–24); Distinction.v, PrimalityOfOne.v и файлы об уровнях не подключает.",
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58511,7 +58511,7 @@
    1122
   ],
   "auto": true,
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58536,7 +58536,7 @@
    1122
   ],
   "auto": true,
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58560,7 +58560,7 @@
    1122
   ],
   "auto": true,
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58581,7 +58581,7 @@
   "lines": [
    593
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58602,7 +58602,7 @@
   "lines": [
    465
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58623,7 +58623,7 @@
   "lines": [
    467
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58644,7 +58644,7 @@
   "lines": [
    469
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58725,7 +58725,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "BitString.v: 7 строк Qed (не менялся); BitStringCount.v: 30 Qed и одно Defined. У всех объявлений обоих файлов Print Assumptions — Closed under the global context; строк Axiom и Parameter нет.",
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58834,7 +58834,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Слева — add_bit_increments_length (BitString.v:56; add_bit b bs := b :: bs). Для добавления справа леммы в BitString.v нет; факт верен (length_app стандартной библиотеки) и проверен в пробном файле: add_bit_right_increments_length : bit_length (bs ++ [b]) = S (bit_length bs), Closed under the global context.",
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58855,7 +58855,7 @@
   "lines": [
    593
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58897,7 +58897,7 @@
   "lines": [
    593
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58921,7 +58921,7 @@
    1003,
    1122
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -58992,7 +58992,7 @@
    1004,
    1122
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59015,7 +59015,7 @@
    1004,
    1122
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59038,7 +59038,7 @@
    1004,
    1122
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59145,7 +59145,7 @@
    1004,
    1122
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59181,7 +59181,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "BitString.v: 7 Qed; BitStringCount.v: 30 Qed; DistinctionSideRole.v: 8 Qed. У всех объявлений трёх файлов Print Assumptions — Closed under the global context.",
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59249,7 +59249,7 @@
   "lines": [
    593
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59353,7 +59353,7 @@
   "lines": [
    1121
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59374,7 +59374,7 @@
   "lines": [
    1121
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59454,7 +59454,7 @@
   "checked": "2026-11-13",
   "note": "Definition side_binarity : Prop (BitString.v:30) — запись страницы совпадает с исходником.",
   "lines": [],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59496,7 +59496,7 @@
   "lines": [
    1121
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -59519,7 +59519,7 @@
    1004,
    1122
   ],
-  "file_sha": "75099acf0cdcc11ba117072c10d20469a9e19f9f"
+  "file_sha": "c232733d727f0560a80a22acd4f71323fa1f2562"
  },
  {
   "batch": "audit-part-02",
@@ -112774,7 +112774,7 @@
   "theorem": "euler_picard_contraction_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 128,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_contraction_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_contraction (euler_picard g y0 h) (y0 - ep_radius g y0 h L) (y0 + ep_radius g y0 h L) (L * h).",
   "assumptions": "Closed under the global context",
@@ -112838,7 +112838,7 @@
   "theorem": "euler_picard_cauchy_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 142,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_cauchy_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_cauchy (euler_picard_process g y0 h).",
   "assumptions": "Closed under the global context",
@@ -112861,7 +112861,7 @@
   "theorem": null,
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2093,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -112921,7 +112921,7 @@
   "theorem": "euler_picard_contraction_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 128,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_contraction_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_contraction (euler_picard g y0 h) (y0 - ep_radius g y0 h L) (y0 + ep_radius g y0 h L) (L * h).",
   "assumptions": "Closed under the global context",
@@ -112966,7 +112966,7 @@
   "theorem": "euler_picard_cauchy_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 142,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_cauchy_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_cauchy (euler_picard_process g y0 h).",
   "assumptions": "Closed under the global context",
@@ -112989,7 +112989,7 @@
   "theorem": "picard_iter_sup_cauchy",
   "file": "src/process/ProcessPicardGridSolution.v",
   "file_line": 611,
-  "file_num": null,
+  "file_num": 2092,
   "kind": "Theorem",
   "statement": "Theorem picard_iter_sup_cauchy : forall (f : Q -> Q -> Q) (L : Q), 0 < L -> (forall t y1 y2, Qabs (f t y1 - f t y2) <= L * Qabs (y1 - y2)) -> forall h, 0 <= h -> forall (y0 : Q) (N : nat), L * Tlen h N < 1 -> forall eps, 0 < eps -> exists M : nat, forall m n, (M <= m)%nat -> (M <= n)%nat -> forall k, (k <= N)%nat -> Qabs (picard_iter f h y0 m k - picard_iter f h y0 n k) < eps.",
   "assumptions": "Closed under the global context",
@@ -113033,7 +113033,7 @@
   "theorem": "picard_iter_sup_cauchy",
   "file": "src/process/ProcessPicardGridSolution.v",
   "file_line": 611,
-  "file_num": null,
+  "file_num": 2092,
   "kind": "Theorem",
   "statement": "Theorem picard_iter_sup_cauchy : forall (f : Q -> Q -> Q) (L : Q), 0 < L -> (forall t y1 y2, Qabs (f t y1 - f t y2) <= L * Qabs (y1 - y2)) -> forall h, 0 <= h -> forall (y0 : Q) (N : nat), L * Tlen h N < 1 -> forall eps, 0 < eps -> exists M : nat, forall m n, (M <= m)%nat -> (M <= n)%nat -> forall k, (k <= N)%nat -> Qabs (picard_iter f h y0 m k - picard_iter f h y0 n k) < eps.",
   "assumptions": "Closed under the global context",
@@ -113078,7 +113078,7 @@
   "theorem": null,
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2093,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -113180,7 +113180,7 @@
   "theorem": "euler_picard_cauchy_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 142,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_cauchy_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_cauchy (euler_picard_process g y0 h).",
   "assumptions": "Closed under the global context",
@@ -113226,7 +113226,7 @@
   "theorem": "euler_picard_contraction_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 128,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_contraction_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_contraction (euler_picard g y0 h) (y0 - ep_radius g y0 h L) (y0 + ep_radius g y0 h L) (L * h).",
   "assumptions": "Closed under the global context",
@@ -113293,7 +113293,7 @@
   "theorem": "lyapunov_regular",
   "file": "src/foundation/ERRDynamicsLyapunov.v",
   "file_line": 89,
-  "file_num": null,
+  "file_num": 1982,
   "kind": "Lemma",
   "statement": "Lemma lyapunov_regular : forall {L} {S : FunctionalSystem L} (f : InsideOperator S) (V : get_Elements S -> Q), Lyapunov f V -> forall x, RegularLimit (fun n => V (evolve f x n)).",
   "assumptions": "Closed under the global context",
@@ -113314,7 +113314,7 @@
   "theorem": "not_equilibrium_no_return",
   "file": "src/foundation/ERRDynamicsLyapunov.v",
   "file_line": 107,
-  "file_num": null,
+  "file_num": 1982,
   "kind": "Lemma",
   "statement": "Lemma not_equilibrium_no_return : forall {L} {S : FunctionalSystem L} (f : InsideOperator S) (V : get_Elements S -> Q), StrictLyapunov f V -> forall x, ~ equilibrium f x -> forall p, evolve f x (Datatypes.S p) <> x.",
   "assumptions": "Closed under the global context",
@@ -113383,7 +113383,7 @@
   "theorem": null,
   "file": "src/foundation/ERRDynamicsLyapunov.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 1982,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -113460,7 +113460,7 @@
    313
   ],
   "auto": true,
-  "file_sha": "96a431ba9d717f3a3984bf283b7b97fc1dff85d7"
+  "file_sha": "a5a059eb1faad72d0790b22db8ca7c9e5f91d131"
  },
  {
   "batch": "audit-part-08",
@@ -113557,7 +113557,7 @@
   "theorem": null,
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2093,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -113769,7 +113769,7 @@
   "theorem": "ode_is_process_err",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 434,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem ode_is_process_err : forall g y0 h L, is_lipschitz_auto g L -> 0 <= h -> L * h < 1 -> exists sol_proc err_proc : RealProcess, (forall n, sol_proc n == euler_picard_iterate g y0 h n) /\\ (forall n m, (n <= m)%nat -> Qabs (sol_proc m - sol_proc n) <= err_proc n) /\\ (forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> err_proc n < eps) /\\ is_Cauchy sol_proc.",
   "assumptions": "Closed under the global context",
@@ -113790,7 +113790,7 @@
   "theorem": null,
   "file": "src/process/ProcessPicardStepContraction.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2094,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -113836,7 +113836,7 @@
   "theorem": "picard_iterate_gap",
   "file": "src/process/ProcessPicardStepContraction.v",
   "file_line": 220,
-  "file_num": null,
+  "file_num": 2094,
   "kind": "Theorem",
   "statement": "Theorem picard_iterate_gap : forall (f : VectorField) (L y0 T C : Q) (N n : nat), is_lipschitz f L -> 0 <= T -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 (S n) t N - picard_iterate f y0 n t N) <= Qpow (L * T) n * C.",
   "assumptions": "Closed under the global context",
@@ -113857,7 +113857,7 @@
   "theorem": "picard_iterate_uniformly_cauchy",
   "file": "src/process/ProcessPicardStepContraction.v",
   "file_line": 254,
-  "file_num": null,
+  "file_num": 2094,
   "kind": "Theorem",
   "statement": "Theorem picard_iterate_uniformly_cauchy : forall (f : VectorField) (L y0 T C : Q) (N : nat), is_lipschitz f L -> 0 <= T -> L * T < 1 -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall eps, 0 < eps -> exists K : nat, forall m n, (K <= m)%nat -> (K <= n)%nat -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 m t N - picard_iterate f y0 n t N) < eps.",
   "assumptions": "Closed under the global context",
@@ -113879,7 +113879,7 @@
   "theorem": "picard_iterate_uniformly_cauchy",
   "file": "src/process/ProcessPicardStepContraction.v",
   "file_line": 254,
-  "file_num": null,
+  "file_num": 2094,
   "kind": "Theorem",
   "statement": "Theorem picard_iterate_uniformly_cauchy : forall (f : VectorField) (L y0 T C : Q) (N : nat), is_lipschitz f L -> 0 <= T -> L * T < 1 -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall eps, 0 < eps -> exists K : nat, forall m n, (K <= m)%nat -> (K <= n)%nat -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 m t N - picard_iterate f y0 n t N) < eps.",
   "assumptions": "Closed under the global context",
@@ -113922,7 +113922,7 @@
   "theorem": "picard_step_contraction",
   "file": "src/process/ProcessPicardStepContraction.v",
   "file_line": 185,
-  "file_num": null,
+  "file_num": 2094,
   "kind": "Theorem",
   "statement": "Theorem picard_step_contraction : forall (f : VectorField) (L y0 : Q) (y z : Q -> Q) (D t : Q) (N : nat), is_lipschitz f L -> 0 <= t -> 0 <= D -> (forall s, 0 <= s -> s <= t -> Qabs (y s - z s) <= D) -> Qabs (picard_step f y0 y t N - picard_step f y0 z t N) <= (L * t) * D.",
   "assumptions": "Closed under the global context",
@@ -113986,7 +113986,7 @@
   "theorem": "euler_picard_cauchy_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 142,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_cauchy_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_cauchy (euler_picard_process g y0 h).",
   "assumptions": "Closed under the global context",
@@ -114032,7 +114032,7 @@
   "theorem": "euler_picard_contraction_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 128,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_contraction_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_contraction (euler_picard g y0 h) (y0 - ep_radius g y0 h L) (y0 + ep_radius g y0 h L) (L * h).",
   "assumptions": "Closed under the global context",
@@ -114054,7 +114054,7 @@
   "theorem": "euler_picard_fixed_iff",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 216,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Lemma",
   "statement": "Lemma euler_picard_fixed_iff : forall g y0 h p, euler_picard g y0 h p == p <-> p == y0 + h * g p.",
   "assumptions": "Closed under the global context",
@@ -114075,7 +114075,7 @@
   "theorem": "euler_picard_iterate_limit",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 254,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_iterate_limit : forall g y0 h L p, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> p == y0 + h * g p -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (euler_picard_iterate g y0 h n - p) < eps.",
   "assumptions": "Closed under the global context",
@@ -114096,7 +114096,7 @@
   "theorem": "euler_picard_iterate_limit",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 254,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_iterate_limit : forall g y0 h L p, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> p == y0 + h * g p -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (euler_picard_iterate g y0 h n - p) < eps.",
   "assumptions": "Closed under the global context",
@@ -114161,7 +114161,7 @@
   "theorem": "linear_not_bounded_auto",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 178,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Lemma",
   "statement": "Lemma linear_not_bounded_auto : forall a M : Q, ~ a == 0 -> ~ is_bounded_auto (fun y : Q => a * y) M.",
   "assumptions": "Closed under the global context",
@@ -114182,7 +114182,7 @@
   "theorem": null,
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2093,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -114223,7 +114223,7 @@
   "theorem": "scalar_limit_apart_from_euler_stages",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 356,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem scalar_limit_apart_from_euler_stages : (forall eps, 0 < eps -> exists K, forall n, (K <= n)%nat -> Qabs (euler_picard_iterate (fun y : Q => y) 1 (1#2) n - 2) < eps) /\\ (forall N : nat, (0 < N)%nat -> PicardLindelof.euler_traj PicardLindelof.f_identity 1 (2 * N) N < 7 # 4).",
   "assumptions": "Closed under the global context",
@@ -114330,7 +114330,7 @@
   "theorem": "contraction_without_rational_fixed_point",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 516,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem contraction_without_rational_fixed_point : is_contraction newton2 1 2 (1#2) /\\ is_cauchy (fun n => iterate newton2 1 n) /\\ (forall p : Q, 1 <= p -> p <= 2 -> ~ newton2 p == p).",
   "assumptions": "Closed under the global context",
@@ -114351,7 +114351,7 @@
   "theorem": null,
   "file": "src/process/ProcessPicardGridSolution.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2092,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -114523,7 +114523,7 @@
   "theorem": "euler_dyadic_is_Cauchy",
   "file": "src/process/ProcessEulerRefinement.v",
   "file_line": 439,
-  "file_num": null,
+  "file_num": 2074,
   "kind": "Theorem",
   "statement": "Theorem euler_dyadic_is_Cauchy : forall T, 0 <= T -> is_Cauchy (euler_dyadic T).",
   "assumptions": "Closed under the global context",
@@ -114544,7 +114544,7 @@
   "theorem": "euler_dyadic_is_Cauchy",
   "file": "src/process/ProcessEulerRefinement.v",
   "file_line": 439,
-  "file_num": null,
+  "file_num": 2074,
   "kind": "Theorem",
   "statement": "Theorem euler_dyadic_is_Cauchy : forall T, 0 <= T -> is_Cauchy (euler_dyadic T).",
   "assumptions": "Closed under the global context",
@@ -114586,7 +114586,7 @@
   "theorem": "euler_picard_cauchy_lip",
   "file": "src/process/ProcessPicardLipschitz.v",
   "file_line": 142,
-  "file_num": null,
+  "file_num": 2093,
   "kind": "Theorem",
   "statement": "Theorem euler_picard_cauchy_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_cauchy (euler_picard_process g y0 h).",
   "assumptions": "Closed under the global context",
@@ -114651,7 +114651,7 @@
   "theorem": null,
   "file": "src/process/ProcessEulerRefinement.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2074,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -114757,7 +114757,7 @@
   "theorem": "picard_fixed_is_euler",
   "file": "src/process/ProcessPicardGridSolution.v",
   "file_line": 252,
-  "file_num": null,
+  "file_num": 2092,
   "kind": "Theorem",
   "statement": "Theorem picard_fixed_is_euler : forall N (y : nat -> Q), (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> y 0%nat == y0 /\\ forall k, (k < N)%nat -> y (S k) == y k + h * f (tgrid h k) (y k).",
   "assumptions": "Closed under the global context",
@@ -114778,7 +114778,7 @@
   "theorem": "picard_iter_reaches_fix",
   "file": "src/process/ProcessPicardGridSolution.v",
   "file_line": 224,
-  "file_num": null,
+  "file_num": 2092,
   "kind": "Theorem",
   "statement": "Theorem picard_iter_reaches_fix : forall (N m k : nat), (S N <= m)%nat -> (k <= N)%nat -> picard_iter f h y0 m k = picard_fix N k.",
   "assumptions": "Closed under the global context",
@@ -114799,7 +114799,7 @@
   "theorem": "picard_iter_reaches_fix",
   "file": "src/process/ProcessPicardGridSolution.v",
   "file_line": 224,
-  "file_num": null,
+  "file_num": 2092,
   "kind": "Theorem",
   "statement": "Theorem picard_iter_reaches_fix : forall (N m k : nat), (S N <= m)%nat -> (k <= N)%nat -> picard_iter f h y0 m k = picard_fix N k.",
   "assumptions": "Closed under the global context",
@@ -114820,7 +114820,7 @@
   "theorem": "picard_iter_sup_cauchy",
   "file": "src/process/ProcessPicardGridSolution.v",
   "file_line": 611,
-  "file_num": null,
+  "file_num": 2092,
   "kind": "Theorem",
   "statement": "Theorem picard_iter_sup_cauchy : forall (f : Q -> Q -> Q) (L : Q), 0 < L -> (forall t y1 y2, Qabs (f t y1 - f t y2) <= L * Qabs (y1 - y2)) -> forall h, 0 <= h -> forall (y0 : Q) (N : nat), L * Tlen h N < 1 -> forall eps, 0 < eps -> exists M : nat, forall m n, (M <= m)%nat -> (M <= n)%nat -> forall k, (k <= N)%nat -> Qabs (picard_iter f h y0 m k - picard_iter f h y0 n k) < eps.",
   "assumptions": "Closed under the global context",
@@ -114864,7 +114864,7 @@
   "theorem": "picard_iterate_modulus_stage_free",
   "file": "src/process/ProcessPicardStepContraction.v",
   "file_line": 306,
-  "file_num": null,
+  "file_num": 2094,
   "kind": "Theorem",
   "statement": "Theorem picard_iterate_modulus_stage_free : forall (f : VectorField) (L y0 T M0 : Q), is_lipschitz f L -> 0 <= T -> L * T < 1 -> 0 <= M0 -> (forall s, 0 <= s -> s <= T -> Qabs (f s y0) <= M0) -> forall eps, 0 < eps -> exists K : nat, forall (N m n : nat), (K <= m)%nat -> (K <= n)%nat -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 m t N - picard_iterate f y0 n t N) < eps.",
   "assumptions": "Closed under the global context",
@@ -114885,7 +114885,7 @@
   "theorem": "picard_iterate_uniformly_cauchy",
   "file": "src/process/ProcessPicardStepContraction.v",
   "file_line": 254,
-  "file_num": null,
+  "file_num": 2094,
   "kind": "Theorem",
   "statement": "Theorem picard_iterate_uniformly_cauchy : forall (f : VectorField) (L y0 T C : Q) (N : nat), is_lipschitz f L -> 0 <= T -> L * T < 1 -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall eps, 0 < eps -> exists K : nat, forall m n, (K <= m)%nat -> (K <= n)%nat -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 m t N - picard_iterate f y0 n t N) < eps.",
   "assumptions": "Closed under the global context",

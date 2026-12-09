@@ -2,8 +2,8 @@
        H1ConstructivityDecidable proved the Element/role-limit sort is a constructive decider on the
        QUADRATIC discriminant class (∃r:ℚ, r²=D).  This lifts it to the CUBIC class (∃r:ℚ, r³=D): the sort
        is again a CONSTRUCTIVE TOTAL DECIDER (0 axioms), so the LEM-instance `CubeElement D ∨ ~CubeElement D`
-       is again a THEOREM.  H1's constructivity is thereby shown DEGREE-STRATIFIED (degrees 2 and 3),
-       realizing H8 ("the finitization boundary is stratified by algebraic degree") AS A DECISION THEOREM.
+       is again a THEOREM.  A decider now stands at degrees 2 and 3; that the two classes differ is
+       the_square_class_and_the_cube_class_do_not_contain_each_other (the reading: H8, stratification).
 
        The new work is an integer CUBE-ROOT decider (Stdlib has Z.sqrt but no Z.cbrt): decide perfect-cube
        by a bounded search on |D| (the cube root is bounded by |D|) plus a sign step, then bridge to ℚ via
@@ -25,7 +25,7 @@
       степени 2,3 решены; общий-k decider (k-й корень над ℤ) — дальше; «role-limit требует РОВНО classic» — мета.
       Уровень: `синтез` (кубический корень над ℤ ⊕ мост GeneralCbrt → degree-3 decider + LEM-теорема).
 
-    STATUS: 13 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralCbrt)
+    STATUS: 16 Qed, 0 Admitted, 0 axioms  (builds on stdlib.GeneralCbrt; see the closing note)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
@@ -141,7 +141,7 @@ Proof. exact cbrt3_role_limit. Qed.
 Lemma cube_rolelimit_5 : cube_role_limit 5.
 Proof. exact cbrt5_role_limit. Qed.
 
-(** ∛9: between the cubes 8 = 2³ and 27 = 3³ — role-limit (≠ √-tier; degree-3 stratification). *)
+(** ∛9: between the cubes 8 = 2³ and 27 = 3³ — role-limit (9 is a square: the closing section). *)
 Lemma cube_rolelimit_9 : cube_role_limit 9.
 Proof. exact cbrt9_role_limit. Qed.
 
@@ -151,12 +151,12 @@ Proof. exact cbrt9_role_limit. Qed.
 
 (** H1's constructive half, one degree up — decidable on the CUBIC class:
       (LEM = thm)  `CubeElement D ∨ cube_role_limit D` is a THEOREM, 0-axiom (degree 3);
-      (exclusive)  nothing is both;
+      (exclusive)  nothing is both (the second side is defined as the negation of the first);
       (Element)    ∛8 = 2 — Element;
       (role-limit) ∛2 (Delian), ∛3, ∛5, ∛9 — role-limit.
-    Together with H1ConstructivityDecidable (degree 2), H1's constructivity is now DEGREE-STRATIFIED — a
-    decision theorem at degrees 2 and 3 — realizing H8 (the boundary stratified by algebraic degree) as a
-    THEOREM, not an observation.  Honest: degrees 2 and 3 are done; a general-k decider (a k-th-root search
+    Together with H1ConstructivityDecidable (degree 2), a decision theorem stands at degrees 2 and 3;
+    the reading: H1's constructivity is DEGREE-STRATIFIED, realizing H8 (the boundary stratified by
+    algebraic degree).  Honest: degrees 2 and 3 are done here; a general-k decider (a k-th-root search
     over ℤ) is the next frontier; the "role-limit needs exactly classic" direction remains axiom-budget meta. *)
 Theorem H1_cubic_constructive_half :
   (forall D : Z, CubeElement D \/ cube_role_limit D)
@@ -175,3 +175,57 @@ Proof.
   split. exact cube_rolelimit_5.
   exact cube_rolelimit_9.
 Qed.
+
+(* ===================================================================== *)
+(*  DECEMBER 2026: THE SORT AS A BOOLEAN, AND DEGREE 2 AGAINST DEGREE 3  *)
+(* ===================================================================== *)
+
+From ToS Require Import stdlib.GeneralSqrt.
+
+(** The sort in both directions: the predicate is the boolean of the bounded search on |D|. *)
+Theorem the_cubic_sort_as_a_boolean : forall D : Z,
+  CubeElement D <-> is_cube_nat (Z.to_nat (Z.abs D)) = true.
+Proof.
+  intro D. rewrite cubeelement_iff_intcube, intcube_iff_abs, is_cube_nat_correct. reflexivity.
+Qed.
+
+(** A negative radicand: the sign step at work. *)
+Theorem cube_element_neg8 : CubeElement (-8).
+Proof. apply the_cubic_sort_as_a_boolean. vm_compute. reflexivity. Qed.
+
+(** Degree 2 against degree 3: 9 is the square of a rational and not a cube; 8 is a cube and not
+    the square of a rational.  Neither class contains the other. *)
+Theorem the_square_class_and_the_cube_class_do_not_contain_each_other :
+  ((exists r : Q, (r * r == inject_Z 9)%Q) /\ cube_role_limit 9)
+  /\ (CubeElement 8 /\ ~ (exists r : Q, (r * r == inject_Z 8)%Q)).
+Proof.
+  split; split.
+  - exists (inject_Z 3). reflexivity.
+  - exact cube_rolelimit_9.
+  - exact cube_element_8.
+  - exact sqrt8_role_limit.
+Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                    *)
+(* ===================================================================== *)
+
+(** (Audit of foundation, second reading, step 53, December 2026.)
+    1. The sort.  CubeElement D is: some rational has the cube D.  The bridge to the integers is
+       GeneralCbrt.rational_cube_is_perfect_cube (cubeelement_iff_intcube); the decider is a bounded
+       search on |D| with a sign step (is_cube_nat, intcube_iff_abs).  From these come
+       decide_cubeelement and cube_element_or_rolelimit; both directions in one line:
+       the_cubic_sort_as_a_boolean.
+    2. cube_role_limit D is defined as the negation of CubeElement D, so cube_not_both is the
+       formula not (A and not A): it reads the definition and says nothing about cubes.
+    3. The examples: 8 and -8 are Elements (cube_element_8, cube_element_neg8); 2, 3, 5, 9 are
+       role-limits, each taken from GeneralCbrt.
+    4. Degree 2 against degree 3.  The decider of degree 2 stands in H1ConstructivityDecidable.v,
+       which this file does not import.  One formula compares the two classes:
+       the_square_class_and_the_cube_class_do_not_contain_each_other (9 is a square and not a
+       cube, 8 is a cube and not a square; the squares are written out as in GeneralSqrt).
+       Neither class contains the other.
+    5. In no formula of this file: H1, H8, algebraic degree as a notion, the word stratified.  That
+       the boundary of finitization is stratified by degree is the reading.  The general-k decider,
+       named in the comments as the next frontier, stands in H1GeneralDegreeConstructivity.v.
+    PRICE: all 16 statements are closed under the global context. *)

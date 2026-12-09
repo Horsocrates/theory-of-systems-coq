@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5606 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
+**422 files / 5628 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -581,7 +581,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #181 - `src/foundation/BitString.v` - score 1 (infrastructure)
 
-**Bit string over Q: sides are binary, length by adding bits**
+**Bit strings as lists over the two-constructor type Side: binarity read from the declaration (two lemmas of Binarity.v), length by adding bits**
 
 - **Topic.** Side binarity (a side is binary), all sides complete with length, a Bit and BitString type, length, adding a bit increments length, a one-bit string, positive bit count, and nonempty bit-string induction.
 - **Role.** Distinction-spine infrastructure (bit strings). Self-contained.
@@ -590,6 +590,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ биты; битовые строки; стороны. _Roles:_ сторона = бинарная роль; строка как последовательность различений. _Rules:_ side_is_binary; add_bit_increments_length; nonempty_bitstring_ind. _P4:_ конечные битовые строки (Element); сторона различения бинарна.
 - **Classical counterpart.** Bit strings and their lengths are elementary; here only the ToS framing that a side is binary and bit strings build up by adding bits.
 - **Tags.** foundation, bit-string, infrastructure
+- **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 279-а): слова приведены к формулам на 4 строках, в конец файла добавлена итоговая заметка; утверждений остаётся 7 (глава тома II.4 называет это число). Что держат формулы: side_binarity — конъюнкция двух лемм Binarity.v (L2_exclusive, L3_exhaustive), которые читают объявление типа Side с двумя конструкторами; имена L2 и L3 — чтение. all_sides полон и имеет длину 2 (all_sides_complete, all_sides_length); Bit — другое имя типа Side, BitString — список битов, bit_length — длина списка; add_bit_increments_length и one_bit_length читают определение длины; nonempty_positive_count и nonempty_bitstring_ind — о непустых записях. Обратные направления, счёт записей длины K и связь с индукцией по натуральным числам доказаны в BitStringCount.v. Законы L2, L3, L5, роль и P4 в формулы не входят — чтение шапки. Все 7 утверждений замкнуты в глобальном контексте.
 
 **Lemmas (2):**
 
@@ -3418,11 +3419,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A CubeElement vs cube-role-limit, cubeelement-iff-int-cube, a boolean is-cube-nat (correct), Z-to-nat cube, int-cube-iff-abs, decide-cubeelement, cube-element-or-role-limit, cube-not-both, cube-element-8, and cube-role-limits 2/3/5/9.
 - **Role.** Vein-A H1 leaf (cube version of the boundary). Self-contained.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ целые (Element=куб vs role-limit). _Roles:_ куб-разрешимость = роль (cube-Element ∨ role-limit). _Rules:_ decide_cubeelement; cube_element_or_rolelimit; cube_not_both. _P4:_ конечные целые (Element); перфект-куб граница: 8=Element, 2/3/5/9=role-limit (вена A H1, степень 3).
 - **Classical counterpart.** Deciding whether an integer is a perfect cube is classical; NEW is the H1 vein-A extension to cubes (cube-element vs role-limit, 8 element, 2/3/5/9 role-limit).
 - **Tags.** foundation, H1, cube, vein-A, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 275-а): слова приведены к формулам на 8 строках; русский разбор шапки не менялся. Что держат формулы: CubeElement D — у D есть рациональный кубический корень; мост к целым — GeneralCbrt.rational_cube_is_perfect_cube (cubeelement_iff_intcube); решатель — перебор по |D| и шаг знака (is_cube_nat, intcube_iff_abs), отсюда decide_cubeelement и cube_element_or_rolelimit. cube_role_limit определён как отрицание CubeElement, поэтому cube_not_both читает определение. Добавлено три утверждения без аксиом: the_cubic_sort_as_a_boolean (сорт в обе стороны — ответ перебора), cube_element_neg8 (отрицательный радиканд), the_square_class_and_the_cube_class_do_not_contain_each_other (9 — квадрат рационального и не куб, 8 — куб и не квадрат: классы степеней 2 и 3 не содержат друг друга; в конце файла подключён stdlib.GeneralSqrt). H1, H8 и слово «стратифицировано» в формулы не входят — чтение; общий решатель степени k стоит в H1GeneralDegreeConstructivity.v. Утверждений 13 → 16, все замкнуты в глобальном контексте.
 
 **Lemmas (2):**
 
@@ -3446,11 +3448,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A z-power-abs, z-power-ge-base, a root-abs bound, root candidates (membership), is-kth-power (correct), decide-perfect-power, perfect-power-or-not, and concrete cases (sq-36 yes / sq-5 no, cube-8 yes / cube-2 no / cube-(-8) yes, quart-16 yes / quart-5 no).
 - **Role.** Vein-A H1 leaf (uniform-degree perfect-power decider). Self-contained.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith
 - **E/R/R.** _Elements:_ целые (Element=перфект-k-степень vs role-limit); все степени. _Roles:_ uniform-решатель = роль (одна процедура для всех степеней). _Rules:_ is_kth_power_correct; decide_perfect_power; perfect_power_or_not. _P4:_ конечные кандидаты (Element); ОДИН решатель перфект-k-степени для ВСЕХ степеней (sq/cube/quart): 36/8/16=Element, 5/2/5=role-limit (вена A H1).
 - **Classical counterpart.** Deciding whether an integer is a perfect k-th power is classical; NEW is the H1 vein-A UNIFORM result: one decision procedure handles all degrees (square/cube/quartic), bounding roots.
 - **Tags.** foundation, H1, general-degree, vein-A, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 276-а): слова приведены к формулам на 5 строках; русский разбор шапки не менялся. Что держат формулы: корень уравнения m^(k+1) = D по модулю не больше |D| (root_abs_bound), поэтому перебор кандидатов обоих знаков конечен (root_cands, In_root_cands); is_kth_power_correct связывает ответ перебора с предикатом на каждой степени; отсюда decide_perfect_power и perfect_power_or_not. Свод H1_degree_uniform_decidable держит единое исключённое третье и пять прогонов; прогоны для −8 и для 5 на степени 4 — отдельные примеры pp_cube_neg8 и pp_quart_5. Добавлено семь утверждений без аксиом: a_power_of_degree_a_times_b_is_a_power_of_degree_b (делимость степеней даёт вложение классов), the_classes_of_degrees_two_and_three_do_not_contain_each_other (на степенях 2 и 3 ни один класс не содержит другого), a_negative_integer_is_not_a_power_of_even_degree, at_degree_one_every_integer_is_a_power (граница начинается со степени 2), вспомогательные zpow_add, zpow_zpow, zpow_nonneg. Общее обратное (без делимости вложения нет никогда) не доказано. Это целочисленный уровень; связь с рациональными на каждой степени — в H1RationalDegreeUniform.v. H1, H8, Element, role-limit в формулы не входят — чтение предиката. Утверждений 15 → 22, все замкнуты в глобальном контексте.
 
 **Lemmas (2):**
 
@@ -3474,11 +3477,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A q-power (numerator/denominator/morphism/inject), rational-kth-power-is-perfect, a QkthElement (iff int power), decide-QkthElement, Qkth-element-or-not, and cases (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).
 - **Role.** Vein-A H1 leaf (the boundary lifted to Q, uniform degree; caps the H1 cluster). Self-contained (QArith).
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ рациональные (Element=перфект-k-степень над Q vs role-limit). _Roles:_ uniform-решатель над Q = роль (числитель И знаменатель — k-степени). _Rules:_ rational_kth_power_is_perfect; decide_QkthElement; Qkth_element_or_not. _P4:_ конечные рациональные (Element); H1-граница ПОДНЯТА на Q, равномерно по степени: sqrt(36)/cbrt(8)=Element, cbrt(2)/sqrt(5)/quart(5)=role-limit (вена A).
 - **Classical counterpart.** That a rational is a perfect k-th power iff its reduced numerator and denominator both are is classical; NEW is the H1 vein-A LIFT to Q with a uniform decider (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).
 - **Tags.** foundation, H1, rational, vein-A, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 277-а): слова приведены к формулам на 2 строках; русский разбор шапки не менялся. Что держат формулы: rational_kth_power_is_perfect — если (k+1)-я степень рационального есть целое n, то n — (k+1)-я степень целого (через qpow_num, qpow_den и GeneralRoot.perfect_kth_power_criterion); QkthElement_iff_intpower — то же в обе стороны; decide_QkthElement и Qkth_element_or_not переносят решатель H1GeneralDegreeConstructivity.v на рациональные на каждой степени. Свод H1_rational_degree_uniform держит мост, равносильность, единое исключённое третье и четыре прогона; корень четвёртой степени из 5 — отдельный пример qkth_quart5_no. Добавлено пять утверждений без аксиом: both_sides_are_inhabited_at_every_degree_from_two (на каждой степени от второй 1 — Element, 2 — нет: корень любой степени от второй из двух не рационален), at_degree_two_the_uniform_predicate_is_the_quadratic_one и at_degree_three_the_uniform_predicate_is_the_cubic_one (связки с предикатами соседних файлов), at_degree_one_every_integer_is_an_element, вспомогательное two_is_not_a_perfect_power_from_degree_two. Радиканд — целое число; о рациональном радиканде утверждений нет. H1 и нужда в classic для другой стороны в формулы не входят (шапка сама называет это направление открытым). Утверждений 14 → 19, все замкнуты в глобальном контексте.
 
 **Lemmas (2):**
 
@@ -9404,15 +9408,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #1913 - `src/foundation/RoleLimitSpecies.v` - score 4 (synthesis+observation)
 
-**Два вида роль-предела: H1 стратифицирован на ограниченный (Вид I) vs неограниченный (Вид II), дихотомия = L3**
+**Два вида роль-предела: ограниченный (Вид I) и неограниченный (Вид II); исчерпаемость стоит на classic и даёт LPO; на свидетелях cap и lin не выполняется ни один из двух признаков (чтение: H1 стратифицирован, дихотомия = L3, r = 1)**
 
 - **Topic.** Размер-последовательность N:nat->Q (норма на конечной ступени). RegularLimit = sup ограничен (Вид I), SingularLimit = неограничен (Вид II). Дайл = отношение роста: c<1->I, r>1->II, r=1 критично (оба вида). NS-энстрофия = r=1 член.
 - **Role.** Капстоун нити NS/zeta-стен. Переиспользует is_cauchy (CauchyReal) и iterate_is_cauchy/is_contraction (FixedPoint) как Вид-I сертификат без дублирования. Импортируется navier_stokes/GalerkinFiniteRegularity.v (#1914).
-- **Counts.** Qed 39 / Admitted 0 / axioms 0
+- **Counts.** Qed 46 / Admitted 0 / axioms 0
 - **Imports.** Stdlib.QArith/Qabs/Lia/ZArith/Arith; Lqa; ToS.ToS_Axioms (classic=L3); ToS.CauchyReal (is_cauchy); ToS.FixedPoint (is_contraction,iterate,iterate_is_cauchy)
 - **E/R/R.** _Elements:_ Конечные ступени N n — актуальные рациональные нормы (энстрофия Omega_K, частичная сумма, модуль итерата); хвост (моды >K) — ещё не актуальная часть. _Roles:_ RegularLimit/SingularLimit — два слоя границы финитизации H1; дайл (отношение роста) делает членство разрешимым-в-принципе; Вид II — честный контейнер открытого аналитического слоя. _Rules:_ Исчерпываемость species_dichotomy = L3 (исключённое третье на ограниченности, через classic; De Morgan-проталкивание не-через-forall). Сертификаты: c<1 (decay_regular), r>1 (growth_singular); r=1 — дайл молчит, решает тонкая структура. _P4:_ Конечные ступени ограничены (вынуждено); равномерная-над-ступенями граница = роль-предел = потенциальна. NS = r=1 критич. член, классифицирован L3, какой вид — Millennium-зазор.
 - **Classical counterpart.** Bolzano-Weierstrass / Banach (contraction r<1) / convergence-vs-boundedness (pointwise vs uniform); harmonic series divergence (2^m doubling); Basel sum<2 (telescope); bounded-vs-unbounded = excluded middle. Ново: только E/R/R-стратификация границы финитизации H1 на два вида с явным дайлом, и наблюдение что флагман 'процесс, а не стена' покрывает лишь Вид I.
 - **Tags.** role-limit, H1, finitization-boundary, P4, L3, navier-stokes, cauchy, banach, harmonic, basel, no-overclaim
+- **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 278-а): слова приведены к формулам на 23 строках. Что держат формулы: RegularLimit N — одна граница на все ступени, SingularLimit N — всякая граница превзойдена; они исключают друг друга без аксиом (regular_not_singular). Исчерпаемость (not_regular_singular, species_dichotomy) стоит на classic — это достаточность; добавлена цена снизу: the_dichotomy_over_all_sequences_gives_LPO (из дихотомии для всех последовательностей следует LPO; та же формула носит имя LPO в DynamicBoundaryLPO.v и RoleLimitLadder.v). Что дихотомия ЕСТЬ L3 — чтение; обратное (из LPO следует дихотомия) не доказано. Признаки: decay_regular (от c < 1 читается только невозрастание — a_nonincreasing_sequence_is_regular), growth_singular, cauchy_regular, contraction_regular. Граница: отношение r в файле не определено, r = 1 — чтение; формулой — neither_certificate_holds_for_cap_or_its_shifts и neither_certificate_holds_for_lin_or_its_shifts (ни один из двух признаков не выполняется для cap, для lin и для их сдвигов); cap ограничена, lin нет (cap_regular, lin_singular). NS: ns_regular — другое имя RegularLimit, ns_is_classified — species_dichotomy для любой последовательности; энстрофии, усечения K и уравнения в формулах нет; последовательность по K не построена ни здесь, ни в navier_stokes/GalerkinFiniteRegularity.v; какого она вида — горизонт. Добавлены определение seen_true и семь утверждений (среди них вспомогательные seen_true_spec, seen_true_at, cap_increases). Утверждений 39 → 46; на classic четыре (not_regular_singular, species_dichotomy, ns_is_classified, role_limit_species_capstone), остальные 42 замкнуты в глобальном контексте.
 
 **Lemmas (27):**
 
