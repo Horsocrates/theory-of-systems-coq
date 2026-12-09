@@ -1,9 +1,9 @@
 (** * IndivisibleDistinction.v — A distinction cannot be halved
-    Elements: all_four_necessary, distinction_indivisible, quantization_from_distinction
-    Roles:    Indivisibility — all 4 fields required, no partial distinction
-    Rules:    Count by nat (not Q), P4 domain discrete because distinctions are atomic
+    Elements: a Distinction (two sides, two fields); a list of Distinctions and its length
+    Roles:    the two fields give exactly one side; the length is the count (reading: indivisibility)
+    Rules:    the count is additive and natural (the reading: the P4 domain is discrete — atoms)
     Status:   Foundation
-    STATUS: 18 Qed, 0 Admitted, 0 new axioms (uses classic via distinction_of)
+    STATUS: 22 Qed, 0 Admitted, 0 new axioms (uses classic via distinction_of; see the closing note)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -16,7 +16,7 @@ From ToS Require Import foundation.LawsFromDistinction.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  PART I: ALL FOUR FIELDS NECESSARY                                  *)
+(*  PART I: THE TWO FIELDS (the reading: all four necessary)           *)
 (* ================================================================== *)
 
 Definition pseudo_distinction_no_excl (P : Prop) :=
@@ -55,7 +55,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PART II: INDIVISIBILITY                                            *)
+(*  PART II: THE FIELDS TOGETHER (the reading: indivisibility)         *)
 (* ================================================================== *)
 
 Theorem pair_without_rules_contradictory :
@@ -87,7 +87,7 @@ Lemma without_exhaustive_gap :
 Proof. intro P. exact (exhaustive (distinction_of P)). Qed.
 
 (* ================================================================== *)
-(*  PART III: COUNTING IS DISCRETE                                     *)
+(*  PART III: THE COUNT IS THE LENGTH OF A LIST                        *)
 (* ================================================================== *)
 
 Definition distinction_count_nat (Ds : list Distinction) : nat :=
@@ -120,7 +120,7 @@ Lemma one_distinction : forall D : Distinction,
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART IV: QUANTIZATION FROM LOGIC                                   *)
+(*  PART IV: FACTS ABOUT nat AND Q (the reading: quantization)         *)
 (* ================================================================== *)
 
 Theorem quantization_from_distinction :
@@ -144,7 +144,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  SUMMARY                                                            *)
+(*  SUMMARY OF THE READING (what the formulas hold: closing note)      *)
 (* ================================================================== *)
 
 Theorem indivisible_distinction_summary :
@@ -159,3 +159,88 @@ Proof.
   - lia.
   - reflexivity.
 Qed.
+
+(* ================================================================== *)
+(*  PART V: THE UNIT OF THE COUNT                                     *)
+(* ================================================================== *)
+
+(** (December 2026.)  An additive count is zero on the empty list. *)
+Lemma additive_count_of_nil : forall c : list Distinction -> Q,
+  (forall a b, c (a ++ b) == c a + c b) -> c [] == 0.
+Proof.
+  intros c Hadd. pose proof (Hadd [] []) as H. simpl in H. lra.
+Qed.
+
+(** Forced, on a condition: an additive count with values in Q whose unit is one distinction is
+    the count by naturals.  (For counts with values in nat and the two rules of counting:
+    CountingStages.length_is_the_count.) *)
+Theorem an_additive_count_with_unit_one_is_the_count_by_naturals :
+  forall c : list Distinction -> Q,
+    (forall a b, c (a ++ b) == c a + c b) ->
+    (forall D, c [D] == 1) ->
+    forall Ds, c Ds == inject_Z (Z.of_nat (distinction_count_nat Ds)).
+Proof.
+  intros c Hadd Hone Ds. unfold distinction_count_nat.
+  induction Ds as [| D Ds IH].
+  - simpl. exact (additive_count_of_nil c Hadd).
+  - change (c (D :: Ds)) with (c ([D] ++ Ds)).
+    rewrite Hadd, Hone, IH.
+    change (length (D :: Ds)) with (S (length Ds)).
+    rewrite Nat2Z.inj_succ. unfold Z.succ. rewrite inject_Z_plus. ring.
+Qed.
+
+(** Not forced: additivity does not choose the unit — an additive count with the unit one half. *)
+Theorem additivity_does_not_choose_the_unit :
+  exists c : list Distinction -> Q,
+    (forall a b, c (a ++ b) == c a + c b) /\ (forall D, c [D] == 1 # 2).
+Proof.
+  exists (fun Ds => inject_Z (Z.of_nat (length Ds)) * (1 # 2)).
+  split.
+  - intros a b. rewrite length_app, Nat2Z.inj_add, inject_Z_plus. ring.
+  - intro D. reflexivity.
+Qed.
+
+(** With the unit one, no list of distinctions counts to one half. *)
+Theorem no_list_of_distinctions_counts_to_one_half :
+  forall Ds : list Distinction,
+    ~ inject_Z (Z.of_nat (distinction_count_nat Ds)) == 1 # 2.
+Proof.
+  intros Ds H. unfold Qeq in H. cbn [Qnum Qden inject_Z] in H. lia.
+Qed.
+
+(* ================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                 *)
+(* ================================================================== *)
+
+(** (Audit of foundation, second reading, step 47, December 2026.)
+    1. all_four_necessary says: every proposition is the positive side of some Distinction.
+       This is excluded middle in another form
+       (DistinctionCoDefinition.every_prop_distinguishes_iff_EM); it rests on classic through
+       distinction_of.  That a part of the record is no distinction is proved in
+       DistinctionCoDefinition.v: part_of_structure_is_no_distinction,
+       exclusive_alone_is_no_distinction, exhaustive_alone_is_no_distinction.
+    2. exclusive_essential and exhaustive_essential are the two fields of the record;
+       exactly_one_side and distinction_indivisible are their consequence (the same content:
+       DistinctionSideRole.exactly_one_side_holds).  pair_without_rules_contradictory and
+       without_exclusive_anything hold for every proposition and read no Distinction;
+       without_exhaustive_gap is classic, taken through distinction_of.  The two definitions
+       pseudo_distinction_no_excl and pseudo_distinction_no_exh are used by no statement.
+    3. distinction_count_nat is the length of a list.  count_is_natural, distinction_increment,
+       zero_distinctions and one_distinction read no field of a Distinction: they hold for a
+       list of any type.  no_fractional_distinctions and process_domain_forced are facts
+       about nat.
+    4. quantization_from_distinction joins two facts about nat and one about Q (a value of
+       type Q is a ratio by its type).  No Distinction is in its statement.
+    5. Part V: the count is natural when the unit is one distinction
+       (an_additive_count_with_unit_one_is_the_count_by_naturals); additivity does not choose
+       the unit (additivity_does_not_choose_the_unit); with the unit one no list counts to one
+       half (no_list_of_distinctions_counts_to_one_half).  That a list of distinctions has
+       exactly one binary record: BitStringCount.every_list_has_exactly_one_record.
+    6. The reading: a distinction cannot be halved; the P4 domain is discrete because
+       distinctions are atomic; quantization from logic.  The formulas hold: the two fields
+       give exactly one side, and the count of a list is a natural number once the unit is one
+       distinction.  That discreteness does not fix the spacing:
+       QuantizationSynthesis.spacing_underdetermined_by_discreteness.
+    PRICE: all_four_necessary, without_exhaustive_gap and indivisible_distinction_summary rest
+       on classic (through distinction_of); the other 19 statements are closed under the global
+       context. *)

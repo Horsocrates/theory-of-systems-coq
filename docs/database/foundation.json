@@ -4049,10 +4049,10 @@
     "path": "src/foundation/IndivisibleDistinction.v",
     "cluster": "foundation",
     "classical_counterpart": "That a count is a natural number (no fractional distinctions) and quantization follows from indivisibility is a foundational intuition; NEW is the formal statement that all four distinction properties are necessary and the count being natural forces the process domain (quantization from distinction).",
-    "title": "Indivisible distinction over Q: quantization from indivisibility (vein C)",
+    "title": "The two fields of a Distinction give exactly one side; the count of a list of distinctions is its length, natural once the unit is one distinction; three facts about nat and Q; the reading: a distinction cannot be halved, quantization from indivisibility (vein C)",
     "topic": "Pseudo-distinctions lacking exclusivity/exhaustivity, all four necessary, exclusive/exhaustive essential, positive determines negative, exactly one side, a pair without rules contradictory, distinction indivisible, the count is natural / always nonneg, no fractional distinctions, an increment, quantization from distinction, and the process domain forced.",
     "role": "Distinction-spine leaf (indivisibility -> quantization, vein-C). Self-contained. June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor).",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "различения (неделимые); счётчик различений (натуральный).",
@@ -4073,7 +4073,8 @@
       "claim": "Неделимое различение над Q (вена C): все 4 свойства необходимы, счётчик натурален (нет дробных различений) → квантование и процессный домен ВЫНУЖДЕНЫ из неделимости.",
       "caveat": "Квантование из неделимости — основательная интуиция; вклад — формальный вывод «процессный домен вынужден» из свойств различения, не новый физический результат."
     },
-    "tags": ["foundation", "distinction", "quantization", "vein-C", "new-framing"]
+    "tags": ["foundation", "distinction", "quantization", "vein-C", "new-framing"],
+    "notes": "09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 248-а): слова приведены к формулам на 9 строках (шапка и заголовки частей). Что держат формулы: all_four_necessary говорит, что всякое высказывание есть положительная сторона некоторого Distinction — это исключённое третье в другой записи (DistinctionCoDefinition.every_prop_distinguishes_iff_EM), опирается на classic через distinction_of; что часть записи не есть различение, доказано в DistinctionCoDefinition.v (part_of_structure_is_no_distinction, exclusive_alone_is_no_distinction, exhaustive_alone_is_no_distinction). exclusive_essential и exhaustive_essential — два поля записи; exactly_one_side и distinction_indivisible — их следствие (то же содержание — DistinctionSideRole.exactly_one_side_holds). pair_without_rules_contradictory и without_exclusive_anything верны для любого высказывания; without_exhaustive_gap — classic через distinction_of. Определения pseudo_distinction_no_excl и pseudo_distinction_no_exh не использует ни одно утверждение. distinction_count_nat — длина списка; count_is_natural, distinction_increment, zero_distinctions, one_distinction полей различения не читают; no_fractional_distinctions и process_domain_forced — факты о nat; quantization_from_distinction — два факта о nat и один о Q, различения в утверждении нет. Добавлены четыре утверждения без аксиом (часть V, единица счёта): additive_count_of_nil; an_additive_count_with_unit_one_is_the_count_by_naturals (вынуждено при условии: аддитивный счёт со значениями в Q, у которого единицей взято одно различение, есть счёт натуральными числами); additivity_does_not_choose_the_unit (не вынуждено: аддитивный счёт с единицей одна вторая); no_list_of_distinctions_counts_to_one_half. Соседи названы и не повторяются: CountingStages.length_is_the_count, BitStringCount.every_list_has_exactly_one_record, QuantizationSynthesis.spacing_underdetermined_by_discreteness. Чтение: различение нельзя разделить пополам; домен P4 дискретен, потому что различения атомарны; квантование из логики. Утверждений 22 (было 18); на classic опираются три прежних (all_four_necessary, without_exhaustive_gap, indivisible_distinction_summary), остальные 19 — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
   },
   {
     "num": 291,
@@ -9125,10 +9126,10 @@
     "path":  "src/foundation/DeterminacyAscent.v",
     "cluster":  "foundation",
     "classical_counterpart":  "Gale-Stewart determinacy of open games, Borel determinacy (Martin, consistency-strength ~omega_1 iterations of powerset), backward induction for finite games, and the constructive-reverse-math fact that the clopen/open value-dichotomy of decidable games is LPO-equivalent (Bishop/Ishihara) are all classical; NEW is only placing this on an ordinal-PROCESS ascent (height = omega = OLim, no maximal rung) and bridging the finite rung to backward induction (mover_wins), recasting determinacy as a localized role-limit ascent rather than a binary wall.",
-    "title":  "Determinacy as an ordinal-process ascent (stage 3): finite rung 0-ax (backward induction), finite->infinite step = exactly LPO, height = omega",
+    "title":  "The eventual-win dichotomy over sequences of finite games, and already over truncations of open games, is exactly LPO; every finite stretch of stages is decided without a premise; omega = OLim nat_to_ord under a new name; the reading: determinacy as an ordinal-process ascent (stage 3)",
     "topic":  "Stage 3 of the Process-Hierarchy direction: the finite/clopen rung is decided 0-axiom by backward induction (mover_wins total), the step finite->infinite ('does player I ever win') is proven EXACTLY equivalent to LPO (every boolean process is a leaf-game value-process), LEM collapses it, and the rung index is the ordinal-process omega with unbounded rungs — so determinacy is an ordinal-indexed generating ascent, not a wall.",
     "role":  "Process-Hierarchy stage 3 (after ProcessHierarchyCore stages 1-2 + HierarchyDepthLadder). Imports foundation.Ordinal (Ord/omega/OLim/nat_to_ord), FiniteGameDeterminacy (GameTree/mover_wins/GLeaf/finite_game_determined), RoleLimitLadder (LPO/LEM/lem_lpo). Reuses the omniscience-ladder floor-1 rung; companion to WqoOverDecidable / FormerWalls ledger.",
-    "qed":  6,
+    "qed":  14,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -9240,7 +9241,8 @@
                  "role-limit",
                  "new-framing",
                  "not-a-wall"
-             ]
+             ],
+    "notes": "09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 249-а): слова приведены к формулам на 18 строках. Что держат формулы: finite_depth_decidable — значение mover_wins g есть true или false (разбор булева значения; обратная индукция стоит в определении mover_wins; стратегии — FiniteGameDeterminacy.finite_game_strategically_determined). eventual_decided_is_LPO: gp — любая последовательность конечных деревьев, связи между gp K и gp (S K) определение не требует, доказательство берёт листья. determinacy_ascent_height_is_omega — omega = OLim nat_to_ord, записанное через determinacy_rank_index (то же равенство — ProcessHierarchyCore.tower_height_is_limit_process); игр формула не читает. determinacy_ranks_unbounded — над всяким натуральным есть большее. Добавлены пять определений (seen_by_mover, truncated_game, open_truncation, open_condition, fired_by) и восемь утверждений без аксиом: every_finite_stretch_of_stages_is_decided_without_a_premise (связка с RoleLimitLadder.finite_search: вопрос о первых N этапах решён без посылки; LPO входит на шаге от первых N этапов ко всем); the_eventual_dichotomy_in_terms_of_winning (связка со стратегиями Win и Lose); seen_by_mover_negb, seen_by_mover_twice, truncation_of_a_length_condition, fired_by_spec (вспомогательные); a_length_condition_gives_any_boolean_process (всякий булев процесс есть процесс значений усечений одной игры на двоичном дереве ходов); the_eventual_dichotomy_over_truncations_of_open_games_is_LPO (дихотомия уже по усечениям игр с открытым условием равносильна LPO: сужение класса цену не снижает). В хвосте подключён List стандартной библиотеки. В формулах файла два рунга: конечный отрезок и «когда-нибудь» (LPO); семейства рунгов, занумерованного ординалами, нет. Чтение: детерминированность — ординал-индексированный подъём, а не стена. Выигрышная стратегия одного из игроков в открытой игре (Гейл — Стюарт) и борелевская детерминированность — горизонт. Утверждений 14 (было 6), все — Closed under the global context; LEM и LPO — посылки-высказывания. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
 },
 {
     "num":  1875,
@@ -10163,10 +10165,10 @@
     "path":  "src/foundation/HierarchyDepthLadder.v",
     "cluster":  "foundation",
     "classical_counterpart":  "The constructive reverse-mathematics fact that 'does a binary sequence ever fire, or never?' (forall n, g n=false vs exists n, g n=true) is exactly LPO (the limited principle of omniscience), and that LEM decides it / classically it collapses, with LPO_omega strictly above LPO — all standard constructive RM (Bishop/Bridges); NEW is only the Element/role-limit 'depth = omniscience rung' framing tying a tower-floor (Level n role-type) to a rung of completed infinity.",
-    "title":  "Tower floor = omniscience rung; floor 0 decidable (Element), floor 1 = LPO, LEM collapses the grading (visible only via P4)",
+    "title":  "Equality on floor 0 is decidable; on floor 1 it is LPO with a witness and WLPO without one; the fires-or-never question of floor 1 is the LPO formula; LEM gives it; the reading: tower floor = omniscience rung (visible only via P4)",
     "topic":  "Stage 2 of the Process-Hierarchy direction: gives the DEPTH of the ascending role-type tower (Level n) — floor 0 (Level 0=nat) has decidable equality (rung 0, Element); floor 1 (Level 1=nat->bool) decision 'fires or never' is EXACTLY LPO; LEM decides floor 1 (rung collapses classically); LPO_omega->LPO (higher floor strictly stronger). The grading is constructive — visible only without LEM (i.e. via P4).",
     "role":  "Part of the foundation PROCESS-HIERARCHY/DETERMINACY work; stage 2 above ProcessHierarchyCore.v (the ascending role-type tower Level n) and over RoleLimitLadder.v (the omniscience rungs LPO/LPO_omega/LEM). Imports both. Establishes the floor<->rung correspondence's lower rungs + grading direction; NOT a full floor_n<->rung_n isomorphism.",
-    "qed":  4,
+    "qed":  7,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -10245,7 +10247,8 @@
                  "P4",
                  "new-framing",
                  "determinacy-ascent"
-             ]
+             ],
+    "notes": "09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 250-а): слова приведены к формулам на 10 строках. Что держат формулы: level0_decidable — равенство натуральных чисел разрешимо (Nat.eq_dec); decide_level1 — формула LPO, записанная через Level 1 (Level 1 раскрывается в nat -> bool), level1_decision_is_LPO верна по определению; lem_decides_level1 — то же, что RoleLimitLadder.lem_lpo; что без LEM этаж 1 не решается, формулы не утверждают (LPO здесь посылка, её отрицание не доказывается); LPO_omega -> LPO — факт лестницы (lpo_omega_lpo), вопроса об этаже 2 в формулах нет, строгость рунгов не доказывается. Добавлены три утверждения без аксиом: the_level1_question_is_the_LPO_formula (decide_level1 = LPO: равенство двух высказываний); equality_on_level1_with_a_witness_is_LPO (вопрос этажа 0 — равенство — на этаже 1 со свидетелем равносилен LPO); equality_on_level1_without_a_witness_is_WLPO (тот же вопрос без свидетеля равносилен WLPO). Вместе: один вопрос этажом выше стоит рунг. В хвосте подключён Bool стандартной библиотеки. Сами равносильности известны в конструктивной обратной математике; здесь они записаны на башне Level. Чтение: глубина этажа = рунг всеведения; градация видна лишь через P4. Утверждений 7 (было 4), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
 },
 {
     "num":  1885,
