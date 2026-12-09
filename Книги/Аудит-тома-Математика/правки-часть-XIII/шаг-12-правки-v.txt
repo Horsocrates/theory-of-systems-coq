@@ -1,0 +1,319 @@
+@@FILE src/zeta/ZeroStructure.v
+@@BOX 78
+@@OLD
+(*  PURPOSE: Apply the Process Continuum Hypothesis to classify the         *)
+(*    collection of nontrivial zeros of zeta. Following SpectralDichotomy, *)
+(*    we use Section-parametrized encoding.                                 *)
+(*                                                                          *)
+(*  KEY RESULTS:                                                            *)
+(*    - zero_dichotomy: zeros are either discrete or form a continuum      *)
+(*    - Structural classification of zero collections                       *)
+@@NEW
+(*|  PURPOSE: Apply the Process Continuum Hypothesis to classify the
+(*|    collection of encoded strip processes: Cauchy processes with
+(*|    0 < Re < 1 (predicate in_strip_cauchy; the predicate asks nothing
+(*|    about the vanishing of zeta). The word "zero" in the names of this
+(*|    file is a label of that collection. Following SpectralDichotomy,
+(*|    we use Section-parametrized encoding.
+(*|
+(*|  KEY RESULTS:
+(*|    - zero_dichotomy: a closed collection of encoded strip processes
+(*|      is enumerable or has a perfect subset
+(*|    - zero_classification: three classes by statement; the strip is
+(*|      inhabited (half_const), so the class "empty" is excluded
+(*|      (ZC_Empty_prop_false in zeta/ZeroStructureParametric.v)
+@@END
+@@OLD
+From ToS Require Import ToS_Axioms.
+From ToS Require Import CauchyReal.
+From ToS Require Import ProcessTypes.
+From ToS Require Import ProcessContinuumHypothesis.
+From ToS Require Import stdlib.TComplex.
+From ToS Require Import zeta.ZetaZeros.
+@@NEW
+From ToS Require Import CauchyReal.
+From ToS Require Import ProcessTypes.
+From ToS Require Import ProcessContinuumHypothesis.
+From ToS Require Import stdlib.TComplex.
+From ToS Require Import zeta.ZetaZeros.
+From ToS Require Import zeta.RH_Forms.
+@@END
+@@OLD
+  (** The collection of encoded nontrivial zeros *)
+@@NEW
+  (** The collection of encoded strip processes (predicate in_strip_cauchy) *)
+@@END
+@@OLD
+(** Zero structure theorem: for ANY encoding of zeros, PCH gives dichotomy *)
+@@NEW
+(** Structure theorem: for ANY encoding, PCH gives the dichotomy for the
+    collection of encoded strip processes. The premise [encode_compat] is not
+    used by the proof; the statement coincides with [zero_dichotomy]. A use of
+    the compatibility premise: [box_certified_zeros_enumerable] in
+    zeta/ZeroStructureParametric.v. *)
+@@END
+@@OLD
+  intros encode ecompat Hclosed.
+@@NEW
+  intros encode _ Hclosed.
+@@END
+@@OLD
+(** Classification: the zero set falls into one of three classes *)
+@@NEW
+(** Classification: three classes by statement. [ZC_Empty_prop] is refutable:
+    the strip predicate holds for the constant process 1/2
+    ([ZC_Empty_prop_false] in zeta/ZeroStructureParametric.v), so the classes
+    in force are the discrete one and the continuum one. *)
+@@END
+@@OLD
+  intros encode Hclosed.
+  destruct (classic (exists rho, in_strip_cauchy rho)) as [Hex | Hno].
+  - destruct (process_continuum_hypothesis (zero_collection encode) Hclosed)
+      as [Henum | Hperf].
+    + right. left. split; assumption.
+    + right. right. split; assumption.
+  - left. intros rho Hnt. apply Hno. exists rho. exact Hnt.
+Qed.
+@@NEW
+  intros encode Hclosed.
+  assert (Hex : exists rho, in_strip_cauchy rho)
+    by (exists half_const; exact half_const_in_strip_predicate).
+  destruct (process_continuum_hypothesis (zero_collection encode) Hclosed)
+    as [Henum | Hperf].
+  - right. left. split; assumption.
+  - right. right. split; assumption.
+Qed.
+@@END
+@@FILE src/zeta/RH_Phase2_Synthesis.v
+@@OLD
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
+@@NEW
+    STATUS: 21 Qed, 0 Admitted, 0 axioms
+@@END
+@@OLD
+(** Face 2: Best possible PNT error bound.
+    Under RH: pi(x) - li(x) = O(sqrt(x) log x).
+    Without RH: error is worse. *)
+Definition rh_face2_pnt_error : Prop :=
+  forall eps : Q, 0 < eps ->
+    (* The PNT error exponent is exactly 1/2 under RH *)
+    critical_line == (1#2) /\ 0 < eps.
+
+(** Face 3: Prime uniformity — primes are as uniformly distributed
+    as possible in arithmetic progressions *)
+Definition rh_face3_prime_uniformity : Prop :=
+  forall eps : Q, 0 < eps ->
+    (* Prime uniformity: all Dirichlet L-functions share the same
+       zero-free property, giving uniform distribution *)
+    0 < eps /\ critical_line == (1#2).
+
+(** Face 1 is exactly strip_sigma_is_half. Renamed 2026-12-04 from face1_is_rh. *)
+Lemma face1_is_strip_sigma_half : strip_sigma_is_half <-> strip_sigma_is_half.
+Proof. split; exact (fun H => H). Qed.
+
+@@NEW
+(** Face 2. Classical reading: RH is equivalent to the error bound
+    pi(x) - li(x) = O(sqrt(x) log x) of the prime number theorem. Neither
+    pi(x) nor li(x) is formalized in this file. The definition states one
+    fact: the critical line is 1/2 (for every eps > 0). Renamed 2026-12-09
+    from rh_face2_pnt_error. *)
+Definition face2_axis_is_half : Prop :=
+  forall eps : Q, 0 < eps ->
+    critical_line == (1#2) /\ 0 < eps.
+
+(** Face 3. Classical reading: the uniformity of primes in arithmetic
+    progressions, governed by the zeros of Dirichlet L-functions. Neither
+    L-functions nor progressions are formalized in this file. The definition
+    states the same fact as Face 2: the critical line is 1/2. Renamed
+    2026-12-09 from rh_face3_prime_uniformity. *)
+Definition face3_axis_is_half : Prop :=
+  forall eps : Q, 0 < eps ->
+    0 < eps /\ critical_line == (1#2).
+
+(** Face 1 (the model statement strip_sigma_is_half) does not enter the
+    combined statements: until 2026-12-09 it entered them in the form
+    [A <-> A] (lemma face1_is_strip_sigma_half), which states nothing. *)
+
+@@END
+@@OLD
+Lemma face2_consistent : rh_face2_pnt_error.
+@@NEW
+Lemma face2_consistent : face2_axis_is_half.
+@@END
+@@OLD
+(** The three faces combined. Renamed 2026-12-04 from rh_three_faces. *)
+Theorem three_faces_combined :
+  (* Face 1: zero location *)
+  (strip_sigma_is_half <-> strip_sigma_is_half) /\
+  (* Face 2: PNT error *)
+  rh_face2_pnt_error /\
+  (* Face 3: prime uniformity *)
+  rh_face3_prime_uniformity /\
+  (* All share: critical line = 1/2 *)
+  critical_line == (1#2).
+Proof.
+  split; [|split; [|split]].
+  - exact face1_is_strip_sigma_half.
+@@NEW
+(** Faces 2 and 3 combined. Renamed 2026-12-04 from rh_three_faces. *)
+Theorem three_faces_combined :
+  (* Face 2: the critical line is 1/2 *)
+  face2_axis_is_half /\
+  (* Face 3: the critical line is 1/2 *)
+  face3_axis_is_half /\
+  (* All share: critical line = 1/2 *)
+  critical_line == (1#2).
+Proof.
+  split; [|split].
+@@END
+@@OLD
+  (* Three faces *)
+  (strip_sigma_is_half <-> strip_sigma_is_half) /\
+  rh_face2_pnt_error /\
+  rh_face3_prime_uniformity /\
+@@NEW
+  (* Faces 2 and 3 *)
+  face2_axis_is_half /\
+  face3_axis_is_half /\
+@@END
+@@OLD
+  split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]]]]]].
+  - exact face1_is_strip_sigma_half.
+@@NEW
+  split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]]]]].
+@@END
+@@FILE src/zeta/ApproximateZeros.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/ComplexZeta.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/ContractionZeros.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/EulerExtension.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/EulerProduct.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/FunctionalEquation.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/RH_Statement.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/ZetaProcess.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/ZetaZeros.v
+@@OLD
+From ToS Require Import ToS_Axioms.
+@@NEW
+@@END
+@@FILE src/zeta/ComplexZeta.v
+@@OLD
+(* Replicated from stdlib/TComplex.v to avoid inconsistent-assumptions error *)
+Record TComplex := mkComplex { tc_re : Q; tc_im : Q }.
+Definition tc_norm_sq (z : TComplex) : Q := tc_re z * tc_re z + tc_im z * tc_im z.
+@@NEW
+From ToS Require Import stdlib.TComplex.
+@@END
+@@FILE src/numbertheory/Bezout.v
+@@BOX 78
+@@OLD
+(*    [gcd_comm]               — gcd is commutative.                      *)
+(*    [gcd_unique]             — the largest common divisor is unique.    *)
+(*                                                                          *)
+(*  WHAT IS DEFERRED:                                                       *)
+(*                                                                          *)
+(*    Extended Euclidean (returning Bezout coefficients) and Euclid's      *)
+(*    lemma. These build on the gcd properties established here.           *)
+@@NEW
+(*|
+(*|  PROVED IN OTHER FILES:
+(*|
+(*|    Commutativity and uniqueness of gcd, the agreement with Nat.gcd and
+(*|    the Bezout identity u*a + v*b = gcd a b with integer coefficients:
+(*|    [bezout_gcd_comm], [bezout_gcd_unique], [bezout_gcd_eq_nat_gcd],
+(*|    [ext_gcd_bezout] in numbertheory/DirichletMobiusComplete.v.
+(*|    Euclid's lemma: [euclid_lemma] in numbertheory/PrimeFactorization.v.
+@@END
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*|  CONTENT: 23 Qed, 0 Admitted, 0 axioms.
+@@END
+@@OLD
+(** gcd uniqueness: any two largest common divisors are equal up to
+    associate (in ℕ, equal). Deferred to a sequel file via Nat.mul_cancel_l. *)
+@@NEW
+(** gcd uniqueness: any two largest common divisors are equal. Proved as
+    [bezout_gcd_unique] in numbertheory/DirichletMobiusComplete.v. *)
+@@END
+@@OLD
+(** gcd commutativity: deferred (depends on gcd_unique). *)
+@@NEW
+(** gcd commutativity: proved as [bezout_gcd_comm] in
+    numbertheory/DirichletMobiusComplete.v. *)
+@@END
+@@FILE src/zeta/MobiusSpin.v
+@@OLD
+(* === Mertens bounded (|M(x)| <= sqrt(x) conjecture data) === *)
+@@NEW
+(* === Finite checks of |M(x)| at x = 10, 20, 30. Historical motive: the
+       Mertens conjecture |M(x)| < sqrt(x), disproved by Odlyzko and
+       te Riele (1985) === *)
+@@END
+@@FILE src/stdlib/DynamicalZeta.v
+@@OLD
+    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+@@NEW
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/experimental/BernoulliNumbers.v
+@@OLD
+  STATUS: target ~30 Qed, 0 Admitted
+@@NEW
+  STATUS: 37 Qed, 0 Admitted
+@@END
+@@FILE src/experimental/ZetaNegative.v
+@@OLD
+  STATUS: target ~25 Qed, 0 Admitted
+  AXIOMS: classic (via MonotoneConvergence/ZetaProcess)
+@@NEW
+  STATUS: 32 Qed, 0 Admitted
+  AXIOMS: none (Print Assumptions: all 32 statements are closed)
+@@END
+@@FILE src/experimental/CasimirProcess.v
+@@OLD
+  STATUS: target ~35 Qed, 0 Admitted
+  AXIOMS: classic (via MonotoneConvergence)
+@@NEW
+  STATUS: 33 Qed, 0 Admitted
+  AXIOMS: none (Print Assumptions: all 40 declarations are closed)
+@@END
+@@FILE src/experimental/AbelRegularization.v
+@@OLD
+  STATUS: target ~25 Qed, 0 Admitted
+  AXIOMS: classic (via MonotoneConvergence/PowerSeries)
+@@NEW
+  STATUS: 23 Qed, 0 Admitted
+  AXIOMS: none (Print Assumptions: all 26 declarations are closed)
+@@END
