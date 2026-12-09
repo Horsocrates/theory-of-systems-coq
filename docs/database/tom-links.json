@@ -32362,7 +32362,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 10, слово автора): было «собирает Barandes-style correspondence». grand_synthesis — конъюнкция трёх числовых проверок; Closed under the global context.",
   "lines": [],
-  "file_sha": "21a3c414b96b06bb94bd463fcbbfee52178a0825"
+  "file_sha": "42c20fd0f850834d48742994db4bf2fbe530be27"
  },
  {
   "batch": "audit-part-01",
@@ -32459,7 +32459,7 @@
    743
   ],
   "auto": true,
-  "file_sha": "21a3c414b96b06bb94bd463fcbbfee52178a0825"
+  "file_sha": "42c20fd0f850834d48742994db4bf2fbe530be27"
  },
  {
   "batch": "audit-part-01",
