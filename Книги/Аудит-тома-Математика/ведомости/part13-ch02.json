@@ -50,7 +50,25 @@
    "note": "Место 2.5. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 49). Страница называет то, что есть в файле: частичные суммы при целых показателях k и дихотомию zeta_dichotomy."
   },
   {
-   "line": 138,
+   "line": 121,
+   "theorem": null,
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "Один шаг за область сходимости сделан: в рациональных точках $\\sigma=p/q$\nинтервала $(0,1)$ значение по формуле продолжения $\\eta(\\sigma)/(1-2^{1-\\sigma})$, где $\\eta$ —\nзнакочередующийся ряд Дирихле, построено как процесс Коши без аксиом\n(`DirichletEtaCriticalStrip.v`; Глава 13.5, сноска 1), и при целых $k\\ge 2$ та же формула\nсогласована с суммой (`eta_integer_eq_factor_zeta`). То, что эта формула задаёт аналитическое\nпродолжение, — классическое чтение: понятия аналитичности в этом файле нет.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "Место 2.5. Внесено 09.12.2026, приёмка второго прохода Carbon, шаг 2 (слово автора «Все А - делай», 288-а). zeta_strip_real p q есть процесс Коши: эта-процесс, умноженный на обратную величину к 1 - 2^(1-p/q) (через сетку целых корней); при целых k >= 2 согласие с суммой — eta_integer_eq_factor_zeta. Определения аналитической функции в файле нет; страница называет аналитическое продолжение классическим чтением. По компилятору все 83 объявления файла без допущений."
+  },
+  {
+   "line": 125,
+   "theorem": "eta_integer_eq_factor_zeta",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "согласована с суммой (`eta_integer_eq_factor_zeta`). То, что эта формула задаёт аналитическое",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Внесено в основной текст 09.12.2026 (приёмка второго прохода Carbon, шаг 2). eta(k) эквивалентна (1 - 2^(1-k)) * zeta(k) как процессы Коши при целом k >= 2. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:881): Theorem eta_integer_eq_factor_zeta : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (eta_real k 1 ltac:(lia) (le_n 1)) (cauchy_scale (1 - / nat_power 2 (k - 1)) (zeta_real k Hk)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
    "theorem": null,
    "file": "src/zeta/ZetaProcess.v",
    "claim": "проверяется *процесс* — свойство Коши частичных сумм и их граница $2$ (о частичных произведениях —\nГлава 13.3); числа $\\pi$ в формализации нет, и равенство предела значению $\\pi^2/6$ остаётся\nклассическим чтением.",
@@ -59,7 +77,7 @@
    "note": "Место 2.7. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 49). Страница называет доказанное: свойство Коши частичных сумм при k ≥ 2 (zeta_process_cauchy) и границу 2 (zeta_partial_bounded), обе без допущений; равенство предела значению π²/6 названо классическим чтением."
   },
   {
-   "line": 235,
+   "line": 241,
    "theorem": "zeta_dichotomy",
    "file": "src/zeta/ComplexZeta.v",
    "claim": "*Цена:* по компилятору все утверждения `ZetaProcess.v` и `ComplexZeta.v` стоят без аксиом. До декабря 2026 года свойство Коши при $k\\ge 2$ и неограниченность гармонических сумм доказывались через закон исключённого третьего (`classic`, L3) и номера стадии не называли; теперь номер выписан (`zeta_modulus`, `harmonic_index`).",
@@ -68,7 +86,7 @@
    "note": "Место 2.6. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 49). По компилятору все объявления ZetaProcess.v (41) и ComplexZeta.v (33) замкнуты, в том числе zeta_dichotomy : (~ is_cauchy (zeta_process 1)) /\\ (forall k, 2 <= k -> is_cauchy (zeta_process k))."
   },
   {
-   "line": 237,
+   "line": 243,
    "theorem": "zeta_term_2_le_shifted_tele",
    "file": "src/zeta/ZetaProcess.v",
    "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
@@ -77,7 +95,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:299): Lemma zeta_term_2_le_shifted_tele : forall n : nat, (1 <= n)%nat -> zeta_term 2 n <= / inject_Z (Z.of_nat n) - / inject_Z (Z.of_nat (S n)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 237,
+   "line": 243,
    "theorem": "zeta_partial_bounded",
    "file": "src/zeta/ZetaProcess.v",
    "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
@@ -86,7 +104,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:322): Lemma zeta_partial_bounded : forall k N : nat, (2 <= k)%nat -> zeta_partial k N <= 2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 237,
+   "line": 243,
    "theorem": "zeta_tail_tele",
    "file": "src/zeta/ZetaProcess.v",
    "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
@@ -95,7 +113,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:411): Lemma zeta_tail_tele : forall k m d : nat, (2 <= k)%nat -> zeta_partial k (m + d) - zeta_partial k m <= inv_succ m - inv_succ (m + d). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 237,
+   "line": 243,
    "theorem": "zeta_stage_error",
    "file": "src/zeta/ZetaProcess.v",
    "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
@@ -104,7 +122,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:432): Theorem zeta_stage_error : forall k m d : nat, (2 <= k)%nat -> Qabs (zeta_partial k (m + d) - zeta_partial k m) < inv_succ m. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 238,
+   "line": 244,
    "theorem": "harmonic_unbounded_explicit",
    "file": "src/zeta/ZetaExplicitModulus.v",
    "claim": "Неограниченный рост — отдельная теорема: стандартная группировка $1+\\tfrac12+(\\tfrac13+\\tfrac14)+\\dots>1+\\tfrac12+\\tfrac12+\\dots$ даёт на стадии $2^{j}-1$ сумму не меньше $1+\\tfrac{j}{2}$ (`harmonic_at_dyadic`), и для любого рационального $M$ стадия выписана: сумма на стадии `harmonic_index M` больше $M$ (`harmonic_unbounded_explicit` в `src/zeta/ZetaExplicitModulus.v`, без аксиом; например, сумма больше $3$ на стадии $63$). Номер стадии назван, поэтому утверждение о расходимости алгоритмическое.",
@@ -113,7 +131,7 @@
    "note": "Место 2.3. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 49). harmonic_unbounded_explicit : forall M, M < zeta_partial 1 (harmonic_index M), где harmonic_index M := dyadic_index (2 * Z.to_nat (Qnum M)); harmonic_at_dyadic : 1 + j·(1/2) <= zeta_partial 1 (dyadic_index j), dyadic_index j = 2^j − 1; harmonic_exceeds_3 : 3 < zeta_partial 1 63. Все замкнуты. zeta_1_not_cauchy (процесс не есть процесс Коши) названа на странице отдельно и тоже замкнута."
   },
   {
-   "line": 238,
+   "line": 244,
    "theorem": "zeta_1_not_cauchy",
    "file": "src/zeta/ZetaProcess.v",
    "claim": "[^4]: `zeta_1_not_cauchy` в `ZetaProcess.v` (без аксиом).",
@@ -122,7 +140,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:592): Theorem zeta_1_not_cauchy : ~ is_cauchy (partial_sum (zeta_term 1)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 238,
+   "line": 244,
    "theorem": "harmonic_at_dyadic",
    "file": "src/zeta/ZetaExplicitModulus.v",
    "claim": "Неограниченный рост — отдельная теорема: стандартная группировка $1+\\tfrac12+(\\tfrac13+\\tfrac14)+\\dots>1+\\tfrac12+\\tfrac12+\\dots$ даёт на стадии $2^{j}-1$ сумму не меньше $1+\\tfrac{j}{2}$ (`harmonic_at_dyadic`), и для любого рационального $M$ стадия выписана: сумма на стадии `harmonic_index M` больше $M$ (`harmonic_unbounded_explicit` в `src/zeta/ZetaExplicitModulus.v`, без аксиом; например, сумма больше $3$ на стадии $63$).",
@@ -131,7 +149,7 @@
    "note": "Формулировка сверена с файлом (zeta/ZetaExplicitModulus.v:96): Theorem harmonic_at_dyadic : forall j : nat, 1 + inject_Z (Z.of_nat j) * (1#2) <= zeta_partial 1 (dyadic_index j). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 239,
+   "line": 245,
    "theorem": null,
    "file": "src/zeta/ComplexZeta.v",
    "claim": "*Честно:* полная формула $n^{-s}=e^{-s\\ln n}=n^{-\\sigma}\\bigl(\\cos(t\\ln n)-i\\sin(t\\ln n)\\bigr)$ для произвольного комплексного $s$ в этом файле *не* строится",
@@ -140,7 +158,7 @@
    "note": "Подтверждено: показателя с ненулевой мнимой частью в файле нет; zeta_complex_at_integer k N := mkComplex (zeta_partial k N) 0."
   },
   {
-   "line": 239,
+   "line": 245,
    "theorem": "zeta_integer_norm",
    "file": "src/zeta/ComplexZeta.v",
    "claim": "[^5]: `ComplexZeta.v` (по компилятору без аксиом): `TComplex`, `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
@@ -149,7 +167,7 @@
    "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:143): Lemma zeta_integer_norm : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 239,
+   "line": 245,
    "theorem": "pole_unbounded",
    "file": "src/zeta/ComplexZeta.v",
    "claim": "[^5]: `ComplexZeta.v` (по компилятору без аксиом): `TComplex`, `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
@@ -158,7 +176,7 @@
    "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:229): Theorem pole_unbounded : forall M : Q, 0 < M -> exists N, M < zeta_partial 1 N. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 240,
+   "line": 246,
    "theorem": null,
    "claim": "Единственность аналитического продолжения (теорема единственности для аналитических функций) — классический результат комплексного анализа; в томе он принят как классическое чтение и в формализацию не входит. Здесь используется его следствие — единственность согласованного продолжения.",
    "page_price": "",
@@ -166,7 +184,7 @@
    "note": "Место 2.9. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 49). Ссылка без адреса снята: единственность продолжения названа классическим результатом, принятым как классическое чтение; о формализации страница здесь ничего не утверждает."
   },
   {
-   "line": 241,
+   "line": 247,
    "theorem": "zeta_neg_0",
    "file": "src/experimental/BernoulliNumbers.v",
    "claim": "Там же задан Bernoulli-слой $\\texttt{zeta\\_neg}(k):=-B^{+}_{k+1}/(k+1)$, где $B^{+}$ — те же числа Бернулли с одним отличием: $B^{+}_1=+\\tfrac12$ (`bernoulli_plus`). При $k\\ge 1$ это $-B_{k+1}/(k+1)$ (`zeta_neg_ordinary`), при $k=0$ — классическое $\\zeta(0)=-\\tfrac12$. Машинно вычислены первые значения (`zeta_neg_0..3`: $-\\tfrac12$, $-\\tfrac1{12}$, $0$, $\\tfrac1{120}$).",
@@ -175,7 +193,7 @@
    "note": "Место 2.8. Исправлено 05.12.2026 формализацией (решение автора 48-а) и словами (вопрос 49). zeta_neg k := −(bernoulli_plus (S k)) / inject_Z (Z.of_nat (S k)); bernoulli_plus 1 = 1#2, при прочих n — bernoulli n; zeta_neg_0 : zeta_neg 0 == −(1#2); zeta_neg_1 == −(1#12); zeta_neg_2 == 0; zeta_neg_3 == 1#120; zeta_neg_ordinary — при k ≥ 1 формула с обычными числами Бернулли. Страница называет то же. Замкнуто."
   },
   {
-   "line": 241,
+   "line": 247,
    "theorem": "zeta_neg_ordinary",
    "file": "src/experimental/BernoulliNumbers.v",
    "claim": "При $k\\ge 1$ это $-B_{k+1}/(k+1)$ (`zeta_neg_ordinary`), при $k=0$ — классическое $\\zeta(0)=-\\tfrac12$.",
