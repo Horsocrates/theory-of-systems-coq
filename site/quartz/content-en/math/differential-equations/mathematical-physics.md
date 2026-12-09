@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/differential-equations/index|Differential Equations and Mathematical Physics]]: 8 subtopics. The text is assembled from sections of chapters 1.6, 1.7, 6.6, 7.2, 13.1, 13.7, 17.4, 17.5 and 17.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -297,7 +297,7 @@ than a completed givenness, the reader meets this position again. The
 full set of the ontological positions of the volume is established in
 § 7.3.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[math/db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[math/db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[math/db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]]
+**Formalization of the subtopic:** [[db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]]
 
 ## The quantum harmonic oscillator and evolution
 
@@ -337,7 +337,7 @@ The second conservation law is *energy* $E(\psi)=\langle\psi,\hat H\psi\rangle$.
 **Both conservation laws of quantum mechanics—of probability and of energy—are proved as
 process facts, without axioms.** The exact propagator $e^{-i\hat H t}$ is a role-limit (continuous time, the complex exponential); the process $\psi_n$ approximates it, and the conservation laws already hold at the discrete step.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[math/db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[math/db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]]
 
 ## The Hadamard gate and quantum computing
 
@@ -371,7 +371,7 @@ First, the gate is an *involution*: $H^2=I$; applied twice, it returns the initi
 
 *The conservation of energy is an exact rational fact ($\norm{Hf}^2=N\norm{f}^2$); the quantum Hadamard gate is the normalized Walsh transform on two points. The only irrationality, the normalization $1/\sqrt N$, is separated and marked; the structure of the gate (involution, superposition) is rational.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]]
 
 ## Prime numbers and quantum chaos
 
@@ -383,7 +383,7 @@ One of the most striking connections of modern mathematical physics deserves men
 
 Consonant with this is the earlier Hilbert–Pólya conjecture (1910s): the zeros of zeta are the eigenvalues of some self-adjoint operator, a “quantum Hamiltonian of number theory.” No such operator has been found, and the search for it is an active field. In the operational reading this is an *inverse problem*: the distribution of the spectrum (the zeros of zeta) is given, and an operator is required. We record here only the philosophical frame: if the picture is right, the distribution of primes is the classical trace of some quantum system, and the zeros of zeta are its energy levels. We present no formalization of this connection; in the repository it corresponds only to the analogy “zeros $\leftrightarrow$ zeros of partition functions,” drawn separately.[^10] A detailed discussion belongs to physics.
 
-**Formalization of the subtopic:** [[math/db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
+**Formalization of the subtopic:** [[db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
 
 ## The spectral hypothesis
 
@@ -425,7 +425,7 @@ And entropy is linked with physics: Landauer’s principle—the erasure of one 
 
 Information joins with thermodynamics through Landauer’s principle: the erasure of one bit has an energy cost—in physical units it is proportional to $kT\ln 2$, while in the formal model the coefficient $k\ln 2$ is normalized, so that the proportionality structure $T\cdot b$ remains[^14]. This binds the part into one: Shannon entropy (Chapter 5), the growth of entropy under mixing (Chapter 4), and the erasure of information are one and the same balance of distinctions, now with a physical price. A bit is not an abstraction: to *forget* a distinction, one has to pay.
 
-**Formalization of the subtopic:** [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]]
+**Formalization of the subtopic:** [[db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]]
 
 ## Quantum information
 
@@ -441,11 +441,11 @@ The Heisenberg uncertainty cluster (220 machine statements in 18 files) formaliz
 
 ## Formalization of the Topic
 
-28 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/mathematical-physics|formalization database]].
+28 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/mathematical-physics|formalization database]].
 
-[[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[math/db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[math/db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[math/db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]] · [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[math/db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[math/db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
+[[db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]] · [[db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

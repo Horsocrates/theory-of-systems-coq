@@ -4,7 +4,7 @@ description: "Теория вычислений › Вычислимость: В
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/computation/index|«Теория вычислений»]]: 7 подтем. Текст собран из разделов глав 15.1, 15.3 и 15.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -119,7 +119,7 @@ $$
 есть граница финитизации»: Element-разрешимость на любой машине, role-limit как одна диагональ, корень
 в теореме Лавера.[^4]
 
-**Формализация подтемы:** [[math/db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[math/db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]]
+**Формализация подтемы:** [[db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]]
 
 ## Диагональ и неподвижная точка
 
@@ -189,7 +189,7 @@ $(\neg P)\neq P$ вместо $b\neq\negb b$), со *своими* машинн�
 файлах.[^7] Так диагональ объединяет не только невычислимость, но и
 парадоксы рассуждения — мост к таксономии парадоксов Архитектуры Рассуждения.
 
-**Формализация подтемы:** [[math/db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]]
+**Формализация подтемы:** [[db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]]
 
 ## Проблема остановки
 
@@ -215,7 +215,7 @@ $$
 *реификацию* role-limit в Element-решатель — не «мы не сумели вычислить», а «такого
 Element-объекта нет».
 
-**Формализация подтемы:** [[math/db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]]
+**Формализация подтемы:** [[db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]]
 
 ## Теорема Райса
 
@@ -234,7 +234,7 @@ Element-объекта нет».
 поведения нефинитизируемо в тотальный решатель. Граница та же: тривиальное (вырожденное) — Element;
 содержательно-семантическое — role-limit.
 
-**Формализация подтемы:** [[math/db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]]
+**Формализация подтемы:** [[db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]]
 
 ## Несчётность булева пространства
 
@@ -261,7 +261,7 @@ $$
 вместе с L4 и живёт отдельно. Наша система их *не смешивает*: диагональ
 0-аксиомна, а классификация завершённой стороны платит классическую цену.[^11]
 
-**Формализация подтемы:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Формализация подтемы:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## Колмогоровская грань — Берри и Чейтин
 
@@ -282,7 +282,7 @@ $K$ к выбору машины НЕ заявляется (это за гран
 фиксированной модели описания тотальный решатель критерия сложности — role-limit, побеждаемый *тем же*
 $ b\neq\negb b$, что halting и Кантор. Колмогоров — *четвёртая* грань.
 
-**Формализация подтемы:** [[math/db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]]
+**Формализация подтемы:** [[db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]]
 
 ## Вычисление и граница финитизации
 
@@ -382,15 +382,15 @@ halting / Райс — мы доказываем *не*разрешимость 
 Что не доказано — названо честно ($\mathrm{P}$ vs $\mathrm{NP}$, общая степень, инвариантность $K$).
 Часть закрыта; дальше — Часть XVI (функция как процесс) и Часть XVII, где та же граница встаёт в дискретном, вероятностном и информационном.
 
-**Формализация подтемы:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Формализация подтемы:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## Формализация темы
 
-10 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/computability|базе формализации]].
+10 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/computability|базе формализации]].
 
-[[math/db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[math/db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]] · [[math/db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]] · [[math/db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[math/db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]] · [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+[[db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]] · [[db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]] · [[db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]] · [[db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

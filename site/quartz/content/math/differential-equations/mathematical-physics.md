@@ -4,7 +4,7 @@ description: "Дифференциальные уравнения и матем�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/differential-equations/index|«Дифференциальные уравнения и математическая физика»]]: 8 подтем. Текст собран из разделов глав 1.6, 1.7, 6.6, 7.2, 13.1, 13.7, 17.4, 17.5 и 17.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -293,7 +293,7 @@ $A \vee \neg A$. Суперпозиция же описывает ситуаци
 снова. Полный состав онтологических позиций тома устанавливается в
 § 7.3.
 
-**Формализация подтемы:** [[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[math/db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[math/db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[math/db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]]
+**Формализация подтемы:** [[db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]]
 
 ## Квантовый гармонический осциллятор и эволюция
 
@@ -366,7 +366,7 @@ $\|\psi_n\|^2=\|\psi_0\|^2$ для всех $n$, доказано индукци
 **Оба закона сохранения квантовой механики — вероятности и энергии — доказаны как
 процессные факты, без аксиом.** Континуальная унитарная группа Стоуна $e^{-i\hat H t}$ для произвольного неограниченного оператора на полном $L^2$ остаётся роль-пределом; но на каждой собственной моде энергии $E\inℚ$ рациональный $(N+1)$-шаговый пропагатор Кэли — Кранка–Николсон с полушагом $\tau=-Et/(2(N+1))$ не только точно сохраняет и вероятность $\|\psi^{(N)}\|^2$, и энергию $\langle\psi^{(N)},\hat H\psi^{(N)}\rangle$ на каждой стадии $N$, но и за 0 аксиом приближает кубический локальный пропагатор с оценкой $O(1/N^4)$ по квадрату нормы (то есть со вторым порядком точности $O(1/N^2)$ по амплитуде) и покомпонентно сходится к ряду Тейлора волновой функции $e^{-iEt}\psi_0$.[^7]
 
-**Формализация подтемы:** [[math/db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[math/db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[math/db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]]
+**Формализация подтемы:** [[db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]]
 
 ## Вентиль Адамара и квантовые вычисления
 
@@ -418,7 +418,7 @@ $1/\sqrt N$, делающий $H/\sqrt N$ изометрией, рационал
 структура вентиля (инволюция, суперпозиция) доказана над ℚ[√2], а в ℚ остаются
 $H(Hf)=2f$ и квадрат амплитуды $1/2$.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]]
+**Формализация подтемы:** [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]]
 
 ## Простые числа и квантовый хаос
 
@@ -442,7 +442,7 @@ $H(Hf)=2f$ и квадрат амплитуды $1/2$.*
 репозитории ей отвечает лишь таблица сопоставления с теоремой Ли–Янга о нулях статистических
 сумм, записанная метками: место нулей, вид произведения, статус утверждения.[^12] Подробное обсуждение относится к физике.
 
-**Формализация подтемы:** [[math/db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
+**Формализация подтемы:** [[db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
 
 ## Спектральная гипотеза
 
@@ -521,7 +521,7 @@ coarse-graining динамик; в его рамках направление в
 информации — один и тот же баланс различений, теперь с физической ценой. Бит —
 не абстракция: чтобы *забыть* различение, надо заплатить.
 
-**Формализация подтемы:** [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]]
+**Формализация подтемы:** [[db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]]
 
 ## Квантовая информация
 
@@ -551,11 +551,11 @@ Tier-1 и оставлена прозаическим мостом к физик
 
 ## Формализация темы
 
-28 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/mathematical-physics|базе формализации]].
+28 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/mathematical-physics|базе формализации]].
 
-[[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[math/db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[math/db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[math/db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]] · [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[math/db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[math/db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
+[[db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[db/src/foundation/ConnectionClosesGap.v.md|ConnectionClosesGap.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/DistinctionProcess.v.md|DistinctionProcess.v]] · [[db/src/foundation/GraphTransitionN2.v.md|GraphTransitionN2.v]] · [[db/src/foundation/MeasurementSynthesis.v.md|MeasurementSynthesis.v]] · [[db/src/foundation/ProcessP4Synthesis.v.md|ProcessP4Synthesis.v]] · [[db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[db/src/foundation/UnistochasticFromGraph.v.md|UnistochasticFromGraph.v]] · [[db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[db/src/zeta/LeeYangAnalogy.v.md|LeeYangAnalogy.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

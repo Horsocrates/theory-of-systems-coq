@@ -4,7 +4,7 @@ description: "Теория категорий › Категории: Катег
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/category-theory/index|«Теория категорий»]]: 4 подтемы. Текст собран из разделов главы 14.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -42,7 +42,7 @@ P3 — различение «равно» и «изоморфно/эквива�
 *полную* «категорию всех категорий» как один объект — малые/ограниченные категории функторов
 возможны, стена — именно «всех», на уровне вселенных) речь пойдёт в 14.7.
 
-**Формализация подтемы:** [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Формализация подтемы:** [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## Универсальные конструкции
 
@@ -76,7 +76,7 @@ P3 — различение «равно» и «изоморфно/эквива�
 как стандартная категорная *схема* и будут машинно построены конкретно для `SetoidCat`
 в 14.6.
 
-**Формализация подтемы:** [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Формализация подтемы:** [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## Стандартные категории
 
@@ -99,7 +99,7 @@ P3 — различение «равно» и «изоморфно/эквива�
 `TypeCat_valid`, `TypeCat_id_is_iso`, `TypeCat_comp_iso`). Многообразия,
 группы, поля Частей XI–XII живут в своих категориях; Часть XIV даёт язык, объединяющий их.
 
-**Формализация подтемы:** [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Формализация подтемы:** [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## Категория сетоидов SetoidCat
 
@@ -145,15 +145,15 @@ $$
 сделает возможной лемму Йонеды, а в Главе 14.6 окажется конструктивным предикатным топос-слоем
 (конечные пределы и копределы, декартова замкнутость, предикатный классификатор подобъектов).
 
-**Формализация подтемы:** [[math/db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Формализация подтемы:** [[db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## Формализация темы
 
-4 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/categories|базе формализации]].
+4 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/categories|базе формализации]].
 
-[[math/db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]]
+[[db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/stdlib/Category.v.md|Category.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

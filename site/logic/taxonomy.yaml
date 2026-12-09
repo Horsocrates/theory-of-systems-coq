@@ -1,0 +1,42 @@
+# Ветка /logic/: страницы, меню раздела и срез базы формализации.
+# Решения автора 09.12.2026 (вопросы 35–38, «Все А»): 35 — «Логика» вынесена на /logic/ (content/logic, content-en/logic);
+# 36 — база формализации общая, /db/; 37 — дерево меню: Обзор (разделы обзора якорями) · Законы Логики (пять страниц) ·
+# Философия · Код формализации; 38 — срез базы по законам — по таблице разметки файлов (db.source), степени — ядро,
+# опора, приложение; файлы, которых в таблице нет, — «Без разметки».
+# «Архитектура Рассуждения» — отдельное направление (так сказано в обзоре «Логики»): в эту ветку не входит.
+#
+# Меню (content/logic/menu.json) собирает tools/math/branch.cjs build; страницы среза (/db/logic/…) —
+# tools/math/math-cards.cjs build. Порядок — как у /math/: math-cards → topics → branch → deploy.ps1 → build-en.ps1.
+
+slug: logic
+title: {ru: Логика, en: Logic}
+
+# страницы раздела: page — файл в content/logic, page_en — его пара в content-en/logic; id — имя группы в меню
+hub: {page: index.md, page_en: index.md, title: {ru: Обзор, en: Overview}}   # разделы обзора (## …) — пункты меню якорями
+groups:
+  - id: laws
+    title: {ru: Законы Логики, en: Laws of Logic}
+    pages:
+      - {page: Тождество.md, page_en: Identity.md}
+      - {page: Непротиворечие.md, page_en: Non-Contradiction.md}
+      - {page: Исключённое третье.md, page_en: Excluded Middle.md}
+      - {page: Достаточное основание.md, page_en: Sufficient Reason.md}
+      - {page: Порядок.md, page_en: Order.md}
+  - {id: philosophy, page: Философия.md, page_en: Philosophy.md}
+
+# срез базы формализации: /db/logic/ (узел без slug) и /db/logic/<slug>. slug не повторяет имени страницы раздела
+# (identity-code, не identity): короткие ссылки [[Identity]] английских страниц Quartz ищет по имени файла и папки —
+# при двух страницах с именем identity такая ссылка перестала бы находить страницу закона.
+db:
+  title: {ru: Код формализации, en: Formalization Code}   # пункт меню ветки → /db/logic/
+  source: Книги/Код-формализации-законы-Логики.md          # разделы «## <section>», строка — `путь` | связь | …
+  grades: [ядро, опора, приложение]                        # степени связи — группы на странице, в этом порядке
+  unmarked: src/foundation                                 # файлы этой папки, которых в таблице нет, — «Без разметки» на /db/logic/
+  nodes:
+    - {section: Логика, slug: '', page: index.md, page_en: index.md, title: {ru: Логика, en: Logic}}
+    - {section: Тождество, slug: identity-code, page: Тождество.md, page_en: Identity.md, title: {ru: Тождество, en: Identity}}
+    - {section: Непротиворечие, slug: non-contradiction-code, page: Непротиворечие.md, page_en: Non-Contradiction.md, title: {ru: Непротиворечие, en: Non-Contradiction}}
+    - {section: Исключённое третье, slug: excluded-middle-code, page: Исключённое третье.md, page_en: Excluded Middle.md, title: {ru: Исключённое третье, en: Excluded Middle}}
+    - {section: Достаточное основание, slug: sufficient-reason-code, page: Достаточное основание.md, page_en: Sufficient Reason.md, title: {ru: Достаточное основание, en: Sufficient Reason}}
+    - {section: Порядок, slug: order-code, page: Порядок.md, page_en: Order.md, title: {ru: Порядок, en: Order}}
+    - {section: Философия, slug: philosophy-code, page: Философия.md, page_en: Philosophy.md, title: {ru: Философия, en: Philosophy}}

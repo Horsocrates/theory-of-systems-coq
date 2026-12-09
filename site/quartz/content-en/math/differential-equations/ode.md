@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/differential-equations/index|Differential Equations and Mathematical Physics]]: 9 subtopics. The text is assembled from sections of chapters 8.1, 8.2, 8.3, 8.4 and 8.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -84,7 +84,7 @@ What is proved is the finite and the process-level: the equation generates a pro
 
 *The existence of a solution is a role-property of the process: whether it converges. Proved constructively (0 axioms) are the algebra of contraction and the geometric gap between the iterates (Chapter 8.3, `picard_iter_gap`); the Cauchy convergence itself and the completed limit, in the current formal layer, inherit L3 through `Qpow_vanish` and are honestly marked according to `Print Assumptions`. The completed limit is a role-limit, not actualized as a function-object.*
 
-**Formalization of the subtopic:** [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[math/db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[math/db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[math/db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[math/db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · and 5 more in the [[math/db/ode|formalization database]]
+**Formalization of the subtopic:** [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · and 5 more in the [[db/math/ode|formalization database]]
 
 ## Euler's method on a rational grid
 
@@ -153,7 +153,7 @@ $$
 
 growing toward $e$; for the stages shown both the exact values and the bounds are checked, in particular $2 < 625/256 < 3$.[^12] This is the famous path to the number $e \approx 2.718$—but a path, not a destination: each $(1+1/N)^N$ is a rational Element, computable exactly, and $e$ is the role-limit toward which the process of refinement is directed.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]]
+**Formalization of the subtopic:** [[db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]]
 
 ## The Picard–Lindelöf theorem
 
@@ -253,7 +253,7 @@ Classically, a *global* solution is built from here: having reached the end of t
 
 *Locality is not a defect but the exact content over ℚ: the guarantee concerns the regime $LT<1$. The global solution is the role-limit of the process of continuations, toward which the repeated application of the local theorem leads; as a completed object over all time it is not built.*
 
-**Formalization of the subtopic:** [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]]
+**Formalization of the subtopic:** [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[db/src/SeriesConvergence.v.md|SeriesConvergence.v]]
 
 ## Uniqueness and continuous dependence
 
@@ -287,7 +287,7 @@ The divergence at any moment is bounded by the initial perturbation multiplied b
 
 *The divergence $\lvert\Delta_n\rvert$ is the role-sensitivity: the measure of how the solution responds to a shift of the beginning. The factor $(1+Lh)^n$ is the role-of-growth of this sensitivity. Stability is not the absence of divergence but its *controllability*: a finite factor on a finite interval.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[math/db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]]
 
 ## Grönwall's inequality
 
@@ -327,7 +327,7 @@ What is proved is concrete and process-level: the stepwise and geometric estimat
 
 *The classical factor $e^{Lt}$ is the role-limit of a process of growth, not a pregiven exponential. The stability estimate $\lvert\Delta(t)\rvert \le \lvert\Delta_0\rvert e^{Lt}$ reads as the direction toward which the rational estimate $\lvert\Delta_n\rvert \le (1+Lh)^n\lvert\Delta_0\rvert$ tends; the finite estimate is actual, and $e^{Lt}$ is its role-limit.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[math/db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[math/db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]]
 
 ## Linear equations: growth and decay
 
@@ -351,7 +351,7 @@ Decay—$y' = -\alpha y$ with $\alpha > 0$—is especially important for applica
 
 *A linear equation sets a role-rate: the constant $L$ (or $-\alpha$) is the rate at which the process multiplies itself at each step. Growth and decay are two regimes of one rule; in both the solution is a process of factors, and the completed exponential is a role-limit.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[math/db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]]
 
 ## Systems of equations and the harmonic oscillator
 
@@ -367,7 +367,7 @@ The oscillator also lays bare the *honest* side of the numerical method: explici
 
 *A system is a joint vector process; the velocity in the reduction of order is an independent role, not an auxiliary symbol. The energy of the oscillator is a role-invariant of the continuous flow (and of structure-preserving schemes); its drift on the explicit grid is an honest rational Element. $\cos$ and $\sin$ are role-limits of the vector process, as $e$ is the role-limit of the scalar one.*
 
-**Formalization of the subtopic:** [[math/db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[math/db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[math/db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[math/db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]]
+**Formalization of the subtopic:** [[db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]]
 
 ## Applications: price dynamics
 
@@ -387,7 +387,7 @@ and the whole trajectory is a process over the list of impacts.[^32] Concretely:
 
 *In applied dynamics the process is not an approximation to a completed curve but the model itself: the price is a role-process updated by impacts. Stability is governed by a Lipschitz condition of the same type as Picard convergence: a single E/R/R mechanism works in both the pure and the applied problem.*
 
-**Formalization of the subtopic:** [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[math/db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]]
+**Formalization of the subtopic:** [[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]]
 
 ## The unified structure of ODEs
 
@@ -558,11 +558,11 @@ The final chapter of the Part will gather the threads together: the exponential 
 
 ## Formalization of the Topic
 
-34 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/ode|formalization database]].
+34 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/ode|formalization database]].
 
-[[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[math/db/src/foundation/KnowledgeDeterminacy.v.md|KnowledgeDeterminacy.v]] · [[math/db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[math/db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[math/db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[math/db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[math/db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[math/db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[math/db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[math/db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[math/db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[math/db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[math/db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[math/db/src/stdlib/LyapunovProcess.v.md|LyapunovProcess.v]] · [[math/db/src/stdlib/ODE.v.md|ODE.v]] · [[math/db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[db/src/foundation/KnowledgeDeterminacy.v.md|KnowledgeDeterminacy.v]] · [[db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[db/src/stdlib/LyapunovProcess.v.md|LyapunovProcess.v]] · [[db/src/stdlib/ODE.v.md|ODE.v]] · [[db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

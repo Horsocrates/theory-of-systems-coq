@@ -4,7 +4,7 @@ description: "Теория чисел › Простые числа: Прост�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/number-theory/index|«Теория чисел»]]: 4 подтемы. Текст собран из разделов глав 13.1 и 13.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -46,7 +46,7 @@ Definition is_prime (n : nat) : Prop :=
 натуральных по предикату; «все простые» — режим обхода этой классификации, а не предмет, лежащий
 целиком перед нами.
 
-**Формализация подтемы:** [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[math/db/src/stdlib/Primes.v.md|Primes.v]]
+**Формализация подтемы:** [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[db/src/stdlib/Primes.v.md|Primes.v]]
 
 ## Основная теорема арифметики
 
@@ -81,7 +81,7 @@ $n\ge 2$ берётся наименьший делитель (он прост),
 Конкретный пример, проверенный вычислением: $12 = 2\cdot 2\cdot 3$, и любое простое разложение
 числа $12$ есть перестановка списка $[2;2;3]$.[^4]
 
-**Формализация подтемы:** [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]]
+**Формализация подтемы:** [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]]
 
 ## Бесконечность простых чисел
 
@@ -107,7 +107,7 @@ $n\ge 2$ берётся наименьший делитель (он прост),
 $\mathbb P$». Эквивалентная формулировка — «для любого $N$ есть простое $>N$» — ровно фиксирует
 эту неограниченность как правило, а не как объект.
 
-**Формализация подтемы:** [[math/db/src/numbertheory/EuclidInfinitude.v.md|EuclidInfinitude.v]] · [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]]
+**Формализация подтемы:** [[db/src/numbertheory/EuclidInfinitude.v.md|EuclidInfinitude.v]] · [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]]
 
 ## Распределение простых — функция π(x)
 
@@ -163,15 +163,15 @@ $$
 Произведение Эйлера здесь — *концептуальный мост*: оно показывает, *почему* аналитика
 дзеты вообще говорит о простых.
 
-**Формализация подтемы:** [[math/db/src/numbertheory/PrimeCounting.v.md|PrimeCounting.v]]
+**Формализация подтемы:** [[db/src/numbertheory/PrimeCounting.v.md|PrimeCounting.v]]
 
 ## Формализация темы
 
-6 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/primes|базе формализации]].
+6 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/primes|базе формализации]].
 
-[[math/db/src/numbertheory/EuclidInfinitude.v.md|EuclidInfinitude.v]] · [[math/db/src/numbertheory/PrimeCounting.v.md|PrimeCounting.v]] · [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[math/db/src/stdlib/Primes.v.md|Primes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]]
+[[db/src/numbertheory/EuclidInfinitude.v.md|EuclidInfinitude.v]] · [[db/src/numbertheory/PrimeCounting.v.md|PrimeCounting.v]] · [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[db/src/stdlib/Primes.v.md|Primes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

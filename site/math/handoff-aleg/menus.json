@@ -1,0 +1,79 @@
+{
+  "format": "section-menus/1",
+  "source": "tools/math/branches.cjs (пишет tools/math/branch.cjs build)",
+  "note": "Страница, чей путь начинается с prefix (русская сборка) или prefix_en (английская), рисует меню раздела по файлу menu (формат section-menu/1, site/math/MENU.md).",
+  "sections": [
+    {
+      "section": "math",
+      "ru": "Математика",
+      "en": "Mathematics",
+      "prefix": "/math",
+      "prefix_en": "/en/math",
+      "menu": "/math/menu.json"
+    },
+    {
+      "section": "logic",
+      "ru": "Логика",
+      "en": "Logic",
+      "prefix": "/logic",
+      "prefix_en": "/en/logic",
+      "menu": "/logic/menu.json"
+    },
+    {
+      "section": "metaphysics",
+      "ru": "Метафизика",
+      "en": "Metaphysics",
+      "prefix": "/metaphysics",
+      "prefix_en": "/en/metaphysics",
+      "menu": "/metaphysics/menu.json"
+    },
+    {
+      "section": "theory-of-systems",
+      "ru": "Теория Систем",
+      "en": "Theory of Systems",
+      "prefix": "/theory-of-systems",
+      "prefix_en": "/en/theory-of-systems",
+      "menu": "/theory-of-systems/menu.json"
+    },
+    {
+      "section": "epistemology",
+      "ru": "Эпистемология",
+      "en": "Epistemology",
+      "prefix": "/epistemology",
+      "prefix_en": "/en/epistemology",
+      "menu": "/epistemology/menu.json"
+    },
+    {
+      "section": "ethics",
+      "ru": "Этика",
+      "en": "Ethics",
+      "prefix": "/ethics",
+      "prefix_en": "/en/ethics",
+      "menu": "/ethics/menu.json"
+    },
+    {
+      "section": "architecture-of-reasoning",
+      "ru": "Архитектура Рассуждения",
+      "en": "Architecture of Reasoning",
+      "prefix": "/architecture-of-reasoning",
+      "prefix_en": "/en/architecture-of-reasoning",
+      "menu": "/architecture-of-reasoning/menu.json"
+    },
+    {
+      "section": "social-systems",
+      "ru": "Социальные Системы",
+      "en": "Social Systems",
+      "prefix": "/social-systems",
+      "prefix_en": "/en/social-systems",
+      "menu": "/social-systems/menu.json"
+    },
+    {
+      "section": "db",
+      "ru": "База формализации",
+      "en": "Formalization database",
+      "prefix": "/db",
+      "prefix_en": "/en/db",
+      "menu": "/db/menu.json"
+    }
+  ]
+}

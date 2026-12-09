@@ -4,7 +4,7 @@ description: "Геометрия › Дифференциальная геоме
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/geometry/index|«Геометрия»]]: 6 подтем. Текст собран из разделов глав 12.2 и 12.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -48,7 +48,7 @@ $2 - 3\cdot\tfrac12 = \tfrac12$; и так далее для всех пяти �
 комбинаторный Риччи Формана. В единицах $\pi$ дефект рационален — Element-сторона; сам угол
 через $\arccos$ — роль-предел.*
 
-**Формализация подтемы:** [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/physics/GraphCurvature.v.md|GraphCurvature.v]]
+**Формализация подтемы:** [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/physics/GraphCurvature.v.md|GraphCurvature.v]]
 
 ## Теорема Гаусса–Бонне
 
@@ -81,7 +81,7 @@ $$
 кривизна равна целому топологическому инварианту $2\chi$, независимо от значения $\pi$. Глобальные
 инварианты дискретной и гладкой кривизны совпадают (оба${}={}2\chi$).*
 
-**Формализация подтемы:** [[math/db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
+**Формализация подтемы:** [[db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
 
 ## Многообразие как процесс
 
@@ -120,7 +120,7 @@ $ℕ\toℚ$, и его предел — площадь единичного кр
 монотонный ограниченный процесс вписанных рациональных многоугольников без последней стадии;
 её площадь $\pi$ — роль-предел. Тот же ход, что $ℝ=$ процесс и $\overline{ℚ}=$ башня.*
 
-**Формализация подтемы:** [[math/db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[math/db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[math/db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[math/db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]]
+**Формализация подтемы:** [[db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]]
 
 ## Геодезическая как роль-экстремаль
 
@@ -150,7 +150,7 @@ $T^2/r^3$ — всё рациональными величинами.[^10] Об�
 инвариантность при измельчении — предел дискретных путей) либо рациональная орбита (ISCO, Кеплер
 $T^2/r^3$). Прямизна — правило (неравенство треугольника), не дифференциальное условие.*
 
-**Формализация подтемы:** [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]]
+**Формализация подтемы:** [[db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]]
 
 ## Девиация геодезических и приливы
 
@@ -179,7 +179,7 @@ ToS держит и это дискретно и рационально. На п
 укорачивает, падение локально неотличимо от инерции, разность кривизны даёт красное смещение. Сила
 тяжести — геометрическая роль расхождения путей, а не самостоятельная ньютоновская сила.*
 
-**Формализация подтемы:** [[math/db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]]
+**Формализация подтемы:** [[db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]]
 
 ## Кривизна Редже — дискретная гравитация
 
@@ -210,7 +210,7 @@ $$
 Эйнштейн–Гильберт, плоское${}\Rightarrow{}$ноль. Геометрическое тождество конечно-рационально;
 динамика — предмет физики, непрерывный Эйнштейн — роль-предел.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[math/db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[math/db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]]
+**Формализация подтемы:** [[db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]]
 
 ## Разбор E/R/R
 
@@ -283,11 +283,11 @@ Element-сторона — рациональные дефекты и конеч
 
 ## Формализация темы
 
-14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/differential-geometry|базе формализации]].
+14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/differential-geometry|базе формализации]].
 
-[[math/db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[math/db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[math/db/src/physics/GraphCurvature.v.md|GraphCurvature.v]] · [[math/db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[math/db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[math/db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[math/db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]] · [[math/db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[math/db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[math/db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]] · [[math/db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
+[[db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[db/src/physics/GraphCurvature.v.md|GraphCurvature.v]] · [[db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]] · [[db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]] · [[db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

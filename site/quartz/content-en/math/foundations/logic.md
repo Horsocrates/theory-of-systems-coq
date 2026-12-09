@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/foundations/index|Foundations of Mathematics]]: 14 subtopics. The text is assembled from sections of chapters 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 and 10.1 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -166,7 +166,7 @@ In this respect the volume takes a special position relative to the three
 classical strategies. It neither *chooses* among them nor
 *proposes* a fourth strategy as a methodological alternative on a par
 with the previous ones. The present volume works on the ontological basis
-established in [[Metaphysics|“Metaphysics”]], and this basis *already gives an
+established in [[metaphysics/index|“Metaphysics”]], and this basis *already gives an
 answer* to the question of the nature of the starting point—an answer
 that goes beyond methodological choice and moves the discussion into the
 ontological register.
@@ -1121,7 +1121,7 @@ The word “first,” applied to the act of distinction, requires precise
 clarification, since it works in several senses at once, and it is
 important not to confuse them.
 
-**First in the ontology: generating time.**  In [[Metaphysics|“Metaphysics”]], time begins with the first act: “The first act is the first moment: time begins.” Before the first act, Logic and the Source exist, but there are no events; accordingly, there is no sequence; and there is no time either. Time *is born* in the very act of distinction—as the structure of the sequence of acts that starts from the first distinction.
+**First in the ontology: generating time.**  In [[metaphysics/index|“Metaphysics”]], time begins with the first act: “The first act is the first moment: time begins.” Before the first act, Logic and the Source exist, but there are no events; accordingly, there is no sequence; and there is no time either. Time *is born* in the very act of distinction—as the structure of the sequence of acts that starts from the first distinction.
 
 In this sense the act of distinction is *temporally first* in the most
 exact sense of the word: it *generates* time itself as a structure. Not
@@ -1129,7 +1129,7 @@ exact sense of the word: it *generates* time itself as a structure. Not
 first act time begins to be*, and all subsequent distinctions are placed
 along this structure of sequence.
 
-The present volume does not unfold this ontology in its fullness: that is the work of [[Metaphysics|“Metaphysics”]], and a reader who wishes to obtain it should turn to it. But the volume
+The present volume does not unfold this ontology in its fullness: that is the work of [[metaphysics/index|“Metaphysics”]], and a reader who wishes to obtain it should turn to it. But the volume
 *inherits* the result: the act of distinction is the act through which
 time itself becomes possible as a structure, not one of many events
 occurring in time.
@@ -1312,7 +1312,7 @@ construction: a record with four fields, typed in `Prop`, formalized in
 Rocq, and ready to serve as the ground for all the further work of the
 volume.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## The act of distinction and its four moments
 
@@ -1328,7 +1328,7 @@ Let us begin with how $A = \exists$ and the act of distinction are related.
 
 The statement $A = \exists$ says that something *is*, and it says nothing more. It is a maximally substantive minimal statement: it fixes the fact of existence and leaves everything else entirely *indeterminate*. What exactly is? How much of it is there? What is it like? What is its inner structure? All these questions lie beyond $A = \exists$. What exists, as it is given in $A = \exists$, is *indistinct*: it is, but in this “is” nothing determinate has yet been singled out.
 
-In the terms of [[Metaphysics|“Metaphysics”]], this ontological state has a precise description. Before acts of distinction, there are Logic and the Source—two systems that must be and always are—but there are no *events*, no distinguishable inner structures, no sequence. This is not “emptiness”: Logic and the Source exist; but this is existence that is *not yet differentiated*. The act of distinction is the meeting of form and content: Logic (form) recognizes a potential in the Source (content) and applies form to it. The Source is unchanged by this: actualization is manifestation, not extraction. With the act, the *determinacy* of structure appears: the division into the actualized and the non-actualized, into what is singled out by distinction and what it is not.
+In the terms of [[metaphysics/index|“Metaphysics”]], this ontological state has a precise description. Before acts of distinction, there are Logic and the Source—two systems that must be and always are—but there are no *events*, no distinguishable inner structures, no sequence. This is not “emptiness”: Logic and the Source exist; but this is existence that is *not yet differentiated*. The act of distinction is the meeting of form and content: Logic (form) recognizes a potential in the Source (content) and applies form to it. The Source is unchanged by this: actualization is manifestation, not extraction. With the act, the *determinacy* of structure appears: the division into the actualized and the non-actualized, into what is singled out by distinction and what it is not.
 
 The present work does not unfold this metaphysics; its full exposition belongs to “Metaphysics.” Mathematically, however, it is important for us to fix the structural fact that follows from it: *determinacy arises through distinction*. Before distinction, what exists has in principle no structural characteristics on which mathematical work could rely. With distinction the first structural characteristic appears: the division into sides.
 
@@ -1340,7 +1340,7 @@ This formulation is exact. A boundary is the only object that introduces determi
 
 A boundary, by contrast, requires nothing prior except that within which it is drawn. To draw a boundary, it is enough to have the indistinct “is” already asserted by $A = \exists$ and the work of Logic, which is capable of distinguishing. What exists, within which the boundary is drawn, *already is*—no act of distinction cancels this fact. But the *sides* as determinate sides—what is *this* resting on what is *not that*—appear together with the act itself. Distinction *actualizes* a structural relation that before it existed only as a possibility, not as determinacy.
 
-This agrees with how [[Metaphysics|“Metaphysics”]] describes the act of distinction. The Source is unchanged by actualization: actualization is manifestation, not extraction. The act *does not create* the Source; it applies form to its potential. So too in each particular act of distinction: the material within which the boundary is drawn exists before this act as well—but as determinate *sides* of a division, as the structural relation “this resting on not that,” it first appears in the act itself. Distinction is ontologically productive by *actualizing determinacy* in what exists, not by *creating* what exists.
+This agrees with how [[metaphysics/index|“Metaphysics”]] describes the act of distinction. The Source is unchanged by actualization: actualization is manifestation, not extraction. The act *does not create* the Source; it applies form to its potential. So too in each particular act of distinction: the material within which the boundary is drawn exists before this act as well—but as determinate *sides* of a division, as the structural relation “this resting on not that,” it first appears in the act itself. Distinction is ontologically productive by *actualizing determinacy* in what exists, not by *creating* what exists.
 
 In the later chapter on the co-definition of the positive and the negative, this principle will be unfolded in full. Here it is enough for us to fix it as the condition under which the act of distinction can play the role of the first determining gesture: it *does not presuppose* an already divided existent; it *actualizes* the structure of division within what exists.
 
@@ -1364,9 +1364,9 @@ Heidegger’s approach is far from the mathematical one, yet the same intuition 
 
 For all the specificity of Derrida’s approach—for him difference is *ontologically, radically primary*, and the identity of objects turns out to be an effect of difference—the structural move coincides in its general direction with what is at work in the act of distinction: the positive side has identity (the law $L1$) only by resting on its distinction from the negative side. ToS does not follow Derrida in his more radical conclusions about the absence of a stable ontology, but it records the same structural observation: distinction *actualizes* the identities of the sides; it does not presuppose them as given in advance.
 
-**Metaphysics.**  Finally, the testimony that matters most for us. In [[Metaphysics|“Metaphysics”]], the act of distinction occupies a central place: it is the meeting of form and content—Logic (form) recognizes a potential in the Source (content) and applies form to it. Logic and the Source are two systems that must be and always are; only the space of actualized distinctions grows—the record of their meetings. The act does not *create* the Source: actualization is manifestation, not extraction. And it is precisely through acts of distinction that time itself becomes possible as the structure of the sequence of acts. ToS rests on this result: the act of distinction is not one of many possible starts but the structurally primary point at which the possibility of determinacy first passes into actuality.
+**Metaphysics.**  Finally, the testimony that matters most for us. In [[metaphysics/index|“Metaphysics”]], the act of distinction occupies a central place: it is the meeting of form and content—Logic (form) recognizes a potential in the Source (content) and applies form to it. Logic and the Source are two systems that must be and always are; only the space of actualized distinctions grows—the record of their meetings. The act does not *create* the Source: actualization is manifestation, not extraction. And it is precisely through acts of distinction that time itself becomes possible as the structure of the sequence of acts. ToS rests on this result: the act of distinction is not one of many possible starts but the structurally primary point at which the possibility of determinacy first passes into actuality.
 
-*Accordingly, mathematics as a language of description* begins its work from the act of distinction: mathematics records the structure of acts of distinction found in reality; it does not create a separate world of “mathematical entities.” The position fixed in the Methodological Introduction—mathematics is a language for describing the logical structure of reality—receives, in [[Metaphysics|“Metaphysics”]] and in the analysis of the act of distinction, its first mathematical application: `Distinction`, as a formal record in the language of Rocq, is a record of the logical structure of real acts of distinction, not a self-standing mathematical entity.
+*Accordingly, mathematics as a language of description* begins its work from the act of distinction: mathematics records the structure of acts of distinction found in reality; it does not create a separate world of “mathematical entities.” The position fixed in the Methodological Introduction—mathematics is a language for describing the logical structure of reality—receives, in [[metaphysics/index|“Metaphysics”]] and in the analysis of the act of distinction, its first mathematical application: `Distinction`, as a formal record in the language of Rocq, is a record of the logical structure of real acts of distinction, not a self-standing mathematical entity.
 
 This convergence—from Spencer-Brown, working in mathematical logic, through Saussure’s structural linguistics and Heidegger’s ontology, to Derrida’s poststructuralism and “Metaphysics”—is not a proof of the position of ToS. Proof and grounding belong to the present volume’s own line: the derivation of the laws and principles from $A = \exists$. But this convergence shows that the idea of the primacy of distinction is not an arbitrary invention of the author: it arises again and again in different traditions—mathematical, linguistic, philosophical—as a stable structure of thought that is reached independently from different sides. It is testimony to the aptness of the initial idea, not a substitute for its grounding.
 
@@ -1508,7 +1508,7 @@ Thus all the laws of Logic manifest themselves in the act of distinction—some 
 
 With the structure of the act of distinction established—four moments working as aspects of one act, under the meta-structure of Sufficient Reason—we can now turn to the formal record. The next section will present `Record Distinction` in Rocq and the connection of its four fields with the four moments analyzed above.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## The Distinction record in Rocq and its minimality
 
@@ -1890,7 +1890,7 @@ Minimality guarantees that this connection will be *clean*: each law rests on ex
 
 Having established the minimality of the record, we can pass to the last substantive question of Chapter 2: how are the positive and the negative sides related? Can a `Distinction` be built with only one of them? A preview of this topic is the subject of the next section, with its full unfolding in the later chapter on the co-definition of the positive and the negative.
 
-**Formalization of the subtopic:** [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Prop or bool: logical realism
 
@@ -2046,7 +2046,7 @@ Thus the choice of `Prop` in the record `Distinction` is not a local technical d
 
 Having established the record `Distinction` and grounded its typing in `Prop`, we can now pass to the universal construction that builds a distinction from any proposition. This construction, denoted `distinction_of`, is a bridge between the general statements of Rocq and concrete acts of distinction. The next section is devoted to it.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]]
 
 ## The co-definition of A and ¬A
 
@@ -3034,7 +3034,7 @@ distinction, not a claim about all that exists. The formula “nothing
 exists independently; everything is determined through another” is too
 broad for a technically oriented chapter, and we take it *only* as a
 heuristic parallel, not as evidential support for ToS. The ontological
-position of the present work—which [[Metaphysics|“Metaphysics”]] develops and which shows
+position of the present work—which [[metaphysics/index|“Metaphysics”]] develops and which shows
 through in Chapter 4 on $E/R/R$—echoes the Eastern one in its structure:
 the whole system $E/R/R$ works so that the elements of a system receive
 their determinacy through Roles, and Roles through Rules; no level is
@@ -3268,7 +3268,7 @@ unfolded in the present chapter will return in later parts each time
 structures with pairs of sides are at issue—from duality in categories
 (Part VIII) to inverse elements in groups (Part XI).
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Negation: an operation or an aspect
 
@@ -3618,7 +3618,7 @@ not only in the formal record `Distinction` but also in several different
 traditions of philosophical and scientific thought, and what the
 *converging testimony* of these independent findings consists in.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]]
 
 ## The five laws of logic as theorems
 
@@ -3641,7 +3641,7 @@ This correspondence is not a rhetorical observation. In the present chapter each
 
 #### The Laws of Logic and Their Derivation as Theorems
 
-**The ontological primacy of the laws of logic.**  First of all, it is important to fix the ontological status of the laws of logic. According to [[Metaphysics|“Metaphysics”]] and the position fixed in the Methodological Introduction, the laws $L1$, $L2$, $L3$, $L4$, $L5$ are *ontologically primary*. They do not *follow* from anything more primary; they are the very structure of the work of Logic on $A = \exists$, the conditions of the very possibility of the existence of anything determinate. Without them there would be no acts of distinction, no record `Distinction`, and no formal system whatsoever. This is a fact of ontology, not a consequence of mathematical work.
+**The ontological primacy of the laws of logic.**  First of all, it is important to fix the ontological status of the laws of logic. According to [[metaphysics/index|“Metaphysics”]] and the position fixed in the Methodological Introduction, the laws $L1$, $L2$, $L3$, $L4$, $L5$ are *ontologically primary*. They do not *follow* from anything more primary; they are the very structure of the work of Logic on $A = \exists$, the conditions of the very possibility of the existence of anything determinate. Without them there would be no acts of distinction, no record `Distinction`, and no formal system whatsoever. This is a fact of ontology, not a consequence of mathematical work.
 
 **What “derivation as a theorem” means.**  Nevertheless, within the *formal system* Rocq, the laws of logic can be *derived as theorems*—that is, represented as provable statements about the properties of the record `Distinction`. This is not an ontological claim but a *methodological step* within the formal system: having the record `Distinction`, we formulate a law of logic as a statement about its properties and present a proof of this statement by the means of Rocq.
 
@@ -3759,7 +3759,7 @@ This is a structural confirmation of the minimality of the record analyzed in [[
 
 **Connection with the fixed ontology.**  In accordance with the position fixed in the Methodological Introduction and spelled out in “From Structure to Theorems: Statement of the Problem” of the present chapter, the formal theorems $L1$–$L5$ neither *create* nor *ground* the laws of logic. These laws are ontologically primary; their work in reality does not depend on any formal system. The collection of theorems of `LawsFromDistinction.v` shows something else: that the simplest formalizable object (the record `Distinction`) already carries within itself all five laws as its *structural properties*, accessible to machine checking. This is formal evidence of how deeply the work of Logic is built into the very possibility of determinate existence: even a minimal formal record of the act of distinction is insufficient to hide any of the five laws—all of them manifest themselves in it ineliminably.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## The law of identity (L1)
 
@@ -3828,7 +3828,7 @@ The $L1$ theorems in Rocq do not create this structural fact of reality. They gi
 
 With $L1$ it has been established that the positive and the negative sides of a distinction preserve their identity. The next law, $L2$, concerns their *relation*: the impossibility of their coinciding at once.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]]
 
 ## The law of non-contradiction (L2)
 
@@ -3906,7 +3906,7 @@ The $L2$ theorems in Rocq do not create this structural fact of reality. They gi
 
 With $L1$ and $L2$, the identity of the sides and the impossibility of their coinciding at once have been established. The next law, $L3$, concerns the *completeness* of the division: the absence of a third between the sides.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]]
 
 ## The law of excluded middle (L3) and the axiom classic
 
@@ -4246,7 +4246,7 @@ ToS and its substantive connection with the law $L3$, we pass to the
 analysis of the second declaration—`L4_witness`, the technical
 attestation of the law $L4$ in CIC.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## The law of sufficient reason (L4) and L4_witness
 
@@ -4427,7 +4427,7 @@ formulations is as follows.
 **Existence = determinacy.** 
 In the position of ToS, existence is never “being as a fog.” To exist is
 to be *set apart* from what is not, that is, to be *determinate*. This is
-the content of [[Metaphysics|“Metaphysics”]] and the content of the law $L4$ unfolded in
+the content of [[metaphysics/index|“Metaphysics”]] and the content of the law $L4$ unfolded in
 Chapter 3. When we assert “there exists an $x$ satisfying $P$,” we assert
 the presence of a *determinate* $x$, distinguishable from everything
 else, not a vague possibility of something of the kind.
@@ -4564,7 +4564,7 @@ difference from the Axiom of Choice, we pass to an exact formal analysis
 of the hierarchy of classical axioms, in which `L4_witness` occupies a
 strictly determined place.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## The law of order (L5)
 
@@ -4660,7 +4660,7 @@ The $L5$ theorems in Rocq do not create these structural facts of reality. They 
 
 With $L1$, $L2$, $L3$, $L4$, $L5$, all five laws of logic have been established in their formal representation in Rocq. The file `LawsFromDistinction.v` also contains theorems that unite these laws into a single structure—we pass to them in the next section.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[math/db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Paradoxes as construction errors
 
@@ -4841,7 +4841,7 @@ The diagnosis is one: the phrase “$X$ of all $X$” names a *rule* (an order o
 
 *The paradox is a role-diagnostic: it points to the reification of a rule-totality as an Element. P1 removes level self-reference, and P4 rules out completed totality as an Element; together they return all three (Russell, Burali-Forti, Cantor) to a category mistake—not by a separate exclusion for each, but by a change of category.*
 
-**Formalization of the subtopic:** [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[math/db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[math/db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · and 5 more in the [[math/db/logic|formalization database]]
+**Formalization of the subtopic:** [[db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · and 5 more in the [[db/math/logic|formalization database]]
 
 ## E/R/R Analysis
 
@@ -4872,11 +4872,11 @@ criterion${}+{}$P2; paradoxes $\to$ structurally impossible. The strong axioms l
 
 ## Formalization of the Topic
 
-38 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/logic|formalization database]].
+38 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/logic|formalization database]].
 
-[[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[math/db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[math/db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[math/db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/IntensionalIdentity.v.md|IntensionalIdentity.v]] · [[math/db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[math/db/src/physics/Orthogonality.v.md|Orthogonality.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · [[db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/IntensionalIdentity.v.md|IntensionalIdentity.v]] · [[db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[db/src/physics/Orthogonality.v.md|Orthogonality.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 
@@ -4915,7 +4915,7 @@ criterion${}+{}$P2; paradoxes $\to$ structurally impossible. The strong axioms l
 [^33]: These are the modules `Coq.Logic.ClassicalDescription`, `Coq.Logic.ClassicalEpsilon`, and `Coq.Logic.IndefiniteDescription`, listed in a comment of the file `ToS_Axioms.v` as excluded from import.
 [^34]: Horsocrates, *The E/R/R Framework: Structure, Resolution, and the Diagnosis of Paradoxes*, April 2026.
 [^35]: The proof rests on the lemma `level_lt_irrefl` from the file `TheoryOfSystems_Core_ERR.v`.
-[^36]: The application of $L5$ to the structure of reasoning itself—through the six domains of reasoning $D_1$–$D_6$ (Recognition, Clarification, Framework Selection, Comparison, Inference, Reflection)—is the subject of the branch [[Architecture of Reasoning|“Architecture of Reasoning”]]. In the present volume we merely point to this fact as one more manifestation of the general structural condition $L5$.
+[^36]: The application of $L5$ to the structure of reasoning itself—through the six domains of reasoning $D_1$–$D_6$ (Recognition, Clarification, Framework Selection, Comparison, Inference, Reflection)—is the subject of the branch [[architecture-of-reasoning/index|“Architecture of Reasoning”]]. In the present volume we merely point to this fact as one more manifestation of the general structural condition $L5$.
 [^37]: The formal apparatus is in the files `ERRWellFormedness.v` (the criterion of well-formedness) and `ParadoxDiagnosis.v` (the unified analysis of five paradoxes). The main theorem `all_paradoxes_ill_formed` establishes that all the classical paradoxes are structurally ill-formed.
 [^38]: The full classification of $46$ classical paradoxes into three classes (structural, defective, non-paradoxes) and a detailed method of domain analysis are in the author’s separate work on the diagnosis of paradoxes through the architecture of reasoning. In the present section we confine ourselves to structural paradoxes, since it is precisely they that are analyzed directly through E/R/R diagnosis.
 [^39]: In `PrinciplesFromLaws.v` (“$P1$: Hierarchy”) there is also a separate theorem `P1_blocks_russell`, fixing that $P1$ blocks Russell’s construction.

@@ -46,29 +46,27 @@ Copy-Item "$src\tools\serve-public.cjs"   "$dest\tools\" -Force
 # вынос направления на свою ветку сайта (/math/, дальше /logic/ …): папки, ссылки, translationOf, sourceBlob
 Copy-Item "$src\tools\move-branch.cjs"    "$dest\tools\" -Force
 
-# база формализации /math/db/: генератор карточек, клиент (стили, просмотр кода, поиск), тесты — зеркалом.
-# Сами страницы базы (content\math\db, content-en\math\db) — производные, в копию не идут (см. ниже).
+# база формализации /db/ и меню разделов: генератор карточек, меню веток направлений (branch.cjs), клиент (стили, просмотр
+# кода, поиск, дерево раздела), тесты — зеркалом. Сами страницы базы (content\db, content-en\db) — производные,
+# в копию не идут (см. ниже).
 if (Test-Path "$dest\tools\math") { Remove-Item "$dest\tools\math" -Recurse -Force -Confirm:$false }
 Copy-Item "$src\tools\math" "$dest\tools\math" -Recurse -Force
 
 # TSV-таблицы (производные от docs\*.xlsx, но нужны tom_mentions/catalog2md без Excel)
 Copy-Item "$src\tables\*.tsv" "$dest\tables\" -Force
 
-# content (mirror) — БЕЗ папки math\db: её целиком пишет tools\math\math-cards.cjs build из репозитория
-# формализации и карточек site\math (около 4 тыс. файлов и 27 МБ на два языка; копия их не хранит).
-# Остальная ветка math\ — проза направления и том «Математика» — копируется как всё содержание.
+# content (mirror) — БЕЗ папки db: её целиком пишет tools\math\math-cards.cjs build из репозитория
+# формализации, карточек site\math и таблицы законов site\logic (около 4 тыс. файлов и 27 МБ на два языка; копия
+# их не хранит). С 2026-12-09 база общая для разделов, адрес /db/ (слово автора 36-А; до того — math\db).
+# Разделы — math\, logic\ и остальные ветки направлений (с 2026-12-09: metaphysics\, theory-of-systems\,
+# epistemology\, ethics\, architecture-of-reasoning\, social-systems\): проза, том, страницы, меню — копируются
+# как всё содержание.
 function Copy-ContentMirror([string]$from, [string]$to) {
   if (Test-Path $to) { Remove-Item $to -Recurse -Force -Confirm:$false }
   New-Item -ItemType Directory -Force $to | Out-Null
   foreach ($item in Get-ChildItem $from -Force) {
-    if ($item.Name -eq "math" -and $item.PSIsContainer) {
-      $mathTo = Join-Path $to "math"
-      New-Item -ItemType Directory -Force $mathTo | Out-Null
-      Get-ChildItem $item.FullName -Force | Where-Object { $_.Name -ne "db" } |
-        ForEach-Object { Copy-Item $_.FullName (Join-Path $mathTo $_.Name) -Recurse -Force }
-    } else {
-      Copy-Item $item.FullName (Join-Path $to $item.Name) -Recurse -Force
-    }
+    if ($item.Name -eq "db" -and $item.PSIsContainer) { continue }
+    Copy-Item $item.FullName (Join-Path $to $item.Name) -Recurse -Force
   }
 }
 Copy-ContentMirror "$src\content" "$dest\content"
@@ -169,9 +167,10 @@ $readme = @'
      «%D0%B1%D0%B8...», без связей (и «посещённые» узлы не подсвечивались никогда).
      Копии пропатченных бандлов — в patches\graph\ на случай, если строка-цель изменится.
      NB: тем же болен плагин stacked-pages (сейчас enabled: false) — при включении починить так же.
-6. Сборка: сначала база формализации /math/db/ — `node tools\math\math-cards.cjs build` (её страниц в копии нет,
+6. Сборка: сначала база формализации /db/ — `node tools\math\math-cards.cjs build` (её страниц в копии нет,
    см. «Регенерация контента»), затем `node tools\math\topics.cjs build` (страницы направлений /math/<slug>/ и
-   меню раздела content\math\menu.json), затем deploy.ps1 (см. шапку) и build-en.ps1.
+   меню раздела content\math\menu.json), затем `node tools\math\branch.cjs build` (меню веток направлений
+   content\<ветка>\menu.json и список меню разделов content\menus.json), затем deploy.ps1 (см. шапку) и build-en.ps1.
    Дев-сервер: `.\deploy.ps1 -Serve` -> http://localhost:8080.
    deploy.ps1 после сборки сам гоняет tools\linkcheck.cjs — если патч п.5 слетел,
    сборка «упадёт» на ~700 битых ссылках, это сигнал переналожить патчи.
@@ -199,9 +198,10 @@ $readme = @'
   (скрипт печатает оставшиеся упоминания прежних путей).
 - Каталоги из xlsx: dump_xlsx.ps1 (docs\*.xlsx -> tables\*.tsv, нужен Excel) -> catalog2md.ps1.
   Без Excel: tables\*.tsv уже лежат здесь.
-- База формализации /math/db/ (content\math\db, content-en\math\db) — ПРОИЗВОДНАЯ, в эту копию не входит.
-  `node tools\math\math-cards.cjs build` пишет его из репозитория формализации (ветка и адрес —
-  site\math\config.json) и карточек site\math\cards; стандарт карточки и все команды — site\math\README.md.
+- База формализации /db/ (content\db, content-en\db; до 2026-12-09 — /math/db/) — ПРОИЗВОДНАЯ, в эту копию
+  не входит. `node tools\math\math-cards.cjs build` пишет её из репозитория формализации (ветка и адрес —
+  site\math\config.json), карточек site\math\cards и среза «Логики» по законам (site\logic\taxonomy.yaml и
+  таблица Книги\Код-формализации-законы-Логики.md); стандарт карточки и все команды — site\math\README.md.
   Перед выкладкой — `node tools\math\math-cards.cjs release-check` (страницы совпадают с источниками),
   тесты генератора — `node --test tools\math\math.test.cjs`.
 - Дерево раздела «Математика» (решения автора 14, 15–18-А от 2026-12-08) — site\math\taxonomy.yaml в репозитории

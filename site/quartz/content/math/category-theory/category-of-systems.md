@@ -4,7 +4,7 @@ description: "Теория категорий › Категория систе�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/category-theory/index|«Теория категорий»]]: 6 подтем. Текст собран из разделов глав 14.3 и 14.4 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -42,7 +42,7 @@ generatedBy: "math-topics"
 действительно *описывает* системы: «моно/эпи/изо» сети стрелок суть «вложение/сюръекция/изоморфизм»
 систем.
 
-**Формализация подтемы:** [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/SystemCategory.v.md|SystemCategory.v]] · [[math/db/src/SystemMorphism.v.md|SystemMorphism.v]]
+**Формализация подтемы:** [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/SystemCategory.v.md|SystemCategory.v]] · [[db/src/SystemMorphism.v.md|SystemMorphism.v]]
 
 ## Инициальный и терминальный объекты
 
@@ -63,7 +63,7 @@ $LS L$ (`SystemCat_LS_has_initial_and_terminal`).
 дне — они сами опираются на уровень-под-собой. (Параллель с Частью X: пустое множество — не
 беспредпосылочный объект.)
 
-**Формализация подтемы:** [[math/db/src/SystemCategory.v.md|SystemCategory.v]]
+**Формализация подтемы:** [[db/src/SystemCategory.v.md|SystemCategory.v]]
 
 ## Функтор Элементов
 
@@ -87,7 +87,7 @@ $$
 элементов (`iso_gives_element_bijection`) — но, как мы сейчас увидим, *не* лейбницево
 равенство систем.
 
-**Формализация подтемы:** [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]]
+**Формализация подтемы:** [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]]
 
 ## Изоморфизм и равенство (P3)
 
@@ -117,7 +117,7 @@ $$
 остаётся *мета-уровневым* отношением объектов Rocq и не является категорным инвариантом — это
 *честная* граница, а не дефект.
 
-**Формализация подтемы:** [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]]
+**Формализация подтемы:** [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]]
 
 ## Функторы между уровнями — embed и forget
 
@@ -196,7 +196,7 @@ forgettability**, а не как пара функторов.
 области определения и сохраняет вложения (`forget_faithful`,
 `forget_preserves_embedding`).
 
-**Формализация подтемы:** [[math/db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
+**Формализация подтемы:** [[db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
 ## Сопряжение embed ⊣ forget и эквивалентность категорий
 
@@ -292,15 +292,15 @@ P3 из 14.3: «одинаковость» естественно мерить *
 Эквивалентность — верный масштаб «одинаковости с точностью до роли» для *целых* категорий, и
 им мы будем мерить двойственности тома в 14.5.
 
-**Формализация подтемы:** [[math/db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[math/db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]]
+**Формализация подтемы:** [[db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]]
 
 ## Формализация темы
 
-16 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/category-of-systems|базе формализации]].
+16 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/category-of-systems|базе формализации]].
 
-[[math/db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[math/db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[math/db/src/Roles.v.md|Roles.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]] · [[math/db/src/SystemCategory.v.md|SystemCategory.v]] · [[math/db/src/SystemMorphism.v.md|SystemMorphism.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
+[[db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[db/src/Roles.v.md|Roles.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]] · [[db/src/SystemCategory.v.md|SystemCategory.v]] · [[db/src/SystemMorphism.v.md|SystemMorphism.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

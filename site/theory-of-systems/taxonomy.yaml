@@ -1,0 +1,15 @@
+# Ветка /theory-of-systems/: страница раздела и меню раздела.
+# Слово автора 09.12.2026: «Сначала закончим новую структуру для всех направлений, затем соберем файл для Алега и
+# коммит» — направления выносятся на свои ветки по образцу /logic/ (решения 35–38). «Теория Систем» — одна страница:
+# content/Библиотека/Направления/Теория Систем.md → content/theory-of-systems/index.md (EN —
+# content-en/theory-of-systems/index.md), перенос — tools/move-branch.cjs.
+# Меню — только обзор: разделы страницы (## …) пунктами-якорями. Среза базы формализации у ветки пока нет
+# (у «Логики» он собран по таблице разметки файлов; для «Теории Систем» такой таблицы нет).
+#
+# Меню (content/theory-of-systems/menu.json) собирает tools/math/branch.cjs build.
+
+slug: theory-of-systems
+title: {ru: Теория Систем, en: Theory of Systems}
+
+# страница раздела: page — файл в content/theory-of-systems, page_en — его пара в content-en/theory-of-systems
+hub: {page: index.md, page_en: index.md, title: {ru: Обзор, en: Overview}}   # разделы (## …) — пункты меню якорями

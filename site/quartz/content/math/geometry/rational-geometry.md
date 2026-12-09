@@ -4,7 +4,7 @@ description: "Геометрия › Рациональная геометрия
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/geometry/index|«Геометрия»]]: 3 подтемы. Текст собран из разделов главы 12.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -46,7 +46,7 @@ $(a,b)\inℚ^2$: конечные данные, а не таинственная
 рациональных точек под определяющим правилом, перечислимая (пифагорово дерево, стереография,
 хорда Диофанта), а не данный заранее континуум.*
 
-**Формализация подтемы:** [[math/db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[math/db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[math/db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
+**Формализация подтемы:** [[db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
 
 ## Обструкции корня — где рациональное упирается
 
@@ -87,7 +87,7 @@ $\sqrt5$-преграда, что не пускает пятиугольник �
 гексагональной решётке (Эйзенштейн). Решётка — это правило; иррациональное за её краем —
 роль-предел.*
 
-**Формализация подтемы:** [[math/db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[math/db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[math/db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]]
+**Формализация подтемы:** [[db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]]
 
 ## Решётки и формула Пика
 
@@ -123,7 +123,7 @@ $$
 интеграл по континуальному телу — роль-предел (12.6), тогда как процессный интеграл как
 конечное накопление уже построен в Части V.*
 
-**Формализация подтемы:** [[math/db/src/stdlib/PickTheorem.v.md|PickTheorem.v]]
+**Формализация подтемы:** [[db/src/stdlib/PickTheorem.v.md|PickTheorem.v]]
 
 ## Разбор E/R/R
 
@@ -165,11 +165,11 @@ $$
 
 ## Формализация темы
 
-15 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/rational-geometry|базе формализации]].
+15 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/rational-geometry|базе формализации]].
 
-[[math/db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[math/db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[math/db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]] · [[math/db/src/stdlib/PickTheorem.v.md|PickTheorem.v]] · [[math/db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[math/db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
+[[db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]] · [[db/src/stdlib/PickTheorem.v.md|PickTheorem.v]] · [[db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

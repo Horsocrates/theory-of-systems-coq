@@ -4,7 +4,7 @@ description: "Избранные результаты формализации: 
 generatedBy: "math-cards"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Результаты, отобранные из записей HIGHLIGHTS — журнала результатов проекта — и выверенные для сайта. У каждого — часть тома, где он изложен, и карточки файлов формализации, на которых он держится; звёзды у файла — его уникальность по аналитической базе (до аудита карточки оценка предварительная). Номер H — номер записи в журнале.
 
@@ -20,7 +20,7 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[10 Теория множеств без аксиомы выбора|Часть X]]
 
-**Файлы формализации:** [[math/db/src/cs/MuRecursion.v.md|MuRecursion.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span>
+**Файлы формализации:** [[db/src/cs/MuRecursion.v.md|MuRecursion.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span>
 
 <h3 class="mc-res-h" id="h49"><span class="mc-res-n">H49</span> Выбор по Порядку без аксиомы выбора</h3>
 
@@ -28,7 +28,7 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[10 Теория множеств без аксиомы выбора|Часть X]]
 
-**Файлы формализации:** [[math/db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] <span class="mc-uq-cell" title="Уникальность: 5 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="5 из 5"><span class="mc-s-on">★★★★★</span></span></span>
+**Файлы формализации:** [[db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] <span class="mc-uq-cell" title="Уникальность: 5 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="5 из 5"><span class="mc-s-on">★★★★★</span></span></span>
 
 ## Разрешимые границы
 
@@ -38,7 +38,7 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[15 Вычисления и граница финитизации|Часть XV]]
 
-**Файлы формализации:** [[math/db/src/foundation/DecidableBoundary.v.md|DecidableBoundary.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[math/db/src/foundation/DecidableBoundaryQ.v.md|DecidableBoundaryQ.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span>
+**Файлы формализации:** [[db/src/foundation/DecidableBoundary.v.md|DecidableBoundary.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[db/src/foundation/DecidableBoundaryQ.v.md|DecidableBoundaryQ.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span>
 
 <h3 class="mc-res-h" id="h1"><span class="mc-res-n">H1</span> Одна диагональ</h3>
 
@@ -46,7 +46,7 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[15 Вычисления и граница финитизации|Часть XV]]
 
-**Файлы формализации:** [[math/db/src/cs/ComputationModel.v.md|ComputationModel.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span>
+**Файлы формализации:** [[db/src/cs/ComputationModel.v.md|ComputationModel.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span>
 
 <h3 class="mc-res-h" id="h1-2"><span class="mc-res-n">H1</span> Несчётность [0,1], экстремум и промежуточное значение — без аксиом бесконечности и выбора</h3>
 
@@ -54,7 +54,7 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[05 Топология и анализ процессов|Часть V]]
 
-**Файлы формализации:** [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span>
+**Файлы формализации:** [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[db/src/EVT_idx.v.md|EVT_idx.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span>
 
 ## Алгебра, поля, Галуа
 
@@ -64,9 +64,9 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[11 Алгебра, поля, Галуа|Часть XI]]
 
-**Файлы формализации:** [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] <span class="mc-uq-cell" title="Уникальность: 5 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="5 из 5"><span class="mc-s-on">★★★★★</span></span></span> · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/algebra/IndependenceQ23.v.md|IndependenceQ23.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/algebra/SplittingFieldQ23.v.md|SplittingFieldQ23.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[math/db/src/algebra/FiniteFieldFp.v.md|FiniteFieldFp.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/algebra/AlgebraicClosureProcess.v.md|AlgebraicClosureProcess.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span>
+**Файлы формализации:** [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] <span class="mc-uq-cell" title="Уникальность: 5 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="5 из 5"><span class="mc-s-on">★★★★★</span></span></span> · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/algebra/IndependenceQ23.v.md|IndependenceQ23.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/algebra/SplittingFieldQ23.v.md|SplittingFieldQ23.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[db/src/algebra/FiniteFieldFp.v.md|FiniteFieldFp.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/algebra/AlgebraicClosureProcess.v.md|AlgebraicClosureProcess.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span>
 
-**Папки:** <a href="math/db/src/algebra/"><span>src/algebra</span></a>
+**Папки:** <a href="db/src/algebra/"><span>src/algebra</span></a>
 
 ## Анализ и теория чисел
 
@@ -76,9 +76,9 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[13 Дзета-функция и теория чисел|Часть XIII]]
 
-**Файлы формализации:** [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/zeta/EulerProduct.v.md|EulerProduct.v]] <span class="mc-uq-cell" title="Уникальность: 1 из 5 · изложение"><span class="mc-stars" role="img" aria-label="1 из 5"><span class="mc-s-on">★</span><span class="mc-s-off">★★★★</span></span></span>
+**Файлы формализации:** [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[db/src/zeta/EulerProduct.v.md|EulerProduct.v]] <span class="mc-uq-cell" title="Уникальность: 1 из 5 · изложение"><span class="mc-stars" role="img" aria-label="1 из 5"><span class="mc-s-on">★</span><span class="mc-s-off">★★★★</span></span></span>
 
-**Папки:** <a href="math/db/src/zeta/"><span>src/zeta</span></a>
+**Папки:** <a href="db/src/zeta/"><span>src/zeta</span></a>
 
 <h3 class="mc-res-h" id="h74"><span class="mc-res-n">H74</span> Нестандартный анализ над процессами</h3>
 
@@ -86,9 +86,9 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[19 Нестандартный анализ над процессами|Часть XIX]]
 
-**Файлы формализации:** [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[math/db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span>
+**Файлы формализации:** [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span> · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] <span class="mc-uq-cell" title="Уникальность: 4 из 5 · синтез и наблюдение"><span class="mc-stars" role="img" aria-label="4 из 5"><span class="mc-s-on">★★★★</span><span class="mc-s-off">★</span></span></span> · [[db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] <span class="mc-uq-cell" title="Уникальность: 3 из 5 · новая рамка"><span class="mc-stars" role="img" aria-label="3 из 5"><span class="mc-s-on">★★★</span><span class="mc-s-off">★★</span></span></span>
 
-**Папки:** <a href="math/db/src/nonstandard/"><span>src/nonstandard</span></a>
+**Папки:** <a href="db/src/nonstandard/"><span>src/nonstandard</span></a>
 
 ## Дискретное и комбинаторика
 
@@ -98,6 +98,6 @@ generatedBy: "math-cards"
 
 **Часть тома:** [[17 Дискретная математика, вероятность, информация|Часть XVII]]
 
-**Файлы формализации:** [[math/db/src/Catalan.v.md|Catalan.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/Catalan_recurrence.v.md|Catalan_recurrence.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[math/db/src/Andre_reflection.v.md|Andre_reflection.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span>
+**Файлы формализации:** [[db/src/Catalan.v.md|Catalan.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[db/src/Catalan_recurrence.v.md|Catalan_recurrence.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span> · [[db/src/Andre_reflection.v.md|Andre_reflection.v]] <span class="mc-uq-cell" title="Уникальность: 2 из 5 · методы"><span class="mc-stars" role="img" aria-label="2 из 5"><span class="mc-s-on">★★</span><span class="mc-s-off">★★★</span></span></span>
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>

@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/discrete/index|Discrete Mathematics]]: 4 subtopics. The text is assembled from sections of chapter 17.2 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -18,7 +18,7 @@ A topic of the branch [[math/discrete/index|Discrete Mathematics]]: 4 subtopics.
 
 A graph is built from the empty one by adding vertices and edges; the membership of a vertex and the presence of an edge are *decidable* predicates (Boolean functions), and the degree of a vertex and the list of neighbors are computable from the list of edges[^1]. We do not start from an abstract set of vertices—we work with a list implementation: there is a concrete pair of lists, and all questions about it are settled by finite exhaustive search of these lists. This is an Element structure by its very construction.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/Graph.v.md|Graph.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/Graph.v.md|Graph.v]]
 
 ## Connectivity and acyclicity
 
@@ -77,11 +77,11 @@ The structure and its spectrum are built; in the next chapter a measure is laid 
 
 ## Formalization of the Topic
 
-1 file: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/graph-theory|formalization database]].
+1 file: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/graph-theory|formalization database]].
 
-[[math/db/src/stdlib/Graph.v.md|Graph.v]]
+[[db/src/stdlib/Graph.v.md|Graph.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

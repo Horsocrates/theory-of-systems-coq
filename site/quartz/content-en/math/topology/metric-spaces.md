@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/topology/index|Topology]]: 3 subtopics. The text is assembled from sections of chapter 5.1 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -143,7 +143,7 @@ The lemmas are general facts, true in *every* metric space. Non-negativity with 
 
 All this is general theory, proved once, for every metric space. `MetricSpace.v` carries eighteen verified lemmas and uses not a single axiom; of these, seven belong to the abstract section, and the rest belong to the metric on $ℚ$ and the $L^\infty$ metric on `QVec`, discussed below. Further constructions will rest on this general frame, beginning with the next section, where distance first becomes a process.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/LinearAlgebra.v.md|LinearAlgebra.v]] · [[math/db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/LinearAlgebra.v.md|LinearAlgebra.v]] · [[db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Distances between processes
 
@@ -279,7 +279,7 @@ Part V constantly moves between two types: `CauchySeq` from `CauchyReal.v`, a re
 
 So that the two lines do not remain non-communicating branches, a *bridge* must be built between these types—transitions there and back that preserve the Cauchy property and equivalence. This bridge is built in the file `ProcessBridge.v`: the link is technical but necessary, for without it the `CauchyReal` line and the `ProcessCore` line would develop separately. One more span is added to the same bridge by `ProcessGeneral.v`, in the lemma `cauchy_seq_is_gen_process`: every `CauchySeq` is, in particular, a `GenProcess` over $ℚ$ satisfying the generalized Cauchy condition. Thus the three levels—`CauchySeq`, `RealProcess`, and the general `GenProcess`—turn out to be stitched into one consistent picture, through which the following chapters of Part V will move freely.
 
-**Formalization of the subtopic:** [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]]
+**Formalization of the subtopic:** [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]]
 
 ## Completeness
 
@@ -343,15 +343,15 @@ Two caveats. The distance `rp_dist` takes its values in points, not in rational 
 
 Let us draw a line under the section. In the seven supporting files of Chapter 5.1 completeness is a *notion*: the definition `is_complete_metric`, clean and checkable, applied to no space. Completeness became a theorem outside these files and for one space—the classes `RealPoint`: on no assumption at all for regular representatives, on $L4$ for arbitrary ones. For bare processes `nat -> Q` with the finite-horizon distance `process_dist`, completeness literally fails, for the same reason of rational holes as on $ℚ$ itself (constant processes of rational approximations to $\sqrt{2}$ are Cauchy at every horizon, yet have no rational value at step zero), whereas the passage to completeness of the space of sequences of points `nat -> RealPoint` (or to the ultrametric of coordinate stabilization) remains a direction. This is the “infrastructure mode” of which § 1.1 gave warning: the notion is built, the theorem is named together with its price, the boundary is named, and neither is passed off as the other.
 
-**Formalization of the subtopic:** [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[math/db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[math/db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Formalization of the Topic
 
-14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/metric-spaces|formalization database]].
+14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/metric-spaces|formalization database]].
 
-[[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/LinearAlgebra.v.md|LinearAlgebra.v]] · [[math/db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[math/db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/LinearAlgebra.v.md|LinearAlgebra.v]] · [[db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

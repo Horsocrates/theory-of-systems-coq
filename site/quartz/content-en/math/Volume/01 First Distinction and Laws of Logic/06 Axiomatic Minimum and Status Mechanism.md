@@ -491,7 +491,7 @@ formulations is as follows.
 **Existence = determinacy.** 
 In the position of ToS, existence is never “being as a fog.” To exist is
 to be *set apart* from what is not, that is, to be *determinate*. This is
-the content of [[Metaphysics|“Metaphysics”]] and the content of the law $L4$ unfolded in
+the content of [[metaphysics/index|“Metaphysics”]] and the content of the law $L4$ unfolded in
 Chapter 3. When we assert “there exists an $x$ satisfying $P$,” we assert
 the presence of a *determinate* $x$, distinguishable from everything
 else, not a vague possibility of something of the kind.
@@ -1892,6 +1892,6 @@ the continuum, to the foundations of analysis.
 
 Part: [[01 First Distinction and Laws of Logic|Part I. The First Distinction and the Laws of Logic]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Order]] · [[Paradox]] · [[Logic]] · [[Formalization]]
+Concepts: [[Order]] · [[Paradox]] · [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/01 First Distinction and Laws of Logic/05 Co Definition of A and Not A|Chapter 5. The Co-Definition of A and ¬A]] · [[math/Volume/01 First Distinction and Laws of Logic/07 Ontological Core Recurring Motifs|Chapter 7. The Ontological Core]] →

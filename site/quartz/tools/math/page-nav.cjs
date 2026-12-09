@@ -1,17 +1,18 @@
-// page-nav.cjs — строка разделов страницы (toc.cjs) на тех страницах ветки /math/, которые пишут не генераторы
-// раздела: хаб /math/ и главы тома. Слово автора 23-А (08.12.2026): строка — как на карточках и страницах тем.
+// page-nav.cjs — строка разделов страницы (toc.cjs) на тех страницах разделов сайта с меню (branches.cjs: /math/,
+// /logic/), которые пишут не генераторы: хабы разделов, главы тома, страницы законов. Слово автора 23-А (08.12.2026):
+// строка — как на карточках и страницах тем; 35–37-А (09.12.2026) — то же устройство у раздела «Логика».
 // Файлы тома не меняются (их ведёт чат аудита): строка вставляется в уже собранную страницу, сразу после сборки
 // Quartz — вызов стоит в deploy.ps1 (русская сборка, public) и build-en.ps1 (английская, public/en).
 // Пункты — заголовки второго уровня текста страницы; якоря — те, что поставил сам Quartz (взяты из собранной
 // страницы), подписи — из заголовков Markdown (формулы знаками, как в toc.cjs). От адресов страниц ничего не
 // зависит: на проде адреса английские (русская сборка — транслит и slugs_en.tsv, английская — под /en/), а якоря и
 // ссылки на них web_translit.py переписывает одним и тем же транслитом.
-// Страницы генераторов раздела (база /math/db/, направления, темы, реестр) несут строку и стиль сами; уже
+// Страницы генераторов (база /db/, направления, темы, реестр) несут строку и стиль сами; уже
 // обработанная страница пропускается — повторный прогон ничего не меняет. Стиль math-cards ставится на каждую
 // страницу ветки, и на ту, где разделов меньше двух и строки нет: скрипт рисует ещё и дерево раздела в DEV (31-А).
 // Скрипт math-cards — один на страницу, вторым элементом #quartz-root, за #quartz-body (у страниц генераторов —
-// переносится туда из статьи): только так переход SPA с любой страницы создаёт его заново и он выполняется
-// (подробно — в main()).
+// переносится туда из статьи, и у страниц базы /db/ тоже): только так переход SPA с любой страницы создаёт его заново
+// и он выполняется (подробно — в main()).
 //
 //   node tools/math/page-nav.cjs [--lang ru|en] [--public <папка сборки>] [--content <папка контента>] [--dry]
 'use strict';
@@ -20,10 +21,13 @@ const path = require('path');
 const { fromHtml } = require('hast-util-from-html');
 const T = require('./tome.cjs');
 const TOC = require('./toc.cjs');
+const B = require('./branches.cjs');
 
 const MARK = 'data-mc-page-nav';
 const OWN = /data-mc-toc|data-mc-css|data-mc-boot/; // страница генератора раздела: строка и стиль у неё свои
-const BOOT = /<script src="\/math\/db\/assets\/math-cards\.js\?v=[^"]*"[^>]*><\/script>/g; // скрипт math-cards в тексте страницы
+const BOOT = /<script src="\/db\/assets\/math-cards\.js\?v=[^"]*"[^>]*><\/script>/g; // скрипт math-cards в тексте страницы
+// папки сборки: разделы с меню и база (у её страниц — только перенос скрипта: строка и стиль у них свои)
+const SECTIONS = [...B.BRANCHES.map((b) => b.slug), B.DB];
 const posix = (p) => p.split(path.sep).join('/');
 
 function options() {
@@ -39,12 +43,12 @@ function options() {
   };
 }
 
-// Файлы ветки /math/ без базы /math/db/ (её страницы пишет math-cards.cjs)
+// Файлы папки со всеми вложенными
 function walk(dir, ext, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (!(e.name === 'db' && path.basename(dir) === 'math')) walk(p, ext, out); }
+    if (e.isDirectory()) walk(p, ext, out);
     else if (e.name.endsWith(ext)) out.push(p);
   }
   return out;
@@ -83,10 +87,10 @@ function main() {
   const v = TOC.clientVersions();
   // Markdown страницы по её адресу в сборке (слаг пути, как у Quartz)
   const mdBySlug = new Map();
-  for (const abs of walk(path.join(o.content, 'math'), '.md')) mdBySlug.set(T.pageSlug(posix(path.relative(o.content, abs))), abs);
-  const boot = `<script src="/math/db/assets/math-cards.js?v=${v.jsVersion}" data-mc-boot ${MARK}></script>`;
+  for (const b of B.BRANCHES) for (const abs of walk(path.join(o.content, b.slug), '.md')) mdBySlug.set(T.pageSlug(posix(path.relative(o.content, abs))), abs);
+  const boot = `<script src="/${B.DB}/assets/math-cards.js?v=${v.jsVersion}" data-mc-boot ${MARK}></script>`;
   const stat = { pages: 0, done: 0, own: 0, few: 0, odd: 0, items: 0, fallback: 0, again: 0, moved: 0 };
-  for (const abs of walk(path.join(o.public, 'math'), '.html')) {
+  for (const abs of SECTIONS.flatMap((sec) => walk(path.join(o.public, sec), '.html'))) {
     stat.pages++;
     const html = fs.readFileSync(abs, 'utf8');
     if (html.includes(MARK)) { stat.again++; continue; } // страница уже обработана — повторный прогон её не меняет
@@ -121,7 +125,7 @@ function main() {
         stat.done++;
         stat.items += items.length;
       }
-      out = html.slice(0, at) + `<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=${v.cssVersion}" ${MARK}>`
+      out = html.slice(0, at) + `<link rel="stylesheet" href="/${B.DB}/assets/math-cards.css?v=${v.cssVersion}" ${MARK}>`
         + (items.length ? TOC.block(items, o.lang) : '') + html.slice(at);
     }
     // скрипт — один на страницу, вторым элементом #quartz-root, сразу за #quartz-body. Переход SPA (micromorph)
@@ -139,7 +143,7 @@ function main() {
     out = out.slice(0, b - 6) + boot + out.slice(b - 6);
     if (!o.dry) fs.writeFileSync(abs, out);
   }
-  console.log(`page-nav (${o.lang}): страниц ветки ${stat.pages}; строка поставлена на ${stat.done} (пунктов ${stat.items}`
+  console.log(`page-nav (${o.lang}): страниц разделов и базы ${stat.pages}; строка поставлена на ${stat.done} (пунктов ${stat.items}`
     + `${stat.fallback ? `, подпись из страницы — ${stat.fallback}` : ''}); меньше двух разделов (без строки) ${stat.few}; `
     + `страниц генераторов ${stat.own}; скрипт — за #quartz-body на ${stat.pages - stat.again - stat.odd} (из статьи перенесён у ${stat.moved})`
     + `${stat.again ? `; уже обработано ${stat.again}` : ''}${stat.odd ? `; не распознано ${stat.odd}` : ''}`

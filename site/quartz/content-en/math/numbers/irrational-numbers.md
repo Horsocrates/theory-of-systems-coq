@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/numbers/index|Numbers]]: 6 subtopics. The text is assembled from sections of chapters 3.4, 5.1 and 20.1 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -201,7 +201,7 @@ legitimately posed. An object satisfying the condition must exist—but it
 is not a position. What, then, is it? The chapter now turns to this
 question, and the answer to it makes up the chapter’s substance.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
+**Formalization of the subtopic:** [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
 
 ## √2 as a role-limit: a role without a position
 
@@ -305,7 +305,7 @@ composed of rational numbers. To name it in one word is to name a
 consists of, by what roles its components are linked, and by what rule
 it holds together.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
+**Formalization of the subtopic:** [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
 
 ## The square root of two as a process; the continued fraction
 
@@ -706,7 +706,7 @@ can be fulfilled depends on the arrangement of the rational numbers. The
 property of their arrangement that makes the rule of convergence
 fulfillable is analyzed in the next section.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[math/db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[math/db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]]
 
 ## The Archimedean property
 
@@ -867,7 +867,7 @@ And an honest caveat, in the spirit of the whole chapter. The seven *main* suppo
 
 The present section, however, additionally relies on a separate file, `Archimedean_ERR.v`, where the Archimedean property of $ℚ$ is formalized. Therefore the chapter makes no sweeping claim that “the whole chapter stands on zero axioms.” The precise formulation is this: the seven main files are axiom-free; the section on the Archimedean property draws on `Archimedean_ERR.v` in addition, and its dependence on axioms, if any, has to be established separately—with the command `Print Assumptions` for the corresponding theorem. This is the same discipline as in Chapter 4.6: axiom status is checked for a concrete theorem, not ascribed wholesale to a file or a chapter.
 
-**Formalization of the subtopic:** [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Formalization of the subtopic:** [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## Shrinking intervals and the Cauchy process
 
@@ -995,7 +995,7 @@ estimates of their own. Here Part III reaches its limit: the process as
 an independent subject and the uncountability of processes are the
 subject of Part IV.*
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## √2, √3, √5 as obstacles to finitization
 
@@ -1017,11 +1017,11 @@ It is essential that in space *only* the number responsible for the trace (twice
 
 ## Formalization of the Topic
 
-17 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/irrational-numbers|formalization database]].
+17 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/irrational-numbers|formalization database]].
 
-[[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/foundation/DecidableBoundaryQ.v.md|DecidableBoundaryQ.v]] · [[math/db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Approx.v.md|Sqrt2Approx.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[math/db/src/stdlib/GeneralSqrt.v.md|GeneralSqrt.v]] · [[math/db/src/stdlib/PellDichotomy.v.md|PellDichotomy.v]] · [[math/db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[math/db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[math/db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/foundation/DecidableBoundaryQ.v.md|DecidableBoundaryQ.v]] · [[db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Approx.v.md|Sqrt2Approx.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[db/src/stdlib/GeneralSqrt.v.md|GeneralSqrt.v]] · [[db/src/stdlib/PellDichotomy.v.md|PellDichotomy.v]] · [[db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

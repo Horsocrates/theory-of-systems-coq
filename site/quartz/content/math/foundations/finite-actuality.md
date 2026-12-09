@@ -4,7 +4,7 @@ description: "Основания математики › Конечная ак�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/foundations/index|«Основания математики»]]: 10 подтем. Текст собран из разделов глав 2.2, 4.1, 4.6, 20.1, 20.2, 20.4, 20.5 и 20.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -868,7 +868,7 @@ $P4$ следует, что действительное число не ест�
 процессов; чем действительное число является исходно — процессом —
 и как этот процесс строится как тип, показывает Глава 4.2.*
 
-**Формализация подтемы:** [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[math/db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Бесконечность натурального ряда как схема
 
@@ -1103,7 +1103,7 @@ $0{,}999… = 1$ в режиме действительных чисел, где
 независимо, обнаруживает совпадение с давней линией мысли о числе как
 кратности одного. Этим глава и завершается.
 
-**Формализация подтемы:** [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]]
+**Формализация подтемы:** [[db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]]
 
 ## P4 и классические аксиомы
 
@@ -1494,7 +1494,7 @@ $P4$ отсекает завершённую бесконечность — об
 здесь довольно сказать, что баланс отсечения и сохранения складывается
 решительно в пользу сохранения.
 
-**Формализация подтемы:** [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]]
+**Формализация подтемы:** [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]]
 
 ## P4 и интуиционизм Брауэра
 
@@ -1610,7 +1610,7 @@ ToS отличает классическая логика: закон искл�
 основаниям — предмет Главы 4.6; здесь довольно того, что место это
 есть и что оно своеобразно.
 
-**Формализация подтемы:** [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## P4 как фильтр — сила деривации
 
@@ -1965,7 +1965,7 @@ $P4$-программы есть свой каталог открытого — 
 названа потому, что её *можно* назвать точно: она следует из уже
 построенного и ждёт формализации.
 
-**Формализация подтемы:** [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[math/db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[math/db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · и ещё 6 — в [[math/db/finite-actuality|базе формализации]]
+**Формализация подтемы:** [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · и ещё 6 — в [[db/math/finite-actuality|базе формализации]]
 
 ## Граница финитизации — завершающийся процесс и его роль-предел
 
@@ -2261,7 +2261,7 @@ Element-стороне. Честно: мы **не** утверждаем «Ба�
 здесь он — сортировка **на весь том**: устранимые леса против фантома, поверх всего, что том
 произвёл.*
 
-**Формализация подтемы:** [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]]
+**Формализация подтемы:** [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]]
 
 ## Процессное прочтение математики — объект становится процессом
 
@@ -2390,7 +2390,7 @@ $=$ обратимость), один корень (тень P1). Три вид�
 *Горизонт — не стена и не провал. Это край построенного, названный честно: математически, как
 незавершённое, а не замолчанное.*
 
-**Формализация подтемы:** [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Формализация подтемы:** [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## Разбор E/R/R
 
@@ -2578,11 +2578,11 @@ P4 актуально лишь проверенное, а горизонт — �
 
 ## Формализация темы
 
-32 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/finite-actuality|базе формализации]].
+32 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/finite-actuality|базе формализации]].
 
-[[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[math/db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[math/db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[math/db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[math/db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
+[[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

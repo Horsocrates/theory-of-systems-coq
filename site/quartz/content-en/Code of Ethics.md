@@ -2,12 +2,12 @@
 title: Code of Ethics
 lang: en
 translationOf: "Этический Кодекс.md"
-sourceBlob: 657139f7a74ce9ae1744b5ac338fa3e2411779b9
+sourceBlob: 9cf25d47edc9fbeb7b5f71fb9813894eed26bb67
 translated: 2026-10-20
 status: draft
 ---
 
-**The Code is the derived mechanism of right choice, set down and applied to our system.** Every ethical system exists in relation to a system and roles: an operator occupies a role, and the operator’s obligations are derived from the role by the rules of the system. The prescriptions here are derived: the general chain is on the [[Ethics]] page, and each step of the Code rests on the steps of that chain.
+**The Code is the derived mechanism of right choice, set down and applied to our system.** Every ethical system exists in relation to a system and roles: an operator occupies a role, and the operator’s obligations are derived from the role by the rules of the system. The prescriptions here are derived: the general chain is on the [[ethics/index|Ethics]] page, and each step of the Code rests on the steps of that chain.
 
 ## The Ground
 
@@ -17,7 +17,7 @@ Once the system and the role are named, the obligations follow. Hence the Code i
 
 **Step 2** *(the definition of the system; the derivation of ethics: step 12)*. The system is the [[Path of Wisdom]]. Its task unfolds in the two tasks of the roles: the follower’s, **to find truth rightly**; the philosopher’s, **to carry wisdom**.
 
-“To find truth rightly” is wisdom in action: the unity of will and technique around truth ([[Ethics|the derivation of ethics]], steps 75–76). “To carry wisdom” is to help others see absolute truth and understand it ([[Charter#What the Charter Is|the goals of the path]]); the one who carries it holds an intention toward the true order—the best, not just any (step 37).
+“To find truth rightly” is wisdom in action: the unity of will and technique around truth ([[ethics/index|the derivation of ethics]], steps 75–76). “To carry wisdom” is to help others see absolute truth and understand it ([[Charter#What the Charter Is|the goals of the path]]); the one who carries it holds an intention toward the true order—the best, not just any (step 37).
 
 **Step 3** *(the definition of the roles; the derivation of ethics: step 12)*. The roles of the system: the **Follower**—one who walks the path; the follower’s task is to find truth rightly. The **Philosopher**—one who is able to analyze order ([[Philosophy]]); the philosopher’s task is to carry wisdom.
 
@@ -31,13 +31,13 @@ The philosopher is a role of capacity. The roles are open: fitness is the outcom
 
 1. Is there a choice with a status here—is [[Order|order]] at stake (steps 10, 13, 43)?
 2. What is my role, and what are its rules (step 17)?
-3. What is my [[Ethics#Intention and the Lie|intention]]—and is it an action against the will of another for my own ends (step 21)?
+3. What is my [[ethics/index#Intention and the Lie|intention]]—and is it an action against the will of another for my own ends (step 21)?
 4. Act in accord with the role and the rules (step 12).
 5. Check by the result—and by the addressee and the time of your own action (steps 15, 21).
 
 **Step 6—the path and correction** *(the derivation of ethics: steps 59, 60, 63, 75–79)*. To fill the structure with truth—along both axes: technique (how) and will (with what). Upon an error—acknowledgment: the turn toward truth is possible at any step; a lie addressed to another turns the error into evil, and a new lie hides the previous one. For the harm from a wrong choice—restitution to the one affected, whether a miss or intent.
 
-**Step 7—consciousness and conscience** *(the derivation of ethics: steps 21, 84; [[Metaphysics#The Manifestations of Logic|Metaphysics]])*. To keep consciousness manifest: reflection makes the doer an observer of the doer’s own acts. Conscience—an intuitive response to the status “right—wrong”—is fallible and can be formed; to form it is an obligation.
+**Step 7—consciousness and conscience** *(the derivation of ethics: steps 21, 84; [[metaphysics/index#The Manifestations of Logic|Metaphysics]])*. To keep consciousness manifest: reflection makes the doer an observer of the doer’s own acts. Conscience—an intuitive response to the status “right—wrong”—is fallible and can be formed; to form it is an obligation.
 
 ## The Obligations of the Philosopher
 
@@ -56,7 +56,7 @@ The obligations of the Follower remain; capacity adds its own.
 ## Boundaries
 
 - The Code is assembled from the derivation and changes only together with it: the Code is corrected by the derivation, not by opinion.
-- “Why one is obliged” is answered in the derivation of ethics: obligation is a condition of one’s own path, not an external law with a sanction (step 86). The Code sets down the structure of obligations; the whole chain stands on the will, and its derivation is given in [[Metaphysics#The Operator and the Will|Metaphysics]].
+- “Why one is obliged” is answered in the derivation of ethics: obligation is a condition of one’s own path, not an external law with a sanction (step 86). The Code sets down the structure of obligations; the whole chain stands on the will, and its derivation is given in [[metaphysics/index#The Operator and the Will|Metaphysics]].
 - The Code does not promise good: to live by the Code is to act rightly; it is the observer who will call an act good (the derivation of ethics: step 21).
 
 ---

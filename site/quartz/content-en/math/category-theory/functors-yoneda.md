@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 3 subtopics. The text is assembled from sections of chapter 14.2 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -28,7 +28,7 @@ In Rocq this is a record with three laws.[^1] Besides the preservation of identi
 
 **The process reading (a bridge to 14.6).**  ToS also has a process side of functoriality: the derived functors $R^nF$ as a process of approximations with a decreasing correction.[^2]
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]]
 
 ## Natural transformations
 
@@ -55,7 +55,7 @@ The substantive theorem of the chapter is `natural_inverse_is_natural`:
 
 That is, “the inverse of a natural isomorphism is natural” is proved, not postulated. From the standpoint of L5/P4 this matters: the naturalness of the inverse is a *forced* rule that follows from the naturalness of the direct transformation and the invertibility of the components (a diagram chase, 0 axioms), not an additional assumption. The rule constitutes the object (the inverse isomorphism) and leaves it no room to be “unnatural.”
 
-**Formalization of the subtopic:** [[math/db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[math/db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]]
+**Formalization of the subtopic:** [[db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]]
 
 ## The Yoneda lemma and the Yoneda embedding
 
@@ -96,15 +96,15 @@ that is, *faithfulness* (distinct morphisms give distinct transformations) and *
 
 **An honest wall (important).**  Fullness and faithfulness are proved *in substance*—as a bijection between a hom-set and the set of natural transformations. But assembling the Yoneda embedding into a *single Functor object* $\mathcal{C}^{\mathrm{op}}\to[\mathcal{C},\SetoidCat]$ *does not go through*: the record `Category` is universe-monomorphic, and $[\mathcal{C},\SetoidCat]$ is strictly higher in universe than $\mathcal{C}$ (the objects of $\mathbf{Setoid}$ have already raised the level), while the packaging requires the reverse inequality. This is the classical “*the presheaf category is large*”—a P4 boundary of *size*, not a gap in the proof: the content of the embedding (fullness+faithfulness) does not depend on this large object. Therefore we *do not claim* that “the embedding has been built as a functor”; the size wall is carried over to the map of boundaries in 14.7.
 
-**Formalization of the subtopic:** [[math/db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[math/db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[math/db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Formalization of the subtopic:** [[db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## Formalization of the Topic
 
-8 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/functors-yoneda|formalization database]].
+8 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/functors-yoneda|formalization database]].
 
-[[math/db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[math/db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[math/db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[math/db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]]
+[[db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

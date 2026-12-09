@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 3 subtopics. The text is assembled from sections of chapter 14.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -51,7 +51,7 @@ $$
 
 **An honestly exposed hypothesis.**  Transposition becomes a *bijection* only under the naturality of the unit—and that, as was said, the record `Adjunction` does not carry. Therefore we introduce an *explicit* predicate `unit_natural` and add it to the premises of the theorem. This is not a hidden axiom: the hypothesis is *satisfiable*—for the identity adjunction it is proved (`id_adjunction_unit_natural`), and it holds for any adjunction whose unit is a genuine natural transformation. **A model of honest formalization:** the missing condition is *exposed* as a premise rather than smuggled in silently. (The full RAPL for arbitrary limits is incremental work; the terminal case captures the essence.)
 
-**Formalization of the subtopic:** [[math/db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[math/db/src/stdlib/Adjunction.v.md|Adjunction.v]]
+**Formalization of the subtopic:** [[db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[db/src/stdlib/Adjunction.v.md|Adjunction.v]]
 
 ## The monad
 
@@ -65,7 +65,7 @@ Every adjunction has a “shadow” on one side—the *monad* $T=G\circ F$ (and,
 **An honest boundary.**  The *general* theorem “every adjunction induces a monad” has *not* been formalized by us as a *single* machine result (it requires naturality and the triangles assembled into $\mu,\eta$). Both supports, however, are machine-checked separately: (1) the abstract monad laws (`Monad.v`, 0 axioms); (2) the *concrete* monad of the adjunction of levels—in the *process* layer, which inherits `classic`—$T=\texttt{forget}\circ\texttt{embed}$, and by the tightness of 14.4 it *is the identity* (`monad_is_identity`), while the dual comonad $\texttt{embed}\circ\texttt{forget}$ is isomorphic to the identity on the forgettable systems.
 [^4] The triviality of this monad is a *sign*, not poverty: a unit that is an isomorphism means that the “round trip” of a level adds nothing.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/stdlib/Monad.v.md|Monad.v]]
+**Formalization of the subtopic:** [[db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[db/src/stdlib/Monad.v.md|Monad.v]]
 
 ## A catalogue of dualities
 
@@ -95,15 +95,15 @@ The discipline of the language requires the converse: being able to say where th
 
 The lesson is methodological: the categorical language *distinguishes* patterns—adjunction (levels), Galois connection (fields, geometry–gauge), functor-automorphism (gauge). Lumping everything into “adjunction” would be an overclaim; an honest map calls each pattern by its own name. (A detailed analysis of the bridge and its continuum price is in 14.7.)
 
-**Formalization of the subtopic:** [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[math/db/src/stdlib/Adjunction.v.md|Adjunction.v]]
+**Formalization of the subtopic:** [[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[db/src/stdlib/Adjunction.v.md|Adjunction.v]]
 
 ## Formalization of the Topic
 
-12 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/adjunctions-monads|formalization database]].
+12 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/adjunctions-monads|formalization database]].
 
-[[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[math/db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[math/db/src/stdlib/Adjunction.v.md|Adjunction.v]] · [[math/db/src/stdlib/Monad.v.md|Monad.v]]
+[[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[db/src/stdlib/Adjunction.v.md|Adjunction.v]] · [[db/src/stdlib/Monad.v.md|Monad.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

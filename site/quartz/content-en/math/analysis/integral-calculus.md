@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 9 subtopics. The text is assembled from sections of chapters 5.5, 5.6 and 5.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -166,7 +166,7 @@ The connection between them is simple and instructive. The Riemann sum at level 
 
 Let us add a caveat on the status of this connection (an honest remark). In the repository it is set out as a *mathematical reading*, not as a proved lemma: the supporting files of the chapter have no separate theorem identifying `riemann_sum` with the `step_fun_integral` of a specially built step function, and `StepIntegral.v` and `RiemannIntegration.v` exist as two parallel lines (one over lists of `Step`, the other over `walk_point` grids). Such a lemma would be a natural future bridge between them. We will return to the convergence of the process of sums in § 5.5.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[math/db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]] · and 1 more in the [[math/db/integral-calculus|formalization database]]
+**Formalization of the subtopic:** [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]] · and 1 more in the [[db/math/integral-calculus|formalization database]]
 
 ## Properties of the integral
 
@@ -232,7 +232,7 @@ $$
 
 They are worth formulating *exactly so*—as estimates of the *finite sum* $\texttt{RS}_n$, theorems about a particular level, not about the limiting integral. As estimates of the integral—$|\int f|\le M\cdot(b-a)$ and so on—they are read *after* the process of sums has been accepted as the integral’s representative in the Cauchy sense (§ 5.1.4, § 5.5). Safeguard C1: the estimates on the finite sum are exact and unconditional; the integral reading is secondary and conditional. These estimates prepare the convergence estimate of § 5.5.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Formalization of the subtopic:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Integrability as a Cauchy property
 
@@ -302,7 +302,7 @@ Let us name—precisely name, without analyzing—what Chapter 5.6 will build on
 
 One boundary deserves special mention—the change of variables. The core has no general chain rule, as already noted in § 5.4; it has only the *affine* case: `udiff_chain_affine` for the inner function $g=c\cdot x+d$, and on it the affine substitution in the integral (`ftc_u_substitution_affine`). That is, substitution is formalized only for a linear change of variables; the general substitution $u=g(x)$ with an arbitrary smooth $g$ is not. This is an honest boundary, outlined concretely: Chapter 5.6 will unfold the rules of the integral within the proved limits, without attributing to the theory more than it contains.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Formalization of the subtopic:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Computational examples
 
@@ -324,7 +324,7 @@ Here safeguard C4 is especially important. The file `ProcessAnalysis.v` contains
 
 The examples confirm the main thesis of the chapter vividly. The integral and the derivative under $P4$ are processes, and each level of such a process is an exact rational computation, checkable by machine, without recourse to completed infinity. The values approach the classical ones—$2$ for the derivative of the square at one, $1$ for $\int_0^1 1$—but the approximation itself is the object: the process, not its limit. Where classical analysis says “the limit equals two,” the Theory of Systems says “the process $3, 5/2, 21/10, 201/100,…$”—and this is enough, because under $P4$ a number *is represented* by such a process, and a point-number in the strict sense is read as a class of equivalent processes (as was specified in Chapters IV.3–IV.4).
 
-**Formalization of the subtopic:** [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[math/db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]]
+**Formalization of the subtopic:** [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]]
 
 ## The fundamental theorem of calculus
 
@@ -503,7 +503,7 @@ The third corollary is linearity. The lemma `ftc_difference` gives the increment
 
 The fourth corollary is the absolute estimate. The lemma `ftc_absolute_value_bound` (`FTC.v`): for $|f'|\le M$ the Riemann sum of the derivative does not exceed $M\cdot(b-a)$ in absolute value. This is the FTC form of the estimate of § 5.4.4, now applied to the derivative. It will be needed in § 6.5: in the product rule and in integration by parts the factors will have to be bounded, and this lemma gives the needed control.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Formalization of the subtopic:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Integration by parts
 
@@ -543,7 +543,7 @@ f(\text{end})^2 - f(a)^2$, and `ibp_identity` a formula with the identity factor
 
 The geometric and operational meaning of integration by parts is worth naming directly. The formula redistributes the derivative between the factors: the derivative can be *transferred* from one function to the other—at the price of the boundary term $fg |_a^b$. This is a direct corollary of the product rule integrated over the interval: since the increment of the product breaks up into two contributions, $f'g$ and $fg'$, knowing the increment of the product and one of the integrals, we restore the other. Transferring differentiation from factor to factor is exactly the device that in the analysis of functions of several variables will become the definition of the *weak* derivative; the chapter will return to this bridge in § 6.7.
 
-**Formalization of the subtopic:** [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Formalization of the subtopic:** [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## The antiderivative and change of variables
 
@@ -565,7 +565,7 @@ The regularity on which the FTC estimates stand forms a hierarchy, but it must b
 
 Beyond this, one should be careful. The file does not contain a separate theorem of the form “`udiff_on` $\Rightarrow$ `Lipschitz_on`” in standard form, and the hierarchy should not be presented as a ready chain. What is there for certain: `lipschitz_bounded`—the boundedness of a function if it is already Lipschitz; `udiff_implies_bounded`—an estimate of the values through the layer of the mean value theorem. For uniformly differentiable functions there are grid and MVT estimates of increments (for example, `bounded_deriv_bounded_increment` from § 5.4 and its relatives), but this is not one simple theorem “uniformly differentiable, hence Lipschitz.” The connection with § 5.3, where the Lipschitz property was introduced as a condition, and with § 5.4, where MVT estimates of increments close to Lipschitz ones were derived from a bounded derivative, rests precisely on these particular lemmas, not on a single implication.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Formalization of the subtopic:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## The duality of derivative and integral; weak derivatives
 
@@ -593,7 +593,7 @@ The integration by parts of § 6.5 opens a door into analysis that goes beyond t
 
 Let us stress with the utmost clarity: the supporting files of this chapter have *no* weak derivatives and no Sobolev spaces. Integration by parts shows only the *formal pattern* they need—the transfer of differentiation with a boundary term. These notions themselves are a motivating program for future parts of the volume, not the proved content of `FTC.v` or `IntegralApplications.v`. We name the direction without attributing to the repository what it does not yet contain. In the terms of the analysis of § 6.1.5, integration by parts is a rule (Rule) that transfers differentiation; it only sketches the pattern of weak derivatives, without building them.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Formalization of the subtopic:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Multiple integrals: Fubini's theorem
 
@@ -752,15 +752,15 @@ What follows are directions for which the step Fubini is the first finite protot
 
 *Applications.* The continuous Fubini, once it is assembled, is relied on by: the computation of volumes of multidimensional bodies; the reduction of multidimensional equations (in particular PDEs) to one-dimensional ones; the Laplace and Fourier transforms (Part VII); the construction of product measure (Part VI). All this is a perspective lying beyond the present chapter, not its consequences.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/DominatedConvergence.v.md|DominatedConvergence.v]] · [[math/db/src/analysis/FubiniProcess.v.md|FubiniProcess.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]]
+**Formalization of the subtopic:** [[db/src/analysis/DominatedConvergence.v.md|DominatedConvergence.v]] · [[db/src/analysis/FubiniProcess.v.md|FubiniProcess.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]]
 
 ## Formalization of the Topic
 
-22 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/integral-calculus|formalization database]].
+22 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/integral-calculus|formalization database]].
 
-[[math/db/src/analysis/DominatedConvergence.v.md|DominatedConvergence.v]] · [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/analysis/FubiniProcess.v.md|FubiniProcess.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[math/db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/DominatedConvergence.v.md|DominatedConvergence.v]] · [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/analysis/FubiniProcess.v.md|FubiniProcess.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

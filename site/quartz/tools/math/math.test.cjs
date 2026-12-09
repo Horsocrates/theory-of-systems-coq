@@ -155,17 +155,20 @@ test('parseTaxonomy и validateCard: метки, slug, зарезервиров�
   assert.ok(r.warnings.some((w) => w.includes('thm')));
 });
 
-test('validateCard: ссылки на карточки — адрес базы math/db, файл есть в сборке', () => {
+test('validateCard: ссылки на карточки — адрес базы db, файл есть в сборке', () => {
   const tax = cards.parseTaxonomy('- tag: AI\n  title: { ru: "ИИ", en: "AI" }\n- tag: DataCompression\n  title: { ru: "С", en: "C" }\n', ['src']);
-  const links = 'См. [[math/src/B.v.md|B.v]], [[math/db/src/c.v.md|C.v]], [[math/db/src/Nope.v|Nope]], [[math/index|Математика]], [[math/Том Математика/01 Часть|I]] и `[[math/src/D.v.md]]`.';
+  const links = 'См. [[math/src/B.v.md|B.v]], [[db/src/c.v.md|C.v]], [[db/src/Nope.v|Nope]], [[math/db/src/c.v.md|old]], [[src/E.v.md|E]], '
+    + '[[math/index|Математика]], [[math/Том Математика/01 Часть|I]] и `[[math/src/D.v.md]]`.';
   const card = cards.parseCard(CARD.replace('Текст.', links), 'src/A.v');
   const entry = { parsed: { decls: [{ name: 'thm' }] } };
   const known = new Set(['src/a.v', 'src/c.v']);
   const r = cards.validateCard(card, { entry, tax, ref: 'main', has: (p) => known.has(p.toLowerCase()), roots: new Set(['src']) });
   const linkErr = r.errors.filter((e) => e.includes('[['));
-  assert.equal(linkErr.length, 2, linkErr.join('\n'));
-  assert.ok(linkErr.some((e) => e.includes('[[math/src/B.v.md]]') && e.includes('[[math/db/src/B.v.md]]')));
+  assert.equal(linkErr.length, 4, linkErr.join('\n'));
+  assert.ok(linkErr.some((e) => e.includes('[[math/src/B.v.md]]') && e.includes('[[db/src/B.v.md]]')));
   assert.ok(linkErr.some((e) => e.includes('src/Nope.v') && e.includes('нет в сборке')));
+  assert.ok(linkErr.some((e) => e.includes('[[math/db/src/c.v.md]]') && e.includes('[[db/src/c.v.md]]')));
+  assert.ok(linkErr.some((e) => e.includes('[[src/E.v.md]]') && e.includes('[[db/src/E.v.md]]')));
 });
 
 test('parseTaxonomy: дерево любой глубины, slug занят на любой глубине', () => {

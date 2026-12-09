@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/numbers/index|Numbers]]: 5 subtopics. The text is assembled from sections of chapters 3.2 and 3.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -141,7 +141,7 @@ One sign “$1$,” four modes. In counting, one is an atom; in integer marking,
 
 The double status of one has been resolved: at the level of marking one is a divisible interval, and commensurability over it is legitimate. But before building commensurable marking further, we must examine one special case—the one where commensurability is demanded with zero, with a denominator equal to the reference point. This is division by zero, and the next section is about it.
 
-**Formalization of the subtopic:** [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]]
+**Formalization of the subtopic:** [[db/src/CommensurationQ.v.md|CommensurationQ.v]]
 
 ## Division by zero as structural nonsense
 
@@ -187,7 +187,7 @@ Division by zero is not kept out of the rational numbers by a special exclusion 
 
 The special case has been examined: commensurability is given with a nonzero denominator, and this condition follows from what commensurability is, rather than being brought in by an exclusion. In E/R/R terms this is well-formedness: the denominator-role is a number of parts, and zero parts do not realize it (§ 2.8.3). Now commensurable marking can be recorded formally—we can see how the rational number appears in a rigorous construction. The next section is occupied with this.
 
-**Formalization of the subtopic:** [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]]
+**Formalization of the subtopic:** [[db/src/CommensurationQ.v.md|CommensurationQ.v]]
 
 ## The field of rational numbers
 
@@ -283,7 +283,7 @@ The natural numbers were not a field—there is not even subtraction everywhere 
 
 The rational numbers have been recognized as a field—a number system with four performable operations. The next section turns to what commensurable marking gives *inside* the unit interval—to its divisibility.
 
-**Formalization of the subtopic:** [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]]
+**Formalization of the subtopic:** [[db/src/CommensurationQ.v.md|CommensurationQ.v]]
 
 ## Divisibility of the unit segment
 
@@ -325,7 +325,7 @@ And the asymmetry of the two sides is the same as with the integers, and it must
 
 Commensurable marking has been gone through to the end: it has been built, recorded, recognized as a field, and its divisibility inside the unit interval has been shown. Next the chapter sums up and outlines what unfolds beyond the rational numbers. This is the subject of the concluding section.
 
-**Formalization of the subtopic:** [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]]
+**Formalization of the subtopic:** [[db/src/CommensurationQ.v.md|CommensurationQ.v]]
 
 ## Countability of the rationals: the Calkin–Wilf tree
 
@@ -652,15 +652,15 @@ With this the boundary is outlined. On one side of it are finite data: the natur
 
 The chapter has gone through the countability of the rational numbers—from the operational meaning of countability to the explicit traversal and to its ontological significance—and has outlined the boundary beyond which processes lie. It remains to bring together what has been covered and to outline the transition to the next chapter. With this the chapter concludes.
 
-**Formalization of the subtopic:** [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
+**Formalization of the subtopic:** [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
 
 ## Formalization of the Topic
 
-5 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/rational-numbers|formalization database]].
+5 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/rational-numbers|formalization database]].
 
-[[math/db/src/CommensurationQ.v.md|CommensurationQ.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/stdlib/RingField.v.md|RingField.v]] · [[math/db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
+[[db/src/CommensurationQ.v.md|CommensurationQ.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[db/src/stdlib/RingField.v.md|RingField.v]] · [[db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

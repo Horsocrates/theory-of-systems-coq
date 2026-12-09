@@ -172,26 +172,29 @@ function validateCard(card, ctx) {
   return { errors, warnings };
 }
 
-// Ссылки на другие карточки: [[math/db/<файл>.v.md|…]] (база стоит на /math/db/ ветки «Математика»).
-// ctx.has(путь) — есть ли файл в сборке; ctx.roots — верхние папки кода (src, Architecture_of_Reasoning …).
+// Ссылки на другие карточки: [[db/<файл>.v.md|…]] (база формализации общая для разделов сайта — /db/, слово автора
+// 36-А от 09.12.2026; до него — /math/db/). ctx.has(путь) — есть ли файл в сборке; ctx.roots — верхние папки кода
+// (src, Architecture_of_Reasoning …).
 function cardLinkErrors(text, ctx) {
   const out = [];
   for (const m of text.matchAll(/\[\[([^\]|#\n]+)/g)) {
     const t = m[1].trim().replace(/\\$/, '');
-    if (!/^math\//i.test(t)) continue;
-    const rest = t.slice('math/'.length);
-    if (/^db\//i.test(rest)) {
-      const p = rest.slice('db/'.length).replace(/\.md$/i, '');
+    if (/^db\//i.test(t)) {
+      const p = t.slice('db/'.length).replace(/\.md$/i, '');
       if (/\.v$/i.test(p) && ctx.has && !ctx.has(p)) out.push(`[[${t}]] — файла ${p} нет в сборке ветки ${ctx.ref}`);
-    } else if (ctx.roots && ctx.roots.has(rest.split('/')[0].toLowerCase())) {
-      out.push(`[[${t}]] — карточки лежат в базе: [[math/db/${rest}]]`);
+    } else if (/^math\/db\//i.test(t)) {
+      out.push(`[[${t}]] — база формализации теперь на /db/: [[${t.slice('math/'.length)}]]`);
+    } else if (/^math\//i.test(t) && ctx.roots && ctx.roots.has(t.slice('math/'.length).split('/')[0].toLowerCase())) {
+      out.push(`[[${t}]] — карточки лежат в базе: [[db/${t.slice('math/'.length)}]]`);
+    } else if (ctx.roots && ctx.roots.has(t.split('/')[0].toLowerCase())) {
+      out.push(`[[${t}]] — карточки лежат в базе: [[db/${t}]]`);
     }
   }
   return out;
 }
 
 // Направления — дерево любой глубины: узел { tag, slug, title, about, parent, sub, depth }. Страница каждого узла —
-// /math/db/<slug> на любой глубине: перенос узла под другого родителя адреса не меняет, поэтому slug уникален во всём
+// /db/math/<slug> на любой глубине: перенос узла под другого родителя адреса не меняет, поэтому slug уникален во всём
 // дереве и не совпадает с папкой кода. all — все узлы в порядке обхода дерева (родитель раньше детей).
 const MAX_DEPTH = 8;
 function parseTaxonomy(text, reserved = []) {

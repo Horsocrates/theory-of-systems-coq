@@ -4,7 +4,7 @@ description: "Анализ › Интегральное исчисление: И
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 9 подтем. Текст собран из разделов глав 5.5, 5.6 и 5.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -344,7 +344,7 @@ $f$ — процесс этих точных значений. В разборе
 Такая лемма была бы естественным будущим мостом между ними. К
 сходимости процесса сумм мы вернёмся в § 5.5.
 
-**Формализация подтемы:** [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[math/db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]] · и ещё 1 — в [[math/db/integral-calculus|базе формализации]]
+**Формализация подтемы:** [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]] · и ещё 1 — в [[db/math/integral-calculus|базе формализации]]
 
 ## Свойства интеграла
 
@@ -495,7 +495,7 @@ $$
 интегральное чтение вторично и условно. Эти оценки готовят оценку
 сходимости § 5.5.
 
-**Формализация подтемы:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Формализация подтемы:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Интегрируемость как свойство Коши
 
@@ -680,7 +680,7 @@ $u=g(x)$ с произвольной гладкой $g$ — нет. Это че�
 очерченная конкретно: глава 5.6 развернёт правила интеграла в
 доказанных пределах, не приписывая теории большего, чем в ней есть.
 
-**Формализация подтемы:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Формализация подтемы:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Вычислительные примеры
 
@@ -743,7 +743,7 @@ $\int_0^1 1$, — но само приближение и есть объект:
 таким процессом, а точечное число в строгом смысле читается как класс
 эквивалентных процессов (как уточнялось в Главах IV.3–IV.4).
 
-**Формализация подтемы:** [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[math/db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]]
+**Формализация подтемы:** [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]]
 
 ## Основная теорема анализа
 
@@ -1177,7 +1177,7 @@ $f'\ge 0$ Риманова сумма производной неотрицат�
 требуют границ $M_f, M_g, M_{f'}, M_{g'}$ на значения функций и
 производных.
 
-**Формализация подтемы:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Формализация подтемы:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Интегрирование по частям
 
@@ -1250,7 +1250,7 @@ f(\text{конец})^2 - f(a)^2$, а `ibp_identity` — формулу с
 который в анализе функций многих переменных станет определением
 *слабой* производной; к этому мосту глава вернётся в § 6.7.
 
-**Формализация подтемы:** [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Формализация подтемы:** [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Первообразная и замена переменной
 
@@ -1315,7 +1315,7 @@ $f(cx+d)$ — сеточная основная теорема для сложн
 липшицевость вводилась как условие, и с § 5.4 получает единую
 импликацию: ограниченная производная влечёт липшицевость.
 
-**Формализация подтемы:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Формализация подтемы:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Двойственность производной и интеграла; слабые производные
 
@@ -1394,7 +1394,7 @@ $\int_a^b = \int_a^m + \int_m^b$. Доказательство — предъя�
 переносящее производность; оно лишь намечает паттерн слабых
 производных, не строя их.
 
-**Формализация подтемы:** [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
+**Формализация подтемы:** [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]]
 
 ## Кратные интегралы — теорема Фубини
 
@@ -1714,15 +1714,15 @@ $n$-мерный интеграл к одномерному шаг за шаго
 (Часть VII); построение меры произведения (Часть VI). Всё это —
 перспектива, лежащая за настоящей главой, а не её следствия.
 
-**Формализация подтемы:** [[math/db/src/analysis/DominatedConvergence.v.md|DominatedConvergence.v]] · [[math/db/src/analysis/FubiniProcess.v.md|FubiniProcess.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]]
+**Формализация подтемы:** [[db/src/analysis/DominatedConvergence.v.md|DominatedConvergence.v]] · [[db/src/analysis/FubiniProcess.v.md|FubiniProcess.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]]
 
 ## Формализация темы
 
-22 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/integral-calculus|базе формализации]].
+22 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/integral-calculus|базе формализации]].
 
-[[math/db/src/analysis/DominatedConvergence.v.md|DominatedConvergence.v]] · [[math/db/src/analysis/FTC.v.md|FTC.v]] · [[math/db/src/analysis/FubiniProcess.v.md|FubiniProcess.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[math/db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/DominatedConvergence.v.md|DominatedConvergence.v]] · [[db/src/analysis/FTC.v.md|FTC.v]] · [[db/src/analysis/FubiniProcess.v.md|FubiniProcess.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IntegralApplications.v.md|IntegralApplications.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessAnalysis.v.md|ProcessAnalysis.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessFTC.v.md|ProcessFTC.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RiemannIntegration.v.md|RiemannIntegration.v]] · [[db/src/stdlib/ProcessIntegration.v.md|ProcessIntegration.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

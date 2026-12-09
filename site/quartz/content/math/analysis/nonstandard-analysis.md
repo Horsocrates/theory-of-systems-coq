@@ -4,7 +4,7 @@ description: "Анализ › Нестандартный анализ: Беск
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 8 подтем. Текст собран из разделов глав 19.1, 19.2, 19.3, 19.4, 19.5 и 19.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -32,7 +32,7 @@ $n$ выполнено $|\delta_n|<\varepsilon$[^1].
 главе строго вскроет парадокс Беркли о «призраках исчезнувших величин»: призрак — это операция
 тени, берущаяся в конце, а не подмена нуля.
 
-**Формализация подтемы:** [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]]
+**Формализация подтемы:** [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]]
 
 ## Кольцо ростков и идеал бесконечно малых
 
@@ -74,7 +74,7 @@ $E\cdot O\sim 0$[^3].
 собирает четыре факта — $\delta$ ненулево-и-$\infty$-мало, $\omega\cdot\delta=1$, делители нуля,
 идеал — в одно машинно проверенное утверждение[^5].
 
-**Формализация подтемы:** [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]]
+**Формализация подтемы:** [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]]
 
 ## Стандартная часть (тень)
 
@@ -99,7 +99,7 @@ $1,-1,1,-1,…$ Он *ограничен*, но *не Коши* и **не име
 дважды: аддитивно — осциллятор без тени, мультипликативно — делитель нуля. Та же граница, две
 алгебраические формы.*
 
-**Формализация подтемы:** [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]]
+**Формализация подтемы:** [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]]
 
 ## Производная и интеграл через бесконечно малые
 
@@ -154,7 +154,7 @@ $f'=\st\!\big(\Delta f/\delta\big)$ — ОБЕ половины исчислен
 $\tfrac13-\tfrac1{2n}+\tfrac1{6n^2}$, тень $=\tfrac13$)[^14]. Общий $\int_0^1 x^n=\tfrac1{n+1}$ (суммы Фаульхабера/Бернулли) и интеграл
 произвольной гладкой функции остаются горизонтом — арена римановой теории интеграла.
 
-**Формализация подтемы:** [[math/db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[math/db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]]
+**Формализация подтемы:** [[db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]]
 
 ## Кольцо, а не поле — один зазор
 
@@ -218,7 +218,7 @@ $ℕ\to\mathrm{bool}$[^18].
 Делитель нуля — честная цена «кольца, а не поля»: машинный след того, что различение «велико/мало»
 оставлено неразрешённым. Закрыть его — следующая глава.
 
-**Формализация подтемы:** [[math/db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[math/db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
+**Формализация подтемы:** [[db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
 
 ## Ультрафильтр как движок роль-предела
 
@@ -281,7 +281,7 @@ Element-подобна, а 2-значная uf-мера — role-limit.*
 именно этим сильнее одноразового $\mathrm{LPO}$ (это фрагмент аксиомы выбора); даёт поле и полный
 перенос — но как **организующая роль**, а не предъявимый объект, и по консервативности устранимая.*
 
-**Формализация подтемы:** [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]]
+**Формализация подтемы:** [[db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]]
 
 ## Граница как обратимость; семя negb
 
@@ -358,7 +358,7 @@ role-limit-стороны $\negbb$ — тень запрещённого сам�
 *единица*; делитель нуля, Кантор и Рассел — все на role-limit-полюсе[^35]. Одна граница — обратимость; одна порождающая
 схема дальней стороны — антинеподвижность $\negbb$ $=$ тень P1.*
 
-**Формализация подтемы:** [[math/db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[math/db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[math/db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[math/db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[math/db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
+**Формализация подтемы:** [[db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
 
 ## Карта математики за границей
 
@@ -440,7 +440,7 @@ L3 (исключённого третьего) именно потому, что
 $\mathrm{negb}=$тень-P1 (Глава 5) — это **синтез**: компоненты классические (Ловер, Кантор,
 Рассел, двузначная мера Стоуна, $\det\pm1$). Подлинное — их сведение в один корень, машинно, не новые теоремы.*
 
-**Формализация подтемы:** [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]]
+**Формализация подтемы:** [[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]]
 
 ## Разбор E/R/R
 
@@ -649,11 +649,11 @@ $\delta=1/(n+1)$ *есть* (процесс, актуализуем); конкр
 
 ## Формализация темы
 
-15 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/nonstandard-analysis|базе формализации]].
+15 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/nonstandard-analysis|базе формализации]].
 
-[[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[math/db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[math/db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[math/db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]] · [[math/db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[math/db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[math/db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[math/db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
+[[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]] · [[db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

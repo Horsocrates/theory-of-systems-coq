@@ -4,7 +4,7 @@ description: "Геометрия › Геометрия и континуум: �
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/geometry/index|«Геометрия»]]: 2 подтемы. Текст собран из разделов главы 12.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -110,7 +110,7 @@ P4-запрета Часть XII не вводит — в отличие, ска
 ход «объект${}\to{}$процесс» ($ℝ$, $\overline{ℚ}$, многообразие) — один; тождество
 «дефект${}\to{}$кривизна${}\to{}$геометрическое чтение гравитации» — одно.*
 
-**Формализация подтемы:** [[math/db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[math/db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[math/db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[math/db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[math/db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · и ещё 6 — в [[math/db/geometry-continuum|базе формализации]]
+**Формализация подтемы:** [[db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · и ещё 6 — в [[db/math/geometry-continuum|базе формализации]]
 
 ## Разбор E/R/R
 
@@ -140,11 +140,11 @@ P4-запрета Часть XII не вводит — в отличие, ска
 
 ## Формализация темы
 
-28 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/geometry-continuum|базе формализации]].
+28 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/geometry-continuum|базе формализации]].
 
-[[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/algebra/RadicalTower.v.md|RadicalTower.v]] · [[math/db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[math/db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[math/db/src/physics/GraphCurvature.v.md|GraphCurvature.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[math/db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[math/db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[math/db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[math/db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[math/db/src/stdlib/PickTheorem.v.md|PickTheorem.v]] · [[math/db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]] · [[math/db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]] · [[math/db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]] · [[math/db/src/stdlib/RationalSphere.v.md|RationalSphere.v]] · [[math/db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
+[[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/algebra/RadicalTower.v.md|RadicalTower.v]] · [[db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[db/src/physics/GraphCurvature.v.md|GraphCurvature.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[db/src/stdlib/PickTheorem.v.md|PickTheorem.v]] · [[db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]] · [[db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]] · [[db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]] · [[db/src/stdlib/RationalSphere.v.md|RationalSphere.v]] · [[db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

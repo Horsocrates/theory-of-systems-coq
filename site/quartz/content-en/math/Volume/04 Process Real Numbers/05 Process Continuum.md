@@ -933,6 +933,6 @@ investigation.*
 
 Part: [[04 Process Real Numbers|Part IV. Process Real Numbers]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Logic]] · [[Formalization]]
+Concepts: [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/04 Process Real Numbers/04 Uncountability of Processes|Chapter 4. The Uncountability of Processes]] · [[math/Volume/04 Process Real Numbers/06 P4 as a Filter|Chapter 6. P4 as a Filter]] →

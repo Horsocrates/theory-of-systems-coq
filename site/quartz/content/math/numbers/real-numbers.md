@@ -4,7 +4,7 @@ description: "Числа › Действительные числа как пр
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/numbers/index|«Числа»]]: 8 подтем. Текст собран из разделов глав 2.1, 4.2, 4.3, 4.4 и 4.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -197,7 +197,7 @@ $p(k)$. Процесс никогда не предъявляется весь; 
 налицо конечный список, а бесконечен лишь незавершённый процесс их
 порождения.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]]
+**Формализация подтемы:** [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]]
 
 ## Условие Коши и тип действительного числа
 
@@ -753,7 +753,7 @@ Rocq-теорема и не утверждение о единственност
 эквивалентности представителей, и точка как такой класс, строит
 Глава 4.3.*
 
-**Формализация подтемы:** [[math/db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[math/db/src/process/ProcessNinePoint.v.md|ProcessNinePoint.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]]
+**Формализация подтемы:** [[db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[db/src/process/ProcessNinePoint.v.md|ProcessNinePoint.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]]
 
 ## Арифметика и порядок процессов
 
@@ -982,7 +982,7 @@ $a \mathbin{\sim\mkern-3mu\sim} a'$ и $b \mathbin{\sim\mkern-3mu\sim} b'$,
 полевая структура с *тотальным* делением — не пробел, который
 надо закрыть, а граница самого конструктивного понятия числа.[^6]
 
-**Формализация подтемы:** [[math/db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[math/db/src/RealField.v.md|RealField.v]] · [[math/db/src/RealFieldApart.v.md|RealFieldApart.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]]
+**Формализация подтемы:** [[db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[db/src/RealField.v.md|RealField.v]] · [[db/src/RealFieldApart.v.md|RealFieldApart.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]]
 
 ## Признаки сходимости процесса
 
@@ -1125,7 +1125,7 @@ $r^n$ при $r < 1$, сходимость не просто гарантиро�
 бесконечности: `CauchyReal.v` в своей основе несёт ноль аксиом,
 построение конструктивно над $ℚ$.
 
-**Формализация подтемы:** [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessBounds.v.md|ProcessBounds.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/RealPointComplete.v.md|RealPointComplete.v]]
+**Формализация подтемы:** [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessBounds.v.md|ProcessBounds.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/RealPointComplete.v.md|RealPointComplete.v]]
 
 ## Точка как класс эквивалентности процессов
 
@@ -1941,7 +1941,7 @@ Rocq-типом не строится — по $P4$, не по нехватке 
 к континуальному пределу решёточных моделей `foundation/ContinuumLimitIsReal.v`). Сколько
 всего таких классов — счётно или несчётно — разбирает Глава IV.4.*
 
-**Формализация подтемы:** [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/foundation/ContinuumLimitIsReal.v.md|ContinuumLimitIsReal.v]] · [[math/db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessNinePoint.v.md|ProcessNinePoint.v]] · [[math/db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[math/db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/foundation/ContinuumLimitIsReal.v.md|ContinuumLimitIsReal.v]] · [[db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessNinePoint.v.md|ProcessNinePoint.v]] · [[db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## 0,999… и 1 — два процесса одного класса
 
@@ -2323,7 +2323,7 @@ $P4$). Элементы — сами акты различения, которы
 проверка всего построения: если точка как класс работает, то самый
 спорный школьный пример должен в ней проясниться.
 
-**Формализация подтемы:** [[math/db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[math/db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[math/db/src/foundation/CountingSideSynthesis.v.md|CountingSideSynthesis.v]] · [[math/db/src/foundation/NumberIsVolume.v.md|NumberIsVolume.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[math/db/src/process/ProcessNinePoint.v.md|ProcessNinePoint.v]]
+**Формализация подтемы:** [[db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[db/src/foundation/CountingSideSynthesis.v.md|CountingSideSynthesis.v]] · [[db/src/foundation/NumberIsVolume.v.md|NumberIsVolume.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[db/src/process/ProcessNinePoint.v.md|ProcessNinePoint.v]]
 
 ## Несчётность процессов — трисекция и диагональ
 
@@ -3052,7 +3052,7 @@ $\neg \texttt{process\_equiv}$, и эта импликация доказана.
 ролями-классами Главы 4.3 разбор § 4.8.2 сводит воедино: счёт ведётся
 по классам, а диагональ предъявляет новый класс-роль.
 
-**Формализация подтемы:** [[math/db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
+**Формализация подтемы:** [[db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
 ## Процессный континуум — бинарные процессы
 
@@ -3388,15 +3388,15 @@ Theorem binary_processes_not_enumerable :
 расчищает площадку для главного. Несчётность установлена; теперь
 вопрос не «сколько» процессов, а *как устроены* их совокупности.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Формализация подтемы:** [[db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## Формализация темы
 
-33 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/real-numbers|базе формализации]].
+33 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/real-numbers|базе формализации]].
 
-[[math/db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[math/db/src/foundation/ContinuumLimitIsReal.v.md|ContinuumLimitIsReal.v]] · [[math/db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[math/db/src/foundation/CountingSideSynthesis.v.md|CountingSideSynthesis.v]] · [[math/db/src/foundation/NumberIsVolume.v.md|NumberIsVolume.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/process/ProcessBounds.v.md|ProcessBounds.v]] · [[math/db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[math/db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[math/db/src/process/ProcessNinePoint.v.md|ProcessNinePoint.v]] · [[math/db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/RealField.v.md|RealField.v]] · [[math/db/src/RealFieldApart.v.md|RealFieldApart.v]] · [[math/db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[math/db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
+[[db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[db/src/foundation/ContinuumLimitIsReal.v.md|ContinuumLimitIsReal.v]] · [[db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[db/src/foundation/CountingSideSynthesis.v.md|CountingSideSynthesis.v]] · [[db/src/foundation/NumberIsVolume.v.md|NumberIsVolume.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[db/src/process/ProcessBounds.v.md|ProcessBounds.v]] · [[db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[db/src/process/ProcessNinePoint.v.md|ProcessNinePoint.v]] · [[db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[db/src/RealField.v.md|RealField.v]] · [[db/src/RealFieldApart.v.md|RealFieldApart.v]] · [[db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/foundations/index|Foundations of Mathematics]]: 4 subtopics. The text is assembled from sections of chapters 10.6, 18.1, 18.2, 18.3 and 18.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -111,7 +111,7 @@ Take the Law of Excluded Middle. Under it the question of storey 1 is decided *f
 
 This is the exact sense in which “the P4 optics is finer than the classical one.” It is neither a new theorem nor a dispute with classical mathematics; it is a known meta-fact—*classically flat, constructively graded*—made explicit by machine. For us it matters in principle: *the depth of the process hierarchy is a property of processes, readable only by a processual view*. Whoever accepts completed infinity for free (through the Law of Excluded Middle) does not see that different storeys require different measures of it—for them everything is already completed. P4, by declining completedness for free, makes the measure visible.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]]
+**Formalization of the subtopic:** [[db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]]
 
 ## The determinacy of games
 
@@ -161,7 +161,7 @@ The honest measure is the same everywhere. These results are classically conside
 
 *Without choice, the wqo results (Higman, Kruskal—for concrete families) and finite (Zermelo) determinacy are provable too. These are the constructive cores of “high” theorems, not their full generality.*
 
-**Formalization of the subtopic:** [[math/db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Hierarchy as a process
 
@@ -297,11 +297,11 @@ With this the role-limit side receives its process form. The final synthesis of 
 
 ## Formalization of the Topic
 
-13 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/constructive-hierarchies|formalization database]].
+13 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/constructive-hierarchies|formalization database]].
 
-[[math/db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[math/db/src/foundation/ProcessHierarchyCore.v.md|ProcessHierarchyCore.v]] · [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[db/src/foundation/ProcessHierarchyCore.v.md|ProcessHierarchyCore.v]] · [[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/computation/index|Theory of Computation]]: 1 subtopic. The text is assembled from sections of chapter 15.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -34,15 +34,15 @@ Hence the main open question: does *cheap verification* always imply *cheap sear
 
 We hold to this strictly and honestly. In our system this question is *named*—as a *predicate*-definition “NP collapses into P”—but it is **not solved** and is not declared solved.[^1] The chapter gives a *lens*—verification is an Element, search is a price, $\mathrm{P}=\mathrm{NP}$ asks whether the price of search reduces to the price of verification—but not a proof and not a survey of complexity theory. We *pose* the question in the Element / price frame, and there we honestly stop.
 
-**Formalization of the subtopic:** [[math/db/src/cs/PvsNP_Framing.v.md|PvsNP_Framing.v]]
+**Formalization of the subtopic:** [[db/src/cs/PvsNP_Framing.v.md|PvsNP_Framing.v]]
 
 ## Formalization of the Topic
 
-1 file: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/complexity|formalization database]].
+1 file: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/complexity|formalization database]].
 
-[[math/db/src/cs/PvsNP_Framing.v.md|PvsNP_Framing.v]]
+[[db/src/cs/PvsNP_Framing.v.md|PvsNP_Framing.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

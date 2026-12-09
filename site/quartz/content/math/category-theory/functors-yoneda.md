@@ -4,7 +4,7 @@ description: "Теория категорий › Функторы и лемма
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/category-theory/index|«Теория категорий»]]: 3 подтемы. Текст собран из разделов главы 14.2 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -40,7 +40,7 @@ $F(\mathrm{id})=\mathrm{id}$ и $F(g\circ f)=F(g)\circ F(f)$.
 $c/2^n$. Сами производные функторы $R^nF$ — резольвента, функтор и его производные —
 в формализации не построены: это горизонт.[^2]
 
-**Формализация подтемы:** [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]]
+**Формализация подтемы:** [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]]
 
 ## Естественные преобразования
 
@@ -82,7 +82,7 @@ $[\mathcal{C},\mathcal{D}]$. Поэтому рефлексивность, сим
 (диаграммный обход, 0 аксиом). Правило конституирует объект (обратный изоморфизм), не позволяя ему быть
 «неестественным».
 
-**Формализация подтемы:** [[math/db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[math/db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]]
+**Формализация подтемы:** [[db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]]
 
 ## Лемма Йонеды и вложение Йонеды
 
@@ -159,15 +159,15 @@ $\mathcal{C}^{\mathrm{op}}\to[\mathcal{C},\mathbf{Set}_v]$ (`uyoneda`): обра
 во все множества» — лестница уровней, и каждая её ступень — завершённая категория с законами. Стена
 стоит у записи `Category` с одной парой уровней на все категории; её место — в карте границ 14.7.
 
-**Формализация подтемы:** [[math/db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[math/db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[math/db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Формализация подтемы:** [[db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## Формализация темы
 
-8 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/functors-yoneda|базе формализации]].
+8 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/functors-yoneda|базе формализации]].
 
-[[math/db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[math/db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[math/db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[math/db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]]
+[[db/src/category/FunctorCategory.v.md|FunctorCategory.v]] · [[db/src/category/NaturalIsomorphism.v.md|NaturalIsomorphism.v]] · [[db/src/category/YonedaEmbedding.v.md|YonedaEmbedding.v]] · [[db/src/category/YonedaLemma.v.md|YonedaLemma.v]] · [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/D1_DerivedFunctor.v.md|D1_DerivedFunctor.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 14 subtopics. The text is assembled from sections of chapters 7.1, 7.2, 7.3, 7.4 and 7.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -66,7 +66,7 @@ On the process L<sup>2</sup> this is a statement about the *interchange of a dou
 
 *The Fourier coefficient $c_k$ is not a “part” of the function $f$ and not a self-standing object but a role: the coordinate of $f$ in the direction $e_k$, the value that the rule $\inner{e_k}{\cdot}$ assigns to the function. An expansion is a process of reading off such coordinates, direction by direction.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessBestApproximation.v.md|ProcessBestApproximation.v]] · [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessBestApproximation.v.md|ProcessBestApproximation.v]] · [[db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
 
 ## Bessel's inequality and best approximation
 
@@ -129,7 +129,7 @@ When does the error reach zero? If and only if Parseval’s identity $\sum_{k<K}
 
 *The convergence of a Fourier series to the function is the decrease of the error to zero, and zero error is Parseval, is completeness. For a complete finite system the goal is reached exactly in a finite number of steps; the infinite case is the limit of this process, a boundary.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
 
 ## Parseval's identity and completeness
 
@@ -173,7 +173,7 @@ $\sum_{k<2} c_k^2 = 3^2 + 4^2 = 25 = \norm{f}^2$—completeness on two coordinat
 
 The boundary lies exactly where completed infinity appears. Parseval for an *infinite* basis ($K,N\to\infty$), the claim that the closed span of the system is the whole space, and the unconditional equality for a completed orthonormal basis—all of these are role-limits: ToS does not build a completed basis.[^14] What is proved is finite: the completeness criterion on $N$ coordinates. This is enough to conduct the theory of Fourier series as a theory of *truncations* (Chapter 7.4) without summoning the completed series into existence.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[math/db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]]
 
 ## The Walsh–Hadamard transform
 
@@ -256,7 +256,7 @@ $\pm1$ that is *computed*. Where trigonometry relies on the analysis of transcen
 
 It is precisely this that makes Walsh–Hadamard the point of support of rational harmony: an orthogonal system on which the whole abstract theory of Chapter 7.1 (coefficients, projection, Bessel, Parseval) is literally fulfilled, and each of its premises, $\inner{e_i}{e_j}=N\delta_{ij}$, is not a postulate but a proved equality.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[math/db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]]
 
 ## Walsh functions: characters of the Boolean cube
 
@@ -286,7 +286,7 @@ $\oplus$ into multiplication. The “frequency” $i$ is not a number but a *lab
 
 From this one sees in what exact sense Walsh is not a “simplified imitation” of Fourier but its full-fledged sibling. The structure is one and the same: *an orthogonal basis of characters of an abelian group*—and after the normalization $1/\sqrt N$ it becomes orthonormal; in the Walsh layer the orthogonal structure itself is rational, while the normalization is moved out as a separate boundary. Only the group changes: instead of the circle $\mathbb T$ (or $ℤ_N$ with roots of unity), the Boolean cube $ℤ_2^{ n}$. The circle drags transcendence and complexity along with it; the cube remains in ℚ. What in Fourier analysis rests on the character property is the conservation of energy and the convolution theorem. We have already conserved energy; the convolution theorem $H(f\ast g)=(Hf)\cdot(Hg)$ rests on the same character and is proved *for all* $2^k$—through the reindexing of a finite sum under the XOR bijection—and is unfolded in Chapter 7.5.[^20]
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[math/db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[math/db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[math/db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]]
 
 ## Energy conservation: the discrete Plancherel theorem
 
@@ -320,7 +320,7 @@ First, the gate is an *involution*: $H^2=I$; applied twice, it returns the initi
 
 *The conservation of energy is an exact rational fact ($\norm{Hf}^2=N\norm{f}^2$); the quantum Hadamard gate is the normalized Walsh transform on two points. The only irrationality, the normalization $1/\sqrt N$, is separated and marked; the structure of the gate (involution, superposition) is rational.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]]
 
 ## Trigonometry and the complex DFT: where the boundary lies
 
@@ -427,7 +427,7 @@ All three are *one and the same* theory of characters; only the group differs, a
 
 This is the same diagnosis that guided Part IV: where a loss seems to be, there is in fact a renunciation of a completed object (here, of a group with transcendental characters) with all the constructive content preserved.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/FourierBasis.v.md|FourierBasis.v]] · [[math/db/src/analysis/FourierBranchSynthesis.v.md|FourierBranchSynthesis.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]] · [[math/db/src/process/ProcessDiscreteTrig.v.md|ProcessDiscreteTrig.v]] · [[math/db/src/process/ProcessFourierSeriesL2.v.md|ProcessFourierSeriesL2.v]] · [[math/db/src/process/ProcessGaussianQ.v.md|ProcessGaussianQ.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]] · [[math/db/src/stdlib/ChebyshevConnection.v.md|ChebyshevConnection.v]] · [[math/db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[math/db/src/stdlib/GaussianMUB.v.md|GaussianMUB.v]] · and 2 more in the [[math/db/harmonic-analysis|formalization database]]
+**Formalization of the subtopic:** [[db/src/analysis/FourierBasis.v.md|FourierBasis.v]] · [[db/src/analysis/FourierBranchSynthesis.v.md|FourierBranchSynthesis.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]] · [[db/src/process/ProcessDiscreteTrig.v.md|ProcessDiscreteTrig.v]] · [[db/src/process/ProcessFourierSeriesL2.v.md|ProcessFourierSeriesL2.v]] · [[db/src/process/ProcessGaussianQ.v.md|ProcessGaussianQ.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]] · [[db/src/stdlib/ChebyshevConnection.v.md|ChebyshevConnection.v]] · [[db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[db/src/stdlib/GaussianMUB.v.md|GaussianMUB.v]] · and 2 more in the [[db/math/harmonic-analysis|formalization database]]
 
 ## Fourier series in L²: convergence of truncations
 
@@ -488,7 +488,7 @@ The squared truncation error equals *exactly* the discarded tail energy, the ene
 
 *The provable core of L<sup>2</sup> convergence is control of the tail energy: it is nonnegative, does not increase when coefficients are added, and vanishes exactly at Parseval. Each step is an exact rational identity; no completed limit is required for these statements.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[math/db/src/process/ProcessFourierConvergenceStd.v.md|ProcessFourierConvergenceStd.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[db/src/process/ProcessFourierConvergenceStd.v.md|ProcessFourierConvergenceStd.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
 
 ## The Haar system
 
@@ -546,7 +546,7 @@ Here runs an important boundary that is easy to miss. The proved core is truncat
 
 *Compression error = discarded energy is an exact rational identity (for Walsh), and a band-limited signal is compressed without loss. The proved core is truncation by the first $K$; selecting the best $K$ by magnitude is a separate layer of sorting, an honest boundary.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[math/db/src/process/ProcessWalshCompaction.v.md|ProcessWalshCompaction.v]] · [[math/db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[db/src/process/ProcessWalshCompaction.v.md|ProcessWalshCompaction.v]] · [[db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]]
 
 ## The fast transform
 
@@ -560,7 +560,7 @@ What is proved is the main thing: *the fast butterfly gives exactly the same res
 
 *Fast Walsh is a process-algorithm provably equal to the matrix transform (exactly over ℚ, all $2^k$). The estimate $O(N\log N)$ itself is an operational property (a count of steps); it is read on top of the proved equality but does not enter the equational core.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessFastWalsh.v.md|ProcessFastWalsh.v]] · [[math/db/src/process/ProcessFastWalshCost.v.md|ProcessFastWalshCost.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessFastWalsh.v.md|ProcessFastWalsh.v]] · [[db/src/process/ProcessFastWalshCost.v.md|ProcessFastWalshCost.v]] · [[db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]]
 
 ## Convolution
 
@@ -586,7 +586,7 @@ The proof is the culmination of the group view of Chapter 7.2: convolution turns
 
 *The convolution theorem $H(f\ast g)=(Hf)\cdot(Hg)$, the seal of genuine Fourier, holds for Walsh exactly over ℚ for all $2^k$. Its source is the character property of the group; its consequence is fast convolution through the fast transform.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[math/db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[math/db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]]
 
 ## Rational harmonic analysis: the summary
 
@@ -611,7 +611,7 @@ Part VII is not an end in itself: it prepares the spectral language for what fol
 
 With this Part VII is closed. The next part goes beyond harmonic analysis, to differential equations on processes, while keeping the recurring method of the volume: every analytic object is a process that can be carried to any precision, not a completed object.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]]
 
 ## E/R/R Analysis
 
@@ -786,11 +786,11 @@ The system is well-formed: each component is in one E/R/R category, and there is
 
 ## Formalization of the Topic
 
-48 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/harmonic-analysis|formalization database]].
+48 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/harmonic-analysis|formalization database]].
 
-[[math/db/src/analysis/FourierBasis.v.md|FourierBasis.v]] · [[math/db/src/analysis/FourierBranchSynthesis.v.md|FourierBranchSynthesis.v]] · [[math/db/src/process/ProcessBestApproximation.v.md|ProcessBestApproximation.v]] · [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]] · [[math/db/src/process/ProcessDiscreteTrig.v.md|ProcessDiscreteTrig.v]] · [[math/db/src/process/ProcessFastWalsh.v.md|ProcessFastWalsh.v]] · [[math/db/src/process/ProcessFastWalshCost.v.md|ProcessFastWalshCost.v]] · [[math/db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[math/db/src/process/ProcessFourierConvergenceStd.v.md|ProcessFourierConvergenceStd.v]] · [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessFourierSeriesL2.v.md|ProcessFourierSeriesL2.v]] · [[math/db/src/process/ProcessFourierSynthesis.v.md|ProcessFourierSynthesis.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessGaussianQ.v.md|ProcessGaussianQ.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[math/db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[math/db/src/process/ProcessWalshCompaction.v.md|ProcessWalshCompaction.v]] · [[math/db/src/process/ProcessWalshConvolution.v.md|ProcessWalshConvolution.v]] · [[math/db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[math/db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]] · [[math/db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]] · [[math/db/src/stdlib/ChebyshevConnection.v.md|ChebyshevConnection.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/compression/CompressionPipeline.v.md|CompressionPipeline.v]] · [[math/db/src/stdlib/compression/SpectralCompression.v.md|SpectralCompression.v]] · [[math/db/src/stdlib/compression/VerifiedQuantization.v.md|VerifiedQuantization.v]] · [[math/db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[math/db/src/stdlib/GaussianMUB.v.md|GaussianMUB.v]] · [[math/db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]] · [[math/db/src/stdlib/PiSynthesis.v.md|PiSynthesis.v]] · [[math/db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/analysis/FourierBasis.v.md|FourierBasis.v]] · [[db/src/analysis/FourierBranchSynthesis.v.md|FourierBranchSynthesis.v]] · [[db/src/process/ProcessBestApproximation.v.md|ProcessBestApproximation.v]] · [[db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]] · [[db/src/process/ProcessDiscreteTrig.v.md|ProcessDiscreteTrig.v]] · [[db/src/process/ProcessFastWalsh.v.md|ProcessFastWalsh.v]] · [[db/src/process/ProcessFastWalshCost.v.md|ProcessFastWalshCost.v]] · [[db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[db/src/process/ProcessFourierConvergenceStd.v.md|ProcessFourierConvergenceStd.v]] · [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessFourierSeriesL2.v.md|ProcessFourierSeriesL2.v]] · [[db/src/process/ProcessFourierSynthesis.v.md|ProcessFourierSynthesis.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessGaussianQ.v.md|ProcessGaussianQ.v]] · [[db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[db/src/process/ProcessWalshCompaction.v.md|ProcessWalshCompaction.v]] · [[db/src/process/ProcessWalshConvolution.v.md|ProcessWalshConvolution.v]] · [[db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]] · [[db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]] · [[db/src/stdlib/ChebyshevConnection.v.md|ChebyshevConnection.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/compression/CompressionPipeline.v.md|CompressionPipeline.v]] · [[db/src/stdlib/compression/SpectralCompression.v.md|SpectralCompression.v]] · [[db/src/stdlib/compression/VerifiedQuantization.v.md|VerifiedQuantization.v]] · [[db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[db/src/stdlib/GaussianMUB.v.md|GaussianMUB.v]] · [[db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]] · [[db/src/stdlib/PiSynthesis.v.md|PiSynthesis.v]] · [[db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]] · [[db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

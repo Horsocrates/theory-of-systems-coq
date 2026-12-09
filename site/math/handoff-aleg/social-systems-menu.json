@@ -1,0 +1,151 @@
+{
+  "format": "section-menu/1",
+  "section": "social-systems",
+  "source": "site/social-systems/taxonomy.yaml + content/social-systems (tools/math/branch.cjs build)",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
+  "title": {
+    "ru": "Социальные Системы",
+    "en": "Social Systems"
+  },
+  "url": "/social-systems",
+  "url_en": "/en/social-systems",
+  "groups": [
+    {
+      "id": "overview",
+      "ru": "Обзор",
+      "en": "Overview",
+      "url": "/social-systems",
+      "url_en": "/en/social-systems",
+      "items": [
+        {
+          "ru": "Этимология",
+          "en": "Etymology",
+          "url": "/social-systems#etimologiya",
+          "url_en": "/en/social-systems#etymology",
+          "url_dev": "/social-systems#этимология"
+        },
+        {
+          "ru": "Определение",
+          "en": "Definition",
+          "url": "/social-systems#opredelenie",
+          "url_en": "/en/social-systems#definition",
+          "url_dev": "/social-systems#определение"
+        },
+        {
+          "ru": "Открытая система и её оператор",
+          "en": "The Open System and Its Operator",
+          "url": "/social-systems#otkrytaya-sistema-i-eyo-operator",
+          "url_en": "/en/social-systems#the-open-system-and-its-operator",
+          "url_dev": "/social-systems#открытая-система-и-её-оператор"
+        },
+        {
+          "ru": "Разбор системы",
+          "en": "The Analysis of the System",
+          "url": "/social-systems#razbor-sistemy",
+          "url_en": "/en/social-systems#the-analysis-of-the-system",
+          "url_dev": "/social-systems#разбор-системы"
+        },
+        {
+          "ru": "Наше определение",
+          "en": "Our Definition",
+          "url": "/social-systems#nashe-opredelenie",
+          "url_en": "/en/social-systems#our-definition",
+          "url_dev": "/social-systems#наше-определение"
+        },
+        {
+          "ru": "Системы",
+          "en": "The Systems",
+          "url": "/social-systems#sistemy",
+          "url_en": "/en/social-systems#the-systems",
+          "url_dev": "/social-systems#системы"
+        },
+        {
+          "ru": "Управление как садовник",
+          "en": "Governance as a Gardener",
+          "url": "/social-systems#upravlenie-kak-sadovnik",
+          "url_en": "/en/social-systems#governance-as-a-gardener",
+          "url_dev": "/social-systems#управление-как-садовник"
+        },
+        {
+          "ru": "Гильдия",
+          "en": "The Guild",
+          "url": "/social-systems#gildiya",
+          "url_en": "/en/social-systems#the-guild",
+          "url_dev": "/social-systems#гильдия"
+        },
+        {
+          "ru": "Функции: образование, право, созидание",
+          "en": "Functions: Education, Law, Creation",
+          "url": "/social-systems#funktsii-obrazovanie-pravo-sozidanie",
+          "url_en": "/en/social-systems#functions-education-law-creation",
+          "url_dev": "/social-systems#функции-образование-право-созидание"
+        },
+        {
+          "ru": "Управление и координация",
+          "en": "Governance and Coordination",
+          "url": "/social-systems#upravlenie-i-koordinatsiya",
+          "url_en": "/en/social-systems#governance-and-coordination",
+          "url_dev": "/social-systems#управление-и-координация"
+        },
+        {
+          "ru": "Синтез",
+          "en": "Synthesis",
+          "url": "/social-systems#sintez",
+          "url_en": "/en/social-systems#synthesis",
+          "url_dev": "/social-systems#синтез"
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "ru": "Системы",
+      "en": "Systems",
+      "url": null,
+      "url_en": null,
+      "items": [
+        {
+          "ru": "Экономика",
+          "en": "Economy",
+          "url": "/social-systems/economy",
+          "url_en": "/en/social-systems/economy",
+          "url_dev": "/social-systems/экономика"
+        },
+        {
+          "ru": "Политика",
+          "en": "Politics",
+          "url": "/social-systems/politics",
+          "url_en": "/en/social-systems/politics",
+          "url_dev": "/social-systems/политика"
+        },
+        {
+          "ru": "Право",
+          "en": "Law",
+          "url": "/social-systems/law",
+          "url_en": "/en/social-systems/law",
+          "url_dev": "/social-systems/право"
+        },
+        {
+          "ru": "Образование",
+          "en": "Education",
+          "url": "/social-systems/education",
+          "url_en": "/en/social-systems/education",
+          "url_dev": "/social-systems/образование"
+        },
+        {
+          "ru": "Технологии",
+          "en": "Technologies",
+          "url": "/social-systems/technologies",
+          "url_en": "/en/social-systems/technologies",
+          "url_dev": "/social-systems/технологии"
+        },
+        {
+          "ru": "Пространства",
+          "en": "Spaces",
+          "url": "/social-systems/spaces",
+          "url_en": "/en/social-systems/spaces",
+          "url_dev": "/social-systems/пространства"
+        }
+      ]
+    }
+  ]
+}

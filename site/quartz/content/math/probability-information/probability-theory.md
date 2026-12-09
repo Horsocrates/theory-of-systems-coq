@@ -4,7 +4,7 @@ description: "Вероятность и информация › Теория в
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/probability-information/index|«Вероятность и информация»]]: 7 подтем. Текст собран из разделов глав 17.3 и 17.4 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -43,7 +43,7 @@ generatedBy: "math-topics"
 список исходов; Байес — правило, как именно перераспределить веса. Никакой
 завершённой бесконечности здесь нет: вход конечен, пересчёт конечен.
 
-**Формализация подтемы:** [[math/db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]]
+**Формализация подтемы:** [[db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]]
 
 ## Заблуждения как структурная невозможность
 
@@ -109,7 +109,7 @@ $P(H\mid E)=P(E\mid H)$ законно лишь когда $P(H)=P(E)$, что �
 чисел Фибоначчи* через композицию переходов — комбинаторика Главы 1 и движение
 здесь встречаются[^8]. Всё это — точная ℚ-арифметика на матрицах $2\times 2$: Element.
 
-**Формализация подтемы:** [[math/db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]]
+**Формализация подтемы:** [[db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]]
 
 ## Дважды стохастические матрицы и мажоризация
 
@@ -135,7 +135,7 @@ $P(H\mid E)=P(E\mid H)$ законно лишь когда $P(H)=P(E)$, что �
 его *предельное* (стационарное) распределение и время перемешивания в общей
 форме — сторона предела-роли, к которой процесс лишь приближается.
 
-**Формализация подтемы:** [[math/db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[math/db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[math/db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
+**Формализация подтемы:** [[db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
 
 ## Разбор E/R/R
 
@@ -210,11 +210,11 @@ Elements; пересечений нет. Самоприменения нет: п
 
 ## Формализация темы
 
-5 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/probability-theory|базе формализации]].
+5 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/probability-theory|базе формализации]].
 
-[[math/db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]] · [[math/db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]] · [[math/db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[math/db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[math/db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
+[[db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]] · [[db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]] · [[db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

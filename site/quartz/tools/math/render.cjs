@@ -1,14 +1,17 @@
 // render.cjs — страницы базы формализации (Markdown для Quartz): карточка файла, папка, направление, главная базы.
-// База стоит на ветке сайта «Математика»: адреса /math/db/… (BASE); остальное в /math/ — проза ветки.
-// Ссылки между страницами базы — путями от корня контента («math/db/src/…/X.v»): Quartz превращает их в
+// База общая для разделов сайта (слово автора 36-А, 09.12.2026): адреса /db/… (BASE). Карточки — /db/src/…, страницы
+// папок кода — /db/<папка>/, направления — по разделам: /db/math/<slug> (дерево тем тома «Математика»), /db/logic/<slug>
+// (срез по законам Логики — laws.cjs, слово автора 38-А).
+// Ссылки между страницами базы — путями от корня контента («db/src/…/X.v»): Quartz превращает их в
 // относительные адреса и для русской, и для английской сборки. Метки (#AI) пишутся только внутри HTML-блоков
 // или без знака «#» (его рисует стиль .mc-tag): в Markdown-тексте Quartz принял бы их за свои теги.
 'use strict';
 const { ancestry, subtree } = require('./cards.cjs');
 const TOC = require('./toc.cjs');
 const U = require('./uniqueness.cjs');
+const B = require('./branches.cjs');
 
-const BASE = 'math/db';
+const BASE = B.DB;
 
 // ── язык ─────────────────────────────────────────────────────────────────────
 function plural(n, forms) {
@@ -78,6 +81,18 @@ const S = {
     descCard: (p) => `Файл формализации ${p}`,
     descFolder: (d, n) => `Файлы формализации в папке ${d}: ${n} ${plural(n, ['файл', 'файла', 'файлов'])}.`,
     descDir: (t) => `Направление базы формализации: ${t}.`,
+    // разделы сайта в базе (слово автора 36–38-А от 09.12.2026): /db/math/ — направления, /db/logic/ — срез по законам
+    sectionOf: 'направления базы по разделу сайта', sectionPage: 'Страница раздела',
+    mathTitle: 'Математика', logicTitle: 'Логика',
+    descMath: 'Направления базы формализации по разделу «Математика»: дерево тем тома и файлы каждой темы.',
+    mathIntro: 'Направления — дерево тем тома «Математика»; у каждого своя страница с файлами формализации. Файл входит в направление по метке своей карточки или потому, что на него ссылается раздел тома, взятый в тему.',
+    lawSlice: 'срез базы по законам Логики',
+    descLaw: (t) => `Код формализации по разделу «Логика»: ${t}.`,
+    grades: { ядро: 'Ядро', опора: 'Опора', приложение: 'Приложение', '': 'Файлы' },
+    gradesLead: 'Связь файла со страницей: **ядро** — то, о чём страница, и есть предмет файла; **опора** — файл доказывает то, на что опирается довод страницы; **приложение** — то, о чём страница, названо или прочитано при доменном результате (физика, числа, знание).',
+    lawSource: (snap) => `Какие файлы относятся к странице и с какой связью — по таблице разметки файлов по законам Логики (срез ${snap}); число доказательств, описание и аудит — по текущей сборке.`,
+    unmarkedH: 'Без разметки',
+    unmarkedLead: (dir, snap) => `Файлы папки ${dir}, которых нет в таблице разметки: они появились после её среза (${snap}), по законам их ещё не размечали.`,
     // уникальность (слово автора 24–27 от 08.12.2026)
     hUq: 'Уникальность',
     navUq: (r) => (r && r.score ? `Уникальность ★${r.score}` : 'Уникальность'),
@@ -161,6 +176,17 @@ const S = {
     descCard: (p) => `Formalization file ${p}`,
     descFolder: (d, n) => `Formalization files in the folder ${d}: ${n} ${en1(n, 'file', 'files')}.`,
     descDir: (t) => `A direction of the formalization database: ${t}.`,
+    sectionOf: 'database directions of a site section', sectionPage: 'Section page',
+    mathTitle: 'Mathematics', logicTitle: 'Logic',
+    descMath: 'Directions of the formalization database for the Mathematics section: the tree of the volume’s topics and the files of each topic.',
+    mathIntro: 'The directions are the tree of topics of the Mathematics volume; each has its own page with the formalization files. A file enters a direction by a tag of its card or because a section of the volume taken into the topic refers to it.',
+    lawSlice: 'database slice by the laws of Logic',
+    descLaw: (t) => `Formalization code for the Logic section: ${t}.`,
+    grades: { ядро: 'Core', опора: 'Support', приложение: 'Application', '': 'Files' },
+    gradesLead: 'How a file relates to the page: **core** — what the page is about is the very subject of the file; **support** — the file proves what the page’s argument rests on; **application** — what the page is about is named or read at a domain result (physics, numbers, knowledge).',
+    lawSource: (snap) => `Which files belong to the page, and how, follows the table that marks the files by the laws of Logic (snapshot ${snap}); proof counts, descriptions and audit follow the current build.`,
+    unmarkedH: 'Unmarked',
+    unmarkedLead: (dir, snap) => `Files of the folder ${dir} that the marking table does not list: they appeared after its snapshot (${snap}) and have not been marked by the laws yet.`,
     hUq: 'Uniqueness',
     navUq: (r) => (r && r.score ? `Uniqueness ★${r.score}` : 'Uniqueness'),
     uqAria: (n) => `${n} of 5`,
@@ -203,7 +229,8 @@ const wikiCell = (target, text) => `[[${target}\\|${aliasSafe(text)}]]`;
 const htmlLink = (href, text) => `<a href="${escHtml(href)}"><span>${escHtml(text)}</span></a>`;
 const cardTarget = (p) => `${BASE}/${p}.md`; // с .md: иначе Quartz считает «X/X.v» индексом папки X
 const folderTarget = (d) => `${BASE}/${d}/index`;
-const nodeTarget = (n) => `${BASE}/${n.slug}`;
+const nodeTarget = (n) => `${BASE}/${n.branch || 'math'}/${n.slug || 'index'}`; // вики-ссылка, translationOf
+const nodeHref = (n) => (n.slug ? nodeTarget(n) : `${BASE}/${n.branch || 'math'}/`); // ссылка HTML
 
 function frontmatter(fields) {
   const lines = ['---'];
@@ -265,7 +292,7 @@ function tagChips(tags, M) {
     const key = c.map((n) => n.tag).join('/');
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push(`<span class="mc-chain">${c.map((n) => `<a class="mc-tag" href="${escHtml(nodeTarget(n))}" title="${escHtml(n.title.ru)} · ${escHtml(n.title.en)}">${escHtml(n.tag)}</a>`).join('<span class="mc-sep">›</span>')}</span>`);
+    out.push(`<span class="mc-chain">${c.map((n) => `<a class="mc-tag" href="${escHtml(nodeHref(n))}" title="${escHtml(n.title.ru)} · ${escHtml(n.title.en)}">${escHtml(n.tag)}</a>`).join('<span class="mc-sep">›</span>')}</span>`);
   }
   return out.length ? `<div class="mc-tags">${out.join(' ')}</div>` : '';
 }
@@ -601,7 +628,7 @@ function tabRow(owner, active, M, lang) {
   const count = (n) => `<span class="mc-tab-n">${L.num(nodeFiles(n, M).length)}</span>`;
   const tab = (n, label) => (n === active
     ? `<span class="mc-tab mc-tab-on" aria-current="page">${escHtml(label)} ${count(n)}</span>`
-    : `<a class="mc-tab" href="${escHtml(nodeTarget(n))}"><span>${escHtml(label)}</span> ${count(n)}</a>`);
+    : `<a class="mc-tab" href="${escHtml(nodeHref(n))}"><span>${escHtml(label)}</span> ${count(n)}</a>`);
   const first = tab(owner, owner === active ? L.all : `${L.all}: ${owner.title[lang] || owner.tag}`);
   return `<nav class="mc-tabs" aria-label="${escHtml(L.tabsAria)}">${first}${owner.sub.map((c) => tab(c, c.title[lang] || c.tag)).join('')}</nav>`;
 }
@@ -619,9 +646,8 @@ function directionPage(node, M, lang) {
     generatedBy: 'math-cards',
   }));
   out.push(assetsHead(M));
-  const crumbs = chain.length > 1
-    ? `<nav class="mc-crumbs"><span>${escHtml(L.directionsOf)}:</span> ${chain.map((n) => (n === node ? `<span>${escHtml(title)}</span>` : htmlLink(nodeTarget(n), n.title[lang] || n.tag))).join('<span class="mc-sep">›</span>')}</nav>`
-    : '';
+  const crumbs = `<nav class="mc-crumbs"><span>${escHtml(L.directionsOf)}:</span> ${[htmlLink(`${BASE}/math/`, L.mathTitle),
+    ...chain.map((n) => (n === node ? `<span>${escHtml(title)}</span>` : htmlLink(nodeHref(n), n.title[lang] || n.tag)))].join('<span class="mc-sep">›</span>')}</nav>`;
   out.push(`<div class="mc-head">${crumbs}<div class="mc-meta"><span class="mc-tag">${escHtml(node.tag)}</span><span>${escHtml(L.direction)}</span>${htmlLink(`${BASE}/`, L.home)}</div>`
     + `<p>${escHtml(L.dirStats(L.num(files.length), L.num(files.filter(audited).length)))}</p></div>`);
   // вкладки: ряд родителя (узел среди соседей), ниже — ряд детей узла
@@ -633,6 +659,65 @@ function directionPage(node, M, lang) {
   out.push(`## ${L.filesH}`);
   if (files.length) out.push(legend(M, lang), fileTable(files, M, lang, node));
   else out.push(`<p class="mc-wait">${escHtml(L.noFiles)}</p>`);
+  return out.join('\n\n') + '\n';
+}
+
+// ── разделы сайта в базе: /db/math/ (корень направлений) и /db/logic/… (срез по законам, laws.cjs) ─────────
+function mathRootPage(M, lang) {
+  const L = S[lang];
+  const set = new Set();
+  for (const n of M.tax.directions) for (const f of nodeFiles(n, M)) set.add(f);
+  const all = [...set];
+  const out = [];
+  out.push(frontmatter({
+    title: L.mathTitle,
+    description: L.descMath,
+    translationOf: lang === 'en' ? `${BASE}/math/index.md` : undefined,
+    generatedBy: 'math-cards',
+  }));
+  out.push(assetsHead(M));
+  out.push(`<div class="mc-head"><div class="mc-meta"><span>${escHtml(L.sectionOf)}</span>${htmlLink(`${BASE}/`, L.home)}</div>`
+    + `<p>${escHtml(L.dirStats(L.num(all.length), L.num(all.filter(audited).length)))}</p></div>`);
+  out.push(`**${L.sectionPage}:** ${wiki('math/index', L.mathTitle)}`);
+  out.push(L.mathIntro);
+  out.push(M.tax.directions.length ? treeList(M.tax.directions, M, lang, 0) : `<p class="mc-wait">${escHtml(L.noDirections)}</p>`);
+  return out.join('\n\n') + '\n';
+}
+
+// Страница среза: файлы узла по степени связи (ядро, опора, приложение); у корня — ещё файлы без разметки.
+function lawPage(node, slice, M, lang) {
+  const L = S[lang];
+  const title = node.title[lang] || node.section;
+  const root = slice.root || node;
+  const out = [];
+  out.push(frontmatter({
+    title,
+    description: L.descLaw(node === root ? title : `${root.title[lang] || root.section} › ${title}`),
+    translationOf: lang === 'en' ? `${nodeTarget(node)}.md` : undefined,
+    generatedBy: 'math-cards',
+  }));
+  out.push(assetsHead(M));
+  const crumbs = node === root ? ''
+    : `<nav class="mc-crumbs"><span>${escHtml(L.directionsOf)}:</span> ${htmlLink(nodeHref(root), root.title[lang] || root.section)}<span class="mc-sep">›</span><span>${escHtml(title)}</span></nav>`;
+  out.push(`<div class="mc-head">${crumbs}<div class="mc-meta"><span>${escHtml(L.lawSlice)}</span>${htmlLink(`${BASE}/`, L.home)}</div>`
+    + `<p>${escHtml(L.dirStats(L.num(node.all.length), L.num(node.all.filter(audited).length)))}</p></div>`);
+  const tab = (n) => {
+    const label = n.title[lang] || n.section;
+    const count = `<span class="mc-tab-n">${L.num(n.all.length)}</span>`;
+    return n === node ? `<span class="mc-tab mc-tab-on" aria-current="page">${escHtml(label)} ${count}</span>`
+      : `<a class="mc-tab" href="${escHtml(nodeHref(n))}"><span>${escHtml(label)}</span> ${count}</a>`;
+  };
+  out.push(`<div class="mc-tabbar"><nav class="mc-tabs" aria-label="${escHtml(L.tabsAria)}">${slice.nodes.map(tab).join('')}</nav></div>`);
+  const page = lang === 'en' ? node.page_en : node.page;
+  if (page) out.push(`**${L.sectionPage}:** ${wiki(`${slice.branch}/${page.replace(/\.md$/, '')}`, title)}`);
+  if (node.groups.some((g) => g.grade)) out.push(L.gradesLead);
+  if (node.all.length) out.push(legend(M, lang));
+  for (const g of node.groups) out.push(`## ${L.grades[g.grade] || L.grades['']}`, fileTable(g.files, M, lang));
+  if (!node.all.length) out.push(`<p class="mc-wait">${escHtml(L.noFiles)}</p>`);
+  if (node === root && slice.unmarked.length) {
+    out.push(`## ${L.unmarkedH}`, L.unmarkedLead(slice.unmarkedDir, slice.snapshot), fileTable(slice.unmarked, M, lang));
+  }
+  out.push(`<p class="mc-hint">${escHtml(L.lawSource(slice.snapshot))}</p>`);
   return out.join('\n\n') + '\n';
 }
 
@@ -687,7 +772,16 @@ function homeBlocks(M, lang) {
   const L = S[lang];
   const qed = M.files.reduce((s, f) => s + f.parsed.counts.qed, 0);
   const stats = L.homeStats(L.num(M.files.length), M.cfg.ref, M.commit.hash.slice(0, 7), L.num(M.files.filter(audited).length), L.num(qed));
-  const dirs = M.tax.directions.length ? treeList(M.tax.directions, M, lang, 0) : `<p class="mc-wait">${escHtml(L.noDirections)}</p>`;
+  const blocks = [`### ${wiki(`${BASE}/math/index`, L.mathTitle)}`,
+    M.tax.directions.length ? treeList(M.tax.directions, M, lang, 0) : `<p class="mc-wait">${escHtml(L.noDirections)}</p>`];
+  if (M.slice) {
+    const sl = M.slice;
+    const line = (n) => `- ${wiki(nodeTarget(n), n.title[lang] || n.section)} (${L.num(n.all.length)} ${L.files(n.all.length)})`;
+    blocks.push(`### ${wiki(nodeTarget(sl.root || { branch: sl.branch, slug: '' }), L.logicTitle)}`,
+      sl.nodes.map(line).join('\n') + (sl.unmarked.length
+        ? `\n- ${wiki(`${nodeTarget(sl.root || { branch: sl.branch, slug: '' })}#${L.unmarkedH}`, L.unmarkedH)} (${L.num(sl.unmarked.length)} ${L.files(sl.unmarked.length)})` : ''));
+  }
+  const dirs = blocks.join('\n\n');
   const top = M.dirs.filter((d) => d.depth <= 2);
   const folders = [`| ${L.folderCol.join(' | ')} |`, '|---|---:|---:|---:|', ...top.map((d) => {
     const all = M.files.filter((f) => f.dir === d.path || (d.path !== 'src' && f.dir.startsWith(d.path + '/')));
@@ -708,5 +802,5 @@ function homePage(M, lang, source) {
   return [frontmatter(fm), assetsHead(M), body.trim(), scriptTail(M)].join('\n\n') + '\n';
 }
 
-module.exports = { BASE, S, plural, escHtml, escMd, cardPage, folderPage, directionPage, homePage, resultsPage, visibleState, dirTags,
-  assetsHead, scriptTail };
+module.exports = { BASE, S, plural, escHtml, escMd, cardPage, folderPage, directionPage, mathRootPage, lawPage, homePage, resultsPage,
+  visibleState, dirTags, nodeTarget, assetsHead, scriptTail };

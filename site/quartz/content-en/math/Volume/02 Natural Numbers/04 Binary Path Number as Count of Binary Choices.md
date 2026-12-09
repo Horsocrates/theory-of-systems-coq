@@ -402,6 +402,6 @@ With the fourth path the traversal of the paths will be complete. The chapter de
 
 Part: [[02 Natural Numbers|Part II. Natural Numbers]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Logic]]
+Concepts: [[logic/index|Logic]]
 
 Navigation: ← [[math/Volume/02 Natural Numbers/03 Hierarchical Path Number as Level|Chapter 3. The Hierarchical Path: Number as Level]] · [[math/Volume/02 Natural Numbers/05 Structural Path Number as Position in a System|Chapter 5. The Structural Path: Number as Position in a System]] →

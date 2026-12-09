@@ -4,7 +4,7 @@ description: "Вероятность и информация › Теория и
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/probability-information/index|«Вероятность и информация»]]: 8 подтем. Текст собран из разделов глав 2.4, 17.5, 17.6 и 17.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -192,7 +192,7 @@ ToS пойдёт своим путём — считать двоичные вы�
 путём, несёт в себе родство с информацией как след того, из чего
 путь исходил.
 
-**Формализация подтемы:** [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[math/db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[math/db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Энтропия Шеннона
 
@@ -236,7 +236,7 @@ $f(2^k)=k$, и вообще $f(b^k)=k f(b)$ — доказано, и любые 
 иррациональному пределу. Полная реально-аналитическая теорема (через непрерывность)
 остаётся горизонтом; Element-ядро единственности закрыто.
 
-**Формализация подтемы:** [[math/db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[math/db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]]
+**Формализация подтемы:** [[db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]]
 
 ## Взаимная информация и расхождение Кульбака–Лейблера
 
@@ -256,7 +256,7 @@ $f(2^k)=k$, и вообще $f(b^k)=k f(b)$ — доказано, и любые 
 энтропии) и предельные свойства потребовали бы дополнительных свойств логарифма
 (монотонность, вогнутость) и лежат за этим Element-слоем.
 
-**Формализация подтемы:** [[math/db/src/stdlib/InformationTheory.v.md|InformationTheory.v]]
+**Формализация подтемы:** [[db/src/stdlib/InformationTheory.v.md|InformationTheory.v]]
 
 ## Энтропия — диадическое и иррациональное
 
@@ -276,7 +276,7 @@ $f(2^k)=k$, и вообще $f(b^k)=k f(b)$ — доказано, и любые 
 Информация — не абстракция: акт различения имеет энергетическую цену, и это связывает
 часть с физикой.
 
-**Формализация подтемы:** [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]]
+**Формализация подтемы:** [[db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]]
 
 ## Колмогоровская сложность
 
@@ -331,7 +331,7 @@ $K(x)$. Один диагональный двигатель, четыре ли�
 не запрет, а P4-статус: $K$ есть роль-предел, минимум по незавершимому
 семейству программ, достижимый лишь как процесс приближения сверху.
 
-**Формализация подтемы:** [[math/db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[math/db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]]
+**Формализация подтемы:** [[db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]]
 
 ## Мост Шеннон — Колмогоров
 
@@ -516,11 +516,11 @@ L3 (превращение неопределённого в определён�
 
 ## Формализация темы
 
-14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/information-theory|базе формализации]].
+14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/information-theory|базе формализации]].
 
-[[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[math/db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[math/db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[math/db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[math/db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]] · [[math/db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/InformationTheory.v.md|InformationTheory.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]] · [[db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]] · [[db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[db/src/stdlib/InformationTheory.v.md|InformationTheory.v]] · [[db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

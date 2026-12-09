@@ -2,7 +2,7 @@
 title: "The Path of Wisdom: The Movement"
 lang: en
 translationOf: "Путь Мудрости.md"
-sourceBlob: 91cf93b019fd287eb234a75f669fb87f5e5e93af
+sourceBlob: 78eade2b87539a0eb7adb83a846f18c3c5feb754
 translated: 2026-12-01
 status: draft
 ---
@@ -15,7 +15,7 @@ We carry wisdom: we help others see absolute truth and understand it—in accord
 
 ## What We Stand On
 
-The unified system of knowledge stands on one ground—[[Logic]]: from the first distinction to [[Metaphysics|metaphysics]], [[Theory of Systems|the theory of systems]], [[Epistemology|epistemology]], [[Architecture of Reasoning|the architecture of reasoning]], [[Ethics|ethics]], [[Social Systems|social systems]], and [[math/index|mathematics]]. Everything is derived, not postulated; the derivation is open to view in the [[Library]], and where it has been brought to a formal record, a machine checks its model ([[Formalization]]).
+The unified system of knowledge stands on one ground—[[logic/index|Logic]]: from the first distinction to [[metaphysics/index|metaphysics]], [[theory-of-systems/index|the theory of systems]], [[epistemology/index|epistemology]], [[architecture-of-reasoning/index|the architecture of reasoning]], [[ethics/index|ethics]], [[social-systems/index|social systems]], and [[math/index|mathematics]]. Everything is derived, not postulated; the derivation is open to view in the [[Library]], and where it has been brought to a formal record, a machine checks its model ([[Formalization]]).
 
 ## Who Walks the Path
 

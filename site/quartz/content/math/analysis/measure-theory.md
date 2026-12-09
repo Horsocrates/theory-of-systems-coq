@@ -4,7 +4,7 @@ description: "Анализ › Теория меры и интеграл Леб�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 9 подтем. Текст собран из разделов глав 6.1, 6.2, 6.3, 6.4 и 6.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -172,7 +172,7 @@ $\sigma$-аддитивности в нашем прочтении есть те
 запрещённой P4. Но для содержания теории оно и не нужно: всё, что говорит
 $\sigma$-аддитивность, выражено сходимостью процесса $S_n$, а сходимость доказана.
 
-**Формализация подтемы:** [[math/db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[math/db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]]
+**Формализация подтемы:** [[db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]]
 
 ## Доменно-явная мажоранта
 
@@ -224,7 +224,7 @@ ToS требует её построить и показать.*
 Выбора: имея $g$ на руках, остаётся чисто конечная арифметика оценок, к которой мы и
 переходим.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[math/db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[math/db/src/process/ProcessFatou.v.md|ProcessFatou.v]]
+**Формализация подтемы:** [[db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[db/src/process/ProcessFatou.v.md|ProcessFatou.v]]
 
 ## Мера Лебега и объём Жордана
 
@@ -260,7 +260,7 @@ $ℚ\cap[c,d]$. По Жордану оно *неизмеримо*: изнутр�
 расположению: мера и мощность отвечают на разные вопросы о процессе, и смешивать
 их — ошибка категории. Это та же диагностика, что вела Часть IV.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[math/db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]]
+**Формализация подтемы:** [[db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]]
 
 ## Мера Лебега на процессном континууме
 
@@ -337,7 +337,7 @@ ToS остаётся верен себе: «вся прямая» не есть 
 не актуализируется. Содержательно ничего не теряется — любой конкретный вопрос о
 мере касается ограниченной области и решается на конечной стадии $N$.
 
-**Формализация подтемы:** [[math/db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]]
+**Формализация подтемы:** [[db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]]
 
 ## Множества меры нуль — счётное и канторово
 
@@ -389,7 +389,7 @@ $(2/3)^n$. Эта суммарная длина — покрывающий пр�
 *Мощность и мера независимы* — ни одна не определяет другую; обе суть ответы
 на разные вопросы о процессах, населяющих континуум.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[math/db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[math/db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]]
+**Формализация подтемы:** [[db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]]
 
 ## Мера без аксиомы выбора
 
@@ -520,7 +520,7 @@ L¹ — не отдельный поточечный объект, а *клас�
 ($\|f-g\|_1\to 0$), но отдельный фактор-тип L¹-классов не строится — класс остаётся
 режимом чтения, а не построенным объектом.
 
-**Формализация подтемы:** [[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/Measure.v.md|Measure.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[math/db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[math/db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]]
+**Формализация подтемы:** [[db/src/analysis/L1Space.v.md|L1Space.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/Measure.v.md|Measure.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]]
 
 ## Теоремы сходимости — Беппо Леви, мажорированная, Фату
 
@@ -612,7 +612,7 @@ $\big|\int f_n-\int f\big|\to 0$, то есть $\int f_n\to\int f$.[^32]
 актуализируется. Процессное ядро доказано; завершённый объект не актуализируется. Это та
 же линия честности, что и всюду в Части VI.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[math/db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]]
+**Формализация подтемы:** [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]]
 
 ## Теорема Радона–Никодима
 
@@ -624,7 +624,7 @@ $\big|\int f_n-\int f\big|\to 0$, то есть $\int f_n\to\int f$.[^32]
 
 Из мартингальной ортогональности приращений следует, что квадратичная энергия Реньи $E_n(\mu):=\|f_n^\mu\|_{L^2}^2$ монотонно не убывает (`rn_energy_monotone`) и подчиняется точному закону Пифагора $\|f_n^\mu-f_m^\mu\|_{L^2}^2 = E_n(\mu)-E_m(\mu)$ при всех $m\le n$ (`rn_l2_diff_eq_energy_gap`). Соединяя его с мостом Коши–Шварца $\|f_n^\mu-f_m^\mu\|_{L^1}^2 \le \|f_n^\mu-f_m^\mu\|_{L^2}^2$, получаем **конструктивную теорему Радона–Никодима** (`radon_nikodym_l2_tower`): *если энергия Реньи $E_n(\mu)$ образует процесс Коши, то мартингал $(f_n^\mu)$ сходится к интегрируемой производной Радона–Никодима $\frac{d\mu}{d\lambda}\in\mathrm{L1On}\ 0\ 1$ (`rn_derivative`), чей интеграл по каждой диадической ячейке $I_{k,i}$ в точности восстанавливает исходную массу $\mu_k(i)$*. Картина замкнута с обеих сторон: для квадратичной башни $\mu_n(i)=\frac{2i+1}{4^n}$ энергия равна $E_n=\frac43-\frac{1}{3\cdot 4^n}\to\frac43$, а построенная плотность `l1_on_equiv`-совпадает с непрерывной функцией $f(x)=2x$ (`linear_density_rn_is_2x`); напротив, для сингулярной меры Дирака $\delta_0$ энергия взрывается как $E_n(\delta_0)=2^n$, а $L^1$-расстояние между соседними стадиями равно строго $1$ на *каждом* шаге (`~ l1_close 0 1 (rn_step_fun dirac0_tower (S n)) (rn_step_fun dirac0_tower n) 1` благодаря минимальности нормы `dyadic_sf_norm_minimal`), так что сингулярная мера отсекается уже в самом `L1On 0 1` (`dirac0_singular_not_radon_nikodym`). Абсолютно непрерывные меры с неограниченной $L^2$-энергией (вроде плотности $\tfrac{1}{2\sqrt{x}}\in L^1\setminus L^2$, требующей критерия равномерной интегрируемости Данфорда–Петтиса) честно остаются за пределами энергетического $L^2$-критерия.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]]
+**Формализация подтемы:** [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]]
 
 ## Разбор E/R/R
 
@@ -878,11 +878,11 @@ $\int|f_n-f|$. Завершённый предел-функция и завер�
 
 ## Формализация темы
 
-27 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/measure-theory|базе формализации]].
+27 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/measure-theory|базе формализации]].
 
-[[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/Measure.v.md|Measure.v]] · [[math/db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[math/db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[math/db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[math/db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[math/db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]] · [[math/db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]] · [[math/db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[math/db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[math/db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/L1Space.v.md|L1Space.v]] · [[db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/Measure.v.md|Measure.v]] · [[db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]] · [[db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]] · [[db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

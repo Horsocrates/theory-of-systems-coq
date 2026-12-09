@@ -11,24 +11,27 @@
 // Решения автора 08.12.2026: 13-А — меню раздела собирает наш генератор, nav.js темы один раз учится читать его файл;
 // 14 — том есть сборник тем, темы разложены в дерево; 15-А — то же дерево — направления базы; 16-А; 17-А — у каждого
 // направления своя страница; 18-А — том в меню: введение, части I–XX списком.
-// Порядок сборки: math-cards.cjs build (файлы базы и их страницы) → topics.cjs build → deploy.ps1 → build-en.ps1.
+// Решения автора 09.12.2026 (35–38 «Все А»): база формализации — общая, /db/; направления базы этой ветки — /db/math/<slug>.
+// Порядок сборки: math-cards.cjs build (файлы базы и их страницы) → topics.cjs build → branch.cjs build → deploy.ps1 → build-en.ps1.
 
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const T = require('./tome.cjs');
+const B = require('./branches.cjs');
 const render = require('./render.cjs');
 const TOC = require('./toc.cjs');
-// Стиль и скрипт базы (/math/db/assets/) — и на страницах направлений и тем: строка навигации по разделам (toc.cjs)
+// Стиль и скрипт базы (/db/assets/) — и на страницах направлений и тем: строка навигации по разделам (toc.cjs)
 const assetTags = () => { const v = TOC.clientVersions(); return { head: render.assetsHead(v), tail: render.scriptTail(v) }; };
 
 const QUARTZ = T.QUARTZ;
 const DEFAULT_REPO = path.resolve(QUARTZ, '..', 'OneDrive', 'Desktop', 'theory-of-systems-coq');
-const DEFAULT_SLUGS = path.resolve(QUARTZ, '..', 'OneDrive', 'Desktop', 'regulus_app', 'scripts', 'slugs_en.tsv');
+const DEFAULT_SLUGS = B.DEFAULT_SLUGS;
 const MARK = 'math-topics';
 const MENU = 'content/math/menu.json';
-const REGISTRY = 'content/math/db/assets/registry.json';
-const DB = 'math/db';
+const REGISTRY = `content/${B.DB}/assets/registry.json`;
+const DB = B.DB;                  // карточки файлов: db/src/…
+const DBDIR = `${B.DB}/math`;    // направления базы этой ветки: db/math/<slug>
 // адреса направлений не должны совпасть с соседями по /math/
 const TAKEN = ['db', 'assets', 'index', 'menu', T.slugSeg('Том Математика'), 'volume'];
 const FILES_INLINE = 8;
@@ -237,7 +240,7 @@ function filesCell(leaf, topic, M, lang) {
   const list = T.leafFiles(leaf).filter((f) => !M.registry || M.files.has(f));
   if (!list.length) return '—';
   const shown = list.slice(0, FILES_INLINE).map((f) => wikiCell(cardTarget(f), path.posix.basename(f)));
-  if (list.length > FILES_INLINE) shown.push(wikiCell(`${DB}/${topic.slug}`, S[lang].more(list.length - FILES_INLINE)));
+  if (list.length > FILES_INLINE) shown.push(wikiCell(`${DBDIR}/${topic.slug}`, S[lang].more(list.length - FILES_INLINE)));
   return shown.join(', ');
 }
 
@@ -282,13 +285,13 @@ function directionPage(dir, M, lang, deep = new Map()) {
     if (node.about[lang]) out.push(node.about[lang]);
     if (node.items.length) out.push(itemTable(node, topic, M, lang, info));
     for (const s of node.sub) emit(s, topic, Math.min(level + 1, 6));
-    if (level === 2) out.push(L.dbTopic(wiki(`${DB}/${node.slug}`, L.dbWord)));
+    if (level === 2) out.push(L.dbTopic(wiki(`${DBDIR}/${node.slug}`, L.dbWord)));
   };
   for (const t of dir.sub) emit(t, t, 2);
   if (dir.items.length) out.push(itemTable(dir, dir, M, lang));
   if (dir.deep) out.push(...assemblyMap(dir, M, lang, deep));
   const all = T.nodeFiles(dir, M.cites).filter((f) => !M.registry || M.files.has(f));
-  out.push('---', L.dbDir(wiki(`${DB}/${dir.slug}`, L.dbDirWord), all.length), assets.tail);
+  out.push('---', L.dbDir(wiki(`${DBDIR}/${dir.slug}`, L.dbDirWord), all.length), assets.tail);
   return TOC.fill(out.join('\n\n') + '\n', lang);
 }
 
@@ -524,7 +527,7 @@ function topicPage(dir, topic, M, lang) {
       }
     }
     const files = T.leafFiles(leaf).filter(inReg);
-    if (files.length) body.push(`**${L.leafFiles}:** ${fileLinks(files, 12, (n) => L.more(n, wiki(`${DB}/${topic.slug}`, L.dbWord)))}`);
+    if (files.length) body.push(`**${L.leafFiles}:** ${fileLinks(files, 12, (n) => L.more(n, wiki(`${DBDIR}/${topic.slug}`, L.dbWord)))}`);
   }
   const errs = errUnits(topic, M);
   let errAt = -1;
@@ -543,7 +546,7 @@ function topicPage(dir, topic, M, lang) {
   }
   const all = T.nodeFiles(topic, M.cites).filter(inReg);
   if (all.length) {
-    body.push(`## ${L.filesH}`, L.filesLead(all.length, wiki(`${DB}/${topic.slug}`, L.dbWord)), fileLinks(all, all.length, () => ''));
+    body.push(`## ${L.filesH}`, L.filesLead(all.length, wiki(`${DBDIR}/${topic.slug}`, L.dbWord)), fileLinks(all, all.length, () => ''));
   }
   // якоря — по заголовкам самой страницы, как их посчитает Quartz (повторы получают -1, -2 …)
   const bodyText = body.join('\n\n');
@@ -638,42 +641,7 @@ function assemblyMap(dir, M, lang, deep) {
 }
 
 // ── меню раздела ─────────────────────────────────────────────────────────────
-// Адреса прода: русская сборка — транслит и таблица slugs_en.tsv по сегментам пути, якорь — только транслит
-// (как web_translit.py в regulus_app); английская — «/en» и слаг английской страницы.
-const TRANSLIT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l',
-  м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '',
-  ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya', і: 'i', ї: 'yi', є: 'ye', ґ: 'g' };
-function translit(s) {
-  return [...String(s)].map((c) => {
-    const low = c.toLowerCase();
-    if (!(low in TRANSLIT)) return c;
-    const t = TRANSLIT[low];
-    return c !== low && t ? t[0].toUpperCase() + t.slice(1) : t;
-  }).join('');
-}
-function loadSlugMap(file) {
-  const map = new Map();
-  if (!file || !fs.existsSync(file)) return null;
-  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
-    if (!line.trim() || line.startsWith('#')) continue;
-    const [k, v] = line.split('\t');
-    if (k && v && k.trim() && v.trim()) map.set(k.trim(), v.trim());
-  }
-  return map;
-}
-function makeProdUrl(slugMap, unmapped) {
-  const seg = (s) => {
-    const t = translit(s);
-    if (t === s) return s;
-    const en = slugMap && slugMap.get(t.toLowerCase());
-    if (!en) { unmapped.add(t); return t; }
-    return en;
-  };
-  return (url) => {
-    const [p, frag] = url.split('#');
-    return p.split('/').map(seg).join('/') + (frag !== undefined ? `#${translit(frag)}` : '');
-  };
-}
+// Адреса прода и пункты меню — общий набор веток (branches.cjs: menuKit, menuData).
 
 function hubAnchors(quartz) {
   // заголовки хаба /math/: русский и английский списки идут в одном порядке
@@ -691,23 +659,8 @@ function hubAnchors(quartz) {
 }
 
 function menuJson(M, opts, deep = new Map()) {
-  const unmapped = new Set();
-  const slugMap = loadSlugMap(opts.slugs);
-  if (!slugMap) M.warnings.push(`таблица адресов прода не найдена (${opts.slugs}): русские адреса в меню — транслит без неё`);
-  const prod = makeProdUrl(slugMap, unmapped);
-  // русский адрес — пара: на проде (транслит и slugs_en.tsv) и в копии DEV (адрес страницы Quartz, кириллица как есть);
-  // url_dev пишется, только когда отличается от url: им рисует дерево наш клиентский код в DEV (решение 31-А), тема его не читает
-  const ruUrl = (rel, anchor) => {
-    const dev = T.pageUrl(rel) + (anchor ? `#${anchor}` : '');
-    return { prod: prod(dev), dev };
-  };
-  const enUrl = (rel, anchor) => `/en${T.pageUrl(rel)}${anchor ? `#${anchor}` : ''}`;
-  const entry = (ru, en, url, url_en, items) => {
-    const e = { ru, en, url: url ? url.prod : null, url_en };
-    if (url && url.dev !== url.prod) e.url_dev = url.dev;
-    if (items && items.length) e.items = items;
-    return e;
-  };
+  const kit = B.menuKit(opts.slugs, M.warnings);
+  const { ruUrl, enUrl, entry } = kit;
   const name = (n, lang) => (lang === 'en' ? n.title.en : n.title.ru) || n.tag;
   // направления → темы: страница темы (разборка тома) или якорь её заголовка на странице направления
   const branches = M.tree.roots.map((d) => {
@@ -748,20 +701,12 @@ function menuJson(M, opts, deep = new Map()) {
     { id: 'branches', ...entry('Направления', 'Branches of mathematics', null, null, branches) },
     { id: 'volume', ...entry('Том «Математика»', 'The volume “Mathematics”',
       hub.volume ? ruUrl(hubRel, hub.volume.ru) : ruUrl(hubRel), hub.volume && hub.volume.en ? enUrl(hubRel, hub.volume.en) : enUrl(hubRel), volume) },
-    { id: 'db', ...entry('База формализации', 'Formalization database', ruUrl(`${DB}/index.md`), enUrl(`${DB}/index.md`)) },
+    { id: 'db', ...entry('База формализации', 'Formalization database', ruUrl(`${DBDIR}/index.md`), enUrl(`${DBDIR}/index.md`)) },
     { id: 'highlights', ...highlightsEntry() },
   ];
-  if (unmapped.size) M.warnings.push(`сегменты без записи в slugs_en.tsv (в проде станут транслитом): ${[...unmapped].join(', ')}`);
-  const data = {
-    format: 'section-menu/1',
-    section: 'math',
-    source: 'site/math/taxonomy.yaml + content/math (tools/math/topics.cjs build)',
-    note: 'url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.',
-    title: { ru: 'Математика', en: 'Mathematics' },
-    url: ruUrl(hubRel).prod,
-    url_en: enUrl(hubRel),
-    groups,
-  };
+  kit.finish();
+  const data = B.menuData(kit, { section: 'math', source: 'site/math/taxonomy.yaml + content/math (tools/math/topics.cjs build)',
+    title: { ru: 'Математика', en: 'Mathematics' }, hubRel, groups });
   return `${JSON.stringify(data, null, 2)}\n`;
 }
 

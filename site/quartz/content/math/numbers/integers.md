@@ -4,7 +4,7 @@ description: "Числа › Целые числа: Координатная р�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/numbers/index|«Числа»]]: 3 подтемы. Текст собран из разделов главы 3.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -463,7 +463,7 @@ $-k$ *не* есть отрицательное существование. Эт
 является, как соотносится с нулём натурального ряда и почему не есть
 отсутствие — разбирает следующий раздел.
 
-**Формализация подтемы:** [[math/db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]]
+**Формализация подтемы:** [[db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]]
 
 ## Опора, шаг и двусторонняя разметка
 
@@ -1121,15 +1121,15 @@ $7 - 5$, или иная пара с тем же итогом.
 отрицательного существования; отрицательного существования нет вовсе,
 а есть отрицательная *сторона* разметки.
 
-**Формализация подтемы:** [[math/db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]]
+**Формализация подтемы:** [[db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]]
 
 ## Формализация темы
 
-5 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/integers|базе формализации]].
+5 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/integers|базе формализации]].
 
-[[math/db/src/CoordinateIntegers.v.md|CoordinateIntegers.v]] · [[math/db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
+[[db/src/CoordinateIntegers.v.md|CoordinateIntegers.v]] · [[db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

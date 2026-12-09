@@ -1294,7 +1294,7 @@ distinction, not a claim about all that exists. The formula “nothing
 exists independently; everything is determined through another” is too
 broad for a technically oriented chapter, and we take it *only* as a
 heuristic parallel, not as evidential support for ToS. The ontological
-position of the present work—which [[Metaphysics|“Metaphysics”]] develops and which shows
+position of the present work—which [[metaphysics/index|“Metaphysics”]] develops and which shows
 through in Chapter 4 on $E/R/R$—echoes the Eastern one in its structure:
 the whole system $E/R/R$ works so that the elements of a system receive
 their determinacy through Roles, and Roles through Rules; no level is
@@ -1543,6 +1543,6 @@ structures with pairs of sides are at issue—from duality in categories
 
 Part: [[01 First Distinction and Laws of Logic|Part I. The First Distinction and the Laws of Logic]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Paradox]] · [[Logic]] · [[Formalization]]
+Concepts: [[Paradox]] · [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/01 First Distinction and Laws of Logic/04 ERR Ontology of a System|Chapter 4. E/R/R: The Ontology of a System]] · [[math/Volume/01 First Distinction and Laws of Logic/06 Axiomatic Minimum and Status Mechanism|Chapter 6. The Axiomatic Minimum and the Status Mechanism]] →

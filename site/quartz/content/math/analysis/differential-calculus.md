@@ -4,7 +4,7 @@ description: "Анализ › Дифференциальное исчислен
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 6 подтем. Текст собран из разделов главы 5.4 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -309,7 +309,7 @@ $|x|$: односторонний процесс — лишь кандидат-�
 статус « AXIOMS: none »; точную оговорку о том, что этот заголовок
 означает и чего не означает, глава даёт в § 4.8.
 
-**Формализация подтемы:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Правила дифференцирования
 
@@ -549,7 +549,7 @@ $$
 остаток порядка $h^2$, и определение $o(h)$ ровно для того и устроено,
 чтобы такой остаток поглощать.
 
-**Формализация подтемы:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]]
+**Формализация подтемы:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/SeriesConvergence.v.md|SeriesConvergence.v]]
 
 ## Дифференцируемость и непрерывность
 
@@ -628,7 +628,7 @@ Rocq-теорему: леммы вида « $|x|$ не дифференциру�
 на ступень — от непрерывности § 5.3 к гладкости. Дальше эта
 ступень несёт правила дифференцирования.
 
-**Формализация подтемы:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]]
+**Формализация подтемы:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]]
 
 ## Единственность производной и теорема Ферма
 
@@ -736,7 +736,7 @@ Honest-замечание о статусе этой леммы (предохр�
 важно одно — идентификация направления шага с производной
 квадратичной потери; этим мост и исчерпывается.
 
-**Формализация подтемы:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/GradientDescent.v.md|GradientDescent.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]]
+**Формализация подтемы:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/GradientDescent.v.md|GradientDescent.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]]
 
 ## Теорема о среднем
 
@@ -868,7 +868,7 @@ $(M+\varepsilon/2)$, помноженного на длину шага. Инду
 $(b-a)/(N+1)$ `Qeq`-равен правому концу $b$; то есть сетка
 действительно проходит весь отрезок от $a$ до $b$.
 
-**Формализация подтемы:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]]
+**Формализация подтемы:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]]
 
 ## Монотонность и липшицевость из производной
 
@@ -974,15 +974,15 @@ $$
 файла; такой аудит для нужной теоремы запускается командой
 `Print Assumptions` отдельно.
 
-**Формализация подтемы:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]]
+**Формализация подтемы:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]]
 
 ## Формализация темы
 
-15 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/differential-calculus|базе формализации]].
+15 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/differential-calculus|базе формализации]].
 
-[[math/db/src/analysis/LHopital.v.md|LHopital.v]] · [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/GradientDescent.v.md|GradientDescent.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessTaylor.v.md|ProcessTaylor.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TaylorSeries.v.md|TaylorSeries.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/analysis/LHopital.v.md|LHopital.v]] · [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/GradientDescent.v.md|GradientDescent.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessTaylor.v.md|ProcessTaylor.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TaylorSeries.v.md|TaylorSeries.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

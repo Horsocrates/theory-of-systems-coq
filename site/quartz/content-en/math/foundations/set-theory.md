@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/foundations/index|Foundations of Mathematics]]: 13 subtopics. The text is assembled from sections of chapters 1.7, 2.2, 4.5, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 18.1 and 19.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -397,7 +397,7 @@ And the recursiveness coincides. Counting is recursive (§ 2.1.3): each step res
 
 That the list is arranged recursively is a formal property as well as a substantive one: the induction principle, to which the chapter will come in § 2.6, is rooted in this recursiveness. For now let us note only that the derivation has been brought to its structure: the recursion of counting is the list. It remains to give the list a precise formal notation and, through it, to define what “the number $n$ is in the system” means. This is the subject of the next two sections.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## A set as a system; membership as a role
 
@@ -409,7 +409,7 @@ Here the generating order of ToS is at work: *Rules* $\to$ *Roles* $\to$ *Elemen
 
 *A set is a role-System (a criterion over a lower level); membership is the role `element_at` (a position at the level below). The order of constitution: the rule of levels $\to$ the role of membership $\to$ the actual elements.*
 
-**Formalization of the subtopic:** [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/stdlib/TSet.v.md|TSet.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/stdlib/TSet.v.md|TSet.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Countability as a traversal rule
 
@@ -423,7 +423,7 @@ What matters is *how* this is understood. Countability is not the statement “$
 
 *Countability is the role “being enumerable,” realized by a constructive rule-traversal (`enum_QPos`); it is an executable procedure, not a size label of a ready set.*
 
-**Formalization of the subtopic:** [[math/db/src/Countability_Q.v.md|Countability_Q.v]]
+**Formalization of the subtopic:** [[db/src/Countability_Q.v.md|Countability_Q.v]]
 
 ## The diagonal and uncountability
 
@@ -456,7 +456,7 @@ Uncountability, then, is not the size $2^{\aleph_0}$ of some ready set but a *ru
 
 *Uncountability is the role “resisting enumeration”: for any traversal, the rule-diagonal generates a process outside it. The rule is constructive in full (0 axioms)—over $2^{ℕ}$ and over the interval; what is classical (L3) is the dichotomy of the completed side. The finitization boundary is the boundary of constructivity.*
 
-**Formalization of the subtopic:** [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
+**Formalization of the subtopic:** [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
 ## Comparing cardinalities and the Schröder–Bernstein theorem
 
@@ -491,7 +491,7 @@ What is the axiom price? Exactly `classic` (L3) and `L4_witness` (L4)—and *not
 *Schröder–Bernstein is the role-rule of the antisymmetry of $\le$: two embeddings in opposite directions give a bijection. The completed chain is replaced by a finite depth (P4); the price is L3${}+{}$L4,
 not choice.*
 
-**Formalization of the subtopic:** [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Cantor's theorem on cardinality
 
@@ -507,7 +507,7 @@ An honest reservation about the category. What is at issue is the *type* of bool
 
 *Cantor’s theorem is the role-rule of the absence of a maximum: every bearer fails to cover its bool-power surjectively. Constructively (0 axioms), and about role-types, not about a completed power object.*
 
-**Formalization of the subtopic:** [[math/db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]]
+**Formalization of the subtopic:** [[db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]]
 
 ## The axiom of choice: the admissible core and the prohibition
 
@@ -555,7 +555,7 @@ This is the precise E/R/R diagnosis of a strong axiom. The Axiom of Choice *glue
 
 *Exclusion ${}\Rightarrow{}$ reinterpretation (strictly): the impossibility of the completed object is stronger than its being unnecessary. The E/R/R diagnosis of AC: unglue the legitimate rule of L5 and the illegitimate completed graph; keep the rule, reject the object.*
 
-**Formalization of the subtopic:** [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]]
+**Formalization of the subtopic:** [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]]
 
 ## L4 and the axiom of choice; Banach–Tarski
 
@@ -602,7 +602,7 @@ To dispel is not to “refute an axiom.” Free choice is consistent and indepen
 
 *The registry is a synthesis, not new theorems (except for the Banach–Tarski anchor). Its value is honesty: every construction “beyond the boundary” receives an explicit status, and the boundary “real / removable scaffolding / phantom” is drawn by machine.*
 
-**Formalization of the subtopic:** [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[math/db/src/nonstandard/IllusoryConstructions.v.md|IllusoryConstructions.v]] · [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[db/src/nonstandard/IllusoryConstructions.v.md|IllusoryConstructions.v]] · [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Ordinals as processes
 
@@ -628,7 +628,7 @@ And this index *does not close*: the stream of heights is unbounded—beyond any
 
 *The height of the tower is the ordinal-process $\omega$, not a number; its closure is a role-limit, not an object.* Here one sees what distinguishes “the hierarchy as a process” from the classical “hierarchy as an object”: the index of the ascent is itself processual.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/TransfiniteInduction.v.md|TransfiniteInduction.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/settheory/StructuralWellOrdersWithoutChoice.v.md|StructuralWellOrdersWithoutChoice.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[db/src/foundation/TransfiniteInduction.v.md|TransfiniteInduction.v]] · [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/settheory/StructuralWellOrdersWithoutChoice.v.md|StructuralWellOrdersWithoutChoice.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Strong axioms: ATR₀, Π¹₁ and impredicativity
 
@@ -665,7 +665,7 @@ Thus the whole tower—choice, infinity, impredicativity, ATR$_0$, $\Pi^1_1$—r
 *Infinity is a process, not a completed object; impredicativity does not form under
 P1${}+{}$P4. The whole tower is one role-confusion of a legitimate reading and a completed object; P4 holds the first and sets aside the second.*
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]]
 
 ## The map of axiom prices
 
@@ -736,7 +736,7 @@ This is the set theory of ToS: not things but roles over processes; not postulat
 
 *Set theory without the Axiom of Choice is not ZFC with something subtracted but a different category: a set is a role-System, cardinality and choice are rules, infinity is a process. What is provable without choice extends to Schröder–Bernstein, the bool variant of Cantor’s theorem ($X\not\twoheadrightarrow(X\to\mathtt{bool})$), Cantor–Bendixson, and wqo; behind the honest wall lie open directions and completed objects incompatible with P4. Such is the outcome of Part X.*
 
-**Formalization of the subtopic:** [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/FiniteWqoPigeonhole.v.md|FiniteWqoPigeonhole.v]] · [[math/db/src/foundation/FormerWallsLedger.v.md|FormerWallsLedger.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/PowersetRoleType.v.md|PowersetRoleType.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · and 4 more in the [[math/db/set-theory|formalization database]]
+**Formalization of the subtopic:** [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/FiniteWqoPigeonhole.v.md|FiniteWqoPigeonhole.v]] · [[db/src/foundation/FormerWallsLedger.v.md|FormerWallsLedger.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/PowersetRoleType.v.md|PowersetRoleType.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · and 4 more in the [[db/math/set-theory|formalization database]]
 
 ## Trees and the Cantor–Bendixson dichotomy
 
@@ -1044,7 +1044,7 @@ incompatibility is singled out in the supporting file; the chapter
 therefore speaks of the absence of an intermediate case without
 asserting formal mutual exclusivity as proved.)
 
-**Formalization of the subtopic:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]]
+**Formalization of the subtopic:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]]
 
 ## The continuum hypothesis: the process reading
 
@@ -1208,7 +1208,7 @@ between the countable and the inexhaustibly branching. Each time an
 *object* of the classical picture turns out to be a *role* or a *rule*
 of the process picture.
 
-**Formalization of the subtopic:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## E/R/R Analysis
 
@@ -1319,11 +1319,11 @@ All the constructions “beyond the boundary” have received a verdict. The con
 
 ## Formalization of the Topic
 
-44 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/set-theory|formalization database]].
+44 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/set-theory|formalization database]].
 
-[[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/FiniteWqoPigeonhole.v.md|FiniteWqoPigeonhole.v]] · [[math/db/src/foundation/FormerWallsLedger.v.md|FormerWallsLedger.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/PowersetRoleType.v.md|PowersetRoleType.v]] · [[math/db/src/foundation/TransfiniteInduction.v.md|TransfiniteInduction.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[math/db/src/nonstandard/IllusoryConstructions.v.md|IllusoryConstructions.v]] · [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/settheory/StructuralWellOrdersWithoutChoice.v.md|StructuralWellOrdersWithoutChoice.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/stdlib/TSet.v.md|TSet.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
+[[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/FiniteWqoPigeonhole.v.md|FiniteWqoPigeonhole.v]] · [[db/src/foundation/FormerWallsLedger.v.md|FormerWallsLedger.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/foundation/PowersetRoleType.v.md|PowersetRoleType.v]] · [[db/src/foundation/TransfiniteInduction.v.md|TransfiniteInduction.v]] · [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[db/src/nonstandard/IllusoryConstructions.v.md|IllusoryConstructions.v]] · [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/settheory/StructuralWellOrdersWithoutChoice.v.md|StructuralWellOrdersWithoutChoice.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/stdlib/TSet.v.md|TSet.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

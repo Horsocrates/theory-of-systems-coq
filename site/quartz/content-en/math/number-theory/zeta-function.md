@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/number-theory/index|Number Theory]]: 6 subtopics. The text is assembled from sections of chapters 13.2 and 13.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -49,7 +49,7 @@ the partial sums are dominated by the telescoping sum $\sum_n\bigl(\tfrac1n-\tfr
 
 This is the meaning of the word “process”: convergence is not postulated by the existence of a limit in a ready $ℝ$ but *presented* as the controlled behavior of a rational sequence.
 
-**Formalization of the subtopic:** [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
+**Formalization of the subtopic:** [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
 
 ## The pole at s = 1
 
@@ -64,7 +64,7 @@ At $s=1$ the picture breaks off: the harmonic series diverges.
 
 Ontologically this is essential: at $s=1$ zeta has a *pole*. In ToS a pole is not an “infinite value” but a *role-singularity*: a point where the process *goes beyond every bound*, that is, ceases to be a Cauchy process. The pole is a property of the *behavior* of the process, not a number in a completed table of values. This single singularity at $s=1$ organizes, as we will see, the whole analytic theory: it is precisely the pole at $s=1$ that serves as the key input to the classical proofs of the zero-free region near the line $\Re s=1$ (Chapter 13.5).
 
-**Formalization of the subtopic:** [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
+**Formalization of the subtopic:** [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
 
 ## Complex extension and analytic continuation
 
@@ -93,7 +93,7 @@ In ToS analytic continuation is read operationally—as a *new process*, *consis
 
 **An honest reservation.** The full analytic continuation to the *whole* plane is already work with the continuum (non-integer/complex $s$ as completed objects), and it belongs to the boundary of the part (13.7). In the repository `ComplexZeta.v` formalizes processes for separate regions and the dichotomy of convergence; we do not build the *completed* function on the whole plane as an object—we describe the rule of its consistent continuation and honestly mark the continuum price.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/zeta/ComplexZeta.v.md|ComplexZeta.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/TComplex.v.md|TComplex.v]] · [[db/src/zeta/ComplexZeta.v.md|ComplexZeta.v]]
 
 ## Special values: Bernoulli numbers, ζ(−1), ζ(3)
 
@@ -139,7 +139,7 @@ The *strict* statement, then, is not “the sum $1+2+3+…$ equals $-1/12$” (a
 
 For the odd values no closed forms through $\pi$ are known. The irrationality of $\zeta(3)$ was proved by Apéry (1979); for $\zeta(5),\zeta(7),…$ even this is unknown for most of them—an open field. In ToS $\zeta(3)$ naturally lives as a *process*: two rational procedures of approximation are formalized—the standard partial sums and the first Apéry-accelerated values—with exact computations and comparisons (brackets).[^8]
 
-**Formalization of the subtopic:** [[math/db/src/experimental/AbelRegularization.v.md|AbelRegularization.v]] · [[math/db/src/experimental/BernoulliNumbers.v.md|BernoulliNumbers.v]] · [[math/db/src/experimental/CasimirProcess.v.md|CasimirProcess.v]] · [[math/db/src/foundation/AperyConstantERR.v.md|AperyConstantERR.v]]
+**Formalization of the subtopic:** [[db/src/experimental/AbelRegularization.v.md|AbelRegularization.v]] · [[db/src/experimental/BernoulliNumbers.v.md|BernoulliNumbers.v]] · [[db/src/experimental/CasimirProcess.v.md|CasimirProcess.v]] · [[db/src/foundation/AperyConstantERR.v.md|AperyConstantERR.v]]
 
 ## The Euler product
 
@@ -202,7 +202,7 @@ The repository formalizes the *finite* side of this fact: each *partial* Euler p
 
 The region $\Re s>1$ is free of zeros (the Euler product), the region $\Re s<0$ holds the trivial zeros (the functional equation, Chapter 13.4). What remains is the strip, where the Riemann Hypothesis lives.
 
-**Formalization of the subtopic:** [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[math/db/src/stdlib/EulerProductQ.v.md|EulerProductQ.v]] · [[math/db/src/zeta/EulerExtension.v.md|EulerExtension.v]] · [[math/db/src/zeta/EulerProduct.v.md|EulerProduct.v]]
+**Formalization of the subtopic:** [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[db/src/stdlib/EulerProductQ.v.md|EulerProductQ.v]] · [[db/src/zeta/EulerExtension.v.md|EulerExtension.v]] · [[db/src/zeta/EulerProduct.v.md|EulerProduct.v]]
 
 ## The dynamical zeta function
 
@@ -229,15 +229,15 @@ where $N(n)$ is the number of points of period $n$; its singularities count peri
 
 This is a deep structural connection: number theory and the theory of dynamics speak one language of zeta functions. In modern mathematical physics it is actively studied (Montgomery’s conjecture, the spectral interpretation of the zeros)—but as an *analogy and a program*, not as a proved identity; its place is in physics.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/DynamicalZeta.v.md|DynamicalZeta.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/DynamicalZeta.v.md|DynamicalZeta.v]]
 
 ## Formalization of the Topic
 
-12 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/zeta-function|formalization database]].
+12 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/zeta-function|formalization database]].
 
-[[math/db/src/experimental/AbelRegularization.v.md|AbelRegularization.v]] · [[math/db/src/experimental/BernoulliNumbers.v.md|BernoulliNumbers.v]] · [[math/db/src/experimental/CasimirProcess.v.md|CasimirProcess.v]] · [[math/db/src/foundation/AperyConstantERR.v.md|AperyConstantERR.v]] · [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[math/db/src/stdlib/DynamicalZeta.v.md|DynamicalZeta.v]] · [[math/db/src/stdlib/EulerProductQ.v.md|EulerProductQ.v]] · [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/zeta/ComplexZeta.v.md|ComplexZeta.v]] · [[math/db/src/zeta/EulerExtension.v.md|EulerExtension.v]] · [[math/db/src/zeta/EulerProduct.v.md|EulerProduct.v]] · [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
+[[db/src/experimental/AbelRegularization.v.md|AbelRegularization.v]] · [[db/src/experimental/BernoulliNumbers.v.md|BernoulliNumbers.v]] · [[db/src/experimental/CasimirProcess.v.md|CasimirProcess.v]] · [[db/src/foundation/AperyConstantERR.v.md|AperyConstantERR.v]] · [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[db/src/stdlib/DynamicalZeta.v.md|DynamicalZeta.v]] · [[db/src/stdlib/EulerProductQ.v.md|EulerProductQ.v]] · [[db/src/stdlib/TComplex.v.md|TComplex.v]] · [[db/src/zeta/ComplexZeta.v.md|ComplexZeta.v]] · [[db/src/zeta/EulerExtension.v.md|EulerExtension.v]] · [[db/src/zeta/EulerProduct.v.md|EulerProduct.v]] · [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

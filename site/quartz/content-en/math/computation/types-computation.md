@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/computation/index|Theory of Computation]]: 3 subtopics. The text is assembled from sections of chapter 15.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -34,7 +34,7 @@ e_2 \to …$[^1]
 
 In E/R/R terms this is again the familiar triad: expressions are *elements*, the step is a *rule* (L5), the type is a *role* (L4). The question of the chapter is when a run by the rule is safe and how to make it finite.
 
-**Formalization of the subtopic:** [[math/db/src/Expressions.v.md|Expressions.v]] · [[math/db/src/Reduction.v.md|Reduction.v]]
+**Formalization of the subtopic:** [[db/src/Expressions.v.md|Expressions.v]] · [[db/src/Reduction.v.md|Reduction.v]]
 
 ## Type preservation and progress
 
@@ -80,15 +80,15 @@ Type safety is the same positive move as the discriminant (15.4): *to reduce a r
 
 It matters what the chapter does *not* claim. The diagonal (15.3) rules out a total decider of termination, and the type system does *not* get around it as a theorem—it *finitizes* around it: fuel makes every run finite (P4), and types make the finite run meaningful. This is the honest sense of “computation is the finitization boundary”: where there is no total answer, there is a *finite procedure with a guarantee*.
 
-**Formalization of the subtopic:** [[math/db/src/Evaluator.v.md|Evaluator.v]] · [[math/db/src/Reduction.v.md|Reduction.v]] · [[math/db/src/TypeSafety.v.md|TypeSafety.v]]
+**Formalization of the subtopic:** [[db/src/Evaluator.v.md|Evaluator.v]] · [[db/src/Reduction.v.md|Reduction.v]] · [[db/src/TypeSafety.v.md|TypeSafety.v]]
 
 ## Formalization of the Topic
 
-4 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/types-computation|formalization database]].
+4 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/types-computation|formalization database]].
 
-[[math/db/src/Evaluator.v.md|Evaluator.v]] · [[math/db/src/Expressions.v.md|Expressions.v]] · [[math/db/src/Reduction.v.md|Reduction.v]] · [[math/db/src/TypeSafety.v.md|TypeSafety.v]]
+[[db/src/Evaluator.v.md|Evaluator.v]] · [[db/src/Expressions.v.md|Expressions.v]] · [[db/src/Reduction.v.md|Reduction.v]] · [[db/src/TypeSafety.v.md|TypeSafety.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

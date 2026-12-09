@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/geometry/index|Geometry]]: 2 subtopics. The text is assembled from sections of chapter 11.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -28,7 +28,7 @@ The positive side: the regular *pentagon* can be constructed. The needed quantit
 
 *Compass and straightedge solve quadratic equations—each step doubles the tier, and the domain is the quadratic tower ($2^k$). “Constructible” ${}={}$ the role of reachability by tier $2^k$. The pentagon ($ℚ[\sqrt5]$, tier 2) is reachable.*
 
-**Formalization of the subtopic:** [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[math/db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
+**Formalization of the subtopic:** [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
 
 ## The Greek construction problems
 
@@ -49,7 +49,7 @@ A single diagnosis[^6]: all three are attempts to close a *cubic* process by *qu
 *Doubling the cube ($\sqrt[3]2$), trisection ($2\cos20^\circ$), the heptagon
 ($2\cos\tfrac{2\pi}7$)—all require tier 3 (an irreducible cubic), outside the quadratic tower. Impossibility is a theorem about the tier, not a shortage of tools.*
 
-**Formalization of the subtopic:** [[math/db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[math/db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[math/db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]]
+**Formalization of the subtopic:** [[db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]]
 
 ## E/R/R Analysis
 
@@ -79,11 +79,11 @@ Let us gather the structure of the chapter in the generating order.
 
 ## Formalization of the Topic
 
-10 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/constructions|formalization database]].
+10 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/constructions|formalization database]].
 
-[[math/db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[math/db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[math/db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[math/db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[math/db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
+[[db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

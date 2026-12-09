@@ -1,0 +1,204 @@
+{
+  "format": "section-menu/1",
+  "section": "logic",
+  "source": "site/logic/taxonomy.yaml + content/logic (tools/math/branch.cjs build)",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
+  "title": {
+    "ru": "Логика",
+    "en": "Logic"
+  },
+  "url": "/logic",
+  "url_en": "/en/logic",
+  "groups": [
+    {
+      "id": "overview",
+      "ru": "Обзор",
+      "en": "Overview",
+      "url": "/logic",
+      "url_en": "/en/logic",
+      "items": [
+        {
+          "ru": "Этимология",
+          "en": "Etymology",
+          "url": "/logic#etimologiya",
+          "url_en": "/en/logic#etymology",
+          "url_dev": "/logic#этимология"
+        },
+        {
+          "ru": "Что такое логика?",
+          "en": "What Is Logic?",
+          "url": "/logic#chto-takoe-logika",
+          "url_en": "/en/logic#what-is-logic",
+          "url_dev": "/logic#что-такое-логика"
+        },
+        {
+          "ru": "Условия существования",
+          "en": "Conditions of Existence",
+          "url": "/logic#usloviya-suschestvovaniya",
+          "url_en": "/en/logic#conditions-of-existence",
+          "url_dev": "/logic#условия-существования"
+        },
+        {
+          "ru": "Основание",
+          "en": "The Ground",
+          "url": "/logic#osnovanie",
+          "url_en": "/en/logic#the-ground",
+          "url_dev": "/logic#основание"
+        },
+        {
+          "ru": "Акт различения",
+          "en": "The Act of Distinction",
+          "url": "/logic#akt-razlicheniya",
+          "url_en": "/en/logic#the-act-of-distinction",
+          "url_dev": "/logic#акт-различения"
+        },
+        {
+          "ru": "Законы",
+          "en": "The Laws",
+          "url": "/logic#zakony",
+          "url_en": "/en/logic#the-laws",
+          "url_dev": "/logic#законы"
+        },
+        {
+          "ru": "Единство законов",
+          "en": "The Unity of the Laws",
+          "url": "/logic#edinstvo-zakonov",
+          "url_en": "/en/logic#the-unity-of-the-laws",
+          "url_dev": "/logic#единство-законов"
+        },
+        {
+          "ru": "От законов к принципам",
+          "en": "From Laws to Principles",
+          "url": "/logic#ot-zakonov-k-printsipam",
+          "url_en": "/en/logic#from-laws-to-principles",
+          "url_dev": "/logic#от-законов-к-принципам"
+        },
+        {
+          "ru": "Архитектура Рассуждения",
+          "en": "The Architecture of Reasoning",
+          "url": "/logic#arhitektura-rassuzhdeniya",
+          "url_en": "/en/logic#the-architecture-of-reasoning",
+          "url_dev": "/logic#архитектура-рассуждения"
+        },
+        {
+          "ru": "Логика как структура бытия",
+          "en": "Logic as the Structure of Being",
+          "url": "/logic#logika-kak-struktura-bytiya",
+          "url_en": "/en/logic#logic-as-the-structure-of-being",
+          "url_dev": "/logic#логика-как-структура-бытия"
+        },
+        {
+          "ru": "Итог",
+          "en": "Summary",
+          "url": "/logic#itog",
+          "url_en": "/en/logic#summary",
+          "url_dev": "/logic#итог"
+        },
+        {
+          "ru": "Код формализации",
+          "en": "Formalization Code",
+          "url": "/logic#kod-formalizatsii",
+          "url_en": "/en/logic#formalization-code",
+          "url_dev": "/logic#код-формализации"
+        }
+      ]
+    },
+    {
+      "id": "laws",
+      "ru": "Законы Логики",
+      "en": "Laws of Logic",
+      "url": null,
+      "url_en": null,
+      "items": [
+        {
+          "ru": "Тождество",
+          "en": "Identity",
+          "url": "/logic/identity",
+          "url_en": "/en/logic/identity",
+          "url_dev": "/logic/тождество"
+        },
+        {
+          "ru": "Непротиворечие",
+          "en": "Non-Contradiction",
+          "url": "/logic/non-contradiction",
+          "url_en": "/en/logic/non-contradiction",
+          "url_dev": "/logic/непротиворечие"
+        },
+        {
+          "ru": "Исключённое третье",
+          "en": "Excluded Middle",
+          "url": "/logic/excluded-middle",
+          "url_en": "/en/logic/excluded-middle",
+          "url_dev": "/logic/исключённое-третье"
+        },
+        {
+          "ru": "Достаточное основание",
+          "en": "Sufficient Reason",
+          "url": "/logic/sufficient-reason",
+          "url_en": "/en/logic/sufficient-reason",
+          "url_dev": "/logic/достаточное-основание"
+        },
+        {
+          "ru": "Порядок",
+          "en": "Order",
+          "url": "/logic/order",
+          "url_en": "/en/logic/order",
+          "url_dev": "/logic/порядок"
+        }
+      ]
+    },
+    {
+      "id": "philosophy",
+      "ru": "Философия",
+      "en": "Philosophy",
+      "url": "/logic/philosophy",
+      "url_en": "/en/logic/philosophy",
+      "url_dev": "/logic/философия"
+    },
+    {
+      "id": "db",
+      "ru": "Код формализации",
+      "en": "Formalization Code",
+      "url": "/db/logic",
+      "url_en": "/en/db/logic",
+      "items": [
+        {
+          "ru": "Тождество",
+          "en": "Identity",
+          "url": "/db/logic/identity-code",
+          "url_en": "/en/db/logic/identity-code"
+        },
+        {
+          "ru": "Непротиворечие",
+          "en": "Non-Contradiction",
+          "url": "/db/logic/non-contradiction-code",
+          "url_en": "/en/db/logic/non-contradiction-code"
+        },
+        {
+          "ru": "Исключённое третье",
+          "en": "Excluded Middle",
+          "url": "/db/logic/excluded-middle-code",
+          "url_en": "/en/db/logic/excluded-middle-code"
+        },
+        {
+          "ru": "Достаточное основание",
+          "en": "Sufficient Reason",
+          "url": "/db/logic/sufficient-reason-code",
+          "url_en": "/en/db/logic/sufficient-reason-code"
+        },
+        {
+          "ru": "Порядок",
+          "en": "Order",
+          "url": "/db/logic/order-code",
+          "url_en": "/en/db/logic/order-code"
+        },
+        {
+          "ru": "Философия",
+          "en": "Philosophy",
+          "url": "/db/logic/philosophy-code",
+          "url_en": "/en/db/logic/philosophy-code"
+        }
+      ]
+    }
+  ]
+}

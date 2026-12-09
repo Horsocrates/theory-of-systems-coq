@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 8 subtopics. The text is assembled from sections of chapters 19.1, 19.2, 19.3, 19.4, 19.5 and 19.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -24,7 +24,7 @@ Take $\delta_n = 1/(n+1)$: $1, \tfrac12, \tfrac13, …$ This is a *process*, fin
 
 This is where the old riddle “is the infinitesimal zero or not?” falls away. Nonzeroness is a *fact about elements* ($\delta_n\neq 0$); infinitesimality is a *role* (the behavior of the process in the limit). They do not contradict each other, because they belong to different levels: $\delta$ is not a number with a paradoxical property but a *process*. In the next chapter the same move will rigorously lay open Berkeley’s paradox of the “ghosts of departed quantities”: the ghost is the shadow operation, taken at the end, not a substitution of zero.
 
-**Formalization of the subtopic:** [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]]
+**Formalization of the subtopic:** [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]]
 
 ## The ring of germs and the ideal of infinitesimals
 
@@ -46,7 +46,7 @@ But the ring of germs is precisely **a ring, not a field**: it has *zero divisor
 
 Infinitesimals behave algebraically as the “negligible”: the sum of two infinitesimals is infinitesimal, and the product of a finite quantity and an infinitesimal is infinitesimal[^4]. That is, the infinitesimals form an *ideal* in the ring of finite germs—the algebraic backbone of the notion “negligibly small,” on which the whole technique of $\infty$-small quantities rests: to discard an infinitesimal correction is to factor by this ideal. The chapter’s capstone gathers four facts—$\delta$ is nonzero-and-$\infty$-small, $\omega\cdot\delta=1$, zero divisors, the ideal—into one machine-checked statement[^5].
 
-**Formalization of the subtopic:** [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]]
+**Formalization of the subtopic:** [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]]
 
 ## The standard part (the shadow)
 
@@ -60,7 +60,7 @@ But the shadow is **partial**. The canonical witness is the oscillator $\mathrm{
 
 *And here is the machine bridge to Chapter 1: $\mathrm{alt}=E-O$, the difference of the same indicators of the evens and the odds whose PRODUCT was a zero divisor[^9]. One undecided Evens/Odds split shows itself twice: additively, as an oscillator without a shadow; multiplicatively, as a zero divisor. The same boundary, two algebraic forms.*
 
-**Formalization of the subtopic:** [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]]
+**Formalization of the subtopic:** [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]]
 
 ## The derivative and the integral through infinitesimals
 
@@ -90,7 +90,7 @@ The integral is the same shadow operation, only over a sum. The left Riemann sum
 
 By the same device $\int_0^1 x^2=\tfrac13$ is also closed by machine (through $6\sum k^2=n(n-1)(2n-1)$: the sum is $\tfrac13-\tfrac1{2n}+\tfrac1{6n^2}$, the shadow $=\tfrac13$)[^14]. The general $\int_0^1 x^n=\tfrac1{n+1}$ (Faulhaber/Bernoulli sums) and the integral of an arbitrary smooth function remain the horizon—the arena of the Riemann theory of the integral.
 
-**Formalization of the subtopic:** [[math/db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[math/db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]]
+**Formalization of the subtopic:** [[db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]]
 
 ## A ring, not a field: one gap
 
@@ -126,7 +126,7 @@ What exactly is undecidable? Not *membership*: to check $n\in E$ is to compute t
 
 The zero divisor is the honest price of “a ring, not a field”: the machine trace of the fact that the distinction “large/small” has been left undecided. Closing it is the task of the next chapter.
 
-**Formalization of the subtopic:** [[math/db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[math/db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
+**Formalization of the subtopic:** [[db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
 
 ## The ultrafilter as the engine of the role-limit
 
@@ -158,7 +158,7 @@ And there is a formal backbone to this—*conservativity*. A known meta-theorem 
 
 *The ultrafilter is a role-limit engine: it coherently chooses a side for all subsets at once—and precisely by this it is stronger than the one-off $\mathrm{LPO}$ (it is a fragment of the Axiom of Choice); it gives the field and the full transfer—but as an **organizing role**, not a presentable object, and one removable by conservativity.*
 
-**Formalization of the subtopic:** [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]]
+**Formalization of the subtopic:** [[db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]]
 
 ## The boundary as invertibility; the seed negb
 
@@ -201,7 +201,7 @@ Let us specify that the far side is not homogeneous—undecidability lives on tw
 
 *The verdict map closes the picture: among these four phenomena only the *unit* is at the Element pole of invertibility; the zero divisor, Cantor, and Russell are all at the role-limit pole[^35]. One boundary—invertibility; one generating scheme of the far side—the anti-fixedness of $\negbb$ $=$ the shadow of P1.*
 
-**Formalization of the subtopic:** [[math/db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[math/db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[math/db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[math/db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[math/db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
+**Formalization of the subtopic:** [[db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
 
 ## The map of mathematics beyond the boundary
 
@@ -256,7 +256,7 @@ The map would be dishonest without an explicit boundary of scope. ToS does **not
 
 *And about the unification—honestly. The single root (§ “The Single Root: One Distinction—Three Forms”), the boundary as invertibility, and $\mathrm{negb}=$ the shadow of P1 (Chapter 5) are a **synthesis**: the components are classical (Lawvere, Cantor, Russell, Stone’s two-valued measure, $\det\pm1$). What is genuine is their reduction to one root, by machine, not new theorems.*
 
-**Formalization of the subtopic:** [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]]
+**Formalization of the subtopic:** [[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]]
 
 ## E/R/R Analysis
 
@@ -372,11 +372,11 @@ With this the part on nonstandard analysis is complete. Its thesis in one line: 
 
 ## Formalization of the Topic
 
-15 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/nonstandard-analysis|formalization database]].
+15 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/nonstandard-analysis|formalization database]].
 
-[[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[math/db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[math/db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[math/db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]] · [[math/db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[math/db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[math/db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[math/db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
+[[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/nonstandard/BoundaryIsInvertibility.v.md|BoundaryIsInvertibility.v]] · [[db/src/nonstandard/DerivativeViaInfinitesimal.v.md|DerivativeViaInfinitesimal.v]] · [[db/src/nonstandard/FinitizationBoundaryGeneratingStructure.v.md|FinitizationBoundaryGeneratingStructure.v]] · [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[db/src/nonstandard/HyperfiniteSum.v.md|HyperfiniteSum.v]] · [[db/src/nonstandard/NonstandardOverProcessesSynthesis.v.md|NonstandardOverProcessesSynthesis.v]] · [[db/src/nonstandard/RoleLimitIsP1Shadow.v.md|RoleLimitIsP1Shadow.v]] · [[db/src/nonstandard/SeedDiagonalBridge.v.md|SeedDiagonalBridge.v]] · [[db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[db/src/nonstandard/UndecidedHierarchy.v.md|UndecidedHierarchy.v]] · [[db/src/nonstandard/UnitZeroDivisorBoundary.v.md|UnitZeroDivisorBoundary.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

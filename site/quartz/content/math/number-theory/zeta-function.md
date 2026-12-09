@@ -4,7 +4,7 @@ description: "Теория чисел › Дзета-функция: Дзета 
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/number-theory/index|«Теория чисел»]]: 6 подтем. Текст собран из разделов глав 13.2 и 13.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -61,7 +61,7 @@ $\varepsilon>0$ номер стадии выписывается: $N(\varepsilon
 Это и есть смысл слова «процесс»: сходимость не постулируется существованием предела в готовом $ℝ$,
 а *предъявляется* как контролируемое поведение рациональной последовательности.
 
-**Формализация подтемы:** [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
+**Формализация подтемы:** [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
 
 ## Полюс при s = 1
 
@@ -81,7 +81,7 @@ $\varepsilon>0$ номер стадии выписывается: $N(\varepsilon
 аналитическую теорию: именно полюс в $s=1$ служит ключевым входом в классические доказательства
 свободной от нулей области у прямой $\Re s=1$ (Глава 13.5).
 
-**Формализация подтемы:** [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
+**Формализация подтемы:** [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
 
 ## Комплексное расширение и аналитическое продолжение
 
@@ -127,7 +127,7 @@ $\Re$, другая для $\Im$. *Завершённую* комплексну�
 дихотомию сходимости; *завершённую* функцию на всей плоскости мы не строим как объект — мы
 описываем правило её согласованного продолжения и честно помечаем континуальную цену.
 
-**Формализация подтемы:** [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/zeta/ComplexZeta.v.md|ComplexZeta.v]]
+**Формализация подтемы:** [[db/src/stdlib/TComplex.v.md|TComplex.v]] · [[db/src/zeta/ComplexZeta.v.md|ComplexZeta.v]]
 
 ## Специальные значения — числа Бернулли, ζ(−1), ζ(3)
 
@@ -196,7 +196,7 @@ ToS диагностирует это как *смену правила*, а н�
 приближения — стандартные частичные суммы и первые Апери-ускоренные значения — с точными
 вычислениями и сравнениями (брекетами).[^8]
 
-**Формализация подтемы:** [[math/db/src/experimental/AbelRegularization.v.md|AbelRegularization.v]] · [[math/db/src/experimental/BernoulliNumbers.v.md|BernoulliNumbers.v]] · [[math/db/src/experimental/CasimirProcess.v.md|CasimirProcess.v]] · [[math/db/src/foundation/AperyConstantERR.v.md|AperyConstantERR.v]]
+**Формализация подтемы:** [[db/src/experimental/AbelRegularization.v.md|AbelRegularization.v]] · [[db/src/experimental/BernoulliNumbers.v.md|BernoulliNumbers.v]] · [[db/src/experimental/CasimirProcess.v.md|CasimirProcess.v]] · [[db/src/foundation/AperyConstantERR.v.md|AperyConstantERR.v]]
 
 ## Произведение Эйлера
 
@@ -286,7 +286,7 @@ $k\ge 1$ частичная сумма дзеты не превосходит ч
 Область $\Re s>1$ свободна от нулей (произведение Эйлера), область $\Re s<0$ — тривиальные нули
 (функциональное уравнение, Глава 13.4). Остаётся полоса, где и живёт Гипотеза Римана.
 
-**Формализация подтемы:** [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[math/db/src/stdlib/EulerProductQ.v.md|EulerProductQ.v]] · [[math/db/src/zeta/EulerExtension.v.md|EulerExtension.v]] · [[math/db/src/zeta/EulerProduct.v.md|EulerProduct.v]]
+**Формализация подтемы:** [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[db/src/stdlib/EulerProductQ.v.md|EulerProductQ.v]] · [[db/src/zeta/EulerExtension.v.md|EulerExtension.v]] · [[db/src/zeta/EulerProduct.v.md|EulerProduct.v]]
 
 ## Динамическая дзета
 
@@ -318,15 +318,15 @@ $$
 интерпретация нулей) — но как *аналогия и программа*, а не как доказанное тождество; её место —
 в физике.
 
-**Формализация подтемы:** [[math/db/src/stdlib/DynamicalZeta.v.md|DynamicalZeta.v]]
+**Формализация подтемы:** [[db/src/stdlib/DynamicalZeta.v.md|DynamicalZeta.v]]
 
 ## Формализация темы
 
-12 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/zeta-function|базе формализации]].
+12 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/zeta-function|базе формализации]].
 
-[[math/db/src/experimental/AbelRegularization.v.md|AbelRegularization.v]] · [[math/db/src/experimental/BernoulliNumbers.v.md|BernoulliNumbers.v]] · [[math/db/src/experimental/CasimirProcess.v.md|CasimirProcess.v]] · [[math/db/src/foundation/AperyConstantERR.v.md|AperyConstantERR.v]] · [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[math/db/src/stdlib/DynamicalZeta.v.md|DynamicalZeta.v]] · [[math/db/src/stdlib/EulerProductQ.v.md|EulerProductQ.v]] · [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/zeta/ComplexZeta.v.md|ComplexZeta.v]] · [[math/db/src/zeta/EulerExtension.v.md|EulerExtension.v]] · [[math/db/src/zeta/EulerProduct.v.md|EulerProduct.v]] · [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
+[[db/src/experimental/AbelRegularization.v.md|AbelRegularization.v]] · [[db/src/experimental/BernoulliNumbers.v.md|BernoulliNumbers.v]] · [[db/src/experimental/CasimirProcess.v.md|CasimirProcess.v]] · [[db/src/foundation/AperyConstantERR.v.md|AperyConstantERR.v]] · [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[db/src/stdlib/DynamicalZeta.v.md|DynamicalZeta.v]] · [[db/src/stdlib/EulerProductQ.v.md|EulerProductQ.v]] · [[db/src/stdlib/TComplex.v.md|TComplex.v]] · [[db/src/zeta/ComplexZeta.v.md|ComplexZeta.v]] · [[db/src/zeta/EulerExtension.v.md|EulerExtension.v]] · [[db/src/zeta/EulerProduct.v.md|EulerProduct.v]] · [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

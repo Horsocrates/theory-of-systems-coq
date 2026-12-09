@@ -4,7 +4,7 @@ description: "Алгебра › Теория полей: Поле как рол
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/algebra/index|«Алгебра»]]: 7 подтем. Текст собран из разделов глав 11.1, 11.2, 11.4 и 11.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -89,7 +89,7 @@ $ℚ[\sqrt d ]$ и впрямь удовлетворяют аксиомам.
 конкретные расширения, а не первичный объект. Теория ведёт конкретикой ярусов; запись
 $\mathrm{Field}$ её удостоверяет.*
 
-**Формализация подтемы:** [[math/db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/QuadraticExtension.v.md|QuadraticExtension.v]] · [[math/db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/FiniteGroup.v.md|FiniteGroup.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/RingField.v.md|RingField.v]]
+**Формализация подтемы:** [[db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[db/src/algebra/QuadraticExtension.v.md|QuadraticExtension.v]] · [[db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/FiniteGroup.v.md|FiniteGroup.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/stdlib/RingField.v.md|RingField.v]]
 
 ## Степень расширения как ярус
 
@@ -134,7 +134,7 @@ $\sqrt3\notinℚ[\sqrt2]$ — ни одна пара $(a,b)$ не даёт $(a+b
 (доказано: четыре автоморфизма${}={}$порядок группы; башня $2\cdot2$). Ярус подлинен,
 потому что $\sqrt3\notinℚ[\sqrt2]$ — башня невырождена.*
 
-**Формализация подтемы:** [[math/db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[math/db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/IndependenceQ23.v.md|IndependenceQ23.v]] · [[math/db/src/algebra/QuadraticExtension.v.md|QuadraticExtension.v]] · [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
+**Формализация подтемы:** [[db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[db/src/algebra/IndependenceQ23.v.md|IndependenceQ23.v]] · [[db/src/algebra/QuadraticExtension.v.md|QuadraticExtension.v]] · [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
 
 ## Алгебраические числа и минимальный многочлен
 
@@ -202,7 +202,7 @@ $x^2-2$ — ярус 2, $x^3-2$ — ярус 3.
 $\to$ роль (алгебраическое число) $\to$ Элементы (приближения). Трансцендентное — процесс
 без такого правила.*
 
-**Формализация подтемы:** [[math/db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[math/db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[math/db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[math/db/src/analysis/Sqrt5Irrational.v.md|Sqrt5Irrational.v]] · [[math/db/src/foundation/LiouvilleBeyondAlgebraic.v.md|LiouvilleBeyondAlgebraic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[math/db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[math/db/src/stdlib/GoldenFibonacci.v.md|GoldenFibonacci.v]] · [[math/db/src/stdlib/LagrangeTheorem.v.md|LagrangeTheorem.v]] · и ещё 1 — в [[math/db/field-theory|базе формализации]]
+**Формализация подтемы:** [[db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[db/src/analysis/Sqrt5Irrational.v.md|Sqrt5Irrational.v]] · [[db/src/foundation/LiouvilleBeyondAlgebraic.v.md|LiouvilleBeyondAlgebraic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[db/src/stdlib/GoldenFibonacci.v.md|GoldenFibonacci.v]] · [[db/src/stdlib/LagrangeTheorem.v.md|LagrangeTheorem.v]] · и ещё 1 — в [[db/math/field-theory|базе формализации]]
 
 ## Рациональный корневой тест
 
@@ -239,7 +239,7 @@ $\sqrt5$, $\sqrt[3]{2}$ иррациональны? Каждый случай м
 целого есть целое или иррациональное. Оно разом решает иррациональность и — при степенях 2 и 3 — фиксирует ярус
 ($\sqrt[3]2$ — ярус 3, недостижимый квадратичной башней).*
 
-**Формализация подтемы:** [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[math/db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]]
+**Формализация подтемы:** [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]]
 
 ## Конечные поля F_p
 
@@ -272,7 +272,7 @@ $\FF_p$ как поле теперь построено.
 простом $p$), каждый ненулевой элемент конечного порядка, делящего $p-1$ (Ферма; цикличность
 $\FF_p^{\times}$ — классическая рамка). Конечная, актуальная структура без роль-предела.*
 
-**Формализация подтемы:** [[math/db/src/algebra/FiniteFieldFp.v.md|FiniteFieldFp.v]] · [[math/db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[math/db/src/numbertheory/EulerFermat.v.md|EulerFermat.v]] · [[math/db/src/stdlib/RingField.v.md|RingField.v]]
+**Формализация подтемы:** [[db/src/algebra/FiniteFieldFp.v.md|FiniteFieldFp.v]] · [[db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[db/src/numbertheory/EulerFermat.v.md|EulerFermat.v]] · [[db/src/stdlib/RingField.v.md|RingField.v]]
 
 ## Норменные формы и башня Гурвица
 
@@ -309,7 +309,7 @@ $\norm{z\cdot w}=\norm z\cdot\norm w$, то произведение едини�
 w}=\norm z\cdot\norm w$. Тождества $1,2,4,8$ (Брахмагупта, Эйлер, Деген) дают замкнутость
 единичных; исключительность этих размерностей (Гурвиц) — математическая рамка.*
 
-**Формализация подтемы:** [[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[math/db/src/foundation/NormFormTowerBridge.v.md|NormFormTowerBridge.v]] · [[math/db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
+**Формализация подтемы:** [[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[db/src/foundation/NormFormTowerBridge.v.md|NormFormTowerBridge.v]] · [[db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
 
 ## Алгебраическое замыкание ℚ как процесс
 
@@ -354,7 +354,7 @@ $$
 «замыкание-вещь» — излишек над конструктивным правилом; ToS держит правило, как и
 в Части X.*
 
-**Формализация подтемы:** [[math/db/src/algebra/AlgebraicClosureProcess.v.md|AlgebraicClosureProcess.v]] · [[math/db/src/algebra/RadicalTower.v.md|RadicalTower.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]]
+**Формализация подтемы:** [[db/src/algebra/AlgebraicClosureProcess.v.md|AlgebraicClosureProcess.v]] · [[db/src/algebra/RadicalTower.v.md|RadicalTower.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]]
 
 ## Разбор E/R/R
 
@@ -468,11 +468,11 @@ $2$ и $4$, петля Муфанг в размерности $8$), а такж�
 
 ## Формализация темы
 
-47 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/field-theory|базе формализации]].
+47 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/field-theory|базе формализации]].
 
-[[math/db/src/algebra/AlgebraicClosureProcess.v.md|AlgebraicClosureProcess.v]] · [[math/db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[math/db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[math/db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[math/db/src/algebra/FiniteFieldFp.v.md|FiniteFieldFp.v]] · [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/algebra/IndependenceQ23.v.md|IndependenceQ23.v]] · [[math/db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[math/db/src/algebra/QuadraticExtension.v.md|QuadraticExtension.v]] · [[math/db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[math/db/src/algebra/RadicalTower.v.md|RadicalTower.v]] · [[math/db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[math/db/src/algebra/SplittingFieldQ23.v.md|SplittingFieldQ23.v]] · [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[math/db/src/analysis/Sqrt5Irrational.v.md|Sqrt5Irrational.v]] · [[math/db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[math/db/src/foundation/LiouvilleBeyondAlgebraic.v.md|LiouvilleBeyondAlgebraic.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/foundation/NormFormTowerBridge.v.md|NormFormTowerBridge.v]] · [[math/db/src/numbertheory/EulerFermat.v.md|EulerFermat.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[math/db/src/stdlib/FiniteGroup.v.md|FiniteGroup.v]] · [[math/db/src/stdlib/GoldenFibonacci.v.md|GoldenFibonacci.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[math/db/src/stdlib/LagrangeTheorem.v.md|LagrangeTheorem.v]] · [[math/db/src/stdlib/MetallicRatios.v.md|MetallicRatios.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]] · [[math/db/src/stdlib/RingField.v.md|RingField.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/algebra/AlgebraicClosureProcess.v.md|AlgebraicClosureProcess.v]] · [[db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[db/src/algebra/FiniteFieldFp.v.md|FiniteFieldFp.v]] · [[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[db/src/algebra/IndependenceQ23.v.md|IndependenceQ23.v]] · [[db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[db/src/algebra/QuadraticExtension.v.md|QuadraticExtension.v]] · [[db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[db/src/algebra/RadicalTower.v.md|RadicalTower.v]] · [[db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[db/src/algebra/SplittingFieldQ23.v.md|SplittingFieldQ23.v]] · [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[db/src/analysis/Sqrt5Irrational.v.md|Sqrt5Irrational.v]] · [[db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[db/src/foundation/LiouvilleBeyondAlgebraic.v.md|LiouvilleBeyondAlgebraic.v]] · [[db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[db/src/foundation/NormFormTowerBridge.v.md|NormFormTowerBridge.v]] · [[db/src/numbertheory/EulerFermat.v.md|EulerFermat.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[db/src/stdlib/FiniteGroup.v.md|FiniteGroup.v]] · [[db/src/stdlib/GoldenFibonacci.v.md|GoldenFibonacci.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[db/src/stdlib/LagrangeTheorem.v.md|LagrangeTheorem.v]] · [[db/src/stdlib/MetallicRatios.v.md|MetallicRatios.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]] · [[db/src/stdlib/RingField.v.md|RingField.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

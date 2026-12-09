@@ -4,7 +4,7 @@ description: "Геометрия › Построения циркулем и л
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/geometry/index|«Геометрия»]]: 2 подтемы. Текст собран из разделов главы 11.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -38,7 +38,7 @@ $2\cos72^\circ=\tfrac{\sqrt5-1}{2}$ — лежит в $ℚ[\sqrt5]$, то ест
 квадратичная башня ($2^k$). «Конструктивно»${}={}$роль достижимости ярусом $2^k$. Пятиугольник
 ($ℚ[\sqrt5]$, ярус 2) достижим.*
 
-**Формализация подтемы:** [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[math/db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
+**Формализация подтемы:** [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
 
 ## Греческие задачи на построение
 
@@ -74,7 +74,7 @@ $\sqrt[3]{2}$ — ярус 3. Его не достаёт ни один квад�
 ($2\cos\tfrac{2\pi}7$) — все требуют яруса 3 (неприводимый кубик), вне квадратичной башни.
 Невозможность — теорема о ярусе, а не нехватка инструментов.*
 
-**Формализация подтемы:** [[math/db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[math/db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[math/db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]]
+**Формализация подтемы:** [[db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]]
 
 ## Разбор E/R/R
 
@@ -123,11 +123,11 @@ $2\cos20^\circ$, $2\cos\tfrac{2\pi}7$ суть корни названных у�
 
 ## Формализация темы
 
-10 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/constructions|базе формализации]].
+10 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/constructions|базе формализации]].
 
-[[math/db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[math/db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[math/db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[math/db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[math/db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
+[[db/src/algebra/FieldCbrt2.v.md|FieldCbrt2.v]] · [[db/src/algebra/IrreducibilityQ.v.md|IrreducibilityQ.v]] · [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/foundation/H1AlgebraicElement.v.md|H1AlgebraicElement.v]] · [[db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[db/src/stdlib/AngleTrisection.v.md|AngleTrisection.v]] · [[db/src/stdlib/ConstructiblePolygons.v.md|ConstructiblePolygons.v]] · [[db/src/stdlib/CubicRoleLimit.v.md|CubicRoleLimit.v]] · [[db/src/stdlib/qphysics/CyclotomicQ.v.md|CyclotomicQ.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

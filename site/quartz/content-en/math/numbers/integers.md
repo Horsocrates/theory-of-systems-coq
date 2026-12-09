@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/numbers/index|Numbers]]: 3 subtopics. The text is assembled from sections of chapter 3.1 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -168,7 +168,7 @@ It is worth noting that these systems behave differently on the minus side—and
 
 The marking has unfolded; next we must go through its arrangement in order. And the first thing here is the point with which everything began: the reference point. What it is, how it relates to the zero of the natural number series, and why it is not an absence—this is what the next section examines.
 
-**Formalization of the subtopic:** [[math/db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]]
+**Formalization of the subtopic:** [[db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]]
 
 ## Anchor, step and two-sided marking
 
@@ -408,15 +408,15 @@ This removes the very misunderstanding for whose sake the chapter was written. �
 
 And the chapter has noted a result of ToS’s own that refines the habitual picture. The integers are *symmetric* as a coordinate system: both sides of the reference point are formal displacements, extendable in the same way, neither more finite than the other. But this symmetry is the symmetry of the coordinate *record*, not the symmetry of two ways of existing. The minus sign does not mean a second, negative region of existence: it means the opposite orientation of a formal displacement relative to the reference point. There is still an asymmetry of plus and minus—but in the *status* of the sides, not in their extent: the plus direction coincides with the direction in which the natural number series is generated, while the minus direction is a purely coordinate mirror opposite to it. The symmetry of $ℤ$ is the symmetry of the coordinate record, not the symmetry of positive and negative existence; there is no negative existence at all—there is a negative *side* of the marking.
 
-**Formalization of the subtopic:** [[math/db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]]
+**Formalization of the subtopic:** [[db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]]
 
 ## Formalization of the Topic
 
-5 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/integers|formalization database]].
+5 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/integers|formalization database]].
 
-[[math/db/src/CoordinateIntegers.v.md|CoordinateIntegers.v]] · [[math/db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
+[[db/src/CoordinateIntegers.v.md|CoordinateIntegers.v]] · [[db/src/CoordinateIntegersLaws.v.md|CoordinateIntegersLaws.v]] · [[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

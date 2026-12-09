@@ -4,7 +4,7 @@ description: "Числа › Натуральные числа: Единица �
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/numbers/index|«Числа»]]: 8 подтем. Текст собран из разделов глав 2.1, 2.2, 2.3, 2.4 и 2.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -1310,7 +1310,7 @@ ToS *не произвольна* — что независимо построе
 переход типа — от процесса приближений к его пределу (§ 1.8). К ним
 глава теперь и переходит.
 
-**Формализация подтемы:** [[math/db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/DistinctionSideRole.v.md|DistinctionSideRole.v]] · [[math/db/src/foundation/IndivisibleDistinction.v.md|IndivisibleDistinction.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/DistinctionSideRole.v.md|DistinctionSideRole.v]] · [[db/src/foundation/IndivisibleDistinction.v.md|IndivisibleDistinction.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Делимость как акт
 
@@ -2464,7 +2464,7 @@ ToS независимо сходится с давней линией мысл�
 несколькими независимыми путями — не избыточность, а указание на
 устойчивость предмета; смысл этого ToS соберёт в Главе II.5.
 
-**Формализация подтемы:** [[math/db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
+**Формализация подтемы:** [[db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
 
 ## Иерархический путь — число как уровень
 
@@ -3241,7 +3241,7 @@ $$
 Остаётся сопоставить два пройденных пути и увидеть, что они дали один
 ряд. Это — предмет следующего раздела.
 
-**Формализация подтемы:** [[math/db/src/foundation/L5_NatFromHierarchy.v.md|L5_NatFromHierarchy.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/LevelAscent.v.md|LevelAscent.v]] · [[math/db/src/foundation/LevelNatIso.v.md|LevelNatIso.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
+**Формализация подтемы:** [[db/src/foundation/L5_NatFromHierarchy.v.md|L5_NatFromHierarchy.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/LevelAscent.v.md|LevelAscent.v]] · [[db/src/foundation/LevelNatIso.v.md|LevelNatIso.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
 ## Бинарный путь — число как количество двоичного выбора
 
@@ -3783,7 +3783,7 @@ $$
 Остаётся сопоставить три пройденных пути и увидеть, что они дали один
 ряд. Это — предмет следующего раздела.
 
-**Формализация подтемы:** [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitString.v.md|BitString.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionSideRole.v.md|DistinctionSideRole.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
+**Формализация подтемы:** [[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/BitString.v.md|BitString.v]] · [[db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionSideRole.v.md|DistinctionSideRole.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]]
 
 ## Структурный путь — число как позиция
 
@@ -4373,7 +4373,7 @@ E/R/R не есть застывшая тройка: это *процесс* —
 движения. Остаётся сопоставить все четыре пути и свести их воедино.
 К сопоставлению глава переходит в следующем разделе.
 
-**Формализация подтемы:** [[math/db/src/foundation/ERRProcess.v.md|ERRProcess.v]] · [[math/db/src/foundation/L5_NatFromHierarchy.v.md|L5_NatFromHierarchy.v]] · [[math/db/src/foundation/StatusFromERR.v.md|StatusFromERR.v]] · [[math/db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[math/db/src/Roles.v.md|Roles.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/ERRProcess.v.md|ERRProcess.v]] · [[db/src/foundation/L5_NatFromHierarchy.v.md|L5_NatFromHierarchy.v]] · [[db/src/foundation/StatusFromERR.v.md|StatusFromERR.v]] · [[db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[db/src/Roles.v.md|Roles.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Индукция — четыре обоснования
 
@@ -4955,7 +4955,7 @@ $0$ есть база `nat`-индукции. На *ToS*-уровне позиц
 все четыре пути и подвести итог Части II. Это — предмет
 заключительного раздела.
 
-**Формализация подтемы:** [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitString.v.md|BitString.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LevelAscent.v.md|LevelAscent.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[math/db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/BitString.v.md|BitString.v]] · [[db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LevelAscent.v.md|LevelAscent.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Четыре пути — один ряд
 
@@ -5594,15 +5594,15 @@ $0 \in ℕ$; стандартный же тип `nat` Rocq
 Натуральный ряд пройден. С него число начинается; им же ToS
 начинает счёт своего пути по математике.
 
-**Формализация подтемы:** [[math/db/src/foundation/ERRProcess.v.md|ERRProcess.v]] · [[math/db/src/foundation/FourPathsOneSeries.v.md|FourPathsOneSeries.v]] · [[math/db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[math/db/src/Roles.v.md|Roles.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/ERRProcess.v.md|ERRProcess.v]] · [[db/src/foundation/FourPathsOneSeries.v.md|FourPathsOneSeries.v]] · [[db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[db/src/Roles.v.md|Roles.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Формализация темы
 
-28 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/natural-numbers|базе формализации]].
+28 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/natural-numbers|базе формализации]].
 
-[[math/db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitString.v.md|BitString.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/DistinctionSideRole.v.md|DistinctionSideRole.v]] · [[math/db/src/foundation/ERRProcess.v.md|ERRProcess.v]] · [[math/db/src/foundation/FourPathsOneSeries.v.md|FourPathsOneSeries.v]] · [[math/db/src/foundation/IndivisibleDistinction.v.md|IndivisibleDistinction.v]] · [[math/db/src/foundation/L5_NatFromHierarchy.v.md|L5_NatFromHierarchy.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/LevelAscent.v.md|LevelAscent.v]] · [[math/db/src/foundation/LevelNatIso.v.md|LevelNatIso.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/StatusFromERR.v.md|StatusFromERR.v]] · [[math/db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/Roles.v.md|Roles.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
+[[db/src/foundation/AsymmetricDistinction.v.md|AsymmetricDistinction.v]] · [[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/BitString.v.md|BitString.v]] · [[db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[db/src/foundation/CountingPresence.v.md|CountingPresence.v]] · [[db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/DistinctionSideRole.v.md|DistinctionSideRole.v]] · [[db/src/foundation/ERRProcess.v.md|ERRProcess.v]] · [[db/src/foundation/FourPathsOneSeries.v.md|FourPathsOneSeries.v]] · [[db/src/foundation/IndivisibleDistinction.v.md|IndivisibleDistinction.v]] · [[db/src/foundation/L5_NatFromHierarchy.v.md|L5_NatFromHierarchy.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/LevelAscent.v.md|LevelAscent.v]] · [[db/src/foundation/LevelNatIso.v.md|LevelNatIso.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[db/src/foundation/PrimalityOfOne.v.md|PrimalityOfOne.v]] · [[db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[db/src/foundation/StatusFromERR.v.md|StatusFromERR.v]] · [[db/src/foundation/StructuralPath.v.md|StructuralPath.v]] · [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/Roles.v.md|Roles.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// math-cards.cjs — база формализации на ветке сайта /math/: карточка на каждый файл сборки.
+// math-cards.cjs — база формализации сайта (/db/, общая для разделов): карточка на каждый файл сборки.
 //
 // Код, история версий и связи берутся из git репозитория формализации: ветка из site/math/config.json
 // (по умолчанию main; локально — origin/main на момент последнего fetch). Карточки, направления и главная —
-// из папки site/math/ его рабочей копии. Страницы пишутся в content/math/db и content-en/math/db этой копии
-// Quartz (адреса /math/db/…; остальное в /math/ — проза ветки «Математика», её команда не трогает);
-// служебные файлы (стили, скрипт, реестр) — в content/math/db/assets.
+// из папки site/math/ его рабочей копии, срез «Логики» — из site/logic/taxonomy.yaml (laws.cjs). Страницы пишутся
+// в content/db и content-en/db этой копии Quartz (адреса /db/…, слово автора 36-А от 09.12.2026): карточки — /db/src/…,
+// папки кода — /db/<папка>/, направления — /db/math/<slug>, срез по законам Логики — /db/logic/<slug>; меню раздела —
+// content/db/menu.json; служебные файлы (стили, скрипт, реестр) — в content/db/assets. Прозу разделов команда не трогает.
 // Файлы направлений — по меткам карточек и по тому «Математика» этой копии Quartz: на файл ссылаются места подтем
 // (site/math/taxonomy.yaml, ведомость docs/database/tom-links.json из HEAD репозитория; подробно — tome.cjs, README).
 //
@@ -36,6 +37,8 @@ const cards = require('./cards.cjs');
 const render = require('./render.cjs');
 const tome = require('./tome.cjs');
 const U = require('./uniqueness.cjs');
+const B = require('./branches.cjs');
+const laws = require('./laws.cjs');
 
 const QUARTZ = path.resolve(__dirname, '..', '..');
 const DEFAULT_REPO = path.resolve(QUARTZ, '..', 'OneDrive', 'Desktop', 'theory-of-systems-coq');
@@ -239,6 +242,10 @@ function loadModel(opts) {
   warnings.push(...results.warnings);
   for (const f of files) f.results = results.byFile.get(f.path) || [];
 
+  // срез «Логики» по законам (слово автора 38-А от 09.12.2026): состав — по таблице разметки, строки — по сборке
+  const slice = laws.buildSlice(repoPath, files);
+  if (slice) warnings.push(...slice.warnings);
+
   // главная
   const home = {};
   for (const lang of ['ru', 'en']) {
@@ -249,7 +256,7 @@ function loadModel(opts) {
   const css = fs.readFileSync(path.join(CLIENT, 'math-cards.css'), 'utf8');
   const js = fs.readFileSync(path.join(CLIENT, 'math-cards.js'), 'utf8');
   return {
-    repoPath, cfg, localRef: local, commit, files, index, dirs, tax, cards: cardMap, home, preview, warnings,
+    repoPath, cfg, localRef: local, commit, files, index, dirs, tax, slice, cards: cardMap, home, preview, warnings,
     db, results, css, js, cssVersion: sha(css), jsVersion: sha(js),
   };
 }
@@ -292,17 +299,45 @@ function registryJson(M) {
   return JSON.stringify({ repo: M.cfg.repo, ref: M.cfg.ref, commit: M.commit.hash, date: M.commit.date, tags, files });
 }
 
+// Меню раздела /db/ (section-menu/1, site/math/MENU.md): главная базы, направления «Математики», срез «Логики», папки
+// кода (верхние и их подпапки). Адреса базы — латиница: на проде и в DEV одни и те же.
+function dbMenuJson(M) {
+  const kit = B.menuKit(B.DEFAULT_SLUGS, M.warnings);
+  const { ruUrl, enUrl, entry } = kit;
+  const at = (rel, ru, en, items) => entry(ru, en, ruUrl(rel), enUrl(rel), items);
+  const node = (n) => at(`${render.nodeTarget(n)}.md`, n.title.ru || n.tag, n.title.en || n.tag, n.sub.map(node));
+  const groups = [
+    { id: 'home', ...at(`${render.BASE}/index.md`, 'Главная базы', 'Database home') },
+    { id: 'math', ...at(`${render.BASE}/math/index.md`, 'Математика', 'Mathematics', M.tax.directions.map(node)) },
+  ];
+  if (M.slice && M.slice.root) {
+    const sl = M.slice;
+    groups.push({ id: sl.branch, ...at(`${render.nodeTarget(sl.root)}.md`, sl.root.title.ru, sl.root.title.en,
+      sl.nodes.filter((n) => n.slug).map((n) => at(`${render.nodeTarget(n)}.md`, n.title.ru, n.title.en))) });
+  }
+  const folder = (d) => at(`${render.BASE}/${d.path}/index.md`, d.path.split('/').pop(), d.path.split('/').pop(),
+    d.depth < 2 ? M.dirs.filter((c) => c.parent === d.path).map(folder) : undefined);
+  groups.push({ id: 'folders', ...entry('Папки кода', 'Code folders', null, null, M.dirs.filter((d) => d.depth === 1).map(folder)) });
+  kit.finish();
+  const data = B.menuData(kit, { section: B.DB, title: { ru: 'База формализации', en: 'Formalization database' }, hubRel: `${render.BASE}/index.md`,
+    source: 'site/math (config.json, cards, taxonomy.yaml, home) + site/logic/taxonomy.yaml + _CoqProject (tools/math/math-cards.cjs build)', groups });
+  return `${JSON.stringify(data, null, 2)}\n`;
+}
+
 function buildPages(M) {
   const pages = new Map();
   for (const lang of ['ru', 'en']) {
     const base = AREAS[lang];
     for (const f of M.files) pages.set(`${base}/${f.path}.md`, render.cardPage(f, M, lang));
     for (const d of M.dirs) pages.set(`${base}/${d.path}/index.md`, render.folderPage(d, M, lang));
-    for (const n of M.tax.all) pages.set(`${base}/${n.slug}.md`, render.directionPage(n, M, lang));
+    for (const n of M.tax.all) pages.set(`${base}/math/${n.slug}.md`, render.directionPage(n, M, lang));
+    pages.set(`${base}/math/index.md`, render.mathRootPage(M, lang));
+    if (M.slice) for (const n of M.slice.nodes) pages.set(`${lang === 'en' ? 'content-en' : 'content'}/${render.nodeTarget(n)}.md`, render.lawPage(n, M.slice, M, lang));
     pages.set(`${base}/index.md`, render.homePage(M, lang, M.home[lang]));
-    // реестр результатов — страница ветки /math/results (28-А), вне /math/db
+    // реестр результатов — страница раздела /math/results (28-А), вне базы
     if (M.results.entries.length) pages.set(`${lang === 'en' ? 'content-en' : 'content'}/${U.RESULTS}.md`, render.resultsPage(M.results, M, lang));
   }
+  pages.set(`${AREAS.ru}/menu.json`, dbMenuJson(M));
   pages.set(`${ASSETS}/math-cards.css`, M.css);
   pages.set(`${ASSETS}/math-cards.js`, M.js);
   pages.set(`${ASSETS}/registry.json`, registryJson(M));
@@ -377,6 +412,7 @@ function printWarnings(M, limit = 30) {
 function header(M) {
   const by = summary(M);
   console.log(`Ветка ${M.cfg.ref} (${M.localRef} = ${M.commit.hash.slice(0, 7)}, ${M.commit.date.slice(0, 10)}): файлов в сборке ${M.files.length}, папок ${M.dirs.length}, направлений ${M.tax.all.length} (корней ${M.tax.directions.length}).`);
+  if (M.slice) console.log(`Срез «Логики» (таблица ${M.slice.source}, срез ${M.slice.snapshot || '?'}): страниц ${M.slice.nodes.length}, файлов ${new Set(M.slice.nodes.flatMap((n) => n.all)).size}, без разметки ${M.slice.unmarked.length}.`);
   console.log(`Карточки: проверено ${by.current} · менялся после аудита ${by.stale} · проверено по версии не из ветки ${by.pending} · черновики ${by.draft} · без карточки ${by.none}.`);
 }
 
@@ -386,6 +422,8 @@ function cmdBuild(opts) {
   const M = loadModel(opts);
   const outRoot = outRootOf(opts);
   if (M.tax.errors.length) fail(`taxonomy.yaml:\n  ${M.tax.errors.join('\n  ')}`);
+  const clash = M.dirs.filter((d) => d.depth === 1 && [...B.BRANCHES.map((b) => b.slug), 'assets', 'menu'].includes(d.path.toLowerCase()));
+  if (clash.length) fail(`папка кода ${clash.map((d) => d.path).join(', ')} совпадает с адресом раздела в базе (/${B.DB}/<раздел>/)`);
   const pages = buildPages(M);
   const p = plan(outRoot, pages);
   header(M);
@@ -565,6 +603,8 @@ function cmdReleaseCheck(opts) {
   const M = loadModel({ ...opts, preview: false });
   const outRoot = outRootOf(opts);
   if (M.tax.errors.length) fail(`taxonomy.yaml:\n  ${M.tax.errors.join('\n  ')}`);
+  const clash = M.dirs.filter((d) => d.depth === 1 && [...B.BRANCHES.map((b) => b.slug), 'assets', 'menu'].includes(d.path.toLowerCase()));
+  if (clash.length) fail(`папка кода ${clash.map((d) => d.path).join(', ')} совпадает с адресом раздела в базе (/${B.DB}/<раздел>/)`);
   const pages = buildPages(M);
   const p = plan(outRoot, pages);
   header(M);

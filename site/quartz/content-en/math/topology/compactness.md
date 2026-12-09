@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/topology/index|Topology]]: 3 subtopics. The text is assembled from sections of chapter 5.2 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -83,7 +83,7 @@ And, as agreed in § 2.1, let us honestly mark where our argument rests on a law
 
 Let us recall the agreement of § 2.1: `classic` is the technical Rocq implementation of $L3$, the Law of Excluded Middle of ToS. Appealing to it is an *explicit accounting of the level*, not a breach in rigor, and the chapter notes it wherever it occurs. The compactness layer, moreover, is *not homogeneous*. Some of its parts are fully constructive—for example, the restored Heine–Borel theorem, the total boundedness of an interval, and the construction of $\varepsilon$-nets, to which the chapter will turn in § 2.6. Others—for example, the bisection arguments about the uncoverable half or the infinitely inhabited half—rest on $L3$. To distinguish “proved constructively” from “proved with support from $L3$” is not pedantry here but an exact description of what each particular theorem stands on. This is precisely the sublayer of *Rules* resting on a law of logic that the analysis of § 2.2.4 singled out.
 
-**Formalization of the subtopic:** [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Total boundedness and ε-nets
 
@@ -144,7 +144,7 @@ Let us read the table. To cover $[0,1]$ with precision $1/4$, five points suffic
 
 One technical caveat. The table above shows the most intuitive grid, with a step of exactly $\varepsilon$. The *formal* proof in `HeineBorelComplete.v` is arranged more robustly: the lemma `rational_eps_net` builds a grid with a *half* step $\varepsilon/2$ to guarantee the strict inequality $|x - p| < \varepsilon$ without provisos about the endpoints. The table here is a pedagogical illustration of the orders of magnitude, not the literal `grid_points` of the proof; the code takes a grid twice as dense and thereby avoids fussing with the boundaries.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/DiscreteBolzanoWeierstrass.v.md|DiscreteBolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]]
+**Formalization of the subtopic:** [[db/src/analysis/DiscreteBolzanoWeierstrass.v.md|DiscreteBolzanoWeierstrass.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]]
 
 ## The Bolzano–Weierstrass theorem
 
@@ -201,15 +201,15 @@ The process wrapper does not change the axiomatic basis: it adds nothing and tak
 
 Ontologically, the Bolzano–Weierstrass bisection is a pure specimen of a ToS process. The cluster point is not given in advance; it is *built*—step by step, division after division, choice of an inhabited half after choice. The result is a Cauchy process unfolding at the rate $1/2$. What classical mathematics has as a ready “limit point” is a process here; and the only place where the process rests on a law of logic rather than on computation is the honestly named choice of a half.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Formalization of the Topic
 
-8 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/compactness|formalization database]].
+8 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/compactness|formalization database]].
 
-[[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/analysis/DiscreteBolzanoWeierstrass.v.md|DiscreteBolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/analysis/DiscreteBolzanoWeierstrass.v.md|DiscreteBolzanoWeierstrass.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/computation/index|Theory of Computation]]: 4 subtopics. The text is assembled from sections of chapter 15.2 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -35,7 +35,7 @@ A finite automaton is a *finite* set of states $Q$, a transition $\delta\colon Q
 
 This is the *Element* floor of computation: finitely actual, terminating, decidable, 0-axiom. A language is *regular* when some finite automaton recognizes it—that is, when *finite memory suffices*. The floor behaves as a well-behaved Element class: the regular languages are closed under complement, intersection, and union (the last two by the direct product of automata, where the memory is a pair of states). Not a shadow of undecidability: all the difficulty will come exactly when finite memory *ceases* to suffice.
 
-**Formalization of the subtopic:** [[math/db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[math/db/src/stdlib/Automata.v.md|Automata.v]]
+**Formalization of the subtopic:** [[db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[db/src/stdlib/Automata.v.md|Automata.v]]
 
 ## The pumping lemma
 
@@ -47,7 +47,7 @@ The floor has a ceiling, and its cause is the pure *pigeonhole principle*. Let t
 
 This reads directly: *finite memory cannot count without bound*—it is forced to loop. The pumping property is the *signature* of bounded memory (the pigeonhole over states), not a trick. And it *marks out the edge of the floor*: every language that requires distinguishing unboundedly many “counts” lies beyond this edge.
 
-**Formalization of the subtopic:** [[math/db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]]
+**Formalization of the subtopic:** [[db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]]
 
 ## The stack and the language aⁿbⁿ
 
@@ -77,7 +77,7 @@ In our system this grammar is written as an inductive predicate and checked in b
 
 This is how a **proved rung** is made: $\text{regular}\subsetneq\text{context-free}$. The language $\{a^nb^n\}$ lies in the upper class (a context-free grammar generates it) but provably not in the lower one (there is no DFA)—a genuine *strict* inclusion, machine-checked (0 axioms). The characterization of context-free languages by pushdown automata is a standard reading, not formalized separately.
 
-**Formalization of the subtopic:** [[math/db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[math/db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]]
+**Formalization of the subtopic:** [[db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]]
 
 ## The Chomsky hierarchy
 
@@ -101,11 +101,11 @@ and the characterization of context-free languages by pushdown automata are a st
 
 ## Formalization of the Topic
 
-5 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/automata|formalization database]].
+5 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/automata|formalization database]].
 
-[[math/db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[math/db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]] · [[math/db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]] · [[math/db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[math/db/src/stdlib/Automata.v.md|Automata.v]]
+[[db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]] · [[db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]] · [[db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[db/src/stdlib/Automata.v.md|Automata.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

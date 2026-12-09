@@ -56,7 +56,7 @@ function fillSlots(text, lang, slots) {
   return text.replace(PLACE, block(items, lang));
 }
 
-// Версии файлов клиента — как у math-cards.cjs: страницы тем ссылаются на те же /math/db/assets/…?v=…
+// Версии файлов клиента — как у math-cards.cjs: страницы тем ссылаются на те же /db/assets/…?v=…
 const CLIENT = path.join(__dirname, 'client');
 const sha = (s) => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10);
 function clientVersions() {

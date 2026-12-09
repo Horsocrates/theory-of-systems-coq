@@ -4,7 +4,7 @@ description: "Анализ › Функциональный анализ: Про
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 7 подтем. Текст собран из разделов глав 6.5, 6.6 и 8.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -69,7 +69,7 @@ $d(f,h)\le d(f,g)+d(g,h)$, а его бескорневой квадратный
 которую мы удерживаем, корня нет. Это та же дисциплина, что в Главах 6.1–6.4: считать в
 рациональном, не превращая корень в готовое число.
 
-**Формализация подтемы:** [[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]]
+**Формализация подтемы:** [[db/src/analysis/L1Space.v.md|L1Space.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]]
 
 ## Неравенство Коши–Шварца
 
@@ -116,7 +116,7 @@ $$
 проекции, ортогональность) стоит не на завершённом пространстве, а на неотрицательности
 суммы квадратов — на каждой конечной стадии.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]]
+**Формализация подтемы:** [[db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]]
 
 ## Проекция, теорема Пифагора, неравенство Бесселя
 
@@ -158,7 +158,7 @@ $$
 Энергия, собранная по $K$ направлениям, не превосходит полной энергии $\|f\|^2$: проекция
 не создаёт энергии, лишь перераспределяет её.[^8]
 
-**Формализация подтемы:** [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]]
+**Формализация подтемы:** [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]]
 
 ## Парсеваль и Рисс–Фишер — полнота
 
@@ -222,7 +222,7 @@ $$
 роль-пределом / P4-границей. Мы строим ядро; завершённое бесконечномерное
 пространство — метим.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]]
+**Формализация подтемы:** [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]]
 
 ## Самосопряжённые операторы и спектр
 
@@ -283,7 +283,7 @@ $\langle f,g\rangle=0$. Это структурное ядро спектрал�
 sup на континууме требует дополнительного слоя. Структуру строим; существование на
 континууме — метим (P4).
 
-**Формализация подтемы:** [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]]
+**Формализация подтемы:** [[db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]]
 
 ## Оператор координаты и канонический коммутатор
 
@@ -343,7 +343,7 @@ $$
 процесс / бесконечномерный предел.* Сама теорема об отсутствии конечной реализации и есть
 строгое тому доказательство — редкий случай, когда P4-граница становится теоремой.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]]
+**Формализация подтемы:** [[db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]]
 
 ## Сжатие и неподвижная точка
 
@@ -393,7 +393,7 @@ $$
 роль-темп этого сближения; условие $LT<1$ — роль-режим, в котором процесс итераций
 гарантированно сходится.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]]
+**Формализация подтемы:** [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]]
 
 ## Разбор E/R/R
 
@@ -520,11 +520,11 @@ $\sum_{i,j<N}$, уровни и шаги $n=0,1,2,…$ Точный пропаг
 
 ## Формализация темы
 
-28 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/functional-analysis|базе формализации]].
+28 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/functional-analysis|базе формализации]].
 
-[[math/db/src/analysis/CauchySchwarz.v.md|CauchySchwarz.v]] · [[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/analysis/SpectralTheoremCompact.v.md|SpectralTheoremCompact.v]] · [[math/db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[math/db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[math/db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[math/db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorFA.v.md|ProcessOperatorFA.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]] · [[math/db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/analysis/CauchySchwarz.v.md|CauchySchwarz.v]] · [[db/src/analysis/L1Space.v.md|L1Space.v]] · [[db/src/analysis/SpectralTheoremCompact.v.md|SpectralTheoremCompact.v]] · [[db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]] · [[db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[db/src/process/ProcessOperatorFA.v.md|ProcessOperatorFA.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]] · [[db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

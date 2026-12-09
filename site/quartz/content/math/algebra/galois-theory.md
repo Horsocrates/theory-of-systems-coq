@@ -4,7 +4,7 @@ description: "Алгебра › Теория Галуа: Соответстви
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/algebra/index|«Алгебра»]]: 4 подтемы. Текст собран из разделов глав 11.5 и 11.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -66,7 +66,7 @@ $$
 и обращающее порядок сопоставление подгруппа$ \leftrightarrow$ подполе — сами отображения и
 подполя, а не числовая тень.*
 
-**Формализация подтемы:** [[math/db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]]
+**Формализация подтемы:** [[db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]]
 
 ## Группа симметрий корней — от S₃ к S₅
 
@@ -92,7 +92,7 @@ $$
 некоммутативна (конкретно), а для квинтики группа — $S_5$ ($120$), с простой неабелевой
 $A_5$ ($60$). Скачок $S_4\to S_5$ — порог Абеля–Руффини.*
 
-**Формализация подтемы:** [[math/db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[math/db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]]
+**Формализация подтемы:** [[db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]]
 
 ## Неразрешимость уравнения пятой степени
 
@@ -138,7 +138,7 @@ $A_5$ и $S_5$ — теоремы, *0 аксиом*, а не флаг `s5_is_sol
 разрешима; классическим чтением остаётся, что группа общей квинтики есть $S_5$ и что решение в
 радикалах равносильно разрешимости группы; сам движок полон.*
 
-**Формализация подтемы:** [[math/db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]]
+**Формализация подтемы:** [[db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]]
 
 ## Галуа в Теории Систем — единая картина и карта границ
 
@@ -197,7 +197,7 @@ $A_5$ и $S_5$ — теоремы, *0 аксиом*, а не флаг `s5_is_sol
 (абстрактный функтор, $A_5$-простота, абстрактные мосты Абеля–Руффини); цены Части X (выбор, континуум,
 которых $ℚ$ не платит). Нового P4-запрета нет — в отличие от Части X.*
 
-**Формализация подтемы:** [[math/db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Разбор E/R/R
 
@@ -283,11 +283,11 @@ $L/K$, $A_5$-простота, полный Абель–Руффини — тр
 
 ## Формализация темы
 
-18 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/galois-theory|базе формализации]].
+18 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/galois-theory|базе формализации]].
 
-[[math/db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[math/db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[math/db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[math/db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

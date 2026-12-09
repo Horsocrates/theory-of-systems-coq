@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 5 subtopics. The text is assembled from sections of chapter 5.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -139,7 +139,7 @@ Let us gather the analysis into a table.
 
 The analysis clarifies two subtleties to which the chapter will come later. The *three levels* of the intermediate value theorem (§ 3.5) are, by $P3$, three intensionally distinct *representations* of one root: three answers to the question “what is a root,” agreeing in content but different in type. And the *argmax* of the extreme value theorem (§ 3.7) is an $L5$-distinguished role-position: the order $L5$ makes the choice of the maximizer unambiguous where there are several candidate values. And the same analysis sets the pattern of Part V: every analytic notion is read as a system with its own E/R/R structure.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[math/db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniformConvergence.v.md|UniformConvergence.v]]
+**Formalization of the subtopic:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniformConvergence.v.md|UniformConvergence.v]]
 
 ## Uniform continuity and the Lipschitz condition
 
@@ -208,7 +208,7 @@ This is a direct consequence of § 3.3.2. Over $ℝ$ one could state these theor
 
 And this, by the logic of all of Part V, is precision, not weakness. A theorem honestly stated over $ℚ$ is obliged to carry in its condition exactly what its proof stands on. The hypothesis `uniformly_continuous_on` in the formulations of the IVT and the EVT is an exact indication of the level—here is the condition under which the theorem holds over $ℚ$—and no superfluous precaution. When in § 3.4 and § 3.6 the chapter reads the signatures of the main theorems, this hypothesis will stand there for a reason: it was put there by the incompleteness of $ℚ$.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/UniformConvergence.v.md|UniformConvergence.v]]
+**Formalization of the subtopic:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/UniformConvergence.v.md|UniformConvergence.v]]
 
 ## The intermediate value theorem
 
@@ -330,7 +330,7 @@ It is worth saying why one fact is written three times. The point is *intensiona
 
 The three levels are three answers to the question “what is a root.” At the level of `IVT_ERR` it is a bare sequence plus a separate certificate of its Cauchy property. At the level of `ProcessIVT` it is a process in the sense of `ProcessCore`, built into the general apparatus of Part V. At the level of `IVT_CauchyReal` it is an object in whose *type* the Cauchy property is already written. The mathematical content—bisection converging to the sign change—is one. But *how the object is given*, *what it is intensionally*, changes from level to level. By $P3$ this means precisely that we have before us three different, though agreeing, representations of one fact. ToS builds a ladder of typing, and the intermediate value theorem is written out on each of its rungs. In the terms of the analysis of § 3.2.4, these are three role-representations of one root, different in type and agreeing in content ($P3$).
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]]
+**Formalization of the subtopic:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]]
 
 ## The extreme value theorem
 
@@ -441,7 +441,7 @@ Here one caveat about consistency matters. `ProcessEVT.v` wraps precisely the la
 
 And the last point of precision for the section, as agreed in § 3.1. The file `EVT_idx.v` has a peculiarity with respect to axioms: it *imports* `ToS_Axioms` and at the same time *declares* `Axiom classic` *once more* locally, inside the file itself. In substance this is the same $L3$, the Law of Excluded Middle: *by design* both instances of `classic` are one and the same technical Rocq implementation of a law of logic of ToS. But *technically* the file declares $L3$ as a *separate local axiom*, and when reading `Print Assumptions` this dependence should be counted precisely as a local declaration, not automatically as the same object from `ToS_Axioms.v`. The chapter notes this as a peculiarity of the file; it does not affect the status of the proof, since, as agreed in § 3.1, the appeal to $L3$ is an explicit accounting of the level.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]]
+**Formalization of the subtopic:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]]
 
 ## The uniform limit of continuous functions
 
@@ -523,15 +523,15 @@ Chapter 5.3 has taken continuity from the $\delta$-$\varepsilon$ definition to t
 
 *Third: what remains open. The Heine–Cantor theorem is false over $ℚ$: this is a mathematical fact. The process of positions of the maximum over $ℚ$ need not be Cauchy; only the convergence of the process of values is proved. The canonical hub file of the theory of continuity has been built (`analysis/Continuity.v`), but the migration of the existing theorems (IVT, EVT) onto it has been postponed for now. The chapter has given continuity and its two theorems; the derivative, which will stand on this basis, is the subject of the next chapter of Part V.*
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · and 1 more in the [[math/db/continuity|formalization database]]
+**Formalization of the subtopic:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · and 1 more in the [[db/math/continuity|formalization database]]
 
 ## Formalization of the Topic
 
-18 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/continuity|formalization database]].
+18 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/continuity|formalization database]].
 
-[[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniformConvergence.v.md|UniformConvergence.v]]
+[[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniformConvergence.v.md|UniformConvergence.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

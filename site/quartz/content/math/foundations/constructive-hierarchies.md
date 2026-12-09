@@ -4,7 +4,7 @@ description: "Основания математики › Конструктив
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/foundations/index|«Основания математики»]]: 4 подтемы. Текст собран из разделов глав 10.6, 18.1, 18.2, 18.3 и 18.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -178,7 +178,7 @@ $A$»[^8]. То же и выше по лестнице:
 разной её меры, — для него всё уже завершено. P4, отказываясь от даровой
 завершённости, делает меру видимой.
 
-**Формализация подтемы:** [[math/db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]]
+**Формализация подтемы:** [[db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]]
 
 ## Детерминированность игр
 
@@ -272,7 +272,7 @@ $\le 1$), а для произвольных конечных деревьев �
 
 *Без выбора доказуемы wqo-результаты (леммы Хигмана и Диксона — в полной общности для любого конечного алфавита, любой размерности $d$ и гибрида $\Sigma^*\times\mathbb{N}^d$, без аксиом; Крускал — для конкретных семейств без аксиом, для произвольных конечных деревьев ценой L3) и детерминированность конечных деревьев игры; для игр конечной длины с бесконечным числом ходов стратегию приходится извлекать — ценой L3 и L4. Полная теорема Крускала стоит на исключённом третьем: выбор в ней заменён закреплённым порядком (L5).*
 
-**Формализация подтемы:** [[math/db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Иерархия как процесс
 
@@ -548,11 +548,11 @@ P4 актуальны они; завершённая вершина-объект
 
 ## Формализация темы
 
-13 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/constructive-hierarchies|базе формализации]].
+13 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/constructive-hierarchies|базе формализации]].
 
-[[math/db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[math/db/src/foundation/ProcessHierarchyCore.v.md|ProcessHierarchyCore.v]] · [[math/db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/foundation/DeterminacyAscent.v.md|DeterminacyAscent.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/HierarchyDepthLadder.v.md|HierarchyDepthLadder.v]] · [[db/src/foundation/ProcessHierarchyCore.v.md|ProcessHierarchyCore.v]] · [[db/src/foundation/RoleLimitLadder.v.md|RoleLimitLadder.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

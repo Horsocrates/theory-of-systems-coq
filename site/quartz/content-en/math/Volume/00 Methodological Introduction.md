@@ -2,14 +2,14 @@
 title: "Methodological Introduction"
 lang: en
 translationOf: "math/Том Математика/00 Методологическое введение.md"
-sourceBlob: 09c335adcd1b63864d6b5867bc5d993fa1429cfe
+sourceBlob: 2590543c732eb9df715c7760910682d2b955232f
 translated: 2026-10-20
 status: draft
 ---
 
 ## The Place of the Volume in the Library
 
-“Mathematics” is one of the branches of the [[Library]]. Its foundations are set out on the pages [[Logic|“Logic”]] and [[Metaphysics|“Metaphysics”]]. The present volume is the complete building of the branch: it unfolds mathematics as the operational manifestation of the ontology of “Metaphysics”, works with the minimal fragment of metaphysics that suffices for mathematical work, and carries the unfolding as far as quantum information.
+“Mathematics” is one of the branches of the [[Library]]. Its foundations are set out on the pages [[logic/index|“Logic”]] and [[metaphysics/index|“Metaphysics”]]. The present volume is the complete building of the branch: it unfolds mathematics as the operational manifestation of the ontology of “Metaphysics”, works with the minimal fragment of metaphysics that suffices for mathematical work, and carries the unfolding as far as quantum information.
 
 The volume rests on “Metaphysics” *structurally*: its propositions presuppose that the ontological conclusions of metaphysics have already been drawn.
 
@@ -133,7 +133,7 @@ So that the reader has clear expectations, let us list them directly.
 ### What the Volume Does Not Do
 
 - It does not ground ontology anew. Establishing ontology is the work of “Metaphysics”. The volume accepts the ontological propositions as a support and develops mathematical content on them.
-- It does not unfold the Source, the Witness, and the cascade of nested systems as ontological structures. These are structures of [[Metaphysics|“Metaphysics”]]. The mathematical unfolding does not require them.
+- It does not unfold the Source, the Witness, and the cascade of nested systems as ontological structures. These are structures of [[metaphysics/index|“Metaphysics”]]. The mathematical unfolding does not require them.
 - It makes no claim to a new physical theory or to the solution of open problems of physics. The volume is a mathematical work; physical application is a matter for physics.
 - It makes no claim to a “final” formalization of mathematics. The fundamental openness of the hierarchy of levels (Chapter 14.4) means that the mathematical unfolding is a process that no single volume completes.
 

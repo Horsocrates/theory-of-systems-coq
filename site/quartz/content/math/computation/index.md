@@ -4,7 +4,7 @@ description: "Направление раздела «Математика»: В
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Направление раздела [[math/index|«Математика»]]: 5 тем, 19 подтем. Подтемы собраны из глав тома XV.1–XV.7, XX.3; у каждой — места в томе и файлы формализации, на которые эти места ссылаются.
 
@@ -16,15 +16,15 @@ generatedBy: "math-topics"
 
 | Подтема | В томе | Формализация |
 |---|---|---|
-| **[Вычисление как процесс — ограниченная и безграничная остановка](<math/computation/computability.md#вычисление-как-процесс--ограниченная-и-безграничная-остановка>)** | **XV.1** [Вычисление как финитизация](<math/Том Математика/15 Вычисления и граница финитизации/01 Вычисление как финитизация.md>) (вся глава) | [[math/db/src/cs/ComputationModel.v.md\|ComputationModel.v]], [[math/db/src/cs/HaltingRoleLimit.v.md\|HaltingRoleLimit.v]] |
-| **[Диагональ и неподвижная точка](<math/computation/computability.md#диагональ-и-неподвижная-точка>)** | **XV.3** [Один двигатель: неподвижная точка](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#один-двигатель-неподвижная-точка>) · [Одна диагональ — четыре грани (и далее)](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#одна-диагональ--четыре-грани-и-далее>) | [[math/db/src/cs/LawvereFixedPoint.v.md\|LawvereFixedPoint.v]], [[math/db/src/cs/RussellViaLawvere.v.md\|RussellViaLawvere.v]], [[math/db/src/cs/TarskiUndefinability.v.md\|TarskiUndefinability.v]] |
-| **[Проблема остановки](<math/computation/computability.md#проблема-остановки>)** | **XV.3** [Программа: нет универсального решателя остановки](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#программа-нет-универсального-решателя-остановки>) | [[math/db/src/cs/HaltingRoleLimit.v.md\|HaltingRoleLimit.v]] |
-| **[Теорема Райса](<math/computation/computability.md#теорема-райса>)** | **XV.3** [Семантика: нет решателя нетривиальных свойств (Райс)](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#семантика-нет-решателя-нетривиальных-свойств-райс>) | [[math/db/src/cs/RiceRoleLimit.v.md\|RiceRoleLimit.v]] |
-| **[Несчётность булева пространства](<math/computation/computability.md#несчётность-булева-пространства>)** | **XV.3** [Множество: булево пространство не перечислимо (Кантор)](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#множество-булево-пространство-не-перечислимо-кантор>) | [[math/db/src/ProcessContinuumHypothesis.v.md\|ProcessContinuumHypothesis.v]], [[math/db/src/ProcessDiagonal.v.md\|ProcessDiagonal.v]], [[math/db/src/ShrinkingIntervals_ERR.v.md\|ShrinkingIntervals_ERR.v]] |
-| **[Колмогоровская грань — Берри и Чейтин](<math/computation/computability.md#колмогоровская-грань--берри-и-чейтин>)** | **XV.3** [Сложность: колмогоровская грань (Берри/Чейтин)](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#сложность-колмогоровская-грань-берричейтин>) | [[math/db/src/cs/KolmogorovRoleLimit.v.md\|KolmogorovRoleLimit.v]] |
-| **[Вычисление и граница финитизации](<math/computation/computability.md#вычисление-и-граница-финитизации>)** | **XV.7** [Синтез: одна диагональ, один дискриминант](<math/Том Математика/15 Вычисления и граница финитизации/07 Синтез одна диагональ, один дискриминант.md>) (вся глава) | [[math/db/src/ProcessContinuumHypothesis.v.md\|ProcessContinuumHypothesis.v]], [[math/db/src/ShrinkingIntervals_ERR.v.md\|ShrinkingIntervals_ERR.v]] |
+| **[Вычисление как процесс — ограниченная и безграничная остановка](<math/computation/computability.md#вычисление-как-процесс--ограниченная-и-безграничная-остановка>)** | **XV.1** [Вычисление как финитизация](<math/Том Математика/15 Вычисления и граница финитизации/01 Вычисление как финитизация.md>) (вся глава) | [[db/src/cs/ComputationModel.v.md\|ComputationModel.v]], [[db/src/cs/HaltingRoleLimit.v.md\|HaltingRoleLimit.v]] |
+| **[Диагональ и неподвижная точка](<math/computation/computability.md#диагональ-и-неподвижная-точка>)** | **XV.3** [Один двигатель: неподвижная точка](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#один-двигатель-неподвижная-точка>) · [Одна диагональ — четыре грани (и далее)](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#одна-диагональ--четыре-грани-и-далее>) | [[db/src/cs/LawvereFixedPoint.v.md\|LawvereFixedPoint.v]], [[db/src/cs/RussellViaLawvere.v.md\|RussellViaLawvere.v]], [[db/src/cs/TarskiUndefinability.v.md\|TarskiUndefinability.v]] |
+| **[Проблема остановки](<math/computation/computability.md#проблема-остановки>)** | **XV.3** [Программа: нет универсального решателя остановки](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#программа-нет-универсального-решателя-остановки>) | [[db/src/cs/HaltingRoleLimit.v.md\|HaltingRoleLimit.v]] |
+| **[Теорема Райса](<math/computation/computability.md#теорема-райса>)** | **XV.3** [Семантика: нет решателя нетривиальных свойств (Райс)](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#семантика-нет-решателя-нетривиальных-свойств-райс>) | [[db/src/cs/RiceRoleLimit.v.md\|RiceRoleLimit.v]] |
+| **[Несчётность булева пространства](<math/computation/computability.md#несчётность-булева-пространства>)** | **XV.3** [Множество: булево пространство не перечислимо (Кантор)](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#множество-булево-пространство-не-перечислимо-кантор>) | [[db/src/ProcessContinuumHypothesis.v.md\|ProcessContinuumHypothesis.v]], [[db/src/ProcessDiagonal.v.md\|ProcessDiagonal.v]], [[db/src/ShrinkingIntervals_ERR.v.md\|ShrinkingIntervals_ERR.v]] |
+| **[Колмогоровская грань — Берри и Чейтин](<math/computation/computability.md#колмогоровская-грань--берри-и-чейтин>)** | **XV.3** [Сложность: колмогоровская грань (Берри/Чейтин)](<math/Том Математика/15 Вычисления и граница финитизации/03 Одна диагональ halting, Райс, Кантор, Колмогоров.md#сложность-колмогоровская-грань-берричейтин>) | [[db/src/cs/KolmogorovRoleLimit.v.md\|KolmogorovRoleLimit.v]] |
+| **[Вычисление и граница финитизации](<math/computation/computability.md#вычисление-и-граница-финитизации>)** | **XV.7** [Синтез: одна диагональ, один дискриминант](<math/Том Математика/15 Вычисления и граница финитизации/07 Синтез одна диагональ, один дискриминант.md>) (вся глава) | [[db/src/ProcessContinuumHypothesis.v.md\|ProcessContinuumHypothesis.v]], [[db/src/ShrinkingIntervals_ERR.v.md\|ShrinkingIntervals_ERR.v]] |
 
-Все файлы темы, к которым её относит том, — в [[math/db/computability|базе формализации]].
+Все файлы темы, к которым её относит том, — в [[db/math/computability|базе формализации]].
 
 ## Автоматы и формальные языки
 
@@ -32,12 +32,12 @@ generatedBy: "math-topics"
 
 | Подтема | В томе | Формализация |
 |---|---|---|
-| **[Конечный автомат и конечная память](<math/computation/automata.md#конечный-автомат-и-конечная-память>)** | **XV.2** [Память как мера расстояния до пола](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#память-как-мера-расстояния-до-пола>) · [Конечный автомат — Element-пол](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#конечный-автомат--element-пол>) | [[math/db/src/cs/RegularElementFloor.v.md\|RegularElementFloor.v]], [[math/db/src/stdlib/Automata.v.md\|Automata.v]] |
-| **[Лемма о накачке](<math/computation/automata.md#лемма-о-накачке>)** | **XV.2** [Лемма о накачке: стена конечной памяти](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#лемма-о-накачке-стена-конечной-памяти>) | [[math/db/src/cs/PumpingRoleLimit.v.md\|PumpingRoleLimit.v]] |
-| **[Стек и язык aⁿbⁿ](<math/computation/automata.md#стек-и-язык-aⁿbⁿ>)** | **XV.2** [Язык a^nb^n за стеной; первый шаг вверх — стек](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#язык-anbn-за-стеной-первый-шаг-вверх--стек>) | [[math/db/src/cs/ChomskyHierarchy.v.md\|ChomskyHierarchy.v]], [[math/db/src/cs/PumpingPigeonhole.v.md\|PumpingPigeonhole.v]] |
+| **[Конечный автомат и конечная память](<math/computation/automata.md#конечный-автомат-и-конечная-память>)** | **XV.2** [Память как мера расстояния до пола](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#память-как-мера-расстояния-до-пола>) · [Конечный автомат — Element-пол](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#конечный-автомат--element-пол>) | [[db/src/cs/RegularElementFloor.v.md\|RegularElementFloor.v]], [[db/src/stdlib/Automata.v.md\|Automata.v]] |
+| **[Лемма о накачке](<math/computation/automata.md#лемма-о-накачке>)** | **XV.2** [Лемма о накачке: стена конечной памяти](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#лемма-о-накачке-стена-конечной-памяти>) | [[db/src/cs/PumpingRoleLimit.v.md\|PumpingRoleLimit.v]] |
+| **[Стек и язык aⁿbⁿ](<math/computation/automata.md#стек-и-язык-aⁿbⁿ>)** | **XV.2** [Язык a^nb^n за стеной; первый шаг вверх — стек](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#язык-anbn-за-стеной-первый-шаг-вверх--стек>) | [[db/src/cs/ChomskyHierarchy.v.md\|ChomskyHierarchy.v]], [[db/src/cs/PumpingPigeonhole.v.md\|PumpingPigeonhole.v]] |
 | **[Иерархия Хомского](<math/computation/automata.md#иерархия-хомского>)** | **XV.2** [Лестница Хомского как градиент Element / role-limit](<math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md#лестница-хомского-как-градиент-element--role-limit>) | — |
 
-Все файлы темы, к которым её относит том, — в [[math/db/automata|базе формализации]].
+Все файлы темы, к которым её относит том, — в [[db/math/automata|базе формализации]].
 
 ## Разрешимость и редукции
 
@@ -45,12 +45,12 @@ generatedBy: "math-topics"
 
 | Подтема | В томе | Формализация |
 |---|---|---|
-| **[Дискриминант — рациональное собственное значение](<math/computation/decidability.md#дискриминант--рациональное-собственное-значение>)** | **XV.4** [Зеркало диагонали](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#зеркало-диагонали>) · [Дискриминант: рациональное собственное значение](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#дискриминант-рациональное-собственное-значение>) | [[math/db/src/cs/BoundaryDecidability.v.md\|BoundaryDecidability.v]], [[math/db/src/stdlib/ReductionAtlasSynthesis.v.md\|ReductionAtlasSynthesis.v]] |
-| **[Редукционный атлас](<math/computation/decidability.md#редукционный-атлас>)** | **XV.4** [Редукционный атлас: разные движки — один вопрос](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#редукционный-атлас-разные-движки--один-вопрос>); **XX.3** [Редукционный атлас](<math/Том Математика/20 Заключительный синтез/03 Редукционный атлас.md>) (вся глава) | [[math/db/src/stdlib/QuadraticDiscriminant.v.md\|QuadraticDiscriminant.v]], [[math/db/src/stdlib/ReductionAtlasNiven.v.md\|ReductionAtlasNiven.v]], [[math/db/src/stdlib/ReductionAtlasParity.v.md\|ReductionAtlasParity.v]], [[math/db/src/stdlib/ReductionAtlasPell.v.md\|ReductionAtlasPell.v]], [[math/db/src/stdlib/ReductionAtlasSurd.v.md\|ReductionAtlasSurd.v]], [[math/db/src/stdlib/ReductionAtlasUnimodular.v.md\|ReductionAtlasUnimodular.v]] |
-| **[Выбор без аксиомы выбора](<math/computation/decidability.md#выбор-без-аксиомы-выбора>)** | **XV.4** [Выбор без аксиомы выбора](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#выбор-без-аксиомы-выбора>) | [[math/db/src/cs/CountableDependentChoiceFree.v.md\|CountableDependentChoiceFree.v]], [[math/db/src/cs/CountableSelectionFree.v.md\|CountableSelectionFree.v]], [[math/db/src/cs/DecidableKonig.v.md\|DecidableKonig.v]], [[math/db/src/cs/DecidableSelection.v.md\|DecidableSelection.v]], [[math/db/src/cs/RamseyBoundary.v.md\|RamseyBoundary.v]], [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md\|SelectionWithoutChoiceSynthesis.v]] |
+| **[Дискриминант — рациональное собственное значение](<math/computation/decidability.md#дискриминант--рациональное-собственное-значение>)** | **XV.4** [Зеркало диагонали](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#зеркало-диагонали>) · [Дискриминант: рациональное собственное значение](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#дискриминант-рациональное-собственное-значение>) | [[db/src/cs/BoundaryDecidability.v.md\|BoundaryDecidability.v]], [[db/src/stdlib/ReductionAtlasSynthesis.v.md\|ReductionAtlasSynthesis.v]] |
+| **[Редукционный атлас](<math/computation/decidability.md#редукционный-атлас>)** | **XV.4** [Редукционный атлас: разные движки — один вопрос](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#редукционный-атлас-разные-движки--один-вопрос>); **XX.3** [Редукционный атлас](<math/Том Математика/20 Заключительный синтез/03 Редукционный атлас.md>) (вся глава) | [[db/src/stdlib/QuadraticDiscriminant.v.md\|QuadraticDiscriminant.v]], [[db/src/stdlib/ReductionAtlasNiven.v.md\|ReductionAtlasNiven.v]], [[db/src/stdlib/ReductionAtlasParity.v.md\|ReductionAtlasParity.v]], [[db/src/stdlib/ReductionAtlasPell.v.md\|ReductionAtlasPell.v]], [[db/src/stdlib/ReductionAtlasSurd.v.md\|ReductionAtlasSurd.v]], [[db/src/stdlib/ReductionAtlasUnimodular.v.md\|ReductionAtlasUnimodular.v]] |
+| **[Выбор без аксиомы выбора](<math/computation/decidability.md#выбор-без-аксиомы-выбора>)** | **XV.4** [Выбор без аксиомы выбора](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#выбор-без-аксиомы-выбора>) | [[db/src/cs/CountableDependentChoiceFree.v.md\|CountableDependentChoiceFree.v]], [[db/src/cs/CountableSelectionFree.v.md\|CountableSelectionFree.v]], [[db/src/cs/DecidableKonig.v.md\|DecidableKonig.v]], [[db/src/cs/DecidableSelection.v.md\|DecidableSelection.v]], [[db/src/cs/RamseyBoundary.v.md\|RamseyBoundary.v]], [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md\|SelectionWithoutChoiceSynthesis.v]] |
 | **[Дискриминант как решающая процедура](<math/computation/decidability.md#дискриминант-как-решающая-процедура>)** | **XV.4** [Дискриминант как решающая процедура](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#дискриминант-как-решающая-процедура>) · [Горизонт: общая степень](<math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md#горизонт-общая-степень>) | — |
 
-Все файлы темы, к которым её относит том, — в [[math/db/decidability|базе формализации]].
+Все файлы темы, к которым её относит том, — в [[db/math/decidability|базе формализации]].
 
 ## Типы и вычисление
 
@@ -58,11 +58,11 @@ generatedBy: "math-topics"
 
 | Подтема | В томе | Формализация |
 |---|---|---|
-| **[Выражения, типы, шаг редукции](<math/computation/types-computation.md#выражения-типы-шаг-редукции>)** | **XV.5** [Ещё одно лицо финитизации](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#ещё-одно-лицо-финитизации>) · [Выражения, типы, шаг](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#выражения-типы-шаг>) | [[math/db/src/Expressions.v.md\|Expressions.v]], [[math/db/src/Reduction.v.md\|Reduction.v]] |
+| **[Выражения, типы, шаг редукции](<math/computation/types-computation.md#выражения-типы-шаг-редукции>)** | **XV.5** [Ещё одно лицо финитизации](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#ещё-одно-лицо-финитизации>) · [Выражения, типы, шаг](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#выражения-типы-шаг>) | [[db/src/Expressions.v.md\|Expressions.v]], [[db/src/Reduction.v.md\|Reduction.v]] |
 | **[Сохранение типов и прогресс](<math/computation/types-computation.md#сохранение-типов-и-прогресс>)** | **XV.5** [Сохранение типов и прогресс](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#сохранение-типов-и-прогресс>) | — |
-| **[Горючее финитизирует редукцию](<math/computation/types-computation.md#горючее-финитизирует-редукцию>)** | **XV.5** [Горючее финитизирует редукцию](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#горючее-финитизирует-редукцию>) · [Зеркало дискриминанта](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#зеркало-дискриминанта>) | [[math/db/src/Evaluator.v.md\|Evaluator.v]], [[math/db/src/Reduction.v.md\|Reduction.v]], [[math/db/src/TypeSafety.v.md\|TypeSafety.v]] |
+| **[Горючее финитизирует редукцию](<math/computation/types-computation.md#горючее-финитизирует-редукцию>)** | **XV.5** [Горючее финитизирует редукцию](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#горючее-финитизирует-редукцию>) · [Зеркало дискриминанта](<math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md#зеркало-дискриминанта>) | [[db/src/Evaluator.v.md\|Evaluator.v]], [[db/src/Reduction.v.md\|Reduction.v]], [[db/src/TypeSafety.v.md\|TypeSafety.v]] |
 
-Все файлы темы, к которым её относит том, — в [[math/db/types-computation|базе формализации]].
+Все файлы темы, к которым её относит том, — в [[db/math/types-computation|базе формализации]].
 
 ## Сложность вычислений
 
@@ -70,9 +70,9 @@ generatedBy: "math-topics"
 
 | Подтема | В томе | Формализация |
 |---|---|---|
-| **[Сложность как цена финитизации; P и NP](<math/computation/complexity.md#сложность-как-цена-финитизации-p-и-np>)** | **XV.6** [Сложность как цена финитизации](<math/Том Математика/15 Вычисления и граница финитизации/06 Сложность как цена финитизации.md>) (вся глава) | [[math/db/src/cs/PvsNP_Framing.v.md\|PvsNP_Framing.v]] |
+| **[Сложность как цена финитизации; P и NP](<math/computation/complexity.md#сложность-как-цена-финитизации-p-и-np>)** | **XV.6** [Сложность как цена финитизации](<math/Том Математика/15 Вычисления и граница финитизации/06 Сложность как цена финитизации.md>) (вся глава) | [[db/src/cs/PvsNP_Framing.v.md\|PvsNP_Framing.v]] |
 
-Все файлы темы, к которым её относит том, — в [[math/db/complexity|базе формализации]].
+Все файлы темы, к которым её относит том, — в [[db/math/complexity|базе формализации]].
 
 ## Как собрано направление
 
@@ -170,6 +170,6 @@ generatedBy: "math-topics"
 
 ---
 
-Файлы формализации направления — [[math/db/computation|страница направления в базе]]: 34 файла, на которые ссылаются главы направления.
+Файлы формализации направления — [[db/math/computation|страница направления в базе]]: 34 файла, на которые ссылаются главы направления.
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>

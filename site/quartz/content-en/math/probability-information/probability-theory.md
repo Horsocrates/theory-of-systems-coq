@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/probability-information/index|Probability and Information]]: 7 subtopics. The text is assembled from sections of chapters 17.3 and 17.4 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -30,7 +30,7 @@ A random variable, then, is a *morphism of lists*, not a mysterious “quantity 
 
 Bayes’ theorem in the operational reading is an *algorithm*: a rule that recomputes the distribution upon the arrival of a new act of distinction (evidence)[^1]. Evidence is a distinction that narrows the list of outcomes; Bayes is the rule for exactly how to redistribute the weights. There is no completed infinity here: the input is finite, the recomputation is finite.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]]
 
 ## Fallacies as a structural impossibility
 
@@ -70,7 +70,7 @@ A Markov chain is a stochastic matrix over ℚ: the rows sum to one, the transit
 
 A beautiful special case: a matrix with the golden ratio generates the *addition of Fibonacci numbers* through the composition of transitions—the combinatorics of Chapter 1 and motion meet here[^8]. All of this is exact ℚ-arithmetic on $2\times 2$ matrices: Element.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]]
 
 ## Doubly stochastic matrices and majorization
 
@@ -86,7 +86,7 @@ A special class is the *doubly stochastic* matrices (both the rows and the colum
 
 The concrete processes are random walks. The walks on a *finite discrete line* (a segment) and on a circle are formalized as Markov chains on a finite carrier; in concrete discrete geometry the walk is linked to *approximations* of $\pi$[^10]. At every finite stage the walk is an Element; its *limiting* (stationary) distribution and the mixing time in general form are the role-limit side, which the process only approaches.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[math/db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[math/db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
 
 ## E/R/R Analysis
 
@@ -130,11 +130,11 @@ Motion and its irreversibility are built; in the next chapter the measure of irr
 
 ## Formalization of the Topic
 
-5 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/probability-theory|formalization database]].
+5 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/probability-theory|formalization database]].
 
-[[math/db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]] · [[math/db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]] · [[math/db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[math/db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[math/db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
+[[db/src/stdlib/ChapmanKolmogorov.v.md|ChapmanKolmogorov.v]] · [[db/src/stdlib/ConditionalProbability.v.md|ConditionalProbability.v]] · [[db/src/stdlib/PiRandomWalk.v.md|PiRandomWalk.v]] · [[db/src/stdlib/RandomWalkCycle.v.md|RandomWalkCycle.v]] · [[db/src/stdlib/RandomWalkLine.v.md|RandomWalkLine.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

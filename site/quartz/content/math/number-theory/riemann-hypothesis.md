@@ -4,7 +4,7 @@ description: "Теория чисел › Нули дзеты и гипотез�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/number-theory/index|«Теория чисел»]]: 6 подтем. Текст собран из разделов глав 13.4, 13.5, 13.6 и 13.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -80,7 +80,7 @@ $$
 Эти аналогии — культурный контекст, а не формальные утверждения; мы приводим их, чтобы показать,
 *какого рода* объект функциональное уравнение, и почему его принимают за структурную ось теории.
 
-**Формализация подтемы:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[math/db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
+**Формализация подтемы:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/stdlib/TComplex.v.md|TComplex.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
 
 ## Тривиальные нули
 
@@ -177,7 +177,7 @@ $$
 $\zeta_N(s)=0$ — в формализации нет; *миграция* нулей к $\Re s=1/2$ — классическое чтение и
 горизонт формализации.[^6]
 
-**Формализация подтемы:** [[math/db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[math/db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[math/db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[math/db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]]
+**Формализация подтемы:** [[db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]]
 
 ## Функция счёта нулей N(T)
 
@@ -198,7 +198,7 @@ $$
 даже если «множество всех нулей» не есть завершённый объект, контрольная оценка даёт конкретное
 число для каждого $T$.
 
-**Формализация подтемы:** [[math/db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]]
+**Формализация подтемы:** [[db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]]
 
 ## Явная формула фон Мангольдта
 
@@ -296,7 +296,7 @@ x^{1/2}$, и оценка остатка ухудшается. Иначе гов
 меньше колебания; явная формула делает «нули${}\leftrightarrow{}$простые» явной зависимостью, а не
 загадкой.
 
-**Формализация подтемы:** [[math/db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[math/db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]]
+**Формализация подтемы:** [[db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]]
 
 ## Гипотеза Римана — три формы
 
@@ -449,15 +449,15 @@ RH — это утверждение «*все нули лежат на непо
 числах и переходит к следующей теме тома — неся ту же дисциплину: строить доказанное ядро, честно
 называть классическое чтение и континуальную цену, и не выдавать открытое за решённое.
 
-**Формализация подтемы:** [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[math/db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[math/db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
+**Формализация подтемы:** [[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
 
 ## Формализация темы
 
-24 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/riemann-hypothesis|базе формализации]].
+24 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/riemann-hypothesis|базе формализации]].
 
-[[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[math/db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[math/db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[math/db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[math/db/src/zeta/RH_FinalAssessment.v.md|RH_FinalAssessment.v]] · [[math/db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[math/db/src/zeta/RH_Phase2_Synthesis.v.md|RH_Phase2_Synthesis.v]] · [[math/db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[math/db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[math/db/src/zeta/WeilPositivity.v.md|WeilPositivity.v]] · [[math/db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]] · [[math/db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[math/db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
+[[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/stdlib/TComplex.v.md|TComplex.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[db/src/zeta/RH_FinalAssessment.v.md|RH_FinalAssessment.v]] · [[db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[db/src/zeta/RH_Phase2_Synthesis.v.md|RH_Phase2_Synthesis.v]] · [[db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[db/src/zeta/WeilPositivity.v.md|WeilPositivity.v]] · [[db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]] · [[db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

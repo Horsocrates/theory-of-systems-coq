@@ -1469,8 +1469,8 @@
       "id": "db",
       "ru": "База формализации",
       "en": "Formalization database",
-      "url": "/math/db",
-      "url_en": "/en/math/db"
+      "url": "/db/math",
+      "url_en": "/en/db/math"
     },
     {
       "id": "highlights",

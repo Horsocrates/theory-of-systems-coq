@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/number-theory/index|Number Theory]]: 4 subtopics. The text is assembled from sections of chapters 13.1 and 13.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -36,7 +36,7 @@ The key word here is *decidability*. Alongside the predicate a Boolean check `is
 
 The position “sets as a mode” is already visible here: we do not introduce “the set $\mathbb P$ of all primes” as a completed object-totality. The predicate `is_prime` itself is, of course, perfectly legitimate—what is ruled out is only the *completed infinite collection* as an Element. The prime is a *classification* of the naturals by a predicate; “all primes” is a mode of traversing this classification, not an object lying before us in its entirety.
 
-**Formalization of the subtopic:** [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[math/db/src/stdlib/Primes.v.md|Primes.v]]
+**Formalization of the subtopic:** [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[db/src/stdlib/Primes.v.md|Primes.v]]
 
 ## The fundamental theorem of arithmetic
 
@@ -54,7 +54,7 @@ This is structural inevitability in pure form. The primes are not a “convenien
 
 A concrete example checked by computation: $12 = 2\cdot 2\cdot 3$, and every prime factorization of the number $12$ is a permutation of the list $[2;2;3]$.[^4]
 
-**Formalization of the subtopic:** [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]]
+**Formalization of the subtopic:** [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]]
 
 ## The infinitude of primes
 
@@ -70,7 +70,7 @@ The proof is *algorithmic*: consider $N! + 1$. It is $\ge 2$, so it has a prime 
 
 This is infinity in the sense of P4: *infinity is a property of a process, not of a completed object*. “There are infinitely many primes” means “the procedure for building the next prime never runs into a wall,” not “somewhere there lies a ready infinite set $\mathbb P$.” The equivalent formulation—“for every $N$ there is a prime $>N$”—fixes exactly this unboundedness as a rule, not as an object.
 
-**Formalization of the subtopic:** [[math/db/src/numbertheory/EuclidInfinitude.v.md|EuclidInfinitude.v]] · [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]]
+**Formalization of the subtopic:** [[db/src/numbertheory/EuclidInfinitude.v.md|EuclidInfinitude.v]] · [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]]
 
 ## The distribution of primes: the function π(x)
 
@@ -107,15 +107,15 @@ The Euler product is the main link in the classical proof of the prime number th
 
 **Honestly:** as was stressed in Chapter 13.1, the PNT is *not proved* in this volume. Steps (1) and (2) have operational analogues in `src/zeta/` (the zero-free region, the logarithmic derivative—Chapters 13.5 and 13.6); step (3) and the full asymptotics remain a classical reading. The Euler product here is a *conceptual bridge*: it shows *why* the analysis of zeta speaks about the primes at all.
 
-**Formalization of the subtopic:** [[math/db/src/numbertheory/PrimeCounting.v.md|PrimeCounting.v]]
+**Formalization of the subtopic:** [[db/src/numbertheory/PrimeCounting.v.md|PrimeCounting.v]]
 
 ## Formalization of the Topic
 
-6 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/primes|formalization database]].
+6 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/primes|formalization database]].
 
-[[math/db/src/numbertheory/EuclidInfinitude.v.md|EuclidInfinitude.v]] · [[math/db/src/numbertheory/PrimeCounting.v.md|PrimeCounting.v]] · [[math/db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[math/db/src/stdlib/Primes.v.md|Primes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]]
+[[db/src/numbertheory/EuclidInfinitude.v.md|EuclidInfinitude.v]] · [[db/src/numbertheory/PrimeCounting.v.md|PrimeCounting.v]] · [[db/src/numbertheory/PrimeFactorization.v.md|PrimeFactorization.v]] · [[db/src/stdlib/Primes.v.md|Primes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

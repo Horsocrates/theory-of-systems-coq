@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 4 subtopics. The text is assembled from sections of chapter 14.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -43,7 +43,7 @@ ToS turns out to be a *family* of categories linked by functors and adjunctions,
 
 The categorical language is their common *lingua franca*: the same concepts (object, morphism, functor, adjunction, limit, classifier) are transferred among all of them. This is the metatheoretical turn of the part: the preceding parts of the volume are particular cases of one categorical paradigm.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[math/db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## The wall of universes
 
@@ -62,7 +62,7 @@ does not go through: the presheaf category $[C,\SetoidCat]$ is strictly higher i
 
 This is the classical theorem about size, and in ToS it is read as a **P4 boundary**: “all categories” or “all presheaves” is a *potential* collection, not a *completed* object. The same lesson as the colimit-process of 14.6: what does not fit into one level is a process/potency, not a thing. The universe wall is P4 on the categorical storey, not a defect.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## The bridge to type theory
 
@@ -75,7 +75,7 @@ The machine support of this bridge already exists in ToS: the type-theory cluste
 
 **An honest boundary.**  A *full* categorical semantics of dependent types and **HoTT** / **univalence** are *not* formalized; this is a classical/research reading. The reason is one of principle (see the volume’s decision log): the axiom of infinity of `Mathlib` is ontologically incompatible with P4 (finite actuality). Therefore HoTT remains a *forward bridge*, not a machine result of this volume, while Curry–Howard is a *link* resting on the already proved type safety.
 
-**Formalization of the subtopic:** [[math/db/src/Evaluator.v.md|Evaluator.v]] · [[math/db/src/Progress.v.md|Progress.v]] · [[math/db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[math/db/src/TypeChecker.v.md|TypeChecker.v]] · [[math/db/src/TypeSafety.v.md|TypeSafety.v]]
+**Formalization of the subtopic:** [[db/src/Evaluator.v.md|Evaluator.v]] · [[db/src/Progress.v.md|Progress.v]] · [[db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[db/src/TypeChecker.v.md|TypeChecker.v]] · [[db/src/TypeSafety.v.md|TypeSafety.v]]
 
 ## The map of the boundaries of category theory
 
@@ -98,15 +98,15 @@ domain axiom**. Universal properties and the laws of the category are theorems, 
 
 **What is NOT formalized (a classical/research reading).**  A full topos for *arbitrary* monos (an image factorization is needed; we have a predicate classifier); Kan extensions; higher ($\infty$-)categories; HoTT/univalence; a full categorical semantics of dependent types. These are honest *boundaries*, not gaps: each is called by its own name.
 
-**Formalization of the subtopic:** [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
+**Formalization of the subtopic:** [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
 
 ## Formalization of the Topic
 
-14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/tos-as-category|formalization database]].
+14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/tos-as-category|formalization database]].
 
-[[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/Evaluator.v.md|Evaluator.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[math/db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/Progress.v.md|Progress.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[math/db/src/TypeChecker.v.md|TypeChecker.v]] · [[math/db/src/TypeSafety.v.md|TypeSafety.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
+[[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/Evaluator.v.md|Evaluator.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/Progress.v.md|Progress.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[db/src/TypeChecker.v.md|TypeChecker.v]] · [[db/src/TypeSafety.v.md|TypeSafety.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

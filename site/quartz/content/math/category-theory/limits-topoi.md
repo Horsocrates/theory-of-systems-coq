@@ -4,7 +4,7 @@ description: "Теория категорий › Пределы, процесс
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/category-theory/index|«Теория категорий»]]: 3 подтемы. Текст собран из разделов главы 14.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -71,7 +71,7 @@ $$
 словом: **копредел — сам процесс, а не завершённый объект сверх него**. Потенциальная бесконечность (процесс) заменяет
 актуальную (завершённый копредел) — ровно это P4 и требует.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]]
+**Формализация подтемы:** [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]]
 
 ## Процессная категория
 
@@ -86,7 +86,7 @@ $$
 (`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`), и эти утверждения на них не
 опираются. Процессная сторона — ярус **0 аксиом** (карта границ — 14.7).
 
-**Формализация подтемы:** [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[math/db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[math/db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
+**Формализация подтемы:** [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
 
 ## Сетоиды как топос
 
@@ -151,15 +151,15 @@ $$
 завершённый объект над всеми конусами. Оба прочтения суть одно P4-движение: *потенциальное
 вместо актуального*.
 
-**Формализация подтемы:** [[math/db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[math/db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[math/db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[math/db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[math/db/src/category/SetoidProducts.v.md|SetoidProducts.v]]
+**Формализация подтемы:** [[db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[db/src/category/SetoidProducts.v.md|SetoidProducts.v]]
 
 ## Формализация темы
 
-9 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/limits-topoi|базе формализации]].
+9 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/limits-topoi|базе формализации]].
 
-[[math/db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[math/db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[math/db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[math/db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[math/db/src/category/SetoidProducts.v.md|SetoidProducts.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[math/db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[math/db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
+[[db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[db/src/category/SetoidProducts.v.md|SetoidProducts.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

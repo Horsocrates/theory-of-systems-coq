@@ -4,7 +4,7 @@ description: "Теория категорий › Теория Систем ка
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/category-theory/index|«Теория категорий»]]: 4 подтемы. Текст собран из разделов главы 14.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -74,7 +74,7 @@ ToS оказывается не *одной* категорией, а *семе�
 сопряжение, предел, классификатор) переносятся между всеми ними. Это и есть метатеоретический поворот
 части: предыдущие части тома — частные случаи одной категорной парадигмы.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[math/db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## Стена вселенных
 
@@ -107,7 +107,7 @@ $$
 что копредел-процесс в 14.6: то, что не помещается в один уровень, есть процесс/потенция, а не вещь.
 Стена вселенных — не дефект, а P4 на категорном этаже.
 
-**Формализация подтемы:** [[math/db/src/stdlib/Category.v.md|Category.v]]
+**Формализация подтемы:** [[db/src/stdlib/Category.v.md|Category.v]]
 
 ## Мост к теории типов
 
@@ -130,7 +130,7 @@ $$
 (конечная актуальность). Поэтому HoTT остаётся *мостом-вперёд*, а не машинным результатом этого тома;
 Карри–Ховард же — *связь*, опёртая на уже доказанную типобезопасность.
 
-**Формализация подтемы:** [[math/db/src/Evaluator.v.md|Evaluator.v]] · [[math/db/src/Progress.v.md|Progress.v]] · [[math/db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[math/db/src/TypeChecker.v.md|TypeChecker.v]] · [[math/db/src/TypeSafety.v.md|TypeSafety.v]]
+**Формализация подтемы:** [[db/src/Evaluator.v.md|Evaluator.v]] · [[db/src/Progress.v.md|Progress.v]] · [[db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[db/src/TypeChecker.v.md|TypeChecker.v]] · [[db/src/TypeSafety.v.md|TypeSafety.v]]
 
 ## Карта границ теории категорий
 
@@ -179,15 +179,15 @@ $\texttt{Setoid.u0}<\texttt{Category.u1}$ (одна пара уровней на
 высшие ($\infty$-)категории; HoTT/унивалентность; полная категорная семантика зависимых типов. Это
 честные *границы*, а не пробелы: каждая названа своим именем.
 
-**Формализация подтемы:** [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
+**Формализация подтемы:** [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
 
 ## Формализация темы
 
-14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/tos-as-category|базе формализации]].
+14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/tos-as-category|базе формализации]].
 
-[[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/Evaluator.v.md|Evaluator.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[math/db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/Progress.v.md|Progress.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[math/db/src/TypeChecker.v.md|TypeChecker.v]] · [[math/db/src/TypeSafety.v.md|TypeSafety.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
+[[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/Evaluator.v.md|Evaluator.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRAutomorphism.v.md|ERRAutomorphism.v]] · [[db/src/foundation/ERRCategory.v.md|ERRCategory.v]] · [[db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[db/src/foundation/NestedDistinction.v.md|NestedDistinction.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/Progress.v.md|Progress.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/SubjectReduction.v.md|SubjectReduction.v]] · [[db/src/TypeChecker.v.md|TypeChecker.v]] · [[db/src/TypeSafety.v.md|TypeSafety.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

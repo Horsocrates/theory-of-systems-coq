@@ -4,7 +4,7 @@ description: "Основания математики › Онтология м�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/foundations/index|«Основания математики»]]: 7 подтем. Текст собран из разделов глав 0.0, 1.4, 1.6 и 1.7 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -372,7 +372,7 @@ $L1$–$L5$. Конкретный слой: правило «$n$ чётно то
 аспектами E/R/R — порождающий порядок, которым правила задают роли, а
 роли — элементы.
 
-**Формализация подтемы:** [[math/db/src/FormationRules.v.md|FormationRules.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/Judgments.v.md|Judgments.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/FormationRules.v.md|FormationRules.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[db/src/Judgments.v.md|Judgments.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Принципы P1–P4
 
@@ -651,7 +651,7 @@ Theorem four_principles_from_five_laws :
 реализующая эти условия в их минимальной форме, — и есть E/R/R. К
 её формулировке мы переходим в следующем разделе.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Иерархия уровней и порождающий порядок
 
@@ -965,7 +965,7 @@ $L1$–$L5$ — универсальный слой правил
 границы — всегда можно построить систему более высокого уровня, чьи
 элементы — системы предыдущего. Но вся иерархия, со всеми своими уровнями, содержится в одной *мета-системе*, которую формируют Логика и Источник. К этой мета-системе — Абсолюту — мы переходим в следующем разделе.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Мета-система и самоприменение E/R/R
 
@@ -973,7 +973,7 @@ $L1$–$L5$ — универсальный слой правил
 
 *Из тома — [глава 1.4, этот раздел](<math/Том Математика/01 Перво-различие и законы логики/04 ERR онтология системы.md#мета-система-абсолют>).*
 
-В «Иерархия как разворачивание E/R/R» было отмечено: иерархия уровней систем не имеет внутренней верхней границы, но вся она содержится в одной мета-системе. Эта мета-система — Абсолют, разобранный в [[Метафизика|«Метафизике»]]: Логика и Источник покрывают всё, что существует, — всякое сущее есть наполнение в форме; вместе они образуют Абсолют — совокупность всего, что есть: одно целое, в котором Логика — правила, Источник — наполнение. E/R/R — составляющие аспекты любой системы, и Абсолют как мета-система разбирается по тем же трём аспектам. Настоящий раздел проводит этот разбор — и тем связывает метафизическое устройство с формальной работой настоящего тома.
+В «Иерархия как разворачивание E/R/R» было отмечено: иерархия уровней систем не имеет внутренней верхней границы, но вся она содержится в одной мета-системе. Эта мета-система — Абсолют, разобранный в [[metaphysics/index|«Метафизике»]]: Логика и Источник покрывают всё, что существует, — всякое сущее есть наполнение в форме; вместе они образуют Абсолют — совокупность всего, что есть: одно целое, в котором Логика — правила, Источник — наполнение. E/R/R — составляющие аспекты любой системы, и Абсолют как мета-система разбирается по тем же трём аспектам. Настоящий раздел проводит этот разбор — и тем связывает метафизическое устройство с формальной работой настоящего тома.
 
 Прежде чем разворачивать этот разбор, необходимо точно обозначить его
 статус. Всё, что говорится ниже об Абсолюте, *не является*
@@ -1089,7 +1089,7 @@ Rules* мета-устройства. Это согласуется с зафи�
 потому что не существует ничего, относительно чего можно было бы
 определить это «до».
 
-**Замечание о метафизике акта.**  В [[Метафизика|«Метафизике»]] акт различения — встреча формы и содержания: Логика (форма) применяет форму к потенциалу Источника (содержания). Это относится к разворачиванию конкретного содержания в Абсолюте — не к возникновению самой мета-системы. Акт различения не есть «момент появления Абсолюта»; он есть *применение* правил Абсолюта внутри него. Здесь он не рассматривается: он относится к содержательной метафизике; нас интересует лишь *структура* мета-системы.
+**Замечание о метафизике акта.**  В [[metaphysics/index|«Метафизике»]] акт различения — встреча формы и содержания: Логика (форма) применяет форму к потенциалу Источника (содержания). Это относится к разворачиванию конкретного содержания в Абсолюте — не к возникновению самой мета-системы. Акт различения не есть «момент появления Абсолюта»; он есть *применение* правил Абсолюта внутри него. Здесь он не рассматривается: он относится к содержательной метафизике; нас интересует лишь *структура* мета-системы.
 
 #### Цепь вывода и Абсолют
 
@@ -1673,7 +1673,7 @@ E/R/R-интерпретации `distinction_of` удобно понимать 
 E/R/R как *диагностического инструмента* — предмет следующего
 раздела.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Статус, роль и передача статуса
 
@@ -2053,7 +2053,7 @@ $$
 структурно и не требует объявлений (§ 6.7), и разбору различия
 онтологических Законов и технических аксиом (§ 6.8).
 
-**Формализация подтемы:** [[math/db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[math/db/src/FormationRules.v.md|FormationRules.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]]
+**Формализация подтемы:** [[db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[db/src/FormationRules.v.md|FormationRules.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]]
 
 ## Статус математических объектов
 
@@ -2311,7 +2311,7 @@ CIC — технический эквивалент онтологическог
 структурам без явного конструктивного основания, — том ищет
 альтернативный путь.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]]
 
 ## Онтологические позиции тома
 
@@ -2589,7 +2589,7 @@ Rocq; часть узлов служит онтологическим и мет�
 бы, областях. Часть I дала основание и программу; том продолжается их
 применением.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Разбор E/R/R
 
@@ -2814,11 +2814,11 @@ Cистема не есть «вещь среди вещей» — она не �
 
 ## Формализация темы
 
-23 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/math-ontology|базе формализации]].
+23 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/math-ontology|базе формализации]].
 
-[[math/db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[math/db/src/FormationRules.v.md|FormationRules.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/Judgments.v.md|Judgments.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
+[[db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[db/src/FormationRules.v.md|FormationRules.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[db/src/Judgments.v.md|Judgments.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

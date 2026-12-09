@@ -75,7 +75,7 @@ $types = @{
   '3 - Последовательность' = @{ Folder = '03 Нарушения последовательности'; Title = 'Нарушения последовательности (Тип 3)'; Intro = 'Рассуждение движется вспять, кругом или с перевёрнутыми ролями.' }
   '4 - Синдромы'           = @{ Folder = '04 Синдромы';                    Title = 'Синдромы (Тип 4)';                    Intro = 'Системные искажения всего процесса: всепроникающие, самоусиливающиеся, невидимые для поражённого.' }
 }
-$catDir = Join-Path $lib "Направления\Архитектура Рассуждения\Каталог ошибок"
+$catDir = Join-Path (Split-Path $lib) "architecture-of-reasoning\Каталог ошибок"   # ветка /architecture-of-reasoning/ с 09.12.2026
 
 # name maps
 $k5ByName = @{}; foreach ($r in $k5) { $k5ByName[(San (Cell $r 2))] = $r }
@@ -466,7 +466,7 @@ Write-Output "type indexes written"
 # не включать без слова автора.
 $regenParadoxes = $false
 if ($regenParadoxes) {
-$parDir = Join-Path $lib "Направления\Архитектура Рассуждения\Каталог парадоксов"
+$parDir = Join-Path (Split-Path $lib) "architecture-of-reasoning\Каталог парадоксов"   # ветка /architecture-of-reasoning/ с 09.12.2026
 $parIdxPath = Join-Path $parDir 'index.md'
 if (Test-Path $parIdxPath) {
   $m = $proseRx.Match([System.IO.File]::ReadAllText($parIdxPath))

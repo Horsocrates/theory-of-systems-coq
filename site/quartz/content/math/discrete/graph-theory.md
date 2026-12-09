@@ -4,7 +4,7 @@ description: "Дискретная математика › Теория гра�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/discrete/index|«Дискретная математика»]]: 4 подтемы. Текст собран из разделов главы 17.2 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -20,7 +20,7 @@ generatedBy: "math-topics"
 есть конкретная пара списков, и все вопросы о ней решаются конечным
 перебором этих списков. Это Element-структура по самому построению.
 
-**Формализация подтемы:** [[math/db/src/stdlib/Graph.v.md|Graph.v]]
+**Формализация подтемы:** [[db/src/stdlib/Graph.v.md|Graph.v]]
 
 ## Связность и ацикличность
 
@@ -121,11 +121,11 @@ Elements; пересечений нет. Самоприменения нет: о
 
 ## Формализация темы
 
-1 файл: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/graph-theory|базе формализации]].
+1 файл: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/graph-theory|базе формализации]].
 
-[[math/db/src/stdlib/Graph.v.md|Graph.v]]
+[[db/src/stdlib/Graph.v.md|Graph.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

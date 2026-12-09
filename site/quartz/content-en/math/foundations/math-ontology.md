@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/foundations/index|Foundations of Mathematics]]: 7 subtopics. The text is assembled from sections of chapters 0.0, 1.4, 1.6 and 1.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -160,7 +160,7 @@ In each example the universal layer is the same; the concrete layers differ and 
 
 With the two layers of Rules we complete the analysis of the ontological arrangement of rules. The next section unfolds the asymmetry of the relations among the three aspects of E/R/R—the generating order by which rules set roles, and roles set elements.
 
-**Formalization of the subtopic:** [[math/db/src/FormationRules.v.md|FormationRules.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/Judgments.v.md|Judgments.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/FormationRules.v.md|FormationRules.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[db/src/Judgments.v.md|Judgments.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Principles P1–P4
 
@@ -306,7 +306,7 @@ The proof of the unifying statement is the conjunction of the four theorems anal
 
 With the derivation of the principles completed, we reach the last step before the formulation of E/R/R. The principles $P1$–$P4$ are the necessary conditions of systemhood, derived from the laws of logic. The structure that realizes these conditions in their minimal form is E/R/R itself. We pass to its formulation in the next section.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## The hierarchy of levels and the generative order
 
@@ -448,7 +448,7 @@ Let us consider several examples in which the hierarchy of levels shows itself e
 
 **Consequence: the upper bound and the meta-system.**  What is at the top of the hierarchy? The hierarchy of levels has no *internal* upper bound: one can always build a system of a higher level whose elements are systems of the preceding one. But the whole hierarchy, with all its levels, is contained in one *meta-system*, formed by Logic and the Source. We pass to this meta-system—the Absolute—in the next section.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## The meta-system and the self-application of E/R/R
 
@@ -456,7 +456,7 @@ Let us consider several examples in which the hierarchy of levels shows itself e
 
 *From the volume — [chapter 1.4, this section](<math/Volume/01 First Distinction and Laws of Logic/04 ERR Ontology of a System.md#the-meta-system-the-absolute>).*
 
-In “Hierarchy as the Unfolding of E/R/R” it was noted that the hierarchy of levels of systems has no internal upper bound, but the whole of it is contained in one meta-system. This meta-system is the Absolute, analyzed in [[Metaphysics|“Metaphysics”]]: Logic and the Source cover everything that exists—every being is filling in form; together they make up the Absolute—the sum of all that is: one whole, in which Logic is the rules and the Source is the filling. E/R/R are the constituent aspects of any system, and the Absolute, as a meta-system, is analyzed in terms of the same three aspects. The present section carries out this analysis—and thereby connects the metaphysical arrangement with the formal work of the present volume.
+In “Hierarchy as the Unfolding of E/R/R” it was noted that the hierarchy of levels of systems has no internal upper bound, but the whole of it is contained in one meta-system. This meta-system is the Absolute, analyzed in [[metaphysics/index|“Metaphysics”]]: Logic and the Source cover everything that exists—every being is filling in form; together they make up the Absolute—the sum of all that is: one whole, in which Logic is the rules and the Source is the filling. E/R/R are the constituent aspects of any system, and the Absolute, as a meta-system, is analyzed in terms of the same three aspects. The present section carries out this analysis—and thereby connects the metaphysical arrangement with the formal work of the present volume.
 
 Before unfolding this analysis, its status must be stated precisely. Nothing said below about the Absolute *is* a theorem of the current Rocq formalization. The Coq files of the repository contain no formal object `Absolute` and no Logic and Source as elements of some meta-system. The formalization analyzed in the preceding sections gives E/R/R as the structure of *systems*; the present section is a *metaphysical application* of this structure—an E/R/R analysis of the Absolute, which connects the present volume with “Metaphysics.” This step is substantive, not machine-checked. The Absolute does not serve as a link of the derivation chain: the chain derives the arrangement of *any* system—its E/R/R aspects—while the Absolute is the meta-system containing all that is; it is formed by Logic and the Source. The reader must keep this distinction in mind throughout the section.
 
@@ -512,7 +512,7 @@ This is a structural exception, in agreement with the primordial status of the A
 
 **Consequence: the question “where does the Absolute come from?” is impossible.**  To ask where the Absolute came from, or what was “before” the Absolute, is to commit a category mistake. The question “from where?” presupposes something outside what is being asked about—that relative to which it is posed; but the Absolute contains all that is. There is no “before the Absolute,” because there is nothing relative to which this “before” could be determined.
 
-**A remark on the metaphysics of the act.**  In [[Metaphysics|“Metaphysics”]], the act of distinction is the meeting of form and content: Logic (form) applies form to the potential of the Source (content). This belongs to the unfolding of particular content within the Absolute, not to the coming-into-being of the meta-system itself. The act of distinction is not “the moment of the appearance of the Absolute”; it is the *application* of the rules of the Absolute within it. It is not considered here: it belongs to substantive metaphysics; here we are interested only in the *structure* of the meta-system.
+**A remark on the metaphysics of the act.**  In [[metaphysics/index|“Metaphysics”]], the act of distinction is the meeting of form and content: Logic (form) applies form to the potential of the Source (content). This belongs to the unfolding of particular content within the Absolute, not to the coming-into-being of the meta-system itself. The act of distinction is not “the moment of the appearance of the Absolute”; it is the *application* of the rules of the Absolute within it. It is not considered here: it belongs to substantive metaphysics; here we are interested only in the *structure* of the meta-system.
 
 #### The Derivation Chain and the Absolute
 
@@ -774,7 +774,7 @@ By $L1$, each of these elements is identical to itself: the given proposition $P
 
 **Consequence: preparation for the diagnosis of paradoxes.**  In “Well-Formedness Check” we made sure that `distinction_of` does *not* lead to self-reference. But what if we tried to build a *self-referential* construction—for example, one that builds a `Distinction` for a proposition asserting something about the construction itself? Here begins the work of E/R/R as a *diagnostic instrument*, the subject of the next section.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Status, role and the transfer of status
 
@@ -1149,7 +1149,7 @@ built into CIC structurally and requires no declarations (§ 6.7), and the
 analysis of the difference between ontological Laws and technical axioms
 (§ 6.8).
 
-**Formalization of the subtopic:** [[math/db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[math/db/src/FormationRules.v.md|FormationRules.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]]
+**Formalization of the subtopic:** [[db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[db/src/FormationRules.v.md|FormationRules.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]]
 
 ## The status of mathematical objects
 
@@ -1276,7 +1276,7 @@ The position of the volume is *operational realism*, consistent with “Metaphys
 
 This proposition will work throughout the volume. Every mathematical definition in the volume is accompanied by an *explicit ground* for the path along which the object unfolds—Sufficient Reason at the mathematical level. And every time classical mathematics turns to actual infinity, to the Axiom of Choice, to a completed union—that is, to structures without an explicit constructive ground—the volume seeks an alternative path.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]]
 
 ## The ontological positions of the volume
 
@@ -1553,7 +1553,7 @@ to be a mode of consideration; and where one and the same structure
 arises in seemingly unrelated areas. Part I has given the ground and the
 program; the volume continues with their application.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## E/R/R Analysis
 
@@ -1650,11 +1650,11 @@ With the formulation of E/R/R we obtain the basis for everything that follows: t
 
 ## Formalization of the Topic
 
-23 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/math-ontology|formalization database]].
+23 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/math-ontology|formalization database]].
 
-[[math/db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[math/db/src/FormationRules.v.md|FormationRules.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[math/db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[math/db/src/Judgments.v.md|Judgments.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
+[[db/src/CoinductiveSystems.v.md|CoinductiveSystems.v]] · [[db/src/FormationRules.v.md|FormationRules.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[db/src/foundation/StatusMechanism.v.md|StatusMechanism.v]] · [[db/src/Judgments.v.md|Judgments.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

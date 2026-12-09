@@ -4,7 +4,7 @@ description: "Топология › Общая топология: Открыт
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/topology/index|«Топология»]]: 4 подтемы. Текст собран из разделов главы 5.2 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -328,7 +328,7 @@ $P4$). Элементы — точки $ℚ$, подмножества `Q -> Pro
 процесс*. И тот же разбор задаёт образец: каждое топологическое понятие
 Часть V читает как процессный паттерн со своей E/R/R-структурой.
 
-**Формализация подтемы:** [[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Открытое множество как процесс покрытий
 
@@ -429,7 +429,7 @@ Definition is_refining (op : OpenProcess) : Prop :=
 `ProcessTopOpen.v`, подобно `Topology.v`, не использует
 ни одной аксиомы.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]]
+**Формализация подтемы:** [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]]
 
 ## Отделимость — хаусдорфовость ℚ
 
@@ -509,7 +509,7 @@ ToS начинается с акта различения: $A = \exists$, и р�
 логики. Это меняется в следующем разделе, где глава доходит до
 компактности.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]]
+**Формализация подтемы:** [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]]
 
 ## Связность
 
@@ -702,15 +702,15 @@ Rocq-аксиомы `classic` и `L4_witness` — это
 непрерывность, что встанет на этом основании, — предмет следующей
 главы Части V.*
 
-**Формализация подтемы:** [[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[math/db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · и ещё 1 — в [[math/db/general-topology|базе формализации]]
+**Формализация подтемы:** [[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · и ещё 1 — в [[db/math/general-topology|базе формализации]]
 
 ## Формализация темы
 
-15 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/general-topology|базе формализации]].
+15 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/general-topology|базе формализации]].
 
-[[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[math/db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

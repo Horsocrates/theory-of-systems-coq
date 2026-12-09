@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 6 subtopics. The text is assembled from sections of chapters 14.3 and 14.4 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -30,7 +30,7 @@ The assembled category is `SystemCat` $L$: the objects are systems of level $L$,
 
 It is machine-checked that the categorical notions coincide with the systemic ones: an isomorphism in `SystemCat` is equivalent to a system isomorphism (`SystemCat_iso_iff_isomorphism`); an embedding implies being a monomorphism, and a surjection implies being an epimorphism (`embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`). That is, the categorical language of 14.1 does *describe* systems: the “mono/epi/iso” of the network of arrows are the “embedding/surjection/isomorphism” of systems.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/SystemCategory.v.md|SystemCategory.v]] · [[math/db/src/SystemMorphism.v.md|SystemMorphism.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/SystemCategory.v.md|SystemCategory.v]] · [[db/src/SystemMorphism.v.md|SystemMorphism.v]]
 
 ## Initial and terminal objects
 
@@ -42,7 +42,7 @@ In $\Sys(L)$ there are initial and terminal objects: the *empty system* `empty_s
 
 **A P4 subtlety: they cannot be placed at the bottom.**  The construction of `empty_system` and `unit_system` requires a *witness* $w\ll L$—a level *below* $L$. At the level $L1$ there is no such witness (`no_system_at_L1_with_witness`), and `SystemCat` $L1$ is degenerate (`SystemCat_L1_vacuous`); the initial and terminal objects appear only at levels of the form $LS L$ (`SystemCat_LS_has_initial_and_terminal`). This is an honest P4 lesson: “the empty” and “the unit” are *roles in the hierarchy*, not primary objects at the bottom—they themselves rest on a level beneath them. (A parallel with Part X: the empty set is not an object free of presuppositions.)
 
-**Formalization of the subtopic:** [[math/db/src/SystemCategory.v.md|SystemCategory.v]]
+**Formalization of the subtopic:** [[db/src/SystemCategory.v.md|SystemCategory.v]]
 
 ## The Elements functor
 
@@ -61,7 +61,7 @@ which assigns to an object the type of its elements, and to a morphism its actio
 
 From the E/R/R standpoint, “elements” are the *image of the forgetful functor*; “roles” are the structure of morphisms; “rules” are the laws of the category and (below) the P3 separation. An isomorphism of systems gives a bijection of their elements (`iso_gives_element_bijection`)—but, as we will now see, it does *not* give the Leibniz equality of the systems.
 
-**Formalization of the subtopic:** [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]]
+**Formalization of the subtopic:** [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]]
 
 ## Isomorphism and equality (P3)
 
@@ -79,7 +79,7 @@ Together this is `P3_separation_categorical`: *isomorphism is strictly weaker th
 
 **Why this is P3.**  P3 (Intensional Identity) asserted that *intensional* identity is finer than extensional coincidence. Here this becomes an exact categorical theorem: “to behave in the same way with respect to all arrows” (isomorphism) is *strictly weaker* than “to be the same object” (Leibniz equality). The link with 14.2 is direct: the Yoneda embedding (the local layer of 14.2) says that an object is determined by its roles *up to isomorphism*—and P3 adds that this precision is *not* identity. The categorical structure works invariantly with isomorphism; Leibniz equality remains a *meta-level* relation of Rocq objects and is not a categorical invariant—this is an *honest* boundary, not a defect.
 
-**Formalization of the subtopic:** [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]]
+**Formalization of the subtopic:** [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]]
 
 ## Functors between levels: embed and forget
 
@@ -129,7 +129,7 @@ Forgettability itself is *decidable* (`is_forgettable_dec`): for each system one
 forgettability hypotheses**, not as a pair of functors.
 [^8] Nevertheless *all* the properties of the adjunction—the hom-bijection, naturality, unit, counit, triangles—are proved pointwise (the next section). `forget_mor` is faithful on its domain of definition and preserves embeddings (`forget_faithful`, `forget_preserves_embedding`).
 
-**Formalization of the subtopic:** [[math/db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
+**Formalization of the subtopic:** [[db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
 ## The adjunction embed ⊣ forget and the equivalence of categories
 
@@ -167,15 +167,15 @@ The adjunction of levels is a particular (and “tight”) case. The general not
 
 **The contrast with levels.**  The adjunction $\texttt{embed}\dashv\texttt{forget}$ is even *tighter* than an equivalence requires (the unit is an isomorphism *always*, the counit an isomorphism *on the forgettable part*)—and yet it is *not* an equivalence: `embed` is not essentially surjective (the non-forgettable systems of P1). Hence $\Sys(L)$ sits in $\Sys(LS L)$ as a full role-subpart with a partial return (`forget`) on the forgettable objects, but does not exhaust it. Equivalence, for its part, is the right scale of “sameness up to role” for *whole* categories, and by it we will measure the dualities of the volume in 14.5.
 
-**Formalization of the subtopic:** [[math/db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[math/db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]]
+**Formalization of the subtopic:** [[db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]]
 
 ## Formalization of the Topic
 
-16 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/category-of-systems|formalization database]].
+16 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/category-of-systems|formalization database]].
 
-[[math/db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[math/db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[math/db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[math/db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[math/db/src/Roles.v.md|Roles.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/Functor.v.md|Functor.v]] · [[math/db/src/SystemCategory.v.md|SystemCategory.v]] · [[math/db/src/SystemMorphism.v.md|SystemMorphism.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
+[[db/src/category/EquivalenceOfCategories.v.md|EquivalenceOfCategories.v]] · [[db/src/category/IdentityEquivalence.v.md|IdentityEquivalence.v]] · [[db/src/ERR_Categorical.v.md|ERR_Categorical.v]] · [[db/src/foundation/LevelStructure.v.md|LevelStructure.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/LevelFunctors.v.md|LevelFunctors.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[db/src/Roles.v.md|Roles.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/Functor.v.md|Functor.v]] · [[db/src/SystemCategory.v.md|SystemCategory.v]] · [[db/src/SystemMorphism.v.md|SystemMorphism.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniversePolymorphism.v.md|UniversePolymorphism.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

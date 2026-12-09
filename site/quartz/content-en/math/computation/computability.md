@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/computation/index|Theory of Computation]]: 7 subtopics. The text is assembled from sections of chapters 15.1, 15.3 and 15.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -83,7 +83,7 @@ Precision is essential here: the unbounded predicate $\mathrm{halts} c:=\exists 
 
 The boundary has two sides, and one arena carries both. The *undecidable* side has one engine—the diagonal (the fixed-point theorem), which yields halting, Rice, Cantor, and Kolmogorov (15.3). The *decidable* side has one criterion—the discriminant of the reduction atlas (15.4). Between them lies the graded ladder of languages (15.2). All of this is assembled into one machine result—“computation is the finitization boundary”: Element decidability on any machine, the role-limit as one diagonal, the root in Lawvere’s theorem.[^4]
 
-**Formalization of the subtopic:** [[math/db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[math/db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]]
+**Formalization of the subtopic:** [[db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]]
 
 ## The diagonal and the fixed point
 
@@ -135,7 +135,7 @@ These faces are assembled into one machine result: number (Element), program, se
 
 **Faces beyond the four.**  “And beyond” means *the same diagonal scheme* extended to the classical *paradoxes*, not new faces in the capstone of this chapter (it gathers exactly four CS faces, `one_boundary_four_faces`): there is no universal set (Russell), there is no truth predicate (Tarski), the “liar” and “Grelling” are impossible. This is the same diagonal over Prop (the twin $(\neg P)\neq P$ instead of $b\neq\negb b$), with *its own* machine proofs in separate files.[^7] Thus the diagonal unites not only uncomputability but also the paradoxes of reasoning—a bridge to the taxonomy of paradoxes of the Architecture of Reasoning.
 
-**Formalization of the subtopic:** [[math/db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]]
+**Formalization of the subtopic:** [[db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]]
 
 ## The halting problem
 
@@ -154,7 +154,7 @@ halt}$—exactly the sought fixed point of negation, which does not exist. Hence
 
 Let us compare with 15.1. There *bounded* halting was decidable (Element). What is ruled out here is a *total* decider “for all programs at once,” not a separate run. The diagonal rules out precisely the *reification* of a role-limit into an Element decider: not “we failed to compute,” but “there is no such Element object.”
 
-**Formalization of the subtopic:** [[math/db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]]
+**Formalization of the subtopic:** [[db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]]
 
 ## Rice's theorem
 
@@ -166,7 +166,7 @@ The third face concerns the *meaning* of a program, not its text. *Trivial* sema
 
 Rice is “halting in general form”: not only halting, but *any* nontrivial property of behavior cannot be finitized into a total decider. The boundary is the same: the trivial (degenerate) is an Element; the substantively semantic is a role-limit.
 
-**Formalization of the subtopic:** [[math/db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]]
+**Formalization of the subtopic:** [[db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]]
 
 ## The uncountability of the Boolean space
 
@@ -185,7 +185,7 @@ since $d(a)=\negb(g(a)(a))\neq g(a)(a)$. Hence $d$ is none of the $g(a)$—there
 
 **The most important distinction (an honest price).**  This diagonal—over the space of *Boolean predicates* $A\to\BB$—is fully **constructive**: neither the Law of Excluded Middle, nor choice, nor a single axiom. The uncountability of the interval is proved without assumptions in the same way—both over binary processes and in the trisection version over $[0,1]$. But the statement about the *structure* of the completed continuum—the dichotomy “at most countable or contains a perfect subset”—is a *different and stronger* one: it rests on the classical layer (L3, classic) together with L4 and lives separately. Our system does *not mix* them: the diagonal is 0-axiom, while the classification of the completed side pays the classical price.[^11]
 
-**Formalization of the subtopic:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Formalization of the subtopic:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## The Kolmogorov facet: Berry and Chaitin
 
@@ -197,7 +197,7 @@ The fourth face is the *complexity* of an object (its shortest description). Lik
 
 **The honest domain.**  Kolmogorov’s $K$ here is *model-relative*: full invariance of $K$ under the choice of machine is NOT claimed (that lies beyond the boundary of what is formalized). The statement is exact: for a fixed model of description, a total decider of the complexity criterion is a role-limit defeated by *the same* $ b\neq\negb b$ as halting and Cantor. Kolmogorov is the *fourth* face.
 
-**Formalization of the subtopic:** [[math/db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]]
+**Formalization of the subtopic:** [[db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]]
 
 ## Computation and the finitization boundary
 
@@ -266,15 +266,15 @@ And the flagship of the part, worth taking away:
 
 What is not proved is named honestly ($\mathrm{P}$ vs $\mathrm{NP}$, the general degree, the invariance of $K$). The part is closed; next come Part XVI (function as process) and Part XVII, where the same boundary arises in the discrete, the probabilistic, and the informational.
 
-**Formalization of the subtopic:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Formalization of the subtopic:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## Formalization of the Topic
 
-10 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/computability|formalization database]].
+10 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/computability|formalization database]].
 
-[[math/db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[math/db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]] · [[math/db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]] · [[math/db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[math/db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]] · [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+[[db/src/cs/ComputationModel.v.md|ComputationModel.v]] · [[db/src/cs/HaltingRoleLimit.v.md|HaltingRoleLimit.v]] · [[db/src/cs/KolmogorovRoleLimit.v.md|KolmogorovRoleLimit.v]] · [[db/src/cs/LawvereFixedPoint.v.md|LawvereFixedPoint.v]] · [[db/src/cs/RiceRoleLimit.v.md|RiceRoleLimit.v]] · [[db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[db/src/cs/TarskiUndefinability.v.md|TarskiUndefinability.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

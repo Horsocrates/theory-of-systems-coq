@@ -452,6 +452,6 @@ Chapter 5.1 has laid the first analytic layer of Part V: distance. It traveled t
 
 Part: [[05 Topology and Analysis of Processes|Part V. Topology and Analysis of Processes]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Logic]] · [[Formalization]]
+Concepts: [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/04 Process Real Numbers/06 P4 as a Filter|Chapter 6. P4 as a Filter—Part IV]] · [[math/Volume/05 Topology and Analysis of Processes/02 Topology and Compactness|Chapter 2. Topology and Compactness]] →

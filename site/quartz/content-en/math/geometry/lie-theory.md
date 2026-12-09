@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/geometry/index|Geometry]]: 5 subtopics. The text is assembled from sections of chapters 12.3 and 12.4 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -36,7 +36,7 @@ This structure has a subtlety important for ToS. Its points lie on the circle *d
 
 *$\SO(2,ℚ)$ is the group of rational points of the circle (closure under the multiplicative norm, inverse ${}=$ conjugate). It is dense, but $60^\circ/45^\circ$ are not its points ($\sqrt3,\sqrt2$): the same barrier as in 12.1.*
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/CircleRotation.v.md|CircleRotation.v]] · [[math/db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/CircleRotation.v.md|CircleRotation.v]] · [[db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
 
 ## Quaternions and the covering SU(2) → SO(3)
 
@@ -59,7 +59,7 @@ q v \bar q$. This is the *double cover* $\SU(2)\to\SO(3)$—exactly $2{:}1$.[^5]
 
 *Quaternions over $ℚ$: the norm is multiplicative (four squares), and the unit ones form $\SU(2)$; conjugation $q v\bar q$ rotates (an isometry); $q$ and $-q$ give one rotation—the double cover $\SU(2)\to\SO(3)$. $(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$ is a rotation of order 3.*
 
-**Formalization of the subtopic:** [[math/db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
+**Formalization of the subtopic:** [[db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
 
 ## The Lie algebra so(3) over ℚ
 
@@ -94,7 +94,7 @@ which replaces associativity in the world of brackets. The algebra is *non-abeli
 
 *$\so(3)$ over $ℚ$ is $(ℚ^3,\times)$: the bracket as a finite rule, the structure constants $[e_i,e_j]=\varepsilon_{ijk}e_k$, antisymmetry, bilinearity, Jacobi, the non-abelian character—without a limit and without axioms.*
 
-**Formalization of the subtopic:** [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]]
+**Formalization of the subtopic:** [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]]
 
 ## The isomorphism so(3) ≅ su(2)
 
@@ -108,7 +108,7 @@ This clarifies the double cover of Chapter 12.3 from another side. At the *group
 
 *$\so(3)\cong\su(2)$ is one rational bracket $\varepsilon_{ijk}$. The double cover $\SU(2)\to\SO(3)$ is global (topological) and infinitesimally invisible: the group and its cover have one Lie algebra.*
 
-**Formalization of the subtopic:** [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]]
+**Formalization of the subtopic:** [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]]
 
 ## The exponential and the Cayley map
 
@@ -137,7 +137,7 @@ whence $R=N/(1+\norm{v}^2)\in\SO(3,ℚ)$: it is orthogonal with determinant $+1$
 
 *The exponential $\exp\colon\g\to G$ needs $\cos/\sin$—a role-limit; the rational replacement is Cayley: in 2D the map of the circle, in 3D $R=(I-K)(I+K)^{-1}$ with the ring identity $N^{\mathsf T}N=(1+\norm{v}^2)^2 I$. The bridge algebra ${}\to{}$ group is rational; the full $\exp$ over $ℝ$ is a role-limit.*
 
-**Formalization of the subtopic:** [[math/db/src/foundation/CayleyFourierMassBridge.v.md|CayleyFourierMassBridge.v]] · [[math/db/src/foundation/CayleyGeometrySpectralBridge.v.md|CayleyGeometrySpectralBridge.v]] · [[math/db/src/foundation/ThreeFifthsUnification.v.md|ThreeFifthsUnification.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
+**Formalization of the subtopic:** [[db/src/foundation/CayleyFourierMassBridge.v.md|CayleyFourierMassBridge.v]] · [[db/src/foundation/CayleyGeometrySpectralBridge.v.md|CayleyGeometrySpectralBridge.v]] · [[db/src/foundation/ThreeFifthsUnification.v.md|ThreeFifthsUnification.v]] · [[db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
 
 ## E/R/R Analysis
 
@@ -189,11 +189,11 @@ Let us assemble the structure of the chapter in the generating order.
 
 ## Formalization of the Topic
 
-14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/lie-theory|formalization database]].
+14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/lie-theory|formalization database]].
 
-[[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/foundation/CayleyFourierMassBridge.v.md|CayleyFourierMassBridge.v]] · [[math/db/src/foundation/CayleyGeometrySpectralBridge.v.md|CayleyGeometrySpectralBridge.v]] · [[math/db/src/foundation/ThreeFifthsUnification.v.md|ThreeFifthsUnification.v]] · [[math/db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/stdlib/CircleRotation.v.md|CircleRotation.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]] · [[math/db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
+[[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/foundation/CayleyFourierMassBridge.v.md|CayleyFourierMassBridge.v]] · [[db/src/foundation/CayleyGeometrySpectralBridge.v.md|CayleyGeometrySpectralBridge.v]] · [[db/src/foundation/ThreeFifthsUnification.v.md|ThreeFifthsUnification.v]] · [[db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/stdlib/CircleRotation.v.md|CircleRotation.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]] · [[db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

@@ -5,7 +5,7 @@ translationOf: "math/discrete/index.md"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A branch of mathematics in the section [[math/index|Mathematics]]: 2 topics, 9 subtopics. The subtopics are drawn from the chapters X.6, XVII.1, XVII.2, XVIII.4 of the volume; each comes with its places in the volume and the formalization files these places cite.
 
@@ -18,12 +18,12 @@ A branch of mathematics in the section [[math/index|Mathematics]]: 2 topics, 9 s
 | Subtopic | In the volume | Formalization |
 |---|---|---|
 | **[Counting as a process](<math/discrete/combinatorics.md#counting-as-a-process>)** | **XVII.1** [Counting as a Process](<math/Volume/17 Discrete Mathematics Probability Information/01 Combinatorics Process Counting.md#counting-as-a-process>) | — |
-| **[The pigeonhole principle](<math/discrete/combinatorics.md#the-pigeonhole-principle>)** | **XVII.1** [The Pigeonhole Principle—the Common Finite Engine](<math/Volume/17 Discrete Mathematics Probability Information/01 Combinatorics Process Counting.md#the-pigeonhole-principlethe-common-finite-engine>) | [[math/db/src/stdlib/CombinatoricsExt.v.md\|CombinatoricsExt.v]] |
-| **[Generating functions](<math/discrete/combinatorics.md#generating-functions>)** | **XVII.1** [Generating Functions as Processes](<math/Volume/17 Discrete Mathematics Probability Information/01 Combinatorics Process Counting.md#generating-functions-as-processes>) | [[math/db/src/stdlib/CombinatoricsExt.v.md\|CombinatoricsExt.v]] |
+| **[The pigeonhole principle](<math/discrete/combinatorics.md#the-pigeonhole-principle>)** | **XVII.1** [The Pigeonhole Principle—the Common Finite Engine](<math/Volume/17 Discrete Mathematics Probability Information/01 Combinatorics Process Counting.md#the-pigeonhole-principlethe-common-finite-engine>) | [[db/src/stdlib/CombinatoricsExt.v.md\|CombinatoricsExt.v]] |
+| **[Generating functions](<math/discrete/combinatorics.md#generating-functions>)** | **XVII.1** [Generating Functions as Processes](<math/Volume/17 Discrete Mathematics Probability Information/01 Combinatorics Process Counting.md#generating-functions-as-processes>) | [[db/src/stdlib/CombinatoricsExt.v.md\|CombinatoricsExt.v]] |
 | **[The finite is an element, the infinite is a role-limit](<math/discrete/combinatorics.md#the-finite-is-an-element-the-infinite-is-a-role-limit>)** | **XVII.1** [The Flagship: The Finite Is an Element, the Infinite a Role-Limit](<math/Volume/17 Discrete Mathematics Probability Information/01 Combinatorics Process Counting.md#the-flagship-the-finite-is-an-element-the-infinite-a-role-limit>) | — |
-| **[Well-quasi-ordering (wqo)](<math/discrete/combinatorics.md#well-quasi-ordering-wqo>)** | **XVIII.4** [Well-Quasi-Ordering as a Process over the Decidable](<math/Volume/18 Process Hierarchy/04 Well Ordering as Process over the Decidable.md>) (whole chapter); **X.6** [What Else Is Provable without Choice: wqo and Finite Determinacy](<math/Volume/10 Set Theory without the Axiom of Choice/06 Synthesis What Is Provable without Choice and Map of Boundaries.md#what-else-is-provable-without-choice-wqo-and-finite-determinacy>) | [[math/db/src/cs/CountableDependentChoiceFree.v.md\|CountableDependentChoiceFree.v]], [[math/db/src/foundation/FiniteGameDeterminacy.v.md\|FiniteGameDeterminacy.v]], [[math/db/src/foundation/WqoProcessDecidable.v.md\|WqoProcessDecidable.v]], [[math/db/src/settheory/BorelDeterminacy.v.md\|BorelDeterminacy.v]], [[math/db/src/settheory/CantorBendixsonFull.v.md\|CantorBendixsonFull.v]], [[math/db/src/settheory/FiniteTreeEmbedding.v.md\|FiniteTreeEmbedding.v]], [[math/db/src/settheory/HigmanLemma.v.md\|HigmanLemma.v]], [[math/db/src/settheory/KruskalFull.v.md\|KruskalFull.v]], [[math/db/combinatorics\|3 more]] |
+| **[Well-quasi-ordering (wqo)](<math/discrete/combinatorics.md#well-quasi-ordering-wqo>)** | **XVIII.4** [Well-Quasi-Ordering as a Process over the Decidable](<math/Volume/18 Process Hierarchy/04 Well Ordering as Process over the Decidable.md>) (whole chapter); **X.6** [What Else Is Provable without Choice: wqo and Finite Determinacy](<math/Volume/10 Set Theory without the Axiom of Choice/06 Synthesis What Is Provable without Choice and Map of Boundaries.md#what-else-is-provable-without-choice-wqo-and-finite-determinacy>) | [[db/src/cs/CountableDependentChoiceFree.v.md\|CountableDependentChoiceFree.v]], [[db/src/foundation/FiniteGameDeterminacy.v.md\|FiniteGameDeterminacy.v]], [[db/src/foundation/WqoProcessDecidable.v.md\|WqoProcessDecidable.v]], [[db/src/settheory/BorelDeterminacy.v.md\|BorelDeterminacy.v]], [[db/src/settheory/CantorBendixsonFull.v.md\|CantorBendixsonFull.v]], [[db/src/settheory/FiniteTreeEmbedding.v.md\|FiniteTreeEmbedding.v]], [[db/src/settheory/HigmanLemma.v.md\|HigmanLemma.v]], [[db/src/settheory/KruskalFull.v.md\|KruskalFull.v]], [[db/math/combinatorics\|3 more]] |
 
-All the files the volume assigns to the topic are in the [[math/db/combinatorics|formalization database]].
+All the files the volume assigns to the topic are in the [[db/math/combinatorics|formalization database]].
 
 ## Graph Theory
 
@@ -31,12 +31,12 @@ All the files the volume assigns to the topic are in the [[math/db/combinatorics
 
 | Subtopic | In the volume | Formalization |
 |---|---|---|
-| **[A graph as a finite structure](<math/discrete/graph-theory.md#a-graph-as-a-finite-structure>)** | **XVII.2** [The Graph as a Finite Structure](<math/Volume/17 Discrete Mathematics Probability Information/02 Graph Theory Connectivity Cycles Curvature.md#the-graph-as-a-finite-structure>) | [[math/db/src/stdlib/Graph.v.md\|Graph.v]] |
+| **[A graph as a finite structure](<math/discrete/graph-theory.md#a-graph-as-a-finite-structure>)** | **XVII.2** [The Graph as a Finite Structure](<math/Volume/17 Discrete Mathematics Probability Information/02 Graph Theory Connectivity Cycles Curvature.md#the-graph-as-a-finite-structure>) | [[db/src/stdlib/Graph.v.md\|Graph.v]] |
 | **[Connectivity and acyclicity](<math/discrete/graph-theory.md#connectivity-and-acyclicity>)** | **XVII.2** [Connectivity and Acyclicity—Terminating Processes](<math/Volume/17 Discrete Mathematics Probability Information/02 Graph Theory Connectivity Cycles Curvature.md#connectivity-and-acyclicityterminating-processes>) | — |
 | **[The Laplacian and the spectrum of a graph](<math/discrete/graph-theory.md#the-laplacian-and-the-spectrum-of-a-graph>)** | **XVII.2** [The Laplacian and the Spectrum](<math/Volume/17 Discrete Mathematics Probability Information/02 Graph Theory Connectivity Cycles Curvature.md#the-laplacian-and-the-spectrum>) | — |
 | **[Discrete curvature](<math/discrete/graph-theory.md#discrete-curvature>)** | **XVII.2** [Discrete Curvature and the Physical Substrate](<math/Volume/17 Discrete Mathematics Probability Information/02 Graph Theory Connectivity Cycles Curvature.md#discrete-curvature-and-the-physical-substrate>) | — |
 
-All the files the volume assigns to the topic are in the [[math/db/graph-theory|formalization database]].
+All the files the volume assigns to the topic are in the [[db/math/graph-theory|formalization database]].
 
 ## How the Branch Is Assembled
 
@@ -88,6 +88,6 @@ The branch is assembled from chapters of the volume. Each section of a chapter g
 
 ---
 
-Formalization files of the branch — [[math/db/discrete|the branch page in the database]]: 13 files cited by the chapters of the branch.
+Formalization files of the branch — [[db/math/discrete|the branch page in the database]]: 13 files cited by the chapters of the branch.
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>

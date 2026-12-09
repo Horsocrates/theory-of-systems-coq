@@ -4,7 +4,7 @@ description: "Алгебра › Группы и симметрии: Групп�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/algebra/index|«Алгебра»]]: 2 подтемы. Текст собран из разделов глав 11.3, 11.4 и 12.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -42,7 +42,7 @@ $x^2=x+1$, то есть роль-предел, а не конечный рац�
 мультипликативного порядка, конечно-актуальные, в отличие от роль-пределов $\sqrt2,\varphi$.
 Порядок 3 рационально реализуем (единичный кватернион), порядок 5 — роль-предел (золотая).*
 
-**Формализация подтемы:** [[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[math/db/src/stdlib/CliffordCeiling.v.md|CliffordCeiling.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
+**Формализация подтемы:** [[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[db/src/stdlib/CliffordCeiling.v.md|CliffordCeiling.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
 
 ## Кристаллографическое ограничение
 
@@ -100,15 +100,15 @@ $1+2\cos\theta$ — иррациональный синус поглощаетс
 ось $5$ требует $2\cos72^\circ$ — корень $x^2+x-1$ без рационального решения. Та же $\sqrt5$, что
 запрещает пятиугольник (12.1).*
 
-**Формализация подтемы:** [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/NivenGeneral.v.md|NivenGeneral.v]] · [[math/db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]]
+**Формализация подтемы:** [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/NivenGeneral.v.md|NivenGeneral.v]] · [[db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]]
 
 ## Формализация темы
 
-11 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/groups-symmetry|базе формализации]].
+11 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/groups-symmetry|базе формализации]].
 
-[[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/stdlib/CliffordCeiling.v.md|CliffordCeiling.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[math/db/src/stdlib/NivenGeneral.v.md|NivenGeneral.v]] · [[math/db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
+[[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/stdlib/CliffordCeiling.v.md|CliffordCeiling.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[db/src/stdlib/NivenGeneral.v.md|NivenGeneral.v]] · [[db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

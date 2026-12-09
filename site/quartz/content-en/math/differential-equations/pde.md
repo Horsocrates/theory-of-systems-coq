@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/differential-equations/index|Differential Equations and Mathematical Physics]]: 6 subtopics. The text is assembled from sections of chapters 9.1, 9.2, 9.3, 9.4 and 9.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -76,7 +76,7 @@ All three are processes of grid functions on one space-time grid; the difference
 
 *The type of a partial differential equation is the role of the spatial operator in the process: the parabolic one smooths (dissipation), the hyperbolic one propagates (finite speed), the transport one carries (conservation). One process framework, three roles—and this is the structure of the whole Part.*
 
-**Formalization of the subtopic:** [[math/db/src/navier_stokes/FiniteDifference.v.md|FiniteDifference.v]] · [[math/db/src/navier_stokes/GalerkinSystem.v.md|GalerkinSystem.v]] · [[math/db/src/navier_stokes/GridFunction.v.md|GridFunction.v]] · [[math/db/src/process/ProcessHeatEquation.v.md|ProcessHeatEquation.v]] · [[math/db/src/process/ProcessHeatProcess.v.md|ProcessHeatProcess.v]] · [[math/db/src/process/ProcessPDEGreen.v.md|ProcessPDEGreen.v]] · [[math/db/src/process/ProcessPeriodicGrid.v.md|ProcessPeriodicGrid.v]] · [[math/db/src/process/ProcessTransportProcess.v.md|ProcessTransportProcess.v]] · [[math/db/src/process/ProcessWaveEnergy.v.md|ProcessWaveEnergy.v]] · [[math/db/src/process/ProcessWaveProcess.v.md|ProcessWaveProcess.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/navier_stokes/FiniteDifference.v.md|FiniteDifference.v]] · [[db/src/navier_stokes/GalerkinSystem.v.md|GalerkinSystem.v]] · [[db/src/navier_stokes/GridFunction.v.md|GridFunction.v]] · [[db/src/process/ProcessHeatEquation.v.md|ProcessHeatEquation.v]] · [[db/src/process/ProcessHeatProcess.v.md|ProcessHeatProcess.v]] · [[db/src/process/ProcessPDEGreen.v.md|ProcessPDEGreen.v]] · [[db/src/process/ProcessPeriodicGrid.v.md|ProcessPeriodicGrid.v]] · [[db/src/process/ProcessTransportProcess.v.md|ProcessTransportProcess.v]] · [[db/src/process/ProcessWaveEnergy.v.md|ProcessWaveEnergy.v]] · [[db/src/process/ProcessWaveProcess.v.md|ProcessWaveProcess.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## The heat equation
 
@@ -151,7 +151,7 @@ Let us make the process tangible. Take a sharp impulse on a grid of four nodes�
 *Where the boundary lies.* What is proved is the finite: one grid, a finite number of steps, exact rational values. The completed continuous solution $u(x,t)$, the limit of grid refinement ($\Delta x,\Delta t\to0$), the heat kernel (the Gaussian $\tfrac1{\sqrt{4\pi t}}
 e^{-x^2/4t}$) as a ready object, and convergence to equilibrium as $t\to\infty$ are all role-limits. The process of smoothing is *directed* toward them, but ToS does not actualize them as objects: a finite process with the maximum principle and dissipation is enough.
 
-**Formalization of the subtopic:** [[math/db/src/navier_stokes/FiniteDifference.v.md|FiniteDifference.v]] · [[math/db/src/navier_stokes/GridFunction.v.md|GridFunction.v]] · [[math/db/src/process/ProcessHeatEquation.v.md|ProcessHeatEquation.v]] · [[math/db/src/process/ProcessHeatProcess.v.md|ProcessHeatProcess.v]] · [[math/db/src/process/ProcessPDEGreen.v.md|ProcessPDEGreen.v]] · [[math/db/src/process/ProcessPeriodicGrid.v.md|ProcessPeriodicGrid.v]]
+**Formalization of the subtopic:** [[db/src/navier_stokes/FiniteDifference.v.md|FiniteDifference.v]] · [[db/src/navier_stokes/GridFunction.v.md|GridFunction.v]] · [[db/src/process/ProcessHeatEquation.v.md|ProcessHeatEquation.v]] · [[db/src/process/ProcessHeatProcess.v.md|ProcessHeatProcess.v]] · [[db/src/process/ProcessPDEGreen.v.md|ProcessPDEGreen.v]] · [[db/src/process/ProcessPeriodicGrid.v.md|ProcessPeriodicGrid.v]]
 
 ## The wave equation
 
@@ -209,7 +209,7 @@ Thus the boundary of the chapter is wider than for heat. Besides the completed c
 
 *Conservation of energy is an invariant classically expected for the continuous wave; for the leapfrog scheme it requires a special discrete energy and is left here as a boundary of the formalization (it can be proved without passing to the limit as well—it simply has not been done here). The robust process content of the wave is causality: the finite domain of dependence and finite speed, proved over ℚ.*
 
-**Formalization of the subtopic:** [[math/db/src/acoustics/HierarchyTheorem.v.md|HierarchyTheorem.v]] · [[math/db/src/acoustics/WavePropagation.v.md|WavePropagation.v]] · [[math/db/src/process/ProcessWaveConservation.v.md|ProcessWaveConservation.v]] · [[math/db/src/process/ProcessWaveEnergy.v.md|ProcessWaveEnergy.v]] · [[math/db/src/process/ProcessWaveProcess.v.md|ProcessWaveProcess.v]]
+**Formalization of the subtopic:** [[db/src/acoustics/HierarchyTheorem.v.md|HierarchyTheorem.v]] · [[db/src/acoustics/WavePropagation.v.md|WavePropagation.v]] · [[db/src/process/ProcessWaveConservation.v.md|ProcessWaveConservation.v]] · [[db/src/process/ProcessWaveEnergy.v.md|ProcessWaveEnergy.v]] · [[db/src/process/ProcessWaveProcess.v.md|ProcessWaveProcess.v]]
 
 ## The transport equation
 
@@ -253,7 +253,7 @@ And the convex structure (for $0\le\nu\le1$) gives two more properties. *Nonnega
 
 Take the profile $(5, 3, 0, 0)$ on a four-node grid: the total mass is $8$. A half step ($\nu=\tfrac12$) shifts and slightly blurs it, but the mass remains $8$.[^20] And a full step ($\nu=1$) carries the profile exactly one node: the value that was at node $0$ (equal to $5$) ends up at node $1$.[^21] Transport in the flesh: the same quantity, a new position.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessPDEGreen.v.md|ProcessPDEGreen.v]] · [[math/db/src/process/ProcessTransport.v.md|ProcessTransport.v]] · [[math/db/src/process/ProcessTransportProcess.v.md|ProcessTransportProcess.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessPDEGreen.v.md|ProcessPDEGreen.v]] · [[db/src/process/ProcessTransport.v.md|ProcessTransport.v]] · [[db/src/process/ProcessTransportProcess.v.md|ProcessTransportProcess.v]]
 
 ## Nonlinearity: Burgers' equation and shock waves
 
@@ -275,7 +275,7 @@ But it is precisely this boundary that sets the road to the final chapter. The N
 
 *Nonlinear transport is the boundary of the smooth process: when the speed becomes the solution itself, the profile steepens into a discontinuity, and the discontinuity is an object of the weak (entropy) limiting layer, not an element of the smooth grid scheme. Here ToS honestly stops at linear transport; nonlinearity is the direction toward Navier–Stokes, where dissipation tames it.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessBurgersStep.v.md|ProcessBurgersStep.v]] · [[math/db/src/process/ProcessTransportProcess.v.md|ProcessTransportProcess.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessBurgersStep.v.md|ProcessBurgersStep.v]] · [[db/src/process/ProcessTransportProcess.v.md|ProcessTransportProcess.v]]
 
 ## The Navier–Stokes equations
 
@@ -349,7 +349,7 @@ Partial differential equations are the ultimate test of this view, for it is pre
 
 *The solution of a partial differential equation is a process of finite rational profiles, not a completed function of the continuum; the types of equations are roles of the spatial operator; and the boundary of the provable—from the continuum limit to three-dimensional regularity—is outlined honestly. Such is the outcome of Part IX and the image of the whole volume: mathematics as a process whose limits are roles, not things.*
 
-**Formalization of the subtopic:** [[math/db/src/analysis/FourierLaplacian.v.md|FourierLaplacian.v]] · [[math/db/src/foundation/SheafLaplacianQ.v.md|SheafLaplacianQ.v]] · [[math/db/src/navier_stokes/AdvectionEnergyConservation.v.md|AdvectionEnergyConservation.v]] · [[math/db/src/navier_stokes/AttackSynthesis.v.md|AttackSynthesis.v]] · [[math/db/src/navier_stokes/ConcentrationBound.v.md|ConcentrationBound.v]] · [[math/db/src/navier_stokes/Depletion.v.md|Depletion.v]] · [[math/db/src/navier_stokes/EnergyConstraint.v.md|EnergyConstraint.v]] · [[math/db/src/navier_stokes/EnergyEstimate.v.md|EnergyEstimate.v]] · [[math/db/src/navier_stokes/FatouRegularity.v.md|FatouRegularity.v]] · [[math/db/src/navier_stokes/GalerkinAdvection.v.md|GalerkinAdvection.v]] · [[math/db/src/navier_stokes/GalerkinConvergence.v.md|GalerkinConvergence.v]] · [[math/db/src/navier_stokes/GalerkinEnergyEstimate.v.md|GalerkinEnergyEstimate.v]] · and 13 more in the [[math/db/pde|formalization database]]
+**Formalization of the subtopic:** [[db/src/analysis/FourierLaplacian.v.md|FourierLaplacian.v]] · [[db/src/foundation/SheafLaplacianQ.v.md|SheafLaplacianQ.v]] · [[db/src/navier_stokes/AdvectionEnergyConservation.v.md|AdvectionEnergyConservation.v]] · [[db/src/navier_stokes/AttackSynthesis.v.md|AttackSynthesis.v]] · [[db/src/navier_stokes/ConcentrationBound.v.md|ConcentrationBound.v]] · [[db/src/navier_stokes/Depletion.v.md|Depletion.v]] · [[db/src/navier_stokes/EnergyConstraint.v.md|EnergyConstraint.v]] · [[db/src/navier_stokes/EnergyEstimate.v.md|EnergyEstimate.v]] · [[db/src/navier_stokes/FatouRegularity.v.md|FatouRegularity.v]] · [[db/src/navier_stokes/GalerkinAdvection.v.md|GalerkinAdvection.v]] · [[db/src/navier_stokes/GalerkinConvergence.v.md|GalerkinConvergence.v]] · [[db/src/navier_stokes/GalerkinEnergyEstimate.v.md|GalerkinEnergyEstimate.v]] · and 13 more in the [[db/math/pde|formalization database]]
 
 ## E/R/R Analysis
 
@@ -481,11 +481,11 @@ The final chapter of the Part turns to this direction: the Navier–Stokes equat
 
 ## Formalization of the Topic
 
-36 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/pde|formalization database]].
+36 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/pde|formalization database]].
 
-[[math/db/src/acoustics/HierarchyTheorem.v.md|HierarchyTheorem.v]] · [[math/db/src/acoustics/WavePropagation.v.md|WavePropagation.v]] · [[math/db/src/analysis/FourierLaplacian.v.md|FourierLaplacian.v]] · [[math/db/src/foundation/SheafLaplacianQ.v.md|SheafLaplacianQ.v]] · [[math/db/src/navier_stokes/AdvectionEnergyConservation.v.md|AdvectionEnergyConservation.v]] · [[math/db/src/navier_stokes/AttackSynthesis.v.md|AttackSynthesis.v]] · [[math/db/src/navier_stokes/ConcentrationBound.v.md|ConcentrationBound.v]] · [[math/db/src/navier_stokes/Depletion.v.md|Depletion.v]] · [[math/db/src/navier_stokes/EnergyConstraint.v.md|EnergyConstraint.v]] · [[math/db/src/navier_stokes/EnergyEstimate.v.md|EnergyEstimate.v]] · [[math/db/src/navier_stokes/FatouRegularity.v.md|FatouRegularity.v]] · [[math/db/src/navier_stokes/FiniteDifference.v.md|FiniteDifference.v]] · [[math/db/src/navier_stokes/GalerkinAdvection.v.md|GalerkinAdvection.v]] · [[math/db/src/navier_stokes/GalerkinConvergence.v.md|GalerkinConvergence.v]] · [[math/db/src/navier_stokes/GalerkinEnergyEstimate.v.md|GalerkinEnergyEstimate.v]] · [[math/db/src/navier_stokes/GalerkinEnstrophyRegion.v.md|GalerkinEnstrophyRegion.v]] · [[math/db/src/navier_stokes/GalerkinFiniteRegularity.v.md|GalerkinFiniteRegularity.v]] · [[math/db/src/navier_stokes/GalerkinSystem.v.md|GalerkinSystem.v]] · [[math/db/src/navier_stokes/GridFunction.v.md|GridFunction.v]] · [[math/db/src/navier_stokes/HonestAssessment.v.md|HonestAssessment.v]] · [[math/db/src/navier_stokes/InvariantRegion.v.md|InvariantRegion.v]] · [[math/db/src/navier_stokes/PerModeBound.v.md|PerModeBound.v]] · [[math/db/src/navier_stokes/TriadicInteraction.v.md|TriadicInteraction.v]] · [[math/db/src/process/ProcessBurgersStep.v.md|ProcessBurgersStep.v]] · [[math/db/src/process/ProcessGrowthExponentGap.v.md|ProcessGrowthExponentGap.v]] · [[math/db/src/process/ProcessHeatEquation.v.md|ProcessHeatEquation.v]] · [[math/db/src/process/ProcessHeatProcess.v.md|ProcessHeatProcess.v]] · [[math/db/src/process/ProcessPDEGreen.v.md|ProcessPDEGreen.v]] · [[math/db/src/process/ProcessPeriodicGrid.v.md|ProcessPeriodicGrid.v]] · [[math/db/src/process/ProcessTransport.v.md|ProcessTransport.v]] · [[math/db/src/process/ProcessTransportProcess.v.md|ProcessTransportProcess.v]] · [[math/db/src/process/ProcessWaveConservation.v.md|ProcessWaveConservation.v]] · [[math/db/src/process/ProcessWaveEnergy.v.md|ProcessWaveEnergy.v]] · [[math/db/src/process/ProcessWaveProcess.v.md|ProcessWaveProcess.v]] · [[math/db/src/stdlib/HeatKernelLattice.v.md|HeatKernelLattice.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/acoustics/HierarchyTheorem.v.md|HierarchyTheorem.v]] · [[db/src/acoustics/WavePropagation.v.md|WavePropagation.v]] · [[db/src/analysis/FourierLaplacian.v.md|FourierLaplacian.v]] · [[db/src/foundation/SheafLaplacianQ.v.md|SheafLaplacianQ.v]] · [[db/src/navier_stokes/AdvectionEnergyConservation.v.md|AdvectionEnergyConservation.v]] · [[db/src/navier_stokes/AttackSynthesis.v.md|AttackSynthesis.v]] · [[db/src/navier_stokes/ConcentrationBound.v.md|ConcentrationBound.v]] · [[db/src/navier_stokes/Depletion.v.md|Depletion.v]] · [[db/src/navier_stokes/EnergyConstraint.v.md|EnergyConstraint.v]] · [[db/src/navier_stokes/EnergyEstimate.v.md|EnergyEstimate.v]] · [[db/src/navier_stokes/FatouRegularity.v.md|FatouRegularity.v]] · [[db/src/navier_stokes/FiniteDifference.v.md|FiniteDifference.v]] · [[db/src/navier_stokes/GalerkinAdvection.v.md|GalerkinAdvection.v]] · [[db/src/navier_stokes/GalerkinConvergence.v.md|GalerkinConvergence.v]] · [[db/src/navier_stokes/GalerkinEnergyEstimate.v.md|GalerkinEnergyEstimate.v]] · [[db/src/navier_stokes/GalerkinEnstrophyRegion.v.md|GalerkinEnstrophyRegion.v]] · [[db/src/navier_stokes/GalerkinFiniteRegularity.v.md|GalerkinFiniteRegularity.v]] · [[db/src/navier_stokes/GalerkinSystem.v.md|GalerkinSystem.v]] · [[db/src/navier_stokes/GridFunction.v.md|GridFunction.v]] · [[db/src/navier_stokes/HonestAssessment.v.md|HonestAssessment.v]] · [[db/src/navier_stokes/InvariantRegion.v.md|InvariantRegion.v]] · [[db/src/navier_stokes/PerModeBound.v.md|PerModeBound.v]] · [[db/src/navier_stokes/TriadicInteraction.v.md|TriadicInteraction.v]] · [[db/src/process/ProcessBurgersStep.v.md|ProcessBurgersStep.v]] · [[db/src/process/ProcessGrowthExponentGap.v.md|ProcessGrowthExponentGap.v]] · [[db/src/process/ProcessHeatEquation.v.md|ProcessHeatEquation.v]] · [[db/src/process/ProcessHeatProcess.v.md|ProcessHeatProcess.v]] · [[db/src/process/ProcessPDEGreen.v.md|ProcessPDEGreen.v]] · [[db/src/process/ProcessPeriodicGrid.v.md|ProcessPeriodicGrid.v]] · [[db/src/process/ProcessTransport.v.md|ProcessTransport.v]] · [[db/src/process/ProcessTransportProcess.v.md|ProcessTransportProcess.v]] · [[db/src/process/ProcessWaveConservation.v.md|ProcessWaveConservation.v]] · [[db/src/process/ProcessWaveEnergy.v.md|ProcessWaveEnergy.v]] · [[db/src/process/ProcessWaveProcess.v.md|ProcessWaveProcess.v]] · [[db/src/stdlib/HeatKernelLattice.v.md|HeatKernelLattice.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

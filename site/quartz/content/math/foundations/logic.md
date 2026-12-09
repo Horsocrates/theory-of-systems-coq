@@ -4,7 +4,7 @@ description: "Основания математики › Логика: Проб
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/foundations/index|«Основания математики»]]: 14 подтем. Текст собран из разделов глав 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 и 10.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -154,7 +154,7 @@ $$
 классических стратегий. Он *не выбирает* между ними и *не
 предлагает* четвёртой стратегии как методологической альтернативы
 наравне с предыдущими. Настоящий том работает на онтологической основе,
-установленной в [[Метафизика|«Метафизике»]], и эта основа *уже даёт ответ*
+установленной в [[metaphysics/index|«Метафизике»]], и эта основа *уже даёт ответ*
 на вопрос о природе начала — ответ, выходящий за рамки методологического
 выбора и переводящий обсуждение в онтологический регистр.
 
@@ -1097,7 +1097,7 @@ $A = \exists$ и есть тот ход, которым были выявлен�
 прояснения, поскольку оно работает сразу в нескольких смыслах, и важно
 не смешать их.
 
-**Первое в онтологии — порождающее время.**  В [[Метафизика|«Метафизике»]] время начинается с первого акта: «Первый акт — первый момент: время начинается». До первого акта существуют Логика и Источник, но событий нет; нет, соответственно, и последовательности; нет и времени. Время *рождается* в самом акте различения — как структура последовательности актов, которая стартует от первого различения.
+**Первое в онтологии — порождающее время.**  В [[metaphysics/index|«Метафизике»]] время начинается с первого акта: «Первый акт — первый момент: время начинается». До первого акта существуют Логика и Источник, но событий нет; нет, соответственно, и последовательности; нет и времени. Время *рождается* в самом акте различения — как структура последовательности актов, которая стартует от первого различения.
 
 В этом смысле акт различения *временно первый* в самом точном
 смысле слова: он *порождает* само время как структуру. Не «сначала
@@ -1105,7 +1105,7 @@ $A = \exists$ и есть тот ход, которым были выявлен�
 первом акте время начинает быть*, и любые последующие различения
 размещаются по этой структуре последовательности.
 
-Настоящий том не разворачивает эту онтологию в её полноте — это работа [[Метафизика|«Метафизики»]], и читателю, желающему её получить, следует обратиться к ней. Но том *наследует* результат: акт
+Настоящий том не разворачивает эту онтологию в её полноте — это работа [[metaphysics/index|«Метафизики»]], и читателю, желающему её получить, следует обратиться к ней. Но том *наследует* результат: акт
 различения — не один из многих событий, происходящих во времени, а тот
 акт, через который само время становится возможным как структура.
 
@@ -1301,7 +1301,7 @@ $L2$ и $L3$ для сторон записи даны её полями `exclus
 четырьмя полями, типизированную в `Prop`, формализованную в Rocq
 и готовую служить основанием для всей дальнейшей работы тома.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Акт различения и его четыре момента
 
@@ -1330,7 +1330,7 @@ $A = \exists$. Само существующее, как оно дано в $A =
 *размыто*: оно есть, но в этом «есть» ещё не выделено ничего
 определённого.
 
-В терминах [[Метафизика|«Метафизики»]] это онтологическое состояние имеет точное описание. До актов различения есть Логика и Источник — две системы, которые обязаны быть и есть всегда, — но нет *событий*, нет различимых внутренних структур, нет последовательности. Это не «пустота»: Логика и Источник существуют, — но это *ещё не дифференцированное* существование. Акт различения — встреча формы и содержания: Логика (форма) распознаёт потенциал в Источнике (содержании) и применяет к нему форму. Источник при этом неизменен: актуализация — проявление, не извлечение. С актом появляется *определённость* структуры: разделение на актуализированное и неактуализированное, на то, что выделено различением, и то, чем оно не является.
+В терминах [[metaphysics/index|«Метафизики»]] это онтологическое состояние имеет точное описание. До актов различения есть Логика и Источник — две системы, которые обязаны быть и есть всегда, — но нет *событий*, нет различимых внутренних структур, нет последовательности. Это не «пустота»: Логика и Источник существуют, — но это *ещё не дифференцированное* существование. Акт различения — встреча формы и содержания: Логика (форма) распознаёт потенциал в Источнике (содержании) и применяет к нему форму. Источник при этом неизменен: актуализация — проявление, не извлечение. С актом появляется *определённость* структуры: разделение на актуализированное и неактуализированное, на то, что выделено различением, и то, чем оно не является.
 
 Настоящая работа не разворачивает эту метафизику; полное её изложение принадлежит
 «Метафизике». Но математически нам важно зафиксировать структурный факт,
@@ -1368,7 +1368,7 @@ $A = \exists$ возможным), но мы можем здесь исполь�
 *актуализирует* структурное отношение, которое до него существовало
 лишь как возможность, не как определённость.
 
-Это согласуется с тем, как [[Метафизика|«Метафизика»]] описывает акт различения. Источник неизменен при актуализации: актуализация — проявление, не извлечение. Акт *не создаёт* Источник — он применяет форму к его потенциалу. Так и в каждом конкретном акте различения: материал, в котором проводится граница, существует и до этого акта — но как определённые *стороны* разделения, как структурное отношение «это в опоре на не то», он впервые появляется в самом акте. Различение онтологически продуктивно не тем, что *создаёт* существующее, а тем, что *актуализирует определённость* в нём.
+Это согласуется с тем, как [[metaphysics/index|«Метафизика»]] описывает акт различения. Источник неизменен при актуализации: актуализация — проявление, не извлечение. Акт *не создаёт* Источник — он применяет форму к его потенциалу. Так и в каждом конкретном акте различения: материал, в котором проводится граница, существует и до этого акта — но как определённые *стороны* разделения, как структурное отношение «это в опоре на не то», он впервые появляется в самом акте. Различение онтологически продуктивно не тем, что *создаёт* существующее, а тем, что *актуализирует определённость* в нём.
 
 В последующей главе о со-определении положительного и отрицательного
 этот принцип будет развёрнут в полноте. Здесь нам достаточно зафиксировать его как
@@ -1449,13 +1449,13 @@ distinction*» — проведи различие. Из этого жеста, 
 структурное наблюдение: различие *актуализирует* тождества сторон,
 не предполагает их заранее данными.
 
-**Метафизика.**  Наконец — основное для нас свидетельство. В [[Метафизика|«Метафизике»]] акт различения занимает центральное место: это встреча формы и содержания — Логика (форма) распознаёт потенциал в Источнике (содержании) и применяет к нему форму. Логика и Источник — две системы, которые обязаны быть и есть всегда; растёт лишь пространство актуализованных различений — запись их встреч. Акт не *создаёт* Источник: актуализация — проявление, не извлечение. И именно через акты различения становится возможным само время как структура последовательности актов. ToS опирается на этот результат: акт различения — не один из многих возможных стартов, а структурно первичная точка, в которой возможность определённости впервые переходит в актуальность.
+**Метафизика.**  Наконец — основное для нас свидетельство. В [[metaphysics/index|«Метафизике»]] акт различения занимает центральное место: это встреча формы и содержания — Логика (форма) распознаёт потенциал в Источнике (содержании) и применяет к нему форму. Логика и Источник — две системы, которые обязаны быть и есть всегда; растёт лишь пространство актуализованных различений — запись их встреч. Акт не *создаёт* Источник: актуализация — проявление, не извлечение. И именно через акты различения становится возможным само время как структура последовательности актов. ToS опирается на этот результат: акт различения — не один из многих возможных стартов, а структурно первичная точка, в которой возможность определённости впервые переходит в актуальность.
 
 *Соответственно, математика как язык описания* начинает работать с акта различения: математика записывает структуру актов различения,
 обнаруживаемую в реальности, не создаёт отдельный мир «математических
 сущностей». Положение, зафиксированное в Методологическом
 введении — математика есть язык описания логической структуры
-реальности, — получает в [[Метафизика|«Метафизике»]] и в анализе акта различения
+реальности, — получает в [[metaphysics/index|«Метафизике»]] и в анализе акта различения
 своё первое математическое приложение: `Distinction` как
 формальная запись на языке Rocq есть запись логической структуры
 реальных актов различения, а не самостоятельная математическая
@@ -1815,7 +1815,7 @@ $L4$ — теорема о записи, свидетельствование �
 представит `Record Distinction` в Rocq и связь его четырёх
 полей с четырьмя моментами, разобранными выше.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Запись Distinction в Rocq и её минимальность
 
@@ -2593,7 +2593,7 @@ $L1, L2, L3, L4$ как теоремы Rocq.
 полным разворачиванием в последующей главе о со-определении
 положительного и отрицательного.
 
-**Формализация подтемы:** [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Prop или bool — логический реализм
 
@@ -3055,7 +3055,7 @@ $P4$ в Методологическом введении и подробный 
 `distinction_of`, есть мост между общими утверждениями Rocq и
 конкретными актами различения. Ей посвящён следующий раздел.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]]
 
 ## Со-определение A и ¬A
 
@@ -4121,7 +4121,7 @@ ToS в формальной части настоящего тома таког�
 для технически ориентированной главы слишком широка, и мы берём её
 *только* как эвристическую параллель, а не как доказательную
 опору ToS. Онтологическая позиция настоящей работы — которую
-разрабатывает [[Метафизика|«Метафизика»]] и которая проступает в Главе 4 о $E/R/R$ — по
+разрабатывает [[metaphysics/index|«Метафизика»]] и которая проступает в Главе 4 о $E/R/R$ — по
 структуре перекликается с восточной: вся система $E/R/R$ работает так,
 что элементы системы получают свою определённость через Roles, а те —
 через Rules; ни один уровень не определён в отрыве. Та же структурная
@@ -4354,7 +4354,7 @@ $E/R/R$, и их связь не есть позднее добавление, �
 парами сторон — от двойственности в категориях (Часть XIV) до
 обратных элементов в группах (Часть XI).
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Отрицание — операция или аспект
 
@@ -4711,7 +4711,7 @@ Roles, а Roles — по отношению к Elements (порождающий 
 философской и научной мысли, и в чём состоит *сходящееся
 свидетельство* этих независимых обнаружений.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]]
 
 ## Пять законов логики как теоремы
 
@@ -4750,7 +4750,7 @@ Roles, а Roles — по отношению к Elements (порождающий 
 
 **Онтологическая первичность законов логики.**  Прежде всего
 важно зафиксировать онтологический статус законов логики. Согласно
-[[Метафизика|«Метафизике»]] и зафиксированной в Методологическом введении
+[[metaphysics/index|«Метафизике»]] и зафиксированной в Методологическом введении
 позиции, законы $L1$, $L2$, $L3$, $L4$, $L5$ —
 *онтологически первичны*. Они не *следуют* из чего-либо
 более первого; они — сама структура работы Логики на $A = \exists$,
@@ -5063,7 +5063,7 @@ check: структура не пуста и допускает содержат
 различения недостаточна, чтобы скрыть какой-либо из законов одного
 акта, — все они проявляются в ней неустранимо.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Закон тождества (L1)
 
@@ -5193,7 +5193,7 @@ $x_0$» имеет смысл, то само это утверждение то�
 различения сохраняют тождество. Следующий закон — $L2$ — касается
 их *отношения*: невозможности одновременного совпадения.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]]
 
 ## Закон непротиворечия (L2)
 
@@ -5347,7 +5347,7 @@ $x_0$» не может одновременно быть истинным и л
 одновременного совпадения. Следующий закон — $L3$ — касается
 *полноты* разделения: отсутствия третьего между сторонами.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]]
 
 ## Закон исключённого третьего (L3) и аксиома classic
 
@@ -5859,7 +5859,7 @@ $L3$, переходим к разбору второго объявления �
 `L4_witness`, технического свидетельства закона $L4$
 в CIC.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Закон достаточного основания (L4) и L4_witness
 
@@ -6199,7 +6199,7 @@ $\exists x.  P(x)$ к информативной форме $\{x : A \mid P x\}$
 **Существование = определённость.** 
 В позиции ToS существование никогда не есть «бытие как туман».
 Существовать — значит быть *отделённым* от того, чего нет, то
-есть быть *определённым*. Это — содержание [[Метафизика|«Метафизики»]] и
+есть быть *определённым*. Это — содержание [[metaphysics/index|«Метафизики»]] и
 содержание развёрнутого в Главе 3 закона $L4$. Когда мы
 утверждаем «существует $x$, удовлетворяющий $P$», мы утверждаем не
 расплывчатую возможность чего-то такого, а наличие *определённого*
@@ -6343,7 +6343,7 @@ ToS, его содержательную связь с законом $L4$ и е
 иерархии классических аксиом, в которой `L4_witness` занимает
 строго определённое место.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Закон порядка (L5)
 
@@ -6564,7 +6564,7 @@ $\ll$. Полное раскрытие $L5$ как структурного ус
 `LawsFromDistinction.v` есть и теоремы, объединяющие эти законы
 в единую структуру — к ним мы переходим в следующем разделе.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[math/db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Парадоксы — ошибки построения
 
@@ -6930,7 +6930,7 @@ ToS, *один* ход: овеществление *роль/правило-то
 тотальность как Элемент; вместе они возвращают все три (Рассел, Бурали-Форти, Кантор) к
 ошибке категории — не запретом по отдельности, а сменой категории.*
 
-**Формализация подтемы:** [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[math/db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[math/db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · и ещё 5 — в [[math/db/logic|базе формализации]]
+**Формализация подтемы:** [[db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · и ещё 5 — в [[db/math/logic|базе формализации]]
 
 ## Разбор E/R/R
 
@@ -6969,11 +6969,11 @@ ToS не доказывает — речь об *объект-уровневом
 
 ## Формализация темы
 
-38 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/logic|базе формализации]].
+38 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/logic|базе формализации]].
 
-[[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[math/db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[math/db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[math/db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[math/db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[math/db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[math/db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[math/db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[math/db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[math/db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[math/db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[math/db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[math/db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · [[math/db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[math/db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[math/db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[math/db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/IntensionalIdentity.v.md|IntensionalIdentity.v]] · [[math/db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[math/db/src/physics/Orthogonality.v.md|Orthogonality.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/stdlib/Category.v.md|Category.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/cs/RussellViaLawvere.v.md|RussellViaLawvere.v]] · [[db/src/foundation/BinarityVsTotality.v.md|BinarityVsTotality.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/foundation/DistinctionCoDefinition.v.md|DistinctionCoDefinition.v]] · [[db/src/foundation/ERRActualization.v.md|ERRActualization.v]] · [[db/src/foundation/ERRBeingAndStatus.v.md|ERRBeingAndStatus.v]] · [[db/src/foundation/ERRFromDistinction.v.md|ERRFromDistinction.v]] · [[db/src/foundation/ERRGrandTour.v.md|ERRGrandTour.v]] · [[db/src/foundation/ERRStratification.v.md|ERRStratification.v]] · [[db/src/foundation/ERRSubobjectClassifier.v.md|ERRSubobjectClassifier.v]] · [[db/src/foundation/ERRWellFormedness.v.md|ERRWellFormedness.v]] · [[db/src/foundation/GroundedOrderedStructure.v.md|GroundedOrderedStructure.v]] · [[db/src/foundation/L5_as_Theorem.v.md|L5_as_Theorem.v]] · [[db/src/foundation/LawsFromDistinction.v.md|LawsFromDistinction.v]] · [[db/src/foundation/MetaPairStrength.v.md|MetaPairStrength.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/foundation/ParadoxDiagnosis.v.md|ParadoxDiagnosis.v]] · [[db/src/foundation/PrinciplesFromLaws.v.md|PrinciplesFromLaws.v]] · [[db/src/foundation/PrinciplesFromLawsDerived.v.md|PrinciplesFromLawsDerived.v]] · [[db/src/foundation/PrinciplesToERR.v.md|PrinciplesToERR.v]] · [[db/src/foundation/TotalityNow.v.md|TotalityNow.v]] · [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/IntensionalIdentity.v.md|IntensionalIdentity.v]] · [[db/src/LevelForgetFunctor.v.md|LevelForgetFunctor.v]] · [[db/src/physics/Orthogonality.v.md|Orthogonality.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/stdlib/Category.v.md|Category.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 
@@ -7012,7 +7012,7 @@ ToS не доказывает — речь об *объект-уровневом
 [^33]: Имеются в виду модули `Coq.Logic.ClassicalDescription`, `Coq.Logic.ClassicalEpsilon` и `Coq.Logic.IndefiniteDescription`, перечисленные в комментарии файла `ToS_Axioms.v` как запрещённые к импорту.
 [^34]: Horsocrates, *The E/R/R Framework: Structure, Resolution, and the Diagnosis of Paradoxes*, April 2026.
 [^35]: Доказательство опирается на лемму `level_lt_irrefl` из файла `TheoryOfSystems_Core_ERR.v`.
-[^36]: Применение $L5$ к структуре самого рассуждения — через шесть областей рассуждения $D_1$–$D_6$ (Recognition, Clarification, Framework Selection, Comparison, Inference, Reflection) — предмет направления [[Архитектура Рассуждения|«Архитектура Рассуждения»]]. В настоящем томе мы лишь указываем на этот факт как ещё одно проявление общего структурного условия $L5$.
+[^36]: Применение $L5$ к структуре самого рассуждения — через шесть областей рассуждения $D_1$–$D_6$ (Recognition, Clarification, Framework Selection, Comparison, Inference, Reflection) — предмет направления [[architecture-of-reasoning/index|«Архитектура Рассуждения»]]. В настоящем томе мы лишь указываем на этот факт как ещё одно проявление общего структурного условия $L5$.
 [^37]: Формальный аппарат — в файлах `ERRWellFormedness.v` (критерий хорошей сформированности) и `ParadoxDiagnosis.v` (унифицированный разбор пяти парадоксов). Теорема `all_paradoxes_ill_formed` устанавливает, что таблицы пяти названных парадоксов (Рассел, Лжец, Грелинг, Кантор, Бурали-Форти) критерий не проходят; записей при этом три — таблицы Кантора и Бурали-Форти повторяют таблицы Рассела и Грелинга.
 [^38]: Полная классификация $46$ классических парадоксов на три класса (структурные, дефектные, не-парадоксы) и подробный метод доменного анализа — в отдельной работе автора по диагностике парадоксов через архитектуру рассуждения. В настоящем разделе мы ограничиваемся структурными парадоксами, поскольку именно они напрямую разбираются через E/R/R-диагностику.
 [^39]: Само $P1$ записано в `PrinciplesFromLaws.v` («$P1$: иерархия») как иррефлексивность порядка уровней (`P1_from_L1_L5`; то же утверждение стоит там под именем `P1_blocks_russell`). Собственно о конструкции Рассела — теоремы с отношением принадлежности в файле `PrinciplesFromLawsDerived.v` (`no_russell_collector`, `levelled_collector_is_harmless`) и теоремы файла `TransfiniteInductionLevel.v`: `criterion_label_never_own_level` (метка уровня критерия не бывает его собственным уровнем) и `russell_blocked_every_level` (ни на каком уровне нет системы, собирающей в точности те системы этого уровня, что не принадлежат себе).

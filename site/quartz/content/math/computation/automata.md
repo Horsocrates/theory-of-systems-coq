@@ -4,7 +4,7 @@ description: "Теория вычислений › Автоматы и форм
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/computation/index|«Теория вычислений»]]: 4 подтемы. Текст собран из разделов главы 15.2 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -49,7 +49,7 @@ generatedBy: "math-topics"
 автоматов, где память есть пара состояний). Никакой тени неразрешимости: вся трудность придёт ровно
 тогда, когда конечной памяти *перестанет* хватать.
 
-**Формализация подтемы:** [[math/db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[math/db/src/stdlib/Automata.v.md|Automata.v]]
+**Формализация подтемы:** [[db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[db/src/stdlib/Automata.v.md|Automata.v]]
 
 ## Лемма о накачке
 
@@ -69,7 +69,7 @@ generatedBy: "math-topics"
 *размечает край пола*: всякий язык, требующий различать неограниченно много «счётов», лежит за этим
 краем.
 
-**Формализация подтемы:** [[math/db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]]
+**Формализация подтемы:** [[db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]]
 
 ## Стек и язык aⁿbⁿ
 
@@ -113,7 +113,7 @@ $$
 Характеризация контекстно-свободных через магазинный автомат — стандартное чтение, отдельно
 не формализованное.
 
-**Формализация подтемы:** [[math/db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[math/db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]]
+**Формализация подтемы:** [[db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]]
 
 ## Иерархия Хомского
 
@@ -147,11 +147,11 @@ $$
 
 ## Формализация темы
 
-5 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/automata|базе формализации]].
+5 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/automata|базе формализации]].
 
-[[math/db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[math/db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]] · [[math/db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]] · [[math/db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[math/db/src/stdlib/Automata.v.md|Automata.v]]
+[[db/src/cs/ChomskyHierarchy.v.md|ChomskyHierarchy.v]] · [[db/src/cs/PumpingPigeonhole.v.md|PumpingPigeonhole.v]] · [[db/src/cs/PumpingRoleLimit.v.md|PumpingRoleLimit.v]] · [[db/src/cs/RegularElementFloor.v.md|RegularElementFloor.v]] · [[db/src/stdlib/Automata.v.md|Automata.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

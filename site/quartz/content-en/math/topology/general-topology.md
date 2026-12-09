@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/topology/index|Topology]]: 4 subtopics. The text is assembled from sections of chapter 5.2 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -134,7 +134,7 @@ Let us gather the analysis into a table.
 
 The analysis explains distinctions already drawn in the chapter. The two-layeredness that § 2.1 speaks of as the main lesson turns out to be a stratification of *Rules*: the topological constitutions are constructive; among the compactness rules, it is Bolzano–Weierstrass that rests on the laws of logic. The Hausdorff property (§ 2.4) is the rule by which topology *respects the act of distinction*: distinguishable elements turn out to be spatially separable as well. And the “three faces of compactness” (§ 2.8)—Heine–Borel, Noetherianity, termination of a process—are one Rule-level property, read under $P4$ as *the simplest process, one that terminates in a finite number of steps*. And the same analysis sets the pattern: Part V reads every topological notion as a process pattern with its own E/R/R structure.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## An open set as a process of covers
 
@@ -176,7 +176,7 @@ Let us be precise, however, about what exactly we have *built* here and what we 
 
 And, importantly for the overall picture of the chapter, the process layer, like the topological one, remains *constructive*: `ProcessTopOpen.v`, like `Topology.v`, uses not a single axiom.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]]
 
 ## Separation: ℚ is Hausdorff
 
@@ -215,7 +215,7 @@ The Hausdorff property builds a topological storey on top of this. A positive ga
 
 And, as before, not a single axiom. `hausdorff_Q` and `not_Qeq_pos_dist` are proved purely constructively. ToS builds the whole topological layer—open sets, closed sets, continuity, separation—without appealing to the laws of logic. This changes in the next section, where the chapter comes to compactness.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]]
 
 ## Connectedness
 
@@ -293,15 +293,15 @@ Chapter 5.2 has taken the topology of processes from the open ball to the cluste
 
 *Third: what remains open. The classical Heine–Borel theorem without the uniformity proviso is false over $ℚ$: this is a mathematical fact. On the quotient classes `RealPoint` the *basis* of the metric topology has been built—the open ball `rp_in_ball` with well-definedness (`RealPointTopology.v`, § 2.2.3); the full theory of open sets and compactness on classes, however, has not been built as a separate structure. The chapter has given the topology of processes and two compactness theorems; continuity, which will stand on this basis, is the subject of the next chapter of Part V.*
 
-**Formalization of the subtopic:** [[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[math/db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · and 1 more in the [[math/db/general-topology|formalization database]]
+**Formalization of the subtopic:** [[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · and 1 more in the [[db/math/general-topology|formalization database]]
 
 ## Formalization of the Topic
 
-15 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/general-topology|formalization database]].
+15 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/general-topology|formalization database]].
 
-[[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[math/db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[math/db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[math/db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[math/db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/process/ProcessTopCompact.v.md|ProcessTopCompact.v]] · [[db/src/process/ProcessTopConnected.v.md|ProcessTopConnected.v]] · [[db/src/process/ProcessTopOpen.v.md|ProcessTopOpen.v]] · [[db/src/process/ProcessTopUnified.v.md|ProcessTopUnified.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/RealPointTopology.v.md|RealPointTopology.v]] · [[db/src/stdlib/ProcessCompactness.v.md|ProcessCompactness.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

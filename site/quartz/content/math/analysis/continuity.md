@@ -4,7 +4,7 @@ description: "Анализ › Непрерывность: Непрерывно�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 5 подтем. Текст собран из разделов главы 5.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -330,7 +330,7 @@ $P3$, три интенсионально различных *представл
 несколько. И тот же разбор задаёт образец Части V: каждое аналитическое
 понятие читается как система со своей E/R/R-структурой.
 
-**Формализация подтемы:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[math/db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniformConvergence.v.md|UniformConvergence.v]]
+**Формализация подтемы:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniformConvergence.v.md|UniformConvergence.v]]
 
 ## Равномерная непрерывность и липшицевость
 
@@ -509,7 +509,7 @@ Theorem lipschitz_uniform_cont : forall f a b K,
 гипотеза будет стоять там не случайно — она поставлена туда
 неполнотой $ℚ$.
 
-**Формализация подтемы:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/UniformConvergence.v.md|UniformConvergence.v]]
+**Формализация подтемы:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/UniformConvergence.v.md|UniformConvergence.v]]
 
 ## Теорема о промежуточном значении
 
@@ -786,7 +786,7 @@ $P3$ это и значит, что перед нами три разных, х�
 разбора § 3.2.4 это три роли-представления одного корня — разные по
 типу, согласованные по содержанию ($P3$).
 
-**Формализация подтемы:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]]
+**Формализация подтемы:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]]
 
 ## Теорема об экстремуме
 
@@ -1080,7 +1080,7 @@ process-адаптацию исторической формулировки т�
 `EVT_strong_process` и для `EVT_complete` отвечает:
 «Closed under the global context».
 
-**Формализация подтемы:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]]
+**Формализация подтемы:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]]
 
 ## Равномерный предел непрерывных функций
 
@@ -1248,15 +1248,15 @@ $ℚ$ неверна — та же неполнота, что рушила Ге�
 и две её теоремы; производная, что встанет на этом основании, —
 предмет следующей главы Части V.*
 
-**Формализация подтемы:** [[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · и ещё 1 — в [[math/db/continuity|базе формализации]]
+**Формализация подтемы:** [[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · и ещё 1 — в [[db/math/continuity|базе формализации]]
 
 ## Формализация темы
 
-18 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/continuity|базе формализации]].
+18 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/continuity|базе формализации]].
 
-[[math/db/src/analysis/Continuity.v.md|Continuity.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[math/db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[math/db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[math/db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/UniformConvergence.v.md|UniformConvergence.v]]
+[[db/src/analysis/Continuity.v.md|Continuity.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/CantorHeineQ.v.md|CantorHeineQ.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/EVT_ArgmaxNotCauchy.v.md|EVT_ArgmaxNotCauchy.v]] · [[db/src/EVT_ERR.v.md|EVT_ERR.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/IVT_CauchyReal.v.md|IVT_CauchyReal.v]] · [[db/src/IVT_ERR.v.md|IVT_ERR.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEVT.v.md|ProcessEVT.v]] · [[db/src/process/ProcessIVT.v.md|ProcessIVT.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/stdlib/ProcessContinuity.v.md|ProcessContinuity.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/UniformConvergence.v.md|UniformConvergence.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

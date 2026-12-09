@@ -403,6 +403,6 @@ The present chapter has been a philosophical-methodological introduction to all 
 
 Part: [[04 Process Real Numbers|Part IV. Process Real Numbers]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Logic]] · [[Formalization]]
+Concepts: [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/03 From Naturals to Rationals/04 From Position to Process|Chapter 4. From Position to Process—Part III]] · [[math/Volume/04 Process Real Numbers/02 RealProcess as a Type|Chapter 2. RealProcess as a Type]] →

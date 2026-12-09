@@ -4,7 +4,7 @@ description: "Направление раздела «Математика»: К
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Направление раздела [[math/index|«Математика»]]: 2 темы, 9 подтем. Подтемы собраны из глав тома X.6, XVII.1, XVII.2, XVIII.4; у каждой — места в томе и файлы формализации, на которые эти места ссылаются.
 
@@ -17,12 +17,12 @@ generatedBy: "math-topics"
 | Подтема | В томе | Формализация |
 |---|---|---|
 | **[Счёт как процесс](<math/discrete/combinatorics.md#счёт-как-процесс>)** | **XVII.1** [Счёт как процесс](<math/Том Математика/17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md#счёт-как-процесс>) | — |
-| **[Принцип Дирихле](<math/discrete/combinatorics.md#принцип-дирихле>)** | **XVII.1** [Принцип Дирихле — общий конечный двигатель](<math/Том Математика/17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md#принцип-дирихле--общий-конечный-двигатель>) | [[math/db/src/stdlib/CombinatoricsExt.v.md\|CombinatoricsExt.v]] |
-| **[Производящие функции](<math/discrete/combinatorics.md#производящие-функции>)** | **XVII.1** [Производящие функции как процессы](<math/Том Математика/17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md#производящие-функции-как-процессы>) | [[math/db/src/stdlib/CombinatoricsExt.v.md\|CombinatoricsExt.v]] |
+| **[Принцип Дирихле](<math/discrete/combinatorics.md#принцип-дирихле>)** | **XVII.1** [Принцип Дирихле — общий конечный двигатель](<math/Том Математика/17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md#принцип-дирихле--общий-конечный-двигатель>) | [[db/src/stdlib/CombinatoricsExt.v.md\|CombinatoricsExt.v]] |
+| **[Производящие функции](<math/discrete/combinatorics.md#производящие-функции>)** | **XVII.1** [Производящие функции как процессы](<math/Том Математика/17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md#производящие-функции-как-процессы>) | [[db/src/stdlib/CombinatoricsExt.v.md\|CombinatoricsExt.v]] |
 | **[Конечное — элемент, бесконечное — роль-предел](<math/discrete/combinatorics.md#конечное--элемент-бесконечное--роль-предел>)** | **XVII.1** [Флагман: конечное — Element, бесконечное — предел-роль](<math/Том Математика/17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md#флагман-конечное--element-бесконечное--предел-роль>) | — |
-| **[Вполне-квазиупорядоченность (wqo)](<math/discrete/combinatorics.md#вполне-квазиупорядоченность-wqo>)** | **XVIII.4** [Вполне-квазиупорядоченность как процесс над разрешимым](<math/Том Математика/18 Процессная иерархия/04 Вполне-упорядоченность как процесс над разрешимым.md>) (вся глава); **X.6** [Ещё доказуемое без выбора: wqo и конечная детерминированность](<math/Том Математика/10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md#ещё-доказуемое-без-выбора-wqo-и-конечная-детерминированность>) | [[math/db/src/cs/CountableDependentChoiceFree.v.md\|CountableDependentChoiceFree.v]], [[math/db/src/foundation/FiniteGameDeterminacy.v.md\|FiniteGameDeterminacy.v]], [[math/db/src/foundation/WqoProcessDecidable.v.md\|WqoProcessDecidable.v]], [[math/db/src/settheory/BorelDeterminacy.v.md\|BorelDeterminacy.v]], [[math/db/src/settheory/CantorBendixsonFull.v.md\|CantorBendixsonFull.v]], [[math/db/src/settheory/FiniteTreeEmbedding.v.md\|FiniteTreeEmbedding.v]], [[math/db/src/settheory/HigmanLemma.v.md\|HigmanLemma.v]], [[math/db/src/settheory/KruskalFull.v.md\|KruskalFull.v]], [[math/db/combinatorics\|ещё 3]] |
+| **[Вполне-квазиупорядоченность (wqo)](<math/discrete/combinatorics.md#вполне-квазиупорядоченность-wqo>)** | **XVIII.4** [Вполне-квазиупорядоченность как процесс над разрешимым](<math/Том Математика/18 Процессная иерархия/04 Вполне-упорядоченность как процесс над разрешимым.md>) (вся глава); **X.6** [Ещё доказуемое без выбора: wqo и конечная детерминированность](<math/Том Математика/10 Теория множеств без аксиомы выбора/06 Синтез Части X что доказуемо без выбора, и карта границ.md#ещё-доказуемое-без-выбора-wqo-и-конечная-детерминированность>) | [[db/src/cs/CountableDependentChoiceFree.v.md\|CountableDependentChoiceFree.v]], [[db/src/foundation/FiniteGameDeterminacy.v.md\|FiniteGameDeterminacy.v]], [[db/src/foundation/WqoProcessDecidable.v.md\|WqoProcessDecidable.v]], [[db/src/settheory/BorelDeterminacy.v.md\|BorelDeterminacy.v]], [[db/src/settheory/CantorBendixsonFull.v.md\|CantorBendixsonFull.v]], [[db/src/settheory/FiniteTreeEmbedding.v.md\|FiniteTreeEmbedding.v]], [[db/src/settheory/HigmanLemma.v.md\|HigmanLemma.v]], [[db/src/settheory/KruskalFull.v.md\|KruskalFull.v]], [[db/math/combinatorics\|ещё 3]] |
 
-Все файлы темы, к которым её относит том, — в [[math/db/combinatorics|базе формализации]].
+Все файлы темы, к которым её относит том, — в [[db/math/combinatorics|базе формализации]].
 
 ## Теория графов
 
@@ -30,12 +30,12 @@ generatedBy: "math-topics"
 
 | Подтема | В томе | Формализация |
 |---|---|---|
-| **[Граф как конечная структура](<math/discrete/graph-theory.md#граф-как-конечная-структура>)** | **XVII.2** [Граф как конечная структура](<math/Том Математика/17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md#граф-как-конечная-структура>) | [[math/db/src/stdlib/Graph.v.md\|Graph.v]] |
+| **[Граф как конечная структура](<math/discrete/graph-theory.md#граф-как-конечная-структура>)** | **XVII.2** [Граф как конечная структура](<math/Том Математика/17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md#граф-как-конечная-структура>) | [[db/src/stdlib/Graph.v.md\|Graph.v]] |
 | **[Связность и ацикличность](<math/discrete/graph-theory.md#связность-и-ацикличность>)** | **XVII.2** [Связность и ацикличность — завершающиеся процессы](<math/Том Математика/17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md#связность-и-ацикличность--завершающиеся-процессы>) | — |
 | **[Лапласиан и спектр графа](<math/discrete/graph-theory.md#лапласиан-и-спектр-графа>)** | **XVII.2** [Лапласиан и спектр](<math/Том Математика/17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md#лапласиан-и-спектр>) | — |
 | **[Дискретная кривизна](<math/discrete/graph-theory.md#дискретная-кривизна>)** | **XVII.2** [Дискретная кривизна и физический субстрат](<math/Том Математика/17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md#дискретная-кривизна-и-физический-субстрат>) | — |
 
-Все файлы темы, к которым её относит том, — в [[math/db/graph-theory|базе формализации]].
+Все файлы темы, к которым её относит том, — в [[db/math/graph-theory|базе формализации]].
 
 ## Как собрано направление
 
@@ -87,6 +87,6 @@ generatedBy: "math-topics"
 
 ---
 
-Файлы формализации направления — [[math/db/discrete|страница направления в базе]]: 13 файлов, на которые ссылаются главы направления.
+Файлы формализации направления — [[db/math/discrete|страница направления в базе]]: 13 файлов, на которые ссылаются главы направления.
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>

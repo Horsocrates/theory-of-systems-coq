@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 9 subtopics. The text is assembled from sections of chapters 8.2, 16.1, 16.2, 16.3, 16.4, 16.5 and 16.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -76,7 +76,7 @@ It is worth seeing how much this is *the very same* boundary as in Part IV. Ther
 And just as the irrational number was a process rather than a hole (Part IV), so the nonpolynomial function here is a full-fledged process object rather than an unfinished polynomial. That this is a *working* object and not an empty name is visible already now: the defining equation of the geometric function $(1-x)\cdot
 \frac{1}{1-x} = 1$ is checked *at the level of coefficients*—the convolution of the processes $(1,-1,0,…)$ and $(1,1,1,…)$ gives $(1,0,0,…)$.[^5]
 
-**Formalization of the subtopic:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Formalization of the subtopic:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## The calculus of formal series: sum, convolution, ring
 
@@ -120,7 +120,7 @@ f_i g_j$ under the swap $i \leftrightarrow j$.[^8]
 Together these laws mean: under convolution, formal series form a *commutative monoid* with unit $\texttt{fps\_one}$, and together with pointwise addition and scaling, a ring structure over $ℚ$. What is machine-confirmed is precisely the *multiplicative* laws of convolution (commutativity, associativity, unit) and their coordination with the derivative (below); the distributivity of convolution over pointwise addition and the laws of the additive group are routine and are not singled out as separate lemmas.[^11]
 The reified functions have acquired an algebra. Its first nontrivial fact was already met in Chapter 16.1: the defining equation of the geometric function $(1-x)\cdot\frac{1}{1-x} = 1$ is exactly the statement that $\texttt{geom\_fps}$ is the *inverse* of $(1-x)$ in this ring. What in Chapter 16.1 was the first evidence that “the process function works” is now seen as an equality in the ring of process functions.
 
-**Formalization of the subtopic:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Formalization of the subtopic:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## The formal derivative and the Leibniz rule
 
@@ -167,7 +167,7 @@ The proof is an induction on $k$ on top of the Leibniz rule, with one applicatio
 
 These two rules are the last piece of the calculus before composition. Having the derivative, Leibniz, and the power rule, Chapter 16.3 will build the *chain rule* $(f\circ g)' = (f'\circ g)\cdot g'$—and through it obtain the formal heart $e^{-\ln(1-x)} = 1/(1-x)$.
 
-**Formalization of the subtopic:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Formalization of the subtopic:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## Composition of series and the chain rule
 
@@ -204,7 +204,7 @@ $$
 
 At the level of coefficients this is an equality of convolutions, and it is proved by the same geometric device as associativity in § 16.2.3: the double sum over the triangle $(i,k)$ can be rewritten as a square and the order of summation exchanged, while the vanishing of high powers ($(g^k)_i=0$ for $k>i$) cuts off the excess. This *square–triangle swap* with vanishing is the core of the chain rule.[^18] The classical chain rule, usually derived through limits of difference quotients, is here a finite identity of coefficients.
 
-**Formalization of the subtopic:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Formalization of the subtopic:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## The exponential and the logarithm of series
 
@@ -262,7 +262,7 @@ $$
 
 This is the meaning of this result for our program. The inversion identity—the very one that *resisted* while the function was an external map—has become a *finite process recurrence* $c_n = 1$ and has been proved by machine induction without a single axiom. The obstacle *fell away*: it was not a wall but a function that had not yet become a process. Reification gave it the being of a process—and the identity, previously invisible, became checkable.
 
-**Formalization of the subtopic:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Formalization of the subtopic:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## The number e as a process
 
@@ -276,7 +276,7 @@ This is exactly the same device as for the $e$-process as the solution of $y' = 
 
 *The number $e$ is not a completed object to which a convergent sequence is “glued” but the role-limit of a rational process. To ask “what does $e$ equal” is to ask “what process sets it”; the answer is the Euler trajectory of the equation $y' = y$, the ladder $(1+1/N)^N$ of rational stages. The stage is actual; $e$ is a direction.*
 
-**Formalization of the subtopic:** [[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[math/db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[math/db/src/PowerSeries.v.md|PowerSeries.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/ProcessExp.v.md|ProcessExp.v]]
+**Formalization of the subtopic:** [[db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[db/src/PowerSeries.v.md|PowerSeries.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/ProcessExp.v.md|ProcessExp.v]]
 
 ## The process exponential: Mertens' theorem
 
@@ -351,7 +351,7 @@ The *addition theorem* holds on processes as well: $\exp_{ℝ}(P+R) \sim \exp_{�
 
 Injectivity is the last lever toward Chapter 16.5: it is precisely what will allow us to conclude the equality of the arguments from the equality of the exponentials, closing the functional equation of the logarithm.
 
-**Formalization of the subtopic:** [[math/db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[math/db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[math/db/src/ProcessExp.v.md|ProcessExp.v]]
+**Formalization of the subtopic:** [[db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[db/src/ProcessExp.v.md|ProcessExp.v]]
 
 ## Tannery's theorem and the logarithm equation
 
@@ -460,7 +460,7 @@ $$
 
 This is exactly `ln_mul_closed`. A statement that the system previously carried only as a *horizon*—written out as a Prop and deliberately *not* faked via Admitted—is now a proved theorem.[^33]
 
-**Formalization of the subtopic:** [[math/db/src/FPSEval.v.md|FPSEval.v]] · [[math/db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[math/db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[math/db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[math/db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[math/db/src/Tannery.v.md|Tannery.v]]
+**Formalization of the subtopic:** [[db/src/FPSEval.v.md|FPSEval.v]] · [[db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[db/src/Tannery.v.md|Tannery.v]]
 
 ## The ladder of reification: number, function, functional
 
@@ -559,15 +559,15 @@ The general rung is a *horizon*, mathematically: the next step of the hierarchy,
 
 **Conclusion.** The reification program now has two rungs climbed—*number* (IV–V) and *function* (XVI)—and a third in view. This is the ontological backbone of the whole enterprise: mathematics done as processes, where the former walls between completed objects show through as *rungs* of a single ladder—and the next step arises where the next object is reified as a process.
 
-**Formalization of the subtopic:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Formalization of the subtopic:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## Formalization of the Topic
 
-16 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/functions-as-processes|formalization database]].
+16 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/functions-as-processes|formalization database]].
 
-[[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[math/db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]] · [[math/db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[math/db/src/FPSEval.v.md|FPSEval.v]] · [[math/db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[math/db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[math/db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[math/db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[math/db/src/PowerSeries.v.md|PowerSeries.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/ProcessExp.v.md|ProcessExp.v]] · [[math/db/src/Tannery.v.md|Tannery.v]]
+[[db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]] · [[db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[db/src/FPSEval.v.md|FPSEval.v]] · [[db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[db/src/PowerSeries.v.md|PowerSeries.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/ProcessExp.v.md|ProcessExp.v]] · [[db/src/Tannery.v.md|Tannery.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

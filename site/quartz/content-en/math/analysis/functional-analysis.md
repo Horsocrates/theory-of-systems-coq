@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 7 subtopics. The text is assembled from sections of chapters 6.5, 6.6 and 8.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -52,7 +52,7 @@ whose gap is the sum of squares $\sum_i\bigl(f_i-2g_i+h_i\bigr)^2\ge0$, proved e
 *An important reservation.* What is proved is *not* the classical triangle inequality
 $d(f,h)\le d(f,g)+d(g,h)$ but its square-root-free squared substitute, sufficient for *energy control* (estimates through the square of the norm). The full metric is obtained by extracting the root, that is, by passing to the real / process-real layer; in the ℚ-part that we keep, there is no root. This is the same discipline as in Chapters 6.1–6.4: compute in the rational, without turning the root into a ready number.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]]
+**Formalization of the subtopic:** [[db/src/analysis/L1Space.v.md|L1Space.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]]
 
 ## The Cauchy–Schwarz inequality
 
@@ -89,7 +89,7 @@ This identity is pure finite algebra, and it shows that the geometry of $L^2$ is
 
 **Cauchy–Schwarz is a purely finite-arithmetic fact.** The geometry of $L^2$ (angles, projections, orthogonality) stands not on a completed space but on the nonnegativity of a sum of squares, at every finite stage.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]]
 
 ## Projection, the Pythagorean theorem, Bessel's inequality
 
@@ -122,7 +122,7 @@ $$
 
 The energy collected over $K$ directions does not exceed the full energy $\|f\|^2$: projection does not create energy; it only redistributes it.[^8]
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]]
 
 ## Parseval and Riesz–Fischer: completeness
 
@@ -160,7 +160,7 @@ No choice at all: the limit is the sequence itself, reread as a vector of proces
 
 *An honest boundary (the most important reservation of the chapter).* The proved theorem works at a *fixed finite truncation* $N$: the square of the norm is a finite sum over $N$ coordinates, and from $L^2$-Cauchy in this finite norm a coordinatewise limit-process is built—this is the constructive *core* of Riesz–Fischer. The full infinite-dimensional Riesz–Fischer theorem for a completed $\ell^2/L^2$, where the norm contains a sum over *all* coordinates ($N\to\infty$), and the limit as a *separate completed* real object remain a role-limit / the P4 boundary. We build the core; the completed infinite-dimensional space we mark.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]]
 
 ## Self-adjoint operators and the spectrum
 
@@ -196,7 +196,7 @@ For a *diagonal* (compact) operator the spectrum is *discrete*: the eigenvalues 
 **The *structure* of the spectrum—Rayleigh, orthogonality, the discreteness
 of the diagonal model—is proved without axioms.** But the *existence* of an eigenvector for an *arbitrary* self-adjoint operator—the attainment of the maximum of the Rayleigh quotient—remains an honest boundary: over ℚ eigenvalues are, as a rule, irrational (the root of the discriminant), and existence requires completeness / compactness—the same boundary as the attainment of a maximum in the analysis of Part V: a finite grid is accessible, while a sup on the continuum requires an additional layer. The structure we build; existence on the continuum we mark (P4).
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]]
 
 ## The position operator and the canonical commutator
 
@@ -237,7 +237,7 @@ On a lattice this is seen explicitly: position $\hat q$ is diagonal (§ “The P
 
 *Finite Actuality (P4) does not accommodate the canonical commutator: it lives only as a process / an infinite-dimensional limit.* The theorem on the absence of a finite realization is itself the rigorous proof of this—a rare case in which the P4 boundary becomes a theorem.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]]
 
 ## Contraction and the fixed point
 
@@ -273,7 +273,7 @@ Let us compare with the scalar layer. The scalar Euler–Picard iteration contra
 
 *Contraction is a role-rule: it says that applying the operator *draws together* any two candidate functions by a fixed factor. The coefficient $L\cdot T$ is the role-rate of this drawing-together; the condition $LT<1$ is the role-mode in which the process of iterations is guaranteed to converge.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]]
 
 ## E/R/R Analysis
 
@@ -344,11 +344,11 @@ With this Part VI closes. It has gone from measure zero and the Lebesgue integra
 
 ## Formalization of the Topic
 
-28 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/functional-analysis|formalization database]].
+28 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/functional-analysis|formalization database]].
 
-[[math/db/src/analysis/CauchySchwarz.v.md|CauchySchwarz.v]] · [[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/analysis/SpectralTheoremCompact.v.md|SpectralTheoremCompact.v]] · [[math/db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[math/db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[math/db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[math/db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]] · [[math/db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[math/db/src/process/ProcessOperatorFA.v.md|ProcessOperatorFA.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]] · [[math/db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/analysis/CauchySchwarz.v.md|CauchySchwarz.v]] · [[db/src/analysis/L1Space.v.md|L1Space.v]] · [[db/src/analysis/SpectralTheoremCompact.v.md|SpectralTheoremCompact.v]] · [[db/src/process/ProcessCanonicalCommutator.v.md|ProcessCanonicalCommutator.v]] · [[db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEnergyConservation.v.md|ProcessEnergyConservation.v]] · [[db/src/process/ProcessFiniteDim.v.md|ProcessFiniteDim.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessHarmonicLadder.v.md|ProcessHarmonicLadder.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessL2Bessel.v.md|ProcessL2Bessel.v]] · [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2CauchySchwarz.v.md|ProcessL2CauchySchwarz.v]] · [[db/src/process/ProcessL2HilbertSynthesis.v.md|ProcessL2HilbertSynthesis.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[db/src/process/ProcessL2Triangle.v.md|ProcessL2Triangle.v]] · [[db/src/process/ProcessLadderRational.v.md|ProcessLadderRational.v]] · [[db/src/process/ProcessOperatorFA.v.md|ProcessOperatorFA.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[db/src/process/ProcessPositionMomentum.v.md|ProcessPositionMomentum.v]] · [[db/src/process/ProcessSchrodingerEvolution.v.md|ProcessSchrodingerEvolution.v]] · [[db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

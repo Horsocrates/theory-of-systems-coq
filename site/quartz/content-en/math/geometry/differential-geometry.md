@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/geometry/index|Geometry]]: 6 subtopics. The text is assembled from sections of chapters 12.2 and 12.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -36,7 +36,7 @@ Curvature-defect also has a purely *combinatorial* face—discrete Ricci curvatu
 
 *Curvature is localized and discrete: the angular defect $\delta=2\pi-\sum\alpha$ (Regge) or Forman’s combinatorial Ricci curvature. In units of $\pi$ the defect is rational—the Element side; the angle itself, through $\arccos$, is a role-limit.*
 
-**Formalization of the subtopic:** [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/physics/GraphCurvature.v.md|GraphCurvature.v]]
+**Formalization of the subtopic:** [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/physics/GraphCurvature.v.md|GraphCurvature.v]]
 
 ## The Gauss–Bonnet theorem
 
@@ -56,7 +56,7 @@ The same invariant also has a smooth-simplicial face: a chain complex with bound
 
 *The sum of the angular defects ${}={}2\pi\chi$ (Descartes/Gauss–Bonnet): rational (in units of $\pi$) curvature equals the integer topological invariant $2\chi$, independently of the value of $\pi$. The global invariants of discrete and smooth curvature coincide (both ${}={}2\chi$).*
 
-**Formalization of the subtopic:** [[math/db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
+**Formalization of the subtopic:** [[db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
 
 ## A manifold as a process
 
@@ -72,7 +72,7 @@ The same image works in higher dimension and abstractly. A *process-manifold* is
 
 *A manifold is a process of refining triangulation, not a ready continuum. The circle is a monotone bounded process of inscribed rational polygons without a last stage; its area $\pi$ is a role-limit. The same move as $ℝ=$ process and $\overline{ℚ}=$ tower.*
 
-**Formalization of the subtopic:** [[math/db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[math/db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[math/db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[math/db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]]
+**Formalization of the subtopic:** [[db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]]
 
 ## The geodesic as a role-extremal
 
@@ -86,7 +86,7 @@ A geodesic is an *extremal*: the shortest (or straightest) path between points. 
 
 *A geodesic is a role-extremal: the shortest discrete path (every path $\geq$ the straight one, invariance under refinement—the limit of discrete paths) or a rational orbit (ISCO, Kepler $T^2/r^3$). Straightness is a rule (the triangle inequality), not a differential condition.*
 
-**Formalization of the subtopic:** [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]]
+**Formalization of the subtopic:** [[db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]]
 
 ## Geodesic deviation and tides
 
@@ -100,7 +100,7 @@ ToS holds this too discretely and rationally. On a flat patch neighboring paths 
 
 *Curvature is felt as geodesic deviation (tides): on a plane there is no divergence, curvature shortens, a fall is locally indistinguishable from inertia, the difference of curvature gives the redshift. The force of gravity is a geometric role of the divergence of paths, not an independent Newtonian force.*
 
-**Formalization of the subtopic:** [[math/db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]]
+**Formalization of the subtopic:** [[db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]]
 
 ## Regge curvature: discrete gravity
 
@@ -120,7 +120,7 @@ Here the geometric thread of Part XII joins physics—and here, too, runs the bo
 
 *Gravity ${}={}$ curvature-defect: the Regge action $\sum\delta\cdot$ area is the discrete Einstein–Hilbert, flat ${}\Rightarrow{}$ zero. The geometric identity is finite and rational; the dynamics is the subject of physics, and the continuous Einstein equation is a role-limit.*
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[math/db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[math/db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]]
 
 ## E/R/R Analysis
 
@@ -172,11 +172,11 @@ Let us assemble the structure of the chapter in the generating order.
 
 ## Formalization of the Topic
 
-14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/differential-geometry|formalization database]].
+14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/differential-geometry|formalization database]].
 
-[[math/db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[math/db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[math/db/src/physics/GraphCurvature.v.md|GraphCurvature.v]] · [[math/db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[math/db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[math/db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[math/db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]] · [[math/db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[math/db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[math/db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]] · [[math/db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
+[[db/src/foundation/EulerCharProtectedInteger.v.md|EulerCharProtectedInteger.v]] · [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[db/src/geometry/ManifoldAsLimit.v.md|ManifoldAsLimit.v]] · [[db/src/gravity/GeodesicDeviation.v.md|GeodesicDeviation.v]] · [[db/src/physics/GraphCurvature.v.md|GraphCurvature.v]] · [[db/src/process/ProcessDiscreteEinstein.v.md|ProcessDiscreteEinstein.v]] · [[db/src/process/ProcessGeodesic.v.md|ProcessGeodesic.v]] · [[db/src/process/ProcessRegge.v.md|ProcessRegge.v]] · [[db/src/process/ProcessReggeVariation.v.md|ProcessReggeVariation.v]] · [[db/src/projective/ProjectiveLimit.v.md|ProjectiveLimit.v]] · [[db/src/projective/ProjectiveSystem.v.md|ProjectiveSystem.v]] · [[db/src/stdlib/ProcessManifold.v.md|ProcessManifold.v]] · [[db/src/stdlib/SimplicialHomology.v.md|SimplicialHomology.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

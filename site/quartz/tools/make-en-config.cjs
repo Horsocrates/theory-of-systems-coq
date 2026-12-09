@@ -33,8 +33,8 @@ if (explorer) {
   return a.isFolder ? -1 : 1;
 }
 `;
-  explorer.options.filterFn = '(node) => node.slugSegment !== "tags"\n';
-  explorer.options.mapFn = '(node) => { if (node.slugSegment === "math" || node.slugSegment === "epistemology") { node.isFolder = false; } return node; }\n';
+  explorer.options.filterFn = '(node) => node.slugSegment !== "tags" && node.slugSegments[0] !== "db"\n';
+  explorer.options.mapFn = '(node) => { if (node.slugSegment === "math" || node.slugSegment === "logic" || node.slugSegment === "social-systems" || node.slugSegment === "architecture-of-reasoning" || node.slugSegment === "ethics" || node.slugSegment === "theory-of-systems" || node.slugSegment === "metaphysics" || node.slugSegment === "epistemology" || node.slugSegment === "branches") { node.isFolder = false; } return node; }\n';
 }
 
 // CNAME пишет только русская сборка.

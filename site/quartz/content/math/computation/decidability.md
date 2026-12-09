@@ -4,7 +4,7 @@ description: "Теория вычислений › Разрешимость и 
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/computation/index|«Теория вычислений»]]: 4 подтемы. Текст собран из разделов глав 15.4 и 20.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -66,7 +66,7 @@ $$
 *выход за рациональный Element-слой*: $\sqrt{\Delta}$ требует расширения носителя — ровно тот
 барьер рациональное / иррациональное, что делил Часть IV, теперь как разрешимый *тест*.
 
-**Формализация подтемы:** [[math/db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[math/db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]]
+**Формализация подтемы:** [[db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]]
 
 ## Редукционный атлас
 
@@ -222,7 +222,7 @@ $\sqrt3$. Запрещён поворот пятого порядка — $\sqrt
 неограниченным приближением; вентиль лишь говорит, на какой стороне границы стоит
 объект, не превращая иррациональное в готовый объект.
 
-**Формализация подтемы:** [[math/db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[math/db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[math/db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[math/db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[math/db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[math/db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
+**Формализация подтемы:** [[db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
 
 ## Выбор без аксиомы выбора
 
@@ -247,7 +247,7 @@ $\sqrt3$. Запрещён поворот пятого порядка — $\sqrt
 ($R(3,3)=6$ вычисляется перебором), а бесконечный — role-limit (нужно выбрать цвет, повторяющийся
 бесконечно). Та же грань Element/role-limit, на которой стоит вся глава.[^11]
 
-**Формализация подтемы:** [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[math/db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[math/db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]]
+**Формализация подтемы:** [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]]
 
 ## Дискриминант как решающая процедура
 
@@ -340,11 +340,11 @@ P4 конечна: актуальны матрицы и их целые коор
 
 ## Формализация темы
 
-14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/decidability|базе формализации]].
+14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/decidability|базе формализации]].
 
-[[math/db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[math/db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[math/db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[math/db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[math/db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[math/db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[math/db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[math/db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]] · [[math/db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
+[[db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]] · [[db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

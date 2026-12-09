@@ -4,7 +4,7 @@ description: "Теория категорий › Сопряжения и мон
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/category-theory/index|«Теория категорий»]]: 3 подтемы. Текст собран из разделов главы 14.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -70,7 +70,7 @@ $$
 как посылка, а не протаскивается молча. (Полный RAPL для произвольных пределов — инкрементальная
 работа; терминальный случай схватывает суть.)
 
-**Формализация подтемы:** [[math/db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[math/db/src/stdlib/Adjunction.v.md|Adjunction.v]]
+**Формализация подтемы:** [[db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[db/src/stdlib/Adjunction.v.md|Adjunction.v]]
 
 ## Монада
 
@@ -95,7 +95,7 @@ $\mu,\eta$). Зато машинно проверены *обе* опоры по
 [^4] Тривиальность этой монады — не бедность, а
 *признак*: единица-изоморфизм означает, что «круговой путь» уровня ничего не добавляет.
 
-**Формализация подтемы:** [[math/db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/stdlib/Monad.v.md|Monad.v]]
+**Формализация подтемы:** [[db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[db/src/stdlib/Monad.v.md|Monad.v]]
 
 ## Каталог двойственностей
 
@@ -161,15 +161,15 @@ E/R/R есть категория, автоморфизмы каждого об�
 overclaim; честная карта называет каждый паттерн своим именем. (Подробный разбор моста и его
 континуальной цены — в 14.7.)
 
-**Формализация подтемы:** [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[math/db/src/stdlib/Adjunction.v.md|Adjunction.v]]
+**Формализация подтемы:** [[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[db/src/stdlib/Adjunction.v.md|Adjunction.v]]
 
 ## Формализация темы
 
-12 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/adjunctions-monads|базе формализации]].
+12 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/adjunctions-monads|базе формализации]].
 
-[[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[math/db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[math/db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[math/db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[math/db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[math/db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[math/db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[math/db/src/stdlib/Adjunction.v.md|Adjunction.v]] · [[math/db/src/stdlib/Monad.v.md|Monad.v]]
+[[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[db/src/category/RightAdjointPreservesLimits.v.md|RightAdjointPreservesLimits.v]] · [[db/src/category/SetoidCategory.v.md|SetoidCategory.v]] · [[db/src/foundation/ERRGaugeFunctorSynthesis.v.md|ERRGaugeFunctorSynthesis.v]] · [[db/src/foundation/ERRLink.v.md|ERRLink.v]] · [[db/src/LevelAdjunction.v.md|LevelAdjunction.v]] · [[db/src/process/ProcessAdjunction.v.md|ProcessAdjunction.v]] · [[db/src/process/ProcessGGGalois.v.md|ProcessGGGalois.v]] · [[db/src/stdlib/Adjunction.v.md|Adjunction.v]] · [[db/src/stdlib/Monad.v.md|Monad.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

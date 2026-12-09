@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 9 subtopics. The text is assembled from sections of chapters 6.1, 6.2, 6.3, 6.4 and 6.5 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -99,7 +99,7 @@ infinities but the convergence of the process of partial sums of measures.** The
 
 There is exactly one price, and it is named. The step “a monotone bounded process converges” is classical: it relies on the Law of Excluded Middle (L3) in the same sense in which the theorem on the monotone convergence of processes rests on it (`monotone_bounded_Cauchy` in the process arithmetic).[^10] The *completed* union $\bigsqcup_k A_k$ as a self-standing object, however, is something ToS does not build: it would remain an actual infinity, which P4 does not admit. But for the content of the theory it is not needed: everything that $\sigma$-additivity says is expressed by the convergence of the process $S_n$, and the convergence is proved.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[math/db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]]
+**Formalization of the subtopic:** [[db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]]
 
 ## The domain-explicit majorant
 
@@ -125,7 +125,7 @@ Before passing to dominated convergence, let us return to the method announced i
 
 It is precisely the explicitness of the dominating function that makes dominated convergence constructive without the Axiom of Choice: with $g$ in hand, what remains is the purely finite arithmetic of estimates, to which we now pass.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[math/db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[math/db/src/process/ProcessFatou.v.md|ProcessFatou.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[db/src/process/ProcessFatou.v.md|ProcessFatou.v]]
 
 ## Lebesgue measure and Jordan content
 
@@ -143,7 +143,7 @@ Lebesgue measure, in the process reading, gives $ℚ\cap[c,d]$ *zero*. The reaso
 
 And here the price and the gain of renouncing completed totality are visible at once. The countable set $ℚ\cap[c,d]$ is “uncountably small” in measure, although “dense” in arrangement: measure and cardinality answer different questions about the process, and to confuse them is a category mistake. This is the same diagnosis that guided Part IV.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[math/db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]]
 
 ## Lebesgue measure on the process continuum
 
@@ -181,7 +181,7 @@ There remains the question of measure on the *whole* continuum, not on a separat
 
 This remains a *program* in the same sense as the completed countable union: the finite approximations (the measure on $[-N,N]$) are provable, while the completed limit object is not actualized. In substance nothing is lost: any concrete question about measure concerns a bounded region and is decided at a finite stage $N$.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]]
+**Formalization of the subtopic:** [[db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]]
 
 ## Null sets: countable sets and the Cantor set
 
@@ -207,7 +207,7 @@ $(2/3)^n$. This total length is a covering process converging to zero, so the Ca
 
 The three sets build up the full picture: the rational points (countable, measure zero), the Cantor set (uncountable, measure zero), the whole interval (uncountable, measure $d-c$). *Cardinality and measure are independent*: neither determines the other; both are answers to different questions about the processes that populate the continuum.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[math/db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[math/db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]]
 
 ## Measure without the axiom of choice
 
@@ -271,7 +271,7 @@ The last brick is the relation “almost everywhere.” Two integrable functions
 
 This is a direct echo of a position of the volume: the set as a mode. A rational number was a *class* of fractions (Chapter 3.2, the relation of $ℚ$-equality); a point of the continuum, a *class* of convergent processes (Chapter 4.3); now an integrable function is a *class* of functions equal almost everywhere. Each time a class is a *mode* in which the system declares inessential those distinctions that do not affect its rule (equality of fractions, equivalence of processes, zero norm of a difference). This is the mode of consideration: ignoring distinctions that are not significant for the system. As in Chapter 4.3, what is formally given are the *representatives* (the type of L¹ processes) and the equivalence *relation* ($\|f-g\|_1\to 0$), but a separate quotient type of L¹ classes is not built: the class remains a mode of reading, not a built object.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/Measure.v.md|Measure.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[math/db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[math/db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]]
+**Formalization of the subtopic:** [[db/src/analysis/L1Space.v.md|L1Space.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/Measure.v.md|Measure.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]]
 
 ## Convergence theorems: Beppo Levi, dominated, Fatou
 
@@ -325,7 +325,7 @@ ToS keeps Fatou’s lemma—that the integral of the lower limit does not exceed
 
 The full Fatou lemma over a completed measure—the one through which the step “residuals $\to 0$” from § “Dominated Convergence as a Reduction” is classically proved—remains beyond the P4 boundary: it requires a formulated lower limit and a measure at the level of a completed ($L^1$/measure) space, a layer that is not actualized in the present chapter. The process core is proved; the completed object is not actualized. This is the same line of honesty as everywhere in Part VI.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[math/db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]]
 
 ## The Radon–Nikodym theorem
 
@@ -337,7 +337,7 @@ It is precisely this bridge $\|w\|_1^2 \le \|w\|_2^2$ that makes it possible to 
 
 From the martingale orthogonality of the increments it follows that the quadratic Rényi energy $E_n(\mu):=\|f_n^\mu\|_{L^2}^2$ is monotonically nondecreasing (`rn_energy_monotone`) and obeys the exact Pythagorean law $\|f_n^\mu-f_m^\mu\|_{L^2}^2 = E_n(\mu)-E_m(\mu)$ for all $m\le n$ (`rn_l2_diff_eq_energy_gap`). Joining it with the Cauchy–Schwarz bridge $\|f_n^\mu-f_m^\mu\|_{L^1}^2 \le \|f_n^\mu-f_m^\mu\|_{L^2}^2$, we obtain the **constructive Radon–Nikodym theorem** (`radon_nikodym_l2_tower`): *if the Rényi energy $E_n(\mu)$ forms a Cauchy process, then the martingale $(f_n^\mu)$ converges to an integrable Radon–Nikodym derivative $\frac{d\mu}{d\lambda}\in\mathrm{L1On}\ 0\ 1$ (`rn_derivative`), whose integral over each dyadic cell $I_{k,i}$ recovers exactly the original mass $\mu_k(i)$*. The picture is closed from both sides: for the quadratic tower $\mu_n(i)=\frac{2i+1}{4^n}$ the energy equals $E_n=\frac43-\frac{1}{3\cdot 4^n}\to\frac43$, and the density so built coincides, in the sense of `l1_on_equiv`, with the continuous function $f(x)=2x$ (`linear_density_rn_is_2x`); by contrast, for the singular Dirac measure $\delta_0$ the energy blows up as $E_n(\delta_0)=2^n$, and the $L^1$ distance between neighboring stages is exactly $1$ at *every* step (`~ l1_close 0 1 (rn_step_fun dirac0_tower (S n)) (rn_step_fun dirac0_tower n) 1`, thanks to the minimality of the norm, `dyadic_sf_norm_minimal`), so that the singular measure is cut off already in `L1On 0 1` itself (`dirac0_singular_not_radon_nikodym`). Absolutely continuous measures with unbounded $L^2$ energy (such as the density $\tfrac{1}{2\sqrt{x}}\in L^1\setminus L^2$, which requires the Dunford–Pettis criterion of uniform integrability) honestly remain outside the energy $L^2$ criterion.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]]
 
 ## E/R/R Analysis
 
@@ -462,11 +462,11 @@ The proved part—monotone convergence, the engine and envelope of dominated con
 
 ## Formalization of the Topic
 
-27 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/measure-theory|formalization database]].
+27 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/measure-theory|formalization database]].
 
-[[math/db/src/analysis/L1Space.v.md|L1Space.v]] · [[math/db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[math/db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/Measure.v.md|Measure.v]] · [[math/db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[math/db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[math/db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[math/db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[math/db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[math/db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[math/db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]] · [[math/db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]] · [[math/db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[math/db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[math/db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/L1Space.v.md|L1Space.v]] · [[db/src/analysis/LebesgueMeasure.v.md|LebesgueMeasure.v]] · [[db/src/analysis/StepIntegral.v.md|StepIntegral.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/Measure.v.md|Measure.v]] · [[db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[db/src/nonstandard/SeedMeasureBridge.v.md|SeedMeasureBridge.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCantorMeasure.v.md|ProcessCantorMeasure.v]] · [[db/src/process/ProcessConvergenceTheorems.v.md|ProcessConvergenceTheorems.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDCT.v.md|ProcessDCT.v]] · [[db/src/process/ProcessFatou.v.md|ProcessFatou.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessLebesgue.v.md|ProcessLebesgue.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/process/ProcessMeasureIntervals.v.md|ProcessMeasureIntervals.v]] · [[db/src/process/ProcessMeasureTheory.v.md|ProcessMeasureTheory.v]] · [[db/src/process/ProcessNullCovers.v.md|ProcessNullCovers.v]] · [[db/src/process/ProcessRationalsNull.v.md|ProcessRationalsNull.v]] · [[db/src/process/ProcessSigmaAdditive.v.md|ProcessSigmaAdditive.v]] · [[db/src/process/ProcessSimple.v.md|ProcessSimple.v]] · [[db/src/stdlib/InvariantMeasureProcess.v.md|InvariantMeasureProcess.v]] · [[db/src/stdlib/MeasureEntropy.v.md|MeasureEntropy.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

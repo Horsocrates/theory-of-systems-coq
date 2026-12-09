@@ -1,0 +1,734 @@
+{
+  "format": "section-menu/1",
+  "section": "db",
+  "source": "site/math (config.json, cards, taxonomy.yaml, home) + site/logic/taxonomy.yaml + _CoqProject (tools/math/math-cards.cjs build)",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
+  "title": {
+    "ru": "База формализации",
+    "en": "Formalization database"
+  },
+  "url": "/db",
+  "url_en": "/en/db",
+  "groups": [
+    {
+      "id": "home",
+      "ru": "Главная базы",
+      "en": "Database home",
+      "url": "/db",
+      "url_en": "/en/db"
+    },
+    {
+      "id": "math",
+      "ru": "Математика",
+      "en": "Mathematics",
+      "url": "/db/math",
+      "url_en": "/en/db/math",
+      "items": [
+        {
+          "ru": "Основания математики",
+          "en": "Foundations of Mathematics",
+          "url": "/db/math/foundations",
+          "url_en": "/en/db/math/foundations",
+          "items": [
+            {
+              "ru": "Логика",
+              "en": "Logic",
+              "url": "/db/math/logic",
+              "url_en": "/en/db/math/logic"
+            },
+            {
+              "ru": "Онтология математики",
+              "en": "Ontology of Mathematics",
+              "url": "/db/math/math-ontology",
+              "url_en": "/en/db/math/math-ontology"
+            },
+            {
+              "ru": "Конечная актуальность и граница финитизации",
+              "en": "Finite Actuality and the Finitization Boundary",
+              "url": "/db/math/finite-actuality",
+              "url_en": "/en/db/math/finite-actuality"
+            },
+            {
+              "ru": "Теория множеств",
+              "en": "Set Theory",
+              "url": "/db/math/set-theory",
+              "url_en": "/en/db/math/set-theory"
+            },
+            {
+              "ru": "Конструктивная математика и иерархии",
+              "en": "Constructive Mathematics and Hierarchies",
+              "url": "/db/math/constructive-hierarchies",
+              "url_en": "/en/db/math/constructive-hierarchies"
+            },
+            {
+              "ru": "Формализация и теория типов",
+              "en": "Formalization and Type Theory",
+              "url": "/db/math/formalization",
+              "url_en": "/en/db/math/formalization"
+            }
+          ]
+        },
+        {
+          "ru": "Числа",
+          "en": "Numbers",
+          "url": "/db/math/numbers",
+          "url_en": "/en/db/math/numbers",
+          "items": [
+            {
+              "ru": "Натуральные числа",
+              "en": "Natural Numbers",
+              "url": "/db/math/natural-numbers",
+              "url_en": "/en/db/math/natural-numbers"
+            },
+            {
+              "ru": "Целые числа",
+              "en": "Integers",
+              "url": "/db/math/integers",
+              "url_en": "/en/db/math/integers"
+            },
+            {
+              "ru": "Рациональные числа",
+              "en": "Rational Numbers",
+              "url": "/db/math/rational-numbers",
+              "url_en": "/en/db/math/rational-numbers"
+            },
+            {
+              "ru": "Иррациональные числа",
+              "en": "Irrational Numbers",
+              "url": "/db/math/irrational-numbers",
+              "url_en": "/en/db/math/irrational-numbers"
+            },
+            {
+              "ru": "Действительные числа как процессы",
+              "en": "Real Numbers as Processes",
+              "url": "/db/math/real-numbers",
+              "url_en": "/en/db/math/real-numbers"
+            }
+          ]
+        },
+        {
+          "ru": "Алгебра",
+          "en": "Algebra",
+          "url": "/db/math/algebra",
+          "url_en": "/en/db/math/algebra",
+          "items": [
+            {
+              "ru": "Теория полей",
+              "en": "Field Theory",
+              "url": "/db/math/field-theory",
+              "url_en": "/en/db/math/field-theory"
+            },
+            {
+              "ru": "Теория Галуа",
+              "en": "Galois Theory",
+              "url": "/db/math/galois-theory",
+              "url_en": "/en/db/math/galois-theory"
+            },
+            {
+              "ru": "Группы и симметрии",
+              "en": "Groups and Symmetries",
+              "url": "/db/math/groups-symmetry",
+              "url_en": "/en/db/math/groups-symmetry"
+            }
+          ]
+        },
+        {
+          "ru": "Геометрия",
+          "en": "Geometry",
+          "url": "/db/math/geometry",
+          "url_en": "/en/db/math/geometry",
+          "items": [
+            {
+              "ru": "Рациональная геометрия",
+              "en": "Rational Geometry",
+              "url": "/db/math/rational-geometry",
+              "url_en": "/en/db/math/rational-geometry"
+            },
+            {
+              "ru": "Построения циркулем и линейкой",
+              "en": "Compass-and-Straightedge Constructions",
+              "url": "/db/math/constructions",
+              "url_en": "/en/db/math/constructions"
+            },
+            {
+              "ru": "Дифференциальная геометрия",
+              "en": "Differential Geometry",
+              "url": "/db/math/differential-geometry",
+              "url_en": "/en/db/math/differential-geometry"
+            },
+            {
+              "ru": "Группы и алгебры Ли",
+              "en": "Lie Groups and Lie Algebras",
+              "url": "/db/math/lie-theory",
+              "url_en": "/en/db/math/lie-theory"
+            },
+            {
+              "ru": "Геометрия и континуум",
+              "en": "Geometry and the Continuum",
+              "url": "/db/math/geometry-continuum",
+              "url_en": "/en/db/math/geometry-continuum"
+            }
+          ]
+        },
+        {
+          "ru": "Топология",
+          "en": "Topology",
+          "url": "/db/math/topology",
+          "url_en": "/en/db/math/topology",
+          "items": [
+            {
+              "ru": "Метрические пространства",
+              "en": "Metric Spaces",
+              "url": "/db/math/metric-spaces",
+              "url_en": "/en/db/math/metric-spaces"
+            },
+            {
+              "ru": "Общая топология",
+              "en": "General Topology",
+              "url": "/db/math/general-topology",
+              "url_en": "/en/db/math/general-topology"
+            },
+            {
+              "ru": "Компактность",
+              "en": "Compactness",
+              "url": "/db/math/compactness",
+              "url_en": "/en/db/math/compactness"
+            }
+          ]
+        },
+        {
+          "ru": "Анализ",
+          "en": "Analysis",
+          "url": "/db/math/analysis",
+          "url_en": "/en/db/math/analysis",
+          "items": [
+            {
+              "ru": "Непрерывность",
+              "en": "Continuity",
+              "url": "/db/math/continuity",
+              "url_en": "/en/db/math/continuity"
+            },
+            {
+              "ru": "Дифференциальное исчисление",
+              "en": "Differential Calculus",
+              "url": "/db/math/differential-calculus",
+              "url_en": "/en/db/math/differential-calculus"
+            },
+            {
+              "ru": "Интегральное исчисление",
+              "en": "Integral Calculus",
+              "url": "/db/math/integral-calculus",
+              "url_en": "/en/db/math/integral-calculus"
+            },
+            {
+              "ru": "Функции как процессы",
+              "en": "Functions as Processes",
+              "url": "/db/math/functions-as-processes",
+              "url_en": "/en/db/math/functions-as-processes"
+            },
+            {
+              "ru": "Теория меры и интеграл Лебега",
+              "en": "Measure Theory and the Lebesgue Integral",
+              "url": "/db/math/measure-theory",
+              "url_en": "/en/db/math/measure-theory"
+            },
+            {
+              "ru": "Функциональный анализ",
+              "en": "Functional Analysis",
+              "url": "/db/math/functional-analysis",
+              "url_en": "/en/db/math/functional-analysis"
+            },
+            {
+              "ru": "Гармонический анализ",
+              "en": "Harmonic Analysis",
+              "url": "/db/math/harmonic-analysis",
+              "url_en": "/en/db/math/harmonic-analysis"
+            },
+            {
+              "ru": "Нестандартный анализ",
+              "en": "Nonstandard Analysis",
+              "url": "/db/math/nonstandard-analysis",
+              "url_en": "/en/db/math/nonstandard-analysis"
+            }
+          ]
+        },
+        {
+          "ru": "Дифференциальные уравнения и математическая физика",
+          "en": "Differential Equations and Mathematical Physics",
+          "url": "/db/math/differential-equations",
+          "url_en": "/en/db/math/differential-equations",
+          "items": [
+            {
+              "ru": "Обыкновенные дифференциальные уравнения",
+              "en": "Ordinary Differential Equations",
+              "url": "/db/math/ode",
+              "url_en": "/en/db/math/ode"
+            },
+            {
+              "ru": "Уравнения в частных производных",
+              "en": "Partial Differential Equations",
+              "url": "/db/math/pde",
+              "url_en": "/en/db/math/pde"
+            },
+            {
+              "ru": "Математическая физика",
+              "en": "Mathematical Physics",
+              "url": "/db/math/mathematical-physics",
+              "url_en": "/en/db/math/mathematical-physics"
+            }
+          ]
+        },
+        {
+          "ru": "Теория чисел",
+          "en": "Number Theory",
+          "url": "/db/math/number-theory",
+          "url_en": "/en/db/math/number-theory",
+          "items": [
+            {
+              "ru": "Простые числа",
+              "en": "Prime Numbers",
+              "url": "/db/math/primes",
+              "url_en": "/en/db/math/primes"
+            },
+            {
+              "ru": "Дзета-функция",
+              "en": "The Zeta Function",
+              "url": "/db/math/zeta-function",
+              "url_en": "/en/db/math/zeta-function"
+            },
+            {
+              "ru": "Нули дзеты и гипотеза Римана",
+              "en": "Zeta Zeros and the Riemann Hypothesis",
+              "url": "/db/math/riemann-hypothesis",
+              "url_en": "/en/db/math/riemann-hypothesis"
+            }
+          ]
+        },
+        {
+          "ru": "Дискретная математика",
+          "en": "Discrete Mathematics",
+          "url": "/db/math/discrete",
+          "url_en": "/en/db/math/discrete",
+          "items": [
+            {
+              "ru": "Комбинаторика",
+              "en": "Combinatorics",
+              "url": "/db/math/combinatorics",
+              "url_en": "/en/db/math/combinatorics"
+            },
+            {
+              "ru": "Теория графов",
+              "en": "Graph Theory",
+              "url": "/db/math/graph-theory",
+              "url_en": "/en/db/math/graph-theory"
+            }
+          ]
+        },
+        {
+          "ru": "Вероятность и информация",
+          "en": "Probability and Information",
+          "url": "/db/math/probability-information",
+          "url_en": "/en/db/math/probability-information",
+          "items": [
+            {
+              "ru": "Теория вероятностей",
+              "en": "Probability Theory",
+              "url": "/db/math/probability-theory",
+              "url_en": "/en/db/math/probability-theory"
+            },
+            {
+              "ru": "Теория информации",
+              "en": "Information Theory",
+              "url": "/db/math/information-theory",
+              "url_en": "/en/db/math/information-theory"
+            }
+          ]
+        },
+        {
+          "ru": "Теория вычислений",
+          "en": "Theory of Computation",
+          "url": "/db/math/computation",
+          "url_en": "/en/db/math/computation",
+          "items": [
+            {
+              "ru": "Вычислимость",
+              "en": "Computability",
+              "url": "/db/math/computability",
+              "url_en": "/en/db/math/computability"
+            },
+            {
+              "ru": "Автоматы и формальные языки",
+              "en": "Automata and Formal Languages",
+              "url": "/db/math/automata",
+              "url_en": "/en/db/math/automata"
+            },
+            {
+              "ru": "Разрешимость и редукции",
+              "en": "Decidability and Reductions",
+              "url": "/db/math/decidability",
+              "url_en": "/en/db/math/decidability"
+            },
+            {
+              "ru": "Типы и вычисление",
+              "en": "Types and Computation",
+              "url": "/db/math/types-computation",
+              "url_en": "/en/db/math/types-computation"
+            },
+            {
+              "ru": "Сложность вычислений",
+              "en": "Computational Complexity",
+              "url": "/db/math/complexity",
+              "url_en": "/en/db/math/complexity"
+            }
+          ]
+        },
+        {
+          "ru": "Теория категорий",
+          "en": "Category Theory",
+          "url": "/db/math/category-theory",
+          "url_en": "/en/db/math/category-theory",
+          "items": [
+            {
+              "ru": "Категории",
+              "en": "Categories",
+              "url": "/db/math/categories",
+              "url_en": "/en/db/math/categories"
+            },
+            {
+              "ru": "Функторы и лемма Йонеды",
+              "en": "Functors and the Yoneda Lemma",
+              "url": "/db/math/functors-yoneda",
+              "url_en": "/en/db/math/functors-yoneda"
+            },
+            {
+              "ru": "Категория систем",
+              "en": "The Category of Systems",
+              "url": "/db/math/category-of-systems",
+              "url_en": "/en/db/math/category-of-systems"
+            },
+            {
+              "ru": "Сопряжения и монады",
+              "en": "Adjunctions and Monads",
+              "url": "/db/math/adjunctions-monads",
+              "url_en": "/en/db/math/adjunctions-monads"
+            },
+            {
+              "ru": "Пределы, процессы, топосы",
+              "en": "Limits, Processes, Topoi",
+              "url": "/db/math/limits-topoi",
+              "url_en": "/en/db/math/limits-topoi"
+            },
+            {
+              "ru": "Теория Систем как категория",
+              "en": "The Theory of Systems as a Category",
+              "url": "/db/math/tos-as-category",
+              "url_en": "/en/db/math/tos-as-category"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logic",
+      "ru": "Логика",
+      "en": "Logic",
+      "url": "/db/logic",
+      "url_en": "/en/db/logic",
+      "items": [
+        {
+          "ru": "Тождество",
+          "en": "Identity",
+          "url": "/db/logic/identity-code",
+          "url_en": "/en/db/logic/identity-code"
+        },
+        {
+          "ru": "Непротиворечие",
+          "en": "Non-Contradiction",
+          "url": "/db/logic/non-contradiction-code",
+          "url_en": "/en/db/logic/non-contradiction-code"
+        },
+        {
+          "ru": "Исключённое третье",
+          "en": "Excluded Middle",
+          "url": "/db/logic/excluded-middle-code",
+          "url_en": "/en/db/logic/excluded-middle-code"
+        },
+        {
+          "ru": "Достаточное основание",
+          "en": "Sufficient Reason",
+          "url": "/db/logic/sufficient-reason-code",
+          "url_en": "/en/db/logic/sufficient-reason-code"
+        },
+        {
+          "ru": "Порядок",
+          "en": "Order",
+          "url": "/db/logic/order-code",
+          "url_en": "/en/db/logic/order-code"
+        },
+        {
+          "ru": "Философия",
+          "en": "Philosophy",
+          "url": "/db/logic/philosophy-code",
+          "url_en": "/en/db/logic/philosophy-code"
+        }
+      ]
+    },
+    {
+      "id": "folders",
+      "ru": "Папки кода",
+      "en": "Code folders",
+      "url": null,
+      "url_en": null,
+      "items": [
+        {
+          "ru": "Architecture_of_Reasoning",
+          "en": "Architecture_of_Reasoning",
+          "url": "/db/architecture_of_reasoning",
+          "url_en": "/en/db/architecture_of_reasoning"
+        },
+        {
+          "ru": "src",
+          "en": "src",
+          "url": "/db/src",
+          "url_en": "/en/db/src",
+          "items": [
+            {
+              "ru": "acoustics",
+              "en": "acoustics",
+              "url": "/db/src/acoustics",
+              "url_en": "/en/db/src/acoustics"
+            },
+            {
+              "ru": "algebra",
+              "en": "algebra",
+              "url": "/db/src/algebra",
+              "url_en": "/en/db/src/algebra"
+            },
+            {
+              "ru": "analysis",
+              "en": "analysis",
+              "url": "/db/src/analysis",
+              "url_en": "/en/db/src/analysis"
+            },
+            {
+              "ru": "arrow",
+              "en": "arrow",
+              "url": "/db/src/arrow",
+              "url_en": "/en/db/src/arrow"
+            },
+            {
+              "ru": "casimir_branch",
+              "en": "casimir_branch",
+              "url": "/db/src/casimir_branch",
+              "url_en": "/en/db/src/casimir_branch"
+            },
+            {
+              "ru": "category",
+              "en": "category",
+              "url": "/db/src/category",
+              "url_en": "/en/db/src/category"
+            },
+            {
+              "ru": "combinatorics",
+              "en": "combinatorics",
+              "url": "/db/src/combinatorics",
+              "url_en": "/en/db/src/combinatorics"
+            },
+            {
+              "ru": "cosmological",
+              "en": "cosmological",
+              "url": "/db/src/cosmological",
+              "url_en": "/en/db/src/cosmological"
+            },
+            {
+              "ru": "cosmology_ext",
+              "en": "cosmology_ext",
+              "url": "/db/src/cosmology_ext",
+              "url_en": "/en/db/src/cosmology_ext"
+            },
+            {
+              "ru": "crown",
+              "en": "crown",
+              "url": "/db/src/crown",
+              "url_en": "/en/db/src/crown"
+            },
+            {
+              "ru": "cs",
+              "en": "cs",
+              "url": "/db/src/cs",
+              "url_en": "/en/db/src/cs"
+            },
+            {
+              "ru": "decoherence",
+              "en": "decoherence",
+              "url": "/db/src/decoherence",
+              "url_en": "/en/db/src/decoherence"
+            },
+            {
+              "ru": "entanglement",
+              "en": "entanglement",
+              "url": "/db/src/entanglement",
+              "url_en": "/en/db/src/entanglement"
+            },
+            {
+              "ru": "error_correction",
+              "en": "error_correction",
+              "url": "/db/src/error_correction",
+              "url_en": "/en/db/src/error_correction"
+            },
+            {
+              "ru": "ethics",
+              "en": "ethics",
+              "url": "/db/src/ethics",
+              "url_en": "/en/db/src/ethics"
+            },
+            {
+              "ru": "experimental",
+              "en": "experimental",
+              "url": "/db/src/experimental",
+              "url_en": "/en/db/src/experimental"
+            },
+            {
+              "ru": "extraction",
+              "en": "extraction",
+              "url": "/db/src/extraction",
+              "url_en": "/en/db/src/extraction"
+            },
+            {
+              "ru": "fermions",
+              "en": "fermions",
+              "url": "/db/src/fermions",
+              "url_en": "/en/db/src/fermions"
+            },
+            {
+              "ru": "foundation",
+              "en": "foundation",
+              "url": "/db/src/foundation",
+              "url_en": "/en/db/src/foundation"
+            },
+            {
+              "ru": "gauge",
+              "en": "gauge",
+              "url": "/db/src/gauge",
+              "url_en": "/en/db/src/gauge"
+            },
+            {
+              "ru": "geometry",
+              "en": "geometry",
+              "url": "/db/src/geometry",
+              "url_en": "/en/db/src/geometry"
+            },
+            {
+              "ru": "gravity",
+              "en": "gravity",
+              "url": "/db/src/gravity",
+              "url_en": "/en/db/src/gravity"
+            },
+            {
+              "ru": "information",
+              "en": "information",
+              "url": "/db/src/information",
+              "url_en": "/en/db/src/information"
+            },
+            {
+              "ru": "ionization",
+              "en": "ionization",
+              "url": "/db/src/ionization",
+              "url_en": "/en/db/src/ionization"
+            },
+            {
+              "ru": "lattice",
+              "en": "lattice",
+              "url": "/db/src/lattice",
+              "url_en": "/en/db/src/lattice"
+            },
+            {
+              "ru": "light",
+              "en": "light",
+              "url": "/db/src/light",
+              "url_en": "/en/db/src/light"
+            },
+            {
+              "ru": "linalg",
+              "en": "linalg",
+              "url": "/db/src/linalg",
+              "url_en": "/en/db/src/linalg"
+            },
+            {
+              "ru": "navier_stokes",
+              "en": "navier_stokes",
+              "url": "/db/src/navier_stokes",
+              "url_en": "/en/db/src/navier_stokes"
+            },
+            {
+              "ru": "nonstandard",
+              "en": "nonstandard",
+              "url": "/db/src/nonstandard",
+              "url_en": "/en/db/src/nonstandard"
+            },
+            {
+              "ru": "numbertheory",
+              "en": "numbertheory",
+              "url": "/db/src/numbertheory",
+              "url_en": "/en/db/src/numbertheory"
+            },
+            {
+              "ru": "physics",
+              "en": "physics",
+              "url": "/db/src/physics",
+              "url_en": "/en/db/src/physics"
+            },
+            {
+              "ru": "process",
+              "en": "process",
+              "url": "/db/src/process",
+              "url_en": "/en/db/src/process"
+            },
+            {
+              "ru": "process_qm",
+              "en": "process_qm",
+              "url": "/db/src/process_qm",
+              "url_en": "/en/db/src/process_qm"
+            },
+            {
+              "ru": "projective",
+              "en": "projective",
+              "url": "/db/src/projective",
+              "url_en": "/en/db/src/projective"
+            },
+            {
+              "ru": "settheory",
+              "en": "settheory",
+              "url": "/db/src/settheory",
+              "url_en": "/en/db/src/settheory"
+            },
+            {
+              "ru": "stdlib",
+              "en": "stdlib",
+              "url": "/db/src/stdlib",
+              "url_en": "/en/db/src/stdlib"
+            },
+            {
+              "ru": "synthesis",
+              "en": "synthesis",
+              "url": "/db/src/synthesis",
+              "url_en": "/en/db/src/synthesis"
+            },
+            {
+              "ru": "thermal",
+              "en": "thermal",
+              "url": "/db/src/thermal",
+              "url_en": "/en/db/src/thermal"
+            },
+            {
+              "ru": "zeta",
+              "en": "zeta",
+              "url": "/db/src/zeta",
+              "url_en": "/en/db/src/zeta"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

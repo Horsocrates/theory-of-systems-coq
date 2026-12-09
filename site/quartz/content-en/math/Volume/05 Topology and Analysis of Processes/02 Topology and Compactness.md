@@ -450,6 +450,6 @@ Chapter 5.2 has taken the topology of processes from the open ball to the cluste
 
 Part: [[05 Topology and Analysis of Processes|Part V. Topology and Analysis of Processes]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Logic]] · [[Formalization]]
+Concepts: [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/05 Topology and Analysis of Processes/01 Metric on Processes|Chapter 1. Metric on Processes]] · [[math/Volume/05 Topology and Analysis of Processes/03 Continuity|Chapter 3. Continuity]] →

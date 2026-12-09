@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/algebra/index|Algebra]]: 2 subtopics. The text is assembled from sections of chapters 11.3, 11.4 and 12.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -27,7 +27,7 @@ The same demarcation as everywhere in Part XI: finite order is an Element; irrat
 
 *Roots of unity ($i$: $ℤ_4$, $\omega$: $ℤ_3$) are Element-roles of finite multiplicative order, finitely actual, unlike the role-limits $\sqrt2,\varphi$. Order 3 is rationally realizable (a unit quaternion), order 5 is a role-limit (golden).*
 
-**Formalization of the subtopic:** [[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[math/db/src/stdlib/CliffordCeiling.v.md|CliffordCeiling.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
+**Formalization of the subtopic:** [[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[db/src/stdlib/CliffordCeiling.v.md|CliffordCeiling.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
 
 ## The crystallographic restriction
 
@@ -57,15 +57,15 @@ This is *the same* $\sqrt5$ that in 12.1 ruled out the regular pentagon on $ℤ^
 
 *Only rotations of orders $1,2,3,4,6$ preserve a lattice: the integer trace ${}=2\cos\theta\in\{-2,…,2\}$; the axis $5$ requires $2\cos72^\circ$—a root of $x^2+x-1$ with no rational solution. The same $\sqrt5$ that rules out the pentagon (12.1).*
 
-**Formalization of the subtopic:** [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/NivenGeneral.v.md|NivenGeneral.v]] · [[math/db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]]
+**Formalization of the subtopic:** [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/NivenGeneral.v.md|NivenGeneral.v]] · [[db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]]
 
 ## Formalization of the Topic
 
-11 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/groups-symmetry|formalization database]].
+11 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/groups-symmetry|formalization database]].
 
-[[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/stdlib/CliffordCeiling.v.md|CliffordCeiling.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[math/db/src/stdlib/NivenGeneral.v.md|NivenGeneral.v]] · [[math/db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
+[[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/algebra/QuadraticFieldsQ.v.md|QuadraticFieldsQ.v]] · [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/stdlib/CliffordCeiling.v.md|CliffordCeiling.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[db/src/stdlib/NivenGeneral.v.md|NivenGeneral.v]] · [[db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

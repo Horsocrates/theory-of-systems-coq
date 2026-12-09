@@ -160,7 +160,7 @@ plugins:
     options:
       sortFn: |
         (a, b) => {
-          const w = { "путь-мудрости": 0.5, "устав": 1, "этический-кодекс": 1.5, "библиотека": 2, "контакты": 99, "направления": 10, "логика": 51, "метафизика": 52, "теория-систем": 53, "эпистемология": 54, "этика": 55, "социальные-системы": 55.5, "архитектура-рассуждения": 56, "math": 57, "пролог": 42, "вопрос": 43, "каталог-ошибок": 90, "каталог-парадоксов": 91, "формализация": 14, "физика": 15, "тождество": 71, "непротиворечие": 72, "исключённое-третье": 73, "достаточное-основание": 74, "порядок": 75, "философия": 76, "восприятие": 31, "структурные-парадоксы": 81, "дефектные-парадоксы": 82, "не-парадоксы": 83 };
+          const w = { "путь-мудрости": 0.5, "устав": 1, "этический-кодекс": 1.5, "библиотека": 2, "контакты": 99, "направления": 10, "logic": 51, "metaphysics": 52, "theory-of-systems": 53, "epistemology": 54, "ethics": 55, "social-systems": 55.5, "architecture-of-reasoning": 56, "math": 57, "пролог": 42, "вопрос": 43, "каталог-ошибок": 90, "каталог-парадоксов": 91, "формализация": 14, "физика": 15, "тождество": 71, "непротиворечие": 72, "исключённое-третье": 73, "достаточное-основание": 74, "порядок": 75, "философия": 76, "восприятие": 31, "структурные-парадоксы": 81, "дефектные-парадоксы": 82, "не-парадоксы": 83 };
           const wa = w[a.slugSegment] ?? 50;
           const wb = w[b.slugSegment] ?? 50;
           if (wa !== wb) return wa - wb;
@@ -170,9 +170,9 @@ plugins:
           return a.isFolder ? -1 : 1;
         }
       filterFn: |
-        (node) => node.slugSegment !== "tags" && !node.slugSegments.includes("том-математика") && !(node.slugSegments.includes("каталог-ошибок") && node.slugSegment !== "каталог-ошибок" && !/^0[1-5]-/.test(node.slugSegment) && !/^[1-5]\.[0-9a-z]+-/.test(node.slugSegment)) && !(node.slugSegments.includes("каталог-парадоксов") && node.slugSegment !== "каталог-парадоксов" && !["структурные-парадоксы", "дефектные-парадоксы", "не-парадоксы"].includes(node.slugSegment)) && !(node.slugSegments.includes("архитектура-размышления") && node.slugSegment !== "архитектура-размышления")
+        (node) => node.slugSegment !== "tags" && node.slugSegments[0] !== "db" && !node.slugSegments.includes("том-математика") && !(node.slugSegments.includes("каталог-ошибок") && node.slugSegment !== "каталог-ошибок" && !/^0[1-5]-/.test(node.slugSegment) && !/^[1-5]\.[0-9a-z]+-/.test(node.slugSegment)) && !(node.slugSegments.includes("каталог-парадоксов") && node.slugSegment !== "каталог-парадоксов" && !["структурные-парадоксы", "дефектные-парадоксы", "не-парадоксы"].includes(node.slugSegment)) && !(node.slugSegments.includes("архитектура-размышления") && node.slugSegment !== "архитектура-размышления")
       mapFn: |
-        (node) => { if (node.slugSegment === "math" || node.slugSegment === "эпистемология" || node.slugSegment === "структурные-парадоксы" || node.slugSegment === "дефектные-парадоксы" || node.slugSegment === "не-парадоксы") { node.isFolder = false; } return node; }
+        (node) => { if (node.slugSegment === "math" || node.slugSegment === "logic" || node.slugSegment === "social-systems" || node.slugSegment === "architecture-of-reasoning" || node.slugSegment === "ethics" || node.slugSegment === "epistemology" || node.slugSegment === "theory-of-systems" || node.slugSegment === "metaphysics" || node.slugSegment === "направления" || node.slugSegment === "структурные-парадоксы" || node.slugSegment === "дефектные-парадоксы" || node.slugSegment === "не-парадоксы") { node.isFolder = false; } return node; }
     layout:
       position: left
       priority: 50

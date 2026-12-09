@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/algebra/index|Algebra]]: 4 subtopics. The text is assembled from sections of chapters 11.5 and 11.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -54,7 +54,7 @@ The larger the subgroup, the smaller the fixed field; the reversal of inclusion 
 
 *For $ℚ[\sqrt2,\sqrt3]$ an explicit table of the Galois correspondence has been built: four explicit automorphisms (the group $V_4$), the computed fixed subfields ($ℚ[\sqrt3],ℚ[\sqrt2],ℚ[\sqrt6],ℚ$), and the order-reversing matching subgroup$ \leftrightarrow$ subfield—the maps and subfields themselves, not a numerical shadow.*
 
-**Formalization of the subtopic:** [[math/db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]]
+**Formalization of the subtopic:** [[db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]]
 
 ## The symmetry group of the roots: from S₃ to S₅
 
@@ -70,7 +70,7 @@ For the *general quintic* (an equation of degree 5) the Galois group is $S_5$ of
 
 *The Galois group is the role-symmetry of the roots; for degree $n$, a subgroup of $S_n$. $S_3$ is noncommutative (concretely), and for the quintic the group is $S_5$ ($120$), with the simple nonabelian $A_5$ ($60$). The jump $S_4\to S_5$ is the Abel–Ruffini threshold.*
 
-**Formalization of the subtopic:** [[math/db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[math/db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]]
+**Formalization of the subtopic:** [[db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]]
 
 ## The unsolvability of the quintic
 
@@ -94,7 +94,7 @@ Now the quintic—in the *classical reading* on top of the engine. For $A_5$ the
 
 *Solvability ${}={}$ the derived series reaches $\{e\}$; a perfect (self-derived) group does not. The theorem (0 axioms): a perfect nonabelian/nontrivial group is not solvable. The application to the quintic ($A_5$ perfect $\Rightarrow S_5$ not solvable) goes on top of the engine as a classical reading with explicit premises (the simplicity/perfectness of $A_5$, $A_5$ as the commutator subgroup of $S_5$); the engine itself is complete.*
 
-**Formalization of the subtopic:** [[math/db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]]
+**Formalization of the subtopic:** [[db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]]
 
 ## Galois in the Theory of Systems: the unified picture and the map of boundaries
 
@@ -131,7 +131,7 @@ The main result of the map—and of the whole part. *In the formalized algebraic
 
 *The map of boundaries has three layers: built (0 axioms, including the closure-as-process); labor backlog (the abstract functor, the simplicity of $A_5$, the full Abel–Ruffini); the prices of Part X (choice, the continuum, which $ℚ$ does not pay). There is no new P4 exclusion—unlike in Part X.*
 
-**Formalization of the subtopic:** [[math/db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## E/R/R Analysis
 
@@ -184,11 +184,11 @@ Let us gather the whole part in the generating order.
 
 ## Formalization of the Topic
 
-18 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/galois-theory|formalization database]].
+18 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/galois-theory|formalization database]].
 
-[[math/db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[math/db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[math/db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[math/db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[math/db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[math/db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[math/db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[math/db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[math/db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[math/db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[math/db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[math/db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[math/db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[math/db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/algebra/FieldExtension.v.md|FieldExtension.v]] · [[db/src/algebra/FieldQ23.v.md|FieldQ23.v]] · [[db/src/algebra/GaloisCorrespondence.v.md|GaloisCorrespondence.v]] · [[db/src/algebra/GaloisCorrespondenceQ23.v.md|GaloisCorrespondenceQ23.v]] · [[db/src/algebra/GaloisDegreeQ23.v.md|GaloisDegreeQ23.v]] · [[db/src/algebra/GaloisGroup.v.md|GaloisGroup.v]] · [[db/src/algebra/GaloisQ23.v.md|GaloisQ23.v]] · [[db/src/algebra/PermutationGroups.v.md|PermutationGroups.v]] · [[db/src/algebra/PrimeField.v.md|PrimeField.v]] · [[db/src/algebra/QuadraticTower.v.md|QuadraticTower.v]] · [[db/src/algebra/QuinticUnsolvable.v.md|QuinticUnsolvable.v]] · [[db/src/algebra/RationalRootTest.v.md|RationalRootTest.v]] · [[db/src/algebra/SolvableGroup.v.md|SolvableGroup.v]] · [[db/src/foundation/H1AlgebraicDecider.v.md|H1AlgebraicDecider.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/HurwitzTower.v.md|HurwitzTower.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

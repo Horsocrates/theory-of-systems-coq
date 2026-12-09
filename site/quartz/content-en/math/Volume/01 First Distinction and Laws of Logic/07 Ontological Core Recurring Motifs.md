@@ -742,6 +742,6 @@ program; the volume continues with their application.
 
 Part: [[01 First Distinction and Laws of Logic|Part I. The First Distinction and the Laws of Logic]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Order]] · [[Paradox]] · [[Logic]] · [[Formalization]]
+Concepts: [[Order]] · [[Paradox]] · [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/01 First Distinction and Laws of Logic/06 Axiomatic Minimum and Status Mechanism|Chapter 6. The Axiomatic Minimum and the Status Mechanism]] · [[math/Volume/02 Natural Numbers/01 Primacy of One|Chapter 1. The Primacy of One—Part II]] →

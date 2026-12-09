@@ -4,7 +4,7 @@ description: "Числа › Иррациональные числа: √2 и б
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/numbers/index|«Числа»]]: 6 подтем. Текст собран из разделов глав 3.4, 5.1 и 20.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -193,7 +193,7 @@ $r \cdot r = 2$ не выполняется ни одной позицией с�
 Что же он такое? К этому вопросу глава переходит, и ответ на него
 составляет её существо.
 
-**Формализация подтемы:** [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
+**Формализация подтемы:** [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
 
 ## √2 как роль-предел — роль без позиции
 
@@ -294,7 +294,7 @@ $r \cdot r = 2$ выполняется не элементом, а *систем
 из чего он состоит, какими ролями связаны его составляющие и каким
 правилом он держится.
 
-**Формализация подтемы:** [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
+**Формализация подтемы:** [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]]
 
 ## Корень из двух как процесс; цепная дробь
 
@@ -695,7 +695,7 @@ $\sqrt{2}$, глава пользуется словами *класс*, *сем
 рациональных чисел. То свойство их устройства, которое делает правило
 сходимости выполнимым, разбирает следующий раздел.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[math/db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[math/db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]]
+**Формализация подтемы:** [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]]
 
 ## Архимедово свойство
 
@@ -914,7 +914,7 @@ $1/1024 < 1/1000$. Числа в среднем столбце не угадан
 статус аксиом проверяется по конкретной теореме, а не приписывается
 файлу или главе оптом.
 
-**Формализация подтемы:** [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Формализация подтемы:** [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## Сжимающиеся интервалы и процесс Коши
 
@@ -1044,7 +1044,7 @@ $\varepsilon$ — и процесс укажет шаг, после которо
 сходимости; они доказаны (§ 4.7). На этом Часть III доходит до своего предела: процесс как
 самостоятельный предмет и несчётность процессов — предмет Части IV.*
 
-**Формализация подтемы:** [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## √2, √3, √5 как препятствия финитизации
 
@@ -1089,11 +1089,11 @@ $\varepsilon$ — и процесс укажет шаг, после которо
 
 ## Формализация темы
 
-17 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/irrational-numbers|базе формализации]].
+17 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/irrational-numbers|базе формализации]].
 
-[[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[math/db/src/foundation/DecidableBoundaryQ.v.md|DecidableBoundaryQ.v]] · [[math/db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[math/db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Approx.v.md|Sqrt2Approx.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[math/db/src/stdlib/GeneralSqrt.v.md|GeneralSqrt.v]] · [[math/db/src/stdlib/PellDichotomy.v.md|PellDichotomy.v]] · [[math/db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[math/db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[math/db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/Archimedean_ERR.v.md|Archimedean_ERR.v]] · [[db/src/foundation/DecidableBoundaryQ.v.md|DecidableBoundaryQ.v]] · [[db/src/foundation/GapPythagoreanBoundary.v.md|GapPythagoreanBoundary.v]] · [[db/src/foundation/MonicRationalRoot.v.md|MonicRationalRoot.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Approx.v.md|Sqrt2Approx.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/stdlib/ContinuedFractions.v.md|ContinuedFractions.v]] · [[db/src/stdlib/GeneralSqrt.v.md|GeneralSqrt.v]] · [[db/src/stdlib/PellDichotomy.v.md|PellDichotomy.v]] · [[db/src/stdlib/ProcessRefinement.v.md|ProcessRefinement.v]] · [[db/src/stdlib/qphysics/QPhysicsProcesses.v.md|QPhysicsProcesses.v]] · [[db/src/stdlib/RefinementSqrt.v.md|RefinementSqrt.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

@@ -4,7 +4,7 @@ description: "Дискретная математика › Комбинатор
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/discrete/index|«Дискретная математика»]]: 5 подтем. Текст собран из разделов глав 10.6, 17.1 и 18.4 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -53,7 +53,7 @@ $\binom{n}{k}=\binom{n}{n-k}$ — это тождество *двух спосо
 в разных доменах. Его бесконечный родственник (если бесконечно много предметов разложено по конечному числу ящиков, в каком-то ящике их бесконечно много) живёт уже на стороне предела-роли — к нему мы вернёмся во
 флагмане главы.
 
-**Формализация подтемы:** [[math/db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]]
+**Формализация подтемы:** [[db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]]
 
 ## Производящие функции
 
@@ -91,7 +91,7 @@ $$
 *порождает* свои коэффициенты правилом, и комбинаторное тождество есть
 доказанное свойство этого правила, а не совпадение готовых рядов.
 
-**Формализация подтемы:** [[math/db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]]
+**Формализация подтемы:** [[db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]]
 
 ## Конечное — элемент, бесконечное — роль-предел
 
@@ -209,7 +209,7 @@ $\le 1$), а для произвольных конечных деревьев �
 
 *Без выбора доказуемы wqo-результаты (леммы Хигмана и Диксона — в полной общности для любого конечного алфавита, любой размерности $d$ и гибрида $\Sigma^*\times\mathbb{N}^d$, без аксиом; Крускал — для конкретных семейств без аксиом, для произвольных конечных деревьев ценой L3) и детерминированность конечных деревьев игры; для игр конечной длины с бесконечным числом ходов стратегию приходится извлекать — ценой L3 и L4. Полная теорема Крускала стоит на исключённом третьем: выбор в ней заменён закреплённым порядком (L5).*
 
-**Формализация подтемы:** [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/WqoProcessDecidable.v.md|WqoProcessDecidable.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/WqoProcessDecidable.v.md|WqoProcessDecidable.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Разбор E/R/R
 
@@ -290,11 +290,11 @@ $ℕ$-мерой), и метод (минимально-плохой выбор) 
 
 ## Формализация темы
 
-12 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/combinatorics|базе формализации]].
+12 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/combinatorics|базе формализации]].
 
-[[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/WqoProcessDecidable.v.md|WqoProcessDecidable.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/WqoProcessDecidable.v.md|WqoProcessDecidable.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

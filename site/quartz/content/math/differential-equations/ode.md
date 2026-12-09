@@ -4,7 +4,7 @@ description: "Дифференциальные уравнения и матем�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/differential-equations/index|«Дифференциальные уравнения и математическая физика»]]: 9 подтем. Текст собран из разделов глав 8.1, 8.2, 8.3, 8.4 и 8.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -157,7 +157,7 @@ $y^{(m+1)} = \Phi(y^{(m)})$. Каждая итерация — функция, �
 `Print Assumptions`: «closed under the global context»). Завершённого предела
 формальный слой не строит: он — роль-предел, не актуализируемый как функция-объект.*
 
-**Формализация подтемы:** [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[math/db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[math/db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[math/db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[math/db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · и ещё 5 — в [[math/db/ode|базе формализации]]
+**Формализация подтемы:** [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · и ещё 5 — в [[db/math/ode|базе формализации]]
 
 ## Метод Эйлера на рациональной сетке
 
@@ -271,7 +271,7 @@ $e \approx 2{,}718$ — но путь, а не пункт назначения: 
 рациональный Элемент, вычислимый точно, а $e$ — роль-предел, к которому процесс
 измельчения направлен.
 
-**Формализация подтемы:** [[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]]
+**Формализация подтемы:** [[db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]]
 
 ## Теорема Пикара–Линделёфа
 
@@ -435,7 +435,7 @@ $N{+}1$ итерацию.[^18]
 продолжений, к которому ведёт повторное применение локальной теоремы; как завершённый
 объект на всём времени оно не строится.*
 
-**Формализация подтемы:** [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]]
+**Формализация подтемы:** [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[db/src/SeriesConvergence.v.md|SeriesConvergence.v]]
 
 ## Единственность и непрерывная зависимость
 
@@ -489,7 +489,7 @@ $$
 чувствительности. Устойчивость — не отсутствие расхождения, а его
 *контролируемость*: конечный множитель на конечном интервале.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[math/db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]]
+**Формализация подтемы:** [[db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]]
 
 ## Неравенство Гронуолла
 
@@ -555,7 +555,7 @@ $\varepsilon$-сходимость самой лестницы множител�
 $\lvert\Delta_n\rvert \le (1+Lh)^n\lvert\Delta_0\rvert$; актуальна конечная оценка,
 $e^{Lt}$ — её роль-предел.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[math/db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[math/db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]]
+**Формализация подтемы:** [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]]
 
 ## Линейные уравнения — рост и затухание
 
@@ -602,7 +602,7 @@ $y_0 (1-\alpha h)^n$, и завершённая убывающая экспон�
 правила; в обоих решение есть процесс множителей, а завершённая экспонента —
 роль-предел.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[math/db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]]
+**Формализация подтемы:** [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]]
 
 ## Системы уравнений и гармонический осциллятор
 
@@ -640,7 +640,7 @@ $u_{k+1}-u_k=\tfrac{h}{2}J(u_{k+1}+u_k)$, для которого тождест
 сетке — честный рациональный Элемент. $\cos$ и
 $\sin$ — роль-пределы векторного процесса, как $e$ — роль-предел скалярного.*
 
-**Формализация подтемы:** [[math/db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[math/db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[math/db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[math/db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]]
+**Формализация подтемы:** [[db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]]
 
 ## Применения — динамика цены
 
@@ -675,7 +675,7 @@ $\varepsilon$, если больше — растёт.[^37]
 липшицевым условием того же типа, что и сходимость Пикара — единый E/R/R-механизм работает
 и в чистой, и в прикладной задаче.*
 
-**Формализация подтемы:** [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[math/db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]]
+**Формализация подтемы:** [[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]]
 
 ## Единая структура ОДУ
 
@@ -1046,11 +1046,11 @@ $y'=y$), линейные уравнения и затухание, систем
 
 ## Формализация темы
 
-34 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/ode|базе формализации]].
+34 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/ode|базе формализации]].
 
-[[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[math/db/src/foundation/KnowledgeDeterminacy.v.md|KnowledgeDeterminacy.v]] · [[math/db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[math/db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[math/db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[math/db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[math/db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[math/db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[math/db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[math/db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[math/db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[math/db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[math/db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[math/db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[math/db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[math/db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[math/db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[math/db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[math/db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[math/db/src/stdlib/LyapunovProcess.v.md|LyapunovProcess.v]] · [[math/db/src/stdlib/ODE.v.md|ODE.v]] · [[math/db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/foundation/ERRDynamicsLyapunov.v.md|ERRDynamicsLyapunov.v]] · [[db/src/foundation/KnowledgeDeterminacy.v.md|KnowledgeDeterminacy.v]] · [[db/src/foundation/RoleLimitSpecies.v.md|RoleLimitSpecies.v]] · [[db/src/physics/HarmonicOscillator.v.md|HarmonicOscillator.v]] · [[db/src/process/PriceDynamicsODE.v.md|PriceDynamicsODE.v]] · [[db/src/process/PriceDynamicsStability.v.md|PriceDynamicsStability.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEulerRefinement.v.md|ProcessEulerRefinement.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/process/ProcessGronwall.v.md|ProcessGronwall.v]] · [[db/src/process/ProcessGronwallInequality.v.md|ProcessGronwallInequality.v]] · [[db/src/process/ProcessODE.v.md|ProcessODE.v]] · [[db/src/process/ProcessODEExamples.v.md|ProcessODEExamples.v]] · [[db/src/process/ProcessODELinearLaws.v.md|ProcessODELinearLaws.v]] · [[db/src/process/ProcessODEStability.v.md|ProcessODEStability.v]] · [[db/src/process/ProcessODESystem.v.md|ProcessODESystem.v]] · [[db/src/process/ProcessOperatorSpectrumEvolution.v.md|ProcessOperatorSpectrumEvolution.v]] · [[db/src/process/ProcessPicard.v.md|ProcessPicard.v]] · [[db/src/process/ProcessPicardGridSolution.v.md|ProcessPicardGridSolution.v]] · [[db/src/process/ProcessPicardLipschitz.v.md|ProcessPicardLipschitz.v]] · [[db/src/process/ProcessPicardOperator.v.md|ProcessPicardOperator.v]] · [[db/src/process/ProcessPicardStepContraction.v.md|ProcessPicardStepContraction.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[db/src/stdlib/ComplexOscillator.v.md|ComplexOscillator.v]] · [[db/src/stdlib/LyapunovProcess.v.md|LyapunovProcess.v]] · [[db/src/stdlib/ODE.v.md|ODE.v]] · [[db/src/stdlib/OscillatorRational.v.md|OscillatorRational.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

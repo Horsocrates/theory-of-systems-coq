@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/analysis/index|Analysis]]: 6 subtopics. The text is assembled from sections of chapter 5.4 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -140,7 +140,7 @@ From here the chapter proceeds as follows. § 4.2: the basic rules of differenti
 
 There are three supporting files. `Differentiation.v`: the division-free criterion and the rules. `ProcessDerivative.v`: the derivative as a process and the bridge to the criterion. `MeanValueTheorem.v`: the grid mean value theorem and its corollaries. All three declare the status “AXIOMS: none” in their headers; the chapter gives in § 4.8 the precise caveat on what this header means and what it does not.
 
-**Formalization of the subtopic:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Rules of differentiation
 
@@ -270,7 +270,7 @@ $$
 
 The part linear in $h$ is exactly $L_f g(x)+f(x)L_g$, the slope from the product rule. And the term $L_f L_g h^2$ is the quadratic remainder, and it is precisely this term that goes into $o(h)$. This is the same theme as in § 4.4.1, where the error of the square turned out to equal $h^2$: whenever a first-order approximation interacts with itself through multiplication, a remainder of order $h^2$ appears, and the definition $o(h)$ is arranged exactly so as to absorb such a remainder.
 
-**Formalization of the subtopic:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]]
+**Formalization of the subtopic:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/SeriesConvergence.v.md|SeriesConvergence.v]]
 
 ## Differentiability and continuity
 
@@ -299,7 +299,7 @@ The summary of the section is one line of hierarchy: differentiability is strict
 
 We present $|x|$ precisely as standard intuition, not as a separate Rocq theorem: there is no lemma of the form “$|x|$ is not differentiable at zero” in `Differentiation.v`, and it should not be attributed to the repository. The same example shows clearly why the process `deriv_process` of § 4.1.4—with positive steps only—cannot be a self-standing definition of the derivative: for $|x|$ at zero the right difference quotients converge to $1$, and the process `deriv_process` would be a Cauchy process, whereas there is no two-sided derivative. Only the two-sided criterion `has_derivative` gives the full definition. The substantive summary is this: the chapter has climbed one step—from the continuity of § 5.3 to smoothness. From here on, this step carries the rules of differentiation.
 
-**Formalization of the subtopic:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]]
+**Formalization of the subtopic:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]]
 
 ## Uniqueness of the derivative and Fermat's theorem
 
@@ -352,7 +352,7 @@ An honest remark on the status of this lemma (the Part V safeguard: loud names a
 
 The chapter does not go into the theory of gradient descent itself—the convergence of the weights, the rate, the choice of $\eta$: that is the material of `GradientDescent.v` and, possibly, of a separate future chapter. One thing matters here—the identification of the direction of the step with the derivative of the quadratic loss; with this the bridge is exhausted.
 
-**Formalization of the subtopic:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/GradientDescent.v.md|GradientDescent.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]]
+**Formalization of the subtopic:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/GradientDescent.v.md|GradientDescent.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]]
 
 ## The mean value theorem
 
@@ -420,7 +420,7 @@ The idea of the proof is *telescoping*. The total increment from $a$ to the end 
 
 Let us name the result honestly (the Part V safeguard). This is a grid *corollary* of the mean value theorem: an estimate of the total increment through an upper bound of the derivative—*not* the classical mean value theorem with a point $c$. The picture is completed by the lemma `walk_endpoint_qeq`: the end of the walk chain with step $(b-a)/(N+1)$ is `Qeq`-equal to the right endpoint $b$; that is, the grid really does traverse the whole interval from $a$ to $b$.
 
-**Formalization of the subtopic:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]]
+**Formalization of the subtopic:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]]
 
 ## Monotonicity and Lipschitz bounds from the derivative
 
@@ -464,15 +464,15 @@ In substance: for the square, that very “point $c$” of the classical theorem
 
 One honest remark about the file. `MeanValueTheorem.v` ends with the lemma `mvt_quadratic_midpoint`—without the final block of `Check` and `Print Assumptions` that is present, for example, in `Differentiation.v`. This is *not* a sign that the proofs are incomplete: all eighteen lemmas of the file are closed with `Qed`. It is only the absence of a summary axiom audit at the end of the file; such an audit for the theorem one needs is run separately with the command `Print Assumptions`.
 
-**Formalization of the subtopic:** [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]]
+**Formalization of the subtopic:** [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]]
 
 ## Formalization of the Topic
 
-15 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/differential-calculus|formalization database]].
+15 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/differential-calculus|formalization database]].
 
-[[math/db/src/analysis/LHopital.v.md|LHopital.v]] · [[math/db/src/Differentiation.v.md|Differentiation.v]] · [[math/db/src/EVT_idx.v.md|EVT_idx.v]] · [[math/db/src/GradientDescent.v.md|GradientDescent.v]] · [[math/db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[math/db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[math/db/src/process/ProcessTaylor.v.md|ProcessTaylor.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[math/db/src/stdlib/Topology.v.md|Topology.v]] · [[math/db/src/TaylorSeries.v.md|TaylorSeries.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/analysis/LHopital.v.md|LHopital.v]] · [[db/src/Differentiation.v.md|Differentiation.v]] · [[db/src/EVT_idx.v.md|EVT_idx.v]] · [[db/src/GradientDescent.v.md|GradientDescent.v]] · [[db/src/MeanValueTheorem.v.md|MeanValueTheorem.v]] · [[db/src/MonotoneConvergence.v.md|MonotoneConvergence.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivative.v.md|ProcessDerivative.v]] · [[db/src/process/ProcessTaylor.v.md|ProcessTaylor.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/SeriesConvergence.v.md|SeriesConvergence.v]] · [[db/src/stdlib/Topology.v.md|Topology.v]] · [[db/src/TaylorSeries.v.md|TaylorSeries.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

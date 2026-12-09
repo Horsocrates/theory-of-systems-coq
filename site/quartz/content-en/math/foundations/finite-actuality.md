@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/foundations/index|Foundations of Mathematics]]: 10 subtopics. The text is assembled from sections of chapters 2.2, 4.1, 4.6, 20.1, 20.2, 20.4, 20.5 and 20.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -262,7 +262,7 @@ The present chapter has been a philosophical-methodological introduction to all 
 
 *$P4$ is the principle of Finite Actuality: every system is finite at any moment, and infinity is a property of process, not of object. In substance it is derived from $L1$ and $L5$, and the three positions of the volume (operational divisibility, the set as a mode, positive existence) are its facets; that completed infinity “does not exist” is a conclusion from the principle, not the principle itself. In $P4$ three levels should be distinguished: the ontological principle; its formal process trace `P4_formalized`, proved in Rocq (Cauchy processes exist; sum and product preserve the Cauchy property); and the incompatibility theorems, which show that completed infinity is incompatible with $P4$ stage-boundedness under special definitions. These levels are a support of the principle, not its full equivalent. ToS has two fundamental logical axioms, $L3$ and $L4$; neither the Axiom of Infinity nor the set-theoretic Axiom of Choice is among them, which is recorded by a documented meta-audit. The formalization develops the relation of $P4$ to the classical axioms in two layers: dispensability (the work of an axiom can be done without it—shown for infinity, finite choice, transfinite recursion, and $\Pi^1_1$-comprehension) and incompatibility (completed infinity, as formalized, contradicts $P4$ stage-boundedness given the bridge—conditional but rigorous theorems). At the same time $P4$ leaves the main body of mathematics working: numbers, finite collections, induction, constructive proofs, processes, and process analysis. ToS is constructivism with classical logic—a combination possible because $L3$ speaks of the completed act of distinction, and $P4$ of an infinite collection; ToS separates these two stances into different levels. From $P4$ it follows that a real number is not originally a ready point—the point is recovered later as a mode of consideration of processes; what a real number is originally—a process—and how this process is built as a type is shown by Chapter 4.2.*
 
-**Formalization of the subtopic:** [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[math/db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## The infinity of the natural numbers as a scheme
 
@@ -324,7 +324,7 @@ Further, the potential understanding of infinity is the very thing that allowed 
 
 With this the cardinal path is complete. The chapter has shown: counting is the recording of the number of performed distinctions; the form of multiplicity is the list; the presence of a number is its realizability by a list of distinctions; every number is realizable; induction grows out of the repeatability of the act; and the infinity of the series is the potential infinity of the construction, by $P4$. One last thing remains: to see that the path traveled here independently by ToS coincides with a long-standing line of thought about number as a multiplicity of one. With this the chapter concludes.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]]
+**Formalization of the subtopic:** [[db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]]
 
 ## P4 and the classical axioms
 
@@ -432,7 +432,7 @@ And analysis is built on processes. Chapter III.4 has already shown how $\sqrt{2
 
 Let us draw up the balance. $P4$ leaves: the natural numbers, integers, and rationals; finite collections and operations on them; induction, recursion, strong induction; constructive proofs of existence; processes and the whole of analysis built on processes. This is not a remainder that survived the cutting off, but the *main body* of mathematics. $P4$ cuts off completed infinity—an object that on closer inspection (§ 1.5) turns out to be either unnecessary or incompatible with the accepted ontology. What is cut off, in other words, is not a working part of mathematics but a definite assumption about the nature of the infinite—an assumption without which the working part stands perfectly well. What exactly is lost in the process, and why the loss is not burdensome, is the subject not of the present chapter but of Chapter 4.6, which closes Part IV; here it is enough to say that the balance of cutting off and preserving comes out decisively in favor of preserving.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]]
+**Formalization of the subtopic:** [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]]
 
 ## P4 and Brouwer's intuitionism
 
@@ -472,7 +472,7 @@ It is worth stating what this reasoning does *not* assert. It does not claim a m
 
 In the landscape of the foundations of mathematics ToS therefore occupies a place of its own—between classical formalism, for which completed infinity is the primary material, and intuitionism, for which classical logic is unacceptable. ToS takes logic from the first and ontology from the second, and shows that such a combination is free of contradiction. A detailed placement of ToS among the other approaches to foundations is the subject of Chapter 4.6; here it is enough that this place exists and that it is distinctive.
 
-**Formalization of the subtopic:** [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## P4 as a filter: the strength of derivation
 
@@ -847,7 +847,7 @@ This catalog is a map of the way, not an admission of failure. Each
 problem is named because it *can* be named exactly: it follows from what
 has already been built and awaits formalization.
 
-**Formalization of the subtopic:** [[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[math/db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[math/db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · and 6 more in the [[math/db/finite-actuality|formalization database]]
+**Formalization of the subtopic:** [[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · and 6 more in the [[db/math/finite-actuality|formalization database]]
 
 ## The finitization boundary: a terminating process and its role-limit
 
@@ -1003,7 +1003,7 @@ The flagship is the only illusory construction with a proved theorem. The Banach
 
 *This verdict was already at work in the nonstandard part (Chapter 6 of Part XIX, the registry of constructions “beyond the boundary”); here it is a **volume-wide** sorting: removable scaffolding versus phantom, over everything the volume has produced.*
 
-**Formalization of the subtopic:** [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]]
+**Formalization of the subtopic:** [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]]
 
 ## The process reading of mathematics: the object becomes a process
 
@@ -1096,7 +1096,7 @@ And finally, the honestly named horizons—content that the volume *names* but d
 
 *The horizon is neither a wall nor a failure. It is the edge of the constructed, named honestly: mathematically, as the uncompleted, not as the hushed-up.*
 
-**Formalization of the subtopic:** [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
+**Formalization of the subtopic:** [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]]
 
 ## E/R/R Analysis
 
@@ -1191,11 +1191,11 @@ And—the final word. The volume has gone from number-as-process to the concludi
 
 ## Formalization of the Topic
 
-32 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/finite-actuality|formalization database]].
+32 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/finite-actuality|formalization database]].
 
-[[math/db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[math/db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[math/db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[math/db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[math/db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[math/db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
+[[db/src/analysis/Sqrt2Irrational.v.md|Sqrt2Irrational.v]] · [[db/src/CauchyProcessBridge.v.md|CauchyProcessBridge.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[db/src/foundation/CountingStages.v.md|CountingStages.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/foundation/RecordingIsBedrock.v.md|RecordingIsBedrock.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessAxiomAudit.v.md|ProcessAxiomAudit.v]] · [[db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDerivedVsConsistent.v.md|ProcessDerivedVsConsistent.v]] · [[db/src/process/ProcessEquivLimit.v.md|ProcessEquivLimit.v]] · [[db/src/process/ProcessFourPrinciples.v.md|ProcessFourPrinciples.v]] · [[db/src/process/ProcessOpenQuestions.v.md|ProcessOpenQuestions.v]] · [[db/src/process/ProcessUncountable.v.md|ProcessUncountable.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/Sqrt2Processes.v.md|Sqrt2Processes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

@@ -4,7 +4,7 @@ description: "Анализ › Гармонический анализ: Орто
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 14 подтем. Текст собран из разделов глав 7.1, 7.2, 7.3, 7.4 и 7.5 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -81,7 +81,7 @@ $c_k$.[^4]
 $\inner{e_k}{\cdot}$ приписывает функции. Разложение — это процесс снятия таких
 координат, направление за направлением.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessBestApproximation.v.md|ProcessBestApproximation.v]] · [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
+**Формализация подтемы:** [[db/src/process/ProcessBestApproximation.v.md|ProcessBestApproximation.v]] · [[db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
 
 ## Неравенство Бесселя и наилучшее приближение
 
@@ -180,7 +180,7 @@ $\{e_k\}$ частичная сумма Фурье $P_K$ минимизируе�
 есть Парсеваль, есть полнота. Для полной конечной системы цель достигается за конечное
 число шагов точно; бесконечный же случай — предел этого процесса, граница.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
+**Формализация подтемы:** [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
 
 ## Равенство Парсеваля и полнота
 
@@ -244,7 +244,7 @@ $\sum_{k<2} c_k^2 = 3^2 + 4^2 = 25 = \norm{f}^2$ — полнота на дву�
 чтобы вести теорию рядов Фурье как теорию *усечений* (Глава 7.4), не вызывая к
 существованию завершённый ряд.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[math/db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]]
+**Формализация подтемы:** [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]]
 
 ## Преобразование Уолша–Адамара
 
@@ -379,7 +379,7 @@ $\pm1$, которая *вычисляется*. Там, где тригоном
 причём каждая её предпосылка —
 $\inner{e_i}{e_j}=N\delta_{ij}$ — не постулат, а доказанное равенство.[^20]
 
-**Формализация подтемы:** [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[math/db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]]
+**Формализация подтемы:** [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]]
 
 ## Функции Уолша — характеры булева куба
 
@@ -428,7 +428,7 @@ $\oplus$ в умножение. «Частота» $i$ — не число, а *
 и доказана *для всех* $2^k$ — через переиндексацию конечной суммы под
 XOR-биекцией — а разворачивается в Главе 7.5.[^22]
 
-**Формализация подтемы:** [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[math/db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[math/db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[math/db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]]
+**Формализация подтемы:** [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]]
 
 ## Сохранение энергии — дискретный Планшерель
 
@@ -480,7 +480,7 @@ $1/\sqrt N$, делающий $H/\sqrt N$ изометрией, рационал
 структура вентиля (инволюция, суперпозиция) доказана над ℚ[√2], а в ℚ остаются
 $H(Hf)=2f$ и квадрат амплитуды $1/2$.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]]
+**Формализация подтемы:** [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]]
 
 ## Тригонометрия и комплексное ДПФ — где граница
 
@@ -634,7 +634,7 @@ $k+k'<N$ условие $k+k'\equiv0$ совпадает с $k+k'=0$. В кла�
 завершённого объекта (здесь — от группы с трансцендентными характерами) с сохранением
 всего конструктивного содержания.
 
-**Формализация подтемы:** [[math/db/src/analysis/FourierBasis.v.md|FourierBasis.v]] · [[math/db/src/analysis/FourierBranchSynthesis.v.md|FourierBranchSynthesis.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]] · [[math/db/src/process/ProcessDiscreteTrig.v.md|ProcessDiscreteTrig.v]] · [[math/db/src/process/ProcessFourierSeriesL2.v.md|ProcessFourierSeriesL2.v]] · [[math/db/src/process/ProcessGaussianQ.v.md|ProcessGaussianQ.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]] · [[math/db/src/stdlib/ChebyshevConnection.v.md|ChebyshevConnection.v]] · [[math/db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[math/db/src/stdlib/GaussianMUB.v.md|GaussianMUB.v]] · и ещё 2 — в [[math/db/harmonic-analysis|базе формализации]]
+**Формализация подтемы:** [[db/src/analysis/FourierBasis.v.md|FourierBasis.v]] · [[db/src/analysis/FourierBranchSynthesis.v.md|FourierBranchSynthesis.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]] · [[db/src/process/ProcessDiscreteTrig.v.md|ProcessDiscreteTrig.v]] · [[db/src/process/ProcessFourierSeriesL2.v.md|ProcessFourierSeriesL2.v]] · [[db/src/process/ProcessGaussianQ.v.md|ProcessGaussianQ.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]] · [[db/src/stdlib/ChebyshevConnection.v.md|ChebyshevConnection.v]] · [[db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[db/src/stdlib/GaussianMUB.v.md|GaussianMUB.v]] · и ещё 2 — в [[db/math/harmonic-analysis|базе формализации]]
 
 ## Ряды Фурье в L² — сходимость усечений
 
@@ -725,7 +725,7 @@ $$
 при Парсевале. Каждый шаг есть точное рациональное тождество; завершённого предела для
 этих утверждений не требуется.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[math/db/src/process/ProcessFourierConvergenceStd.v.md|ProcessFourierConvergenceStd.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
+**Формализация подтемы:** [[db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[db/src/process/ProcessFourierConvergenceStd.v.md|ProcessFourierConvergenceStd.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]]
 
 ## Система Хаара
 
@@ -821,7 +821,7 @@ $$
 
 *Линейное усечение по первым $K$ и нелинейный отбор лучших $K$ строго разведены и оба доказаны над ℚ: лучшие $K$ минимизируют ошибку среди всех $K$-членных масок, убывают как $1/K$ по теореме Стечкина, а при квантовании с шагом $\Delta$ образуют точный пифагоров баланс усечения и шума квантования.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[math/db/src/process/ProcessWalshCompaction.v.md|ProcessWalshCompaction.v]] · [[math/db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]]
+**Формализация подтемы:** [[db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[db/src/process/ProcessWalshCompaction.v.md|ProcessWalshCompaction.v]] · [[db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]]
 
 ## Быстрое преобразование
 
@@ -843,7 +843,7 @@ $O(N\log N)$ операций. Так устроен быстрый Уолш (а
 
 *Быстрый Уолш и круговой алгоритм Кули–Тьюки — процессы-алгоритмы, доказанно равные своим матричным преобразованиям для всех $N=2^k$: первый — над ℚ за $k\cdot2^k$ сложений и вычитаний, второй — над $\mathbb{Q}[x]/(x^{2^{k-1}}+1)$ за $k\cdot2^{k-1}$ поворотных бабочек.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessFastWalsh.v.md|ProcessFastWalsh.v]] · [[math/db/src/process/ProcessFastWalshCost.v.md|ProcessFastWalshCost.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]]
+**Формализация подтемы:** [[db/src/process/ProcessFastWalsh.v.md|ProcessFastWalsh.v]] · [[db/src/process/ProcessFastWalshCost.v.md|ProcessFastWalshCost.v]] · [[db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]]
 
 ## Свёртка
 
@@ -880,7 +880,7 @@ $$
 
 *Теорема о свёртке — печать настоящего Фурье — доказана в обоих конечных мирах: диадическая $H(f\ast g)=(Hf)\cdot(Hg)$ над ℚ для всех $2^k$ и циклическая $\mathcal{F}_N(f\ast_N g)=(\mathcal{F}_N f)\cdot(\mathcal{F}_N g)$ над $\mathbb{Q}[x]/(\Phi_N(x))$ для всех $N\ge1$.*
 
-**Формализация подтемы:** [[math/db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[math/db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[math/db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]]
+**Формализация подтемы:** [[db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]]
 
 ## Рациональный гармонический анализ — итог
 
@@ -931,7 +931,7 @@ $\mathrm{w}_i(a\oplus b)=\mathrm{w}_i(a)\mathrm{w}_i(b)$, вырождение �
 к дифференциальным уравнениям на процессах,— сохраняя сквозной метод тома: всякий
 аналитический объект есть процесс, доводимый до любой точности, а не завершённый объект.
 
-**Формализация подтемы:** [[math/db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]]
+**Формализация подтемы:** [[db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]]
 
 ## Разбор E/R/R
 
@@ -1250,11 +1250,11 @@ $N=2^k$. Под P4 стоимость как метаобъект и завер�
 
 ## Формализация темы
 
-48 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/harmonic-analysis|базе формализации]].
+48 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/harmonic-analysis|базе формализации]].
 
-[[math/db/src/analysis/FourierBasis.v.md|FourierBasis.v]] · [[math/db/src/analysis/FourierBranchSynthesis.v.md|FourierBranchSynthesis.v]] · [[math/db/src/process/ProcessBestApproximation.v.md|ProcessBestApproximation.v]] · [[math/db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]] · [[math/db/src/process/ProcessDiscreteTrig.v.md|ProcessDiscreteTrig.v]] · [[math/db/src/process/ProcessFastWalsh.v.md|ProcessFastWalsh.v]] · [[math/db/src/process/ProcessFastWalshCost.v.md|ProcessFastWalshCost.v]] · [[math/db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[math/db/src/process/ProcessFourierConvergenceStd.v.md|ProcessFourierConvergenceStd.v]] · [[math/db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[math/db/src/process/ProcessFourierSeriesL2.v.md|ProcessFourierSeriesL2.v]] · [[math/db/src/process/ProcessFourierSynthesis.v.md|ProcessFourierSynthesis.v]] · [[math/db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[math/db/src/process/ProcessGaussianQ.v.md|ProcessGaussianQ.v]] · [[math/db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[math/db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[math/db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[math/db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[math/db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[math/db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[math/db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[math/db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[math/db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[math/db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[math/db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[math/db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[math/db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[math/db/src/process/ProcessWalshCompaction.v.md|ProcessWalshCompaction.v]] · [[math/db/src/process/ProcessWalshConvolution.v.md|ProcessWalshConvolution.v]] · [[math/db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[math/db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]] · [[math/db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]] · [[math/db/src/stdlib/ChebyshevConnection.v.md|ChebyshevConnection.v]] · [[math/db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[math/db/src/stdlib/compression/CompressionPipeline.v.md|CompressionPipeline.v]] · [[math/db/src/stdlib/compression/SpectralCompression.v.md|SpectralCompression.v]] · [[math/db/src/stdlib/compression/VerifiedQuantization.v.md|VerifiedQuantization.v]] · [[math/db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[math/db/src/stdlib/GaussianMUB.v.md|GaussianMUB.v]] · [[math/db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]] · [[math/db/src/stdlib/PiSynthesis.v.md|PiSynthesis.v]] · [[math/db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]] · [[math/db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[math/db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[math/db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/analysis/FourierBasis.v.md|FourierBasis.v]] · [[db/src/analysis/FourierBranchSynthesis.v.md|FourierBranchSynthesis.v]] · [[db/src/process/ProcessBestApproximation.v.md|ProcessBestApproximation.v]] · [[db/src/process/ProcessCompactSpectral.v.md|ProcessCompactSpectral.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessDiscreteCharacters.v.md|ProcessDiscreteCharacters.v]] · [[db/src/process/ProcessDiscreteTrig.v.md|ProcessDiscreteTrig.v]] · [[db/src/process/ProcessFastWalsh.v.md|ProcessFastWalsh.v]] · [[db/src/process/ProcessFastWalshCost.v.md|ProcessFastWalshCost.v]] · [[db/src/process/ProcessFourierCompression.v.md|ProcessFourierCompression.v]] · [[db/src/process/ProcessFourierConvergenceStd.v.md|ProcessFourierConvergenceStd.v]] · [[db/src/process/ProcessFourierON.v.md|ProcessFourierON.v]] · [[db/src/process/ProcessFourierSeriesL2.v.md|ProcessFourierSeriesL2.v]] · [[db/src/process/ProcessFourierSynthesis.v.md|ProcessFourierSynthesis.v]] · [[db/src/process/ProcessFubiniGeneral.v.md|ProcessFubiniGeneral.v]] · [[db/src/process/ProcessGaussianQ.v.md|ProcessGaussianQ.v]] · [[db/src/process/ProcessHadamardGate.v.md|ProcessHadamardGate.v]] · [[db/src/process/ProcessHadamardGateSqrt2.v.md|ProcessHadamardGateSqrt2.v]] · [[db/src/process/ProcessIntegral.v.md|ProcessIntegral.v]] · [[db/src/process/ProcessL1Integrable.v.md|ProcessL1Integrable.v]] · [[db/src/process/ProcessL2BesselGeneral.v.md|ProcessL2BesselGeneral.v]] · [[db/src/process/ProcessL2Orthonormal.v.md|ProcessL2Orthonormal.v]] · [[db/src/process/ProcessL2Parseval.v.md|ProcessL2Parseval.v]] · [[db/src/process/ProcessL2RieszFischer.v.md|ProcessL2RieszFischer.v]] · [[db/src/process/ProcessMCT.v.md|ProcessMCT.v]] · [[db/src/process/ProcessOrthogonalWalsh.v.md|ProcessOrthogonalWalsh.v]] · [[db/src/process/ProcessOrthonormalFourier.v.md|ProcessOrthonormalFourier.v]] · [[db/src/process/ProcessSelfAdjointSpectral.v.md|ProcessSelfAdjointSpectral.v]] · [[db/src/process/ProcessWalshCharacter.v.md|ProcessWalshCharacter.v]] · [[db/src/process/ProcessWalshCompaction.v.md|ProcessWalshCompaction.v]] · [[db/src/process/ProcessWalshConvolution.v.md|ProcessWalshConvolution.v]] · [[db/src/process/ProcessWalshConvolutionGeneral.v.md|ProcessWalshConvolutionGeneral.v]] · [[db/src/process/ProcessWalshHadamard.v.md|ProcessWalshHadamard.v]] · [[db/src/process/ProcessWalshReconstruction.v.md|ProcessWalshReconstruction.v]] · [[db/src/stdlib/ChebyshevConnection.v.md|ChebyshevConnection.v]] · [[db/src/stdlib/CliffordField.v.md|CliffordField.v]] · [[db/src/stdlib/compression/CompressionPipeline.v.md|CompressionPipeline.v]] · [[db/src/stdlib/compression/SpectralCompression.v.md|SpectralCompression.v]] · [[db/src/stdlib/compression/VerifiedQuantization.v.md|VerifiedQuantization.v]] · [[db/src/stdlib/EisensteinMUB.v.md|EisensteinMUB.v]] · [[db/src/stdlib/GaussianMUB.v.md|GaussianMUB.v]] · [[db/src/stdlib/NivenRationalCosine.v.md|NivenRationalCosine.v]] · [[db/src/stdlib/PiSynthesis.v.md|PiSynthesis.v]] · [[db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]] · [[db/src/stdlib/WalshHadamardN.v.md|WalshHadamardN.v]] · [[db/src/stdlib/WalshOrthogonality.v.md|WalshOrthogonality.v]] · [[db/src/stdlib/WalshQuantum.v.md|WalshQuantum.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

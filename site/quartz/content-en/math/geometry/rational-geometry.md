@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/geometry/index|Geometry]]: 3 subtopics. The text is assembled from sections of chapter 12.1 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -26,7 +26,7 @@ Behind both examples stands one classical mechanism—*Diophantus’s chord meth
 
 *A point is a rational coordinate (finite data); a figure is the role of a set of rational points under a defining rule, enumerable (the Pythagorean tree, stereography, Diophantus’s chord), not a continuum given in advance.*
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[math/db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[math/db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
 
 ## Root obstructions: where the rational runs out
 
@@ -42,7 +42,7 @@ At the same time, $60^\circ$ geometry is *not lost*—it simply lives on a *diff
 
 *The edges of rational geometry are theorems: no equilateral triangle on $ℤ^2$ ($\sqrt3$), no regular pentagon ($\sqrt5$, which also rules out the fivefold axis); but $60^\circ$ is rational on the hexagonal lattice (Eisenstein). The lattice is a rule; the irrational beyond its edge is a role-limit.*
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[math/db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[math/db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]]
 
 ## Lattices and Pick's formula
 
@@ -62,7 +62,7 @@ The same shift is visible in the *shoelace formula*: the area of a polygon with 
 
 *On the lattice, area is controlled finitely and in integers: Pick’s formula is checked in the basic cases, and the shoelace formula gives rational area. Measure is an Element quantity; the completed integral over a continuum body is a role-limit (12.6), whereas the process integral as finite accumulation has already been built in Part V.*
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/PickTheorem.v.md|PickTheorem.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/PickTheorem.v.md|PickTheorem.v]]
 
 ## E/R/R Analysis
 
@@ -92,11 +92,11 @@ Let us assemble the structure of the chapter in the generating order.
 
 ## Formalization of the Topic
 
-15 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/rational-geometry|formalization database]].
+15 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/rational-geometry|formalization database]].
 
-[[math/db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[math/db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[math/db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[math/db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[math/db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[math/db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[math/db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]] · [[math/db/src/stdlib/PickTheorem.v.md|PickTheorem.v]] · [[math/db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[math/db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
+[[db/src/analysis/Sqrt3Irrational.v.md|Sqrt3Irrational.v]] · [[db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[db/src/geometry/DiscreteGaussBonnet.v.md|DiscreteGaussBonnet.v]] · [[db/src/geometry/DiscreteGeodesic.v.md|DiscreteGeodesic.v]] · [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[db/src/stdlib/ConicDuality.v.md|ConicDuality.v]] · [[db/src/stdlib/CrystallographicOrders.v.md|CrystallographicOrders.v]] · [[db/src/stdlib/CrystallographicRestriction.v.md|CrystallographicRestriction.v]] · [[db/src/stdlib/EisensteinTriples.v.md|EisensteinTriples.v]] · [[db/src/stdlib/LatticeEquilateral.v.md|LatticeEquilateral.v]] · [[db/src/stdlib/LatticePolygons.v.md|LatticePolygons.v]] · [[db/src/stdlib/PickTheorem.v.md|PickTheorem.v]] · [[db/src/stdlib/PythagoreanTree.v.md|PythagoreanTree.v]] · [[db/src/stdlib/RationalSphere.v.md|RationalSphere.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

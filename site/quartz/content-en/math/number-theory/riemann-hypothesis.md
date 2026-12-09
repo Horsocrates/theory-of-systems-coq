@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/number-theory/index|Number Theory]]: 6 subtopics. The text is assembled from sections of chapters 13.4, 13.5, 13.6 and 13.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -52,7 +52,7 @@ The functional equation is a model of a deep mathematical symmetry that replaces
 
 In the case of zeta the symmetry $s\leftrightarrow 1-s$ links the convergent regime ($\Re s>1$, the Euler product) with the regime beyond the region of convergence ($\Re s<0$, the trivial zeros) through the critical strip. These analogies are cultural context, not formal statements; we give them to show *what kind* of object the functional equation is, and why it is taken as the structural axis of the theory.
 
-**Formalization of the subtopic:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[math/db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
+**Formalization of the subtopic:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/stdlib/TComplex.v.md|TComplex.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
 
 ## The trivial zeros
 
@@ -126,7 +126,7 @@ The zero-free region is a ladder toward the Riemann Hypothesis:
 
 Progress in widening the zero-free region is progress in the direction of RH; this is an active field. In ToS the rational core is machine-checked (the trig inequality, the pole estimate, the counting process), while the regions themselves in their full complex form are a classical reading on top of this core. In addition, a *process framework* is set up for the zeros of the truncated $\zeta_N$: perturbations, a crude counter, the geometry of the reflection, and the fixed critical line; the formulation about *migration* toward $\Re s=1/2$ is a mathematical/process reading, not a theorem about all the zeros of $\zeta_N$.[^6]
 
-**Formalization of the subtopic:** [[math/db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[math/db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[math/db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[math/db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]]
+**Formalization of the subtopic:** [[db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]]
 
 ## The zero-counting function N(T)
 
@@ -142,7 +142,7 @@ that is, the number of zeros grows roughly like $(T\log T)/(2\pi)$.
 
 In ToS the counting of zeros is a *role-counter*: for each finite $T$ it is a concrete rational bound, not a property of a completed “set of all zeros.” Machine-checked is a *crude* rational control estimate $K\cdot(T+1)$—nonnegative, positive at a nonzero level, and monotone.[^7] This allows one to work with the zeros *algorithmically*: even if “the set of all zeros” is not a completed object, the control estimate gives a concrete number for each $T$.
 
-**Formalization of the subtopic:** [[math/db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]]
+**Formalization of the subtopic:** [[db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]]
 
 ## The von Mangoldt explicit formula
 
@@ -219,7 +219,7 @@ x^{1/2}$, and the bound for the error term worsens. In other words,
 
 This is a classical reading (we do not prove it): the link between the position of the zeros and the precision of the PNT. Operationally what matters is that the *mechanism* is transparent—the closer the zeros are to the critical line, the smaller the oscillations; the explicit formula makes “zeros ${}\leftrightarrow{}$ primes” an explicit dependence, not a mystery.
 
-**Formalization of the subtopic:** [[math/db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[math/db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]]
+**Formalization of the subtopic:** [[db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]]
 
 ## The Riemann hypothesis: three forms
 
@@ -305,15 +305,15 @@ Part XIII has gone from the *primes* (finite, constructive, 0-axiom material) th
 
 The main result is honest: **we have not solved the Riemann Hypothesis, and we say so directly**—but we have formalized its framework, its equivalent forms, and the provable limit of the current method. The spectral side (Hilbert–Pólya, GUE) leads into *physics*, where the language of self-adjointness and the fixed point receives a physical body. With this, “Mathematics” as a process closes its conversation about numbers and passes to the next topic of the volume—carrying the same discipline: to build the proved core, to name the classical reading and the continuum price honestly, and not to pass off the open as solved.
 
-**Formalization of the subtopic:** [[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[math/db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[math/db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
+**Formalization of the subtopic:** [[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
 
 ## Formalization of the Topic
 
-24 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/riemann-hypothesis|formalization database]].
+24 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/riemann-hypothesis|formalization database]].
 
-[[math/db/src/FixedPoint.v.md|FixedPoint.v]] · [[math/db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/stdlib/TComplex.v.md|TComplex.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[math/db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[math/db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[math/db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[math/db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[math/db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[math/db/src/zeta/RH_FinalAssessment.v.md|RH_FinalAssessment.v]] · [[math/db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[math/db/src/zeta/RH_Phase2_Synthesis.v.md|RH_Phase2_Synthesis.v]] · [[math/db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[math/db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[math/db/src/zeta/WeilPositivity.v.md|WeilPositivity.v]] · [[math/db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]] · [[math/db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]] · [[math/db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[math/db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[math/db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
+[[db/src/FixedPoint.v.md|FixedPoint.v]] · [[db/src/foundation/FixedPointTaxonomy.v.md|FixedPointTaxonomy.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/numbertheory/VonMangoldt.v.md|VonMangoldt.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/stdlib/TComplex.v.md|TComplex.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/zeta/ContractionZeros.v.md|ContractionZeros.v]] · [[db/src/zeta/ExplicitFormula.v.md|ExplicitFormula.v]] · [[db/src/zeta/FunctionalEquation.v.md|FunctionalEquation.v]] · [[db/src/zeta/LogZeta.v.md|LogZeta.v]] · [[db/src/zeta/PartialSumZeros.v.md|PartialSumZeros.v]] · [[db/src/zeta/PrimeSumBounds.v.md|PrimeSumBounds.v]] · [[db/src/zeta/RH_FinalAssessment.v.md|RH_FinalAssessment.v]] · [[db/src/zeta/RH_Phase1_Synthesis.v.md|RH_Phase1_Synthesis.v]] · [[db/src/zeta/RH_Phase2_Synthesis.v.md|RH_Phase2_Synthesis.v]] · [[db/src/zeta/RH_Statement.v.md|RH_Statement.v]] · [[db/src/zeta/TrigInequality.v.md|TrigInequality.v]] · [[db/src/zeta/WeilPositivity.v.md|WeilPositivity.v]] · [[db/src/zeta/ZeroCountingProcess.v.md|ZeroCountingProcess.v]] · [[db/src/zeta/ZeroFreeRegion.v.md|ZeroFreeRegion.v]] · [[db/src/zeta/ZeroStructure.v.md|ZeroStructure.v]] · [[db/src/zeta/ZetaProcess.v.md|ZetaProcess.v]] · [[db/src/zeta/ZetaZeros.v.md|ZetaZeros.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

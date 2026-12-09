@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/discrete/index|Discrete Mathematics]]: 5 subtopics. The text is assembled from sections of chapters 10.6, 17.1 and 18.4 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -36,7 +36,7 @@ At the foundation of discrete mathematics lies one modest but universal engine�
 
 What is essential is that this is *the same* engine that works in the pumping of automata and in the Chinese remainder theorem: one finite combinatorial principle manifesting itself in different domains. Its infinite relative (if infinitely many objects are distributed among finitely many boxes, some box holds infinitely many of them) lives already on the role-limit side—we will return to it in the flagship of the chapter.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]]
 
 ## Generating functions
 
@@ -62,7 +62,7 @@ which corresponds to the *formal* generating equation $C(x) = 1 + x C(x)^2$ (at 
 
 The lesson is a process one: a generating function does not “exist” somewhere as a whole—it *generates* its coefficients by a rule, and a combinatorial identity is a proved property of this rule, not a coincidence of ready series.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]]
 
 ## The finite is an element, the infinite is a role-limit
 
@@ -124,7 +124,7 @@ The honest measure is the same everywhere. These results are classically conside
 
 *Without choice, the wqo results (Higman, Kruskal—for concrete families) and finite (Zermelo) determinacy are provable too. These are the constructive cores of “high” theorems, not their full generality.*
 
-**Formalization of the subtopic:** [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/WqoProcessDecidable.v.md|WqoProcessDecidable.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Formalization of the subtopic:** [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/WqoProcessDecidable.v.md|WqoProcessDecidable.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## E/R/R Analysis
 
@@ -168,11 +168,11 @@ Two “walls”—determinacy and wqo—have been rolled back by one device: the
 
 ## Formalization of the Topic
 
-12 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/combinatorics|formalization database]].
+12 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/combinatorics|formalization database]].
 
-[[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/WqoProcessDecidable.v.md|WqoProcessDecidable.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[math/db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[math/db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[math/db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/WqoProcessDecidable.v.md|WqoProcessDecidable.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/FiniteTreeEmbedding.v.md|FiniteTreeEmbedding.v]] · [[db/src/settheory/HigmanLemma.v.md|HigmanLemma.v]] · [[db/src/settheory/KruskalFull.v.md|KruskalFull.v]] · [[db/src/settheory/KruskalTree.v.md|KruskalTree.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/stdlib/CombinatoricsExt.v.md|CombinatoricsExt.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

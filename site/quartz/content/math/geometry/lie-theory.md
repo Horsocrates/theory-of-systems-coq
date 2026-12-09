@@ -4,7 +4,7 @@ description: "Геометрия › Группы и алгебры Ли: Рац
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/geometry/index|«Геометрия»]]: 5 подтем. Текст собран из разделов глав 12.3 и 12.4 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -46,7 +46,7 @@ $45^\circ$ (нужен $\tfrac{\sqrt2}{2}$). Поворот на $60^\circ$ не
 норме, обратный${}=$сопряжённый). Плотная, но $60^\circ/45^\circ$ — не её точки ($\sqrt3,\sqrt2$):
 та же преграда, что в 12.1.*
 
-**Формализация подтемы:** [[math/db/src/stdlib/CircleRotation.v.md|CircleRotation.v]] · [[math/db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
+**Формализация подтемы:** [[db/src/stdlib/CircleRotation.v.md|CircleRotation.v]] · [[db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
 
 ## Кватернионы и накрытие SU(2) → SO(3)
 
@@ -83,7 +83,7 @@ $120^\circ$ вокруг оси $(1,1,1)$ — элемент *порядка 3* 
 $\SU(2)$; сопряжение $q v\bar q$ вращает (изометрия); $q$ и $-q$ дают одно вращение — двойное
 накрытие $\SU(2)\to\SO(3)$. $(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$ — поворот порядка 3.*
 
-**Формализация подтемы:** [[math/db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
+**Формализация подтемы:** [[db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]]
 
 ## Алгебра Ли so(3) над ℚ
 
@@ -129,7 +129,7 @@ $$
 константы $[e_i,e_j]=\varepsilon_{ijk}e_k$, антисимметрия, билинейность, Якоби, неабелевость —
 без предела и без аксиом.*
 
-**Формализация подтемы:** [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]]
+**Формализация подтемы:** [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]]
 
 ## Изоморфизм so(3) ≅ su(2)
 
@@ -154,7 +154,7 @@ $\SU(2)\to\SO(3)$ — отображение $2{:}1$ ($q$ и $-q$ — одно �
 $\SU(2)\to\SO(3)$ глобально (топологически) и инфинитезимально невидимо: у группы и её накрытия
 одна алгебра Ли.*
 
-**Формализация подтемы:** [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]]
+**Формализация подтемы:** [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]]
 
 ## Экспонента и отображение Кэли
 
@@ -199,7 +199,7 @@ $$
 Кэли: в 2D карта окружности, в 3D $R=(I+K)(I-K)^{-1}$ с кольцевым $N^{\mathsf T}N=(1+\norm{v}^2)^2 I$.
 Мост алгебра${}\to{}$группа рационален; полная $\exp$ над $ℝ$ — роль-предел.*
 
-**Формализация подтемы:** [[math/db/src/foundation/CayleyFourierMassBridge.v.md|CayleyFourierMassBridge.v]] · [[math/db/src/foundation/CayleyGeometrySpectralBridge.v.md|CayleyGeometrySpectralBridge.v]] · [[math/db/src/foundation/ThreeFifthsUnification.v.md|ThreeFifthsUnification.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
+**Формализация подтемы:** [[db/src/foundation/CayleyFourierMassBridge.v.md|CayleyFourierMassBridge.v]] · [[db/src/foundation/CayleyGeometrySpectralBridge.v.md|CayleyGeometrySpectralBridge.v]] · [[db/src/foundation/ThreeFifthsUnification.v.md|ThreeFifthsUnification.v]] · [[db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
 
 ## Разбор E/R/R
 
@@ -270,11 +270,11 @@ $\det N=(1+\norm{v}^2)^3$ дают после нормировки $R\in\SO(3,�
 
 ## Формализация темы
 
-14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/lie-theory|базе формализации]].
+14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/lie-theory|базе формализации]].
 
-[[math/db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[math/db/src/foundation/CayleyFourierMassBridge.v.md|CayleyFourierMassBridge.v]] · [[math/db/src/foundation/CayleyGeometrySpectralBridge.v.md|CayleyGeometrySpectralBridge.v]] · [[math/db/src/foundation/ThreeFifthsUnification.v.md|ThreeFifthsUnification.v]] · [[math/db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[math/db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[math/db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[math/db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[math/db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[math/db/src/stdlib/CircleRotation.v.md|CircleRotation.v]] · [[math/db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[math/db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]] · [[math/db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]] · [[math/db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
+[[db/src/algebra/NormTowerUnits.v.md|NormTowerUnits.v]] · [[db/src/foundation/CayleyFourierMassBridge.v.md|CayleyFourierMassBridge.v]] · [[db/src/foundation/CayleyGeometrySpectralBridge.v.md|CayleyGeometrySpectralBridge.v]] · [[db/src/foundation/ThreeFifthsUnification.v.md|ThreeFifthsUnification.v]] · [[db/src/gauge/SU2Group.v.md|SU2Group.v]] · [[db/src/geometry/CayleySO3.v.md|CayleySO3.v]] · [[db/src/geometry/LieAlgebraSO3.v.md|LieAlgebraSO3.v]] · [[db/src/geometry/QuaternionRotation.v.md|QuaternionRotation.v]] · [[db/src/geometry/RationalSO3.v.md|RationalSO3.v]] · [[db/src/stdlib/CircleRotation.v.md|CircleRotation.v]] · [[db/src/stdlib/GroupTheory.v.md|GroupTheory.v]] · [[db/src/stdlib/PythagoreanTriples.v.md|PythagoreanTriples.v]] · [[db/src/stdlib/RationalQuaternions.v.md|RationalQuaternions.v]] · [[db/src/stdlib/RationalRotationGroup.v.md|RationalRotationGroup.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

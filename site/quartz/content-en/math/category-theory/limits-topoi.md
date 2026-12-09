@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/category-theory/index|Category Theory]]: 3 subtopics. The text is assembled from sections of chapter 14.6 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -42,7 +42,7 @@ $$
 
 The same lesson runs through the whole volume: $ℝ$ is a process (Part IV), $\overline{ℚ}$ is a tower without a maximal rung (Part XI), a manifold is a process (Part XII). Categorically it is named in one phrase: **the colimit is the process itself, not a completed object over and above it**. Potential infinity (the process) takes the place of actual infinity (the completed colimit)—exactly what P4 requires.
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]]
 
 ## The process category
 
@@ -51,7 +51,7 @@ The same lesson runs through the whole volume: $ℝ$ is a process (Part IV), $\o
 When processes are packaged into a *category* (the objects are processes, the morphisms are consistent maps), L3 comes into play: the formalization of the process category *imports* `Classical`.
 [^2] This is an honest boundary of tier: the *elementary* process definitions are simple, but already the Cauchy equalizer (`equalizer_cauchy`) and the like rest on the ℚ-Cauchy analysis, and that analysis imports `Classical`. Therefore we *conservatively* assign the process side to the `classic` tier rather than to “0 axioms”; the exact status of particular lemmas is verified via `Print Assumptions` (the map of boundaries is in 14.7).
 
-**Formalization of the subtopic:** [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[math/db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[math/db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
+**Formalization of the subtopic:** [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
 
 ## Setoids as a topos
 
@@ -89,15 +89,15 @@ The classifier classifies *respecting predicates* (constructive subsetoids), *no
 
 **P4 in both readings.**  The topos constructions are P4 to the same extent as the process ones. The product is *finitely actual* (a pair is a finite bearer); the exponential $B^A$ is a *role-level* internal hom (a setoid with pointwise equality), *not* a cardinal operation on completed sets (cf. Part X); $\Omega=(Prop,\leftrightarrow)$ (at the level of the setoid layer) is an object of values with logical equivalence, *not* “the set of all subsets.” The universal property is everywhere a *rule* of unique factorization, not a completed object over all cones. Both readings are one P4 movement: *the potential instead of the actual*.
 
-**Formalization of the subtopic:** [[math/db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[math/db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[math/db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[math/db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[math/db/src/category/SetoidProducts.v.md|SetoidProducts.v]]
+**Formalization of the subtopic:** [[db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[db/src/category/SetoidProducts.v.md|SetoidProducts.v]]
 
 ## Formalization of the Topic
 
-9 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/limits-topoi|formalization database]].
+9 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/limits-topoi|formalization database]].
 
-[[math/db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[math/db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[math/db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[math/db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[math/db/src/category/SetoidProducts.v.md|SetoidProducts.v]] · [[math/db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[math/db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[math/db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[math/db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
+[[db/src/category/SetoidClassifier.v.md|SetoidClassifier.v]] · [[db/src/category/SetoidCoproducts.v.md|SetoidCoproducts.v]] · [[db/src/category/SetoidEqualizers.v.md|SetoidEqualizers.v]] · [[db/src/category/SetoidExponential.v.md|SetoidExponential.v]] · [[db/src/category/SetoidProducts.v.md|SetoidProducts.v]] · [[db/src/process/ProcessArithmetic.v.md|ProcessArithmetic.v]] · [[db/src/process/ProcessCategory.v.md|ProcessCategory.v]] · [[db/src/process/ProcessLimitColimit.v.md|ProcessLimitColimit.v]] · [[db/src/process/ProcessUniversalAdjunction.v.md|ProcessUniversalAdjunction.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

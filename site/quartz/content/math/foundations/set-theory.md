@@ -4,7 +4,7 @@ description: "Основания математики › Теория множ�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/foundations/index|«Основания математики»]]: 13 подтем. Текст собран из разделов глав 1.7, 2.2, 4.5, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 18.1 и 19.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -574,7 +574,7 @@ Roles — упорядоченные позиции, Rules — правило с
 что значит «число $n$ есть в системе». Это предмет следующих двух
 разделов.
 
-**Формализация подтемы:** [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Множество как система; принадлежность как роль
 
@@ -599,7 +599,7 @@ $x\in S$ — это `element_at`: занятие $x$-ом позиции вну�
 `element_at` (позиция на уровне ниже). Порядок конституирования: правило уровней
 $\to$ роль членства $\to$ актуальные элементы.*
 
-**Формализация подтемы:** [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/stdlib/TSet.v.md|TSet.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/stdlib/TSet.v.md|TSet.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Счётность как правило-обход
 
@@ -626,7 +626,7 @@ $1,2,3,…$ перечисляет все несократимые положи�
 правилом-обходом (`enum_QPos`); это исполнимая процедура, а не ярлык размера
 готового множества.*
 
-**Формализация подтемы:** [[math/db/src/Countability_Q.v.md|Countability_Q.v]]
+**Формализация подтемы:** [[db/src/Countability_Q.v.md|Countability_Q.v]]
 
 ## Диагональ и несчётность
 
@@ -698,7 +698,7 @@ $2^{ℕ}$ всё конструктивно, включая квантор $\for
 отрезком при заданной скорости сходимости; классична (L3) дихотомия завершённой стороны. Граница финитизации есть граница
 конструктивности.*
 
-**Формализация подтемы:** [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
+**Формализация подтемы:** [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
 ## Сравнение мощностей и теорема Шрёдера–Бернштейна
 
@@ -755,7 +755,7 @@ $…\to a\to f(a)\to…$ под двумя инъекциями. ToS замен�
 биекцию. Завершённая цепь заменена конечной глубиной (P4); цена — L3 и извлечение
 единственного свидетеля, не выбор.*
 
-**Формализация подтемы:** [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Теорема Кантора о мощности
 
@@ -789,7 +789,7 @@ $X\hookrightarrow(X\to\mathtt{bool})$ требует решать равенст
 сюръективно свою bool-степень. Конструктивно (0 аксиом) и о ролях-типах, а не о завершённом
 степенном объекте.*
 
-**Формализация подтемы:** [[math/db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]]
+**Формализация подтемы:** [[db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]]
 
 ## Аксиома выбора — допустимое ядро и запрет
 
@@ -899,7 +899,7 @@ object-форму, но формальный файл фиксирует име�
 сильнее его ненужности. E/R/R-диагноз AC: расклеить законное правило L5 и незаконный
 завершённый граф; сохранить правило, отвергнуть объект.*
 
-**Формализация подтемы:** [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]]
+**Формализация подтемы:** [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]]
 
 ## L4 и аксиома выбора; Банах–Тарский
 
@@ -987,7 +987,7 @@ Element-сторону и честно помечает остальное ка�
 каждая «заграничная» конструкция получает явный статус, а граница «реальное / устранимые леса / фантом»
 проводится машинно.*
 
-**Формализация подтемы:** [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[math/db/src/nonstandard/IllusoryConstructions.v.md|IllusoryConstructions.v]] · [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[db/src/nonstandard/IllusoryConstructions.v.md|IllusoryConstructions.v]] · [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Ординалы как процессы
 
@@ -1039,7 +1039,7 @@ $\mathrm{OLim} f$ несёт роль «взять предел процесса
 роль, а не объект.* Здесь и видно, чем «иерархия как процесс» отличается от
 классической «иерархии как объекта»: индекс подъёма сам процессен.
 
-**Формализация подтемы:** [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/TransfiniteInduction.v.md|TransfiniteInduction.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/settheory/StructuralWellOrdersWithoutChoice.v.md|StructuralWellOrdersWithoutChoice.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[db/src/foundation/TransfiniteInduction.v.md|TransfiniteInduction.v]] · [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/settheory/StructuralWellOrdersWithoutChoice.v.md|StructuralWellOrdersWithoutChoice.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Сильные аксиомы — ATR₀, Π¹₁ и импредикативность
 
@@ -1113,7 +1113,7 @@ $\Pi^1_1$-CA$_0$ и *не* RM-разделение. Допустимое про�
 при P1${}+{}$P4. Вся башня — одно роль-смешение законного прочтения и завершённого
 объекта; P4 держит первое, отводит второе.*
 
-**Формализация подтемы:** [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]]
+**Формализация подтемы:** [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]]
 
 ## Карта аксиомных цен
 
@@ -1248,7 +1248,7 @@ $\Pi^1_1$ — получили единый двухуровневый разб�
 стеной — открытые направления и завершённые объекты, несовместимые с P4. Таков итог
 Части X.*
 
-**Формализация подтемы:** [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/FiniteWqoPigeonhole.v.md|FiniteWqoPigeonhole.v]] · [[math/db/src/foundation/FormerWallsLedger.v.md|FormerWallsLedger.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/PowersetRoleType.v.md|PowersetRoleType.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · и ещё 4 — в [[math/db/set-theory|базе формализации]]
+**Формализация подтемы:** [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/FiniteWqoPigeonhole.v.md|FiniteWqoPigeonhole.v]] · [[db/src/foundation/FormerWallsLedger.v.md|FormerWallsLedger.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/PowersetRoleType.v.md|PowersetRoleType.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · и ещё 4 — в [[db/math/set-theory|базе формализации]]
 
 ## Деревья и дихотомия Кантора–Бендиксона
 
@@ -1559,7 +1559,7 @@ Theorem process_continuum_hypothesis :
 поэтому говорит об отсутствии промежуточного случая, не утверждая
 формальную взаимоисключаемость как доказанную.)
 
-**Формализация подтемы:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]]
+**Формализация подтемы:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]]
 
 ## Континуум-гипотеза — процессное прочтение
 
@@ -1723,7 +1723,7 @@ $L1$ каждый тождествен себе. По $P4$ это *тип* пр�
 *объект* классической картины оказывается *ролью* или
 *правилом* процессной.
 
-**Формализация подтемы:** [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Разбор E/R/R
 
@@ -1888,11 +1888,11 @@ ZFC-фантомы в онтологии ToS стоят сбоку от Element-
 
 ## Формализация темы
 
-44 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/set-theory|базе формализации]].
+44 файла: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/set-theory|базе формализации]].
 
-[[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[math/db/src/foundation/FiniteWqoPigeonhole.v.md|FiniteWqoPigeonhole.v]] · [[math/db/src/foundation/FormerWallsLedger.v.md|FormerWallsLedger.v]] · [[math/db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[math/db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[math/db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[math/db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[math/db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[math/db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[math/db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[math/db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[math/db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[math/db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[math/db/src/foundation/PowersetRoleType.v.md|PowersetRoleType.v]] · [[math/db/src/foundation/TransfiniteInduction.v.md|TransfiniteInduction.v]] · [[math/db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[math/db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[math/db/src/L5Resolution.v.md|L5Resolution.v]] · [[math/db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[math/db/src/nonstandard/IllusoryConstructions.v.md|IllusoryConstructions.v]] · [[math/db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[math/db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[math/db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[math/db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[math/db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[math/db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[math/db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[math/db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[math/db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[math/db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[math/db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[math/db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[math/db/src/settheory/ListModes.v.md|ListModes.v]] · [[math/db/src/settheory/StructuralWellOrdersWithoutChoice.v.md|StructuralWellOrdersWithoutChoice.v]] · [[math/db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[math/db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[math/db/src/stdlib/TSet.v.md|TSet.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[math/db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
+[[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[db/src/foundation/FiniteGameDeterminacy.v.md|FiniteGameDeterminacy.v]] · [[db/src/foundation/FiniteWqoPigeonhole.v.md|FiniteWqoPigeonhole.v]] · [[db/src/foundation/FormerWallsLedger.v.md|FormerWallsLedger.v]] · [[db/src/foundation/Ordinal.v.md|Ordinal.v]] · [[db/src/foundation/OrdinalOrders.v.md|OrdinalOrders.v]] · [[db/src/foundation/P4_Eliminates_AC.v.md|P4_Eliminates_AC.v]] · [[db/src/foundation/P4_Eliminates_ATR.v.md|P4_Eliminates_ATR.v]] · [[db/src/foundation/P4_Eliminates_Infinity.v.md|P4_Eliminates_Infinity.v]] · [[db/src/foundation/P4_Eliminates_Pi11.v.md|P4_Eliminates_Pi11.v]] · [[db/src/foundation/P4CompletedInfinity.v.md|P4CompletedInfinity.v]] · [[db/src/foundation/P4ProhibitionSynthesis.v.md|P4ProhibitionSynthesis.v]] · [[db/src/foundation/P4ProhibitsAC.v.md|P4ProhibitsAC.v]] · [[db/src/foundation/P4ProhibitsImpredicative.v.md|P4ProhibitsImpredicative.v]] · [[db/src/foundation/PowersetRoleType.v.md|PowersetRoleType.v]] · [[db/src/foundation/TransfiniteInduction.v.md|TransfiniteInduction.v]] · [[db/src/foundation/TransfiniteInductionLevel.v.md|TransfiniteInductionLevel.v]] · [[db/src/foundation/ZFCAxiomLedger.v.md|ZFCAxiomLedger.v]] · [[db/src/L5Resolution.v.md|L5Resolution.v]] · [[db/src/nonstandard/GermInfinitesimal.v.md|GermInfinitesimal.v]] · [[db/src/nonstandard/IllusoryConstructions.v.md|IllusoryConstructions.v]] · [[db/src/nonstandard/StandardPart.v.md|StandardPart.v]] · [[db/src/nonstandard/UltrafilterRoleLimit.v.md|UltrafilterRoleLimit.v]] · [[db/src/process/ProcessBinReal.v.md|ProcessBinReal.v]] · [[db/src/ProcessContinuumHypothesis.v.md|ProcessContinuumHypothesis.v]] · [[db/src/ProcessDiagonal.v.md|ProcessDiagonal.v]] · [[db/src/ProcessTypes.v.md|ProcessTypes.v]] · [[db/src/SchroederBernstein_ERR.v.md|SchroederBernstein_ERR.v]] · [[db/src/settheory/BorelDeterminacy.v.md|BorelDeterminacy.v]] · [[db/src/settheory/CantorBendixsonFull.v.md|CantorBendixsonFull.v]] · [[db/src/settheory/CantorTheoremGeneral.v.md|CantorTheoremGeneral.v]] · [[db/src/settheory/CardinalityWithoutChoice.v.md|CardinalityWithoutChoice.v]] · [[db/src/settheory/ChoicePriceMap.v.md|ChoicePriceMap.v]] · [[db/src/settheory/ListModes.v.md|ListModes.v]] · [[db/src/settheory/StructuralWellOrdersWithoutChoice.v.md|StructuralWellOrdersWithoutChoice.v]] · [[db/src/settheory/ZermeloDeterminacy.v.md|ZermeloDeterminacy.v]] · [[db/src/ShrinkingIntervals_ERR.v.md|ShrinkingIntervals_ERR.v]] · [[db/src/stdlib/TSet.v.md|TSet.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]] · [[db/src/UnitIntervalUncountableGeneral.v.md|UnitIntervalUncountableGeneral.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

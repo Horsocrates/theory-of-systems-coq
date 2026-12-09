@@ -157,7 +157,7 @@ In this respect the volume takes a special position relative to the three
 classical strategies. It neither *chooses* among them nor
 *proposes* a fourth strategy as a methodological alternative on a par
 with the previous ones. The present volume works on the ontological basis
-established in [[Metaphysics|“Metaphysics”]], and this basis *already gives an
+established in [[metaphysics/index|“Metaphysics”]], and this basis *already gives an
 answer* to the question of the nature of the starting point—an answer
 that goes beyond methodological choice and moves the discussion into the
 ontological register.
@@ -1104,7 +1104,7 @@ The word “first,” applied to the act of distinction, requires precise
 clarification, since it works in several senses at once, and it is
 important not to confuse them.
 
-**First in the ontology: generating time.**  In [[Metaphysics|“Metaphysics”]], time begins with the first act: “The first act is the first moment: time begins.” Before the first act, Logic and the Source exist, but there are no events; accordingly, there is no sequence; and there is no time either. Time *is born* in the very act of distinction—as the structure of the sequence of acts that starts from the first distinction.
+**First in the ontology: generating time.**  In [[metaphysics/index|“Metaphysics”]], time begins with the first act: “The first act is the first moment: time begins.” Before the first act, Logic and the Source exist, but there are no events; accordingly, there is no sequence; and there is no time either. Time *is born* in the very act of distinction—as the structure of the sequence of acts that starts from the first distinction.
 
 In this sense the act of distinction is *temporally first* in the most
 exact sense of the word: it *generates* time itself as a structure. Not
@@ -1112,7 +1112,7 @@ exact sense of the word: it *generates* time itself as a structure. Not
 first act time begins to be*, and all subsequent distinctions are placed
 along this structure of sequence.
 
-The present volume does not unfold this ontology in its fullness: that is the work of [[Metaphysics|“Metaphysics”]], and a reader who wishes to obtain it should turn to it. But the volume
+The present volume does not unfold this ontology in its fullness: that is the work of [[metaphysics/index|“Metaphysics”]], and a reader who wishes to obtain it should turn to it. But the volume
 *inherits* the result: the act of distinction is the act through which
 time itself becomes possible as a structure, not one of many events
 occurring in time.
@@ -1315,6 +1315,6 @@ volume.
 
 Part: [[01 First Distinction and Laws of Logic|Part I. The First Distinction and the Laws of Logic]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Order]] · [[Paradox]] · [[Logic]] · [[Formalization]]
+Concepts: [[Order]] · [[Paradox]] · [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/00 Methodological Introduction|Methodological Introduction]] · [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record|Chapter 2. The Act of Distinction: The Distinction Record]] →

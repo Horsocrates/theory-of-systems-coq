@@ -4,7 +4,7 @@ description: "Топология › Метрические пространст
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/topology/index|«Топология»]]: 3 подтемы. Текст собран из разделов главы 5.1 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -367,7 +367,7 @@ $L^\infty$-метрике на `QVec`, о которых речь ниже. На
 общую рамку и обопрутся дальнейшие построения — начиная со
 следующего раздела, где расстояние впервые станет процессом.
 
-**Формализация подтемы:** [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/LinearAlgebra.v.md|LinearAlgebra.v]] · [[math/db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Формализация подтемы:** [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/LinearAlgebra.v.md|LinearAlgebra.v]] · [[db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Расстояния между процессами
 
@@ -660,7 +660,7 @@ $\mathit{eq}_A$ на $A$. В `ProcessCore.v` имя
 в одну согласованную картину, по которой дальнейшие главы Части V
 будут свободно перемещаться.
 
-**Формализация подтемы:** [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]]
+**Формализация подтемы:** [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]]
 
 ## Полнота
 
@@ -827,15 +827,15 @@ $\sqrt{2}$ фундаментальны на всяком горизонте, н
 теорема названа вместе с её ценой, граница названа, и одно за другое
 не выдаётся.
 
-**Формализация подтемы:** [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[math/db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[math/db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Формализация темы
 
-14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/metric-spaces|базе формализации]].
+14 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/metric-spaces|базе формализации]].
 
-[[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/foundation/Distinction.v.md|Distinction.v]] · [[math/db/src/LinearAlgebra.v.md|LinearAlgebra.v]] · [[math/db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[math/db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[math/db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[math/db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[math/db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[math/db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[math/db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[math/db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[math/db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/foundation/Distinction.v.md|Distinction.v]] · [[db/src/LinearAlgebra.v.md|LinearAlgebra.v]] · [[db/src/process/ProcessBridge.v.md|ProcessBridge.v]] · [[db/src/process/ProcessCore.v.md|ProcessCore.v]] · [[db/src/process/ProcessTopMetric.v.md|ProcessTopMetric.v]] · [[db/src/ProcessGeneral.v.md|ProcessGeneral.v]] · [[db/src/RealPointComplete.v.md|RealPointComplete.v]] · [[db/src/RealPointMetric.v.md|RealPointMetric.v]] · [[db/src/RealPointSetoid.v.md|RealPointSetoid.v]] · [[db/src/stdlib/MetricSpace.v.md|MetricSpace.v]] · [[db/src/stdlib/ProcessSpace.v.md|ProcessSpace.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

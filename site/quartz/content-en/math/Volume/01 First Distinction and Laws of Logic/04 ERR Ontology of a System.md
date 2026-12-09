@@ -529,7 +529,7 @@ Let us consider several examples in which the hierarchy of levels shows itself e
 
 ## The Meta-System: The Absolute
 
-In “Hierarchy as the Unfolding of E/R/R” it was noted that the hierarchy of levels of systems has no internal upper bound, but the whole of it is contained in one meta-system. This meta-system is the Absolute, analyzed in [[Metaphysics|“Metaphysics”]]: Logic and the Source cover everything that exists—every being is filling in form; together they make up the Absolute—the sum of all that is: one whole, in which Logic is the rules and the Source is the filling. E/R/R are the constituent aspects of any system, and the Absolute, as a meta-system, is analyzed in terms of the same three aspects. The present section carries out this analysis—and thereby connects the metaphysical arrangement with the formal work of the present volume.
+In “Hierarchy as the Unfolding of E/R/R” it was noted that the hierarchy of levels of systems has no internal upper bound, but the whole of it is contained in one meta-system. This meta-system is the Absolute, analyzed in [[metaphysics/index|“Metaphysics”]]: Logic and the Source cover everything that exists—every being is filling in form; together they make up the Absolute—the sum of all that is: one whole, in which Logic is the rules and the Source is the filling. E/R/R are the constituent aspects of any system, and the Absolute, as a meta-system, is analyzed in terms of the same three aspects. The present section carries out this analysis—and thereby connects the metaphysical arrangement with the formal work of the present volume.
 
 Before unfolding this analysis, its status must be stated precisely. Nothing said below about the Absolute *is* a theorem of the current Rocq formalization. The Coq files of the repository contain no formal object `Absolute` and no Logic and Source as elements of some meta-system. The formalization analyzed in the preceding sections gives E/R/R as the structure of *systems*; the present section is a *metaphysical application* of this structure—an E/R/R analysis of the Absolute, which connects the present volume with “Metaphysics.” This step is substantive, not machine-checked. The Absolute does not serve as a link of the derivation chain: the chain derives the arrangement of *any* system—its E/R/R aspects—while the Absolute is the meta-system containing all that is; it is formed by Logic and the Source. The reader must keep this distinction in mind throughout the section.
 
@@ -585,7 +585,7 @@ This is a structural exception, in agreement with the primordial status of the A
 
 **Consequence: the question “where does the Absolute come from?” is impossible.**  To ask where the Absolute came from, or what was “before” the Absolute, is to commit a category mistake. The question “from where?” presupposes something outside what is being asked about—that relative to which it is posed; but the Absolute contains all that is. There is no “before the Absolute,” because there is nothing relative to which this “before” could be determined.
 
-**A remark on the metaphysics of the act.**  In [[Metaphysics|“Metaphysics”]], the act of distinction is the meeting of form and content: Logic (form) applies form to the potential of the Source (content). This belongs to the unfolding of particular content within the Absolute, not to the coming-into-being of the meta-system itself. The act of distinction is not “the moment of the appearance of the Absolute”; it is the *application* of the rules of the Absolute within it. It is not considered here: it belongs to substantive metaphysics; here we are interested only in the *structure* of the meta-system.
+**A remark on the metaphysics of the act.**  In [[metaphysics/index|“Metaphysics”]], the act of distinction is the meeting of form and content: Logic (form) applies form to the potential of the Source (content). This belongs to the unfolding of particular content within the Absolute, not to the coming-into-being of the meta-system itself. The act of distinction is not “the moment of the appearance of the Absolute”; it is the *application* of the rules of the Absolute within it. It is not considered here: it belongs to substantive metaphysics; here we are interested only in the *structure* of the meta-system.
 
 ### The Derivation Chain and the Absolute
 
@@ -1020,6 +1020,6 @@ With the analysis of paradoxes as the diagnostic work of E/R/R we complete the s
 
 Part: [[01 First Distinction and Laws of Logic|Part I. The First Distinction and the Laws of Logic]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Paradox]] · [[Logic]] · [[Formalization]]
+Concepts: [[Paradox]] · [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/01 First Distinction and Laws of Logic/03 Deriving the Laws of Logic from Distinction|Chapter 3. Deriving the Laws of Logic from Distinction]] · [[math/Volume/01 First Distinction and Laws of Logic/05 Co Definition of A and Not A|Chapter 5. The Co-Definition of A and ¬A]] →

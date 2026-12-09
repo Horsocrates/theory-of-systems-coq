@@ -1,0 +1,139 @@
+{
+  "format": "section-menu/1",
+  "section": "epistemology",
+  "source": "site/epistemology/taxonomy.yaml + content/epistemology (tools/math/branch.cjs build)",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
+  "title": {
+    "ru": "Эпистемология",
+    "en": "Epistemology"
+  },
+  "url": "/epistemology",
+  "url_en": "/en/epistemology",
+  "groups": [
+    {
+      "id": "overview",
+      "ru": "Обзор",
+      "en": "Overview",
+      "url": "/epistemology",
+      "url_en": "/en/epistemology",
+      "items": [
+        {
+          "ru": "Этимология",
+          "en": "Etymology",
+          "url": "/epistemology#etimologiya",
+          "url_en": "/en/epistemology#etymology",
+          "url_dev": "/epistemology#этимология"
+        },
+        {
+          "ru": "Познаваемость",
+          "en": "Knowability",
+          "url": "/epistemology#poznavaemost",
+          "url_en": "/en/epistemology#knowability",
+          "url_dev": "/epistemology#познаваемость"
+        },
+        {
+          "ru": "Распознавание: знание",
+          "en": "Recognition: Knowledge",
+          "url": "/epistemology#raspoznavanie-znanie",
+          "url_en": "/en/epistemology#recognition-knowledge",
+          "url_dev": "/epistemology#распознавание-знание"
+        },
+        {
+          "ru": "Лестница и её основание",
+          "en": "The Ladder and Its Ground",
+          "url": "/epistemology#lestnitsa-i-eyo-osnovanie",
+          "url_en": "/en/epistemology#the-ladder-and-its-ground",
+          "url_dev": "/epistemology#лестница-и-её-основание"
+        },
+        {
+          "ru": "Поле, срез, граница",
+          "en": "Field, Slice, Boundary",
+          "url": "/epistemology#pole-srez-granitsa",
+          "url_en": "/en/epistemology#field-slice-boundary",
+          "url_dev": "/epistemology#поле-срез-граница"
+        },
+        {
+          "ru": "Типы знания: знание-о, знание-как",
+          "en": "Types of Knowledge: Knowledge-About, Knowledge-How",
+          "url": "/epistemology#tipy-znaniya-znanie-o-znanie-kak",
+          "url_en": "/en/epistemology#types-of-knowledge-knowledge-about-knowledge-how",
+          "url_dev": "/epistemology#типы-знания-знание-о-знание-как"
+        },
+        {
+          "ru": "Глубина",
+          "en": "Depth",
+          "url": "/epistemology#glubina",
+          "url_en": "/en/epistemology#depth",
+          "url_dev": "/epistemology#глубина"
+        },
+        {
+          "ru": "Зазор и незавершимость",
+          "en": "The Gap and Incompletability",
+          "url": "/epistemology#zazor-i-nezavershimost",
+          "url_en": "/en/epistemology#the-gap-and-incompletability",
+          "url_dev": "/epistemology#зазор-и-незавершимость"
+        },
+        {
+          "ru": "Условия знания и его пределы",
+          "en": "The Conditions of Knowledge and Its Limits",
+          "url": "/epistemology#usloviya-znaniya-i-ego-predely",
+          "url_en": "/en/epistemology#the-conditions-of-knowledge-and-its-limits",
+          "url_dev": "/epistemology#условия-знания-и-его-пределы"
+        },
+        {
+          "ru": "Знание и понимание",
+          "en": "Knowledge and Understanding",
+          "url": "/epistemology#znanie-i-ponimanie",
+          "url_en": "/en/epistemology#knowledge-and-understanding",
+          "url_dev": "/epistemology#знание-и-понимание"
+        },
+        {
+          "ru": "Что познаётся",
+          "en": "What Is Known",
+          "url": "/epistemology#chto-poznayotsya",
+          "url_en": "/en/epistemology#what-is-known",
+          "url_dev": "/epistemology#что-познаётся"
+        },
+        {
+          "ru": "Итог",
+          "en": "Summary",
+          "url": "/epistemology#itog",
+          "url_en": "/en/epistemology#summary",
+          "url_dev": "/epistemology#итог"
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "ru": "Правда и истина",
+      "en": "Truth and Absolute Truth",
+      "url": "/epistemology/truth-and-exact-truth",
+      "url_en": "/en/epistemology/truth-and-absolute-truth",
+      "url_dev": "/epistemology/правда-и-истина"
+    },
+    {
+      "id": "objectivity",
+      "ru": "Объективность и субъективность",
+      "en": "Objectivity and Subjectivity",
+      "url": "/epistemology/objectivity-and-subjectivity",
+      "url_en": "/en/epistemology/objectivity-and-subjectivity",
+      "url_dev": "/epistemology/объективность-и-субъективность"
+    },
+    {
+      "id": "intuition",
+      "ru": "Интуиция",
+      "en": "Intuition",
+      "url": "/epistemology/intuition",
+      "url_en": "/en/epistemology/intuition",
+      "url_dev": "/epistemology/интуиция"
+    },
+    {
+      "id": "what-is-not",
+      "ru": "Чего нет, и быть не может",
+      "en": "What Is Not, and Cannot Be",
+      "url": "/epistemology/what-is-not-and-cannot-be",
+      "url_en": "/en/epistemology/what-is-not-and-cannot-be",
+      "url_dev": "/epistemology/чего-нет,-и-быть-не-может"
+    }
+  ]
+}

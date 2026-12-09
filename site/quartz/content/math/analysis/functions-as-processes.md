@@ -4,7 +4,7 @@ description: "Анализ › Функции как процессы: Реиф�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/analysis/index|«Анализ»]]: 9 подтем. Текст собран из разделов глав 8.2, 16.1, 16.2, 16.3, 16.4, 16.5 и 16.6 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -122,7 +122,7 @@ role-limit, когда приближения шли без конца (ирра
 \frac{1}{1-x} = 1$ проверяется *на уровне коэффициентов* — свёртка процессов $(1,-1,0,…)$ и
 $(1,1,1,…)$ даёт $(1,0,0,…)$.[^5]
 
-**Формализация подтемы:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Формализация подтемы:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## Исчисление формальных рядов — сумма, свёртка, кольцо
 
@@ -185,7 +185,7 @@ $\texttt{fps\_one}$, а с поточечными сложением и масш
 $\texttt{geom\_fps}$ есть *обратный* к $(1-x)$ в этом кольце. То, что в Главе 16.1 было первым
 свидетельством «функция-процесс работает», теперь видно как равенство в кольце функций-процессов.
 
-**Формализация подтемы:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Формализация подтемы:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## Формальная производная и правило Лейбница
 
@@ -251,7 +251,7 @@ $$
 Глава 16.3 построит *цепное правило* $(f\circ g)' = (f'\circ g)\cdot g'$ — и через него получит
 формальное сердце $e^{-\ln(1-x)} = 1/(1-x)$.
 
-**Формализация подтемы:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Формализация подтемы:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## Композиция рядов и цепное правило
 
@@ -300,7 +300,7 @@ $$
 *квадрат-треугольник-своп* с занулением — ядро цепного правила.[^18] Классическое цепное правило, обычно
 выводимое через пределы разностных отношений, здесь — конечное тождество коэффициентов.
 
-**Формализация подтемы:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Формализация подтемы:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## Экспонента и логарифм рядов
 
@@ -377,7 +377,7 @@ $$
 *растворилось*: оно было не стеной, а функцией, ещё не ставшей процессом. Реификация дала ей бытие
 процесса — и тождество, прежде невидимое, стало проверяемым.
 
-**Формализация подтемы:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Формализация подтемы:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## Число e как процесс
 
@@ -409,7 +409,7 @@ $e$» значит спрашивать «какой процесс его за�
 уравнения $y' = y$, лестница $(1+1/N)^N$ рациональных стадий. Актуальна стадия,
 $e$ — направление.*
 
-**Формализация подтемы:** [[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[math/db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[math/db/src/PowerSeries.v.md|PowerSeries.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/ProcessExp.v.md|ProcessExp.v]]
+**Формализация подтемы:** [[db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[db/src/PowerSeries.v.md|PowerSeries.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/ProcessExp.v.md|ProcessExp.v]]
 
 ## Процессная экспонента — теорема Мертенса
 
@@ -525,7 +525,7 @@ Definition exp_R (P : CauchySeq) : CauchySeq :=
 Инъективность — последний рычаг к Главе 16.5: именно она позволит из равенства экспонент заключить
 равенство аргументов, замкнув функциональное уравнение логарифма.
 
-**Формализация подтемы:** [[math/db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[math/db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[math/db/src/ProcessExp.v.md|ProcessExp.v]]
+**Формализация подтемы:** [[db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[db/src/ProcessExp.v.md|ProcessExp.v]]
 
 ## Теорема Таннери и уравнение логарифма
 
@@ -663,7 +663,7 @@ $$
 *горизонт* — выписанное как Prop, намеренно *не* подделанное через Admitted, — теперь
 доказанная теорема.[^33]
 
-**Формализация подтемы:** [[math/db/src/FPSEval.v.md|FPSEval.v]] · [[math/db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[math/db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[math/db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[math/db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[math/db/src/Tannery.v.md|Tannery.v]]
+**Формализация подтемы:** [[db/src/FPSEval.v.md|FPSEval.v]] · [[db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[db/src/Tannery.v.md|Tannery.v]]
 
 ## Лестница реификации — число, функция, функционал
 
@@ -820,15 +820,15 @@ $$
 делаемая как процессы, где прежние стены между завершёнными объектами проступают *ступенями* одной
 лестницы — и следующий шаг возникает там, где очередной объект реифицируется как процесс.
 
-**Формализация подтемы:** [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
+**Формализация подтемы:** [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]]
 
 ## Формализация темы
 
-16 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/functions-as-processes|базе формализации]].
+16 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/functions-as-processes|базе формализации]].
 
-[[math/db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[math/db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[math/db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[math/db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[math/db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]] · [[math/db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[math/db/src/FPSEval.v.md|FPSEval.v]] · [[math/db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[math/db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[math/db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[math/db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[math/db/src/PowerSeries.v.md|PowerSeries.v]] · [[math/db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[math/db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[math/db/src/ProcessExp.v.md|ProcessExp.v]] · [[math/db/src/Tannery.v.md|Tannery.v]]
+[[db/src/analysis/EulerTrajectoryGeneral.v.md|EulerTrajectoryGeneral.v]] · [[db/src/analysis/PicardLindelof.v.md|PicardLindelof.v]] · [[db/src/CauchyProduct.v.md|CauchyProduct.v]] · [[db/src/ExpFunctionalEquation.v.md|ExpFunctionalEquation.v]] · [[db/src/FormalPowerSeries.v.md|FormalPowerSeries.v]] · [[db/src/foundation/EulerProcessRoleLimit.v.md|EulerProcessRoleLimit.v]] · [[db/src/FPSEval.v.md|FPSEval.v]] · [[db/src/LnMulClosed.v.md|LnMulClosed.v]] · [[db/src/LnMulReduction.v.md|LnMulReduction.v]] · [[db/src/Log2FunctionalEq.v.md|Log2FunctionalEq.v]] · [[db/src/PolyTimesGeom.v.md|PolyTimesGeom.v]] · [[db/src/PowerSeries.v.md|PowerSeries.v]] · [[db/src/process/ProcessExpLadder.v.md|ProcessExpLadder.v]] · [[db/src/process/ProcessExpProcess.v.md|ProcessExpProcess.v]] · [[db/src/ProcessExp.v.md|ProcessExp.v]] · [[db/src/Tannery.v.md|Tannery.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

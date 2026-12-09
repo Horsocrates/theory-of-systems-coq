@@ -24,7 +24,7 @@ This correspondence is not a rhetorical observation. In the present chapter each
 
 ### The Laws of Logic and Their Derivation as Theorems
 
-**The ontological primacy of the laws of logic.**  First of all, it is important to fix the ontological status of the laws of logic. According to [[Metaphysics|“Metaphysics”]] and the position fixed in the Methodological Introduction, the laws $L1$, $L2$, $L3$, $L4$, $L5$ are *ontologically primary*. They do not *follow* from anything more primary; they are the very structure of the work of Logic on $A = \exists$, the conditions of the very possibility of the existence of anything determinate. Without them there would be no acts of distinction, no record `Distinction`, and no formal system whatsoever. This is a fact of ontology, not a consequence of mathematical work.
+**The ontological primacy of the laws of logic.**  First of all, it is important to fix the ontological status of the laws of logic. According to [[metaphysics/index|“Metaphysics”]] and the position fixed in the Methodological Introduction, the laws $L1$, $L2$, $L3$, $L4$, $L5$ are *ontologically primary*. They do not *follow* from anything more primary; they are the very structure of the work of Logic on $A = \exists$, the conditions of the very possibility of the existence of anything determinate. Without them there would be no acts of distinction, no record `Distinction`, and no formal system whatsoever. This is a fact of ontology, not a consequence of mathematical work.
 
 **What “derivation as a theorem” means.**  Nevertheless, within the *formal system* Rocq, the laws of logic can be *derived as theorems*—that is, represented as provable statements about the properties of the record `Distinction`. This is not an ontological claim but a *methodological step* within the formal system: having the record `Distinction`, we formulate a law of logic as a statement about its properties and present a proof of this statement by the means of Rocq.
 
@@ -581,12 +581,12 @@ This is a structural confirmation of the minimality of the record analyzed in [[
 [^3]: The lemma `L4_self_grounding` is defined in the file `Distinction.v`.
 [^4]: Horsocrates, *The E/R/R Framework: Structure, Resolution, and the Diagnosis of Paradoxes*, April 2026.
 [^5]: The proof rests on the lemma `level_lt_irrefl` from the file `TheoryOfSystems_Core_ERR.v`.
-[^6]: The application of $L5$ to the structure of reasoning itself—through the six domains of reasoning $D_1$–$D_6$ (Recognition, Clarification, Framework Selection, Comparison, Inference, Reflection)—is the subject of the branch [[Architecture of Reasoning|“Architecture of Reasoning”]]. In the present volume we merely point to this fact as one more manifestation of the general structural condition $L5$.
+[^6]: The application of $L5$ to the structure of reasoning itself—through the six domains of reasoning $D_1$–$D_6$ (Recognition, Clarification, Framework Selection, Comparison, Inference, Reflection)—is the subject of the branch [[architecture-of-reasoning/index|“Architecture of Reasoning”]]. In the present volume we merely point to this fact as one more manifestation of the general structural condition $L5$.
 
 ---
 
 Part: [[01 First Distinction and Laws of Logic|Part I. The First Distinction and the Laws of Logic]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Order]] · [[Logic]] · [[Formalization]]
+Concepts: [[Order]] · [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record|Chapter 2. The Act of Distinction: The Distinction Record]] · [[math/Volume/01 First Distinction and Laws of Logic/04 ERR Ontology of a System|Chapter 4. E/R/R: The Ontology of a System]] →

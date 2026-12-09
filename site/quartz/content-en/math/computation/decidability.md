@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/computation/index|Theory of Computation]]: 4 subtopics. The text is assembled from sections of chapters 15.4 and 20.3 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -50,7 +50,7 @@ The *key directing* side of this bridge is singled out by machine: an integer ro
 
 Examples from the atlas itself: $\Delta=9$ is a perfect square, there is a rational characteristic root (Element); $\Delta=8$ (Hadamard) and $\Delta=32$ (Pell) are not squares, there is no rational root ($\sqrt2$), and this is a role-limit. Here a role-limit means *not* the uncomputability of a process (as with the diagonal) but *going beyond the rational Element layer*: $\sqrt{\Delta}$ requires an extension of the carrier—exactly the rational / irrational barrier that divided Part IV, now as a decidable *test*.
 
-**Formalization of the subtopic:** [[math/db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[math/db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]]
+**Formalization of the subtopic:** [[db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]]
 
 ## The reduction atlas
 
@@ -147,7 +147,7 @@ It is to this gate that the sixty-eight particular cases converge. There is no e
 
 This is the deepest compression available at the present level. The role-limit remains, as everywhere in this work, the *process* $\sqrt\Delta$—not a completed number but an unbounded approximation; the gate only says on which side of the boundary the object stands, without turning the irrational into a ready object.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[math/db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[math/db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[math/db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[math/db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[math/db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
 
 ## Choice without the axiom of choice
 
@@ -159,7 +159,7 @@ This is the same line as in our set theory without AC (deterministic choice: arg
 
 And this is not the ceiling of the finite. The same device—a decidable criterion plus a canonical order (the least element of $ℕ$)—rises as a *ladder*: from a countable carrier (countable choice) to a countable chain (dependent choice) and to an infinite tree with decidable branching (Kőnig’s lemma). At every rung, as long as the criterion is decidable and the carrier is ordered, choice remains *computable*, and the Axiom of Choice is not required. The synthesis is one: of the five levels of the ladder, four are free of the Axiom of Choice—the finite, the countable, the dependent, and Kőnig’s—and its price falls exactly on the fifth, where the predicate becomes undecidable. Ramsey’s theorem sits on the same boundary: finite Ramsey is *decidable* ($R(3,3)=6$ is computed by exhaustive search), while infinite Ramsey is a role-limit (one must choose a color that repeats infinitely). The same Element/role-limit face on which the whole chapter stands.[^11]
 
-**Formalization of the subtopic:** [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[math/db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[math/db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]]
+**Formalization of the subtopic:** [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]]
 
 ## The discriminant as a decision procedure
 
@@ -209,11 +209,11 @@ With this the synthesis of the finitization boundary (Chapters 20.1–20.3) is c
 
 ## Formalization of the Topic
 
-14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/decidability|formalization database]].
+14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/decidability|formalization database]].
 
-[[math/db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[math/db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[math/db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[math/db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[math/db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[math/db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[math/db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[math/db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[math/db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[math/db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[math/db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[math/db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[math/db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]] · [[math/db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
+[[db/src/cs/BoundaryDecidability.v.md|BoundaryDecidability.v]] · [[db/src/cs/CountableDependentChoiceFree.v.md|CountableDependentChoiceFree.v]] · [[db/src/cs/CountableSelectionFree.v.md|CountableSelectionFree.v]] · [[db/src/cs/DecidableKonig.v.md|DecidableKonig.v]] · [[db/src/cs/DecidableSelection.v.md|DecidableSelection.v]] · [[db/src/cs/RamseyBoundary.v.md|RamseyBoundary.v]] · [[db/src/cs/SelectionWithoutChoiceSynthesis.v.md|SelectionWithoutChoiceSynthesis.v]] · [[db/src/stdlib/QuadraticDiscriminant.v.md|QuadraticDiscriminant.v]] · [[db/src/stdlib/ReductionAtlasNiven.v.md|ReductionAtlasNiven.v]] · [[db/src/stdlib/ReductionAtlasParity.v.md|ReductionAtlasParity.v]] · [[db/src/stdlib/ReductionAtlasPell.v.md|ReductionAtlasPell.v]] · [[db/src/stdlib/ReductionAtlasSurd.v.md|ReductionAtlasSurd.v]] · [[db/src/stdlib/ReductionAtlasSynthesis.v.md|ReductionAtlasSynthesis.v]] · [[db/src/stdlib/ReductionAtlasUnimodular.v.md|ReductionAtlasUnimodular.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

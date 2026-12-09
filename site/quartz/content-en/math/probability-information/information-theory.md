@@ -6,7 +6,7 @@ status: "draft"
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 A topic of the branch [[math/probability-information/index|Probability and Information]]: 8 subtopics. The text is assembled from sections of chapters 2.4, 17.5, 17.6 and 17.7 of the volume; each section says where it comes from. The footnotes come with the sections: they name the formalization files and statements.
 
@@ -74,7 +74,7 @@ The path has shown that the natural number and the concept of information are *a
 
 ToS neither postulates this kinship nor borrows it from information theory. It is *derived*: from the laws $L2$ and $L3$, which gave the binarity of the act. And it is groundwork for what lies ahead: on it, as § 4.3.5 indicated, a bridge is built from the counting of distinctions to the physical measure of disorder. For Part II something more modest is essential: the natural number series obtained by the third path carries within it a kinship with information, as a trace of what the path started from.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[math/db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[math/db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+**Formalization of the subtopic:** [[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
 ## Shannon entropy
 
@@ -98,7 +98,7 @@ Take a measure $f$ on “$n$ equiprobable outcomes,” additive under independen
 
 Full uniqueness—on *all* $n$, not only on the lattice—requires monotonicity, and here the finitization boundary enters (the next section): monotonicity *squeezes* the non-dyadic values into a narrowing interval, pinning them to an irrational limit. The full theorem in real analysis (via continuity) remains a horizon; the Element core of uniqueness is closed.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[math/db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]]
+**Formalization of the subtopic:** [[db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]]
 
 ## Mutual information and the Kullback–Leibler divergence
 
@@ -108,7 +108,7 @@ Full uniqueness—on *all* $n$, not only on the lattice—requires monotonicity,
 
 Over entropy a family of measures of connection is built, and all of them are structural identities over ℚ (with an abstract $\log$ as a parameter: for these identities a logarithmic symbol and the algebra of *differences* of entropies suffice): mutual information $I(X;Y)=H(X)+H(Y)-H(X,Y)$ is symmetric; the Kullback–Leibler divergence vanishes on coinciding distributions; the cross-entropy of a distribution with itself coincides with its entropy; the chain rule works[^5]. These identities are the rules by which distinctions are *connected* between systems: how many distinctions are shared, how many are redundant. What is machine-closed is precisely the *identities*; the inequalities (Gibbs’ nonnegativity $D_{KL}\ge 0$, the concavity of entropy) and the limit properties would require additional properties of the logarithm (monotonicity, concavity) and lie beyond this Element layer.
 
-**Formalization of the subtopic:** [[math/db/src/stdlib/InformationTheory.v.md|InformationTheory.v]]
+**Formalization of the subtopic:** [[db/src/stdlib/InformationTheory.v.md|InformationTheory.v]]
 
 ## Entropy: the dyadic and the irrational
 
@@ -120,7 +120,7 @@ Where does entropy cross the finitization boundary? Along the decidability of th
 
 And entropy is linked with physics: Landauer’s principle—the erasure of one bit has an energy cost, in physical units $kT\ln 2$[^7]. Information is not an abstraction: an act of distinction has an energy cost, and this links the part with physics.
 
-**Formalization of the subtopic:** [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]]
+**Formalization of the subtopic:** [[db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]]
 
 ## Kolmogorov complexity
 
@@ -150,7 +150,7 @@ $K$ itself, unlike its approximations, is *uncomputable*: in a fixed model there
 
 This is the bridge from the applied part to the finitization boundary of the whole project[^12]. The uncomputability of $K$ is a P4 status, neither a defect nor an exclusion: $K$ is a role-limit, a minimum over a never-completable family of programs, reachable only as a process of approximation from above.
 
-**Formalization of the subtopic:** [[math/db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[math/db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]]
+**Formalization of the subtopic:** [[db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]]
 
 ## The Shannon–Kolmogorov bridge
 
@@ -246,11 +246,11 @@ The applied triad of the volume is complete. Information, as the number and as t
 
 ## Formalization of the Topic
 
-14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[math/db/information-theory|formalization database]].
+14 files: cited by the sections of the topic, plus the common files of its chapters. Descriptions and audit marks are in the [[db/math/information-theory|formalization database]].
 
-[[math/db/src/foundation/Binarity.v.md|Binarity.v]] · [[math/db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[math/db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[math/db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[math/db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[math/db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[math/db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[math/db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[math/db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]] · [[math/db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]] · [[math/db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[math/db/src/stdlib/InformationTheory.v.md|InformationTheory.v]] · [[math/db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[math/db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
+[[db/src/foundation/Binarity.v.md|Binarity.v]] · [[db/src/foundation/BitStringCount.v.md|BitStringCount.v]] · [[db/src/foundation/EntropyCountDefinitional.v.md|EntropyCountDefinitional.v]] · [[db/src/foundation/LandauerFromP4.v.md|LandauerFromP4.v]] · [[db/src/foundation/ObserverCompressor.v.md|ObserverCompressor.v]] · [[db/src/foundation/RecordingFromP4.v.md|RecordingFromP4.v]] · [[db/src/foundation/RecordingVsDeterminacy.v.md|RecordingVsDeterminacy.v]] · [[db/src/information/LandauerConnection.v.md|LandauerConnection.v]] · [[db/src/information/ShannonUniqueness.v.md|ShannonUniqueness.v]] · [[db/src/stdlib/compression/VerifiedHuffman.v.md|VerifiedHuffman.v]] · [[db/src/stdlib/DyadicBits.v.md|DyadicBits.v]] · [[db/src/stdlib/InformationTheory.v.md|InformationTheory.v]] · [[db/src/stdlib/ShannonSynthesis.v.md|ShannonSynthesis.v]] · [[db/src/TheoryOfSystems_Core_ERR.v.md|TheoryOfSystems_Core_ERR.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

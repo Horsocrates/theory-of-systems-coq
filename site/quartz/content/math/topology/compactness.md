@@ -4,7 +4,7 @@ description: "Топология › Компактность: Компактн�
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/topology/index|«Топология»]]: 3 подтемы. Текст собран из разделов главы 5.2 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -176,7 +176,7 @@ Rocq-реализация $L3$, закона исключённого треть
 описание того, на чём стоит каждая конкретная теорема. Это и есть тот опирающийся на
 закон логики подслой *Rules*, который выделил разбор § 2.2.4.
 
-**Формализация подтемы:** [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Тотальная ограниченность и ε-сети
 
@@ -308,7 +308,7 @@ $|x - p| < \varepsilon$ без оговорок о крайних точках. 
 `grid_points` из доказательства; код берёт вдвое более
 частую сетку и тем избавляется от возни с границами.
 
-**Формализация подтемы:** [[math/db/src/analysis/DiscreteBolzanoWeierstrass.v.md|DiscreteBolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]]
+**Формализация подтемы:** [[db/src/analysis/DiscreteBolzanoWeierstrass.v.md|DiscreteBolzanoWeierstrass.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]]
 
 ## Теорема Больцано–Вейерштрасса
 
@@ -462,15 +462,15 @@ BolzanoWeierstrass)»*.
 здесь — процесс; и единственное место, где процесс опирается не на
 вычисление, а на закон логики, — честно названный выбор половины.
 
-**Формализация подтемы:** [[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+**Формализация подтемы:** [[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
 ## Формализация темы
 
-8 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/compactness|базе формализации]].
+8 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/compactness|базе формализации]].
 
-[[math/db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[math/db/src/analysis/DiscreteBolzanoWeierstrass.v.md|DiscreteBolzanoWeierstrass.v]] · [[math/db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[math/db/src/CauchyReal.v.md|CauchyReal.v]] · [[math/db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[math/db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[math/db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[math/db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
+[[db/src/analysis/BolzanoWeierstrass.v.md|BolzanoWeierstrass.v]] · [[db/src/analysis/DiscreteBolzanoWeierstrass.v.md|DiscreteBolzanoWeierstrass.v]] · [[db/src/analysis/HeineBorelComplete.v.md|HeineBorelComplete.v]] · [[db/src/CauchyReal.v.md|CauchyReal.v]] · [[db/src/HeineBorel_ERR.v.md|HeineBorel_ERR.v]] · [[db/src/process/ProcessBW.v.md|ProcessBW.v]] · [[db/src/QIntervalNotCompact.v.md|QIntervalNotCompact.v]] · [[db/src/ToS_Axioms.v.md|ToS_Axioms.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

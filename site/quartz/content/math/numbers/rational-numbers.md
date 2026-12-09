@@ -4,7 +4,7 @@ description: "Числа › Рациональные числа: Соразме
 generatedBy: "math-topics"
 ---
 
-<link rel="stylesheet" href="/math/db/assets/math-cards.css?v=ff19423258" data-mc-css>
+<link rel="stylesheet" href="/db/assets/math-cards.css?v=ff19423258" data-mc-css>
 
 Тема направления [[math/numbers/index|«Числа»]]: 5 подтем. Текст собран из разделов глав 3.2 и 3.3 тома; у каждого раздела указано, откуда он взят. Сноски идут вместе с разделами — они называют файлы и утверждения формализации.
 
@@ -321,7 +321,7 @@ ToS такие смены не оставляет молчаливыми, а п�
 тот, где соразмерность затребована с нулём, со знаменателем, равным
 опоре. Это — деление на нуль, и о нём пойдёт следующий раздел.
 
-**Формализация подтемы:** [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]]
+**Формализация подтемы:** [[db/src/CommensurationQ.v.md|CommensurationQ.v]]
 
 ## Деление на нуль как структурная бессмыслица
 
@@ -440,7 +440,7 @@ $p = 0$, ему удовлетворяет любой шаг, и потому н
 формально — увидеть, как рациональное число предстаёт в строгой
 конструкции. Этим занят следующий раздел.
 
-**Формализация подтемы:** [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]]
+**Формализация подтемы:** [[db/src/CommensurationQ.v.md|CommensurationQ.v]]
 
 ## Поле рациональных чисел
 
@@ -711,7 +711,7 @@ $-q/|p|$, знаменатель остаётся положительным. Э
 соразмерная разметка даёт *внутри* единичного отрезка, — к его
 делимости.
 
-**Формализация подтемы:** [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]]
+**Формализация подтемы:** [[db/src/CommensurationQ.v.md|CommensurationQ.v]]
 
 ## Делимость единичного отрезка
 
@@ -826,7 +826,7 @@ $3/7$, и так без предела. Полную теорию плотнос
 глава сводит итог и намечает, что разворачивается за рациональными
 числами. Это — предмет заключительного раздела.
 
-**Формализация подтемы:** [[math/db/src/CommensurationQ.v.md|CommensurationQ.v]]
+**Формализация подтемы:** [[db/src/CommensurationQ.v.md|CommensurationQ.v]]
 
 ## Счётность рациональных — дерево Калкина–Уилфа
 
@@ -1664,15 +1664,15 @@ $ℕ \to ℚ$ к совокупности конечных программ не
 пройденное и наметить переход к следующей главе. Этим глава и
 завершается.
 
-**Формализация подтемы:** [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
+**Формализация подтемы:** [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
 
 ## Формализация темы
 
-5 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[math/db/rational-numbers|базе формализации]].
+5 файлов: на них ссылаются разделы темы, а ещё общие файлы её глав. Описания и отметки аудита — в [[db/math/rational-numbers|базе формализации]].
 
-[[math/db/src/CommensurationQ.v.md|CommensurationQ.v]] · [[math/db/src/Countability_Q.v.md|Countability_Q.v]] · [[math/db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[math/db/src/stdlib/RingField.v.md|RingField.v]] · [[math/db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
+[[db/src/CommensurationQ.v.md|CommensurationQ.v]] · [[db/src/Countability_Q.v.md|Countability_Q.v]] · [[db/src/CountabilityQValues.v.md|CountabilityQValues.v]] · [[db/src/stdlib/RingField.v.md|RingField.v]] · [[db/src/stdlib/SternBrocot.v.md|SternBrocot.v]]
 
-<script src="/math/db/assets/math-cards.js?v=e361d79dfb" data-mc-boot></script>
+<script src="/db/assets/math-cards.js?v=427cc0c3cf" data-mc-boot></script>
 
 ---
 

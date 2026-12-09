@@ -494,6 +494,6 @@ Chapter 5.3 has taken continuity from the $\delta$-$\varepsilon$ definition to t
 
 Part: [[05 Topology and Analysis of Processes|Part V. Topology and Analysis of Processes]] · Volume: [[math/index|“Mathematics”]]
 
-Concepts: [[Logic]] · [[Formalization]]
+Concepts: [[logic/index|Logic]] · [[Formalization]]
 
 Navigation: ← [[math/Volume/05 Topology and Analysis of Processes/02 Topology and Compactness|Chapter 2. Topology and Compactness]] · [[math/Volume/05 Topology and Analysis of Processes/04 Derivative|Chapter 4. The Derivative]] →
