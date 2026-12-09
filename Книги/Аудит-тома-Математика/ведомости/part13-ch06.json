@@ -61,7 +61,7 @@
   {
    "line": 124,
    "theorem": null,
-   "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия множества нулей (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом: номера стадий выписаны (Главы 13.2 и 13.3).",
+   "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия собрания процессов полосы (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом: номера стадий выписаны (Главы 13.2 и 13.3).",
    "page_price": "classic и L4_witness — три утверждения ZeroStructure.v; прочее названное — без аксиом",
    "verdict": "ok",
    "note": "Место 6.5. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 66). Строка яруса приведена к компилятору: в src/zeta и src/numbertheory на допущениях стоят три утверждения ZeroStructure.v (zero_dichotomy, zero_structure, zero_classification: Classical_Prop.classic и ToS_Axioms.L4_witness); ZetaProcess.v (41), EulerExtension.v (53), ExplicitFormula.v (36), ZeroFreeRegion.v (25), RH_Phase1_Synthesis.v (15), RH_Phase2_Synthesis.v (26) — все объявления без допущений. Сверено по общей таблице допущений (43 928 строк)."
@@ -178,7 +178,7 @@
    "line": 179,
    "theorem": "zero_contribution",
    "file": "src/zeta/ExplicitFormula.v",
-   "claim": "`zero_contribution`$(\\beta,x)$ есть $|x|^{m}$, где $m$ — числитель дроби $\\beta$ (при $\\beta=\\tfrac12$ это $|x|$, а не $\\sqrt{x}$); `explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
+   "claim": "`zero_contribution`$(\\beta,x)$ есть $|x|^{m}$, где $m$ — числитель дроби $\\beta$ (при $\\beta=\\tfrac12$ это $|x|$, а не $\\sqrt{x}$); `explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Количественные оценки для экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$). Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
    "page_price": "",
    "verdict": "ok",
    "note": "Место 6.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 65). Сноска 4 называет определение как оно есть: zero_contribution beta x := Qpow (Qabs x) (Z.to_nat (Qnum beta)) — |x| в степени числителя дроби (при 1/2 это |x|, а не корень из x)."
@@ -187,7 +187,7 @@
    "line": 179,
    "theorem": "explicit_formula_computable",
    "file": "src/zeta/ExplicitFormula.v",
-   "claim": "`explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
+   "claim": "`explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Количественные оценки для экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$). Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
    "page_price": "",
    "verdict": "ok",
    "note": "Место 6.4. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 65). Сноска 4 называет утверждение как оно есть: explicit_formula_computable : forall K x, exists num den, explicit_formula_level K x = num # den. Там же: explicit_formula_level K x := x - zeta_partial 1 K — число минус частичная сумма гармонического ряда; нулей дзеты и функции ψ в определениях файла нет. По компилятору все 36 объявлений файла без допущений."
@@ -227,6 +227,51 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (numbertheory/PsiExpLcm.v:320): Corollary psi_exp_least : forall x c, (forall m, 1 <= m -> m <= x -> divides m c) -> divides (psi_exp x) c. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "legendre_vp_fact",
+   "file": "src/numbertheory/ChebyshevPsiBounds.v",
+   "claim": "Количественные оценки для экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:513): Theorem legendre_vp_fact : forall p n K : nat, is_prime p -> n <= K -> vp p (fact n) = sum_list (map (fun j => n / p ^ j) (seq 1 K)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "central_binom_scaled_divides_psi_exp",
+   "file": "src/numbertheory/ChebyshevPsiBounds.v",
+   "claim": "экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:853): Theorem central_binom_scaled_divides_psi_exp : forall n : nat, divides ((2 * n + 1) * binom (2 * n) n) (psi_exp (2 * n + 1)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "psi_exp_lower_4_pow",
+   "file": "src/numbertheory/ChebyshevPsiBounds.v",
+   "claim": "(75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:870): Theorem psi_exp_lower_4_pow : forall n : nat, 4 ^ n <= psi_exp (2 * n + 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "primorial_le_4_pow",
+   "file": "src/numbertheory/ChebyshevPsiBounds.v",
+   "claim": "$(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:931): Theorem primorial_le_4_pow : forall x : nat, primorial x <= 4 ^ x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "psi_exp_le_x_pow_pi",
+   "file": "src/numbertheory/ChebyshevPsiBounds.v",
+   "claim": "экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:1004): Theorem psi_exp_le_x_pow_pi : forall x : nat, 1 <= x -> psi_exp x <= x ^ pi x. По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

@@ -294,10 +294,10 @@
   {
    "line": 170,
    "theorem": null,
-   "claim": "(слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизации, бесконечность простых ($N!+1$), функции $\\varphi/\\tau/\\sigma/\\mu$, коммутативность свёртки Дирихле, малая теорема Ферма, теорема Эйлера, китайская теорема об остатках, мультипликативность $\\varphi$. *Формы гипотезы:* эквивалентность трёх форм при всяком предикате нуля (`RH_forms_equivalent`; файл `RH_Forms.v`, 0 аксиом по `Print Assumptions`) и граница — предикат полосы шире нулей дзеты, форма при нём ложна (`formal_predicate_is_not_RH`). *Две симметрии плоскости:* центральная симметрия $s\\mapsto 1-s$ и отражение $s\\mapsto 1-\\bar s$ — неподвижные точки, расстояние до образа, изометрия (`LineReflection.v`, 0 аксиом по `Print Assumptions`). *Рациональные ядра аналитики:* конечные эйлеровы произведения ненулевые, тригонеравенство $2(1+x)^2\\ge0$, счётчики простых и чебышёвская сумма, рациональность Ли, лог-ряд, грубая оценка счёта нулей, экспоненцированная фон Мангольдт. *Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$, `re_fixed_point_half`); метрический анализ центральной симметрии $s\\mapsto 1-s$ — изометрия, не сжатие (`reflect_isometry`, `reflect_not_contraction_euclidean`); модель стен — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `zeta_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase1_complete`, `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`li_nonneg_on_line_proved`, `li_sym_criterion`).",
+   "claim": "(слой `src/numbertheory/`, 16 файлов, 413 `Qed`; по `Print Assumptions` все 465 объявлений без допущений): единственность факторизации, бесконечность простых ($N!+1$ и линейная граница Бертрана $2N$), расширенный алгоритм Евклида, функции $\\varphi/\\tau/\\sigma/\\mu$, коммутативность и ассоциативность свёртки Дирихле, мультипликативность $\\varphi$ и $\\mu$, общее обращение Мёбиуса и тождество Гаусса, малая теорема Ферма, теорема Эйлера, китайская теорема об остатках, формула Лежандра и двусторонние оценки Чебышёва для $\\pi(x)$. *Формы гипотезы:* эквивалентность трёх форм при всяком предикате нуля (`RH_forms_equivalent`; файл `RH_Forms.v`, 0 аксиом по `Print Assumptions`) и граница — предикат полосы шире нулей дзеты, форма при нём ложна (`formal_predicate_is_not_RH`). *Две симметрии плоскости:* центральная симметрия $s\\mapsto 1-s$ и отражение $s\\mapsto 1-\\bar s$ — неподвижные точки, расстояние до образа, изометрия (`LineReflection.v`, 0 аксиом по `Print Assumptions`). *Рациональные ядра аналитики:* конечные эйлеровы произведения ненулевые, тригонеравенство $2(1+x)^2\\ge0$, счётчики простых и чебышёвская сумма, рациональность Ли, лог-ряд, грубая оценка счёта нулей, экспоненцированная фон Мангольдт. *Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$, `re_fixed_point_half`); метрический анализ центральной симметрии $s\\mapsto 1-s$ — изометрия, не сжатие (`reflect_isometry`, `reflect_not_contraction_euclidean`); модель стен — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `zeta_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase1_complete`, `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`li_nonneg_on_line_proved`, `li_sym_criterion`).",
    "page_price": "0 аксиом по Print Assumptions",
    "verdict": "ok",
-   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Счёт слоя src/numbertheory: 14 файлов, 287 Qed, 328 объявлений, все замкнуты; слова о местной сборке сняты."
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Счёт слоя src/numbertheory: 14 файлов, 287 Qed, 328 объявлений, все замкнуты; слова о местной сборке сняты. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): счёт слоя — 16 файлов, 413 Qed, 465 объявлений, все замкнуты.]"
   },
   {
    "line": 170,
@@ -339,10 +339,10 @@
    "line": 171,
    "theorem": null,
    "file": "src/zeta/ZeroStructure.v",
-   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1085 в `src/zeta/`, 328 в `src/numbertheory/`).",
+   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1295 в `src/zeta/`, 465 в `src/numbertheory/`; в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
    "page_price": "classic и L4_witness — три утверждения ZeroStructure.v; остальное замкнуто",
    "verdict": "ok",
-   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению."
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): по общей таблице (45 218 строк) в src/zeta 1298 объявлений, из них 1295 замкнуты, три — те же; в src/numbertheory 465, все замкнуты; страница называет новые числа.]"
   },
   {
    "line": 171,
@@ -379,6 +379,24 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (ProcessContinuumHypothesis.v:620): Theorem process_continuum_hypothesis : forall C : BinCollection, is_closed C -> is_enumerable C \\/ has_perfect_subset C. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
+  },
+  {
+   "line": 171,
+   "theorem": "ZC_Empty_prop_false",
+   "file": "src/zeta/ZeroStructureParametric.v",
+   "claim": "в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/ZeroStructureParametric.v:50): Theorem ZC_Empty_prop_false : ~ ZeroStructure.ZC_Empty_prop. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 171,
+   "theorem": "box_certified_zeros_enumerable",
+   "file": "src/zeta/ZeroStructureParametric.v",
+   "claim": "в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Перечислимость доказана при посылке исчерпания box_exhausts_zeros; страница называет её («при конечном коробочном исчерпании»). Формулировка сверена с файлом (zeta/ZeroStructureParametric.v:333): Theorem box_certified_zeros_enumerable : forall (is_zero : CauchyComplex -> Prop) (encode : CauchyComplex -> BinProcess), (forall z1 z2 : CauchyComplex, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)) -> forall zeros_in_box : nat -> list CauchyComplex, box_exhausts_zeros is_zero zeros_in_box -> is_enumerable (zero_collection_of is_zero encode). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 172,
@@ -568,6 +586,51 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:177): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 239,
+   "theorem": "rh_forms_equiv_for_evaluator",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "сам вычислитель не построен — это посылка), предикат нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Частный случай RH_forms_equivalent (RH_Forms.v) для предиката is_zero_of_eval. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1449): Theorem rh_forms_equiv_for_evaluator : forall E : StripEvaluator, (RH_zeros_of (is_zero_of_eval E) <-> RH_process_of (is_zero_of_eval E)) /\\ (RH_process_of (is_zero_of_eval E) <-> RH_fixed_of (is_zero_of_eval E)) /\\ (RH_zeros_of (is_zero_of_eval E) <-> RH_fixed_of (is_zero_of_eval E)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 239,
+   "theorem": "rational_strip_constant_not_zero",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "сам вычислитель не построен — это посылка), предикат нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1458): Theorem rational_strip_constant_not_zero : forall (E : StripEvaluator) (p q : nat), (1 <= p)%nat -> (p < q)%nat -> ~ is_zero_of_eval E (rat_strip_const p q). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 239,
+   "theorem": "quarter_not_evaluator_zero",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "построен — это посылка), предикат нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на прямой на каждой высоте (`box_on_line_iff_RH_four_forms`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Сноска говорит, что вычислитель не построен — это посылка. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1477): Theorem quarter_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E quarter. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 239,
+   "theorem": "half_const_not_evaluator_zero",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на прямой на каждой высоте (`box_on_line_iff_RH_four_forms`, `src/zeta/ZeroStructureParametric.v`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1498): Corollary half_const_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E half_const. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 239,
+   "theorem": "box_on_line_iff_RH_four_forms",
+   "file": "src/zeta/ZeroStructureParametric.v",
+   "claim": "при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на прямой на каждой высоте (`box_on_line_iff_RH_four_forms`, `src/zeta/ZeroStructureParametric.v`, 25 `Qed`, 0 аксиом).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/ZeroStructureParametric.v:400): Theorem box_on_line_iff_RH_four_forms : forall (is_zero : CauchyComplex -> Prop) (zeros_in_box : nat -> list CauchyComplex), box_sound_for_zeros is_zero zeros_in_box -> box_exhausts_zeros is_zero zeros_in_box -> let box_prop := forall (T : nat) (sigma : CauchyComplex), In sigma (zeros_in_box T) -> on_critical_line sigma in (box_prop <-> RH_zeros_of is_zero) /\\ (box_prop <-> RH_process_of is_zero) /\\ (box_prop <-> RH_ По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 240,

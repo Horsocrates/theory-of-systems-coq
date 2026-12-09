@@ -152338,7 +152338,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 19,
-  "claim": "Всё это в ToS проводится *без\nаксиомы выбора*, и почти всё — через явные алгоритмические конструкции, без аксиом вовсе. По\nкомпилятору исключений в части три: три утверждения о дихотомии множества нулей берут закон\nисключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).",
+  "claim": "Всё это в ToS проводится *без\nаксиомы выбора*, и почти всё — через явные алгоритмические конструкции, без аксиом вовсе. По\nкомпилятору исключений в части три: три утверждения о дихотомии собрания процессов полосы берут закон\nисключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -152470,11 +152470,11 @@
   "line": 67,
   "claim": "объект-тотальность. Сам предикат `is_prime`, разумеется, вполне законен — запрещена лишь",
   "theorem": "is_prime",
-  "file": "src/stdlib/Primes.v",
-  "file_line": 34,
-  "file_num": 1471,
+  "file": "src/numbertheory/FTA.v",
+  "file_line": 86,
+  "file_num": 2143,
   "kind": "Definition",
-  "statement": "Definition is_prime (n : nat) : Prop := 2 <= n /\\ forall d, 2 <= d -> d < n -> ~ divides d n.",
+  "statement": "Definition is_prime (n : nat) : Prop := 2 <= n /\\ forall d, 2 <= d < n -> ~ divides d n.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
@@ -152486,7 +152486,7 @@
    230
   ],
   "auto": true,
-  "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
+  "file_sha": "b954aa5ff9fdb17f0c068a4c3295edcc9b4d4cc7"
  },
  {
   "batch": "audit-part-13",
@@ -152515,11 +152515,11 @@
   "line": 83,
   "claim": "`factorize`: доказано, что её значение — список простых с произведением $n$ и что всякое",
   "theorem": "factorize",
-  "file": "src/numbertheory/PrimesAsAlgorithm.v",
-  "file_line": 196,
-  "file_num": 2169,
+  "file": "src/numbertheory/FTA.v",
+  "file_line": 189,
+  "file_num": 2143,
   "kind": "Definition",
-  "statement": "Definition factorize (n : nat) : list nat := factorize_aux n n.",
+  "statement": "Definition factorize (n : nat) : list nat := factorize_fuel n n.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
@@ -152530,7 +152530,7 @@
    231
   ],
   "auto": true,
-  "file_sha": "819bcfc41ee977e888d96f0da1416163c0901852"
+  "file_sha": "b954aa5ff9fdb17f0c068a4c3295edcc9b4d4cc7"
  },
  {
   "batch": "audit-part-13",
@@ -152637,7 +152637,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
   "theorem": "Admitted",
   "file": null,
   "file_line": null,
@@ -152658,7 +152658,133 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "(14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`), `PrimeCounting.v` (9 `Qed`) и `PrimesAsAlgorithm.v` (39 `Qed`).",
+  "claim": "`src/numbertheory/DirichletMobiusComplete.v`, 51 `Qed`: `ext_gcd_bezout`, `dconv_assoc`, `mu_multiplicative`, `mobius_sum_general`, `mobius_inversion_iff`, `gauss_totient_sum_general`), а также экспоненцированный слой фон Мангольдта для Главы 13.6 (`src/numbertheory/VonMangoldt.v`, 15 `Qed`;",
+  "theorem": "dconv_assoc",
+  "file": "src/numbertheory/DirichletMobiusComplete.v",
+  "file_line": 353,
+  "file_num": 2186,
+  "kind": "Theorem",
+  "statement": "Theorem dconv_assoc : forall (f g h : nat -> Z) (n : nat), 1 <= n -> dconv (dconv f g) h n = dconv f (dconv g h) n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/DirichletMobiusComplete.v:353): Theorem dconv_assoc : forall (f g h : nat -> Z) (n : nat), 1 <= n -> dconv (dconv f g) h n = dconv f (dconv g h) n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   229
+  ],
+  "file_sha": "d9057b1e1b3f7e3d420d740e7c175e0017000c12"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "`src/numbertheory/DirichletMobiusComplete.v`, 51 `Qed`: `ext_gcd_bezout`, `dconv_assoc`, `mu_multiplicative`, `mobius_sum_general`, `mobius_inversion_iff`, `gauss_totient_sum_general`), а также экспоненцированный слой фон Мангольдта для Главы 13.6 (`src/numbertheory/VonMangoldt.v`,",
+  "theorem": "ext_gcd_bezout",
+  "file": "src/numbertheory/DirichletMobiusComplete.v",
+  "file_line": 155,
+  "file_num": 2186,
+  "kind": "Theorem",
+  "statement": "Theorem ext_gcd_bezout : forall a b : nat, let '(u, v) := ext_gcd a b in (u * Z.of_nat a + v * Z.of_nat b = Z.of_nat (Nat.gcd a b))%Z.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/DirichletMobiusComplete.v:155): Theorem ext_gcd_bezout : forall a b : nat, let '(u, v) := ext_gcd a b in (u * Z.of_nat a + v * Z.of_nat b = Z.of_nat (Nat.gcd a b))%Z. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   229
+  ],
+  "file_sha": "d9057b1e1b3f7e3d420d740e7c175e0017000c12"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "`src/numbertheory/DirichletMobiusComplete.v`, 51 `Qed`: `ext_gcd_bezout`, `dconv_assoc`, `mu_multiplicative`, `mobius_sum_general`, `mobius_inversion_iff`, `gauss_totient_sum_general`), а также экспоненцированный слой фон Мангольдта для Главы 13.6 (`src/numbertheory/VonMangoldt.v`, 15 `Qed`; `src/numbertheory/MangoldtIdentity.v`, 34 `Qed`; `src/numbertheory/PsiExpLcm.v`, 19 `Qed`).",
+  "theorem": "gauss_totient_sum_general",
+  "file": "src/numbertheory/DirichletMobiusComplete.v",
+  "file_line": 1012,
+  "file_num": 2186,
+  "kind": "Theorem",
+  "statement": "Theorem gauss_totient_sum_general : forall n : nat, 1 <= n -> dconv phi_Z arith_one n = arith_id n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/DirichletMobiusComplete.v:1012): Theorem gauss_totient_sum_general : forall n : nat, 1 <= n -> dconv phi_Z arith_one n = arith_id n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   229
+  ],
+  "file_sha": "d9057b1e1b3f7e3d420d740e7c175e0017000c12"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "`src/numbertheory/DirichletMobiusComplete.v`, 51 `Qed`: `ext_gcd_bezout`, `dconv_assoc`, `mu_multiplicative`, `mobius_sum_general`, `mobius_inversion_iff`, `gauss_totient_sum_general`), а также экспоненцированный слой фон Мангольдта для Главы 13.6 (`src/numbertheory/VonMangoldt.v`, 15 `Qed`; `src/numbertheory/MangoldtIdentity.v`, 34 `Qed`; `src/numbertheory/PsiExpLcm.v`, 19 `Qed`).",
+  "theorem": "mobius_inversion_iff",
+  "file": "src/numbertheory/DirichletMobiusComplete.v",
+  "file_line": 928,
+  "file_num": 2186,
+  "kind": "Theorem",
+  "statement": "Theorem mobius_inversion_iff : forall f g : nat -> Z, (forall n : nat, 1 <= n -> g n = dconv f arith_one n) <-> (forall n : nat, 1 <= n -> f n = dconv g mu n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/DirichletMobiusComplete.v:928): Theorem mobius_inversion_iff : forall f g : nat -> Z, (forall n : nat, 1 <= n -> g n = dconv f arith_one n) <-> (forall n : nat, 1 <= n -> f n = dconv g mu n). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   229
+  ],
+  "file_sha": "d9057b1e1b3f7e3d420d740e7c175e0017000c12"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "`src/numbertheory/DirichletMobiusComplete.v`, 51 `Qed`: `ext_gcd_bezout`, `dconv_assoc`, `mu_multiplicative`, `mobius_sum_general`, `mobius_inversion_iff`, `gauss_totient_sum_general`), а также экспоненцированный слой фон Мангольдта для Главы 13.6 (`src/numbertheory/VonMangoldt.v`, 15 `Qed`; `src/numbertheory/MangoldtIdentity.v`,",
+  "theorem": "mobius_sum_general",
+  "file": "src/numbertheory/DirichletMobiusComplete.v",
+  "file_line": 885,
+  "file_num": 2186,
+  "kind": "Theorem",
+  "statement": "Theorem mobius_sum_general : forall n : nat, 1 <= n -> dconv mu arith_one n = arith_eps n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/DirichletMobiusComplete.v:885): Theorem mobius_sum_general : forall n : nat, 1 <= n -> dconv mu arith_one n = arith_eps n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   229
+  ],
+  "file_sha": "d9057b1e1b3f7e3d420d740e7c175e0017000c12"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "`src/numbertheory/DirichletMobiusComplete.v`, 51 `Qed`: `ext_gcd_bezout`, `dconv_assoc`, `mu_multiplicative`, `mobius_sum_general`, `mobius_inversion_iff`, `gauss_totient_sum_general`), а также экспоненцированный слой фон Мангольдта для Главы 13.6 (`src/numbertheory/VonMangoldt.v`, 15 `Qed`; `src/numbertheory/MangoldtIdentity.v`,",
+  "theorem": "mu_multiplicative",
+  "file": "src/numbertheory/DirichletMobiusComplete.v",
+  "file_line": 781,
+  "file_num": 2186,
+  "kind": "Theorem",
+  "statement": "Theorem mu_multiplicative : is_multiplicative_Z mu.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/DirichletMobiusComplete.v:781): Theorem mu_multiplicative : is_multiplicative_Z mu. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   229
+  ],
+  "file_sha": "d9057b1e1b3f7e3d420d740e7c175e0017000c12"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "(16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -152669,13 +152795,13 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8). [05.12.2026, закрытие Части XIII, решение автора 56-а: счёт каталога на странице приведён к действительному — 14 файлов, 287 Qed.]"
+  "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8). [05.12.2026, закрытие Части XIII, решение автора 56-а: счёт каталога на странице приведён к действительному — 14 файлов, 287 Qed.] [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): в слой приняты DirichletMobiusComplete.v (51 Qed) и ChebyshevPsiBounds.v (75 Qed); счёт на странице — 16 файлов, 413 Qed, 465 объявлений, все замкнуты по общей таблице Print Assumptions (45 218 строк).]"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`), `PrimeCounting.v` (9 `Qed`) и `PrimesAsAlgorithm.v` (39 `Qed`).",
+  "claim": "Глава 13.1 опирается на `src/stdlib/Primes.v` (21 `Qed`), `src/numbertheory/PrimeFactorization.v` (21 `Qed`), `src/numbertheory/EuclidInfinitude.v` (5 `Qed`), `src/numbertheory/PrimeCounting.v` (9 `Qed`), `src/numbertheory/PrimesAsAlgorithm.v` (39 `Qed`) и `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -152686,13 +152812,13 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Счёт Qed сверен с файлами: 21, 21, 5, 9. [05.12.2026, шаг 4: в перечень добавлен PrimesAsAlgorithm.v (39 Qed) — счёт файла сверен.]"
+  "note": "Счёт Qed сверен с файлами: 21, 21, 5, 9. [05.12.2026, шаг 4: в перечень добавлен PrimesAsAlgorithm.v (39 Qed) — счёт файла сверен.] [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): в перечень добавлен ChebyshevPsiBounds.v (75 Qed) — счёт файла сверен.]"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
   "theorem": null,
   "file": "src/numbertheory/PrimeFactorization.v",
   "file_line": null,
@@ -152719,7 +152845,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
   "theorem": null,
   "file": "src/numbertheory/EuclidInfinitude.v",
   "file_line": null,
@@ -152742,7 +152868,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
   "theorem": null,
   "file": "src/numbertheory/PrimesAsAlgorithm.v",
   "file_line": null,
@@ -152768,7 +152894,273 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 229,
-  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/",
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": null,
+  "file_num": 2187,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229,
+   234,
+   235
+  ],
+  "auto": true,
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/Bezout.v",
+  "file_line": null,
+  "file_num": 2142,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "fbd7014bd37eab3d28e64a14f3c1f95fd74a6e3c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/FTA.v",
+  "file_line": null,
+  "file_num": 2143,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "b954aa5ff9fdb17f0c068a4c3295edcc9b4d4cc7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/ArithmeticFunctions.v",
+  "file_line": null,
+  "file_num": 647,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "ed0dce991263c3fc0a622150d46e2cbe7f25970f"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/EulerFermat.v",
+  "file_line": null,
+  "file_num": 650,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "5af116dd82407069f8fc5716793db106c86e6b27"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/EulerTheorem.v",
+  "file_line": null,
+  "file_num": 651,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "036ac14b246ea19db5cbc6b43f91105bc527e0e4"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/ChineseRemainder.v",
+  "file_line": null,
+  "file_num": 648,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "4c8b0efd2a849fe3dacfe6bf59039772f5d358b6"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/MobiusDirichlet.v",
+  "file_line": null,
+  "file_num": 652,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "050bdf91c58ac00c693d24028fb3c5cc006aa92f"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/DirichletMobiusComplete.v",
+  "file_line": null,
+  "file_num": 2186,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "d9057b1e1b3f7e3d420d740e7c175e0017000c12"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/VonMangoldt.v",
+  "file_line": null,
+  "file_num": 655,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "690f50781cd53984b2221ebcde04484ed24659dd"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/MangoldtIdentity.v",
+  "file_line": null,
+  "file_num": 2171,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "7acb8a674d390c30d960fe1f8c4d2d6f3ba85675"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
+  "theorem": null,
+  "file": "src/numbertheory/PsiExpLcm.v",
+  "file_line": null,
+  "file_num": 2172,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   229
+  ],
+  "auto": true,
+  "file_sha": "8c3cb2ce1c4b1b87c1c40924803b77741927d134"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 229,
+  "claim": "[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
@@ -152787,7 +153179,20 @@
    229,
    229,
    229,
+   229,
+   229,
+   229,
+   229,
+   229,
+   229,
+   229,
+   229,
+   229,
+   229,
+   229,
+   229,
    231,
+   234,
    234,
    235,
    236
@@ -152800,9 +153205,9 @@
   "line": 230,
   "claim": "[^2]: `stdlib/Primes.v`: `divides`, `divides_bool`, `is_prime`, `is_prime_bool` (перебор $2,\\dots,n-1$), решето `sieve`, `smallest_factor` (остановка при $d^2>n$). Машинно проверено, что `is_prime_bool` даёт `true` на $2,3,5$ и `false` на $0,1,4$; решето `siev",
   "theorem": "divides",
-  "file": "src/stdlib/Primes.v",
-  "file_line": 26,
-  "file_num": 1471,
+  "file": "src/numbertheory/FTA.v",
+  "file_line": 51,
+  "file_num": 2143,
   "kind": "Definition",
   "statement": "Definition divides (d n : nat) : Prop := exists k, n = d * k.",
   "assumptions": "Closed under the global context",
@@ -152815,7 +153220,7 @@
    232
   ],
   "auto": true,
-  "file_sha": "65ec4186b54b14c7d737a68fd10707086594dc68"
+  "file_sha": "b954aa5ff9fdb17f0c068a4c3295edcc9b4d4cc7"
  },
  {
   "batch": "audit-part-13",
@@ -153261,6 +153666,27 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 234,
+  "claim": "В `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`, 0 аксиом) доказан конструктивный постулат Бертрана `bertrand_postulate` ($\\forall n\\ge 1,\\ \\exists p,\\ n<p\\le 2n$), понижающий верхнюю границу поиска следующего простого с факториальной $N!+1$ до линейной $2N$ (`next_prime_le_2n`).",
+  "theorem": "bertrand_postulate",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 1459,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem bertrand_postulate : forall n : nat, 1 <= n -> exists p : nat, is_prime p /\\ n < p /\\ p <= 2 * n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). В формуле страницы слово «простое» при p несёт название постулата; в утверждении оно выписано (is_prime p). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:1459): Theorem bertrand_postulate : forall n : nat, 1 <= n -> exists p : nat, is_prime p /\\ n < p /\\ p <= 2 * n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   234
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 234,
   "claim": "вспомогательная `divides_fact`: всякое $1\\le d\\le n$ делит $n!$), и `primes_not_finite` (никакой конечный список не содержит всех простых).",
   "theorem": "divides_fact",
   "file": "src/numbertheory/EuclidInfinitude.v",
@@ -153319,6 +153745,27 @@
    234
   ],
   "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 234,
+  "claim": "`Qed`, 0 аксиом) доказан конструктивный постулат Бертрана `bertrand_postulate` ($\\forall n\\ge 1,\\ \\exists p,\\ n<p\\le 2n$), понижающий верхнюю границу поиска следующего простого с факториальной $N!+1$ до линейной $2N$ (`next_prime_le_2n`).",
+  "theorem": "next_prime_le_2n",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 1469,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem next_prime_le_2n : forall n : nat, 1 <= n -> next_prime n <= 2 * n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:1469): Theorem next_prime_le_2n : forall n : nat, 1 <= n -> next_prime n <= 2 * n. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   234
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
  },
  {
   "batch": "audit-part-13",
@@ -153387,6 +153834,48 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
   "line": 235,
+  "claim": "Неасимптотические двусторонние оценки Чебышёва порядка $x/\\log_2 x$ для счётчика $\\pi(x)$ доказаны над $ℕ$ без аксиом в `src/numbertheory/ChebyshevPsiBounds.v`: `chebyshev_pi_lower_log2` ($x-2\\le \\pi(x)(\\lfloor\\log_2 x\\rfloor+1)$ при $x\\ge 2$), `chebyshev_pi_upper_log2` ($(\\pi(x)-\\lfloor\\sqrt{x}\\rfloor)\\lfloor\\log_2\\lfloor\\sqrt{x}\\rfloor\\rfloor\\le 2x$ при $x\\ge 4$) и `pi_2n_gt_pi_n` ($\\pi(n)<\\pi(2n)$ при $n\\ge 1$).",
+  "theorem": "chebyshev_pi_lower_log2",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 1053,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem chebyshev_pi_lower_log2 : forall x : nat, 2 <= x -> x - 2 <= pi x * (Nat.log2 x + 1).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Оценка записана в целых числах, страница приводит её в том же виде. Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:1053): Theorem chebyshev_pi_lower_log2 : forall x : nat, 2 <= x -> x - 2 <= pi x * (Nat.log2 x + 1). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   235
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 235,
+  "claim": "оценки Чебышёва порядка $x/\\log_2 x$ для счётчика $\\pi(x)$ доказаны над $ℕ$ без аксиом в `src/numbertheory/ChebyshevPsiBounds.v`: `chebyshev_pi_lower_log2` ($x-2\\le \\pi(x)(\\lfloor\\log_2 x\\rfloor+1)$ при $x\\ge 2$), `chebyshev_pi_upper_log2` ($(\\pi(x)-\\lfloor\\sqrt{x}\\rfloor)\\lfloor\\log_2\\lfloor\\sqrt{x}\\rfloor\\rfloor\\le 2x$ при $x\\ge 4$) и `pi_2n_gt_pi_n` ($\\pi(n)<\\pi(2n)$ при $n\\ge 1$).",
+  "theorem": "chebyshev_pi_upper_log2",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 1090,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem chebyshev_pi_upper_log2 : forall x : nat, 4 <= x -> (pi x - Nat.sqrt x) * Nat.log2 (Nat.sqrt x) <= 2 * x.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Оценка записана в целых частях корня и логарифма, страница приводит её в том же виде. Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:1090): Theorem chebyshev_pi_upper_log2 : forall x : nat, 4 <= x -> (pi x - Nat.sqrt x) * Nat.log2 (Nat.sqrt x) <= 2 * x. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   235
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 235,
   "claim": "доказаны характеризация принадлежности решету (`in_sieve_iff`) и монотонность (`pi_monotone`).",
   "theorem": "in_sieve_iff",
   "file": "src/numbertheory/PrimeCounting.v",
@@ -153443,6 +153932,27 @@
   "checked": "2026-12-04",
   "note": "Четыре значения счётчика простых проверены вычислением в файле.",
   "file_sha": "b8ca341f9cf07e6e861682bea958f12d78bfc47c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md",
+  "line": 235,
+  "claim": "`chebyshev_pi_lower_log2` ($x-2\\le \\pi(x)(\\lfloor\\log_2 x\\rfloor+1)$ при $x\\ge 2$), `chebyshev_pi_upper_log2` ($(\\pi(x)-\\lfloor\\sqrt{x}\\rfloor)\\lfloor\\log_2\\lfloor\\sqrt{x}\\rfloor\\rfloor\\le 2x$ при $x\\ge 4$) и `pi_2n_gt_pi_n` ($\\pi(n)<\\pi(2n)$ при $n\\ge 1$).",
+  "theorem": "pi_2n_gt_pi_n",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 1479,
+  "file_num": 2187,
+  "kind": "Corollary",
+  "statement": "Corollary pi_2n_gt_pi_n : forall n : nat, 1 <= n -> pi n < pi (2 * n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:1479): Corollary pi_2n_gt_pi_n : forall n : nat, 1 <= n -> pi n < pi (2 * n). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   235
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
  },
  {
   "batch": "audit-part-13",
@@ -154304,6 +154814,7 @@
   "checked": "2026-12-04",
   "note": "Место 3.1. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 58). Блок кода приведён дословно по файлу: euler_factor (p k : nat) : Q := nat_power p k / (nat_power p k - 1); euler_partial (k bound : nat) : Q := Qprod (map (fun p => euler_factor p k) (sieve bound)) — второй аргумент есть граница решета. Оба определения без допущений.",
   "lines": [
+   187,
    187
   ],
   "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
@@ -154312,7 +154823,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 65,
-  "claim": "Машинно проверены положительность, оценки $>1$ и $\\le 2$ для множителей, а также положительность и\n*ненулевость* каждого конечного частичного произведения; всё — над $ℚ$, для целых $k\\ge 2$,\n*без аксиом*.[^2]",
+  "claim": "Машинно проверены положительность, оценки $>1$ и $\\le 2$ для множителей, а также положительность и\n*ненулевость* каждого конечного частичного произведения; всё — над $ℚ$, для целых $k\\ge 1$,\n*без аксиом*.[^2]",
   "theorem": null,
   "file": "src/zeta/EulerProduct.v",
   "file_line": null,
@@ -154352,7 +154863,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 90,
-  "claim": "каждое *частичное* эйлерово\nпроизведение (по простым из решета, при целом $k\\ge 2$) положительно и не равно\nнулю.[^3]",
+  "claim": "каждое *частичное* эйлерово\nпроизведение (по простым из решета, при целом $k\\ge 1$) положительно и не равно\nнулю.[^3]",
   "theorem": "zero_free_partial",
   "file": "src/zeta/EulerProduct.v",
   "file_line": 278,
@@ -154458,7 +154969,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "$k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+  "claim": "1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial` при границе $N+1$), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
   "theorem": "defect_euler",
   "file": "src/zeta/EulerSumProduct.v",
   "file_line": 427,
@@ -154474,6 +154985,27 @@
    187
   ],
   "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "и равенство пределов Коши при всех целых $k\\ge 2$ доказаны в `src/zeta/EulerProductConvergence.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): отсутствие повторов в списке гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого",
+  "theorem": "euclid_lemma",
+  "file": "src/numbertheory/PrimeFactorization.v",
+  "file_line": 138,
+  "file_num": 654,
+  "kind": "Lemma",
+  "statement": "Lemma euclid_lemma : forall p a b, is_prime p -> divides p (a * b) -> divides p a \\/ divides p b.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:138): Lemma euclid_lemma : forall p a b, is_prime p -> divides p (a * b) -> divides p a \\/ divides p b. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "a65ec99d34a00a96a59deb3f61f32497f484eacb"
  },
  {
   "batch": "audit-part-13",
@@ -154500,7 +155032,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "Cauchy-*сходимость* эйлерова процесса при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
+  "claim": "Cauchy-*сходимость* сдвинутого эйлерова процесса `euler_process_at` (стадия $N+2$) при $k\\ge 2$ оформлена в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
   "theorem": "euler_convergent_k2",
   "file": "src/zeta/EulerExtension.v",
   "file_line": 506,
@@ -154511,7 +155043,7 @@
   "page_price": "без аксиом; номер стадии назван",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Исправлено 05.12.2026 формализацией и словами (слово автора «Все А; делай», вопросы 57 и 61). Доказательство euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) в EulerExtension.v заменено доказательством с выписанной стадией: euler_modulus eps := 2 * Pos.to_nat (Qden eps), euler_process_cauchy_explicit; имя и формулировка прежние. По компилятору все 53 объявления файла без допущений (прежде шесть стояли на Classical_Prop.classic: сама теорема и euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). Страница говорит то же.",
+  "note": "Исправлено 05.12.2026 формализацией и словами (слово автора «Все А; делай», вопросы 57 и 61). Доказательство euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) в EulerExtension.v заменено доказательством с выписанной стадией: euler_modulus eps := 2 * Pos.to_nat (Qden eps), euler_process_cauchy_explicit; имя и формулировка прежние. По компилятору все 53 объявления файла без допущений (прежде шесть стояли на Classical_Prop.classic: сама теорема и euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). Страница говорит то же. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): страница называет сдвиг — euler_process_at k := fun bound => euler_partial k (bound + 2) (EulerExtension.v:46).]",
   "lines": [
    187
   ],
@@ -154521,7 +155053,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": "euler_factor",
   "file": "src/zeta/EulerProduct.v",
   "file_line": 109,
@@ -154544,7 +155076,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
   "theorem": "euler_factor_gt_1",
   "file": "src/zeta/EulerProduct.v",
   "file_line": 163,
@@ -154565,7 +155097,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
   "theorem": "euler_factor_le_2",
   "file": "src/zeta/EulerProduct.v",
   "file_line": 188,
@@ -154586,7 +155118,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
   "theorem": "euler_factor_pos",
   "file": "src/zeta/EulerProduct.v",
   "file_line": 152,
@@ -154607,7 +155139,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": "euler_modulus",
   "file": "src/zeta/EulerExtension.v",
   "file_line": 447,
@@ -154629,7 +155161,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
+  "claim": "(конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
   "theorem": "euler_partial_nonzero",
   "file": "src/zeta/EulerProduct.v",
   "file_line": 286,
@@ -154651,7 +155183,29 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
+  "theorem": "euler_process_at",
+  "file": "src/zeta/EulerExtension.v",
+  "file_line": 46,
+  "file_num": 1806,
+  "kind": "Definition",
+  "statement": "Definition euler_process_at (k : nat) : nat -> Q := fun bound => euler_partial k (bound + 2).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
+  "lines": [
+   187
+  ],
+  "auto": true,
+  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "$N+2$) при $k\\ge 2$ оформлена в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
   "theorem": "euler_process_cauchy_explicit",
   "file": "src/zeta/EulerExtension.v",
   "file_line": 483,
@@ -154672,7 +155226,49 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "claim": "раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).",
+  "theorem": "euler_unshifted_cauchy",
+  "file": "src/zeta/EulerProductConvergence.v",
+  "file_line": 595,
+  "file_num": 2188,
+  "kind": "Theorem",
+  "statement": "Theorem euler_unshifted_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (euler_process k).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:595): Theorem euler_unshifted_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (euler_process k). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4cf21b9fb92f57fca4ddaee39bf8c29a14a0dee7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).",
+  "theorem": "euler_zeta_gap_explicit",
+  "file": "src/zeta/EulerProductConvergence.v",
+  "file_line": 505,
+  "file_num": 2188,
+  "kind": "Theorem",
+  "statement": "Theorem euler_zeta_gap_explicit : forall k N : nat, (2 <= k)%nat -> 0 <= euler_partial k (S N) - zeta_partial k N /\\ euler_partial k (S N) - zeta_partial k N < 2 * inv_succ N.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Правая граница в файле — 2 * inv_succ N, то есть 2/(N+1), как на странице. Формулировка сверена с файлом (zeta/EulerProductConvergence.v:505): Theorem euler_zeta_gap_explicit : forall k N : nat, (2 <= k)%nat -> 0 <= euler_partial k (S N) - zeta_partial k N /\\ euler_partial k (S N) - zeta_partial k N < 2 * inv_succ N. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4cf21b9fb92f57fca4ddaee39bf8c29a14a0dee7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": null,
   "file": "src/zeta/EulerExtension.v",
   "file_line": null,
@@ -154694,7 +155290,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": null,
   "file": "src/stdlib/EulerProductQ.v",
   "file_line": null,
@@ -154716,7 +155312,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": null,
   "file": "src/zeta/EulerSumProduct.v",
   "file_line": null,
@@ -154733,6 +155329,28 @@
   ],
   "auto": true,
   "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
+  "theorem": null,
+  "file": "src/zeta/EulerProductConvergence.v",
+  "file_line": null,
+  "file_num": 2188,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   187
+  ],
+  "auto": true,
+  "file_sha": "4cf21b9fb92f57fca4ddaee39bf8c29a14a0dee7"
  },
  {
   "batch": "audit-part-13",
@@ -154759,7 +155377,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
@@ -154773,6 +155391,7 @@
   "note": "ключевое слово Rocq, не имя",
   "lines": [
    187,
+   187,
    189
   ],
   "auto": true
@@ -154781,7 +155400,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведе",
+  "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": "Qprod",
   "file": "src/zeta/EulerProduct.v",
   "file_line": 44,
@@ -154803,7 +155422,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+  "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial` при границе $N+1$), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
   "theorem": "sieve_step_ineq",
   "file": "src/zeta/EulerSumProduct.v",
   "file_line": 253,
@@ -154824,7 +155443,28 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
   "line": 187,
-  "claim": "0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+  "claim": "Обратная оценка и равенство пределов Коши при всех целых $k\\ge 2$ доказаны в `src/zeta/EulerProductConvergence.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): отсутствие повторов в списке гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`),",
+  "theorem": "smooth_numbers_NoDup",
+  "file": "src/zeta/EulerProductConvergence.v",
+  "file_line": 166,
+  "file_num": 2188,
+  "kind": "Theorem",
+  "statement": "Theorem smooth_numbers_NoDup : forall (ps : list nat) (D : nat), NoDup ps -> Forall is_prime ps -> NoDup (smooth_numbers ps D).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:166): Theorem smooth_numbers_NoDup : forall (ps : list nat) (D : nat), NoDup ps -> Forall is_prime ps -> NoDup (smooth_numbers ps D). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4cf21b9fb92f57fca4ddaee39bf8c29a14a0dee7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial` при границе $N+1$), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
   "theorem": "sum_times_defect_le_1",
   "file": "src/zeta/EulerSumProduct.v",
   "file_line": 393,
@@ -154840,6 +155480,69 @@
    187
   ],
   "file_sha": "4752de6a087d4ae3c70ad1e05593e147a559afae"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): отсутствие повторов в списке гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv`",
+  "theorem": "wsum_smooth_eq_prod_geom",
+  "file": "src/zeta/EulerProductConvergence.v",
+  "file_line": 237,
+  "file_num": 2188,
+  "kind": "Theorem",
+  "statement": "Theorem wsum_smooth_eq_prod_geom : forall (k : nat) (ps : list nat) (D : nat), wsum k (smooth_numbers ps D) == Qprod (map (fun p => geom_factor k p D) ps).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:237): Theorem wsum_smooth_eq_prod_geom : forall (k : nat) (ps : list nat) (D : nat), wsum k (smooth_numbers ps D) == Qprod (map (fun p => geom_factor k p D) ps). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4cf21b9fb92f57fca4ddaee39bf8c29a14a0dee7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).",
+  "theorem": "zeta_euler_at_cauchy_equiv",
+  "file": "src/zeta/EulerProductConvergence.v",
+  "file_line": 670,
+  "file_num": 2188,
+  "kind": "Theorem",
+  "statement": "Theorem zeta_euler_at_cauchy_equiv : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (zeta_real k Hk) (euler_at_real k Hk).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:670): Theorem zeta_euler_at_cauchy_equiv : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (zeta_real k Hk) (euler_at_real k Hk). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4cf21b9fb92f57fca4ddaee39bf8c29a14a0dee7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md",
+  "line": 187,
+  "claim": "сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).",
+  "theorem": "zeta_euler_cauchy_equiv",
+  "file": "src/zeta/EulerProductConvergence.v",
+  "file_line": 659,
+  "file_num": 2188,
+  "kind": "Theorem",
+  "statement": "Theorem zeta_euler_cauchy_equiv : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (zeta_real k Hk) (euler_real k Hk).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Равенство — отношение cauchy_equiv между процессами Коши при целом k >= 2; страница так и говорит («эквивалентность Коши»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:659): Theorem zeta_euler_cauchy_equiv : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (zeta_real k Hk) (euler_real k Hk). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   187
+  ],
+  "file_sha": "4cf21b9fb92f57fca4ddaee39bf8c29a14a0dee7"
  },
  {
   "batch": "audit-part-13",
@@ -156018,6 +156721,90 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
   "line": 153,
+  "claim": "сходимость эта-процесса с выписанным модулем при всех рациональных $p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\\ge 2$ — $\\eta(k)\\approx(1-2^{1-k})\\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\\eta(p/q)>0$ (`eta_strip_strictly_positive`); значение по формуле отрицательно и не равно нулю на $(0,1)\\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`).",
+  "theorem": "eta_integer_eq_factor_zeta",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 881,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem eta_integer_eq_factor_zeta : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (eta_real k 1 ltac:(lia) (le_n 1)) (cauchy_scale (1 - / nat_power 2 (k - 1)) (zeta_real k Hk)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:881): Theorem eta_integer_eq_factor_zeta : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (eta_real k 1 ltac:(lia) (le_n 1)) (cauchy_scale (1 - / nat_power 2 (k - 1)) (zeta_real k Hk)). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   153
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "продолжения $\\eta(\\sigma)/(1-2^{1-\\sigma})$ построено как процесс Коши без аксиом в `src/zeta/DirichletEtaCriticalStrip.v` (62 `Qed`): сходимость эта-процесса с выписанным модулем при всех рациональных $p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\\ge 2$ — $\\eta(k)\\approx(1-2^{1-k})\\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\\eta(p/q)>0$ (`eta_strip_strictly_positive`);",
+  "theorem": "eta_real_process_cauchy",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 767,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem eta_real_process_cauchy : forall p q : nat, (1 <= p)%nat -> (1 <= q)%nat -> is_cauchy (eta_real_process p q).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:767): Theorem eta_real_process_cauchy : forall p q : nat, (1 <= p)%nat -> (1 <= q)%nat -> is_cauchy (eta_real_process p q). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   153
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "продолжения $\\eta(\\sigma)/(1-2^{1-\\sigma})$ построено как процесс Коши без аксиом в `src/zeta/DirichletEtaCriticalStrip.v` (62 `Qed`): сходимость эта-процесса с выписанным модулем при всех рациональных $p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\\ge 2$ — $\\eta(k)\\approx(1-2^{1-k})\\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\\eta(p/q)>0$ (`eta_strip_strictly_positive`);",
+  "theorem": "eta_real_process_cauchy_explicit",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 699,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem eta_real_process_cauchy_explicit : forall p q : nat, (1 <= p)%nat -> (1 <= q)%nat -> forall eps : Q, 0 < eps -> forall N1 N2 : nat, (eta_modulus q eps <= N1)%nat -> (eta_modulus q eps <= N2)%nat -> Qabs (eta_real_process p q N1 - eta_real_process p q N2) < eps.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:699): Theorem eta_real_process_cauchy_explicit : forall p q : nat, (1 <= p)%nat -> (1 <= q)%nat -> forall eps : Q, 0 < eps -> forall N1 N2 : nat, (eta_modulus q eps <= N1)%nat -> (eta_modulus q eps <= N2)%nat -> Qabs (eta_real_process p q N1 - eta_real_process p q N2) < eps. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   153
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "$p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\\ge 2$ — $\\eta(k)\\approx(1-2^{1-k})\\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\\eta(p/q)>0$ (`eta_strip_strictly_positive`); значение по формуле отрицательно и не равно нулю на $(0,1)\\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`).",
+  "theorem": "eta_strip_strictly_positive",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1126,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem eta_strip_strictly_positive : forall (p q : nat) (Hp : (1 <= p)%nat) (Hq : (1 <= q)%nat), cauchy_pos (eta_real p q Hp Hq).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1126): Theorem eta_strip_strictly_positive : forall (p q : nat) (Hp : (1 <= p)%nat) (Hq : (1 <= q)%nat), cauchy_pos (eta_real p q Hp Hq). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   153
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
   "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
   "theorem": "in_critical_strip",
   "file": "src/zeta/ZetaZeros.v",
@@ -156055,6 +156842,28 @@
   "lines": [
    153
   ]
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
+  "theorem": "is_zero_of_eval",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1446,
+  "file_num": 2189,
+  "kind": "Definition",
+  "statement": "Definition is_zero_of_eval (E : StripEvaluator) (rho : CauchyComplex) : Prop := in_strip_cauchy rho /\\ cc_equiv (se_eval E rho) (cc_const (mkComplex 0 0)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   153
+  ],
+  "auto": true,
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
  },
  {
   "batch": "audit-part-13",
@@ -156126,6 +156935,28 @@
   "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
   "line": 153,
   "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
+  "theorem": null,
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": null,
+  "file_num": 2189,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   153
+  ],
+  "auto": true,
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
   "theorem": "on_critical_line",
   "file": "src/zeta/ZetaZeros.v",
   "file_line": 141,
@@ -156142,6 +156973,30 @@
   ],
   "auto": true,
   "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
+  "theorem": "Qed",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "ключевое слово",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "ключевое слово Rocq, не имя",
+  "lines": [
+   153,
+   155,
+   156,
+   158
+  ],
+  "auto": true
  },
  {
   "batch": "audit-part-13",
@@ -156168,6 +157023,49 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
   "line": 153,
+  "claim": "Там же — запись вычислителя полосы `StripEvaluator`, согласованного с этими значениями: для всякого такого вычислителя предикат нуля `is_zero_of_eval` исключает все постоянные $p/q\\in(0,1)$, включая $\\tfrac14$ (`quarter_not_evaluator_zero`); сам вычислитель не построен — это посылка.",
+  "theorem": "quarter_not_evaluator_zero",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1477,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem quarter_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E quarter.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Сноска говорит, что вычислитель StripEvaluator не построен — это посылка. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1477): Theorem quarter_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E quarter. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   153
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
+  "theorem": "StripEvaluator",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1436,
+  "file_num": 2189,
+  "kind": "Record",
+  "statement": "Record StripEvaluator := mkStripEvaluator { se_eval : CauchyComplex -> CauchyComplex; se_ext : forall z1 z2, cc_equiv z1 z2 -> cc_equiv (se_eval z1) (se_eval z2); se_agrees_on_real_rationals : forall (p q : nat) (Hp : (1 <= p)%nat) (Hpq : (p < q)%nat), cc_equiv (se_eval (rat_strip_const p q)) (fun n => mkComplex (cs_seq (zeta_strip_real p q Hp Hpq) n) 0) }.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Record); проверено существование",
+  "lines": [
+   153
+  ],
+  "auto": true,
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
   "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
   "theorem": "TComplex",
   "file": "src/stdlib/TComplex.v",
@@ -156181,10 +157079,53 @@
   "checked": "2026-12-04",
   "note": "упоминание имени (Record); проверено существование; объявлений с таким именем 2 (по Locate в окружении файлов главы)",
   "lines": [
-   153
+   153,
+   155
   ],
   "auto": true,
   "file_sha": "68406616e2c4621d803fe43ad419eabaf6a47a0f"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "значение по формуле отрицательно и не равно нулю на $(0,1)\\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`).",
+  "theorem": "zeta_strip_real_never_zero",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1400,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem zeta_strip_real_never_zero : forall (p q : nat) (Hp : (1 <= p)%nat) (Hpq : (p < q)%nat), ~ cauchy_equiv (zeta_strip_real p q Hp Hpq) (cauchy_const 0).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Имя — после 282-а (прежде no_rational_siegel_zero_in_strip). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1400): Theorem zeta_strip_real_never_zero : forall (p q : nat) (Hp : (1 <= p)%nat) (Hpq : (p < q)%nat), ~ cauchy_equiv (zeta_strip_real p q Hp Hpq) (cauchy_const 0). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   153
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 153,
+  "claim": "значение по формуле отрицательно и не равно нулю на $(0,1)\\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`).",
+  "theorem": "zeta_strip_strictly_negative",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1368,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem zeta_strip_strictly_negative : forall (p q : nat) (Hp : (1 <= p)%nat) (Hpq : (p < q)%nat), cauchy_pos (cauchy_neg (zeta_strip_real p q Hp Hpq)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Сноска уточнена при приёмке: построено значение по формуле продолжения в рациональных точках (0,1); то, что формула задаёт аналитическое продолжение, названо классическим чтением. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1368): Theorem zeta_strip_strictly_negative : forall (p q : nat) (Hp : (1 <= p)%nat) (Hpq : (p < q)%nat), cauchy_pos (cauchy_neg (zeta_strip_real p q Hp Hpq)). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   153
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
  },
  {
   "batch": "audit-part-13",
@@ -156315,6 +157256,113 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
   "line": 155,
+  "claim": "[^3]: `src/zeta/TrigInequality.v` (в шапке: 0 аксиом; и прямо: «Over Q: we prove this for ALL rational $x$, not just $\\cos\\theta$»). Здесь `mertens_f`$(x)=2(1+x)^2$ (комбинация Мертенса после подстановки $\\cos 2\\theta\\to{}$`double_angle_form`$(x)=2x^2-1$), и `",
+  "theorem": "cayley_unit",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 53,
+  "file_num": 2190,
+  "kind": "Definition",
+  "statement": "Definition cayley_unit (tau : Q) : TComplex := mkComplex ((1 - tau * tau) / (1 + tau * tau)) ((2 * tau) / (1 + tau * tau)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
+  "lines": [
+   155
+  ],
+  "auto": true,
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "этого неравенства с усечённым логарифмическим рядом Эйлера над `TComplex` оформлена в `src/zeta/MertensDirichletSynthesis.v` (41 `Qed`, 0 аксиом): рациональная параметризация Кэли единичной окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`),",
+  "theorem": "cayley_unit_norm_sq",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 57,
+  "file_num": 2190,
+  "kind": "Theorem",
+  "statement": "Theorem cayley_unit_norm_sq : forall tau : Q, tc_norm_sq (cayley_unit tau) == 1.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:57): Theorem cayley_unit_norm_sq : forall tau : Q, tc_norm_sq (cayley_unit tau) == 1. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   155
+  ],
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "[^3]: `src/zeta/TrigInequality.v` (в шапке: 0 аксиом; и прямо: «Over Q: we prove this for ALL rational $x$, not just $\\cos\\theta$»). Здесь `mertens_f`$(x)=2(1+x)^2$ (комбинация Мертенса после подстановки $\\cos 2\\theta\\to{}$`double_angle_form`$(x)=2x^2-1$), и `",
+  "theorem": "log_zeta_approx",
+  "file": "src/zeta/LogZeta.v",
+  "file_line": 244,
+  "file_num": 1813,
+  "kind": "Definition",
+  "statement": "Definition log_zeta_approx (k M N : nat) : Q := sum_over_primes (fun p => log_series_partial (1 / nat_power p k) M) N.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   155
+  ],
+  "auto": true,
+  "file_sha": "83e01708e5053ee59ced92151df0a74a11bc68ac"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов `mertens_repels_deep_dip`.",
+  "theorem": "mertens_dirichlet_log_identity",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 420,
+  "file_num": 2190,
+  "kind": "Theorem",
+  "statement": "Theorem mertens_dirichlet_log_identity : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat), is_unit_phase_on B u -> ZeroFreeRegion.mertens_combination (re_log_euler w trivial_phase M B) (re_log_euler w u M B) (re_log_euler w (double_phase u) M B) == sum_over_primes (fun p => partial_sum (fun j => log_series_term (w p) (S j) * mertens_f (tc_re (tc_pow (u p) (S j)))) M) B.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Сноска уточнена при приёмке: фазы — произвольные единичные, связь u(p) = p^(-it) не формализована. Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:420): Theorem mertens_dirichlet_log_identity : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat), is_unit_phase_on B u -> ZeroFreeRegion.mertens_combination (re_log_euler w trivial_phase M B) (re_log_euler w u M B) (re_log_euler w (double_phase u) M B) == sum_over_primes (fun p => partial_sum (fun j => log_series_term (w p) (S j) * mertens_f (tc_re (tc_pow (u p) (S j)))) M) B. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   155
+  ],
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов `mertens_repels_deep_dip`.",
+  "theorem": "mertens_dirichlet_log_nonneg",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 449,
+  "file_num": 2190,
+  "kind": "Theorem",
+  "statement": "Theorem mertens_dirichlet_log_nonneg : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat), (forall p, In p (sieve B) -> 0 <= w p) -> is_unit_phase_on B u -> 0 <= ZeroFreeRegion.mertens_combination (re_log_euler w trivial_phase M B) (re_log_euler w u M B) (re_log_euler w (double_phase u) M B).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:449): Theorem mertens_dirichlet_log_nonneg : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat), (forall p, In p (sieve B) -> 0 <= w p) -> is_unit_phase_on B u -> 0 <= ZeroFreeRegion.mertens_combination (re_log_euler w trivial_phase M B) (re_log_euler w u M B) (re_log_euler w (double_phase u) M B). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   155
+  ],
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
   "claim": "Здесь `mertens_f`$(x)=2(1+x)^2$ (комбинация Мертенса после подстановки $\\cos 2\\theta\\to{}$`double_angle_form`$(x)=2x^2-1$), и `mertens_f_nonneg`: $\\texttt{mertens\\_f}(x)\\ge 0$ для всех рациональных $x$; и `mertens_f_positive`: $\\texttt{mertens\\_f}(x)>0$ при $x\\ne -1$ (с нулём лишь при $x=-1$, `mertens_f_zero_iff`); `trig_inequality_algebraic`, `trig_inequality_double_angle`.",
   "theorem": "mertens_f_nonneg",
   "file": "src/zeta/TrigInequality.v",
@@ -156378,6 +157426,113 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
   "line": 155,
+  "claim": "тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов `mertens_repels_deep_dip`.",
+  "theorem": "mertens_repels_deep_dip",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 555,
+  "file_num": 2190,
+  "kind": "Theorem",
+  "statement": "Theorem mertens_repels_deep_dip : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat) (C L : Q), (forall p, In p (sieve B) -> 0 <= w p) -> is_unit_phase_on B u -> re_log_euler w (double_phase u) M B <= C -> 3 * re_log_euler w trivial_phase M B + C < 4 * L -> - L < re_log_euler w u M B.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:555): Theorem mertens_repels_deep_dip : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat) (C L : Q), (forall p, In p (sieve B) -> 0 <= w p) -> is_unit_phase_on B u -> re_log_euler w (double_phase u) M B <= C -> 3 * re_log_euler w trivial_phase M B + C < 4 * L -> - L < re_log_euler w u M B. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   155
+  ],
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "[^3]: `src/zeta/TrigInequality.v` (в шапке: 0 аксиом; и прямо: «Over Q: we prove this for ALL rational $x$, not just $\\cos\\theta$»). Здесь `mertens_f`$(x)=2(1+x)^2$ (комбинация Мертенса после подстановки $\\cos 2\\theta\\to{}$`double_angle_form`$(x)=2x^2-1$), и `",
+  "theorem": null,
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": null,
+  "file_num": 2190,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   155
+  ],
+  "auto": true,
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "[^3]: `src/zeta/TrigInequality.v` (в шапке: 0 аксиом; и прямо: «Over Q: we prove this for ALL rational $x$, not just $\\cos\\theta$»). Здесь `mertens_f`$(x)=2(1+x)^2$ (комбинация Мертенса после подстановки $\\cos 2\\theta\\to{}$`double_angle_form`$(x)=2x^2-1$), и `",
+  "theorem": "re_log_euler",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 372,
+  "file_num": 2190,
+  "kind": "Definition",
+  "statement": "Definition re_log_euler (w : nat -> Q) (u : nat -> TComplex) (M B : nat) : Q := sum_over_primes (fun p => re_log_prime (w p) (u p) M) B.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   155
+  ],
+  "auto": true,
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов",
+  "theorem": "re_log_euler_at_zero_eq_log_zeta",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 384,
+  "file_num": 2190,
+  "kind": "Theorem",
+  "statement": "Theorem re_log_euler_at_zero_eq_log_zeta : forall k M B : nat, re_log_euler (int_prime_weight k) trivial_phase M B == log_zeta_approx k M B.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:384): Theorem re_log_euler_at_zero_eq_log_zeta : forall k M B : nat, re_log_euler (int_prime_weight k) trivial_phase M B == log_zeta_approx k M B. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   155
+  ],
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "в `src/zeta/MertensDirichletSynthesis.v` (41 `Qed`, 0 аксиом): рациональная параметризация Кэли единичной окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых",
+  "theorem": "tc_pow_square_double_angle",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 191,
+  "file_num": 2190,
+  "kind": "Theorem",
+  "statement": "Theorem tc_pow_square_double_angle : forall (z : TComplex) (m : nat), tc_norm_sq z == 1 -> tc_re (tc_pow (tc_mul z z) m) == double_angle_form (tc_re (tc_pow z m)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:191): Theorem tc_pow_square_double_angle : forall (z : TComplex) (m : nat), tc_norm_sq z == 1 -> tc_re (tc_pow (tc_mul z z) m) == double_angle_form (tc_re (tc_pow z m)). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   155
+  ],
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
   "claim": "`trig_inequality_algebraic`, `trig_inequality_double_angle`.",
   "theorem": "trig_inequality_algebraic",
   "file": "src/zeta/TrigInequality.v",
@@ -156419,6 +157574,27 @@
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
+  "line": 155,
+  "claim": "рядом Эйлера над `TComplex` оформлена в `src/zeta/MertensDirichletSynthesis.v` (41 `Qed`, 0 аксиом): рациональная параметризация Кэли единичной окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса",
+  "theorem": "unit_circle_double_angle",
+  "file": "src/zeta/MertensDirichletSynthesis.v",
+  "file_line": 167,
+  "file_num": 2190,
+  "kind": "Theorem",
+  "statement": "Theorem unit_circle_double_angle : forall w : TComplex, tc_norm_sq w == 1 -> tc_re (tc_mul w w) == double_angle_form (tc_re w).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:167): Theorem unit_circle_double_angle : forall w : TComplex, tc_norm_sq w == 1 -> tc_re (tc_mul w w) == double_angle_form (tc_re w). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   155
+  ],
+  "file_sha": "ecdec738e451075c969d62e91091ed7ccb5d3229"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
   "line": 156,
   "claim": "`left_wall`, `right_wall`, `squeeze` говорят о модельной ширине $\\texttt{dvp\\_width}=c/(1+|t|)$ (Глава 13.7).",
   "theorem": "left_wall",
@@ -156454,28 +157630,6 @@
   "checked": "2026-12-04",
   "note": "Место 5.2. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 51). По компилятору все 15 объявлений RH_Phase1_Synthesis.v замкнуты (rh_phase1_complete сняла цену 05.12.2026 вместе с pole_unbounded).",
   "file_sha": "ef784301c6f068c2c233dadd14ffcef95602bb80"
- },
- {
-  "batch": "audit-part-13",
-  "chapter": "13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md",
-  "line": 156,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`; по `Print Assumptions` все 15 объявлений без допущений): `zeta_phase1_complete` (до декабря 2026 года — `rh_phase1_complete`) сводит в одну конъюнкцию шесть ранее доказанных фактов — расходимость при $k=1$, схо",
-  "theorem": "Qed",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "ключевое слово",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-04",
-  "note": "ключевое слово Rocq, не имя",
-  "lines": [
-   156,
-   158
-  ],
-  "auto": true
  },
  {
   "batch": "audit-part-13",
@@ -157126,7 +158280,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 124,
-  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия множества нулей (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом",
+  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия собрания процессов полосы (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят ",
   "theorem": "classic",
   "file": null,
   "file_line": null,
@@ -157147,7 +158301,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 124,
-  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия множества нулей (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом",
+  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия собрания процессов полосы (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят ",
   "theorem": "ExplicitFormula",
   "file": "src/zeta/ExplicitFormula.v",
   "file_line": null,
@@ -157168,7 +158322,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 124,
-  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия множества нулей (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом",
+  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия собрания процессов полосы (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят ",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
   "file_line": 109,
@@ -157190,7 +158344,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 124,
-  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия множества нулей (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом: номера стадий выписаны (Главы 13.2 и 13.3).",
+  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия собрания процессов полосы (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом: номера стадий выписаны (Главы 13.2 и 13.3).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -157207,7 +158361,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 124,
-  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия множества нулей (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят без аксиом",
+  "claim": "- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия собрания процессов полосы (`ZeroStructure.v`, три утверждения). Cauchy-оформление дзеты и эйлерова процесса, рациональный слой `ExplicitFormula`, синтезы свободной зоны и фаз 1/2 по компилятору стоят ",
   "theorem": null,
   "file": "src/zeta/ZeroStructure.v",
   "file_line": null,
@@ -157265,7 +158419,8 @@
   "lines": [
    154,
    176,
-   177
+   177,
+   179
   ],
   "auto": true,
   "file_sha": "690f50781cd53984b2221ebcde04484ed24659dd"
@@ -157496,6 +158651,7 @@
   "lines": [
    176,
    179,
+   179,
    179
   ],
   "auto": true
@@ -157670,7 +158826,28 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 179,
-  "claim": "`explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
+  "claim": "экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi`",
+  "theorem": "central_binom_scaled_divides_psi_exp",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 853,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem central_binom_scaled_divides_psi_exp : forall n : nat, divides ((2 * n + 1) * binom (2 * n) n) (psi_exp (2 * n + 1)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:853): Theorem central_binom_scaled_divides_psi_exp : forall n : nat, divides ((2 * n + 1) * binom (2 * n) n) (psi_exp (2 * n + 1)). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   179
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
+  "line": 179,
+  "claim": "`explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Количественные оценки для экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$). Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
   "theorem": "explicit_formula_computable",
   "file": "src/zeta/ExplicitFormula.v",
   "file_line": 196,
@@ -157755,6 +158932,27 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 179,
+  "claim": "Количественные оценки для экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя",
+  "theorem": "legendre_vp_fact",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 513,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem legendre_vp_fact : forall p n K : nat, is_prime p -> n <= K -> vp p (fact n) = sum_list (map (fun j => n / p ^ j) (seq 1 K)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:513): Theorem legendre_vp_fact : forall p n K : nat, is_prime p -> n <= K -> vp p (fact n) = sum_list (map (fun j => n / p ^ j) (seq 1 K)). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   179
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
+  "line": 179,
   "claim": "[^4]: `src/zeta/ExplicitFormula.v` (28 `Qed`; по `Print Assumptions` все 36 объявлений без допущений) содержит рациональные заготовки, а не сумму по нулям: `explicit_formula_level`$(K,x)$ есть $x$ минус частичная сумма гармонического ряда $1+\\tfrac12+\\dots+\\tf",
   "theorem": null,
   "file": "src/zeta/ExplicitFormula.v",
@@ -157794,6 +158992,28 @@
   ],
   "auto": true,
   "file_sha": "8c3cb2ce1c4b1b87c1c40924803b77741927d134"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
+  "line": 179,
+  "claim": "[^4]: `src/zeta/ExplicitFormula.v` (28 `Qed`; по `Print Assumptions` все 36 объявлений без допущений) содержит рациональные заготовки, а не сумму по нулям: `explicit_formula_level`$(K,x)$ есть $x$ минус частичная сумма гармонического ряда $1+\\tfrac12+\\dots+\\tf",
+  "theorem": null,
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": null,
+  "file_num": 2187,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   179
+  ],
+  "auto": true,
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
  },
  {
   "batch": "audit-part-13",
@@ -157821,6 +159041,27 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 179,
+  "claim": "$(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$).",
+  "theorem": "primorial_le_4_pow",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 931,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem primorial_le_4_pow : forall x : nat, primorial x <= 4 ^ x.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:931): Theorem primorial_le_4_pow : forall x : nat, primorial x <= 4 ^ x. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   179
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
+  "line": 179,
   "claim": "равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`.",
   "theorem": "psi_exp_divisible",
   "file": "src/numbertheory/PsiExpLcm.v",
@@ -157837,6 +159078,27 @@
    179
   ],
   "file_sha": "8c3cb2ce1c4b1b87c1c40924803b77741927d134"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
+  "line": 179,
+  "claim": "экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$).",
+  "theorem": "psi_exp_le_x_pow_pi",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 1004,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem psi_exp_le_x_pow_pi : forall x : nat, 1 <= x -> psi_exp x <= x ^ pi x.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:1004): Theorem psi_exp_le_x_pow_pi : forall x : nat, 1 <= x -> psi_exp x <= x ^ pi x. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   179
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
  },
  {
   "batch": "audit-part-13",
@@ -157863,7 +159125,28 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
   "line": 179,
-  "claim": "`zero_contribution`$(\\beta,x)$ есть $|x|^{m}$, где $m$ — числитель дроби $\\beta$ (при $\\beta=\\tfrac12$ это $|x|$, а не $\\sqrt{x}$); `explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
+  "claim": "(75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$).",
+  "theorem": "psi_exp_lower_4_pow",
+  "file": "src/numbertheory/ChebyshevPsiBounds.v",
+  "file_line": 870,
+  "file_num": 2187,
+  "kind": "Theorem",
+  "statement": "Theorem psi_exp_lower_4_pow : forall n : nat, 4 ^ n <= psi_exp (2 * n + 1).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (numbertheory/ChebyshevPsiBounds.v:870): Theorem psi_exp_lower_4_pow : forall n : nat, 4 ^ n <= psi_exp (2 * n + 1). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   179
+  ],
+  "file_sha": "cfcba59760f98b16c11d82e6aa4ea501ff16a3fc"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md",
+  "line": 179,
+  "claim": "`zero_contribution`$(\\beta,x)$ есть $|x|^{m}$, где $m$ — числитель дроби $\\beta$ (при $\\beta=\\tfrac12$ это $|x|$, а не $\\sqrt{x}$); `explicit_formula_computable` говорит, что значение есть рациональное число. Нулей дзеты и функции $\\psi$ в этих определениях нет. Экспоненцированная $\\psi$ и её шаг — в `VonMangoldt.v` и `MangoldtIdentity.v` (сноска 1); равенство $\\texttt{psi\\_exp} x=\\text{НОК}(1,\\dots,x)$ — в `src/numbertheory/PsiExpLcm.v` (19 `Qed`, 0 аксиом по `Print Assumptions`): `psi_exp_is_lcm`, шаг `lcm_upto_step`, свойства `psi_exp_divisible` и `psi_exp_least`. Количественные оценки для экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\\binom{2n}{n}\\mid \\texttt{psi\\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\\le \\texttt{psi\\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\\prod_{p\\le x}p\\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\\texttt{psi\\_exp}(x)\\le x^{\\pi(x)}$). Полная классическая явная формула $\\psi(x)=x-\\sum_\\rho x^\\rho/\\rho-\\dots$ — аналитическое чтение.",
   "theorem": "zero_contribution",
   "file": "src/zeta/ExplicitFormula.v",
   "file_line": 51,
@@ -158708,7 +159991,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 170,
-  "claim": "(слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизации, бесконечность простых ($N!+1$), функции $\\varphi/\\tau/\\sigma/\\mu$, коммутативность свёртки Дирихле, малая теорема Ферма, теорема Эйлера, китайская теорема об остатках, мультипликативность $\\varphi$. *Формы гипотезы:* эквивалентность трёх форм при всяком предикате нуля (`RH_forms_equivalent`; файл `RH_Forms.v`, 0 аксиом по `Print Assumptions`) и граница — предикат полосы шире нулей дзеты, форма при нём ложна (`formal_predicate_is_not_RH`). *Две симметрии плоскости:* центральная симметрия $s\\mapsto 1-s$ и отражение $s\\mapsto 1-\\bar s$ — неподвижные точки, расстояние до образа, изометрия (`LineReflection.v`, 0 аксиом по `Print Assumptions`). *Рациональные ядра аналитики:* конечные эйлеровы произведения ненулевые, тригонеравенство $2(1+x)^2\\ge0$, счётчики простых и чебышёвская сумма, рациональность Ли, лог-ряд, грубая оценка счёта нулей, экспоненцированная фон Мангольдт. *Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$, `re_fixed_point_half`); метрический анализ центральной симметрии $s\\mapsto 1-s$ — изометрия, не сжатие (`reflect_isometry`, `reflect_not_contraction_euclidean`); модель стен — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `zeta_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase1_complete`, `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`li_nonneg_on_line_proved`, `li_sym_criterion`).",
+  "claim": "(слой `src/numbertheory/`, 16 файлов, 413 `Qed`; по `Print Assumptions` все 465 объявлений без допущений): единственность факторизации, бесконечность простых ($N!+1$ и линейная граница Бертрана $2N$), расширенный алгоритм Евклида, функции $\\varphi/\\tau/\\sigma/\\mu$, коммутативность и ассоциативность свёртки Дирихле, мультипликативность $\\varphi$ и $\\mu$, общее обращение Мёбиуса и тождество Гаусса, малая теорема Ферма, теорема Эйлера, китайская теорема об остатках, формула Лежандра и двусторонние оценки Чебышёва для $\\pi(x)$. *Формы гипотезы:* эквивалентность трёх форм при всяком предикате нуля (`RH_forms_equivalent`; файл `RH_Forms.v`, 0 аксиом по `Print Assumptions`) и граница — предикат полосы шире нулей дзеты, форма при нём ложна (`formal_predicate_is_not_RH`). *Две симметрии плоскости:* центральная симметрия $s\\mapsto 1-s$ и отражение $s\\mapsto 1-\\bar s$ — неподвижные точки, расстояние до образа, изометрия (`LineReflection.v`, 0 аксиом по `Print Assumptions`). *Рациональные ядра аналитики:* конечные эйлеровы произведения ненулевые, тригонеравенство $2(1+x)^2\\ge0$, счётчики простых и чебышёвская сумма, рациональность Ли, лог-ряд, грубая оценка счёта нулей, экспоненцированная фон Мангольдт. *Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$, `re_fixed_point_half`); метрический анализ центральной симметрии $s\\mapsto 1-s$ — изометрия, не сжатие (`reflect_isometry`, `reflect_not_contraction_euclidean`); модель стен — стена против пробойника (`squeeze`, `wall_vs_breaker`; синтезы `zeta_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase1_complete`, `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`li_nonneg_on_line_proved`, `li_sym_criterion`).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -158719,13 +160002,13 @@
   "page_price": "0 аксиом по Print Assumptions",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Счёт слоя src/numbertheory: 14 файлов, 287 Qed, 328 объявлений, все замкнуты; слова о местной сборке сняты."
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Счёт слоя src/numbertheory: 14 файлов, 287 Qed, 328 объявлений, все замкнуты; слова о местной сборке сняты. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): счёт слоя — 16 файлов, 413 Qed, 465 объявлений, все замкнуты.]"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 170,
-  "claim": "- **Доказано, 0 аксиом** (на уровне отдельных рациональных, алгебраических и конструктивных лемм). *Элементарная теория чисел* (слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизаци",
+  "claim": "- **Доказано, 0 аксиом** (на уровне отдельных рациональных, алгебраических и конструктивных лемм). *Элементарная теория чисел* (слой `src/numbertheory/`, 16 файлов, 413 `Qed`; по `Print Assumptions` все 465 объявлений без допущений): единственность факторизаци",
   "theorem": null,
   "file": "src/zeta/LineReflection.v",
   "file_line": null,
@@ -158748,7 +160031,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 170,
-  "claim": "- **Доказано, 0 аксиом** (на уровне отдельных рациональных, алгебраических и конструктивных лемм). *Элементарная теория чисел* (слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизаци",
+  "claim": "- **Доказано, 0 аксиом** (на уровне отдельных рациональных, алгебраических и конструктивных лемм). *Элементарная теория чисел* (слой `src/numbertheory/`, 16 файлов, 413 `Qed`; по `Print Assumptions` все 465 объявлений без допущений): единственность факторизаци",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
@@ -158762,6 +160045,8 @@
   "note": "ключевое слово Rocq, не имя",
   "lines": [
    170,
+   239,
+   239,
    239,
    240,
    240,
@@ -158882,6 +160167,27 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 171,
+  "claim": "в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
+  "theorem": "box_certified_zeros_enumerable",
+  "file": "src/zeta/ZeroStructureParametric.v",
+  "file_line": 333,
+  "file_num": 2191,
+  "kind": "Theorem",
+  "statement": "Theorem box_certified_zeros_enumerable : forall (is_zero : CauchyComplex -> Prop) (encode : CauchyComplex -> BinProcess), (forall z1 z2 : CauchyComplex, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)) -> forall zeros_in_box : nat -> list CauchyComplex, box_exhausts_zeros is_zero zeros_in_box -> is_enumerable (zero_collection_of is_zero encode).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Перечислимость доказана при посылке исчерпания box_exhausts_zeros; страница называет её («при конечном коробочном исчерпании»). Формулировка сверена с файлом (zeta/ZeroStructureParametric.v:333): Theorem box_certified_zeros_enumerable : forall (is_zero : CauchyComplex -> Prop) (encode : CauchyComplex -> BinProcess), (forall z1 z2 : CauchyComplex, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)) -> forall zeros_in_box : nat -> list CauchyComplex, box_exhausts_zeros is_zero zeros_in_box -> is_enumerable (zero_collection_of is_zero encode). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   171
+  ],
+  "file_sha": "145f8cc031eb4b0006d9c4e45bfa3e6a2eae6daa"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 171,
   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; тре",
   "theorem": "classic",
   "file": null,
@@ -158926,7 +160232,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 171,
-  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1085 в `src/zeta/`, 328 в `src/numbertheory/`).",
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1295 в `src/zeta/`, 465 в `src/numbertheory/`; в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
   "theorem": null,
   "file": "src/zeta/ZeroStructure.v",
   "file_line": null,
@@ -158937,8 +160243,31 @@
   "page_price": "classic и L4_witness — три утверждения ZeroStructure.v; остальное замкнуто",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению.",
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): по общей таблице (45 218 строк) в src/zeta 1298 объявлений, из них 1295 замкнуты, три — те же; в src/numbertheory 465, все замкнуты; страница называет новые числа.]",
   "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 171,
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; тре",
+  "theorem": null,
+  "file": "src/zeta/ZeroStructureParametric.v",
+  "file_line": null,
+  "file_num": 2191,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   171,
+   239
+  ],
+  "auto": true,
+  "file_sha": "145f8cc031eb4b0006d9c4e45bfa3e6a2eae6daa"
  },
  {
   "batch": "audit-part-13",
@@ -158960,6 +160289,27 @@
    171
   ],
   "file_sha": "eced7252e40a8b71905fd9d58832e627c41cac8b"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 171,
+  "claim": "в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
+  "theorem": "ZC_Empty_prop_false",
+  "file": "src/zeta/ZeroStructureParametric.v",
+  "file_line": 50,
+  "file_num": 2191,
+  "kind": "Theorem",
+  "statement": "Theorem ZC_Empty_prop_false : ~ ZeroStructure.ZC_Empty_prop.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/ZeroStructureParametric.v:50): Theorem ZC_Empty_prop_false : ~ ZeroStructure.ZC_Empty_prop. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   171
+  ],
+  "file_sha": "145f8cc031eb4b0006d9c4e45bfa3e6a2eae6daa"
  },
  {
   "batch": "audit-part-13",
@@ -159184,6 +160534,27 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 239,
+  "claim": "при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на прямой на каждой высоте (`box_on_line_iff_RH_four_forms`, `src/zeta/ZeroStructureParametric.v`, 25 `Qed`, 0 аксиом).",
+  "theorem": "box_on_line_iff_RH_four_forms",
+  "file": "src/zeta/ZeroStructureParametric.v",
+  "file_line": 400,
+  "file_num": 2191,
+  "kind": "Theorem",
+  "statement": "Theorem box_on_line_iff_RH_four_forms : forall (is_zero : CauchyComplex -> Prop) (zeros_in_box : nat -> list CauchyComplex), box_sound_for_zeros is_zero zeros_in_box -> box_exhausts_zeros is_zero zeros_in_box -> let box_prop := forall (T : nat) (sigma : CauchyComplex), In sigma (zeros_in_box T) -> on_critical_line sigma in (box_prop <-> RH_zeros_of is_zero) /\\ (box_prop <-> RH_process_of is_zero) /\\ (box_prop <-> RH_fixed_of is_zero) /\\ (box_prop <-> RH_mirror_fixed_of is_zero).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/ZeroStructureParametric.v:400): Theorem box_on_line_iff_RH_four_forms : forall (is_zero : CauchyComplex -> Prop) (zeros_in_box : nat -> list CauchyComplex), box_sound_for_zeros is_zero zeros_in_box -> box_exhausts_zeros is_zero zeros_in_box -> let box_prop := forall (T : nat) (sigma : CauchyComplex), In sigma (zeros_in_box T) -> on_critical_line sigma in (box_prop <-> RH_zeros_of is_zero) /\\ (box_prop <-> RH_process_of is_zero) /\\ (box_prop <-> RH_ По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   239
+  ],
+  "file_sha": "145f8cc031eb4b0006d9c4e45bfa3e6a2eae6daa"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 239,
   "claim": "Граница: `strip_constant_in_predicate` (предикату `in_strip_cauchy` — до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`.",
   "theorem": "constant_on_line_iff",
   "file": "src/zeta/RH_Forms.v",
@@ -159226,6 +160597,27 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 239,
+  "claim": "нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на прямой на каждой высоте (`box_on_line_iff_RH_four_forms`, `src/zeta/ZeroStructureParametric.v`,",
+  "theorem": "half_const_not_evaluator_zero",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1498,
+  "file_num": 2189,
+  "kind": "Corollary",
+  "statement": "Corollary half_const_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E half_const.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1498): Corollary half_const_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E half_const. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   239
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 239,
   "claim": "до декабря 2026 года `is_nontrivial_zero` — удовлетворяет всякая постоянная открытой полосы), `constant_on_line_iff` (постоянная лежит на прямой в точности при вещественной части $1/2$), `formal_predicate_is_not_RH` (форма нулей при этом предикате ложна), `form_alone_decides_nothing`. В `src/zeta/RH_Statement.v` те же три утверждения записаны при предикате полосы под именами `strip_processes_on_line`, `strip_processes_re_to_half`, `strip_processes_re_self_reflect` (до декабря 2026 года — `RH_zeros`, `RH_process`, `RH_fixed`); каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`). Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "is_nontrivial_zero",
   "file": null,
@@ -159241,6 +160633,28 @@
   "lines": [
    239
   ]
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 239,
+  "claim": "[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implie",
+  "theorem": "is_zero_of_eval",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1446,
+  "file_num": 2189,
+  "kind": "Definition",
+  "statement": "Definition is_zero_of_eval (E : StripEvaluator) (rho : CauchyComplex) : Prop := in_strip_cauchy rho /\\ cc_equiv (se_eval E rho) (cc_const (mkComplex 0 0)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   239
+  ],
+  "auto": true,
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
  },
  {
   "batch": "audit-part-13",
@@ -159281,6 +160695,70 @@
   ],
   "auto": true,
   "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 239,
+  "claim": "[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implie",
+  "theorem": null,
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": null,
+  "file_num": 2189,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   239
+  ],
+  "auto": true,
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 239,
+  "claim": "построен — это посылка), предикат нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на прямой на каждой высоте (`box_on_line_iff_RH_four_forms`,",
+  "theorem": "quarter_not_evaluator_zero",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1477,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem quarter_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E quarter.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Сноска говорит, что вычислитель не построен — это посылка. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1477): Theorem quarter_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E quarter. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   239
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 239,
+  "claim": "сам вычислитель не построен — это посылка), предикат нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на",
+  "theorem": "rational_strip_constant_not_zero",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1458,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem rational_strip_constant_not_zero : forall (E : StripEvaluator) (p q : nat), (1 <= p)%nat -> (p < q)%nat -> ~ is_zero_of_eval E (rat_strip_const p q).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1458): Theorem rational_strip_constant_not_zero : forall (E : StripEvaluator) (p q : nat), (1 <= p)%nat -> (p < q)%nat -> ~ is_zero_of_eval E (rat_strip_const p q). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   239
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
  },
  {
   "batch": "audit-part-13",
@@ -159342,6 +160820,27 @@
    239
   ],
   "file_sha": "840a98cebb0f49d039b990f5266b85e8fff761f4"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 239,
+  "claim": "сам вычислитель не построен — это посылка), предикат нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного",
+  "theorem": "rh_forms_equiv_for_evaluator",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1449,
+  "file_num": 2189,
+  "kind": "Theorem",
+  "statement": "Theorem rh_forms_equiv_for_evaluator : forall E : StripEvaluator, (RH_zeros_of (is_zero_of_eval E) <-> RH_process_of (is_zero_of_eval E)) /\\ (RH_process_of (is_zero_of_eval E) <-> RH_fixed_of (is_zero_of_eval E)) /\\ (RH_zeros_of (is_zero_of_eval E) <-> RH_fixed_of (is_zero_of_eval E)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Частный случай RH_forms_equivalent (RH_Forms.v) для предиката is_zero_of_eval. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1449): Theorem rh_forms_equiv_for_evaluator : forall E : StripEvaluator, (RH_zeros_of (is_zero_of_eval E) <-> RH_process_of (is_zero_of_eval E)) /\\ (RH_process_of (is_zero_of_eval E) <-> RH_fixed_of (is_zero_of_eval E)) /\\ (RH_zeros_of (is_zero_of_eval E) <-> RH_fixed_of (is_zero_of_eval E)). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   239
+  ],
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
  },
  {
   "batch": "audit-part-13",
@@ -159531,6 +161030,28 @@
   ],
   "auto": true,
   "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
+  "line": 239,
+  "claim": "[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implie",
+  "theorem": "StripEvaluator",
+  "file": "src/zeta/DirichletEtaCriticalStrip.v",
+  "file_line": 1436,
+  "file_num": 2189,
+  "kind": "Record",
+  "statement": "Record StripEvaluator := mkStripEvaluator { se_eval : CauchyComplex -> CauchyComplex; se_ext : forall z1 z2, cc_equiv z1 z2 -> cc_equiv (se_eval z1) (se_eval z2); se_agrees_on_real_rationals : forall (p q : nat) (Hp : (1 <= p)%nat) (Hpq : (p < q)%nat), cc_equiv (se_eval (rat_strip_const p q)) (fun n => mkComplex (cs_seq (zeta_strip_real p q Hp Hpq) n) 0) }.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание имени (Record); проверено существование",
+  "lines": [
+   239
+  ],
+  "auto": true,
+  "file_sha": "59e25b2f191b3329132066964f0597b44ee8d6b3"
  },
  {
   "batch": "audit-part-13",

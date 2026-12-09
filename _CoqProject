@@ -2229,3 +2229,9 @@ src/settheory/HigmanRule.v
 src/settheory/KruskalTheorem.v
 src/foundation/ReasoningConstitution.v
 src/foundation/DistinctionGrowth.v
+src/numbertheory/DirichletMobiusComplete.v
+src/numbertheory/ChebyshevPsiBounds.v
+src/zeta/EulerProductConvergence.v
+src/zeta/DirichletEtaCriticalStrip.v
+src/zeta/MertensDirichletSynthesis.v
+src/zeta/ZeroStructureParametric.v

@@ -2141,3 +2141,9 @@ num	path
 2171	src/numbertheory/MangoldtIdentity.v
 2172	src/numbertheory/PsiExpLcm.v
 2173	src/zeta/LiSymmetricPair.v
+2186	src/numbertheory/DirichletMobiusComplete.v
+2187	src/numbertheory/ChebyshevPsiBounds.v
+2188	src/zeta/EulerProductConvergence.v
+2189	src/zeta/DirichletEtaCriticalStrip.v
+2190	src/zeta/MertensDirichletSynthesis.v
+2191	src/zeta/ZeroStructureParametric.v

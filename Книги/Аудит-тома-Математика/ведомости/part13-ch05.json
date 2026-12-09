@@ -84,6 +84,69 @@
    "note": "Формулировка сверена с файлом (zeta/RH_Forms.v:192): Lemma quarter_in_strip_predicate : in_strip_cauchy quarter. По компилятору: замкнуто (Closed under the global context)."
   },
   {
+   "line": 153,
+   "theorem": "eta_real_process_cauchy_explicit",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "продолжения $\\eta(\\sigma)/(1-2^{1-\\sigma})$ построено как процесс Коши без аксиом в `src/zeta/DirichletEtaCriticalStrip.v` (62 `Qed`): сходимость эта-процесса с выписанным модулем при всех рациональных $p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\\ge 2$ — $\\eta(k)\\approx(1-2^{1-k})\\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\\eta(p/q)>0$ (`eta_strip_strictly_positive`);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:699): Theorem eta_real_process_cauchy_explicit : forall p q : nat, (1 <= p)%nat -> (1 <= q)%nat -> forall eps : Q, 0 < eps -> forall N1 N2 : nat, (eta_modulus q eps <= N1)%nat -> (eta_modulus q eps <= N2)%nat -> Qabs (eta_real_process p q N1 - eta_real_process p q N2) < eps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "eta_real_process_cauchy",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "продолжения $\\eta(\\sigma)/(1-2^{1-\\sigma})$ построено как процесс Коши без аксиом в `src/zeta/DirichletEtaCriticalStrip.v` (62 `Qed`): сходимость эта-процесса с выписанным модулем при всех рациональных $p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\\ge 2$ — $\\eta(k)\\approx(1-2^{1-k})\\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\\eta(p/q)>0$ (`eta_strip_strictly_positive`);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:767): Theorem eta_real_process_cauchy : forall p q : nat, (1 <= p)%nat -> (1 <= q)%nat -> is_cauchy (eta_real_process p q). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "eta_integer_eq_factor_zeta",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "сходимость эта-процесса с выписанным модулем при всех рациональных $p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\\ge 2$ — $\\eta(k)\\approx(1-2^{1-k})\\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\\eta(p/q)>0$ (`eta_strip_strictly_positive`); значение по формуле отрицательно и не равно нулю на $(0,1)\\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:881): Theorem eta_integer_eq_factor_zeta : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (eta_real k 1 ltac:(lia) (le_n 1)) (cauchy_scale (1 - / nat_power 2 (k - 1)) (zeta_real k Hk)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "eta_strip_strictly_positive",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "$p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\\ge 2$ — $\\eta(k)\\approx(1-2^{1-k})\\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\\eta(p/q)>0$ (`eta_strip_strictly_positive`); значение по формуле отрицательно и не равно нулю на $(0,1)\\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1126): Theorem eta_strip_strictly_positive : forall (p q : nat) (Hp : (1 <= p)%nat) (Hq : (1 <= q)%nat), cauchy_pos (eta_real p q Hp Hq). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "zeta_strip_strictly_negative",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "значение по формуле отрицательно и не равно нулю на $(0,1)\\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Сноска уточнена при приёмке: построено значение по формуле продолжения в рациональных точках (0,1); то, что формула задаёт аналитическое продолжение, названо классическим чтением. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1368): Theorem zeta_strip_strictly_negative : forall (p q : nat) (Hp : (1 <= p)%nat) (Hpq : (p < q)%nat), cauchy_pos (cauchy_neg (zeta_strip_real p q Hp Hpq)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "zeta_strip_real_never_zero",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "значение по формуле отрицательно и не равно нулю на $(0,1)\\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Имя — после 282-а (прежде no_rational_siegel_zero_in_strip). Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1400): Theorem zeta_strip_real_never_zero : forall (p q : nat) (Hp : (1 <= p)%nat) (Hpq : (p < q)%nat), ~ cauchy_equiv (zeta_strip_real p q Hp Hpq) (cauchy_const 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "quarter_not_evaluator_zero",
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "claim": "Там же — запись вычислителя полосы `StripEvaluator`, согласованного с этими значениями: для всякого такого вычислителя предикат нуля `is_zero_of_eval` исключает все постоянные $p/q\\in(0,1)$, включая $\\tfrac14$ (`quarter_not_evaluator_zero`); сам вычислитель не построен — это посылка.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Сноска говорит, что вычислитель StripEvaluator не построен — это посылка. Формулировка сверена с файлом (zeta/DirichletEtaCriticalStrip.v:1477): Theorem quarter_not_evaluator_zero : forall E : StripEvaluator, ~ is_zero_of_eval E quarter. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
    "line": 154,
    "theorem": "gap_unbounded",
    "file": "src/zeta/ZeroFreeRegion.v",
@@ -172,6 +235,69 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/TrigInequality.v:210): Theorem trig_inequality_double_angle : forall x : Q, 0 <= 3 + 4 * x + double_angle_form x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "cayley_unit_norm_sq",
+   "file": "src/zeta/MertensDirichletSynthesis.v",
+   "claim": "этого неравенства с усечённым логарифмическим рядом Эйлера над `TComplex` оформлена в `src/zeta/MertensDirichletSynthesis.v` (41 `Qed`, 0 аксиом): рациональная параметризация Кэли единичной окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:57): Theorem cayley_unit_norm_sq : forall tau : Q, tc_norm_sq (cayley_unit tau) == 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "unit_circle_double_angle",
+   "file": "src/zeta/MertensDirichletSynthesis.v",
+   "claim": "рядом Эйлера над `TComplex` оформлена в `src/zeta/MertensDirichletSynthesis.v` (41 `Qed`, 0 аксиом): рациональная параметризация Кэли единичной окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:167): Theorem unit_circle_double_angle : forall w : TComplex, tc_norm_sq w == 1 -> tc_re (tc_mul w w) == double_angle_form (tc_re w). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "tc_pow_square_double_angle",
+   "file": "src/zeta/MertensDirichletSynthesis.v",
+   "claim": "в `src/zeta/MertensDirichletSynthesis.v` (41 `Qed`, 0 аксиом): рациональная параметризация Кэли единичной окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:191): Theorem tc_pow_square_double_angle : forall (z : TComplex) (m : nat), tc_norm_sq z == 1 -> tc_re (tc_pow (tc_mul z z) m) == double_angle_form (tc_re (tc_pow z m)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "re_log_euler_at_zero_eq_log_zeta",
+   "file": "src/zeta/MertensDirichletSynthesis.v",
+   "claim": "окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:384): Theorem re_log_euler_at_zero_eq_log_zeta : forall k M B : nat, re_log_euler (int_prime_weight k) trivial_phase M B == log_zeta_approx k M B. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "mertens_dirichlet_log_identity",
+   "file": "src/zeta/MertensDirichletSynthesis.v",
+   "claim": "совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов `mertens_repels_deep_dip`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Сноска уточнена при приёмке: фазы — произвольные единичные, связь u(p) = p^(-it) не формализована. Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:420): Theorem mertens_dirichlet_log_identity : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat), is_unit_phase_on B u -> ZeroFreeRegion.mertens_combination (re_log_euler w trivial_phase M B) (re_log_euler w u M B) (re_log_euler w (double_phase u) M B) == sum_over_primes (fun p => partial_sum (fun j => log_series_term (w p) (S j) * mertens_f (tc_re (tc_pow (u p) (S j)))) M) B. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "mertens_dirichlet_log_nonneg",
+   "file": "src/zeta/MertensDirichletSynthesis.v",
+   "claim": "при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов `mertens_repels_deep_dip`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:449): Theorem mertens_dirichlet_log_nonneg : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat), (forall p, In p (sieve B) -> 0 <= w p) -> is_unit_phase_on B u -> 0 <= ZeroFreeRegion.mertens_combination (re_log_euler w trivial_phase M B) (re_log_euler w u M B) (re_log_euler w (double_phase u) M B). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "mertens_repels_deep_dip",
+   "file": "src/zeta/MertensDirichletSynthesis.v",
+   "claim": "тождество и неотрицательность комбинации Мертенса $3\\text{–}4\\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов `mertens_repels_deep_dip`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/MertensDirichletSynthesis.v:555): Theorem mertens_repels_deep_dip : forall (w : nat -> Q) (u : nat -> TComplex) (M B : nat) (C L : Q), (forall p, In p (sieve B) -> 0 <= w p) -> is_unit_phase_on B u -> re_log_euler w (double_phase u) M B <= C -> 3 * re_log_euler w trivial_phase M B + C < 4 * L -> - L < re_log_euler w u M B. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 156,

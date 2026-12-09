@@ -1501,5 +1501,862 @@
       "0-axioms"
     ],
     "notes": "Написано аудитором при вычитке Части XIII (шаг 6, 05.12.2026); все объявления без допущений по Print Assumptions."
+  },
+  {
+    "num": 2186,
+    "path": "src/numbertheory/DirichletMobiusComplete.v",
+    "cluster": "numbertheory",
+    "classical_counterpart": "Extended Euclidean algorithm (Bézout coefficients), commutative Dirichlet convolution ring (identity, associativity, preservation of multiplicativity), general Möbius identity sum_{d|n} mu(d) = eps(n), Möbius inversion g = f * 1 <-> f = g * mu, and Gauss totient sum sum_{d|n} phi(d) = n; formalized constructively over nat/Z with 0 axioms.",
+    "title": "Extended Euclidean Algorithm, Complete Dirichlet Ring, General Möbius Inversion, and Gauss Totient Identity",
+    "topic": "Completes the deferred gcd uniqueness/commutativity items from Bezout.v, constructs computable Bézout coefficients ext_gcd over Z, proves identity and general associativity of Dirichlet convolution dconv, establishes the divisor-product bijection on coprime arguments and equality of multiplicative functions from prime powers, proves mu_multiplicative, general mobius_sum_general, two-sided mobius_inversion_iff, and general gauss_totient_sum_general for all n >= 1.",
+    "role": "Completes the elementary and algebraic number-theory foundation of Part XIII (Chapter 13.1 & 13.7), upgrading MobiusDirichlet.v from finite examples (n <= 12) to universal theorems for all n >= 1 with 0 axioms.",
+    "qed": 51,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith, ZArith, Lia, List, Bool, Permutation",
+      "ToS: stdlib.Primes, numbertheory.PrimeFactorization, numbertheory.PrimesAsAlgorithm, numbertheory.FTA, numbertheory.Bezout, numbertheory.ArithmeticFunctions, numbertheory.ChineseRemainder, numbertheory.MobiusDirichlet, zeta.MobiusSpin"
+    ],
+    "err": {
+      "elements": "Натуральные числа n >= 1, конечные списки делителей divisors n, пары делителей dconv_pairs_L/R и вычислимые пары коэффициентов Безу (u, v) in Z * Z.",
+      "roles": "Единица кольца Дирихле arith_eps как нейтральная роль свёртки, функция Мёбиуса mu как мультипликативный инвертор суммирования по делителям и функция Эйлера phi_Z как вес взаимно простых классов.",
+      "rules": "Соотношение Безу u*a + v*b = gcd(a,b), ассоциативность свёртки Дирихле dconv_assoc, определение мультипликативной функции её значениями на степенях простых и двустороннее обращение Мёбиуса g = f * 1 <-> f = g * mu.",
+      "p4": "Все тождества кольца Дирихле и обращение Мёбиуса работают на конечных перечислимых носителях divisors n без бесконечных рядов Дирихле и без аксиом (56/56 Closed)."
+    },
+    "lemmas": [
+      {
+        "name": "divides_antisym",
+        "kind": "Lemma",
+        "role": "антисимметричность отношения делимости на натуральных числах"
+      },
+      {
+        "name": "fta_divides_iff",
+        "kind": "Lemma",
+        "role": "эквивалентность предикатов делимости FTA.divides и Primes.divides"
+      },
+      {
+        "name": "bezout_gcd_unique",
+        "kind": "Theorem",
+        "role": "единственность наибольшего общего делителя по его универсальному свойству"
+      },
+      {
+        "name": "bezout_gcd_comm",
+        "kind": "Theorem",
+        "role": "коммутативность алгоритмического НОД Bezout.gcd"
+      },
+      {
+        "name": "bezout_gcd_eq_nat_gcd",
+        "kind": "Theorem",
+        "role": "совпадение алгоритмического Bezout.gcd со стандартным Nat.gcd"
+      },
+      {
+        "name": "ext_gcd_fuel",
+        "kind": "Fixpoint",
+        "role": "шаговая рекурсия расширенного алгоритма Евклида с запасом топлива"
+      },
+      {
+        "name": "ext_gcd",
+        "kind": "Definition",
+        "role": "расширенный алгоритм Евклида, возвращающий целые коэффициенты Безу (u, v)"
+      },
+      {
+        "name": "ext_gcd_fuel_correct",
+        "kind": "Lemma",
+        "role": "инвариант соотношения Безу для ext_gcd_fuel при топливе S a <= fuel"
+      },
+      {
+        "name": "ext_gcd_bezout",
+        "kind": "Theorem",
+        "role": "★ линейное соотношение Безу u*a + v*b = Nat.gcd a b с вычислимыми коэффициентами"
+      },
+      {
+        "name": "bezout_coprime",
+        "kind": "Corollary",
+        "role": "существование целых u, v со свойством u*a + v*b = 1 для взаимно простых a, b"
+      },
+      {
+        "name": "Zsum_app",
+        "kind": "Lemma",
+        "role": "аддитивность целочисленной суммы списка при конкатенации"
+      },
+      {
+        "name": "Zsum_mul_r",
+        "kind": "Lemma",
+        "role": "дистрибутивность умножения справа относительно целочисленной суммы по списку"
+      },
+      {
+        "name": "Zsum_mul_l",
+        "kind": "Lemma",
+        "role": "дистрибутивность умножения слева относительно целочисленной суммы по списку"
+      },
+      {
+        "name": "Zsum_zero",
+        "kind": "Lemma",
+        "role": "обращение в нуль целочисленной суммы при нулевых слагаемых на элементах списка"
+      },
+      {
+        "name": "dconv_eps_r",
+        "kind": "Theorem",
+        "role": "★ правая единица кольца Дирихле: dconv f arith_eps n = f n при n >= 1"
+      },
+      {
+        "name": "dconv_eps_l",
+        "kind": "Corollary",
+        "role": "левая единица кольца Дирихле: dconv arith_eps f n = f n при n >= 1"
+      },
+      {
+        "name": "NoDup_flat_map_disjoint",
+        "kind": "Lemma",
+        "role": "отсутствие повторов в flat_map при попарно непересекающихся образах"
+      },
+      {
+        "name": "dconv_pairs_L",
+        "kind": "Definition",
+        "role": "левая переиндексация пар делителей (a, d/a) для повторной свёртки Дирихле"
+      },
+      {
+        "name": "dconv_pairs_R",
+        "kind": "Definition",
+        "role": "правая переиндексация пар делителей (a, b) при b | (n/a) для повторной свёртки"
+      },
+      {
+        "name": "dconv_pairs_perm",
+        "kind": "Lemma",
+        "role": "перестановочная эквивалентность левого и правого списков пар делителей числа n"
+      },
+      {
+        "name": "Zsum_flat_map",
+        "kind": "Lemma",
+        "role": "свёртка двойной целочисленной суммы по flat_map"
+      },
+      {
+        "name": "dconv_assoc",
+        "kind": "Theorem",
+        "role": "★ ассоциативность свёртки Дирихле для произвольных f, g, h : nat -> Z при n >= 1"
+      },
+      {
+        "name": "is_multiplicative_Z",
+        "kind": "Definition",
+        "role": "предикат мультипликативности целозначной арифметической функции"
+      },
+      {
+        "name": "coprime_divisors_remain_coprime",
+        "kind": "Lemma",
+        "role": "сохранение взаимной простоты при переходе к делителям взаимно простых чисел"
+      },
+      {
+        "name": "divisor_of_coprime_mul_splits",
+        "kind": "Lemma",
+        "role": "единственное разложение делителя d | m*n в произведение gcd(d,m)*gcd(d,n) при gcd(m,n)=1"
+      },
+      {
+        "name": "divisors_coprime_bijection",
+        "kind": "Theorem",
+        "role": "★ биекция (до перестановки) между divisors (m*n) и произведениями пар из divisors m x divisors n"
+      },
+      {
+        "name": "Zsum_list_prod",
+        "kind": "Lemma",
+        "role": "факторизация целочисленной суммы по декартову произведению списков в произведение сумм"
+      },
+      {
+        "name": "dconv_one_multiplicative",
+        "kind": "Theorem",
+        "role": "сохранение мультипликативности при свёртке Дирихле с тождественной единицей arith_one"
+      },
+      {
+        "name": "coprime_pow_of_not_divides",
+        "kind": "Lemma",
+        "role": "взаимная простота степени простого p^a с числом m, не делящимся на p"
+      },
+      {
+        "name": "multiplicative_eq_from_prime_powers",
+        "kind": "Theorem",
+        "role": "★ совпадение двух мультипликативных функций на всех n >= 1 при совпадении на степенях простых"
+      },
+      {
+        "name": "divides_prime_pow_iff",
+        "kind": "Lemma",
+        "role": "описание всех делителей степени простого p^k как степеней p^j при j <= k"
+      },
+      {
+        "name": "divisors_prime_pow",
+        "kind": "Lemma",
+        "role": "перестановочное равенство списка divisors (p^k) и [1; p; ...; p^k]"
+      },
+      {
+        "name": "factorize_mobius_eq_algo",
+        "kind": "Lemma",
+        "role": "поточечное совпадение функций факторизации из MobiusDirichlet и PrimesAsAlgorithm"
+      },
+      {
+        "name": "no_dup_bool_iff",
+        "kind": "Lemma",
+        "role": "рефлексия булевой проверки бесквадратности списка no_dup_bool в предикат NoDup"
+      },
+      {
+        "name": "repeat_prod",
+        "kind": "Lemma",
+        "role": "произведение списка из k копий числа p равно p^k"
+      },
+      {
+        "name": "repeat_primes",
+        "kind": "Lemma",
+        "role": "все элементы списка repeat p k просты при простом p"
+      },
+      {
+        "name": "mu_prime",
+        "kind": "Theorem",
+        "role": "значение функции Мёбиуса на любом простом числе: mu p = -1"
+      },
+      {
+        "name": "mu_prime_power_gt1",
+        "kind": "Theorem",
+        "role": "обращение функции Мёбиуса в нуль на высших степенях простого: mu (p^k) = 0 при k >= 2"
+      },
+      {
+        "name": "prod_list_in_divides",
+        "kind": "Lemma",
+        "role": "всякий элемент списка делит произведение элементов этого списка"
+      },
+      {
+        "name": "NoDup_app_iff",
+        "kind": "Lemma",
+        "role": "критерий отсутствия повторов в конкатенации двух непересекающихся списков"
+      },
+      {
+        "name": "even_sign_add",
+        "kind": "Lemma",
+        "role": "мультипликативность знака чётности (-1)^(a+b) = (-1)^a * (-1)^b"
+      },
+      {
+        "name": "mu_multiplicative",
+        "kind": "Theorem",
+        "role": "★ мультипликативность функции Мёбиуса mu на взаимно простых аргументах"
+      },
+      {
+        "name": "mu_agrees_with_spin_table",
+        "kind": "Example",
+        "role": "согласование общей функции mu с табличной MobiusSpin.mobius_val на n = 1..30"
+      },
+      {
+        "name": "arith_eps_multiplicative",
+        "kind": "Lemma",
+        "role": "мультипликативность единицы кольца Дирихле arith_eps"
+      },
+      {
+        "name": "arith_id_multiplicative",
+        "kind": "Lemma",
+        "role": "мультипликативность тождественной функции arith_id(n) = n"
+      },
+      {
+        "name": "phi_Z_multiplicative",
+        "kind": "Lemma",
+        "role": "мультипликативность целочисленной функции Эйлера phi_Z"
+      },
+      {
+        "name": "mobius_sum_general",
+        "kind": "Theorem",
+        "role": "★ фундаментальное тождество Мёбиуса sum_{d|n} mu(d) = eps(n) для всех n >= 1"
+      },
+      {
+        "name": "dconv_ext_l",
+        "kind": "Lemma",
+        "role": "экстенсиональность свёртки Дирихле по первому аргументу на d >= 1"
+      },
+      {
+        "name": "dconv_ext_r",
+        "kind": "Lemma",
+        "role": "экстенсиональность свёртки Дирихле по второму аргументу на d >= 1"
+      },
+      {
+        "name": "mobius_inversion_iff",
+        "kind": "Theorem",
+        "role": "★ двусторонняя формула обращения Мёбиуса g = f * 1 <-> f = g * mu для всех n >= 1"
+      },
+      {
+        "name": "filter_negb_length",
+        "kind": "Lemma",
+        "role": "разбиение длины списка на сумму длин фильтра по P и по отрицанию P"
+      },
+      {
+        "name": "phi_prime_power",
+        "kind": "Theorem",
+        "role": "формула функции Эйлера на степени простого: phi(p^(m+1)) = p^(m+1) - p^m"
+      },
+      {
+        "name": "sum_phi_prime_powers",
+        "kind": "Lemma",
+        "role": "телескопическая сумма значений phi_Z(p^j) по j = 0..k равна p^k"
+      },
+      {
+        "name": "gauss_totient_sum_general",
+        "kind": "Theorem",
+        "role": "★ классическое тождество Гаусса sum_{d|n} phi(d) = n для всех n >= 1"
+      },
+      {
+        "name": "mobius_inversion_phi_general",
+        "kind": "Corollary",
+        "role": "выражение функции Эйлера через обращение Мёбиуса: phi = id * mu при всех n >= 1"
+      },
+      {
+        "name": "dirichlet_mobius_complete_summary",
+        "kind": "Theorem",
+        "role": "итоговая сводная теорема модуля о расширенном Евклиде, кольце Дирихле, обращении Мёбиуса и тождестве Гаусса"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "ext_gcd_bezout",
+        "analysis": "Для любых натуральных a, b вычислимая функция ext_gcd a b возвращает целые (u, v) со свойством u*a + v*b = Nat.gcd a b, одновременно закрывая отложенные в Bezout.v теоремы единственности и коммутативности алгоритмического НОД.",
+        "tags": [
+          "bezout",
+          "euclidean-algorithm",
+          "constructive"
+        ]
+      },
+      {
+        "name": "dconv_assoc",
+        "analysis": "Полная ассоциативность свёртки Дирихле dconv (dconv f g) h n = dconv f (dconv g h) n для произвольных f, g, h : nat -> Z и всех n >= 1 через явную перестановочную биекцию списков пар делителей dconv_pairs_perm.",
+        "tags": [
+          "dirichlet-convolution",
+          "ring-structure",
+          "permutation"
+        ]
+      },
+      {
+        "name": "multiplicative_eq_from_prime_powers",
+        "analysis": "Структурный принцип для мультипликативных функций: если F и G мультипликативны и совпадают на всех степенях простых p^k (k >= 1), то F n = G n для каждого n >= 1 (индукция по каноническому разложению через наименьший простой делитель).",
+        "tags": [
+          "multiplicative-functions",
+          "prime-powers",
+          "FTA"
+        ]
+      },
+      {
+        "name": "mobius_inversion_iff",
+        "analysis": "Двусторонняя формула обращения Мёбиуса для всех n >= 1: g = f * 1 равносильно f = g * mu, выведенная чисто алгебраически из ассоциативности dconv_assoc, единицы dconv_eps_r и общего тождества mobius_sum_general.",
+        "tags": [
+          "mobius-inversion",
+          "dirichlet-ring",
+          "number-theory"
+        ]
+      },
+      {
+        "name": "gauss_totient_sum_general",
+        "analysis": "Классическое тождество Гаусса sum_{d|n} phi(d) = n для всех n >= 1 (обобщение конкретных проверок до n = 12 из MobiusDirichlet.v) и немедленное следствие mobius_inversion_phi_general (phi = id * mu).",
+        "tags": [
+          "euler-totient",
+          "gauss-identity",
+          "mobius-inversion"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Новое в корпусе: замкнута полная безаксиомная алгебра кольца Дирихле над конечными списками делителей (единица, ассоциативность, мультипликативность mu, общее обращение Мёбиуса и тождество Гаусса для всех n >= 1) вместе с вычислимым расширенным алгоритмом Евклида и согласованием спин-таблицы MobiusSpin с общей функцией Мёбиуса.",
+      "caveat": "Расширенный алгоритм Евклида, кольцо свёрток Дирихле, обращение Мёбиуса и тождество Гаусса классичны и представлены в стандартных библиотеках (Mathlib, Mathematical Components, Isabelle/HOL); ценность модуля — конструктивное закрытие всех отложенных общих теорем слоёв Bezout.v и MobiusDirichlet.v в собственной арифметической базе корпуса с 0 аксиом. Приёмка 09.12.2026: Лемма fta_divides_iff связывает два совпадающих определения (FTA.divides и Primes.divides)."
+    },
+    "tags": [
+      "dirichlet-convolution",
+      "mobius-inversion",
+      "bezout",
+      "gauss-totient",
+      "multiplicative-functions",
+      "constructive"
+    ],
+    "notes": "Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 1 (сдана 3): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3."
+  },
+  {
+    "num": 2187,
+    "path": "src/numbertheory/ChebyshevPsiBounds.v",
+    "cluster": "numbertheory",
+    "classical_counterpart": "Legendre formula for v_p(n!), Chebyshev–Nair divisibility (2n+1)C(2n,n) | lcm(1..2n+1), Erdős primorial bound prod_{p<=x} p <= 4^x, quantitative two-sided Chebyshev bounds c_1 x / log x <= pi(x) <= c_2 x / log x, and Erdős–Chebyshev proof of Bertrand postulate (n < p <= 2n); proved constructively over nat with 0 axioms.",
+    "title": "Legendre Formula, Quantitative Two-Sided Chebyshev Bounds on pi(x), and Constructive Bertrand Postulate",
+    "topic": "Constructs computable p-adic valuation vp with full additivity vp_mul and local-to-global divisibility divides_from_vp, proves Legendre factorial formula legendre_vp_fact, derives (2n+1)*C(2n,n) | psi_exp(2n+1) and 4^n <= psi_exp(2n+1), proves Erdős primorial bound primorial x <= 4^x, establishes explicit log2 Chebyshev lower and upper bounds on pi(x), and proves Bertrand postulate for all n >= 1 (combining Erdős prime-power splitting at n >= 900 with Landau 12-prime chain below 900) yielding next_prime n <= 2n.",
+    "role": "Bridges elementary prime counting (Chapter 13.1) and exponentiated von Mangoldt function psi_exp (Chapter 13.6) with genuine quantitative non-asymptotic prime distribution theorems and sharpens next_prime from factorial N!+1 to linear 2N.",
+    "qed": 75,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith, Lia, List, Bool",
+      "ToS: stdlib.Primes, numbertheory.PrimeFactorization, numbertheory.EuclidInfinitude, numbertheory.PrimesAsAlgorithm, numbertheory.PrimeCounting, numbertheory.VonMangoldt, numbertheory.MangoldtIdentity, numbertheory.PsiExpLcm"
+    ],
+    "err": {
+      "elements": "Натуральные числа, вычислимые p-адические показатели vp p n, биномиальные коэффициенты binom (2n) n, праймориалы primorial x, значения psi_exp x и конечная цепочка простых Ландау landau_chain.",
+      "roles": "vp как локальный детектор кратности атома p; psi_exp x = НОК(1..x) как экспоненцированный чебышёвский вес; primorial x как произведение простых решета; pi(x) как роль-счётчик простых.",
+      "rules": "Формула Лежандра legendre_vp_fact, локально-глобальная делимость divides_from_vp, оценка праймориала primorial x <= 4^x, двусторонний коридор Чебышёва порядка x / log2 x для pi(x) и правило Бертрана next_prime n <= 2n.",
+      "p4": "Асимптотический закон распределения простых здесь не постулируется через вещественный логарифм: на каждой конечной стадии x действуют явные целочисленные неравенства с Nat.log2 и Nat.sqrt и линейная граница поиска следующего простого <= 2n (81/81 Closed)."
+    },
+    "lemmas": [
+      {
+        "name": "sum_list",
+        "kind": "Definition",
+        "role": "конечная сумма списка натуральных чисел"
+      },
+      {
+        "name": "sum_list_app",
+        "kind": "Lemma",
+        "role": "аддитивность суммы натурального списка при конкатенации"
+      },
+      {
+        "name": "sum_list_le_map",
+        "kind": "Lemma",
+        "role": "монотонность суммы списка по поточечному неравенству функций"
+      },
+      {
+        "name": "sum_list_ext_in",
+        "kind": "Lemma",
+        "role": "совпадение сумм map f l и map g l при равенстве f и g на элементах l"
+      },
+      {
+        "name": "sum_list_map_add",
+        "kind": "Lemma",
+        "role": "линейность суммы списка относительно поточечного сложения"
+      },
+      {
+        "name": "sum_list_map_mul_l",
+        "kind": "Lemma",
+        "role": "вынесение общего постоянного множителя из-под суммы списка"
+      },
+      {
+        "name": "sum_list_const_0",
+        "kind": "Lemma",
+        "role": "обращение в нуль суммы нулевой функции по списку"
+      },
+      {
+        "name": "prod_list_pos",
+        "kind": "Lemma",
+        "role": "положительность произведения списка положительных натуральных чисел"
+      },
+      {
+        "name": "prod_list_le_map",
+        "kind": "Lemma",
+        "role": "монотонность произведения списка по поточечному неравенству функций"
+      },
+      {
+        "name": "prod_list_map_mul",
+        "kind": "Lemma",
+        "role": "мультипликативность произведения списка относительно поточечного умножения"
+      },
+      {
+        "name": "prod_list_map_filter",
+        "kind": "Lemma",
+        "role": "замена произведения по отфильтрованному списку произведением с индикатором 1 вне фильтра"
+      },
+      {
+        "name": "prod_list_ub_pow",
+        "kind": "Lemma",
+        "role": "верхняя оценка произведения списка длины L через B^L при элементах <= B"
+      },
+      {
+        "name": "prod_list_lb_pow",
+        "kind": "Lemma",
+        "role": "нижняя оценка произведения списка длины L через B^L при элементах >= B"
+      },
+      {
+        "name": "filter_length_le",
+        "kind": "Lemma",
+        "role": "длина отфильтрованного подсписка не превосходит длины исходного списка"
+      },
+      {
+        "name": "pi_le_pred",
+        "kind": "Lemma",
+        "role": "элементарная верхняя оценка 1 + pi(x) <= x при x >= 1"
+      },
+      {
+        "name": "vp_aux",
+        "kind": "Fixpoint",
+        "role": "рекурсивное деление на простое p с запасом топлива для вычисления p-адического показателя"
+      },
+      {
+        "name": "vp",
+        "kind": "Definition",
+        "role": "вычислимая p-адическая кратность вхождения p в натуральное число n"
+      },
+      {
+        "name": "vp_aux_spec",
+        "kind": "Lemma",
+        "role": "точная делимость на p^vp_aux и неделимость на следующую степень при n <= fuel"
+      },
+      {
+        "name": "vp_spec",
+        "kind": "Theorem",
+        "role": "★ спецификация p-адического показателя: p^(vp p n) | n и p^(vp p n + 1) не делит n"
+      },
+      {
+        "name": "vp_unique",
+        "kind": "Lemma",
+        "role": "единственность показателя точной степени простого, делящей n"
+      },
+      {
+        "name": "vp_le_iff_divides",
+        "kind": "Lemma",
+        "role": "критерий j <= vp p n <-> p^j | n"
+      },
+      {
+        "name": "vp_upper_n",
+        "kind": "Lemma",
+        "role": "тривиальная верхняя граница vp p n <= n при p >= 2, n >= 1"
+      },
+      {
+        "name": "vp_1",
+        "kind": "Lemma",
+        "role": "равенство нулю p-адического показателя единицы: vp p 1 = 0"
+      },
+      {
+        "name": "vp_zero_of_not_divides",
+        "kind": "Lemma",
+        "role": "равенство vp p n = 0 для чисел n, не делящихся на p"
+      },
+      {
+        "name": "vp_cofactor",
+        "kind": "Lemma",
+        "role": "представление n = p^(vp p n) * m с кофактором m >= 1, не делящимся на p"
+      },
+      {
+        "name": "vp_mul",
+        "kind": "Theorem",
+        "role": "★ полная аддитивность p-адического показателя при простом p: vp p (a*b) = vp p a + vp p b"
+      },
+      {
+        "name": "vp_prime_pow_same",
+        "kind": "Lemma",
+        "role": "значение p-адического показателя на собственной степени: vp p (p^k) = k"
+      },
+      {
+        "name": "vp_prime_pow_other",
+        "kind": "Lemma",
+        "role": "зануление q-адического показателя на степени другого простого: vp q (p^k) = 0 при q <> p"
+      },
+      {
+        "name": "divides_from_vp",
+        "kind": "Theorem",
+        "role": "★ локально-глобальный критерий делимости a | b по делимости p^(vp p a) | b для всех простых p"
+      },
+      {
+        "name": "vp_prod_list",
+        "kind": "Lemma",
+        "role": "p-адический показатель произведения списка равен сумме показателей сомножителей"
+      },
+      {
+        "name": "sieve_NoDup",
+        "kind": "Lemma",
+        "role": "отсутствие повторов в решете простых чисел sieve N"
+      },
+      {
+        "name": "in_sieve_prime",
+        "kind": "Lemma",
+        "role": "всякий элемент решета sieve N прост и не превосходит N"
+      },
+      {
+        "name": "sum_list_indicator_nodup",
+        "kind": "Lemma",
+        "role": "вычисление суммы индикатора совпадения с фиксированным элементом по списку без повторов"
+      },
+      {
+        "name": "prod_prime_powers_sieve",
+        "kind": "Theorem",
+        "role": "каноническое восстановление числа n как произведения p^(vp p n) по простым решета sieve N"
+      },
+      {
+        "name": "div_succ_step",
+        "kind": "Lemma",
+        "role": "шаговая формула приращения целого деления (S n)/D - n/D через индикатор делимости D | S n"
+      },
+      {
+        "name": "sum_prefix_ones",
+        "kind": "Lemma",
+        "role": "сумма единиц по начальному отрезку j <= a в seq 1 K равна a"
+      },
+      {
+        "name": "legendre_vp_fact",
+        "kind": "Theorem",
+        "role": "★ формула Лежандра для показателя простого p в факториале n! как конечной суммы floor(n / p^j)"
+      },
+      {
+        "name": "binom",
+        "kind": "Fixpoint",
+        "role": "биномиальный коэффициент C(n, k) по рекурсии Паскаля"
+      },
+      {
+        "name": "binom_0_r",
+        "kind": "Lemma",
+        "role": "граничное тождество C(n, 0) = 1"
+      },
+      {
+        "name": "binom_gt",
+        "kind": "Lemma",
+        "role": "обращение биномиального коэффициента C(n, k) в нуль при n < k"
+      },
+      {
+        "name": "binom_diag",
+        "kind": "Lemma",
+        "role": "диагональное тождество C(n, n) = 1"
+      },
+      {
+        "name": "binom_1_r",
+        "kind": "Lemma",
+        "role": "значение биномиального коэффициента C(n, 1) = n"
+      },
+      {
+        "name": "binom_fact",
+        "kind": "Lemma",
+        "role": "факториальное тождество C(n, k) * (k! * (n-k)!) = n! при k <= n"
+      },
+      {
+        "name": "binom_pos",
+        "kind": "Lemma",
+        "role": "положительность биномиального коэффициента C(n, k) >= 1 при k <= n"
+      },
+      {
+        "name": "binom_sym",
+        "kind": "Lemma",
+        "role": "симметрия биномиальных коэффициентов C(n, k) = C(n, n-k)"
+      },
+      {
+        "name": "binom_mul_step",
+        "kind": "Lemma",
+        "role": "поглощающее тождество (k+1) * C(n+1, k+1) = (n+1) * C(n, k)"
+      },
+      {
+        "name": "central_binom_step",
+        "kind": "Lemma",
+        "role": "рекуррентный шаг центрального биномиального коэффициента (n+1)*C(2n+2, n+1) = 2*(2n+1)*C(2n, n)"
+      },
+      {
+        "name": "central_binom_lower_even",
+        "kind": "Theorem",
+        "role": "нижняя оценка 4^n <= 2n * C(2n, n) при n >= 1"
+      },
+      {
+        "name": "central_binom_scaled_ge_4_pow",
+        "kind": "Theorem",
+        "role": "нижняя оценка 4^n <= (2n+1) * C(2n, n) для всех n"
+      },
+      {
+        "name": "binom_row_sum",
+        "kind": "Lemma",
+        "role": "сумма строки треугольника Паскаля равна 2^n"
+      },
+      {
+        "name": "sum_list_two_entries",
+        "kind": "Lemma",
+        "role": "оценка суммы неотрицательной функции снизу суммой значений в двух различных точках списка"
+      },
+      {
+        "name": "odd_central_binom_le_4_pow",
+        "kind": "Theorem",
+        "role": "верхняя оценка нечётного центрального биномиального коэффициента C(2m+1, m+1) <= 4^m"
+      },
+      {
+        "name": "double_odd_div_le",
+        "kind": "Lemma",
+        "role": "неравенство для целых частей (2n+1)/D <= 2*(n/D) + 1 при D >= 1"
+      },
+      {
+        "name": "double_even_div_le",
+        "kind": "Lemma",
+        "role": "неравенство для целых частей (2n)/D <= 2*(n/D) + 1 при D >= 1"
+      },
+      {
+        "name": "max_pow_le_exists",
+        "kind": "Lemma",
+        "role": "существование наибольшей степени p^L <= x при p >= 2 и x >= 1"
+      },
+      {
+        "name": "vp_scaled_central_binom_pow_le",
+        "kind": "Lemma",
+        "role": "оценка степени любого простого делителя в (2n+1)*C(2n,n): p^(vp) <= 2n+1"
+      },
+      {
+        "name": "central_binom_scaled_divides_psi_exp",
+        "kind": "Theorem",
+        "role": "★ делимость Чебышёва–Наира: (2n+1)*C(2n, n) делит экспоненцированную функцию Чебышёва psi_exp(2n+1)"
+      },
+      {
+        "name": "psi_exp_lower_4_pow",
+        "kind": "Theorem",
+        "role": "★ экспоненциальная нижняя оценка Чебышёва 4^n <= psi_exp(2n+1)"
+      },
+      {
+        "name": "primorial",
+        "kind": "Definition",
+        "role": "праймориал primorial x — произведение всех простых чисел p <= x"
+      },
+      {
+        "name": "prime_divides_fact_le",
+        "kind": "Lemma",
+        "role": "простое p, делящее k!, удовлетворяет p <= k"
+      },
+      {
+        "name": "nodup_primes_prod_divides",
+        "kind": "Lemma",
+        "role": "произведение попарно различных простых, каждое из которых делит M, само делит M"
+      },
+      {
+        "name": "even_gt2_not_prime_bool",
+        "kind": "Lemma",
+        "role": "составность чётных чисел 2m при m >= 2 по булеву тесту is_prime_bool"
+      },
+      {
+        "name": "primorial_le_4_pow",
+        "kind": "Theorem",
+        "role": "★ верхняя оценка Эрдёша–Чебышёва для праймориала: primorial x <= 4^x при всех x"
+      },
+      {
+        "name": "psi_exp_le_x_pow_pi",
+        "kind": "Theorem",
+        "role": "верхняя оценка psi_exp(x) <= x^(pi x) через число простых до x"
+      },
+      {
+        "name": "chebyshev_pi_lower_odd",
+        "kind": "Theorem",
+        "role": "нижняя оценка Чебышёва на нечётных аргументах: 2n <= pi(2n+1) * (log2(2n+1) + 1)"
+      },
+      {
+        "name": "chebyshev_pi_lower_log2",
+        "kind": "Theorem",
+        "role": "★ количественная нижняя оценка Чебышёва для счёта простых: x - 2 <= pi(x) * (floor(log2 x) + 1)"
+      },
+      {
+        "name": "sieve_split_at",
+        "kind": "Lemma",
+        "role": "разбиение решета sieve x в точке m <= x на sieve m и простые из (m, x]"
+      },
+      {
+        "name": "chebyshev_pi_upper_log2",
+        "kind": "Theorem",
+        "role": "★ количественная верхняя оценка Чебышёва: (pi(x) - floor(sqrt x)) * floor(log2(floor(sqrt x))) <= 2x при x >= 4"
+      },
+      {
+        "name": "vp_central_binom_pow_le_2n",
+        "kind": "Lemma",
+        "role": "оценка Эрдёша p^(vp p C(2n,n)) <= 2n для степени простого в центральном биномиальном коэффициенте"
+      },
+      {
+        "name": "vp_central_binom_large_prime",
+        "kind": "Lemma",
+        "role": "одночленная формула vp p C(2n,n) = (2n)/p - 2*(n/p) при p^2 > 2n"
+      },
+      {
+        "name": "filter_sieve_le",
+        "kind": "Lemma",
+        "role": "фильтрация решета sieve N условием p <= M даёт в точности sieve M"
+      },
+      {
+        "name": "quad_le_4_pow",
+        "kind": "Lemma",
+        "role": "вспомогательное экспоненциальное доминирование 49*(m+1)^2 <= 4^m при m >= 6"
+      },
+      {
+        "name": "erdos_asymptotic_contradiction",
+        "kind": "Lemma",
+        "role": "арифметическое противоречие Эрдёша 4^n > (2n)^(sqrt(2n)) * 4^((2n)/3) при всех n >= 900"
+      },
+      {
+        "name": "bertrand_large",
+        "kind": "Lemma",
+        "role": "существование простого p в интервале (n, 2n] для всех n >= 900 по методу Эрдёша"
+      },
+      {
+        "name": "landau_chain",
+        "kind": "Definition",
+        "role": "12-элементная цепочка простых чисел Ландау [2; 3; 5; 7; 13; 23; 43; 83; 163; 317; 631; 1259]"
+      },
+      {
+        "name": "landau_chain_all_prime",
+        "kind": "Lemma",
+        "role": "проверка простоты всех 12 элементов цепочки Ландау"
+      },
+      {
+        "name": "bertrand_small",
+        "kind": "Lemma",
+        "role": "покрытие интервала (n, 2n] цепочкой простых Ландау для всех 1 <= n < 900"
+      },
+      {
+        "name": "bertrand_postulate",
+        "kind": "Theorem",
+        "role": "★ конструктивный постулат Бертрана: для всякого n >= 1 существует простое p с n < p <= 2n"
+      },
+      {
+        "name": "next_prime_le_2n",
+        "kind": "Theorem",
+        "role": "★ линейная верхняя граница алгоритма следующего простого: next_prime n <= 2n при n >= 1"
+      },
+      {
+        "name": "pi_2n_gt_pi_n",
+        "kind": "Corollary",
+        "role": "строгий рост счётчика простых на удвоенном интервале: pi(n) < pi(2n) при n >= 1"
+      },
+      {
+        "name": "chebyshev_bertrand_summary",
+        "kind": "Theorem",
+        "role": "сводная теорема модуля о границах psi_exp, праймориала, двусторонних оценках Чебышёва и постулате Бертрана"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "legendre_vp_fact",
+        "analysis": "Точная формула Лежандра vp p (fact n) = sum_{j=1}^K (n / p^j) при простом p и любом верхнем пороге K >= n, доказанная без вещественных чисел через индукцию по n и шаговое тождество div_succ_step.",
+        "tags": [
+          "legendre-formula",
+          "p-adic-valuation",
+          "factorial"
+        ]
+      },
+      {
+        "name": "central_binom_scaled_divides_psi_exp",
+        "analysis": "Арифметическое ядро оценки Чебышёва–Наира: (2n+1)*C(2n,n) делит psi_exp(2n+1) = НОК(1..2n+1), откуда немедленно следует экспоненциальная нижняя граница 4^n <= psi_exp(2n+1) (psi_exp_lower_4_pow).",
+        "tags": [
+          "chebyshev",
+          "psi-exp",
+          "central-binomial"
+        ]
+      },
+      {
+        "name": "primorial_le_4_pow",
+        "analysis": "Мультипликативная оценка Эрдёша: произведение всех простых p <= x не превосходит 4^x для всякого натурального x (сильная индукция с отделением простых из (m+1, 2m+1], делящих C(2m+1, m+1) <= 4^m).",
+        "tags": [
+          "primorial",
+          "erdos",
+          "prime-product"
+        ]
+      },
+      {
+        "name": "chebyshev_pi_lower_log2",
+        "analysis": "В паре с chebyshev_pi_upper_log2 устанавливает двусторонние неасимптотические оценки Чебышёва порядка x / log2 x на счётчик простых pi(x) для всех конечных x >= 2 (и x >= 4 сверху) чисто над nat.",
+        "tags": [
+          "prime-counting",
+          "chebyshev-bounds",
+          "explicit-estimates"
+        ]
+      },
+      {
+        "name": "bertrand_postulate",
+        "analysis": "Полный конструктивный постулат Бертрана (для каждого n >= 1 существует простое p с n < p <= 2n) и следствие next_prime_le_2n, улучшающее евклидову верхнюю границу алгоритма поиска следующего простого с n! + 1 до 2n.",
+        "tags": [
+          "bertrand-postulate",
+          "next-prime",
+          "constructive"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: экспоненцированный слой фон Мангольдта (VonMangoldt / MangoldtIdentity / PsiExpLcm) и алгоритмический слой простых (PrimesAsAlgorithm) замкнуты в единую 0-аксиомную цепь над nat без обращения к вещественному логарифму: от формулы Лежандра и делимости (2n+1)C(2n,n) | psi_exp(2n+1) до двусторонних оценок Чебышёва для pi(x) и конструктивного постулата Бертрана с линейной границей next_prime n <= 2n.",
+      "caveat": "Оценки Чебышёва (1852), постулат Бертрана–Чебышёва, элементарное доказательство Эрдёша (1932) и цепочка Ландау классичны и формализованы в ряде систем (Théry в Coq/Mathematical Components, Isabelle/HOL, Lean/Mathlib); асимптотический закон pi(x) ~ x / ln x (константа 1) не доказывается и остаётся классическим горизонтом. Приёмка 09.12.2026: Оценки записаны в целых числах: x - 2 <= pi(x) * (log2 x + 1) при x >= 2 и (pi(x) - sqrt x) * log2 (sqrt x) <= 2x при x >= 4 (целые части); постулат Бертрана доказан полностью: до 900 — цепочкой Ландау, дальше — рассуждением Эрдёша."
+    },
+    "tags": [
+      "chebyshev-bounds",
+      "bertrand-postulate",
+      "legendre-formula",
+      "primorial",
+      "psi-exp",
+      "prime-counting"
+    ],
+    "notes": "Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 2 (сдана 4): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3."
   }
 ]

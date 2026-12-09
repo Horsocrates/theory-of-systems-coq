@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**36 files / 874 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=16 / s1=16 / s0=1
+**40 files / 1036 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=19 / s1=17 / s0=1
 
 ---
 
@@ -1177,4 +1177,338 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Uniqueness - score 1 (exposition).** Модельный критерий Ли в обе стороны для симметричных списков рациональных точек полосы; без аксиом.
 > _Caveat:_ Классический фон: критерий Ли (гипотеза Римана равносильна неотрицательности коэффициентов λ_n) и неравенство x + 1/x ≥ 2. Здесь — утверждение о МОДЕЛИ: список есть произвольный конечный список рациональных пар, а не нули дзеты; модельный коэффициент есть 1 − |1 − 1/ρ|^(2n), а не вещественная часть 1 − (1 − 1/ρ)^n. В модели пара вне прямой обнаруживается при всяком n ≥ 1. Своё — что в этой формализации модельный критерий получил обратное направление (прежде было только «все на прямой → значение ≥ 0», где каждое слагаемое равно нулю). Написано аудитором при вычитке Части XIII (шаг 7, 05.12.2026); все объявления без допущений по Print Assumptions.
+
+---
+
+## #2188 - `src/zeta/EulerProductConvergence.v` - score 2 (methods)
+
+**Two-Sided Euler Sum-Product Gap and Constructive Equality of Zeta and Euler Product Limits**
+
+- **Topic.** Defines finite lists of ps-smooth numbers smooth_numbers ps D, proves NoDup via Euclid lemma, establishes exact expansion wsum_smooth_eq_prod_geom of finite geometric products, applies rational Bernoulli inequality to bound truncation defects, proves the explicit two-sided stage bound 0 <= euler_partial k (N+1) - zeta_partial k N < 2/(N+1) for all k >= 2, derives direct unshifted Cauchy convergence euler_unshifted_cauchy, and proves cauchy_equiv (zeta_real k Hk) (euler_real k Hk).
+- **Role.** Closes the central formalization horizon of Chapter 13.3 for integer exponents k >= 2: joins EulerSumProduct.v (one-sided sieve inequality) with PrimeFactorization.v (uniqueness) to prove equality of the Cauchy-real limits of the zeta sum and the Euler product with 0 axioms.
+- **Counts.** Qed 34 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Arith, PeanoNat, List, Bool; ToS: CauchyReal, SeriesConvergence, stdlib.Primes, numbertheory.PrimeFactorization, zeta.ZetaProcess, zeta.EulerProduct, zeta.EulerExtension, zeta.EulerSumProduct
+- **E/R/R.** _Elements:_ Конечные списки гладких натуральных чисел smooth_numbers (sieve B) D, рациональные частичные суммы zeta_partial k N и частичные произведения euler_partial k (N+1). _Roles:_ zeta_real k как аддитивный роль-процесс суммирования по всем числам; euler_real k как мультипликативный роль-процесс произведения по простым атомам; 2/(N+1) как явная мера дефекта перекодировки на стадии N. _Rules:_ Однозначность разложения на простые исключает повторы в раскрытии произведения (smooth_numbers_NoDup); решето даёт нижнюю границу, гладкие числа и неравенство Бернулли — верхнюю; cauchy_equiv отождествляет оба процесса при k >= 2. _P4:_ Бесконечное тождество Эйлера при целых k >= 2 выражено строго в онтологии P4: не как равенство актуально завершённых бесконечных объектов, а как эквивалентность Коши двух вычислимых рациональных процессов с явной скоростью сближения 2/(N+1) (38/38 Closed).
+- **Classical counterpart.** Euler product formula sum_{n>=1} n^(-k) = prod_p (1 - p^(-k))^(-1) for integer exponents k >= 2, proved via finite expansion over P-smooth numbers, uniqueness of prime factorization, and explicit tail bounds.
+- **Tags.** euler-product, zeta-function, cauchy-equivalence, smooth-numbers, explicit-modulus, constructive
+- **Notes.** Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 2 (сдана 4): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3.
+
+**Lemmas (38):**
+
+| name | kind | role |
+|---|---|---|
+| `NoDup_app_disjoint` | Lemma | отсутствие повторов при конкатенации двух непересекающихся списков |
+| `NoDup_flat_map_disjoint` | Lemma | отсутствие повторов в flat_map при попарно непересекающихся образах различных элементов |
+| `NoDup_map_mul_pos` | Lemma | сохранение NoDup при умножении натурального списка на положительный множитель c >= 1 |
+| `smooth_numbers` | Fixpoint | конечный список ps-гладких натуральных чисел с показателями простых <= D |
+| `smooth_numbers_pos` | Lemma | положительность всех элементов списка smooth_numbers ps D при положительных образующих |
+| `smooth_numbers_upper` | Lemma | верхняя оценка m <= (B^D)^(\|ps\|) для чисел из smooth_numbers ps D |
+| `smooth_numbers_not_div` | Lemma | неделимость элементов smooth_numbers ps D на простое q, не входящее в список простых ps |
+| `smooth_numbers_NoDup` | Theorem | ★ отсутствие повторов в smooth_numbers ps D как следствие однозначности разложения (леммы Евклида) |
+| `geom_factor` | Definition | конечный геометрический множитель 1 + p^(-k) + ... + p^(-Dk) для простого p |
+| `wsum_map_mul` | Lemma | вынесение мультипликативного веса weight k c при масштабировании списка на c |
+| `wsum_flat_map_mul` | Lemma | мультипликативность взвешенной суммы wsum k на произведениях элементов двух списков |
+| `flat_map_map` | Lemma | композиционное тождество для flat_map по образу map |
+| `wsum_smooth_eq_prod_geom` | Theorem | ★ точное конечное тождество раскрытия произведения конечных геометрических рядов по гладким числам |
+| `weight_pow` | Lemma | степенное тождество weight k (p^j) == (weight k p)^j |
+| `geom_factor_closed` | Lemma | замкнутая формула конечной геометрической суммы geom_factor * (1 - p^(-k)) == 1 - p^(-(D+1)k) |
+| `geom_factor_euler_identity` | Lemma | связь усечённого геометрического множителя с полным множителем Эйлера через дефект 1 - p^(-(D+1)k) |
+| `weight_le_half` | Lemma | оценка p^(-k) <= 1/2 при p >= 2 и k >= 1 |
+| `Qpow_monotone_nonneg` | Lemma | монотонность рациональной степени Qpow на неотрицательных основаниях |
+| `Qpow_half_pos` | Lemma | строгая положительность степени (1/2)^m в Q |
+| `Qpow_half_le_half` | Lemma | оценка (1/2)^(D+1) <= 1/2 для всех D |
+| `geom_factor_lower` | Lemma | равномерная нижняя оценка geom_factor k p D >= euler_factor p k * (1 - 2^(-(D+1))) |
+| `Qprod_map_mul_const` | Lemma | вынесение постоянного множителя c из произведения списка длины L в виде c^L |
+| `Qprod_le_map_nonneg` | Lemma | монотонность конечного рационального произведения Qprod на неотрицательных сомножителях |
+| `bernoulli_Q` | Lemma | неравенство Бернулли над Q: 1 - L*d <= (1 - d)^L при 0 <= d <= 1 |
+| `sq_le_pow2_succ` | Lemma | экспоненциальная оценка B^2 <= 2^(B+1) при всех B >= 1 |
+| `Qpow_half_inv_pow2` | Lemma | представление степени (1/2)^m как обратной величины 1 / 2^m |
+| `defect_tail_le_inv_succ` | Lemma | оценка дефекта усечения 2*(N+1)*(1/2)^(N+3) <= 1/(N+1) |
+| `wsum_smooth_lt_zeta_plus_tail` | Lemma | ★ верхняя оценка суммы по гладким числам через частичную сумму дзеты плюс телескопический хвост 1/(N+1) |
+| `euler_zeta_gap_explicit` | Theorem | ★ явная двусторонняя оценка зазора 0 <= euler_partial k (N+1) - zeta_partial k N < 2/(N+1) при k >= 2 |
+| `euler_unshifted_cauchy_explicit` | Theorem | свойство Коши для несдвинутого процесса euler_process k с выписанным модулем euler_modulus |
+| `euler_unshifted_cauchy` | Theorem | ★ сходимость по Коши несдвинутого процесса частичных произведений Эйлера при всех целых k >= 2 |
+| `euler_real` | Definition | вещественное число Коши, заданное несдвинутым эйлеровым процессом при k >= 2 |
+| `euler_at_real` | Definition | вещественное число Коши, заданное сдвинутым процессом euler_process_at при k >= 2 |
+| `two_inv_succ_lt_of_euler_modulus` | Lemma | оценка 2/(n+1) < eps при выходе стадии n за порог euler_modulus eps |
+| `zeta_euler_stage_diff_lt` | Theorem | пошаговая близость \|zeta_partial k n - euler_partial k n\| < eps после порога euler_modulus (eps/2) |
+| `zeta_euler_cauchy_equiv` | Theorem | ★ равенство в смысле cauchy_equiv вещественного процесса дзеты и произведения Эйлера при всех целых k >= 2 |
+| `zeta_euler_at_cauchy_equiv` | Theorem | эквивалентность Коши процесса дзеты со сдвинутым процессом euler_at_real из EulerExtension |
+| `euler_product_convergence_summary` | Theorem | сводная теорема модуля о биекции гладких чисел, зазоре 2/(N+1) и равенстве пределов дзеты и произведения Эйлера |
+
+**Key lemmas (deep):**
+
+- **`smooth_numbers_NoDup`** - Доказывает отсутствие повторов в списке всех ps-гладких чисел со степенями <= D для любого списка попарно различных простых ps, напрямую используя лемму Евклида из PrimeFactorization.v — то место, где в тождестве Эйлера работает единственность факторизации. _(smooth-numbers, unique-factorization, euclid-lemma)_
+- **`wsum_smooth_eq_prod_geom`** - Точное конечное алгебраическое тождество над Q: взвешенная сумма n^(-k) по списку гладких чисел smooth_numbers ps D равна произведению конечных геометрических сумм geom_factor k p D по простым p in ps. _(euler-product, geometric-series, finite-identity)_
+- **`euler_zeta_gap_explicit`** - Явная двусторонняя оценка на каждой конечной стадии N для любого целого k >= 2: 0 <= euler_partial k (N+1) - zeta_partial k N < 2 / (N+1), объединяющая оценку решета снизу и оценку Бернулли дефекта усечения геометрических рядов сверху. _(explicit-bound, convergence-rate, sum-product-gap)_
+- **`euler_unshifted_cauchy`** - Прямая сходимость по Коши несдвинутого процесса euler_process k (без сдвига индекса bound + 2 из EulerExtension.euler_process_at) с тем же выписанным модулем euler_modulus при всех k >= 2. _(cauchy-process, explicit-modulus, euler-product)_
+- **`zeta_euler_cauchy_equiv`** - Главное предельное тождество для целых k >= 2: вещественное число Коши zeta_real k Hk эквивалентно (cauchy_equiv) вещественному числу Коши euler_real k Hk (а также сдвинутому euler_at_real k Hk в zeta_euler_at_cauchy_equiv), 0 аксиом. _(euler-product-theorem, cauchy-equivalence, constructive-analysis)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: доказано полное предельное равенство Коши между процессом частичных сумм дзеты и процессом частичных произведений Эйлера при всех целых k >= 2 (0 аксиом), с равномерной по k явной оценкой зазора 0 <= E_{N+1}(k) - zeta_N(k) < 2/(N+1).
+> _Caveat:_ Классическое тождество произведения Эйлера (1737) известно для всех комплексных s с Re s > 1 и формализовано над R/C в Isabelle/HOL, Coq (Coquelicot) и Lean/Mathlib; в настоящем модуле показатель k целый (k >= 2), а комплексное и нецелое тождество остаётся классическим горизонтом. Приёмка 09.12.2026: В лемме geom_factor_closed посылки 2 <= p и 1 <= k названы и не использованы.
+
+---
+
+## #2189 - `src/zeta/DirichletEtaCriticalStrip.v` - score 2 (methods)
+
+**Dirichlet Eta Process in the Critical Strip, Negativity of Continued Real Zeta on (0,1) cap Q, and Evaluator Zero Predicate**
+
+- **Topic.** Builds monotone dyadic rational q-th root brackets root_lo/root_hi via exact integer roots int_qroot, proves finite Leibniz alternating bounds, constructs the diagonal Dirichlet eta Cauchy process eta_real_process p q with explicit modulus eta_modulus for all rational p/q > 0, proves the exact bridge eta(k) == (1 - 2^(1-k)) zeta(k) for integers k >= 2, establishes strict positivity eta(p/q) > 0 and strict negativity of continued real zeta_strip_real on (0, 1) cap Q (no zero at a rational point), and defines StripEvaluator + is_zero_of_eval excluding all rational constants p/q in (0, 1) including quarter = 1/4.
+- **Role.** Provides the first actual 0-axiom analytic continuation of zeta inside the critical strip (on the real rational axis (0,1) cap Q) in the repository, and supplies an honest non-degenerate zero predicate interface for Chapters 13.2, 13.5, and 13.7.
+- **Counts.** Qed 62 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Arith, PeanoNat, PArith.Pnat, Morphisms; ToS: CauchyReal, SeriesConvergence, stdlib.TComplex, zeta.ZetaProcess, zeta.ZetaZeros, zeta.RH_Forms
+- **E/R/R.** _Elements:_ Целые корни int_qroot q M, двоично-рациональные вилки root_lo/root_hi ширины 2^(-m), конечные знакочередующиеся суммы eta_real_process p q N и постоянные комплексные процессы rat_strip_const p q. _Roles:_ eta_real p q как сходящийся знакочередующийся процесс при всех sigma = p/q > 0; zeta_strip_real p q как роль согласованного аналитического продолжения дзеты внутрь интервала (0, 1); StripEvaluator как интерфейс комплексного продолжения в полосе. _Rules:_ Признак Лейбница leibniz_alt_block_bounds с диагональным расписанием точности m(N) = 2N+4, тождество связи eta(k) = (1 - 2^(1-k)) zeta(k) при k >= 2, строгая отрицательность zeta_strip_real < 0 на (0, 1) cap Q и запрет вещественных рациональных нулей. _P4:_ Дробные степени n^(-p/q) не требуют готового континуума R: на стадии N вычисляются точные целочисленные корни q-й степени на сетке 2^(-(2N+4)), сохраняющие монотонность членов по n и дающие явный модуль Коши ((2*(den(eps)+1))^q) без аксиом (83/83 Closed).
+- **Classical counterpart.** Dirichlet alternating eta series eta(s) = sum_{n>=1} (-1)^(n-1) n^(-s) converging for Re s > 0, analytic continuation formula eta(s) = (1 - 2^(1-s)) zeta(s), strict negativity zeta(sigma) < 0 on (0, 1), and absence of real zeros in (0, 1); formalized constructively over Q for all rational sigma = p/q > 0 with 0 axioms.
+- **Tags.** dirichlet-eta, analytic-continuation, critical-strip, leibniz-series, qth-root, real-zeros
+- **Notes.** Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 2 (сдана 4): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3.
+
+**Lemmas (83):**
+
+| name | kind | role |
+|---|---|---|
+| `Qabs_Qeq_proper` | Instance | морфизм совместимости модуля Qabs с рациональным равенством Qeq |
+| `bsearch_qroot` | Fixpoint | двоичный поиск целой части корня q-й степени на целочисленном отрезке [lo, hi) |
+| `int_qroot` | Definition | точная целая часть корня q-й степени floor(M^(1/q)) для натурального M |
+| `bsearch_qroot_spec` | Lemma | инвариант двоичного поиска корня q-й степени: r^q <= M < (r+1)^q |
+| `nat_le_pow_pos` | Lemma | неравенство a <= a^q при показателе q >= 1 |
+| `int_qroot_spec` | Theorem | ★ спецификация целого корня q-й степени: (int_qroot q M)^q <= M < (int_qroot q M + 1)^q |
+| `nat_pow_strict_mono_l` | Lemma | строгая монотонность натуральной степени a^q по основанию при q >= 1 |
+| `int_qroot_monotone` | Theorem | монотонность целого корня int_qroot q M по подкоренному числу M |
+| `int_qroot_exact_pow` | Lemma | точное извлечение целого корня на полных степенях: int_qroot q (k^q) = k |
+| `int_qroot_q1` | Lemma | тождество int_qroot 1 M = M при единичном показателе корня |
+| `root_num` | Definition | числитель двоично-рационального приближения к n^(p/q) с шагом 2^(-m) |
+| `dyadic_denom` | Definition | двоичный знаменатель 2^m в виде положительного рационального числа |
+| `dyadic_denom_pos` | Lemma | строгая положительность двоичного знаменателя 2^m > 0 |
+| `root_lo` | Definition | нижняя двоично-рациональная вилка для дробной степени n^(p/q) на сетке 2^(-m) |
+| `root_hi` | Definition | верхняя двоично-рациональная вилка для дробной степени n^(p/q) на сетке 2^(-m) |
+| `Qpow_inject_Z_nat` | Lemma | совместимость рациональной степени Qpow с вложением натуральной степени a^q |
+| `Qpow_div_pos` | Lemma | мультипликативность степени Qpow относительно деления на положительный знаменатель |
+| `root_bracket_spec` | Theorem | ★ спецификация рациональной вилки ширины 2^(-m): (root_lo)^q <= n^p < (root_hi)^q |
+| `root_num_ge_2pow` | Lemma | нижняя граница root_num p q n m >= 2^m при n >= 1 |
+| `root_lo_ge_1` | Lemma | нижняя оценка root_lo p q n m >= 1 для всех n >= 1 |
+| `root_lo_at_1` | Lemma | точное значение нижней вилки в единице: root_lo p q 1 m == 1 |
+| `root_lo_q1_exact` | Lemma | точное совпадение root_lo k 1 n m == n^k при целом показателе (q = 1) |
+| `root_lo_monotone_n` | Lemma | ★ монотонность приближения root_lo p q n m по номеру слагаемого n при фиксированной точности m |
+| `nat_mul_pow_distr` | Lemma | дистрибутивность натуральной степени относительно умножения: (a*b)^q = a^q * b^q |
+| `root_lo_refine_bounds` | Lemma | согласованность уточнения сетки: при m1 <= m2 значение root_lo(m2) лежит в [root_lo(m1), root_hi(m1)] |
+| `eta_weight` | Definition | монотонный рациональный вес слагаемого n^(-p/q) := 1 / root_lo p q n m для эта-ряда Дирихле |
+| `eta_weight_at_1` | Lemma | нормировка первого слагаемого эта-ряда: eta_weight p q m 1 == 1 |
+| `eta_weight_pos` | Lemma | строгая положительность рациональных весов eta_weight при n >= 1 |
+| `eta_weight_antitone_n` | Lemma | невозрастание весов eta_weight p q m n по номеру члена n >= 1 |
+| `eta_weight_precision_diff` | Lemma | оценка погрешности уточнения веса 0 <= eta_weight(m1) - eta_weight(m2) <= 2^(-m1) |
+| `alt_sign` | Definition | знакочередующийся множитель (-1)^j над Q |
+| `alt_sign_abs` | Lemma | единичный модуль знакочередующегося множителя \|(-1)^j\| == 1 |
+| `alt_sign_succ` | Lemma | смена знака при переходе к следующему индексу: alt_sign (S j) == - alt_sign j |
+| `alt_partial` | Fixpoint | конечная частичная сумма произвольного знакочередующегося ряда a(0) - a(1) + ... + (-1)^N a(N) |
+| `alt_block` | Fixpoint | знакочередующийся хвостовой блок длины d+1 для признака Лейбница |
+| `alt_block_shift` | Lemma | рекуррентное выделение первого члена знакочередующегося блока: b(0) - alt_block(S b) |
+| `leibniz_alt_block_bounds` | Theorem | ★ двусторонняя оценка Лейбница: знакочередующийся блок невозрастающей последовательности лежит в [0, b(0)] |
+| `alt_partial_tail_eq` | Lemma | выражение разности двух частичных сумм знакочередующегося ряда через хвостовой блок alt_block |
+| `alt_partial_tail_bound` | Lemma | оценка остатка Лейбница \|S(N+d) - S(N)\| <= a(N+1) для конечных частичных сумм |
+| `alt_partial_first_pair_lower` | Lemma | нижняя оценка Лейбница S(N) >= a(0) - a(1) при N >= 1 для невозрастающих неотрицательных членов |
+| `alt_partial_pointwise_diff` | Lemma | оценка возмущения частичной суммы длины N+1 при поточечной погрешности членов <= err |
+| `eta_stage_prec` | Definition | диагональный график двоичной точности корней m(N) = 2N + 4 на стадии суммирования N |
+| `eta_approx` | Definition | частичная сумма эта-функции Дирихле до номера N при фиксированной точности корней m |
+| `eta_real_process` | Definition | диагональный рациональный процесс эта-функции Дирихле при рациональном показателе sigma = p/q > 0 |
+| `sq_le_2pow_2N4` | Lemma | оценка (N+1)^2 <= 2^(2N+4), гасящая накопление погрешности N+1 слагаемых до 1/(N+1) |
+| `prec_jump_le_inv_succ` | Lemma | оценка сдвига частичной суммы при любом повышении точности корней выше 2N+4 величиной 1/(N+1) |
+| `root_lo_ge_of_pow_bound` | Lemma | нижняя оценка root_lo p q n m >= K при K^q <= n и p >= 1 |
+| `eta_modulus` | Definition | явный модуль сходимости Коши ((2 * (den(eps) + 1))^q) для диагонального эта-процесса |
+| `eta_real_process_cauchy_explicit` | Theorem | ★ явная сходимость по Коши процесса эта-функции Дирихле с выписанным модулем при всех sigma = p/q > 0 |
+| `eta_real_process_cauchy` | Theorem | свойство is_cauchy для эта-процесса Дирихле во всей правой полуплоскости sigma = p/q > 0 (включая полосу 0 < sigma < 1) |
+| `eta_real` | Definition | вещественное число Коши eta(p/q) для произвольного положительного рационального аргумента p/q |
+| `Qdiv_pos` | Lemma | положительность частного двух положительных рациональных чисел |
+| `cauchy_scale_is_cauchy` | Lemma | сохранение свойства Коши при умножении последовательности на рациональную константу |
+| `cauchy_scale` | Definition | масштабирование вещественного процесса Коши на рациональный множитель c |
+| `alt_partial_ext` | Lemma | экстенсиональность знакочередующейся частичной суммы относительно поточечного Qeq |
+| `eta_integer_stage_exact` | Lemma | точное совпадение диагонального эта-процесса при q = 1 со знакочередующейся суммой членов дзеты |
+| `nat_power_even_succ` | Lemma | удвоенное чётное слагаемое 2 / (2(i+1))^k равно 2^(1-k) / (i+1)^k |
+| `alt_zeta_odd_identity` | Lemma | тождество нечётной частичной суммы эта-ряда: eta_{2M+1}(k) == zeta_{2M+1}(k) - 2^(1-k)*zeta_M(k) |
+| `eta_integer_eq_factor_zeta` | Theorem | ★ мост аналитического продолжения при целых k >= 2: eta(k) эквивалентна по Коши (1 - 2^(1-k)) * zeta(k) |
+| `one_plus_x_pow_le` | Lemma | верхняя оценка (1 + x)^q <= 1 + (2^q - 1)*x для 0 <= x <= 1 |
+| `root_lo_2_ge_one_plus_2pow` | Lemma | строгий отрыв второго знаменателя от единицы: root_lo p q 2 m >= 1 + 2^(-q) при m >= q |
+| `eta_stage_lower_bound` | Theorem | равномерная положительная нижняя граница стадий эта-процесса: eta_real_process p q N >= 1 / (2^q + 1) при N >= q |
+| `eta_strip_strictly_positive` | Theorem | ★ строгая положительность (cauchy_pos) эта-функции Дирихле при всех рациональных sigma = p/q > 0 |
+| `eta_never_zero` | Corollary | отсутствие вещественных рациональных нулей у эта-функции Дирихле при p/q > 0 |
+| `strip_inv_factor_seq` | Definition | рациональная последовательность приближений к отрицательному множителю 1 / (1 - 2^(1 - p/q)) при 0 < p/q < 1 |
+| `Qpow_le_mono_pos` | Lemma | монотонность степени Qpow на неотрицательных рациональных аргументах |
+| `strip_inv_factor_neg_bounds` | Lemma | равномерная локализация множителя продолжения в интервале [-2^q, -1/2] внутри полосы 0 < p/q < 1 |
+| `strip_inv_factor_cauchy` | Lemma | сходимость по Коши последовательности множителя продолжения 1 / (1 - 2^(1 - p/q)) при 0 < p < q |
+| `cauchy_mul_bounded_is_cauchy` | Lemma | сходимость по Коши поточечного произведения двух ограниченных последовательностей Коши |
+| `eta_real_abs_le_1` | Lemma | равномерная ограниченность \|eta_real_process p q N\| <= 1 на всех стадиях N |
+| `zeta_strip_real_cauchy` | Lemma | сходимость по Коши продолженного вещественного процесса дзеты внутри критической полосы 0 < p/q < 1 |
+| `zeta_strip_real` | Definition | аналитически продолженное через эта-ряд вещественное значение zeta(p/q) как процесс Коши при 0 < p/q < 1 |
+| `zeta_strip_strictly_negative` | Theorem | ★ строгая отрицательность продолженной дзеты zeta(p/q) < 0 во всех рациональных точках интервала (0, 1) |
+| `zeta_strip_real_never_zero` | Theorem | ★ безаксиомное отсутствие вещественных рациональных («зигелевых») нулей дзеты на интервале (0, 1) cap Q |
+| `rat_strip_const` | Definition | постоянный комплексный процесс Коши со значением p/q + 0*i на вещественной оси полосы |
+| `rat_strip_const_in_strip` | Lemma | принадлежность всякой постоянной p/q при 0 < p < q формальному предикату полосы in_strip_cauchy |
+| `StripEvaluator` | Record | запись экстенсионального вычислителя комплексной дзеты в полосе, согласованного с zeta_strip_real на (0, 1) cap Q |
+| `is_zero_of_eval` | Definition | содержательный предикат нетривиального нуля дзеты относительно вычислителя StripEvaluator |
+| `rh_forms_equiv_for_evaluator` | Theorem | эквивалентность трёх форм гипотезы Римана для предиката нуля is_zero_of_eval E |
+| `rational_strip_constant_not_zero` | Theorem | ★ исключение всех вещественных рациональных констант p/q in (0, 1) из нулей любого согласованного вычислителя дзеты |
+| `quarter_not_evaluator_zero` | Theorem | ★ исключение контрпримера quarter = 1/4 из нулей is_zero_of_eval E (снятие вырождения голого предиката полосы) |
+| `half_const_not_evaluator_zero` | Corollary | отсутствие нуля у продолженной дзеты в вещественной центральной точке s = 1/2 (zeta(1/2) < 0) |
+| `dirichlet_eta_critical_strip_summary` | Theorem | сводная теорема модуля об эта-процессе Дирихле, мосте к дзете, строгой отрицательности на (0,1) cap Q и исключении quarter |
+
+**Key lemmas (deep):**
+
+- **`eta_real_process_cauchy_explicit`** - Доказывает сходимость по Коши диагонального рационального процесса эта-функции Дирихле при всяком положительном рациональном показателе sigma = p/q > 0 (в том числе во всей критической полосе 0 < p/q < 1) с выписанным модулем eta_modulus q eps. _(dirichlet-eta, critical-strip, explicit-modulus)_
+- **`eta_integer_eq_factor_zeta`** - Доказывает эквивалентность Коши eta_real k 1 и (1 - 2^(1-k)) * zeta_real k при всех целых k >= 2, удостоверяя, что построенный эта-процесс действительно продолжает процесс дзеты из области сходимости. _(analytic-continuation, eta-zeta-bridge, cauchy-equivalence)_
+- **`zeta_strip_strictly_negative`** - Из строгой нижней оценки eta_stage_lower_bound (>= 1/(2^q + 1)) и отрицательности множителя 1/(1 - 2^(1 - p/q)) выводит cauchy_pos (cauchy_neg (zeta_strip_real p q Hp Hpq)) — строгую отрицательность продолженной дзеты во всех рациональных точках интервала (0, 1). _(critical-strip, negativity, real-axis)_
+- **`zeta_strip_real_never_zero`** - Безаксиомно доказывает, что аналитически продолженная вещественная дзета zeta_strip_real не обращается в нуль (не эквивалентна cauchy_const 0) ни в одной рациональной точке p/q интервала (0, 1). _(zero-free, real-zeros)_
+- **`quarter_not_evaluator_zero`** - Для всякого экстенсионального вычислителя полосы StripEvaluator, согласованного с zeta_strip_real на вещественных рациональных точках (0, 1) cap Q, константа quarter = 1/4 (и любая rat_strip_const p q, включая half_const = 1/2) не является нулём предиката is_zero_of_eval E. _(RH-predicate, evaluator, honest-boundary)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: построено полностью конструктивное (0 аксиом, над Q без библиотеки Reals) значение вещественной дзеты по формуле продолжения eta(s)/(1 - 2^(1-s)) в рациональных точках интервала (0, 1) через диагональный эта-процесс Дирихле на монотонной сетке целых корней q-й степени, доказана строгая отрицательность zeta(p/q) < 0 и оформлена запись вычислителя полосы StripEvaluator (посылка), при которой предикат нуля отсекает рациональные константы полосы.
+> _Caveat:_ Классическая формула продолжения через ряд Дирихле eta(s) = (1 - 2^(1-s)) zeta(s) при Re s > 0 и отрицательность zeta(sigma) < 0 при 0 < sigma < 1 хорошо известны в аналитической теории чисел; здесь продолжение построено на вещественной рациональной оси sigma = p/q in (0, 1), тогда как продолжение при ненулевой мнимой части t != 0 внутри полосы остаётся горизонтом (выраженным типом записи StripEvaluator). Приёмка 09.12.2026: Построено значение по формуле продолжения eta(s)/(1 - 2^(1-s)) в рациональных точках интервала (0, 1) и доказано согласие с суммой при целых k >= 2 (eta_integer_eq_factor_zeta); понятия аналитичности в файле нет — то, что формула задаёт аналитическое продолжение, остаётся классическим чтением. StripEvaluator — посылка: экземпляр не построен. Теорема no_rational_siegel_zero_in_strip при приёмке переименована в zeta_strip_real_never_zero (282-а): «нуль Зигеля» к дзете в полосе не относится. В лемме alt_partial_pointwise_diff посылка 0 <= err не использована; rh_forms_equiv_for_evaluator — частный случай RH_forms_equivalent (RH_Forms.v).
+
+---
+
+## #2190 - `src/zeta/MertensDirichletSynthesis.v` - score 2 (methods)
+
+**Cayley Unit-Phase Synthesis of Complex Log-Euler Series and Mertens 3-4-1 Zero-Repulsion Barrier**
+
+- **Topic.** Parametrizes exact rational points on the unit circle in TComplex via Cayley transform cayley_unit, proves De Moivre double-angle identity Re(w^2) == 2(Re w)^2 - 1 and harmonic power identity Re((z^2)^m) == double_angle_form(Re(z^m)), defines truncated complex prime-harmonic series re_log_euler matching LogZeta.log_zeta_approx at t = 0, proves the exact Mertens 3-4-1 identity and nonnegativity for arbitrary unit phases (specialized to integer sigma = k and rational sigma = p_s/q_s), and derives the quantitative deep-dip repulsion barrier mertens_repels_deep_dip.
+- **Role.** Connects the previously disconnected building blocks of Chapter 13.5 and 13.6 (TrigInequality.v, LogZeta.v, ZeroFreeRegion.v, and DirichletEtaCriticalStrip.v) into one 0-axiom complex-phase Dirichlet-Euler assembly over TComplex.
+- **Counts.** Qed 41 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, List; ToS: SeriesConvergence, stdlib.Primes, stdlib.TComplex, zeta.TrigInequality, zeta.LogZeta, zeta.DirichletEtaCriticalStrip, zeta.ZeroFreeRegion
+- **E/R/R.** _Elements:_ Точки единичной окружности Кэли cayley_unit tau в TComplex, степени комплексных фаз tc_pow (u p) j и усечённые двойные суммы re_log_euler w u M B по простым p <= B и гармоникам j <= M+1. _Roles:_ cayley_phase tau как точный рациональный носитель осциллирующей фазы p^(-it) без трансцендентных sin/cos; trivial_phase как вещественная ось (полюсный член); double_phase u как гармоника удвоенной мнимой частоты 2t. _Rules:_ Формула удвоенного угла на единичной окружности unit_circle_double_angle, почленное и суммарное тождество Мертенса 3–4–1 mertens_dirichlet_log_identity и правило барьера отталкивания mertens_repels_deep_dip. _P4:_ Комплексная фаза на единичной окружности задана точными рациональными дробями Кэли над Q, поэтому неравенство 3*L(sigma) + 4*L(sigma, u) + L(sigma, u^2) >= 0 выполняется точно на каждой конечной ступени усечения (M, B) без предельного перехода и без аксиом (53/53 Closed).
+- **Classical counterpart.** Mertens (1898) and de la Vallée-Poussin (1899) complex Euler-logarithm inequality 3 log\|zeta(sigma)\| + 4 log\|zeta(sigma+it)\| + log\|zeta(sigma+2it)\| >= 0 and quantitative zero-repulsion bound from the pole at s = 1; formalized algebraically over TComplex via rational Cayley unit phases with 0 axioms.
+- **Tags.** mertens-3-4-1, cayley-unit-circle, log-zeta, zero-free-region, TComplex, constructive
+- **Notes.** Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 2 (сдана 4): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3.
+
+**Lemmas (53):**
+
+| name | kind | role |
+|---|---|---|
+| `cayley_denom_pos` | Lemma | строгая положительность знаменателя Кэли 1 + tau^2 > 0 для любого рационального tau |
+| `cayley_unit` | Definition | рациональная параметризация Кэли единичной окружности ((1 - tau^2)/(1 + tau^2), 2*tau/(1 + tau^2)) в TComplex |
+| `cayley_unit_norm_sq` | Theorem | ★ точное равенство единице квадрата модуля точки Кэли \|cayley_unit tau\|^2 == 1 над Q |
+| `cayley_unit_at_0` | Lemma | значение параметризации Кэли при tau = 0 равно комплексной единице 1 + 0*i |
+| `cayley_unit_at_1` | Lemma | значение параметризации Кэли при tau = 1 равно мнимой единице i |
+| `tc_scale` | Definition | умножение рационального комплексного числа TComplex на вещественный рациональный скаляр |
+| `tc_pow` | Fixpoint | натуральная степень комплексного числа z^m в TComplex |
+| `tc_eq_trans` | Lemma | транзитивность покоординатного равенства tc_eq на TComplex |
+| `tc_mul_compat` | Lemma | совместимость комплексного умножения tc_mul с отношением tc_eq |
+| `tc_mul_assoc_eq` | Lemma | ассоциативность комплексного умножения в TComplex относительно tc_eq |
+| `tc_mul_comm_eq` | Lemma | коммутативность комплексного умножения в TComplex относительно tc_eq |
+| `tc_norm_sq_mul` | Lemma | мультипликативность квадрата нормы Брахмагупты–Фибоначчи \|z1 * z2\|^2 == \|z1\|^2 * \|z2\|^2 |
+| `tc_pow_norm_sq` | Lemma | квадрат нормы степени комплексного числа: \|z^m\|^2 == (\|z\|^2)^m |
+| `tc_pow_unit_norm` | Lemma | сохранение единичной нормы \|z^m\|^2 == 1 при возведении точки единичной окружности в любую степень m |
+| `tc_pow_one` | Lemma | единичность всех степеней комплексной единицы: 1^m == 1 |
+| `unit_circle_in_cos_range` | Lemma | принадлежность вещественной части точки с \|z\|^2 == 1 косинусному отрезку [-1, 1] |
+| `unit_circle_double_angle` | Theorem | ★ формула удвоенного угла де Муавра на единичной окружности: Re(w^2) == 2*(Re w)^2 - 1 |
+| `tc_pow_mul_comm` | Lemma | распределение степени (a*b)^m == a^m * b^m для коммутирующих комплексных чисел |
+| `tc_pow_square_double_angle` | Theorem | гармоническое тождество удвоенной фазы Re((z^2)^m) == double_angle_form(Re(z^m)) при \|z\|^2 == 1 |
+| `trivial_phase` | Definition | нулевая мнимая частота (t = 0), сопоставляющая каждому простому p фазу 1 + 0*i |
+| `cayley_phase` | Definition | система рациональных фаз Кэли u(p) = cayley_unit(tau(p)) на простых числах |
+| `double_phase` | Definition | удвоение мнимой частоты s = sigma + 2it как покомпонентное возведение фазы в квадрат u(p)^2 |
+| `is_unit_phase_on` | Definition | предикат принадлежности фазовых множителей u(p) единичной окружности на всех простых решета sieve B |
+| `trivial_phase_is_unit` | Lemma | единичность нормы тривиальной фазы trivial_phase на любом решете |
+| `cayley_phase_is_unit` | Lemma | автоматическая единичность нормы любой рациональной фазы Кэли cayley_phase tau на любом решете |
+| `double_phase_is_unit` | Lemma | сохранение свойства единичной фазы при переходе к удвоенной частоте double_phase u |
+| `complex_log_prime` | Fixpoint | конечный комплексный логарифмический ряд Эйлера sum_{j=1}^{M+1} (r^j / j) * z^j для одного простого |
+| `re_log_prime` | Definition | вещественная часть комплексного логарифмического вклада отдельного простого числа |
+| `re_log_prime_partial_sum` | Lemma | представление re_log_prime в виде частичной суммы членов (r^j / j) * Re(z^j) |
+| `partial_sum_Qeq_ext` | Lemma | экстенсиональность конечной суммы partial_sum относительно поточечного Qeq |
+| `partial_sum_linear_comb` | Lemma | линейность partial_sum для трёхчленной линейной комбинации с коэффициентами c1, c2, c3 |
+| `partial_sum_nonneg_in` | Lemma | неотрицательность partial_sum при неотрицательности слагаемых на отрезке индексов 0..M |
+| `partial_sum_le_in` | Lemma | монотонность partial_sum при поточечном неравенстве на отрезке индексов 0..M |
+| `re_log_prime_at_one` | Lemma | совпадение re_log_prime при тривиальной фазе z = 1 с вещественным рядом log_series_partial из LogZeta |
+| `fold_left_Qplus_init` | Lemma | выделение начального аккумулятора из левой рациональной суммы fold_left |
+| `sum_over_primes_ext_in` | Lemma | экстенсиональность суммы по простым sum_over_primes на элементах решета sieve B |
+| `sum_over_primes_linear_comb` | Lemma | линейность суммы по простым sum_over_primes для трёхчленной линейной комбинации (3, 4, 1) |
+| `sum_over_primes_nonneg_in` | Lemma | неотрицательность суммы по простым при неотрицательности вкладов на sieve B |
+| `sum_over_primes_le_in` | Lemma | монотонность суммы по простым при поточечном неравенстве на sieve B |
+| `re_log_euler` | Definition | усечённая вещественная часть логарифмического ряда Дирихле–Эйлера Re log zeta_{M,B}(sigma + it) |
+| `int_prime_weight` | Definition | точный рациональный вес простого числа p^(-k) при целом вещественном показателе sigma = k |
+| `rat_prime_weight` | Definition | рациональный вес простого числа eta_weight(p_s, q_s, prec, p) при дробном показателе sigma = p_s / q_s |
+| `re_log_euler_at_zero_eq_log_zeta` | Theorem | ★ точное совпадение re_log_euler на вещественной оси (t = 0) с LogZeta.log_zeta_approx k M B |
+| `mertens_single_prime_identity` | Lemma | почленное тождество Мертенса 3–4–1 для вклада одного простого через сумму неотрицательных mertens_f |
+| `mertens_dirichlet_log_identity` | Theorem | ★ точное структурное тождество Мертенса 3*L(0) + 4*L(u) + L(u^2) == sum_p sum_j (w(p)^j / j) * 2*(1 + Re(u(p)^j))^2 |
+| `mertens_dirichlet_log_nonneg` | Theorem | ★ неотрицательность комбинации Мертенса 3–4–1 для усечённого комплексного ряда Re log zeta при любых единичных фазах |
+| `mertens_cayley_integer_nonneg` | Corollary | неотрицательность комбинации Мертенса 3–4–1 для всех рациональных фаз Кэли при целом показателе sigma = k |
+| `mertens_cayley_rational_sigma_nonneg` | Corollary | неотрицательность комбинации Мертенса 3–4–1 при произвольном рациональном показателе sigma = p_s / q_s > 0 |
+| `re_log_euler_negative_yet_mertens_nonneg` | Example | явный пример отрицательного провала Re log zeta_{0,2}(1 + it) < 0, компенсируемого комбинацией Мертенса >= 0 |
+| `re_log_euler_le_real_axis` | Theorem | доминирование вещественной оси: Re log zeta_{M,B}(sigma + it) <= log_zeta_{M,B}(sigma) при единичных фазах |
+| `mertens_repels_deep_dip` | Theorem | ★ количественный барьер отталкивания де ла Валле-Пуссена: ограничение полюса и удвоенной фазы запрещает глубокий провал Re log zeta < -L |
+| `re_log_euler_lower_by_real_axis` | Corollary | безусловная нижняя граница Re log zeta_{M,B}(sigma + it) >= - Re log zeta_{M,B}(sigma) из неравенства Мертенса |
+| `mertens_dirichlet_synthesis_summary` | Theorem | сводная теорема синтеза TrigInequality, LogZeta, DirichletEtaCriticalStrip и механизма отталкивания нулей Мертенса |
+
+**Key lemmas (deep):**
+
+- **`cayley_unit_norm_sq`** - Для любого рационального параметра tau точка cayley_unit tau = ((1 - tau^2)/(1 + tau^2), 2*tau/(1 + tau^2)) точно лежит на единичной окружности в TComplex (tc_norm_sq == 1), доставляя бесконечное плотное семейство точных нетривиальных комплексных фаз над Q. _(cayley-transform, unit-circle, TComplex)_
+- **`tc_pow_square_double_angle`** - Доказывает, что для всякого z in TComplex с \|z\|^2 == 1 и любой гармоники m выполняется Re((z^2)^m) == double_angle_form (Re(z^m)) = 2*(Re(z^m))^2 - 1, связывая комплексное умножение фаз с алгебраическим ядром TrigInequality.v. _(de-moivre, double-angle, unit-phase)_
+- **`re_log_euler_at_zero_eq_log_zeta`** - Точный мост при нулевой частоте (trivial_phase): комплексная сумма re_log_euler с весами p^(-k) побайтно по Qeq совпадает с вещественной логарифмической аппроксимацией дзеты LogZeta.log_zeta_approx k M B. _(log-zeta, real-axis-bridge, euler-product)_
+- **`mertens_dirichlet_log_identity`** - Главное структурное тождество Мертенса 3–4–1 для усечённого комплексного ряда Дирихле–Эйлера: комбинация ZeroFreeRegion.mertens_combination (3, 4, 1) на фазах (1, u, u^2) равна двойной сумме неотрицательных слагаемых (w(p)^j / j) * 2*(1 + Re(u(p)^j))^2, откуда следует mertens_dirichlet_log_nonneg. _(mertens-inequality, 3-4-1, dirichlet-series)_
+- **`mertens_repels_deep_dip`** - Количественный конечный барьер де ла Валле-Пуссена: если вклад вещественной оси ограничен и вклад удвоенной частоты <= C с 3*L(0) + C < 4*L, то средний член L(u) не может опуститься до -L (строго -L < re_log_euler w u M B), даже когда он сам отрицателен (пример re_log_euler_negative_yet_mertens_nonneg). _(zero-repulsion, de-la-vallee-poussin, barrier)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: разрозненные рациональные модули TrigInequality.v, LogZeta.v, ZeroFreeRegion.v и веса дробных степеней из DirichletEtaCriticalStrip.v соединены через рациональную параметризацию Кэли единичной окружности в TComplex в единое 0-аксиомное доказательство комплексного логарифмического неравенства Мертенса 3–4–1 и конечного барьера отталкивания провалов Re log zeta.
+> _Caveat:_ Метод Мертенса (1898) и де ла Валле-Пуссена (1899) классичен (формализован для комплексной аналитической дзеты в Isabelle/HOL и проектах PrimeNumberTheoremAnd в Lean); в настоящем модуле фазы u(p) задаются рациональной параметризацией Кэли на конечных усечениях (M, B), тогда как точная трансцендентная связь фаз u(p) = p^(-it) = exp(-it ln p) для всех простых одновременно и вывод границы 1 - c / log|t| остаются классическим горизонтом. Приёмка 09.12.2026: Утверждения верны для любых единичных фаз и неотрицательных весов на конечных усечениях; связь фазы с простым числом не формализована. Параметризация Кэли в корпусе уже есть над парами рациональных (cayley_unit в process/ProcessEulerCayleyUnification.v), здесь она повторена над TComplex. В лемме tc_pow_mul_comm посылка перестановочности не использована.
+
+---
+
+## #2191 - `src/zeta/ZeroStructureParametric.v` - score 1 (exposition)
+
+**Parametric Zero Collections, Refutation of ZC_Empty_prop, and 0-Axiom Constructive Enumerability of Box-Isolated Zeros**
+
+- **Topic.** Refutes ZeroStructure.ZC_Empty_prop (~ ZC_Empty_prop), parametrizes zero_collection_of over any zero predicate is_zero (recovering ZeroStructure.zero_collection at in_strip_cauchy), proves symmetry closures under conjugation, central reflection, and line reflection, isolates local PCH as an explicit premise without global axioms, builds exact Cantor pairing nat_pair/nat_unpair, and proves 0-axiom constructive enumerability box_certified_zeros_enumerable (genuinely using encode_compat) together with equivalence of stage-by-stage box verification with all four forms of RH.
+- **Role.** Resolves the structural audit findings on ZeroStructure.v for Chapters 13.1, 13.4, 13.6, and 13.7 without touching existing files: eliminates global classic + L4_witness for isolated/box-certified zeros while preserving compatibility with ZeroStructure.v.
+- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, Bool, List; ToS: CauchyReal, ProcessTypes, ProcessContinuumHypothesis, stdlib.TComplex, zeta.ZetaZeros, zeta.FunctionalEquation, zeta.RH_Forms, zeta.LineReflection, zeta.DirichletEtaCriticalStrip, zeta.ZeroStructure
+- **E/R/R.** _Elements:_ Двоичные коды процессов BinProcess, пары натуральных индексов (высота коробки T, номер нуля idx), кодируемые функцией Кантора nat_pair, и конечные коробочные списки zeros_in_box T. _Roles:_ zero_collection_of is_zero encode как параметрическое собрание кодов нулей для произвольного предиката нуля; box_enumerator как явный диагональный перечислитель кодов по растущим коробкам критической полосы. _Rules:_ Совместимость кодировки encode_compat с эквивалентностью Коши cc_equiv, биекция распаривания nat_unpair_pair, конструктивная перечислимость box_certified_zeros_enumerable и эквивалентность коробочной проверки на прямой всем четырём формам RH (box_on_line_iff_RH_four_forms). _P4:_ Вместо применения неконструктивной континуум-гипотезы (classic + L4_witness) ко всем процессам полосы разом, аналитическая изолированность нулей выражена конечным коробочным исчерпанием по стадиям высоты T, что даёт перечислимость кодов нулей за 0 аксиом (36/36 Closed).
+- **Classical counterpart.** Countability/enumerability of isolated zeros of an analytic function via exhaustion by compact boxes in the critical strip, and parametric descriptive classification of zero sets.
+- **Tags.** zero-structure, enumerability, cantor-pairing, parametric-RH, zero-axioms, audit
+- **Notes.** Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 1 (сдана 3): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3.
+
+**Lemmas (36):**
+
+| name | kind | role |
+|---|---|---|
+| `ZC_Empty_prop_false` | Theorem | ★ опровержение ветви пустоты ZeroStructure.ZC_Empty_prop (полоса обитаема точкой 1/4 без аксиом) |
+| `strip_inhabited_constructively` | Theorem | конструктивная обитаемость критической полосы процессом half_const, лежащим сразу на критической прямой |
+| `zero_collection_of` | Definition | параметризованное по произвольному предикату нуля is_zero собрание двоичных кодов нулей |
+| `zero_collection_is_strip_instance` | Lemma | представление прежнего ZeroStructure.zero_collection как частного случая zero_collection_of in_strip_cauchy |
+| `bp_eq_refl_local` | Lemma | рефлексивность поточечного равенства двоичных процессов bp_eq |
+| `bp_eq_sym_local` | Lemma | симметричность поточечного равенства двоичных процессов bp_eq |
+| `bp_eq_trans_local` | Lemma | транзитивность поточечного равенства двоичных процессов bp_eq |
+| `zero_collection_of_encode` | Lemma | включение кода всякого процесса с предикатом is_zero в собрание zero_collection_of |
+| `zero_collection_of_bp_closed` | Lemma | замкнутость собрания кодов zero_collection_of относительно эквивалентности bp_eq |
+| `zero_collection_of_monotone` | Lemma | монотонность собрания кодов zero_collection_of по ослаблению предиката нуля P -> Q |
+| `zero_collection_of_ext` | Lemma | экстенсиональность собрания кодов zero_collection_of при эквивалентных предикатах нуля P <-> Q |
+| `zero_collection_of_conj` | Lemma | замкнутость собрания кодов относительно комплексного сопряжения при сопряжённо-инвариантном предикате нуля |
+| `reflect_cc` | Definition | поточечное центральное отражение комплексного процесса Коши rho \|-> 1 - rho |
+| `mirror_cc` | Definition | поточечное зеркальное отражение комплексного процесса Коши относительно критической прямой rho \|-> 1 - conj(rho) |
+| `zero_collection_of_reflect` | Lemma | замкнутость собрания кодов относительно симметрии функционального уравнения rho \|-> 1 - rho |
+| `zero_collection_of_mirror` | Lemma | замкнутость собрания кодов относительно зеркального отражения rho \|-> 1 - conj(rho) |
+| `empty_predicate_zeros_enumerable` | Lemma | перечислимость без аксиом собрания кодов для пустого предиката нуля |
+| `singleton_predicate_zeros_enumerable` | Lemma | перечислимость без аксиом собрания кодов для одноточечного (с точностью до cc_equiv) предиката нуля с использованием encode_compat |
+| `local_pch_for` | Definition | локальная посылка процессной континуум-гипотезы для конкретного собрания двоичных процессов C |
+| `zero_dichotomy_of_local_pch` | Theorem | параметрическая дихотомия (перечислимо или содержит совершенное подмножество) без глобальных аксиом при локальной посылке local_pch_for |
+| `tri_num` | Fixpoint | треугольное число T(s) = s*(s+1)/2 для биекции спаривания Кантора |
+| `nat_pair` | Definition | вычислимая функция спаривания Кантора nat * nat -> nat |
+| `unpair_step` | Definition | один диагональный шаг обратного распаривания Кантора |
+| `nat_unpair` | Fixpoint | вычислимая функция распаривания Кантора nat -> nat * nat |
+| `nat_unpair_tri_offset` | Lemma | формула распаривания на диагонали со смещением b <= s от треугольного числа tri_num s |
+| `nat_unpair_pair` | Theorem | ★ точное обращение спаривания Кантора: nat_unpair (nat_pair a b) = (a, b) для всех натуральных a, b |
+| `box_exhausts_zeros` | Definition | предикат исчерпания всех нулей с точностью до cc_equiv конечными списками zeros_in_box T по растущим высотам T |
+| `box_sound_for_zeros` | Definition | предикат корректности коробочных списков: каждый элемент zeros_in_box T удовлетворяет is_zero |
+| `box_enumerator` | Definition | явный диагональный перечислитель двоичных кодов нулей по коробкам высоты T через nat_unpair |
+| `In_nth_error_local` | Lemma | существование индекса idx с nth_error l idx = Some x для всякого элемента списка x in l |
+| `box_certified_zeros_enumerable` | Theorem | ★ конструктивная перечислимость (0 аксиом) собрания кодов нулей при конечном коробочном исчерпании и совместимости кодировки encode_compat |
+| `on_critical_line_compat` | Lemma | инвариантность предиката принадлежности критической прямой on_critical_line относительно эквивалентности Коши cc_equiv |
+| `box_on_line_iff_RH_zeros_of` | Theorem | равносильность формы нулей RH_zeros_of пошаговому условию «на каждой высоте T все точки списка zeros_in_box T лежат на прямой» |
+| `box_on_line_iff_RH_four_forms` | Theorem | ★ эквивалентность пошаговой коробочной проверки на прямой всем четырём формам гипотезы Римана (zeros, process, fixed, mirror_fixed) |
+| `sound_box_excludes_rational_real_axis` | Theorem | исключение всех вещественных рациональных точек p/q in (0, 1) из любого корректного коробочного списка нулей вычислителя StripEvaluator |
+| `zero_structure_parametric_summary` | Theorem | сводная теорема модуля об опровержении ZC_Empty_prop, параметризации собрания нулей и 0-аксиомной коробочной перечислимости |
+
+**Key lemmas (deep):**
+
+- **`ZC_Empty_prop_false`** - Безаксиомно опровергает первую ветвь классификации ZeroStructure.ZC_Empty_prop (forall rho, ~ in_strip_cauchy rho), предъявляя процесс quarter = 1/4 (а в strip_inhabited_constructively — процесс half_const = 1/2 прямо на критической прямой). _(audit-refutation, zero-structure, constructive)_
+- **`zero_collection_is_strip_instance`** - Показывает, что прежнее собрание ZeroStructure.zero_collection encode есть частный случай параметрического собрания zero_collection_of is_zero encode при подстановке формального предиката полосы in_strip_cauchy (по образцу перехода от RH_Statement.v к RH_Forms.v). _(parametric-specification, zero-collection, RH-forms)_
+- **`box_certified_zeros_enumerable`** - Главный конструктивный результат модуля (0 аксиом): если нули предиката is_zero исчерпываются с точностью до cc_equiv конечными списками zeros_in_box T по высотам T и кодировка совместима с cc_equiv (encode_compat — посылка, не использовавшаяся в ZeroStructure.zero_structure), то собрание кодов zero_collection_of is_zero encode перечислимо явным диагональным перечислителем box_enumerator через спаривание Кантора. _(enumerability, cantor-pairing, zero-axioms, encode-compat)_
+- **`box_on_line_iff_RH_four_forms`** - При корректности и полноте коробочных списков нулей утверждение «на каждой конечной высоте T все процессы из списка zeros_in_box T лежат на критической прямой» машинно эквивалентно всем четырём формам гипотезы Римана (RH_zeros_of, RH_process_of, RH_fixed_of, RH_mirror_fixed_of). _(riemann-hypothesis, four-forms, stage-verification)_
+- **`sound_box_excludes_rational_real_axis`** - Соединяет коробочную модель с DirichletEtaCriticalStrip.StripEvaluator: ни один корректный коробочный список нулей вычислителя дзеты не может содержать вещественную рациональную константу rat_strip_const p q при 0 < p < q. _(strip-evaluator, real-axis-exclusion, synthesis)_
+
+**Uniqueness - score 1 (exposition).** Новое в корпусе: собрание кодов нулей отделено от голого предиката полосы in_strip_cauchy (с опровержением мёртвой ветви ZC_Empty_prop), а перечислимость изолированных нулей и эквивалентность пошаговой коробочной проверки четырём формам RH выведены чисто конструктивно (0 аксиом, без classic и L4_witness) через биекцию Кантора и содержательное использование посылки encode_compat.
+> _Caveat:_ Счётность множества изолированных нулей голоморфной ненулевой функции (через компактное исчерпание прямоугольниками полосы |Im s| <= T) — стандартный факт комплексного анализа; в настоящем модуле само коробочное исчерпание box_exhausts_zeros выступает явной посылкой, поскольку полная аналитическая дзета при комплексном аргументе внутри полосы остаётся горизонтом корпуса. Приёмка 09.12.2026: box_certified_zeros_enumerable — перечисление счётного объединения конечных списков при посылке исчерпания box_exhausts_zeros; в лемме singleton_predicate_zeros_enumerable посылка is_zero rho0 не использована.
 

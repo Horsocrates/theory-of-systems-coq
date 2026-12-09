@@ -2,7 +2,7 @@
 
 _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**14 files / 287 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=6 / s0=0
+**16 files / 413 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=9 / s1=7 / s0=0
 
 ---
 
@@ -623,4 +623,203 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 
 **Uniqueness - score 1 (exposition).** Экспоненцированная функция Чебышёва над натуральными числами: psi_exp x = НОК(1, …, x) при всяком x, без логарифма и без аксиом.
 > _Caveat:_ Равенство классическое: e^ψ(x) = НОК(1, …, x), где ψ — функция Чебышёва; доказательство элементарное (лемма Евклида). Своё — что в этой формализации суммарное произведение psi_exp получило общую теорему (прежде были три значения) и что оно доказано без логарифма, над натуральными числами. Написано аудитором при вычитке Части XIII (шаг 6, 05.12.2026); все объявления без допущений по Print Assumptions.
+
+---
+
+## #2186 - `src/numbertheory/DirichletMobiusComplete.v` - score 1 (exposition)
+
+**Extended Euclidean Algorithm, Complete Dirichlet Ring, General Möbius Inversion, and Gauss Totient Identity**
+
+- **Topic.** Completes the deferred gcd uniqueness/commutativity items from Bezout.v, constructs computable Bézout coefficients ext_gcd over Z, proves identity and general associativity of Dirichlet convolution dconv, establishes the divisor-product bijection on coprime arguments and equality of multiplicative functions from prime powers, proves mu_multiplicative, general mobius_sum_general, two-sided mobius_inversion_iff, and general gauss_totient_sum_general for all n >= 1.
+- **Role.** Completes the elementary and algebraic number-theory foundation of Part XIII (Chapter 13.1 & 13.7), upgrading MobiusDirichlet.v from finite examples (n <= 12) to universal theorems for all n >= 1 with 0 axioms.
+- **Counts.** Qed 51 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, ZArith, Lia, List, Bool, Permutation; ToS: stdlib.Primes, numbertheory.PrimeFactorization, numbertheory.PrimesAsAlgorithm, numbertheory.FTA, numbertheory.Bezout, numbertheory.ArithmeticFunctions, numbertheory.ChineseRemainder, numbertheory.MobiusDirichlet, zeta.MobiusSpin
+- **E/R/R.** _Elements:_ Натуральные числа n >= 1, конечные списки делителей divisors n, пары делителей dconv_pairs_L/R и вычислимые пары коэффициентов Безу (u, v) in Z * Z. _Roles:_ Единица кольца Дирихле arith_eps как нейтральная роль свёртки, функция Мёбиуса mu как мультипликативный инвертор суммирования по делителям и функция Эйлера phi_Z как вес взаимно простых классов. _Rules:_ Соотношение Безу u*a + v*b = gcd(a,b), ассоциативность свёртки Дирихле dconv_assoc, определение мультипликативной функции её значениями на степенях простых и двустороннее обращение Мёбиуса g = f * 1 <-> f = g * mu. _P4:_ Все тождества кольца Дирихле и обращение Мёбиуса работают на конечных перечислимых носителях divisors n без бесконечных рядов Дирихле и без аксиом (56/56 Closed).
+- **Classical counterpart.** Extended Euclidean algorithm (Bézout coefficients), commutative Dirichlet convolution ring (identity, associativity, preservation of multiplicativity), general Möbius identity sum_{d\|n} mu(d) = eps(n), Möbius inversion g = f * 1 <-> f = g * mu, and Gauss totient sum sum_{d\|n} phi(d) = n; formalized constructively over nat/Z with 0 axioms.
+- **Tags.** dirichlet-convolution, mobius-inversion, bezout, gauss-totient, multiplicative-functions, constructive
+- **Notes.** Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 1 (сдана 3): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3.
+
+**Lemmas (56):**
+
+| name | kind | role |
+|---|---|---|
+| `divides_antisym` | Lemma | антисимметричность отношения делимости на натуральных числах |
+| `fta_divides_iff` | Lemma | эквивалентность предикатов делимости FTA.divides и Primes.divides |
+| `bezout_gcd_unique` | Theorem | единственность наибольшего общего делителя по его универсальному свойству |
+| `bezout_gcd_comm` | Theorem | коммутативность алгоритмического НОД Bezout.gcd |
+| `bezout_gcd_eq_nat_gcd` | Theorem | совпадение алгоритмического Bezout.gcd со стандартным Nat.gcd |
+| `ext_gcd_fuel` | Fixpoint | шаговая рекурсия расширенного алгоритма Евклида с запасом топлива |
+| `ext_gcd` | Definition | расширенный алгоритм Евклида, возвращающий целые коэффициенты Безу (u, v) |
+| `ext_gcd_fuel_correct` | Lemma | инвариант соотношения Безу для ext_gcd_fuel при топливе S a <= fuel |
+| `ext_gcd_bezout` | Theorem | ★ линейное соотношение Безу u*a + v*b = Nat.gcd a b с вычислимыми коэффициентами |
+| `bezout_coprime` | Corollary | существование целых u, v со свойством u*a + v*b = 1 для взаимно простых a, b |
+| `Zsum_app` | Lemma | аддитивность целочисленной суммы списка при конкатенации |
+| `Zsum_mul_r` | Lemma | дистрибутивность умножения справа относительно целочисленной суммы по списку |
+| `Zsum_mul_l` | Lemma | дистрибутивность умножения слева относительно целочисленной суммы по списку |
+| `Zsum_zero` | Lemma | обращение в нуль целочисленной суммы при нулевых слагаемых на элементах списка |
+| `dconv_eps_r` | Theorem | ★ правая единица кольца Дирихле: dconv f arith_eps n = f n при n >= 1 |
+| `dconv_eps_l` | Corollary | левая единица кольца Дирихле: dconv arith_eps f n = f n при n >= 1 |
+| `NoDup_flat_map_disjoint` | Lemma | отсутствие повторов в flat_map при попарно непересекающихся образах |
+| `dconv_pairs_L` | Definition | левая переиндексация пар делителей (a, d/a) для повторной свёртки Дирихле |
+| `dconv_pairs_R` | Definition | правая переиндексация пар делителей (a, b) при b \| (n/a) для повторной свёртки |
+| `dconv_pairs_perm` | Lemma | перестановочная эквивалентность левого и правого списков пар делителей числа n |
+| `Zsum_flat_map` | Lemma | свёртка двойной целочисленной суммы по flat_map |
+| `dconv_assoc` | Theorem | ★ ассоциативность свёртки Дирихле для произвольных f, g, h : nat -> Z при n >= 1 |
+| `is_multiplicative_Z` | Definition | предикат мультипликативности целозначной арифметической функции |
+| `coprime_divisors_remain_coprime` | Lemma | сохранение взаимной простоты при переходе к делителям взаимно простых чисел |
+| `divisor_of_coprime_mul_splits` | Lemma | единственное разложение делителя d \| m*n в произведение gcd(d,m)*gcd(d,n) при gcd(m,n)=1 |
+| `divisors_coprime_bijection` | Theorem | ★ биекция (до перестановки) между divisors (m*n) и произведениями пар из divisors m x divisors n |
+| `Zsum_list_prod` | Lemma | факторизация целочисленной суммы по декартову произведению списков в произведение сумм |
+| `dconv_one_multiplicative` | Theorem | сохранение мультипликативности при свёртке Дирихле с тождественной единицей arith_one |
+| `coprime_pow_of_not_divides` | Lemma | взаимная простота степени простого p^a с числом m, не делящимся на p |
+| `multiplicative_eq_from_prime_powers` | Theorem | ★ совпадение двух мультипликативных функций на всех n >= 1 при совпадении на степенях простых |
+| `divides_prime_pow_iff` | Lemma | описание всех делителей степени простого p^k как степеней p^j при j <= k |
+| `divisors_prime_pow` | Lemma | перестановочное равенство списка divisors (p^k) и [1; p; ...; p^k] |
+| `factorize_mobius_eq_algo` | Lemma | поточечное совпадение функций факторизации из MobiusDirichlet и PrimesAsAlgorithm |
+| `no_dup_bool_iff` | Lemma | рефлексия булевой проверки бесквадратности списка no_dup_bool в предикат NoDup |
+| `repeat_prod` | Lemma | произведение списка из k копий числа p равно p^k |
+| `repeat_primes` | Lemma | все элементы списка repeat p k просты при простом p |
+| `mu_prime` | Theorem | значение функции Мёбиуса на любом простом числе: mu p = -1 |
+| `mu_prime_power_gt1` | Theorem | обращение функции Мёбиуса в нуль на высших степенях простого: mu (p^k) = 0 при k >= 2 |
+| `prod_list_in_divides` | Lemma | всякий элемент списка делит произведение элементов этого списка |
+| `NoDup_app_iff` | Lemma | критерий отсутствия повторов в конкатенации двух непересекающихся списков |
+| `even_sign_add` | Lemma | мультипликативность знака чётности (-1)^(a+b) = (-1)^a * (-1)^b |
+| `mu_multiplicative` | Theorem | ★ мультипликативность функции Мёбиуса mu на взаимно простых аргументах |
+| `mu_agrees_with_spin_table` | Example | согласование общей функции mu с табличной MobiusSpin.mobius_val на n = 1..30 |
+| `arith_eps_multiplicative` | Lemma | мультипликативность единицы кольца Дирихле arith_eps |
+| `arith_id_multiplicative` | Lemma | мультипликативность тождественной функции arith_id(n) = n |
+| `phi_Z_multiplicative` | Lemma | мультипликативность целочисленной функции Эйлера phi_Z |
+| `mobius_sum_general` | Theorem | ★ фундаментальное тождество Мёбиуса sum_{d\|n} mu(d) = eps(n) для всех n >= 1 |
+| `dconv_ext_l` | Lemma | экстенсиональность свёртки Дирихле по первому аргументу на d >= 1 |
+| `dconv_ext_r` | Lemma | экстенсиональность свёртки Дирихле по второму аргументу на d >= 1 |
+| `mobius_inversion_iff` | Theorem | ★ двусторонняя формула обращения Мёбиуса g = f * 1 <-> f = g * mu для всех n >= 1 |
+| `filter_negb_length` | Lemma | разбиение длины списка на сумму длин фильтра по P и по отрицанию P |
+| `phi_prime_power` | Theorem | формула функции Эйлера на степени простого: phi(p^(m+1)) = p^(m+1) - p^m |
+| `sum_phi_prime_powers` | Lemma | телескопическая сумма значений phi_Z(p^j) по j = 0..k равна p^k |
+| `gauss_totient_sum_general` | Theorem | ★ классическое тождество Гаусса sum_{d\|n} phi(d) = n для всех n >= 1 |
+| `mobius_inversion_phi_general` | Corollary | выражение функции Эйлера через обращение Мёбиуса: phi = id * mu при всех n >= 1 |
+| `dirichlet_mobius_complete_summary` | Theorem | итоговая сводная теорема модуля о расширенном Евклиде, кольце Дирихле, обращении Мёбиуса и тождестве Гаусса |
+
+**Key lemmas (deep):**
+
+- **`ext_gcd_bezout`** - Для любых натуральных a, b вычислимая функция ext_gcd a b возвращает целые (u, v) со свойством u*a + v*b = Nat.gcd a b, одновременно закрывая отложенные в Bezout.v теоремы единственности и коммутативности алгоритмического НОД. _(bezout, euclidean-algorithm, constructive)_
+- **`dconv_assoc`** - Полная ассоциативность свёртки Дирихле dconv (dconv f g) h n = dconv f (dconv g h) n для произвольных f, g, h : nat -> Z и всех n >= 1 через явную перестановочную биекцию списков пар делителей dconv_pairs_perm. _(dirichlet-convolution, ring-structure, permutation)_
+- **`multiplicative_eq_from_prime_powers`** - Структурный принцип для мультипликативных функций: если F и G мультипликативны и совпадают на всех степенях простых p^k (k >= 1), то F n = G n для каждого n >= 1 (индукция по каноническому разложению через наименьший простой делитель). _(multiplicative-functions, prime-powers, FTA)_
+- **`mobius_inversion_iff`** - Двусторонняя формула обращения Мёбиуса для всех n >= 1: g = f * 1 равносильно f = g * mu, выведенная чисто алгебраически из ассоциативности dconv_assoc, единицы dconv_eps_r и общего тождества mobius_sum_general. _(mobius-inversion, dirichlet-ring, number-theory)_
+- **`gauss_totient_sum_general`** - Классическое тождество Гаусса sum_{d\|n} phi(d) = n для всех n >= 1 (обобщение конкретных проверок до n = 12 из MobiusDirichlet.v) и немедленное следствие mobius_inversion_phi_general (phi = id * mu). _(euler-totient, gauss-identity, mobius-inversion)_
+
+**Uniqueness - score 1 (exposition).** Новое в корпусе: замкнута полная безаксиомная алгебра кольца Дирихле над конечными списками делителей (единица, ассоциативность, мультипликативность mu, общее обращение Мёбиуса и тождество Гаусса для всех n >= 1) вместе с вычислимым расширенным алгоритмом Евклида и согласованием спин-таблицы MobiusSpin с общей функцией Мёбиуса.
+> _Caveat:_ Расширенный алгоритм Евклида, кольцо свёрток Дирихле, обращение Мёбиуса и тождество Гаусса классичны и представлены в стандартных библиотеках (Mathlib, Mathematical Components, Isabelle/HOL); ценность модуля — конструктивное закрытие всех отложенных общих теорем слоёв Bezout.v и MobiusDirichlet.v в собственной арифметической базе корпуса с 0 аксиом. Приёмка 09.12.2026: Лемма fta_divides_iff связывает два совпадающих определения (FTA.divides и Primes.divides).
+
+---
+
+## #2187 - `src/numbertheory/ChebyshevPsiBounds.v` - score 2 (methods)
+
+**Legendre Formula, Quantitative Two-Sided Chebyshev Bounds on pi(x), and Constructive Bertrand Postulate**
+
+- **Topic.** Constructs computable p-adic valuation vp with full additivity vp_mul and local-to-global divisibility divides_from_vp, proves Legendre factorial formula legendre_vp_fact, derives (2n+1)*C(2n,n) | psi_exp(2n+1) and 4^n <= psi_exp(2n+1), proves Erdős primorial bound primorial x <= 4^x, establishes explicit log2 Chebyshev lower and upper bounds on pi(x), and proves Bertrand postulate for all n >= 1 (combining Erdős prime-power splitting at n >= 900 with Landau 12-prime chain below 900) yielding next_prime n <= 2n.
+- **Role.** Bridges elementary prime counting (Chapter 13.1) and exponentiated von Mangoldt function psi_exp (Chapter 13.6) with genuine quantitative non-asymptotic prime distribution theorems and sharpens next_prime from factorial N!+1 to linear 2N.
+- **Counts.** Qed 75 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List, Bool; ToS: stdlib.Primes, numbertheory.PrimeFactorization, numbertheory.EuclidInfinitude, numbertheory.PrimesAsAlgorithm, numbertheory.PrimeCounting, numbertheory.VonMangoldt, numbertheory.MangoldtIdentity, numbertheory.PsiExpLcm
+- **E/R/R.** _Elements:_ Натуральные числа, вычислимые p-адические показатели vp p n, биномиальные коэффициенты binom (2n) n, праймориалы primorial x, значения psi_exp x и конечная цепочка простых Ландау landau_chain. _Roles:_ vp как локальный детектор кратности атома p; psi_exp x = НОК(1..x) как экспоненцированный чебышёвский вес; primorial x как произведение простых решета; pi(x) как роль-счётчик простых. _Rules:_ Формула Лежандра legendre_vp_fact, локально-глобальная делимость divides_from_vp, оценка праймориала primorial x <= 4^x, двусторонний коридор Чебышёва порядка x / log2 x для pi(x) и правило Бертрана next_prime n <= 2n. _P4:_ Асимптотический закон распределения простых здесь не постулируется через вещественный логарифм: на каждой конечной стадии x действуют явные целочисленные неравенства с Nat.log2 и Nat.sqrt и линейная граница поиска следующего простого <= 2n (81/81 Closed).
+- **Classical counterpart.** Legendre formula for v_p(n!), Chebyshev–Nair divisibility (2n+1)C(2n,n) \| lcm(1..2n+1), Erdős primorial bound prod_{p<=x} p <= 4^x, quantitative two-sided Chebyshev bounds c_1 x / log x <= pi(x) <= c_2 x / log x, and Erdős–Chebyshev proof of Bertrand postulate (n < p <= 2n); proved constructively over nat with 0 axioms.
+- **Tags.** chebyshev-bounds, bertrand-postulate, legendre-formula, primorial, psi-exp, prime-counting
+- **Notes.** Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 2 (сдана 4): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3.
+
+**Lemmas (81):**
+
+| name | kind | role |
+|---|---|---|
+| `sum_list` | Definition | конечная сумма списка натуральных чисел |
+| `sum_list_app` | Lemma | аддитивность суммы натурального списка при конкатенации |
+| `sum_list_le_map` | Lemma | монотонность суммы списка по поточечному неравенству функций |
+| `sum_list_ext_in` | Lemma | совпадение сумм map f l и map g l при равенстве f и g на элементах l |
+| `sum_list_map_add` | Lemma | линейность суммы списка относительно поточечного сложения |
+| `sum_list_map_mul_l` | Lemma | вынесение общего постоянного множителя из-под суммы списка |
+| `sum_list_const_0` | Lemma | обращение в нуль суммы нулевой функции по списку |
+| `prod_list_pos` | Lemma | положительность произведения списка положительных натуральных чисел |
+| `prod_list_le_map` | Lemma | монотонность произведения списка по поточечному неравенству функций |
+| `prod_list_map_mul` | Lemma | мультипликативность произведения списка относительно поточечного умножения |
+| `prod_list_map_filter` | Lemma | замена произведения по отфильтрованному списку произведением с индикатором 1 вне фильтра |
+| `prod_list_ub_pow` | Lemma | верхняя оценка произведения списка длины L через B^L при элементах <= B |
+| `prod_list_lb_pow` | Lemma | нижняя оценка произведения списка длины L через B^L при элементах >= B |
+| `filter_length_le` | Lemma | длина отфильтрованного подсписка не превосходит длины исходного списка |
+| `pi_le_pred` | Lemma | элементарная верхняя оценка 1 + pi(x) <= x при x >= 1 |
+| `vp_aux` | Fixpoint | рекурсивное деление на простое p с запасом топлива для вычисления p-адического показателя |
+| `vp` | Definition | вычислимая p-адическая кратность вхождения p в натуральное число n |
+| `vp_aux_spec` | Lemma | точная делимость на p^vp_aux и неделимость на следующую степень при n <= fuel |
+| `vp_spec` | Theorem | ★ спецификация p-адического показателя: p^(vp p n) \| n и p^(vp p n + 1) не делит n |
+| `vp_unique` | Lemma | единственность показателя точной степени простого, делящей n |
+| `vp_le_iff_divides` | Lemma | критерий j <= vp p n <-> p^j \| n |
+| `vp_upper_n` | Lemma | тривиальная верхняя граница vp p n <= n при p >= 2, n >= 1 |
+| `vp_1` | Lemma | равенство нулю p-адического показателя единицы: vp p 1 = 0 |
+| `vp_zero_of_not_divides` | Lemma | равенство vp p n = 0 для чисел n, не делящихся на p |
+| `vp_cofactor` | Lemma | представление n = p^(vp p n) * m с кофактором m >= 1, не делящимся на p |
+| `vp_mul` | Theorem | ★ полная аддитивность p-адического показателя при простом p: vp p (a*b) = vp p a + vp p b |
+| `vp_prime_pow_same` | Lemma | значение p-адического показателя на собственной степени: vp p (p^k) = k |
+| `vp_prime_pow_other` | Lemma | зануление q-адического показателя на степени другого простого: vp q (p^k) = 0 при q <> p |
+| `divides_from_vp` | Theorem | ★ локально-глобальный критерий делимости a \| b по делимости p^(vp p a) \| b для всех простых p |
+| `vp_prod_list` | Lemma | p-адический показатель произведения списка равен сумме показателей сомножителей |
+| `sieve_NoDup` | Lemma | отсутствие повторов в решете простых чисел sieve N |
+| `in_sieve_prime` | Lemma | всякий элемент решета sieve N прост и не превосходит N |
+| `sum_list_indicator_nodup` | Lemma | вычисление суммы индикатора совпадения с фиксированным элементом по списку без повторов |
+| `prod_prime_powers_sieve` | Theorem | каноническое восстановление числа n как произведения p^(vp p n) по простым решета sieve N |
+| `div_succ_step` | Lemma | шаговая формула приращения целого деления (S n)/D - n/D через индикатор делимости D \| S n |
+| `sum_prefix_ones` | Lemma | сумма единиц по начальному отрезку j <= a в seq 1 K равна a |
+| `legendre_vp_fact` | Theorem | ★ формула Лежандра для показателя простого p в факториале n! как конечной суммы floor(n / p^j) |
+| `binom` | Fixpoint | биномиальный коэффициент C(n, k) по рекурсии Паскаля |
+| `binom_0_r` | Lemma | граничное тождество C(n, 0) = 1 |
+| `binom_gt` | Lemma | обращение биномиального коэффициента C(n, k) в нуль при n < k |
+| `binom_diag` | Lemma | диагональное тождество C(n, n) = 1 |
+| `binom_1_r` | Lemma | значение биномиального коэффициента C(n, 1) = n |
+| `binom_fact` | Lemma | факториальное тождество C(n, k) * (k! * (n-k)!) = n! при k <= n |
+| `binom_pos` | Lemma | положительность биномиального коэффициента C(n, k) >= 1 при k <= n |
+| `binom_sym` | Lemma | симметрия биномиальных коэффициентов C(n, k) = C(n, n-k) |
+| `binom_mul_step` | Lemma | поглощающее тождество (k+1) * C(n+1, k+1) = (n+1) * C(n, k) |
+| `central_binom_step` | Lemma | рекуррентный шаг центрального биномиального коэффициента (n+1)*C(2n+2, n+1) = 2*(2n+1)*C(2n, n) |
+| `central_binom_lower_even` | Theorem | нижняя оценка 4^n <= 2n * C(2n, n) при n >= 1 |
+| `central_binom_scaled_ge_4_pow` | Theorem | нижняя оценка 4^n <= (2n+1) * C(2n, n) для всех n |
+| `binom_row_sum` | Lemma | сумма строки треугольника Паскаля равна 2^n |
+| `sum_list_two_entries` | Lemma | оценка суммы неотрицательной функции снизу суммой значений в двух различных точках списка |
+| `odd_central_binom_le_4_pow` | Theorem | верхняя оценка нечётного центрального биномиального коэффициента C(2m+1, m+1) <= 4^m |
+| `double_odd_div_le` | Lemma | неравенство для целых частей (2n+1)/D <= 2*(n/D) + 1 при D >= 1 |
+| `double_even_div_le` | Lemma | неравенство для целых частей (2n)/D <= 2*(n/D) + 1 при D >= 1 |
+| `max_pow_le_exists` | Lemma | существование наибольшей степени p^L <= x при p >= 2 и x >= 1 |
+| `vp_scaled_central_binom_pow_le` | Lemma | оценка степени любого простого делителя в (2n+1)*C(2n,n): p^(vp) <= 2n+1 |
+| `central_binom_scaled_divides_psi_exp` | Theorem | ★ делимость Чебышёва–Наира: (2n+1)*C(2n, n) делит экспоненцированную функцию Чебышёва psi_exp(2n+1) |
+| `psi_exp_lower_4_pow` | Theorem | ★ экспоненциальная нижняя оценка Чебышёва 4^n <= psi_exp(2n+1) |
+| `primorial` | Definition | праймориал primorial x — произведение всех простых чисел p <= x |
+| `prime_divides_fact_le` | Lemma | простое p, делящее k!, удовлетворяет p <= k |
+| `nodup_primes_prod_divides` | Lemma | произведение попарно различных простых, каждое из которых делит M, само делит M |
+| `even_gt2_not_prime_bool` | Lemma | составность чётных чисел 2m при m >= 2 по булеву тесту is_prime_bool |
+| `primorial_le_4_pow` | Theorem | ★ верхняя оценка Эрдёша–Чебышёва для праймориала: primorial x <= 4^x при всех x |
+| `psi_exp_le_x_pow_pi` | Theorem | верхняя оценка psi_exp(x) <= x^(pi x) через число простых до x |
+| `chebyshev_pi_lower_odd` | Theorem | нижняя оценка Чебышёва на нечётных аргументах: 2n <= pi(2n+1) * (log2(2n+1) + 1) |
+| `chebyshev_pi_lower_log2` | Theorem | ★ количественная нижняя оценка Чебышёва для счёта простых: x - 2 <= pi(x) * (floor(log2 x) + 1) |
+| `sieve_split_at` | Lemma | разбиение решета sieve x в точке m <= x на sieve m и простые из (m, x] |
+| `chebyshev_pi_upper_log2` | Theorem | ★ количественная верхняя оценка Чебышёва: (pi(x) - floor(sqrt x)) * floor(log2(floor(sqrt x))) <= 2x при x >= 4 |
+| `vp_central_binom_pow_le_2n` | Lemma | оценка Эрдёша p^(vp p C(2n,n)) <= 2n для степени простого в центральном биномиальном коэффициенте |
+| `vp_central_binom_large_prime` | Lemma | одночленная формула vp p C(2n,n) = (2n)/p - 2*(n/p) при p^2 > 2n |
+| `filter_sieve_le` | Lemma | фильтрация решета sieve N условием p <= M даёт в точности sieve M |
+| `quad_le_4_pow` | Lemma | вспомогательное экспоненциальное доминирование 49*(m+1)^2 <= 4^m при m >= 6 |
+| `erdos_asymptotic_contradiction` | Lemma | арифметическое противоречие Эрдёша 4^n > (2n)^(sqrt(2n)) * 4^((2n)/3) при всех n >= 900 |
+| `bertrand_large` | Lemma | существование простого p в интервале (n, 2n] для всех n >= 900 по методу Эрдёша |
+| `landau_chain` | Definition | 12-элементная цепочка простых чисел Ландау [2; 3; 5; 7; 13; 23; 43; 83; 163; 317; 631; 1259] |
+| `landau_chain_all_prime` | Lemma | проверка простоты всех 12 элементов цепочки Ландау |
+| `bertrand_small` | Lemma | покрытие интервала (n, 2n] цепочкой простых Ландау для всех 1 <= n < 900 |
+| `bertrand_postulate` | Theorem | ★ конструктивный постулат Бертрана: для всякого n >= 1 существует простое p с n < p <= 2n |
+| `next_prime_le_2n` | Theorem | ★ линейная верхняя граница алгоритма следующего простого: next_prime n <= 2n при n >= 1 |
+| `pi_2n_gt_pi_n` | Corollary | строгий рост счётчика простых на удвоенном интервале: pi(n) < pi(2n) при n >= 1 |
+| `chebyshev_bertrand_summary` | Theorem | сводная теорема модуля о границах psi_exp, праймориала, двусторонних оценках Чебышёва и постулате Бертрана |
+
+**Key lemmas (deep):**
+
+- **`legendre_vp_fact`** - Точная формула Лежандра vp p (fact n) = sum_{j=1}^K (n / p^j) при простом p и любом верхнем пороге K >= n, доказанная без вещественных чисел через индукцию по n и шаговое тождество div_succ_step. _(legendre-formula, p-adic-valuation, factorial)_
+- **`central_binom_scaled_divides_psi_exp`** - Арифметическое ядро оценки Чебышёва–Наира: (2n+1)*C(2n,n) делит psi_exp(2n+1) = НОК(1..2n+1), откуда немедленно следует экспоненциальная нижняя граница 4^n <= psi_exp(2n+1) (psi_exp_lower_4_pow). _(chebyshev, psi-exp, central-binomial)_
+- **`primorial_le_4_pow`** - Мультипликативная оценка Эрдёша: произведение всех простых p <= x не превосходит 4^x для всякого натурального x (сильная индукция с отделением простых из (m+1, 2m+1], делящих C(2m+1, m+1) <= 4^m). _(primorial, erdos, prime-product)_
+- **`chebyshev_pi_lower_log2`** - В паре с chebyshev_pi_upper_log2 устанавливает двусторонние неасимптотические оценки Чебышёва порядка x / log2 x на счётчик простых pi(x) для всех конечных x >= 2 (и x >= 4 сверху) чисто над nat. _(prime-counting, chebyshev-bounds, explicit-estimates)_
+- **`bertrand_postulate`** - Полный конструктивный постулат Бертрана (для каждого n >= 1 существует простое p с n < p <= 2n) и следствие next_prime_le_2n, улучшающее евклидову верхнюю границу алгоритма поиска следующего простого с n! + 1 до 2n. _(bertrand-postulate, next-prime, constructive)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: экспоненцированный слой фон Мангольдта (VonMangoldt / MangoldtIdentity / PsiExpLcm) и алгоритмический слой простых (PrimesAsAlgorithm) замкнуты в единую 0-аксиомную цепь над nat без обращения к вещественному логарифму: от формулы Лежандра и делимости (2n+1)C(2n,n) | psi_exp(2n+1) до двусторонних оценок Чебышёва для pi(x) и конструктивного постулата Бертрана с линейной границей next_prime n <= 2n.
+> _Caveat:_ Оценки Чебышёва (1852), постулат Бертрана–Чебышёва, элементарное доказательство Эрдёша (1932) и цепочка Ландау классичны и формализованы в ряде систем (Théry в Coq/Mathematical Components, Isabelle/HOL, Lean/Mathlib); асимптотический закон pi(x) ~ x / ln x (константа 1) не доказывается и остаётся классическим горизонтом. Приёмка 09.12.2026: Оценки записаны в целых числах: x - 2 <= pi(x) * (log2 x + 1) при x >= 2 и (pi(x) - sqrt x) * log2 (sqrt x) <= 2x при x >= 4 (целые части); постулат Бертрана доказан полностью: до 900 — цепочкой Ландау, дальше — рассуждением Эрдёша.
 

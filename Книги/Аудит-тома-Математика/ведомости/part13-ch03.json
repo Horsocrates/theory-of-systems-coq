@@ -26,7 +26,7 @@
    "line": 65,
    "theorem": null,
    "file": "src/zeta/EulerProduct.v",
-   "claim": "Машинно проверены положительность, оценки $>1$ и $\\le 2$ для множителей, а также положительность и\n*ненулевость* каждого конечного частичного произведения; всё — над $ℚ$, для целых $k\\ge 2$,\n*без аксиом*.[^2]",
+   "claim": "Машинно проверены положительность, оценки $>1$ и $\\le 2$ для множителей, а также положительность и\n*ненулевость* каждого конечного частичного произведения; всё — над $ℚ$, для целых $k\\ge 1$,\n*без аксиом*.[^2]",
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "Подтверждено компилятором: все 31 объявление EulerProduct.v замкнуты. Теоремы доказаны при 1 <= k (euler_factor_pos, euler_factor_gt_1, euler_factor_le_2, euler_partial_nonzero); страница говорит о k ≥ 2 — частный случай."
@@ -44,7 +44,7 @@
    "line": 90,
    "theorem": "zero_free_partial",
    "file": "src/zeta/EulerProduct.v",
-   "claim": "каждое *частичное* эйлерово\nпроизведение (по простым из решета, при целом $k\\ge 2$) положительно и не равно\nнулю.[^3]",
+   "claim": "каждое *частичное* эйлерово\nпроизведение (по простым из решета, при целом $k\\ge 1$) положительно и не равно\nнулю.[^3]",
    "page_price": "",
    "verdict": "ok",
    "note": "zero_free_partial : forall k bound, 1 <= k -> 0 < euler_partial k bound; euler_partial_nonzero : forall k bound, 1 <= k -> ~ euler_partial k bound == 0. Без допущений."
@@ -71,16 +71,16 @@
    "line": 187,
    "theorem": "euler_convergent_k2",
    "file": "src/zeta/EulerExtension.v",
-   "claim": "Cauchy-*сходимость* эйлерова процесса при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
+   "claim": "Cauchy-*сходимость* сдвинутого эйлерова процесса `euler_process_at` (стадия $N+2$) при $k\\ge 2$ оформлена в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
    "page_price": "без аксиом; номер стадии назван",
    "verdict": "ok",
-   "note": "Исправлено 05.12.2026 формализацией и словами (слово автора «Все А; делай», вопросы 57 и 61). Доказательство euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) в EulerExtension.v заменено доказательством с выписанной стадией: euler_modulus eps := 2 * Pos.to_nat (Qden eps), euler_process_cauchy_explicit; имя и формулировка прежние. По компилятору все 53 объявления файла без допущений (прежде шесть стояли на Classical_Prop.classic: сама теорема и euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). Страница говорит то же."
+   "note": "Исправлено 05.12.2026 формализацией и словами (слово автора «Все А; делай», вопросы 57 и 61). Доказательство euler_convergent_k2 : forall k, 2 <= k -> is_cauchy (euler_process_at k) в EulerExtension.v заменено доказательством с выписанной стадией: euler_modulus eps := 2 * Pos.to_nat (Qden eps), euler_process_cauchy_explicit; имя и формулировка прежние. По компилятору все 53 объявления файла без допущений (прежде шесть стояли на Classical_Prop.classic: сама теорема и euler_process_type_transition, oscillation_vanishes, oscillation_convergent_k2, euler_k2_bounded_deviation, euler_gen_cauchy). Страница говорит то же. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): страница называет сдвиг — euler_process_at k := fun bound => euler_partial k (bound + 2) (EulerExtension.v:46).]"
   },
   {
    "line": 187,
    "theorem": "euler_factor_pos",
    "file": "src/zeta/EulerProduct.v",
-   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
+   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:152): Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k. По компилятору: замкнуто (Closed under the global context)."
@@ -89,7 +89,7 @@
    "line": 187,
    "theorem": "euler_factor_gt_1",
    "file": "src/zeta/EulerProduct.v",
-   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
+   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:163): Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k. По компилятору: замкнуто (Closed under the global context)."
@@ -98,7 +98,7 @@
    "line": 187,
    "theorem": "euler_factor_le_2",
    "file": "src/zeta/EulerProduct.v",
-   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
+   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:188): Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2. По компилятору: замкнуто (Closed under the global context)."
@@ -107,7 +107,7 @@
    "line": 187,
    "theorem": "euler_partial_nonzero",
    "file": "src/zeta/EulerProduct.v",
-   "claim": "none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`).",
+   "claim": "(конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:286): Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0. По компилятору: замкнуто (Closed under the global context)."
@@ -116,7 +116,7 @@
    "line": 187,
    "theorem": "euler_process_cauchy_explicit",
    "file": "src/zeta/EulerExtension.v",
-   "claim": "при $k\\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
+   "claim": "$N+2$) при $k\\ge 2$ оформлена в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerExtension.v:483): Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps. По компилятору: замкнуто (Closed under the global context)."
@@ -134,7 +134,7 @@
    "line": 187,
    "theorem": "sieve_step_ineq",
    "file": "src/zeta/EulerSumProduct.v",
-   "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+   "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial` при границе $N+1$), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:253): Theorem sieve_step_ineq : forall (k p : nat) (A : list nat), (2 <= p)%nat -> (1 <= k)%nat -> NoDup A -> div_closed A -> wsum k A * (1 - weight k p) <= wsum k (strike p A). По компилятору: замкнуто (Closed under the global context)."
@@ -143,7 +143,7 @@
    "line": 187,
    "theorem": "sum_times_defect_le_1",
    "file": "src/zeta/EulerSumProduct.v",
-   "claim": "0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+   "claim": "по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial` при границе $N+1$), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:393): Theorem sum_times_defect_le_1 : forall k B : nat, (1 <= k)%nat -> wsum k (seq 1 B) * defect k (sieve B) <= 1. По компилятору: замкнуто (Closed under the global context)."
@@ -152,7 +152,7 @@
    "line": 187,
    "theorem": "defect_euler",
    "file": "src/zeta/EulerSumProduct.v",
-   "claim": "$k\\ge 1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
+   "claim": "1$ частичная сумма со слагаемыми $1,\\dots,1/(N+1)^k$ не превосходит `euler_partial` при границе $N+1$), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\\tfrac14+\\tfrac19=\\tfrac{49}{36}\\le\\tfrac32$ (`euler_bridge_instance`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:427): Lemma defect_euler : forall (k : nat) (ps : list nat), (1 <= k)%nat -> (forall p, In p ps -> (2 <= p)%nat) -> defect k ps * Qprod (map (fun p => euler_factor p k) ps) == 1. По компилятору: замкнуто (Closed under the global context)."
@@ -165,6 +165,69 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (zeta/EulerSumProduct.v:501): Example euler_bridge_instance : zeta_partial 2 2 == 49 # 36 /\\ euler_partial 2 3 == 3 # 2 /\\ zeta_partial 2 2 <= euler_partial 2 3. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "smooth_numbers_NoDup",
+   "file": "src/zeta/EulerProductConvergence.v",
+   "claim": "Обратная оценка и равенство пределов Коши при всех целых $k\\ge 2$ доказаны в `src/zeta/EulerProductConvergence.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): отсутствие повторов в списке гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:166): Theorem smooth_numbers_NoDup : forall (ps : list nat) (D : nat), NoDup ps -> Forall is_prime ps -> NoDup (smooth_numbers ps D). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "euclid_lemma",
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "claim": "и равенство пределов Коши при всех целых $k\\ge 2$ доказаны в `src/zeta/EulerProductConvergence.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): отсутствие повторов в списке гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/PrimeFactorization.v:138): Lemma euclid_lemma : forall p a b, is_prime p -> divides p (a * b) -> divides p a \\/ divides p b. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "wsum_smooth_eq_prod_geom",
+   "file": "src/zeta/EulerProductConvergence.v",
+   "claim": "(34 `Qed`, 0 аксиом по `Print Assumptions`): отсутствие повторов в списке гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:237): Theorem wsum_smooth_eq_prod_geom : forall (k : nat) (ps : list nat) (D : nat), wsum k (smooth_numbers ps D) == Qprod (map (fun p => geom_factor k p D) ps). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "euler_zeta_gap_explicit",
+   "file": "src/zeta/EulerProductConvergence.v",
+   "claim": "гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Правая граница в файле — 2 * inv_succ N, то есть 2/(N+1), как на странице. Формулировка сверена с файлом (zeta/EulerProductConvergence.v:505): Theorem euler_zeta_gap_explicit : forall k N : nat, (2 <= k)%nat -> 0 <= euler_partial k (S N) - zeta_partial k N /\\ euler_partial k (S N) - zeta_partial k N < 2 * inv_succ N. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "euler_unshifted_cauchy",
+   "file": "src/zeta/EulerProductConvergence.v",
+   "claim": "раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:595): Theorem euler_unshifted_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (euler_process k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "zeta_euler_cauchy_equiv",
+   "file": "src/zeta/EulerProductConvergence.v",
+   "claim": "сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Равенство — отношение cauchy_equiv между процессами Коши при целом k >= 2; страница так и говорит («эквивалентность Коши»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:659): Theorem zeta_euler_cauchy_equiv : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (zeta_real k Hk) (euler_real k Hk). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 187,
+   "theorem": "zeta_euler_at_cauchy_equiv",
+   "file": "src/zeta/EulerProductConvergence.v",
+   "claim": "зазора $0\\le E_{N+1}(k)-\\zeta_N(k)<\\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Принято 09.12.2026 (сдача Carbon «часть-13-второй-проход»). Формулировка сверена с файлом (zeta/EulerProductConvergence.v:670): Theorem zeta_euler_at_cauchy_equiv : forall (k : nat) (Hk : (2 <= k)%nat), cauchy_equiv (zeta_real k Hk) (euler_at_real k Hk). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 189,
