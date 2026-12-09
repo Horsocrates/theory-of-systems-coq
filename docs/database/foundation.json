@@ -982,10 +982,10 @@
     "path": "src/foundation/CausalStructureSynthesis.v",
     "cluster": "foundation",
     "classical_counterpart": "The chain from a partial causal order to a Lorentzian (3+1, no backward causation, not Euclidean) structure is standard; here a synthesis tying L5 to the signature.",
-    "title": "Causal-structure synthesis over Q: L5 -> causal -> Lorentzian",
+    "title": "A partial order on lattice events and a written-in list of signs; causal precedence is the sign of the interval",
     "topic": "Step 1 L5 to partial order, step 2 not a total order, step 3 causal to signature, step 4 one time dimension / signature 3+1, L5 to causal to Lorentzian, no backward causation, not Euclidean.",
     "role": "Synthesis leaf joining L5 to the Lorentzian signature. Self-contained.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "L5-порядок; причинная структура; сигнатура.",
@@ -1006,7 +1006,8 @@
       "claim": "Синтез причинной структуры над Q: L5 → частичный порядок → причинная сигнатура → лоренцева 3+1 (нет обратной причинности, не евклидова).",
       "caveat": "Цепочка частичный-порядок→лоренцева структура стандартна; вклад — привязка к закону L5, не новый результат."
     },
-    "tags": ["foundation", "L5", "lorentzian", "synthesis", "new-framing"]
+    "tags": ["foundation", "L5", "lorentzian", "synthesis", "new-framing"],
+    "notes": "09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 223-а): слова приведены к формулам на 30 строках. Что держат формулы: события — пары (место, стадия) с одной координатой места; causally_precedes (стадия не убывает, сдвиг по месту не больше сдвига по стадии) — частичный порядок, и он не тотален: это теоремы. Знаки cedge_sign (−1 у временного ребра, +1 у пространственного) и список lorentzian_signature_d d := (−1) :: repeat 1 d — определения; step4_signature_3plus1 имеет вид x = x; L5_to_causal_to_lorentzian — семь фактов рядом, ни один не используется для другого; четыре утверждения повторяют утверждения L5CausalOrder.v и CausalSignature.v под вторыми именами. Добавлено без аксиом: определения site_step, stage_step; causal_precedence_is_the_sign_of_the_interval (для пары с упорядоченными стадиями «раньше» равносильно неположительному интервалу, где сдвиг по месту стоит под знаком пространства, а сдвиг по стадии — под знаком времени), the_form_with_equal_signs_does_not_give_the_causal_order (с двумя знаками +1 форма порядка не даёт), one_negative_entry_for_every_d (в списке один отрицательный член при любом d). Граница светового конуса стоит в определении порядка; число 3 — аргумент списка, с порядком (одна координата места) не связано. Законы L5 и P4 в формулы файла не входят: «сигнатура Минковского вынуждена L5 и P4» — чтение шапки. Имена прежних утверждений не менялись."
   },
   {
     "num": 193,
@@ -3203,10 +3204,10 @@
     "path": "src/foundation/GaugeLevelSeparation.v",
     "cluster": "foundation",
     "classical_counterpart": "No classical counterpart — a ToS argument that exactly two of the three gauge factors mix (SU2/U1 endpoints) and SU3 is separated structurally (not by confinement).",
-    "title": "Gauge level separation over Q: exactly two factors mix, SU3 structurally separated",
+    "title": "A table of three levels: the two ends mix, the middle does not; no group and no energy is in the formulas",
     "topic": "A distinction-level, is-endpoint / participates-in-mixing, SU2/U1 endpoints, SU3 not endpoint, SU2/U1 mix, SU3 separated, exactly two mix, separation not confinement, and separation is structural.",
     "role": "Distinction->SM leaf (gauge level separation). SM-from-distinction OVER-BRANDED. Self-contained.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "уровни различения; калибровочные факторы.",
@@ -3227,7 +3228,8 @@
       "claim": "Разделение калибровочных уровней над Q: ровно два фактора (SU2/U1) смешиваются, SU3 отделена структурно (не конфайнментом).",
       "caveat": "Соответствие уровней настроено под SM; SM-from-distinction OVER-BRANDED."
     },
-    "tags": ["foundation", "gauge", "separation", "over-branded", "methods"]
+    "tags": ["foundation", "gauge", "separation", "over-branded", "methods"],
+    "notes": "09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 225-а): слова приведены к формулам на 17 строках. Что держат формулы: DistinctionLevel — три конструктора; is_endpoint — вписанная таблица (true, false, true); participates_in_mixing := is_endpoint — определение: правило «смешиваются края иерархии» записано этим определением. Группы SU(2), SU(3), U(1) стоят в комментариях и в именах лемм, в формулах групп нет; энергия, конфайнмент и асимптотическая свобода в формулы не входят. separation_not_confinement: переменная energy в заключение не входит, утверждение совпадает с SU3_separated. Добавлено без аксиом: определение level_position; endpoint_iff_first_or_last (таблица «края» совпадает с первым и последним местом порядка трёх уровней), separation_not_confinement_does_not_read_the_energy (утверждение с посылкой об энергии и без неё равносильны). Порядок SU(2), SU(3), U(1) — порядок глубин NestedDistinction.v (соответствие группам там — допущение); это не уровни LevelStructure.v, где U(1) поставлена на Level0_Pointwise. «Разделение уровней заменяет конфайнмент» и «иерархия L5 определяет, какие группы смешиваются» — чтение шапки и комментариев. Имена прежних утверждений не менялись."
   },
   {
     "num": 264,
@@ -5196,10 +5198,10 @@
     "path": "src/foundation/LevelStructure.v",
     "cluster": "foundation",
     "classical_counterpart": "Symmetric-tensor (10), Riemann (20) and Lorentz (6) DOF counts in 4D are elementary differential geometry; NEW only as a labelling that names U(1)_Y as acting at 'geometric Level 0' to justify picking the 10-count — a justification driving the over-branded sin^2(theta_W)=3/13 claim.",
-    "title": "Geometric levels: why n_metric = D(D+1)/2 = 10 (Level 0), not 20",
+    "title": "Three counts of components at D = 4 (10, 40, 20); at level 0 the count is 10 exactly at D = 4; the level of U(1) is a definition",
     "topic": "Defines three GeometricLevels (pointwise/first-deriv/second-deriv) with DOF formulas, and proves the 4D values 10 (symmetric metric, Level 0) and 20 (Riemann, Level 2), asserting U(1)_Y acts at Level 0 so n_ambient=10.",
     "role": "Self-contained (Lia/PeanoNat). Companion to MetricDOFJustification.v; both feed the sin^2(theta_W)=3/13 narrative. No downstream dependents.",
-    "qed": 5, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lia", "Stdlib: PeanoNat"],
     "err": {
       "elements": "GeometricLevel; DOF_at_level; U1_level; n_ambient.",
@@ -5221,7 +5223,8 @@
       "claim": "Маркирует U(1)_Y как симметрию 'геометрического Level 0', чтобы зафиксировать счёт DOF метрики = 10.",
       "caveat": "Счёты 10/20/6 — школьная диф.геометрия (reflexivity). 'Почему 10' — НЕ вывод, а подгонка уровня действия под желаемый sin^2(theta_W)=3/13; это над-брендированное звено (см. MetricDOFJustification). Уровень: методы/обрамление, не результат."
     },
-    "tags": ["foundation", "dof", "weinberg-angle", "overbranded", "methods"]
+    "tags": ["foundation", "dof", "weinberg-angle", "overbranded", "methods"],
+    "notes": "09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 224-а): слова приведены к формулам на 4 строках шапки. Что держат формулы: DOF_at_level — три вписанные формулы счёта компонент (D(D+1)/2, D²(D+1)/2, D²(D²−1)/12); U1_level := Level0_Pointwise — определение (что местная симметрия действует на уровне 0 — чтение); n_ambient = 10 — значение первой формулы при вписанном D = 4. Добавлено без аксиом: ten_at_level0_iff_D_is_4 (на уровне 0 число 10 получается при D = 4 и только при нём), level1_D4 (средний уровень при D = 4 даёт 40). Какой счёт брать, не выводится: три ранга (6, 10, 20) сравнены в MetricDOFJustification.v (rank_underdetermined), выбор делают данные (only_symmetric_in_window). Уровни этого файла — порядок производной; это не уровни GaugeLevelSeparation.v, где чтение ставит U(1) на Level2. Закон L5 в формулы файла не входит. Имена прежних утверждений не менялись."
   },
   {
     "num": 316,

@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5406 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
+**422 files / 5413 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -893,15 +893,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #192 - `src/foundation/CausalStructureSynthesis.v` - score 2 (new-framing)
 
-**Causal-structure synthesis over Q: L5 -> causal -> Lorentzian**
+**A partial order on lattice events and a written-in list of signs; causal precedence is the sign of the interval**
 
 - **Topic.** Step 1 L5 to partial order, step 2 not a total order, step 3 causal to signature, step 4 one time dimension / signature 3+1, L5 to causal to Lorentzian, no backward causation, not Euclidean.
 - **Role.** Synthesis leaf joining L5 to the Lorentzian signature. Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ L5-порядок; причинная структура; сигнатура. _Roles:_ узел-синтез: L5 → причинность → лоренцева структура. _Rules:_ L5_to_causal_to_lorentzian; no_backward_causation; not_euclidean. _P4:_ конечная цепочка (Element); L5 → лоренцева 3+1 (не евклидова).
 - **Classical counterpart.** The chain from a partial causal order to a Lorentzian (3+1, no backward causation, not Euclidean) structure is standard; here a synthesis tying L5 to the signature.
 - **Tags.** foundation, L5, lorentzian, synthesis, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 223-а): слова приведены к формулам на 30 строках. Что держат формулы: события — пары (место, стадия) с одной координатой места; causally_precedes (стадия не убывает, сдвиг по месту не больше сдвига по стадии) — частичный порядок, и он не тотален: это теоремы. Знаки cedge_sign (−1 у временного ребра, +1 у пространственного) и список lorentzian_signature_d d := (−1) :: repeat 1 d — определения; step4_signature_3plus1 имеет вид x = x; L5_to_causal_to_lorentzian — семь фактов рядом, ни один не используется для другого; четыре утверждения повторяют утверждения L5CausalOrder.v и CausalSignature.v под вторыми именами. Добавлено без аксиом: определения site_step, stage_step; causal_precedence_is_the_sign_of_the_interval (для пары с упорядоченными стадиями «раньше» равносильно неположительному интервалу, где сдвиг по месту стоит под знаком пространства, а сдвиг по стадии — под знаком времени), the_form_with_equal_signs_does_not_give_the_causal_order (с двумя знаками +1 форма порядка не даёт), one_negative_entry_for_every_d (в списке один отрицательный член при любом d). Граница светового конуса стоит в определении порядка; число 3 — аргумент списка, с порядком (одна координата места) не связано. Законы L5 и P4 в формулы файла не входят: «сигнатура Минковского вынуждена L5 и P4» — чтение шапки. Имена прежних утверждений не менялись.
 
 **Lemmas (2):**
 
@@ -2901,15 +2902,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #263 - `src/foundation/GaugeLevelSeparation.v` - score 2 (methods)
 
-**Gauge level separation over Q: exactly two factors mix, SU3 structurally separated**
+**A table of three levels: the two ends mix, the middle does not; no group and no energy is in the formulas**
 
 - **Topic.** A distinction-level, is-endpoint / participates-in-mixing, SU2/U1 endpoints, SU3 not endpoint, SU2/U1 mix, SU3 separated, exactly two mix, separation not confinement, and separation is structural.
 - **Role.** Distinction->SM leaf (gauge level separation). SM-from-distinction OVER-BRANDED. Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ уровни различения; калибровочные факторы. _Roles:_ разделение = роль (SU3 структурно отделена, SU2/U1 смешиваются). _Rules:_ exactly_two_mix; SU3_separated; separation_is_structural. _P4:_ конечные уровни (Element); ровно два фактора смешиваются (SU2/U1), SU3 отделена структурно; SM-framing OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that exactly two of the three gauge factors mix (SU2/U1 endpoints) and SU3 is separated structurally (not by confinement).
 - **Tags.** foundation, gauge, separation, over-branded, methods
+- **Notes.** 09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 225-а): слова приведены к формулам на 17 строках. Что держат формулы: DistinctionLevel — три конструктора; is_endpoint — вписанная таблица (true, false, true); participates_in_mixing := is_endpoint — определение: правило «смешиваются края иерархии» записано этим определением. Группы SU(2), SU(3), U(1) стоят в комментариях и в именах лемм, в формулах групп нет; энергия, конфайнмент и асимптотическая свобода в формулы не входят. separation_not_confinement: переменная energy в заключение не входит, утверждение совпадает с SU3_separated. Добавлено без аксиом: определение level_position; endpoint_iff_first_or_last (таблица «края» совпадает с первым и последним местом порядка трёх уровней), separation_not_confinement_does_not_read_the_energy (утверждение с посылкой об энергии и без неё равносильны). Порядок SU(2), SU(3), U(1) — порядок глубин NestedDistinction.v (соответствие группам там — допущение); это не уровни LevelStructure.v, где U(1) поставлена на Level0_Pointwise. «Разделение уровней заменяет конфайнмент» и «иерархия L5 определяет, какие группы смешиваются» — чтение шапки и комментариев. Имена прежних утверждений не менялись.
 
 **Lemmas (2):**
 
@@ -4380,15 +4382,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #315 - `src/foundation/LevelStructure.v` - score 2 (methods)
 
-**Geometric levels: why n_metric = D(D+1)/2 = 10 (Level 0), not 20**
+**Three counts of components at D = 4 (10, 40, 20); at level 0 the count is 10 exactly at D = 4; the level of U(1) is a definition**
 
 - **Topic.** Defines three GeometricLevels (pointwise/first-deriv/second-deriv) with DOF formulas, and proves the 4D values 10 (symmetric metric, Level 0) and 20 (Riemann, Level 2), asserting U(1)_Y acts at Level 0 so n_ambient=10.
 - **Role.** Self-contained (Lia/PeanoNat). Companion to MetricDOFJustification.v; both feed the sin^2(theta_W)=3/13 narrative. No downstream dependents.
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Lia; Stdlib: PeanoNat
 - **E/R/R.** _Elements:_ GeometricLevel; DOF_at_level; U1_level; n_ambient. _Roles:_ U(1)_Y = поточечно = Level 0; Риман = Level 2. _Rules:_ локальная симметрия действует на Level 0; n_metric=10 'выведено'. _P4:_ конечные натуральные DOF-счёты (Element); 'почему 10' = выбор уровня действия симметрии (интерпретативно).
 - **Classical counterpart.** Symmetric-tensor (10), Riemann (20) and Lorentz (6) DOF counts in 4D are elementary differential geometry; NEW only as a labelling that names U(1)_Y as acting at 'geometric Level 0' to justify picking the 10-count — a justification driving the over-branded sin^2(theta_W)=3/13 claim.
 - **Tags.** foundation, dof, weinberg-angle, overbranded, methods
+- **Notes.** 09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 224-а): слова приведены к формулам на 4 строках шапки. Что держат формулы: DOF_at_level — три вписанные формулы счёта компонент (D(D+1)/2, D²(D+1)/2, D²(D²−1)/12); U1_level := Level0_Pointwise — определение (что местная симметрия действует на уровне 0 — чтение); n_ambient = 10 — значение первой формулы при вписанном D = 4. Добавлено без аксиом: ten_at_level0_iff_D_is_4 (на уровне 0 число 10 получается при D = 4 и только при нём), level1_D4 (средний уровень при D = 4 даёт 40). Какой счёт брать, не выводится: три ранга (6, 10, 20) сравнены в MetricDOFJustification.v (rank_underdetermined), выбор делают данные (only_symmetric_in_window). Уровни этого файла — порядок производной; это не уровни GaugeLevelSeparation.v, где чтение ставит U(1) на Level2. Закон L5 в формулы файла не входит. Имена прежних утверждений не менялись.
 
 **Lemmas (3):**
 
