@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5425 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
+**422 files / 5439 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -354,15 +354,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #173 - `src/foundation/BackgroundIndependence.v` - score 2 (new-framing)
 
-**Background independence over Q: geometry from order, metric from roles**
+**A count between two positions (the count of CausalOrderGeometry.v) and a dot product on Q^3; the reading: background independence**
 
 - **Topic.** Interval cardinality, geometry from order, geometry tracks order, a metric (symmetric, depending on roles), and relational not fixed-background.
 - **Role.** Foundational leaf (relational geometry, vein-C-flavoured). Self-contained.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ интервалы; порядок; метрика. _Roles:_ геометрия = роль из порядка/отношений, не из фиксированного фона. _Rules:_ geometry_from_order; metric_depends_on_roles; relational_not_fixed_background. _P4:_ конечные интервалы (Element); геометрия реляционна (из ролей), фон не постулируется.
 - **Classical counterpart.** Background independence (geometry from relations/order, not a fixed background) is a GR/quantum-gravity principle; NEW only as a small Q instance where the metric depends on roles and geometry tracks order.
 - **Tags.** foundation, background-independence, relational, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 232-а): слова приведены к формулам на 23 строках. Что держат формулы: interval_card lo hi := hi - lo - 1 — вычитание двух чисел, geometry_from_order и geometry_tracks_order — два его значения (3, и 3 <> 1); metric — скалярное произведение на Q^3 с заданными коэффициентами 1, 1, 1: симметрично, два значения различны, не постоянная функция. Добавлено четыре утверждения: interval_card_is_the_count_of_points_strictly_between (вычитание равно числу положений строго между двумя данными), the_two_interval_cards_coincide (мост: это счёт файла CausalOrderGeometry.v; файл подключён без Import, только для этого утверждения), a_shift_of_both_positions_leaves_the_count (сдвиг обоих положений счёта не меняет), every_nonzero_fixed_form_is_not_a_constant (всякая форма с заданными заранее коэффициентами, не всеми нулевыми, тоже не постоянная функция: relational_not_fixed_background не отличает скалярное произведение от формы, заданной заранее). Счёт и скалярное произведение формулой не связаны: стоят рядом. Тезис «метрика (Правило) строится из Ролей и не задана до них (L5, P4)» назван чтением; Роли, Правила, L5 и P4 в формулы файла не входят. Файл над nat и Q; слов «геометрия из порядка» формулой держит только счёт между двумя положениями. Имена прежних утверждений не менялись.
 
 **Lemmas (2):**
 
@@ -1627,15 +1628,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #218 - `src/foundation/DiffeoIsRelabeling.v` - score 2 (new-framing)
 
-**Diffeomorphism is relabeling over Q: order/number invariant, labels not**
+**Maps of labels that preserve a relation: closed under composition and inverses; the length of a list stays under any map; the reading: diffeomorphism = relabeling**
 
 - **Topic.** A relation, an order isomorphism, number/order relabel invariance, an antichain, three points, a swap (an order iso, involutive), concrete number invariance, the head label not invariant, and diffeo = relabel invariance.
 - **Role.** Relational-geometry leaf (diffeo = relabeling, vein-C-flavoured). Self-contained.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ отношения порядка; точки; перестановки (swap). _Roles:_ диффеоморфизм = роль-перемаркировка (сохраняет порядок/число). _Rules:_ order_relabel_invariant; number_invariant_concrete; diffeo_is_relabel_invariance. _P4:_ конечные точки (Element); диффео = перемаркировка — порядок/число инвариантны, метки нет (вена C).
 - **Classical counterpart.** That a diffeomorphism is a relabeling (gauge) preserving order/number but not labels — the relational/background-independent view — is standard; NEW only as a small Q instance (an order isomorphism via swaps).
 - **Tags.** foundation, diffeomorphism, relabeling, vein-C, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 233-а): слова приведены к формулам на 24 строках. Что держат формулы: Relation := nat -> nat -> bool; order_iso sigma R — sigma сохраняет и отражает R (что sigma взаимно однозначно, в определение не входит); number_relabel_invariant — длина списка сохраняется при любом отображении; order_relabel_invariant — развёрнутое определение order_iso; antichain — пустое отношение, поэтому swap02_iso ничего не читает из swap02; swap02 — собственное обратное, при нём длина списка 0, 1, 2 сохраняется, первая метка меняется. Добавлено пять утверждений: every_map_preserves_the_empty_relation (пустое отношение сохраняет любое отображение), the_swap_does_not_preserve_the_chain (порядок чисел перестановка 0 и 2 не сохраняет: на непустом отношении условие ограничивает), order_iso_holds_for_identity_composition_and_inverse (отображения, сохраняющие отношение, содержат тождественное, замкнуты относительно композиции и обращения — слово Aut формулой), the_length_stays_under_a_map_that_merges_all_labels (длина сохраняется и при склейке всех меток в одну), a_map_with_an_inverse_keeps_the_points_distinct (отображение с обратным различные точки оставляет различными). Группа как объект, калибровочные группы и ERRAutomorphism.v в файл не входят. Тезис «диффеоморфная инвариантность = инвариантность Правил при переименовании Ролей; та же Aut, что даёт калибровочные группы; основание P3 + L5» назван чтением; диффеоморфизмы, Правила, Роли, P3 и L5 в формулы файла не входят. Файл над nat (в прежнем названии карточки стояло «over Q»). Имена прежних утверждений не менялись.
 
 **Lemmas (2):**
 
@@ -6077,15 +6079,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #369 - `src/foundation/QuantumGravityCategoryError.v` - score 3 (new-framing)
 
-**Quantum gravity = quantizing the Rule; non-renormalizability = a P1 level-inversion category error**
+**Three levels with a strict order and two written-in dimensions; their tie is conditional on a written-in rule; the reading: non-renormalizability = a category error**
 
 - **Topic.** Element<Role<Rule with irreflexivity (P1); a gauge field (Role) is quantizable on the spacetime Rule-background, but 'gravity (Rule) as a gauge field' needs Rule<Rule (forbidden). The category error IS P1 irreflexivity; its dimensional shadow is coupling dim (gauge 0 vs gravity -2) from rank-1 vs rank-2 sources.
 - **Role.** Self-contained (Stdlib only). Part of the 'gravity = Rule-object' experimental thread; pairs with RicciContraction / RiemannFromConnection (the indexed gravity tensors).
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith Lia ZArith
 - **E/R/R.** _Elements:_ источники: скалярный заряд (ранг-0), ток j_m (ранг-1), тензор T_mn (ранг-2). _Roles:_ калибровочное поле = Роль-поле (уровень Role), квантуется на фоне (Rule) — Role<Rule OK. _Rules:_ пространство-время/гравитация = Rule; 'гравитация-как-калибровка' = Rule на уровне Role => Rule<Rule = инверсия, запрет P1. _P4:_ категорная ошибка <=> ~(Rule<Rule) = та же иррефлексивность, что блокирует Рассела/Кантора. Правильно (P4): квантовать Правило = конечный процесс (решётка), без фона/расходимостей.
 - **Classical counterpart.** Dyson power-counting (renormalizable iff coupling mass-dimension >= 0; gauge dim 0, Newton's G dim -2) is textbook QFT. NEW only as the framing: non-renormalizability = a Rule-as-Role level inversion blocked by the SAME P1 irreflexivity as Russell/Cantor.
 - **Tags.** foundation, quantum-gravity, renormalization, category-error, irreflexivity, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 234-а): слова приведены к формулам на 29 строках. Что держат формулы: ERRLevel — три конструктора, rank нумерует их 0, 1, 2, below — rank a < rank b; quantizable_on — below под другим именем; gauge_field := LRole, spacetime := LRule, gravity := LRule вписаны (что гравитация стоит на уровне Правила — определение файла); gravity_as_role_illformed — below_irrefl при LRule; category_error_is_irreflexivity после развёртки имеет вид A <-> A; renormalizable delta — 0 <= delta, числа dim_gauge := 0 и dim_gravity := -2 вписаны, gravity_nonrenormalizable — «0 <= -2 неверно». Добавлено определение dim_by_rank (правило из комментария файла: каждый лишний ранг сдвигает размерность на -2; правило вписано) и пять утверждений: the_category_error_statement_holds_for_every_level (то же верно для любого уровня на месте Правила), quantizable_on_the_rule_level_iff_not_a_rule (на уровне Правила «квантуется» всякий уровень, кроме самого Правила, уровень Элемента тоже), source_rank_is_rank (вторая таблица повторяет первую), under_the_shift_rule_renormalizable_iff_quantizable (при правиле сдвига два вписанных числа — его значения, и перенормируемость совпадает с квантуемостью на уровне Правила), the_two_numbers_do_not_fix_the_rule (два числа правило не определяют: с другим правилом через те же числа совпадение пропадает на уровне Элемента). Связь двух половин файла, уровней и размерностей, условна и держится на вписанном правиле. Тезис «квантовать гравитацию как калибровочное поле — категорная ошибка, иррефлексивность P1, что у Рассела и Кантора; верное квантование (P4) — на уровне Правила» назван чтением; поля, квантование, контрчлены, P1 и P4 в формулы файла не входят. Имена прежних утверждений не менялись.
 
 **Lemmas (6):**
 
