@@ -589,7 +589,7 @@
   // ── дерево раздела в DEV (решения автора 31-А, 37-А) ──────────────────────────────────────────────────────────────
   // Левое меню раздела по его файлу menu.json (формат — site/math/MENU.md) на страницах разделов из списка /menus.json
   // (section-menus/1, пишет branch.cjs build): /math/ (меню пишет topics.cjs), /logic/ (branch.cjs), база /db/
-  // (math-cards.cjs) — и их английские /en/…; в левой колонке Quartz, над деревом файлов. На проде меню раздела рисует слой темы (nav.js Алега);
+  // (math-cards.cjs) — и их английские /en/…; в левой колонке Quartz, под деревом файлов («Проводником»). На проде меню раздела рисует слой темы (nav.js Алега);
   // где он есть (#lib-hdr, #lib-corpus, window.HSMenu, /theme/nav.js), дерево не рисуется — меню на странице одно. Адреса: русские —
   // url_dev (страница копии DEV, кириллица), без него — url; английские — url_en (нет его — русская страница). Раскрыты
   // ветка текущей страницы и ветки, раскрытые читателем; переход SPA уносит дерево вместе со старой страницей —
@@ -685,7 +685,10 @@
       nav = document.createElement('nav');
       nav.className = 'mc-sm';
       nav.setAttribute('data-mc-sm', '');
-      side.insertBefore(nav, side.querySelector(':scope > .explorer'));
+      // общее меню по сайту — вверху, меню раздела — под ним (слово автора 08.12, подтверждено 09.12.2026):
+      // в DEV общее меню — «Проводник», поэтому дерево раздела встаёт сразу за ним; нет «Проводника» — в конец колонки
+      var ex = side.querySelector(':scope > .explorer');
+      side.insertBefore(nav, ex ? ex.nextSibling : null);
     }
     nav.setAttribute('aria-label', en ? 'Section menu' : 'Меню раздела');
     nav.innerHTML = '<details data-k="' + esc(pre + 'box') + '"' + (box ? ' open' : '') + '><summary class="mc-sm-title">'

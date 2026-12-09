@@ -199,5 +199,8 @@ body:has(link[data-mc-css]) .note-properties{display:none}
 .mc-sm a[aria-current="page"]{background:var(--highlight)}
 .mc-sm .mc-sm-title{margin-bottom:.35rem;color:var(--dark);font-family:var(--headerFont);font-size:1rem;font-weight:700}
 @media all and (max-width:800px){.left.sidebar:has(>.mc-sm){flex-wrap:wrap}.mc-sm{order:99;flex:1 0 100%;overflow:visible;margin-top:.6rem}}
+/* общее меню («Проводник») — вверху колонки, целиком, пока хватает места; меню раздела под ним берёт остаток, но не
+   меньше 30% высоты окна: на низком экране сжимается (листается внутри) «Проводник», меню раздела остаётся видно */
+@media all and (min-width:801px){.left.sidebar>.mc-sm{flex:1 1 0;min-height:30vh}}
 .popover .mc-sm{display:none}
 @media print{.mc-sm{display:none}}
