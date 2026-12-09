@@ -6,17 +6,17 @@
            in its spacelike / relabeling freedom; the observer CAN move within the system's frame.
        The two never conflict: every system relabeling PRESERVES the proper-time arrow, so navigating
        system-time never reverses the observer's "now"; and the causal order is ACYCLIC, so there is no
-       closed timelike loop — the grandfather paradox is blocked by the SAME irreflexivity (P1) that blocks
-       Russell.  This is the formal content of "moving in time without violating the laws of time": one
+       closed timelike loop (the reading: the grandfather paradox is blocked by the irreflexivity P1
+       that blocks Russell).  The reading of "moving in time without violating the laws of time": one
        moves in SYSTEM time (frame / relabeling / spacelike), never in one's OWN proper time, and the arrow
        is a relabeling invariant.
 
     HONEST SCOPE.  This formalizes the STRUCTURE of observer-vs-system time (a recasting of proper time
     vs coordinate time, grounded in P4 + the causal partial order).  It makes NO claim about the empirical
     reality of time travel or UFO technology — those are outside what the mathematics can speak to.  The
-    file is a SYNTHESIS, drawing together ArrowGroundingDescent.v (P4 arrow), DiffeoIsRelabeling.v
+    file names four files as its sources: ArrowGroundingDescent.v (P4 arrow), DiffeoIsRelabeling.v
     (coordinate time = relabelable Role), CausalStructureSynthesis.v (partial, not total, causal order) and
-    CausalStructure.v (acyclic DAG) into the single two-time duality + the arrow-invariance no-paradox theorem.
+    CausalStructure.v.  None is imported: the definitions are local (the bridge: the last section).
 
     Elements: events (stage, site) ; the proper-time stage-count fst ; spacelike witnesses.
     Roles:    proper time = observer Role (irreversible P4 arrow) ; system time = relabelable frame Role
@@ -39,7 +39,7 @@
       области математики). Уровень: СИНТЕЗ (ArrowGrounding/DiffeoIsRelabeling/CausalStructure → дуальность
       двух времён + теорема об инвариантности стрелы / непарадоксальности).
 
-    STATUS: 11 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 17 Qed, 0 Admitted, 0 axioms  (Stdlib; the last section imports L5CausalOrder.v)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
@@ -75,7 +75,7 @@ Definition relabel (c d : nat) (e : Event) : Event := (fst e + c, snd e + d).
 Lemma natdist_shift : forall a b d, natdist (a + d) (b + d) = natdist a b.
 Proof. intros a b d. unfold natdist. lia. Qed.
 
-(** The causal order is reflexive (a genuine partial order). *)
+(** The causal order is reflexive (antisymmetry and transitivity: the last section). *)
 Lemma causal_le_refl : forall e, causal_le e e.
 Proof. intro e. unfold causal_le, natdist. split; lia. Qed.
 
@@ -83,13 +83,13 @@ Proof. intro e. unfold causal_le, natdist. split; lia. Qed.
 (*  BRANCH 1 — proper time is monotone and IRREVERSIBLE (the "now")        *)
 (* ===================================================================== *)
 
-(** Proper time never decreases along the causal arrow. *)
+(** Proper time never decreases along the causal arrow: this is the first half of causal_le. *)
 Theorem proper_irreversible :
   forall e f, causal_le e f -> proper_time e <= proper_time f.
 Proof. intros e f [H1 _]. unfold proper_time. exact H1. Qed.
 
 (** * You CANNOT move within your own time: there is no causal step into an earlier proper-time
-    (no return to a smaller stage — the "eternal now" of P4). *)
+    (no return to a smaller stage — the reading: the "eternal now" of P4); the same half again. *)
 Theorem cannot_move_back :
   forall e f, proper_time f < proper_time e -> ~ causal_le e f.
 Proof. intros e f H [H1 _]. unfold proper_time in H. lia. Qed.
@@ -107,7 +107,7 @@ Proof.
 Qed.
 
 (** * The observer CAN move within the system's frame WITHOUT moving in their own time: a spatial
-    relabeling changes the system coordinate while leaving proper time fixed. *)
+    relabeling changes the site and leaves the stage: relabel 0 d adds 0 to the stage, d to the site. *)
 Theorem system_move_fixes_proper_time :
   forall d e, proper_time (relabel 0 d e) = proper_time e.
 Proof. intros d e. unfold proper_time, relabel. cbn [fst]. lia. Qed.
@@ -129,7 +129,7 @@ Theorem arrow_invariant_under_relabel :
     proper_time (relabel c d e) < proper_time (relabel c d f).
 Proof. intros c d e f H. unfold proper_time, relabel in *. cbn [fst] in *. lia. Qed.
 
-(** A system relabeling preserves the whole causal order (an order-isomorphism). *)
+(** A system relabeling preserves and reflects the causal order (an embedding: relabel is a shift). *)
 Theorem relabel_preserves_causal :
   forall c d e f, causal_le (relabel c d e) (relabel c d f) <-> causal_le e f.
 Proof.
@@ -137,8 +137,8 @@ Proof.
   rewrite natdist_shift. split; intros [H1 H2]; split; lia.
 Qed.
 
-(** * NO PARADOX: the causal order is acyclic — no event is its own strict ancestor.  The closed timelike
-    loop (grandfather paradox) is blocked by the SAME irreflexivity (P1) that blocks Russell/Cantor. *)
+(** * No event is its own strict ancestor: e <> f is written into causal_lt; the proof reads only it.
+    Cycles of any length: the last section.  The reading: irreflexivity (P1), as with Russell/Cantor. *)
 Theorem no_causal_loop : forall e, ~ causal_lt e e.
 Proof. intros e [_ H]. apply H. reflexivity. Qed.
 
@@ -153,7 +153,7 @@ Proof. intros e [_ H]. apply H. reflexivity. Qed.
                   frame (a relabeling) WITHOUT moving in proper time;
       (no clash)  every system relabeling PRESERVES the proper-time arrow, so system-time navigation never
                   reverses the observer's now;
-      (no loop)   the causal order is acyclic — no self-ancestor (grandfather paradox blocked, à la Russell).
+      (no loop)   no event is its own strict ancestor; no cycle of any length: the last section.
     "Moving in time without violating time's laws" = moving in SYSTEM time while the P4 proper-time arrow
     stays invariant.  This is structure, not a claim about empirical time travel. *)
 Theorem observer_system_time :
@@ -172,3 +172,96 @@ Proof.
   split; [ exact arrow_invariant_under_relabel | ].
   exact no_causal_loop.
 Qed.
+
+(* ===================================================================== *)
+(*  THE ORDER: WHAT THE FORMULAS HOLD                                    *)
+(* ===================================================================== *)
+
+From Stdlib Require Import ZArith Relations.
+From ToS Require Import foundation.L5CausalOrder.
+
+(** (December 2026.)  The causal order is antisymmetric. *)
+Theorem causal_le_antisym : forall e f : Event,
+  causal_le e f -> causal_le f e -> e = f.
+Proof.
+  intros [a b] [c d]. unfold causal_le, natdist. cbn [fst snd].
+  intros [H1 H2] [H3 H4]. f_equal; lia.
+Qed.
+
+(** The causal order is transitive: with causal_le_refl, a partial order. *)
+Theorem causal_le_trans : forall e f g : Event,
+  causal_le e f -> causal_le f g -> causal_le e g.
+Proof.
+  intros [a b] [c d] [x y]. unfold causal_le, natdist. cbn [fst snd].
+  intros [H1 H2] [H3 H4]. split; lia.
+Qed.
+
+(** Strict precedence is transitive. *)
+Theorem causal_lt_trans : forall e f g : Event,
+  causal_lt e f -> causal_lt f g -> causal_lt e g.
+Proof.
+  intros e f g [H1 N1] [H2 N2]. split.
+  - exact (causal_le_trans e f g H1 H2).
+  - intro E. subst g. apply N1. exact (causal_le_antisym e f H1 H2).
+Qed.
+
+(** With content: no cycle of any length.  No chain of strict steps leads
+    from an event back to itself. *)
+Theorem the_causal_order_is_acyclic : forall e : Event,
+  ~ clos_trans Event causal_lt e e.
+Proof.
+  assert (G : forall e f : Event,
+            clos_trans Event causal_lt e f -> causal_lt e f).
+  { intros e f H. induction H as [x y H | x y z _ IH1 _ IH2].
+    - exact H.
+    - exact (causal_lt_trans x y z IH1 IH2). }
+  intros e H. exact (no_causal_loop e (G e e H)).
+Qed.
+
+(** no_causal_loop reads only the written-in inequality: the same holds
+    with any relation in the place of causal_le. *)
+Theorem no_causal_loop_reads_only_the_written_in_inequality :
+  forall (R : Event -> Event -> Prop) (e : Event), ~ (R e e /\ e <> e).
+Proof. intros R e [_ H]. apply H. reflexivity. Qed.
+
+(** The bridge: the order of this file is the order of L5CausalOrder.v,
+    with the two components of an event in the other order. *)
+Theorem causal_le_is_causally_precedes : forall e f : Event,
+  causal_le e f <->
+  causally_precedes (mkCE (snd e) (fst e)) (mkCE (snd f) (fst f)).
+Proof.
+  intros [a b] [c d]. unfold causal_le, causally_precedes, natdist.
+  cbn [fst snd ce_site ce_stage]. split; intros [H1 H2]; split; lia.
+Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                    *)
+(* ===================================================================== *)
+
+(** (Audit of foundation, second reading, step 42, December 2026.)
+    1. Event := nat * nat (stage, site): one site coordinate.
+       proper_time := fst.  causal_le: the stage does not decrease and
+       the distance of the sites is at most the stage step (the
+       light-cone bound is in the definition).
+    2. proper_irreversible and cannot_move_back are the first half of the
+       definition of causal_le, read in two ways.
+    3. relabel c d adds c to the stage and d to the site (c, d : nat: a
+       shift forward).  system_move_fixes_proper_time: relabel 0 d adds 0
+       to the stage.  relabel_preserves_causal: the order is preserved
+       and reflected (an embedding; a shift is not onto).
+    4. exists_spacelike: incomparable events exist -- the order is not
+       total.
+    5. no_causal_loop reads only e <> f, written into causal_lt
+       (no_causal_loop_reads_only_the_written_in_inequality).
+    6. The order is a partial order: causal_le_refl, causal_le_antisym,
+       causal_le_trans.  Its strict part is transitive (causal_lt_trans)
+       and has no cycle of any length (the_causal_order_is_acyclic).
+    7. The order is the order of L5CausalOrder.v with the components in
+       the other order (causal_le_is_causally_precedes).  The other
+       files named in the header are not imported.
+    8. The reading: proper time is the now of the observer (P4), system
+       time is a relabelable Role, the grandfather loop is closed off by
+       the same irreflexivity (P1) as with Russell.  P1 and P4 are in no
+       formula of this file.  On empirical time travel the file makes no
+       claim (its own HONEST SCOPE).
+    PRICE: all 17 statements are closed under the global context. *)

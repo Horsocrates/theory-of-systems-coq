@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5413 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
+**422 files / 5425 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -5124,15 +5124,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #339 - `src/foundation/ObserverSynthesis.v` - score 1 (exposition)
 
-**Grand 13-conjunct synthesis of observer + time + L5 (standalone re-inline)**
+**Thirteen computations on a list of acts (a re-inline of ObserverFoundation.v); a record stays after any number of acts**
 
 - **Topic.** One big theorem asserting 13 trivial facts about the inlined observer model: empty start, observation grows state, membership preserved, S m != 0, potential infinity n<m, distinct observer lists.
 - **Role.** Capstone aggregator for the observer cluster; inlines its own definitions (S-prefixed) to compile standalone. No imports beyond Stdlib.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, Lqa, List, Bool
 - **E/R/R.** _Elements:_ SObsState/SObs/sinit/sobs/shas (инлайн). _Roles:_ объединить наблюдателя, время и L5 в одной теореме. _Rules:_ 13-конъюнктный синтез тривиальных list/nat фактов. _P4:_ конечный список наблюдений; нет завершённой бесконечности (S m != 0), есть потенциальная (n<m).
 - **Classical counterpart.** A single 13-conjunct theorem bundling trivial list/nat facts (membership, length, S m != 0, n < S n); standalone re-inlining of ObserverFoundation with an 'S' prefix. No new content.
 - **Tags.** foundation, observer, synthesis, exposition
+- **Notes.** 09.12.2026 (аудит foundation, шаг 42, слово автора «Все А - делай»: 227-а): слова приведены к формулам на 8 строках. Что держат формулы: определения повторяют ObserverFoundation.v с буквой S (состояние — список чисел, sobs приписывает число в начало, shas — принадлежность); observer_grand_synthesis — тринадцать замкнутых вычислений рядом (девятое и десятое — о натуральном ряде, одиннадцатое–тринадцатое — о двух вписанных списках), ни одно не используется для другого; void_unchanged имеет вид x = x; слова void, logic, witness, creation стоят только в именах. Добавлено без аксиом: a_record_stays_after_any_acts (запись остаётся после любого числа актов), the_length_is_the_number_of_acts (длина состояния — число актов), a_repeated_act_adds_a_record_and_no_distinction (повторный акт удлиняет запись и не меняет ответов shas: состояние — список актов, а не множество различённого). Время и L5 в формулы файла не входят: «синтез наблюдателя, времени и L5» — чтение шапки. Имена прежних утверждений не менялись.
 
 **Lemmas (4):**
 
@@ -7290,15 +7291,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #406 - `src/foundation/TimeFromObservation.v` - score 2 (methods)
 
-**Time as a consequence of observation: state-change sequences over Q/lists**
+**The moment as the number of acts of observation: before the first act the state is empty, each act advances the moment by one**
 
 - **Topic.** Observer states as lists; before first observation there is no change hence no time; concrete state chain grows in length (the arrow) and preserves earlier observations; no highest moment/level.
 - **Role.** Foundation/philosophy file. Standalone (inline T-prefixed observer defs). Illustrative, not a dependency hub.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith List Bool Lqa
 - **E/R/R.** _Elements:_ moment (nat); состояния-списки наблюдений; конкретная цепочка state_at_0..3. _Roles:_ время = последовательность изменений состояния (не предсуществует наблюдению); стрела = направление роста. _Rules:_ before_time_state; first_moment_nonempty; growth_01/12/23; no_highest_level. _P4:_ вне времени = пустое состояние (Element=0 различий); каждый момент конечен; нет высшего уровня (незавершающийся процесс роста).
 - **Classical counterpart.** Relational/process view of time (time = sequence of state changes, no preexisting time) — a philosophical thesis; the Coq content is elementary list-length monotonicity, not a classical theorem.
 - **Tags.** foundation, time, arrow, process, methods
+- **Notes.** 09.12.2026 (аудит foundation, шаг 42, слово автора «Все А - делай»: 229-а): слова приведены к формулам на 10 строках. Что держат формулы: определения повторяют ObserverFoundation.v с буквой T; moment := nat и before_time := 0 — определения; no_before_first, moments_ordered, no_highest_level — факты о натуральном ряде, наблюдателя в них нет; before_time_state и outside_time_empty — одно утверждение под двумя именами; state_at_0 … state_at_3 — вписанные списки. Добавлено без аксиом: определение moment_of (момент наблюдателя — длина его состояния); the_moment_is_the_number_of_acts (до первого акта момент равен before_time, каждый акт сдвигает его на единицу, после списка актов он равен длине списка), before_time_iff_nothing_observed (момент равен before_time ровно тогда, когда ничего не наблюдалось), the_written_states_are_the_states_of_three_acts (связка: вписанные списки суть состояния после нуля, одного, двух и трёх актов). Что время не предшествует наблюдению — чтение: moment определён как nat раньше любого наблюдателя; moment_of читает момент с состояния. Имена прежних утверждений не менялись.
 
 **Lemmas (5):**
 
@@ -8357,16 +8359,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #1854 - `src/foundation/ObserverSystemTime.v` - score 3 (new-framing)
 
-**Two-time duality: proper time (P4 arrow, irreversible) vs system time (relabelable, navigable)**
+**Two projections of a lattice event: the stage does not decrease along the causal order, a shift of the site leaves it; a partial order without cycles**
 
 - **Topic.** Spacetime-as-process carries two time-projections: proper time = actualized stage-count (monotone, no inverse) and system time = relabelable Role on the causal partial order. Every relabeling preserves the arrow; acyclicity blocks the grandfather paradox by the same irreflexivity (P1) that blocks Russell.
 - **Role.** CAPSTONE synthesis drawing on ArrowGroundingDescent.v, DiffeoIsRelabeling.v, CausalStructure(Synthesis).v. Self-contained (Arith/Lia).
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith, Lia
 - **E/R/R.** _Elements:_ события (стадия, сайт); счёт собственного времени fst; spacelike-свидетели. _Roles:_ собственное время = Роль наблюдателя (необратимая стрела P4); системное время = переразмечаемая Роль кадра (частичный порядок); spacelike = навигируемая свобода. _Rules:_ причинный частичный порядок (световой конус); переразметки его сохраняют; у преемства S нет инверсии; ацикличность => нет само-предка. _P4:_ наблюдатель НЕ может двигаться в собственном времени (монотонно), но МОЖЕТ в системе; стрела инвариантна под переразметкой, порядок ацикличен — парадокс деда блокирован той же иррефлексивностью P1, что и Рассел.
 - **Classical counterpart.** Proper time vs coordinate time, the causal (light-cone) partial order, acyclicity blocking closed timelike curves, and frame relabeling as an order-isomorphism are standard relativity/causal-set theory. NEW only as an E/R/R synthesis tying the arrow to P4 + irreflexivity (P1).
 - **Tags.** foundation, spacetime, time, causal-order, proper-time, paradox, synthesis, new-framing
-- **Notes.** Qed count 11 matches header.
+- **Notes.** Qed count 11 matches header. 09.12.2026 (аудит foundation, шаг 42, слово автора «Все А - делай»: 228-а): слова приведены к формулам на 13 строках. Что держат формулы: событие — пара (стадия, место) с одной координатой места; causal_le (стадия не убывает, расстояние между местами не больше сдвига стадии; граница светового конуса стоит в определении); несравнимые события существуют; relabel — сдвиг на натуральные числа, сохраняющий порядок в обе стороны (вложение, а не изоморфизм); proper_irreversible и cannot_move_back — первая половина определения causal_le; no_causal_loop читает только неравенство e <> f, вписанное в causal_lt. Добавлено без аксиом: causal_le_antisym, causal_le_trans (с прежней рефлексивностью — частичный порядок), causal_lt_trans, the_causal_order_is_acyclic (никакая цепочка строгих шагов не возвращает событие к самому себе — ацикличность для цепочек любой длины), no_causal_loop_reads_only_the_written_in_inequality, causal_le_is_causally_precedes (мост: порядок файла есть порядок L5CausalOrder.v с переставленными компонентами). В новом разделе подключены Stdlib ZArith, Stdlib Relations и foundation/L5CausalOrder.v; остальные файлы, названные в шапке, не подключены. P1 и P4 в формулы не входят: «петлю дедушки закрывает та же иррефлексивность P1, что у Рассела» — чтение. Имена прежних утверждений не менялись.
 
 **Lemmas (10):**
 
