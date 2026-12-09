@@ -45,7 +45,7 @@
       the SAME discipline the project applies to its own claims (fit vs derived); R5 / the record is
       CITED from KnowledgeProcess.v.
 
-    STATUS: 13 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 0 Admitted, 0 axioms (what the formulas hold: the closing note)
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -112,7 +112,7 @@ Theorem belief_equals_hypothesis : forall h, is_belief h <-> is_hypothesis h.
 Proof. intros h. unfold is_belief. tauto. Qed.
 
 (** ★★ THREE GROUND CLASSES: every held structure is groundless, belief (= hypothesis), or
-    knowledge — a trichotomy by ground level. *)
+    knowledge — a cover by ground level (exactly one of the three: exactly_one_ground_class). *)
 Theorem three_ground_classes : forall h,
   groundless h \/ is_belief h \/ is_knowledge h.
 Proof.
@@ -225,7 +225,7 @@ Print Assumptions actual_class_belief.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  13 Qed, 0 Admitted, 0 axioms.                                            *)
+(*  20 Qed, 0 Admitted, 0 axioms (see the closing note).                     *)
 (*  NO CORRECTION: the record appends the actual (record_appends_actual, R5), *)
 (*  the past holding is preserved (past_holding_preserved) and never edited   *)
 (*  (no_correction_of_past) — only the ACTUAL updates.  BELIEF = HYPOTHESIS   *)
@@ -237,3 +237,136 @@ Print Assumptions actual_class_belief.
 (*  Direction (2); R5/record cited from KnowledgeProcess; error/verification  *)
 (*  layer derived from the author's belief=hypothesis definition.            *)
 (* ========================================================================= *)
+
+(* ===================================================================== *)
+(*  DECEMBER 2026: THE LADDER OF THE CLASSES IN FORMULAS                 *)
+(* ===================================================================== *)
+
+(** A link to KnowledgeProcess.v (record_holds_exactly_the_stages_below), in the words of this file:
+    two processes of holdings have the same record at budget n exactly when they agree below n.
+    What is held at stage n and later is not read by the record of budget n. *)
+Theorem the_record_reads_the_holdings_below_the_budget_and_nothing_later :
+  forall (H : Type) (h1 h2 : GenProcess H) (n : nat),
+    record h1 n = record h2 n <-> (forall k, (k < n)%nat -> actual h1 k = actual h2 k).
+Proof.
+  intros H h1 h2 n. unfold record, actual, observe.
+  apply record_holds_exactly_the_stages_below.
+Qed.
+
+Section GroundClassesMore.
+Context {H : Type}.
+Variable ground : H -> nat.
+Variable hyp know : nat.
+
+(** The third cell of the classifier.  The order of the thresholds is used here. *)
+Theorem actual_class_groundless : hyp <= know ->
+  forall h, actual_class ground hyp know h = CGroundless <-> groundless ground hyp h.
+Proof.
+  intros Hord h. unfold actual_class, groundless. split.
+  - intro Hc. destruct (know <=? ground h) eqn:Hk; [ discriminate | ].
+    destruct (hyp <=? ground h) eqn:Hh; [ discriminate | ].
+    apply Nat.leb_gt in Hh. exact Hh.
+  - intro Hlt.
+    assert (Hkb : know <=? ground h = false) by (apply Nat.leb_gt; lia).
+    assert (Hhb : hyp <=? ground h = false) by (apply Nat.leb_gt; exact Hlt).
+    rewrite Hkb, Hhb. reflexivity.
+Qed.
+
+(** With content: with hyp <= know exactly one of the three classes holds. *)
+Theorem exactly_one_ground_class : hyp <= know -> forall h,
+  (groundless ground hyp h /\ ~ is_belief ground hyp know h /\ ~ is_knowledge ground know h)
+  \/ (~ groundless ground hyp h /\ is_belief ground hyp know h /\ ~ is_knowledge ground know h)
+  \/ (~ groundless ground hyp h /\ ~ is_belief ground hyp know h /\ is_knowledge ground know h).
+Proof.
+  intros Hord h. unfold groundless, is_belief, is_hypothesis, is_knowledge.
+  destruct (Nat.lt_ge_cases (ground h) hyp) as [Hlt | Hge].
+  - left. repeat split; lia.
+  - destruct (Nat.lt_ge_cases (ground h) know) as [Hlt2 | Hge2].
+    + right; left. repeat split; lia.
+    + right; right. repeat split; lia.
+Qed.
+
+(** The ladder groundless < belief < knowledge as a number ... *)
+Definition class_rank (c : Class) : nat :=
+  match c with CGroundless => 0 | CBelief => 1 | CKnowledge => 2 end.
+
+(** ... and as a formula: the verified class does not fall when the ground grows. *)
+Theorem the_class_grows_with_the_ground : forall h1 h2,
+  ground h1 <= ground h2 ->
+  class_rank (actual_class ground hyp know h1) <= class_rank (actual_class ground hyp know h2).
+Proof.
+  intros h1 h2 Hle. unfold actual_class.
+  destruct (know <=? ground h1) eqn:K1; destruct (know <=? ground h2) eqn:K2;
+  destruct (hyp <=? ground h1) eqn:H1; destruct (hyp <=? ground h2) eqn:H2; simpl; try lia;
+  repeat match goal with
+  | E : (_ <=? _) = true |- _ => apply Nat.leb_le in E
+  | E : (_ <=? _) = false |- _ => apply Nat.leb_gt in E
+  end; lia.
+Qed.
+
+(** An overclaim is never an honest claim ... *)
+Theorem an_overclaim_is_not_an_honest_claim : forall h c,
+  overclaim ground hyp know h c -> ~ honest_claim ground hyp know h c.
+Proof.
+  intros h c [Hc Hv] Hh. unfold honest_claim in Hh. rewrite Hv in Hh. rewrite Hh in Hc.
+  discriminate Hc.
+Qed.
+
+(** ... and the converse fails: overclaim is one cell (knowledge claimed, belief verified).  A
+    groundless structure claimed as knowledge is not honest and is not an overclaim in the sense of
+    the definition. *)
+Theorem a_groundless_claimed_as_knowledge_is_not_honest_and_not_an_overclaim : hyp <= know ->
+  forall h, groundless ground hyp h ->
+    ~ honest_claim ground hyp know h CKnowledge /\ ~ overclaim ground hyp know h CKnowledge.
+Proof.
+  intros Hord h Hg.
+  assert (Hv : actual_class ground hyp know h = CGroundless)
+    by (apply actual_class_groundless; assumption).
+  split.
+  - unfold honest_claim, verify. rewrite Hv. discriminate.
+  - intros [_ Hb]. unfold verify in Hb. rewrite Hv in Hb. discriminate Hb.
+Qed.
+
+End GroundClassesMore.
+
+(** Where the premise hyp <= know is needed: with the thresholds swapped (hyp = 2, know = 1) the
+    structure of ground 1 is groundless and knowledge at once. *)
+Theorem with_the_thresholds_swapped_groundless_and_knowledge_overlap :
+  groundless (fun n : nat => n) 2 1 /\ is_knowledge (fun n : nat => n) 1 1.
+Proof. unfold groundless, is_knowledge. split; lia. Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                    *)
+(* ===================================================================== *)
+
+(** (Audit of foundation, second reading, step 52, December 2026.)
+    1. The record.  record is knowledge_how of the holdings: a prefix, by its definition in
+       KnowledgeProcess.v.  record_appends_actual and past_holding_preserved read this definition;
+       no_correction_of_past follows from the second: position k of the record is the holding of
+       stage k at every budget above k.  The header gives the thesis (no correction exists) as the
+       author's correction of 2026-06-13; in the model it is the choice of the record as a prefix,
+       a premise built into the definition, and the theorem states its consequence.  The record of
+       budget n reads the holdings below n and nothing later
+       (the_record_reads_the_holdings_below_the_budget_and_nothing_later, a link to
+       record_holds_exactly_the_stages_below).
+    2. Belief = hypothesis.  is_belief is is_hypothesis by definition (the header: the author's
+       correction of 2026-06-13).  belief_equals_hypothesis unfolds to A <-> A, and
+       belief_is_grounded returns the first conjunct of the definition.
+    3. The classes.  three_ground_classes is a cover.  With hyp <= know exactly one of the three
+       holds (exactly_one_ground_class), and the premise is needed: with the thresholds swapped one
+       structure is groundless and knowledge at once
+       (with_the_thresholds_swapped_groundless_and_knowledge_overlap).  The ladder as a formula:
+       the verified class does not fall when the ground grows (the_class_grows_with_the_ground).
+       The classifier agrees with the three classes (actual_class_knowledge, actual_class_belief,
+       actual_class_groundless).
+    4. The claim.  honest_claim: the claimed class equals the verified one.  overclaim is one
+       cell: knowledge claimed, belief verified.  An overclaim is never honest
+       (an_overclaim_is_not_an_honest_claim); the converse fails: a groundless structure claimed
+       as knowledge is not honest and is not an overclaim in the sense of the definition
+       (a_groundless_claimed_as_knowledge_is_not_honest_and_not_an_overclaim).  The words of
+       KnowledgeError.v (claiming knowledge without the ground) are wider than this cell.
+    5. In no formula of this file: the ground as sufficient reason (ground is a function to nat
+       and the thresholds are two numbers; the header calls it a structural proxy), error as
+       distinct from a wrong fact, the fit-vs-derived discipline.  They are the reading; the header
+       flags the error layer as an inference made in the file itself.
+    PRICE: all 20 statements are closed under the global context. *)

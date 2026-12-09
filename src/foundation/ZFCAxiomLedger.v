@@ -9,10 +9,10 @@
    P1 (иерархия уровней вместо Foundation).
 
    ★ ВЕРДИКТ (genuine content — наблюдение).  Из ДЕВЯТИ аксиом ZFC:
-     -- Extensionality / Pairing / Union — ТРИВИАЛЬНЫ (структурно-конструктивны, без отдельной аксиомы);
+     -- Extensionality / Pairing / Union — «тривиальны»: запись таблицы (структурно-конструктивны);
      -- Infinity      → заменена P4   (процесс, нет завершённой бесконечности; `P4_Eliminates_Infinity`);
      -- Separation    → заменена P4   (предикативная/разрешимая выделимость; `P4ProhibitsImpredicative`);
-     -- Replacement   → заменена P4   (ограниченные процесс-семейства);
+     -- Replacement   → заменена P4   (ограниченные процесс-семейства; запись таблицы, файл не назван);
      -- Foundation    → заменена P1   (нет x∈x; `P1_no_self_membership` в Core_ERR);
      -- Choice        → заменена L5   (детерм. выбор по индексу; `P4_Eliminates_AC`, μ≡L5 H68);
      -- ★ Powerset    → РОВНО role-limit (полный 2^ℕ = континуум, несчётен).
@@ -21,12 +21,12 @@
 
    ★ Powerset: конечный = Element, бесконечный = role-limit.  Вложенная дихотомия внутри Powerset
    ДОКАЗАНА здесь на Element-стороне: powerset КОНЕЧНОГО множества [0,n) ЯВНО перечислим — ровно 2ⁿ
-   подмножеств (`bitvectors_length`).  Только ПОЛНЫЙ powerset ℕ (2^ℕ) — role-limit (несчётность,
+   строк в списке (`bitvectors_length`).  Только ПОЛНЫЙ powerset ℕ (2^ℕ) — role-limit (несчётность,
    `ProcessDiagonal`/Кантор, цитата).  Т.е. ToS отвергает не «powerset» как операцию, а его примыкание
    к ЗАВЕРШЁННОЙ бесконечности.
 
    HONEST SCOPE.  Машинно-закрыто, 0 аксиом.  ⚠ Реестр — СИНТЕЗ / КЛАССИФИКАЦИЯ, НЕ новая теорема.
-   Вердикты «ReplacedBy» ЦИТИРУЮТ существующие 0-аксиомные файлы (не передоказывают их здесь); вердикт
+   Вердикты «ReplacedBy» НАЗЫВАЮТ файлы в комментариях (без импорта; для Replacement файла нет); вердикт
    «Powerset = RoleLimit» опирается на конечный-Element (доказан) + несчётность 2^ℕ (цитата).  Genuine —
    КОНСОЛИДАЦИЯ рассыпанного устранения ZFC в один аудируемый реестр + наблюдение «ровно Powerset = цена».
 
@@ -47,7 +47,7 @@
    Не ассертим ни одной ZFC-аксиомы. ЧЕСТНО: синтез/классификация (не теорема); заменители цитированы;
    конечный powerset доказан Element, бесконечный — role-limit (цитата).
 
-   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   STATUS: 9 Qed, 0 Admitted, 0 axioms (что держат формулы: итоговая заметка)
    Author: Horsocrates | Date: June 2026
 *)
 
@@ -85,7 +85,7 @@ Definition tos_verdict (a : ZFCAxiom) : ToSStatus :=
   end.
 
 (* ===================================================================== *)
-(*  Вердикты-анкеры (цитируют существующие 0-аксиомные файлы)               *)
+(*  Вердикты-анкеры (читают ячейки таблицы; файлы — в комментариях)         *)
 (* ===================================================================== *)
 
 (** Infinity заменена P4 (`P4_Eliminates_Infinity`). *)
@@ -115,7 +115,7 @@ Fixpoint bitvectors (n : nat) : list (list bool) :=
   | S k => map (cons true) (bitvectors k) ++ map (cons false) (bitvectors k)
   end.
 
-(** ★ Powerset конечного множества ЯВНО перечислим: ровно 2^n подмножеств (Element). *)
+(** ★ Список битовых векторов длины n имеет длину 2^n (полнота, без повторов: итоговая заметка). *)
 Lemma bitvectors_length : forall n, length (bitvectors n) = 2 ^ n.
 Proof.
   induction n.
@@ -137,14 +137,14 @@ Proof.
   - intro H; subst; reflexivity.
 Qed.
 
-(** ★ Все восемь не-Powerset аксиом устранены (тривиальны или заменены законом). *)
+(** ★ У аксиомы, отличной от Powerset, в таблице стоит не RoleLimit (чтение: восемь устранены). *)
 Lemma eight_axioms_eliminated :
   forall a, a <> Powerset -> tos_verdict a <> RoleLimit.
 Proof.
   intros a Hne Hrl. apply Hne. apply only_powerset_is_role_limit. exact Hrl.
 Qed.
 
-(** Каждая аксиома получает ровно один из трёх вердиктов (тотальность классификации). *)
+(** Каждая аксиома получает хотя бы один из трёх вердиктов (исчерпаемость типа ToSStatus). *)
 Lemma verdict_total :
   forall a, tos_verdict a = Trivial
          \/ (exists l, tos_verdict a = ReplacedBy l)
@@ -180,3 +180,30 @@ Proof.
   split; [ exact verdict_infinity |].
   split; [ exact verdict_choice | exact verdict_foundation ].
 Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                    *)
+(* ===================================================================== *)
+
+(** (Audit of foundation, second reading, step 52, December 2026.)
+    1. The table.  tos_verdict is a table written by hand: nine names of axioms -> a verdict.
+       verdict_infinity, verdict_choice, verdict_foundation, verdict_separation read four of its
+       cells; only_powerset_is_role_limit reads the whole table: the value RoleLimit stands at
+       Powerset and nowhere else.  eight_axioms_eliminated is the contrapositive of one half of
+       it: at a name other than Powerset the table holds a value other than RoleLimit.  The
+       number eight and the elimination are not in its formula.  verdict_total is the
+       exhaustiveness of the type ToSStatus (three constructors): at least one of the three.
+    2. What the verdicts rest on.  The file imports the standard library only.  For Infinity,
+       Separation, Foundation, Choice the comments name files of the project (they exist; the
+       compiler does not check these references).  For Replacement no file is named, and for the
+       three Trivial verdicts (Extensionality, Pairing, Union) there is neither a proof nor a
+       reference: four verdicts of the nine rest on the entry in the table alone.
+    3. The one mathematical statement.  bitvectors_length: the list bitvectors n has length
+       2^n.  That the list holds every bit vector of length n and has no repeats is not stated
+       here; for the same list in the other order it is proved in
+       stdlib/compression/NoUniversalCompression.v (all_strings_spec, all_strings_NoDup).  The
+       uncountability of the full 2^N is a citation, as the header says.
+    4. The header names the genre itself: a synthesis and a classification, not a new theorem.
+       The thesis (decidable mathematics is built without ZFC; exactly one axiom is on the
+       role-limit side) is the reading of the table.
+    PRICE: all 9 statements are closed under the global context. *)

@@ -2,7 +2,7 @@
     Elements: E↔L1, R↔L4, R↔L5, L4+L5 complementarity
     Roles:    each E/R/R component grounded in specific law
     Rules:    from Law of Order paper §4.2.1, §8.5 / ERR Framework §2
-    STATUS:   16 Qed, 0 Admitted, 0 axioms
+    STATUS:   20 Qed, 0 Admitted, 0 axioms (see the closing note)
     Author:   Horsocrates | Date: April 2026
 
     FROM THE PAPER (§4.2.1, Derivation of Three Components):
@@ -18,7 +18,7 @@
     WHAT IS PROVED HERE (audit of the foundation layer, 06.12.2026):
     - the pairing category <-> law is a one-to-one matching of two
       three-element lists of names (err_law_bijection);
-    - in the model of ERRWellFormedness.v, full determinacy is EQUIVALENT to:
+    - full determinacy is defined below as a boolean; in Prop it reads:
       a Role is present, a Rule is present, the system is well-formed
       (fully_determinate_iff). Hence a system of the model with no Role, or
       with no Rule, is never fully determinate (no_role_not_determinate,
@@ -74,7 +74,7 @@ Lemma law_category_roundtrip : forall l : ERRLaw,
   category_law (law_category l) = l.
 Proof. intro l. destruct l; reflexivity. Qed.
 
-(** The correspondence is a BIJECTION *)
+(** The pairing written above is one-to-one *)
 Theorem err_law_bijection :
   (forall c, law_category (category_law c) = c) /\
   (forall l, category_law (law_category l) = l).
@@ -86,7 +86,7 @@ Qed.
 (*  WHAT EACH LAW PROVIDES                                           *)
 (* ================================================================ *)
 
-(** L1 provides: identity, self-sameness → Elements are determinate *)
+(** The formula: x = x in any type. The reading: L1 → Elements are determinate *)
 Definition L1_provides_identity : Prop :=
   forall (A : Type) (x : A), x = x.
 
@@ -105,8 +105,8 @@ Proof. intros A x. reflexivity. Qed.
 (** L5 alone: we know HOW but not WHY → unmotivated order *)
 (** L4 + L5: both → FULL DETERMINACY *)
 
-(** A system is fully determinate when every element has:
-    (a) reason for existence (L4) AND (b) place in structure (L5) *)
+(** A system is fully determinate when it has at least one Role (the L4
+    side), at least one Rule (the L5 side), and is well-formed *)
 Definition is_fully_determinate (S : ERRSystem) : bool :=
   let has_roles := existsb
     (fun i => err_cat_eqb (errs_category S i) Cat_Role)
@@ -150,9 +150,9 @@ Proof.
     + exact Hw.
 Qed.
 
-(** L4 provides: sufficient reason → Roles are justified.
+(** The reading: L4 provides sufficient reason → Roles are justified.
     "An element without purpose is indistinguishable from non-existence."
-    In the model: every fully determinate system carries a Role. *)
+    The formula: a conjunct of the definition — such a system has a Role. *)
 Definition L4_provides_justification : Prop :=
   forall S : ERRSystem, is_fully_determinate S = true ->
     exists i, (i < errs_n_components S)%nat /\ errs_category S i = Cat_Role.
@@ -160,9 +160,9 @@ Definition L4_provides_justification : Prop :=
 Lemma L4_justification : L4_provides_justification.
 Proof. intros S H. apply fully_determinate_iff in H. exact (proj1 H). Qed.
 
-(** L5 provides: order → Rules are deterministic.
+(** The reading: L5 provides order → Rules are deterministic.
     "Rules establish the structure that makes the system a system."
-    In the model: every fully determinate system carries a Rule and is
+    The formula: conjuncts of the definition — such a system has a Rule and is
     well-formed. *)
 Definition L5_provides_structure : Prop :=
   forall S : ERRSystem, is_fully_determinate S = true ->
@@ -256,7 +256,7 @@ Qed.
   This file formalizes §2 of ERR_Framework_Draft.md, §4.2.1 and §8.5 of Law_of_Order.
 
   Key theorems:
-  - err_law_bijection: E↔L1, R↔L4, R↔L5 is a BIJECTION (machine-verified)
+  - err_law_bijection: the hand-written pairing E↔L1, R↔L4, R↔L5 is one-to-one
   - fully_determinate_iff: full determinacy = Role present, Rule present,
     well-formed -- for every system of the model
   - no_role_not_determinate, no_rule_not_determinate: the general form of
@@ -271,3 +271,121 @@ Qed.
   - roles_no_rules (has E+R but no R): INDETERMINATE ✗
   - rules_no_roles (has E+R but no R): POINTLESS ✗
 *)
+
+(* ================================================================ *)
+(*  DECEMBER 2026: WHAT THE PAIRING AND THE DEFINITION DO NOT FIX   *)
+(* ================================================================ *)
+
+(** One-to-one does not single out the pairing: another pairing of the
+    same two lists of names is one-to-one as well. *)
+Definition other_pairing (c : ERRCategory) : ERRLaw :=
+  match c with
+  | Cat_Element => Law_L4_SufficientReason
+  | Cat_Role => Law_L1_Identity
+  | Cat_Rule => Law_L5_Order
+  end.
+
+Definition other_pairing_back (l : ERRLaw) : ERRCategory :=
+  match l with
+  | Law_L1_Identity => Cat_Role
+  | Law_L4_SufficientReason => Cat_Element
+  | Law_L5_Order => Cat_Rule
+  end.
+
+Theorem another_pairing_is_also_one_to_one :
+  (forall c, other_pairing_back (other_pairing c) = c) /\
+  (forall l, other_pairing (other_pairing_back l) = l) /\
+  other_pairing Cat_Element <> category_law Cat_Element.
+Proof.
+  split; [ intro c; destruct c; reflexivity | ].
+  split; [ intro l; destruct l; reflexivity | ].
+  discriminate.
+Qed.
+
+(** A component of a given category is present. *)
+Definition has_cat (S : ERRSystem) (c : ERRCategory) : Prop :=
+  exists i, (i < errs_n_components S)%nat /\ errs_category S i = c.
+
+(** The definition of full determinacy does not ask for an Element: a
+    system of one Role and one Rule is fully determinate. *)
+Definition role_and_rule_only : ERRSystem := mkERRSys 2
+  (fun i => match i with 0%nat => Cat_Role | _ => Cat_Rule end)
+  (fun _ _ => false).
+
+Theorem full_determinacy_does_not_ask_for_an_element :
+  is_fully_determinate role_and_rule_only = true /\
+  ~ has_cat role_and_rule_only Cat_Element.
+Proof.
+  split; [ vm_compute; reflexivity | ].
+  intros [i [Hi Hc]]. destruct i as [| [| i]]; simpl in Hi, Hc; try discriminate; lia.
+Qed.
+
+(** Nor does it read what refers to what: nat_system is fully
+    determinate, and no component of it refers to any other. *)
+Theorem nat_system_is_fully_determinate_with_no_reference_at_all :
+  is_fully_determinate nat_system = true /\
+  (forall i j, errs_references nat_system i j = false).
+Proof. split; [ exact nat_fully_determinate | intros i j; reflexivity ]. Qed.
+
+(** The three conditions of fully_determinate_iff are independent: each
+    of them fails alone while the other two hold. *)
+Definition self_ref_pair : ERRSystem := mkERRSys 2
+  (fun i => match i with 0%nat => Cat_Role | _ => Cat_Rule end)
+  (fun i j => (i =? 0)%nat && (j =? 0)%nat).
+
+Theorem each_of_the_three_conditions_can_fail_alone :
+  (~ has_cat rules_no_roles Cat_Role /\ has_cat rules_no_roles Cat_Rule /\
+   is_well_formed rules_no_roles = true) /\
+  (has_cat roles_no_rules Cat_Role /\ ~ has_cat roles_no_rules Cat_Rule /\
+   is_well_formed roles_no_rules = true) /\
+  (has_cat self_ref_pair Cat_Role /\ has_cat self_ref_pair Cat_Rule /\
+   is_well_formed self_ref_pair = false).
+Proof.
+  split; [ | split ].
+  - split; [ | split ].
+    + intros [i [Hi Hc]]. destruct i as [| [| i]]; simpl in Hi, Hc; try discriminate; lia.
+    + exists 1%nat. split; [ simpl; lia | reflexivity ].
+    + vm_compute; reflexivity.
+  - split; [ | split ].
+    + exists 1%nat. split; [ simpl; lia | reflexivity ].
+    + intros [j [Hj Hc]]. destruct j as [| [| j]]; simpl in Hj, Hc; try discriminate; lia.
+    + vm_compute; reflexivity.
+  - split; [ | split ].
+    + exists 0%nat. split; [ simpl; lia | reflexivity ].
+    + exists 1%nat. split; [ simpl; lia | reflexivity ].
+    + vm_compute; reflexivity.
+Qed.
+
+(* ================================================================ *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD               *)
+(* ================================================================ *)
+
+(** (Audit of foundation, second reading, step 52, December 2026.)
+    1. The pairing.  category_law and law_category are two tables
+       written by hand; err_law_bijection says that they undo each
+       other.  One-to-one does not single the pairing out: another
+       pairing of the same names is one-to-one as well
+       (another_pairing_is_also_one_to_one).  Which law grounds which
+       category is the argument of the paper.
+    2. L1.  L1_provides_identity is x = x for a term of any type; it
+       names no element and no system of the model.  That Elements are
+       determinate by L1 is the reading.
+    3. Full determinacy.  is_fully_determinate is defined in this file
+       as: a Role is present, a Rule is present, the system is
+       well-formed.  fully_determinate_iff carries this definition from
+       bool to Prop; L4_provides_justification and L5_provides_structure
+       return its conjuncts; no_role_not_determinate and
+       no_rule_not_determinate are their contrapositives.  The laws L4
+       and L5 are the names of the two sides.
+    4. What the definition does not read.  It does not ask for an
+       Element (full_determinacy_does_not_ask_for_an_element), and it
+       does not ask every element to have a reason and a place:
+       nat_system is fully determinate with no reference between its
+       components (nat_system_is_fully_determinate_with_no_reference_at_all).
+       The three conditions are independent
+       (each_of_the_three_conditions_can_fail_alone).
+    5. In no formula of this file: the grounding of the triad in the
+       laws (Elements <- L1, Roles <- L4, Rules <- L5), the removal of
+       arbitrariness of grounds and of structure.  They are the
+       argument of the paper, as the header says.
+    PRICE: all 20 statements are closed under the global context. *)

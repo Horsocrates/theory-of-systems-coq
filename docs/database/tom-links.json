@@ -28741,7 +28741,7 @@
    1060
   ],
   "auto": true,
-  "file_sha": "d53cb62eb1a8cf8067b975d466051e27dbc98eaf"
+  "file_sha": "4f7c8baded36e22f3a9c5cf361266f3bb2959853"
  },
  {
   "batch": "audit-part-01",
@@ -28762,7 +28762,7 @@
   "lines": [
    1060
   ],
-  "file_sha": "d53cb62eb1a8cf8067b975d466051e27dbc98eaf"
+  "file_sha": "4f7c8baded36e22f3a9c5cf361266f3bb2959853"
  },
  {
   "batch": "audit-part-01",
@@ -149924,7 +149924,7 @@
   "lines": [
    177
   ],
-  "file_sha": "d53cb62eb1a8cf8067b975d466051e27dbc98eaf"
+  "file_sha": "4f7c8baded36e22f3a9c5cf361266f3bb2959853"
  },
  {
   "batch": "audit-part-10",
@@ -152066,7 +152066,7 @@
   "lines": [
    177
   ],
-  "file_sha": "d53cb62eb1a8cf8067b975d466051e27dbc98eaf"
+  "file_sha": "4f7c8baded36e22f3a9c5cf361266f3bb2959853"
  },
  {
   "batch": "audit-part-10",
@@ -152084,7 +152084,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "Статус назван честно. Файлы, названные у вердиктов-якорей (P4_Eliminates_Infinity.v, P4_Eliminates_AC.v, P4ProhibitsImpredicative.v, P1_no_self_membership в TheoryOfSystems_Core_ERR.v), — Closed. В перечне «образующих» шапки есть P4_Eliminates_Pi11.v с Parameter eval_program; вердикт Replacement файла не называет.",
-  "file_sha": "d53cb62eb1a8cf8067b975d466051e27dbc98eaf"
+  "file_sha": "4f7c8baded36e22f3a9c5cf361266f3bb2959853"
  },
  {
   "batch": "audit-part-10",
@@ -152105,7 +152105,7 @@
   "lines": [
    177
   ],
-  "file_sha": "d53cb62eb1a8cf8067b975d466051e27dbc98eaf"
+  "file_sha": "4f7c8baded36e22f3a9c5cf361266f3bb2959853"
  },
  {
   "batch": "audit-part-10",
@@ -152126,7 +152126,7 @@
   "lines": [
    177
   ],
-  "file_sha": "d53cb62eb1a8cf8067b975d466051e27dbc98eaf"
+  "file_sha": "4f7c8baded36e22f3a9c5cf361266f3bb2959853"
  },
  {
   "batch": "audit-part-10",
