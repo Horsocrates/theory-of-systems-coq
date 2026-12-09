@@ -3,12 +3,12 @@
     Elements: the three geometric DOF counts of a 4D metric — antisymmetric 6, symmetric 10,
               Riemann 20 — and the mixing value each yields under L1.
     Roles:    each rank plays "the geometric sector U(1)_Y (depth-2, geometric) mixes into".
-    Rules:    L1 (equal weight per DOF) => sin²θ = a/(a+b); the rule fixes the FORM, not the rank b.
-    STATUS:   20 Qed, 0 Admitted, 0 new axioms
+    Rules:    sin²θ = a/(a+b) by definition (the reading: L1, equal weight per DOF); b is not fixed.
+    STATUS:   24 Qed, 0 Admitted, 0 new axioms (what the formulas hold: the closing note)
     Author:   Horsocrates | Date: March 2026  (rank-honesty rollback: June 2026)
 
     +-- WHERE THE 3/13 "DERIVATION" SILENTLY BECOMES A FIT --------------------------------+
-    | sin²θ_W = a/(a+b) with a = dim SU(2) = 3 (forced) and b = the geometric sector.       |
+    | sin²θ_W = a/(a+b) with a = dim SU(2) = 3 (literal) and b = the geometric sector.      |
     | The single unforced step is the RANK of b. A 4D metric has THREE canonical            |
     | geometric DOF counts, all equally "geometric", differing only by tensor rank:         |
     |     antisymmetric rank-2   b = D(D-1)/2    = 6   (Lorentz/isometry algebra so(3,1))    |
@@ -26,13 +26,13 @@
 
     ============ E/R/R разбор (of the problem-point itself) ============
       Elements : три геометрических счёта 4D-метрики — антисим 6, сим 10, Риман 20 (каждый сам система:
-                 Element D=4 + операция ранга-тензора); числитель a=3=dim SU(2) (вынужден).
+                 Element D=4 + операция ранга-тензора); числитель a=3=dim SU(2) (здесь литерал).
       Roles    : каждый ранг играет роль «геометрический сектор, в который подмешивается U(1)_Y (глубина-2)».
       Rules    : L1 (равный вес) фиксирует ФОРМУ a/(a+b), но НЕ ранг b. {6,10,20} -> {1/3, 3/13, 3/23}.
       ДИАГНОСТИКА (P4 + L4): rank_underdetermined показывает, что L1 ОДНА не фиксирует ранг b — но это
       НЕ «свободный выбор». По L4 (Law_of_SufficientReason) основание само-обосновано; по
       JustificationRegress всякое обоснованное опирается на ≥1 ПОСТУЛАТ (grounded_needs_posit), а «ноль
-      параметров / из ничего» — role-limit (from_nothing_ungrounded). Протолкнув вглубь: ранг СВОДИТСЯ
+      параметров / из ничего» — role-limit (from_nothing_ungrounded). Чтение, не формула: ранг СВОДИТСЯ
       локальностью (6=изометрии, 20=кривизна — другие объекты), а неустранимые постулаты 3/13 суть P1 +
       карта depth→gauge (②). Узел: forced(форма+числитель) ⟂ posit(карта depth→gauge); датум лишь
       ПОДТВЕРЖДАЕТ ранг, не создаёт его. Уровень: `синтез+наблюдение`. Честная задача — СЧИТАТЬ постулаты,
@@ -74,10 +74,10 @@ Lemma lorentz_dim_4 : lorentz_dim 4 = 6%nat.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  sin²θ FOR EACH RANK (all three are RULE-ADMISSIBLE)                *)
+(*  sin²θ FOR EACH RANK (the three ranks are given by a list)          *)
 (* ================================================================== *)
 
-(** L1 mixing: numerator a = gauge DOF, denominator a + b = gauge + geometric DOF. *)
+(** The form a/(a+b) (the reading: L1 mixing): a = gauge DOF, a + b = gauge + geometric DOF. *)
 Definition sin2_with_ambient (gauge_dim ambient_dim : nat) : Q :=
   inject_Z (Z.of_nat gauge_dim) /
   inject_Z (Z.of_nat (gauge_dim + ambient_dim)).
@@ -158,7 +158,7 @@ Proof. unfold sin2_with_ambient, sin2_observed, Qlt. simpl. lia. Qed.
 Lemma lorentz_too_large : sin2_with_ambient 3 6 > sin2_observed.
 Proof. unfold sin2_with_ambient, sin2_observed, Qlt. simpl. lia. Qed.
 
-(** The antisymmetric rank IS a subspace relation (so(3,1) contains the SU(2) generators);
+(** The formula: 3 <= 6, two numbers.  The reading: so(3,1) contains the SU(2) generators;
     this is the kernel of the old "double-counting" story — true as set inclusion, but it does
     not RULE OUT the antisymmetric rank, it only motivates one verbal preference among many. *)
 Lemma SU2_inside_Lorentz : (3 <= 6)%nat.
@@ -194,13 +194,13 @@ Proof. unfold alpha_EM, kappa. vm_compute. reflexivity. Qed.
     choices: a posit is self-grounding, every grounded claim needs ≥1 posit (grounded_needs_posit),
     and "zero parameters / from nothing" is the role-limit error (from_nothing_ungrounded).  Pushed
     deep, 3/13's irreducible posits are P1 (the form) + the depth→gauge map (family ②); the rank
-    REDUCES via locality (6=isometries, 20=curvature are different objects), so it is not an extra
+    REDUCES via locality (the reading; 6=isometries, 20=curvature: other objects), so not an extra
     parameter — the datum confirms it, it does not create it.  Honest task: COUNT posits, not zero
     them.  Level: synthesis + observation. *)
 Theorem ten_is_data_selected_not_rule_forced :
   (* forced GIVEN the rank *)
   sin2_rank 10 == 3#13
-  (* L1 alone does not fix the rank (underdetermined; reduced by locality, not a free parameter) *)
+  (* the form does not fix the rank: three ranks, three values (locality is the reading) *)
   /\ (sin2_rank 6 == 1#3 /\ sin2_rank 20 == 3#23 /\ ~ (1#3 == 3#13) /\ ~ (3#13 == 3#23))
   (* and the datum confirms the symmetric rank *)
   /\ filter (fun b => in_window (sin2_rank b)) [6;10;20]%nat = [10%nat].
@@ -211,3 +211,86 @@ Proof.
       intro H; vm_compute in H; discriminate H.
   - exact only_symmetric_in_window.
 Qed.
+
+(* ================================================================== *)
+(*  DECEMBER 2026: ALL RANKS, AND WHAT THE VALUE 3/13 FIXES           *)
+(* ================================================================== *)
+
+(** The form as a fraction: a/(a+b). *)
+Lemma sin2_with_ambient_frac : forall a b : nat, (0 < a + b)%nat ->
+  sin2_with_ambient a b == Z.of_nat a # Pos.of_nat (a + b).
+Proof.
+  intros a b H. unfold sin2_with_ambient.
+  rewrite (Qmake_Qdiv (Z.of_nat a) (Pos.of_nat (a + b))).
+  assert (E : Z.pos (Pos.of_nat (a + b)) = Z.of_nat (a + b)).
+  { rewrite <- positive_nat_Z. rewrite Nat2Pos.id by lia. reflexivity. }
+  rewrite E. reflexivity.
+Qed.
+
+(** With content: the window selects the rank among ALL natural numbers, not only among the
+    three of the list. *)
+Theorem among_all_ranks_only_ten_is_in_the_window : forall b : nat,
+  in_window (sin2_rank b) = true <-> b = 10%nat.
+Proof.
+  intro b. split.
+  - intro H. unfold in_window in H. apply andb_true_iff in H. destruct H as [H1 H2].
+    apply Qle_bool_iff in H1. apply Qle_bool_iff in H2.
+    assert (L : sin2_observed - (1#100) == 2212 # 10000) by (vm_compute; reflexivity).
+    assert (U : sin2_observed + (1#100) == 2412 # 10000) by (vm_compute; reflexivity).
+    rewrite L in H1. rewrite U in H2.
+    unfold sin2_rank in H1, H2.
+    rewrite (sin2_with_ambient_frac 3 b) in H1 by lia.
+    rewrite (sin2_with_ambient_frac 3 b) in H2 by lia.
+    unfold Qle in H1, H2. cbn [Qnum Qden] in H1, H2.
+    assert (E : Z.pos (Pos.of_nat (3 + b)) = Z.of_nat (3 + b)).
+    { rewrite <- positive_nat_Z. rewrite Nat2Pos.id by lia. reflexivity. }
+    rewrite E in H1, H2. lia.
+  - intro E. subst b. vm_compute. reflexivity.
+Qed.
+
+(** With content: what the value 3/13 fixes — the ratio of the two counts, 3 : 10, and nothing
+    more. *)
+Theorem the_value_3_13_fixes_the_ratio_and_nothing_more : forall a b : nat, (0 < a + b)%nat ->
+  (sin2_with_ambient a b == 3 # 13 <-> (10 * a = 3 * b)%nat).
+Proof.
+  intros a b H. rewrite (sin2_with_ambient_frac a b H). unfold Qeq. cbn [Qnum Qden].
+  assert (E : Z.pos (Pos.of_nat (a + b)) = Z.of_nat (a + b)).
+  { rewrite <- positive_nat_Z. rewrite Nat2Pos.id by lia. reflexivity. }
+  rewrite E. lia.
+Qed.
+
+(** An instance from this file's own counts: the two other counts, 6 and 20, taken as the pair
+    (a, b), give the same value as (3, 10): 6/26 = 3/13. *)
+Theorem the_two_other_counts_together_give_3_13 :
+  sin2_with_ambient (lorentz_dim 4) (riemann_dim 4) == sin2_with_ambient 3 (sym_tensor_dim 4).
+Proof. vm_compute. reflexivity. Qed.
+
+(* ================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                 *)
+(* ================================================================== *)
+
+(** (Audit of foundation, second reading, step 51, December 2026.)
+    1. The three counts.  sym_tensor_dim, riemann_dim and lorentz_dim are three formulas of D; at
+       D = 4 they give 10, 20 and 6.  That these are the geometric counts of a 4D metric and that
+       all three are admissible is said in words: admissibility is not a predicate of this file,
+       the three ranks are given by a list.
+    2. The form.  sin2_with_ambient a b is a/(a+b) by its definition (sin2_with_ambient_frac);
+       sin2_rank b is its value at a = 3.  The law L1 is in no formula; the numerator 3 is a
+       literal (its selection by the datum: SinThetaWDerivationStatus.only_su2_selected).
+    3. Three ranks, three values: sin2_metric, sin2_riemann, sin2_lorentz; the same three
+       equalities stand in three_ranks_distinct_values, rank_underdetermined and the capstone.
+    4. The datum.  only_symmetric_in_window: of the list 6, 10, 20 only 10 lands in the window of
+       1/100 around 2312/10000.  For all ranks at once
+       (among_all_ranks_only_ten_is_in_the_window): with the numerator 3 the window fixes the
+       rank among all natural numbers.
+    5. What the value fixes (the_value_3_13_fixes_the_ratio_and_nothing_more):
+       sin2_with_ambient a b is 3/13 exactly when 10 a = 3 b — the ratio 3 : 10 of the two counts
+       and nothing more.  The two other counts of this file, taken as the pair, give the same
+       value: 6/(6+20) = 3/13 (the_two_other_counts_together_give_3_13).
+    6. SU2_inside_Lorentz is 3 <= 6, a comparison of two numbers.  alpha_over_kappa_is_identity
+       is an identity of the definitions, as its comment says.
+    7. The reading: L1 gives the form; the rank reduces via locality; the posits are counted
+       (stdlib/JustificationRegress.v, not imported).  The header says in words both that the
+       rank is a data-selected identification and that it reduces via locality; the formulas
+       hold items 1-6 and contain no statement about locality.
+    PRICE: all 24 statements are closed under the global context. *)

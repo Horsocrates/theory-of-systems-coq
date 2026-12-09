@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5566 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
+**422 files / 5581 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -2004,11 +2004,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Dimension D, metric/gauge/total DOF (10/3/13), sin^2/kappa/alpha from DOF, sin^2 = 3/13, kappa = 1/10, alpha_EM = 3/130, alpha_inv > 43, sin^2 matches experiment, error < 1 per-mille.
 - **Role.** SM-physics leaf (DOF-ratio constants). sin^2(theta_W)=3/13 OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ степени свободы (метрика 10 / калибровка 3 / всего 13). _Roles:_ константы = роли-отношения DOF (sin²θ_W, kappa, alpha). _Rules:_ sin2_is_3_over_13; kappa_is_1_over_10; alpha_EM_is_3_over_130. _P4:_ конечный подсчёт DOF (Element); sin²θ_W=3/13 OVER-BRANDED (древесная оценка ~0.19% от PDG, не предсказание).
 - **Classical counterpart.** Writing sin^2(theta_W) and alpha as degree-of-freedom ratios at tree level is a known relation; NEW only as a rational instance — and sin^2(theta_W)=3/13, kappa=1/10, alpha=3/130 are OVER-BRANDED tree estimates.
 - **Tags.** foundation, weinberg-angle, 3/13, over-branded, methods
+- **Notes.** 09.12.2026 (аудит foundation, шаг 51, слово автора «Все А - делай»: 264-а): слова приведены к формулам на 11 строках. Что держат формулы: D = 4, n_metric = 10, n_gauge = 3, n_total = 13 — определения, леммы их вычисляют; sin2_from_DOF есть n_gauge / n_total по определению — форма a/(a+b) вписана в определение; закон L1 в формулы не входит, L1 стоит только в имени rank_underdetermined_by_L1 (литералы 6, 10, 20 дают 1/3, 3/13, 3/23); kappa_from_DOF и alpha_EM_from_DOF заданы определениями, alpha_EM_inv_gt_43 сравнивает два литерала; сравнения с измеренным значением alpha нет. Новое (всё без аксиом): sin2_at_rank_frac — значение на ранге b есть 3/(3+b); the_value_determines_the_rank — разные ранги дают разные значения, для всех рангов; three_thirteenths_exactly_at_rank_ten — 3/13 стоит ровно на ранге 10: значение и ранг фиксируют друг друга; sin2_from_DOF_is_the_value_at_rank_n_metric — связка двух определений; the_rank_ten_value_is_within_one_permille_of_the_datum — модуль разности с 2312/10000 меньше 1/1000, одной формулой; the_inverse_of_alpha_from_DOF — обратная к alpha_EM_from_DOF равна 130/3 и больше 43. В формулы файла не входят: числа 6 и 20 как счёты 4D-метрики и отбор по данным среди трёх рангов (стоят в MetricDOFJustification.v), локальность, счёт постулатов (stdlib/JustificationRegress.v не подключён) — это чтение. В новом разделе подключён Qabs стандартной библиотеки. Утверждений 12 → 18, все «Closed under the global context».
 
 **Lemmas (2):**
 
@@ -3806,15 +3807,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #295 - `src/foundation/L1_DoublyStochastic.v` - score 3 (new-framing)
 
-**L1 doubly-stochastic over Q: L1 (stability) implies doubly-stochastic (vein D root)**
+**A matrix keeps the uniform distribution exactly when its columns sum to 1; with rows summing to 1 it is doubly stochastic; the reading of the premise: L1 (vein D root)**
 
 - **Topic.** A matrix, row/col sums, row/col-stochastic, doubly-stochastic, uniform, is-stationary, L1 doubly-stochastic, L1 implies DS (2x2/3x3), concrete T_2x2/T_3x3/T_sym (all DS) and T_asym (not col-stochastic).
 - **Role.** Vein-D root (L1 -> doubly-stochastic; feeds the Cayley/unistochastic thread). One of the larger foundation files (Q22). Self-contained (QArith).
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ переходные матрицы; строчные/столбцовые суммы. _Roles:_ L1 (стабильность) = роль, влекущая бистохастичность; равномерное стационарно. _Rules:_ L1_implies_DS; uniform_stationary; doubly_stochastic. _P4:_ конечные матрицы над Q (Element); L1 (стабильность) ⟹ бистохастика (равномерное стационарно) — корень вены D.
 - **Classical counterpart.** That a transition matrix with uniform stationary distribution is doubly-stochastic (Birkhoff) is classical; NEW is the ToS framing that L1 (stability) IMPLIES doubly-stochasticity, with concrete 2x2/3x3/symmetric instances (vein D root).
 - **Tags.** foundation, L1, doubly-stochastic, vein-D, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 51, слово автора «Все А - делай»: 265-а): слова приведены к формулам на 3 строках. Что держат формулы: L1_doubly_stochastic — если равномерное распределение стационарно для T (N > 0), суммы столбцов равны 1; посылка row_stochastic доказательством не читается; L1_implies_DS переносит посылку о строках в заключение; примеры T_2x2 и T_3x3 бистохастичны (каждый показан дважды), T_sym a бистохастична при всяком a, T_asym имеет суммы строк 1 и не имеет сумм столбцов 1. Новое (всё без аксиом): uniform_pos; keeping_the_uniform_is_exactly_column_sums_one — при N > 0 равномерное распределение стационарно тогда и только тогда, когда суммы столбцов равны 1 (без посылки о строках); doubly_stochastic_iff_rows_and_keeping_the_uniform — теорема файла как равносильность; T_asym_does_not_keep_the_uniform; T_asym_t и keeping_the_uniform_does_not_give_the_rows — транспонированная матрица сохраняет равномерное распределение, а суммы её строк 12/10 и 8/10: две посылки друг друга не заменяют. Чтение: L1 (нет привилегированного узла) даёт стационарность равномерного распределения; этот шаг в формулы файла не входит — стационарность есть посылка. Соседи: equipartition_of_undistinguished (EquipartitionFromL4.v — равные веса с суммой 1 суть 1/N, посылка там прочитана как L4), случай 2x2 в ConnectionClosesGap.v, таблица вилки в DoublyStochasticForkBridge.v. Утверждений 22 → 27, все «Closed under the global context».
 
 **Lemmas (2):**
 
@@ -4605,15 +4607,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #322 - `src/foundation/MetricDOFJustification.v` - score 2 (methods)
 
-**Why n_metric=10 not 20/6 — and the over-branded sin^2(theta_W)=3/13 claim**
+**Three counts of a 4D metric (6, 10, 20) give three values of a/(a+b); with the numerator 3 the window around the datum fixes the rank 10 among all ranks; the value 3/13 fixes the ratio 3 : 10 only (the over-branded sin^2(theta_W)=3/13 claim)**
 
 - **Topic.** Proves the 4D DOF counts (sym=10, Riemann=20, Lorentz=6), computes sin2_with_ambient(3,ambient) for each, and argues only ambient=10 gives 3/13 ~ 0.2308 within 1% of the observed 0.2312, plus a kappa-chain alpha_EM/kappa = sin^2(theta_W).
 - **Role.** Self-contained (QArith/Qabs/Lia/ZArith/Lqa). Companion to LevelStructure.v; the numerical core of the project's most over-branded physics claim. No downstream dependents.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith/Qabs/Lia/ZArith/Lqa
 - **E/R/R.** _Elements:_ sym_tensor_dim/riemann_dim/lorentz_dim; sin2_with_ambient; kappa, alpha_EM. _Roles:_ U(1)_Y действует на КОМПОНЕНТЫ метрики (симм. тензор), не на производные/изометрии. _Rules:_ локальная симметрия поточечна => Level 0 => ambient=10; только 10 даёт 3/13. _P4:_ конечные Q-вычисления (Element); 'только метрика совпадает с опытом' — подгонка ambient под желаемое число.
 - **Classical counterpart.** Symmetric-tensor (10), Riemann (20), Lorentz (6) DOF counts and a Weinberg-angle ratio are standard; this file's sin^2(theta_W)=3/13 'matching experiment' is an OVER-BRANDED numerical coincidence — the ambient count 10 is hand-picked precisely because only it yields 3/13.
 - **Tags.** foundation, weinberg-angle, 3/13, overbranded, methods
+- **Notes.** 09.12.2026 (аудит foundation, шаг 51, слово автора «Все А - делай»: 266-а): слова приведены к формулам на 10 строках; рамка шапки сохранила ширину. Что держат формулы: sym_tensor_dim, riemann_dim, lorentz_dim — три формулы от D, при D = 4 дают 10, 20, 6; допустимость трёх рангов предикатом не записана — ранги заданы списком; sin2_with_ambient a b есть a/(a+b) по определению, sin2_rank b — его значение при a = 3; закон L1 в формулы не входит, числитель 3 — литерал (его отбор по данным: only_su2_selected в SinThetaWDerivationStatus.v); три ранга дают три значения 1/3, 3/13, 3/23; only_symmetric_in_window — из списка 6, 10, 20 в окно 1/100 вокруг 2312/10000 попадает только 10; SU2_inside_Lorentz — неравенство 3 <= 6; alpha_over_kappa_is_identity — тождество определений. Новое (всё без аксиом): sin2_with_ambient_frac; among_all_ranks_only_ten_is_in_the_window — при числителе 3 окно выбирает ранг 10 среди всех натуральных чисел; the_value_3_13_fixes_the_ratio_and_nothing_more — форма даёт 3/13 ровно тогда, когда 10 a = 3 b: значение фиксирует отношение двух счётов 3 : 10 и ничего больше; the_two_other_counts_together_give_3_13 — два других счёта файла, 6 и 20, взятые парой, дают то же значение: 6/26 = 3/13. Чтение: L1 даёт форму, ранг сводится локальностью, постулаты считаются (stdlib/JustificationRegress.v не подключён); шапка словами говорит и «ранг — отождествление, выбранное данными», и «ранг сводится локальностью» — утверждения о локальности среди формул нет. Утверждений 20 → 24, все «Closed under the global context».
 
 **Lemmas (5):**
 
