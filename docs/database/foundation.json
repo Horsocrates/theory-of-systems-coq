@@ -4658,10 +4658,10 @@
     "path": "src/foundation/L5CausalOrder.v",
     "cluster": "foundation",
     "classical_counterpart": "That causal precedence is a partial order (reflexive, antisymmetric, transitive) with spacelike events incomparable and no backward causation is standard causal-set theory; NEW is deriving it from L5.",
-    "title": "L5 causal order over Q: causal precedence is a partial order (from L5)",
+    "title": "The cone precedence on events (site, stage) is a partial order and is not total; it is the reachability by unit steps; incomparable = spacelike; a cone of any speed is a partial order too; the reading: L5 order is the causal structure",
     "topic": "A causal event, causally-precedes, reflexive/antisymmetric/transitive, causal is a partial order, no backward, origin/far event, spacelike not causal / incomparable, a next event, timelike causal, and the L5 causal synthesis.",
     "role": "L5-law leaf (L5 -> causal partial order; with CausalStructureSynthesis). Self-contained.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "причинные события; причинное предшествование.",
@@ -4682,7 +4682,8 @@
       "claim": "L5-причинный порядок над Q: причинное предшествование = частичный порядок (рефлексивен/антисимметричен/транзитивен) из L5, пространственноподобные несравнимы, нет обратной причинности.",
       "caveat": "Причинность как частичный порядок — causal-set теория; вклад — её вывод из L5, не новый результат."
     },
-    "tags": ["foundation", "L5", "causal-order", "new-framing"]
+    "tags": ["foundation", "L5", "causal-order", "new-framing"],
+    "notes": "09.12.2026 (аудит foundation, шаг 49, слово автора «Все А - делай»: 256-а): слова приведены к формулам на 11 строках. Что держат формулы: событие — пара (узел, этап); causally_precedes задано определением — этап не убывает и сдвиг по узлам не больше сдвига по этапам (конус скорости 1 на прямой из узлов); обе части вписаны, L5 и P4 — чтение двух частей. Теоремы: отношение — частичный порядок (causal_is_partial_order) и не полон (spacelike_incomparable); no_backward — отрицание первой части определения. Новое (всё без аксиом): ce_eq, causal_antisymmetric_eq — антисимметрия как равенство событий; ce_spacelike и spacelike_is_incomparability — два события несравнимы ровно тогда, когда сдвиг по узлам больше сдвига по этапам; unit_step, unit_step_precedes, cone_is_reached_in_n_steps и causal_precedence_is_reachability_by_unit_steps — предшествование равносильно достижимости конечным числом единичных шагов (один этап вперёд, не больше одного узла в сторону): граница конуса есть то, что порождает местное правило шага, выбором остаётся правило; cone_of_speed, causally_precedes_is_the_cone_of_speed_one, every_speed_gives_a_partial_order, the_partial_order_properties_do_not_choose_the_speed — конус любой скорости есть частичный порядок, отношение файла есть конус скорости 1, конусы различаются. Перехода от закона L5 к этому отношению в формулах файла нет; «L5 order IS the causal structure» названо чтением. Соседи: causal_precedence_is_the_sign_of_the_interval (CausalStructureSynthesis.v), causal_le_is_causally_precedes (ObserverSystemTime.v). Итоговая заметка в конце файла. 10 -> 20 Qed."
   },
   {
     "num": 309,
@@ -5709,10 +5710,10 @@
     "path": "src/foundation/NestedDimensionsOpenTower.v",
     "cluster": "foundation",
     "classical_counterpart": "A well-founded successor tower (like the natural numbers / unbounded ordinals) with finite-depth elements but no maximum is standard; NEW only as a reframing reading the Level nesting tower as 'dimensions with transitions', an instance of the project flagship 'X = open process, not a completed object'.",
-    "title": "Nesting tower as open process of dimensions: finite depth (Element), no maximum (role-limit)",
+    "title": "On a copy of the levels: every level has a finite depth and there is no greatest level; descend after ascend is the identity, and on the order of the levels descend is the lower adjoint of ascend; the reading: the nesting tower as an open process of dimensions (Element / role-limit)",
     "topic": "Reads the Level tower as dimensions: dimension=nesting depth, ascend=embed (up one), descend=forget (down one) with descend.ascend=id; containment strictly monotone in depth; you can always ascend (open up), L1 is the floor, no maximal level exists, yet every level has finite depth reached from L1.",
     "role": "Self-contained (Arith/Lia; Level replicated from Core_ERR to stay leaf-clean). Metaphysics-hint file; relates to DimensionRoleLimit/LevelStructure/LevelFunctors but formalizes the tower-as-process itself. No downstream dependents.",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith", "Stdlib: Lia"],
     "err": {
       "elements": "уровни L1, LS L1, LS(LS L1)... — ступени; база L1 = дно; каждый достижим из базы за КОНЕЧНО шагов.",
@@ -5736,7 +5737,8 @@
       "claim": "Читает башню вложенности Level как 'измерения с переходами': конечная глубина каждого (Element) + отсутствие максимума (role-limit) => измерения суть ОТКРЫТЫЙ ПРОЦЕСС (флагман 'X = процесс').",
       "caveat": "Свойства фундированной башни с преемником, конечной глубиной и без максимума — стандартны (как nat/неограниченные ординалы); все доказательства тривиальны (lia/reflexivity). Формализуется СТРУКТУРА башни, не физический механизм перехода между пространственными измерениями. Уровень — обрамление, не результат. 0 аксиом, header совпадает (12 Qed)."
     },
-    "tags": ["foundation", "nesting", "dimension", "open-process", "new-framing"]
+    "tags": ["foundation", "nesting", "dimension", "open-process", "new-framing"],
+    "notes": "09.12.2026 (аудит foundation, шаг 49, слово автора «Все А - делай»: 257-а): слова приведены к формулам на 8 строках. Что держат формулы: Level здесь — копия типа уровней ядра, dimension — второе имя глубины; порядок строго растёт с глубиной (level_lt_depth), над каждым уровнем есть следующий (can_always_ascend), ниже L1 ничего нет (floor_L1), наибольшего уровня нет (no_maximal_level), каждый уровень получается из L1 за число шагов, равное глубине (reached_from_base). Те же факты на уровнях ядра: no_universal_level (TransfiniteInductionLevel.v); level_is_iterated_LS, LS_is_next_level, ascent_has_no_top, level_lt_iff_depth_lt (LevelAscent.v). descend_ascend — односторонняя обратность descend (ascend l) = l (descend_LS — та же формула); категорий и функторов в файле нет. Новое (всё без аксиом): tower_le («не выше»); вспомогательные depth_injective, depth_lt_level_lt, tower_le_iff_depth_le, depth_descend; descend_is_below_iff_below_ascend — на порядке уровней спуск от l не выше m ровно тогда, когда l не выше подъёма от m (в этом направлении пара сопряжена); ascend_below_is_not_below_descend_at_the_floor — в другом направлении условие у дна не выполняется; ascend_has_no_upper_adjoint — у подъёма нет верхнего сопряжённого вовсе; ascend_descend_above_the_floor, ascend_descend_moves_the_floor — вторая композиция возвращает уровень выше дна и сдвигает дно. Сопряжённость embed ⊣ forget систем соседних уровней — предмет LevelAdjunction.v (поточечно, для систем, допускающих забывание). «Башня измерений — открытый процесс» названо чтением; физический механизм перехода не заявлен. Итоговая заметка в конце файла. 12 -> 21 Qed."
   },
   {
     "num": 331,
