@@ -1,8 +1,8 @@
 (** * StatusFromERR.v — Status Machine: L5-resolution assigns PrimaryMax
     Elements: compare_entities, find_primary, assign_all_statuses
-    Roles:    PrimaryMax = unique winner via L5 (leftmost among max weight)
-    Rules:    weight comparison + legacy_idx tie-breaking = L5-Resolution
-    STATUS:   11 Qed, 0 Admitted, 0 new axioms
+    Roles:    PrimaryMax = the entity whose id equals the id of the selected one (the reading: L5)
+    Rules:    weight comparison + legacy_idx tie-breaking (the reading: L5-Resolution)
+    STATUS:   17 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE STATUS MACHINE:
@@ -13,12 +13,12 @@
     Step 3: If tie: L5-Resolution = leftmost (minimum legacy_idx)
     Step 4: Winner = PrimaryMax. Equal weight = SecondaryMax. Rest = Candidate.
 
-    THREE INVARIANTS (Coq-proven, runtime-verified):
-    1. Uniqueness: at most one PrimaryMax
+    THREE INVARIANTS (what each formula holds: the closing note at the end):
+    1. Uniqueness: at most one PrimaryMax — with distinct ids (the last section)
     2. Stability: Invalid cannot become PrimaryMax
-    3. Zero-Gate Law: gate=0 → weight=0
+    3. Zero-Gate Law: gate=0 → status Invalid (gate=0 → weight=0: ERRProcess.v)
 
-    This mirrors regulus/core/status_machine.py EXACTLY.
+    Written after regulus/core/status_machine.py (the correspondence is not in the formulas).
 *)
 
 From Stdlib Require Import QArith Lia ZArith List PeanoNat Bool.
@@ -115,7 +115,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  INVARIANT 1: UNIQUENESS (at most one PrimaryMax)                 *)
 (* ================================================================ *)
 
-(** find_primary returns at most one entity *)
+(** An entity with another id is not PrimaryMax (the two premises on the list are not used) *)
 Theorem uniqueness : forall entities p,
   find_primary entities = Some p ->
   forall e, In e entities -> ent_id e <> ent_id p ->
@@ -142,7 +142,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  INVARIANT 3: ZERO-GATE LAW (restatement)                         *)
+(*  INVARIANT 3: A FAILED GATE GIVES THE STATUS Invalid              *)
 (* ================================================================ *)
 
 Theorem zero_gate_implies_invalid : forall e primary,
@@ -164,10 +164,10 @@ Theorem status_from_err_synthesis :
   assign_status entity_B (find_primary test_entities) = Candidate /\
   (* Entity C (invalid) is Invalid *)
   assign_status entity_C (find_primary test_entities) = Invalid /\
-  (* Uniqueness: non-primary entities are not PrimaryMax *)
+  (* stability: an entity with a failed gate is not PrimaryMax *)
   (forall e p, gate_valid (ent_gate e) = false ->
     assign_status e p <> PrimaryMax) /\
-  (* Stability: Invalid cannot be PrimaryMax *)
+  (* the same premise gives the status Invalid *)
   (forall e p, gate_valid (ent_gate e) = false ->
     assign_status e p = Invalid).
 Proof.
@@ -182,17 +182,121 @@ Qed.
   BOOK REFERENCE:
   This file formalizes the STATUS MACHINE from regulus/core/status_machine.py.
 
-  The chain is complete:
+  The chain (general theorems about find_primary: StructuralPath.v):
     ERRProcess.v:    Element(properties) → Rule(gate check) → weight
     StatusFromERR.v: weight comparison + L5-Resolution → Status(role)
 
   Three invariants MACHINE-VERIFIED:
-  1. Uniqueness: exactly one PrimaryMax (or none)
+  1. Uniqueness: with distinct ids exactly one admitted entity is PrimaryMax (the last section)
   2. Stability: Invalid → never PrimaryMax
-  3. Zero-Gate: gate=0 → weight=0 → Invalid
+  3. Zero-Gate: gate=0 → Invalid (the weight: ERRProcess.v)
 
-  E/R/R IS NOT A STATIC TRIPLE.
+  The reading: E/R/R IS NOT A STATIC TRIPLE.
   E/R/R IS THE PROCESS: properties → gate → weight → status.
   Rules DETERMINE Roles. Roles DISTINGUISH Elements.
   DERIVED, not postulated. COMPUTED, not classified.
 *)
+
+(* ================================================================ *)
+(*  WHAT assign_status HOLDS                                        *)
+(* ================================================================ *)
+
+(** (December 2026.)  The status HistoricalMax is given by no branch of assign_status. *)
+Theorem assign_status_gives_four_statuses_of_five :
+  forall (e : ERREntity) (primary : option ERREntity),
+  assign_status e primary <> HistoricalMax.
+Proof.
+  intros e primary. unfold assign_status.
+  destruct (negb (gate_valid (ent_gate e))); [ discriminate | ].
+  destruct primary as [p | ]; [ | discriminate ].
+  destruct (ent_id e =? ent_id p)%nat; [ discriminate | ].
+  destruct (ent_weight e =? ent_weight p)%nat; discriminate.
+Qed.
+
+(** SecondaryMax: an admitted entity with another id and the weight of the selected one. *)
+Theorem an_admitted_entity_of_equal_weight_and_another_id_is_secondary :
+  forall e p : ERREntity,
+  gate_valid (ent_gate e) = true -> ent_id e <> ent_id p -> ent_weight e = ent_weight p ->
+  assign_status e (Some p) = SecondaryMax.
+Proof.
+  intros e p Hg Hid Hw. unfold assign_status. rewrite Hg. simpl.
+  destruct (ent_id e =? ent_id p)%nat eqn:E.
+  - apply Nat.eqb_eq in E. contradiction.
+  - rewrite Hw. rewrite Nat.eqb_refl. reflexivity.
+Qed.
+
+Lemma distinct_ids_make_the_id_decide_the_entity :
+  forall (es : list ERREntity) (a b : ERREntity),
+  NoDup (map ent_id es) -> In a es -> In b es -> ent_id a = ent_id b -> a = b.
+Proof.
+  induction es as [| x es IH]; intros a b Hnd Ha Hb Hid.
+  - destruct Ha.
+  - simpl in Hnd. inversion Hnd as [| y l Hnotin Hnd' ]; subst.
+    destruct Ha as [Ha | Ha]; destruct Hb as [Hb | Hb].
+    + subst. reflexivity.
+    + subst a. exfalso. apply Hnotin. rewrite Hid. apply in_map. exact Hb.
+    + subst b. exfalso. apply Hnotin. rewrite <- Hid. apply in_map. exact Ha.
+    + apply IH; assumption.
+Qed.
+
+(** Uniqueness with its premise: in a list with distinct ids an admitted entity is PrimaryMax
+    exactly when it is the selected one.  (That find_primary returns an admitted entity of the
+    list: find_primary_spec in StructuralPath.v.) *)
+Theorem with_distinct_ids_the_primary_status_singles_out_one_entity :
+  forall (es : list ERREntity) (p e : ERREntity),
+  NoDup (map ent_id es) -> In p es -> In e es -> gate_valid (ent_gate e) = true ->
+  (assign_status e (Some p) = PrimaryMax <-> e = p).
+Proof.
+  intros es p e Hnd Hp He Hg. unfold assign_status. rewrite Hg. simpl. split.
+  - destruct (ent_id e =? ent_id p)%nat eqn:E.
+    + intros _. apply Nat.eqb_eq in E.
+      apply (distinct_ids_make_the_id_decide_the_entity es e p Hnd He Hp E).
+    + destruct (ent_weight e =? ent_weight p)%nat; discriminate.
+  - intros ->. rewrite Nat.eqb_refl. reflexivity.
+Qed.
+
+(** Without that premise: two entities with one id and different creation indices are both
+    PrimaryMax. *)
+Theorem with_equal_ids_two_entities_are_primary :
+  let e1 := process_entity 0 0 valid_signals (mkRS 8 7 3) in
+  let e2 := process_entity 0 1 valid_signals (mkRS 5 3 2) in
+  ent_legacy_idx e1 <> ent_legacy_idx e2
+  /\ assign_status e1 (find_primary [e1; e2]) = PrimaryMax
+  /\ assign_status e2 (find_primary [e1; e2]) = PrimaryMax.
+Proof.
+  cbv zeta. split; [ | split ]; vm_compute; [ discriminate | reflexivity | reflexivity ].
+Qed.
+
+(** The status reads the other entities: alone, entity_B is PrimaryMax; next to entity_A it is
+    a Candidate. *)
+Theorem the_status_of_an_entity_depends_on_the_other_entities :
+  assign_status entity_B (find_primary [entity_B]) = PrimaryMax
+  /\ assign_status entity_B (find_primary test_entities) = Candidate.
+Proof. split; vm_compute; reflexivity. Qed.
+
+(* ================================================================ *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD               *)
+(* ================================================================ *)
+
+(** (Audit of foundation, second reading, step 45, December 2026.)
+    1. compare_entities: the greater weight, on equal weights the smaller creation index.
+       find_primary folds the list with it over the admitted entities; what it returns (an
+       admitted entity of the list with the greatest weight, among the equal the earliest
+       created) is proved in StructuralPath.v (find_primary_spec, find_primary_none,
+       find_primary_exists).
+    2. assign_status reads the gate of the entity, then the id and the weight of the selected
+       one.  It gives four statuses of five (assign_status_gives_four_statuses_of_five);
+       SecondaryMax: an_admitted_entity_of_equal_weight_and_another_id_is_secondary.
+    3. uniqueness does not use its premises on the list and on find_primary: it says that an
+       entity with another id is not PrimaryMax.  At most one — with distinct ids
+       (with_distinct_ids_the_primary_status_singles_out_one_entity); with equal ids two
+       entities are PrimaryMax (with_equal_ids_two_entities_are_primary).
+    4. stability and zero_gate_implies_invalid have one premise, a failed gate; in the synthesis
+       the conjunct marked Uniqueness was stability.  The weight under a failed gate:
+       zero_gate_law in ERRProcess.v.
+    5. The status of an entity reads the other entities of the list
+       (the_status_of_an_entity_depends_on_the_other_entities).
+    6. The reading: weight and creation index are the L5-Resolution; Rules determine Roles, Roles
+       distinguish Elements; E/R/R is the process.  L5 is in no formula of this file; the
+       correspondence with the Python file is not in the formulas.
+    PRICE: all 17 statements are closed under the global context. *)

@@ -2734,10 +2734,10 @@
     "path": "src/foundation/ERRKnowledgeBase.v",
     "cluster": "foundation",
     "classical_counterpart": "No classical counterpart — a ToS knowledge-base file laying out the ERR status logic, the L2/L3 well-formedness, and a three-level (logic/math/physics) constitution chain.",
-    "title": "ERR knowledge base over Q: status logic, well-formedness, logic-math-physics chain",
+    "title": "Ten places of the E/R/R Knowledge Base set next to formulas: written-in tables and levels 0, 1, 2; the strict test with a tie-break; a number as the unit rule iterated; the reading: ten divergences closed",
     "topic": "No-rules-no-roles, invalid has no weight, generative order, role-type/unique-status, deterministic candidate/invalid, weight-update rules, status preservation, system levels (logic/generation/concrete), constitution from previous, L2/L3 well-formedness, ERR aspects (roundtrip), number contains predecessors, proper-system vs mere-collection, and the logic-math-physics chain.",
     "role": "ERR-machinery hub (the largest ERR file, Q11). Self-contained. June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds.",
-    "qed": 36, "admitted": 0, "axioms": 0,
+    "qed": 46, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "ERR-статусы; уровни системы (logic/math/physics).",
@@ -2760,7 +2760,7 @@
       "caveat": "Иерархия конституций — внутренняя ToS-онтология; систематизация, не новый формальный результат."
     },
     "tags": ["foundation", "ERR", "logic-math-physics", "new-framing"],
-    "notes": "08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в шапке файла счёт «20 Qed» заменён на «36 Qed» (в файле тридцать шесть строк Qed.); формулы не менялись."
+    "notes": "08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в шапке файла счёт «20 Qed» заменён на «36 Qed» (в файле тридцать шесть строк Qed.); формулы не менялись. 09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 240-а): слова приведены к формулам на 37 строках; цитаты из Базы знаний не тронуты. Что держат формулы: Fix 1 — два факта о process_entity при непройденных воротах (статус Invalid, вес 0); общие факты — в StructuralPath.v; «ворота — Правило, статус — Роль, сущность — Элемент» — чтение. Fix 2 — role_type_of есть вписанная таблица, only_primary_is_unique читает её. Fix 3 — has_sufficient_reason_to_update есть булево «строго меньше», status_preservation — его спецификация. Fix 4 — три вписанные записи уровней, леммы читают числа 0, 0, 1; поля sl_has_* не читает ни одно утверждение. Fix 5 — L2_exclusive верно в любом типе, L3_exhaustive — разбор типа с тремя конструкторами; законы L2 и L3 в формулы не входят. Fix 6 и 10 — числа 0, 1, 2 под именами; Fix 7 — две таблицы, переименовывающие три конструктора; Fix 8 — order_from_generation и number_contains_predecessors суть одно утверждение «n < m влечёт n <= m»; Fix 9 — has_common_function спрашивает, есть ли компонент категории Роль. Добавлены определение level_by_the_predecessor_rule и десять утверждений без аксиом: compare_entities_is_the_strict_test_with_a_tie_break (сравнение статусной машины есть строгий тест этого файла либо равные веса и более ранний номер создания), the_three_written_in_levels_are_values_of_the_predecessor_rule, under_the_predecessor_rule_only_level_zero_is_its_own_constitution, the_exclusion_statement_holds_in_every_type, every_category_is_exactly_one_of_three, iterating_the_unit_n_times_gives_n, the_construction_of_m_passes_through_every_n_not_above (построение m проходит через всякое n, не большее m), err_cat_eqb_role, has_common_function_iff_some_component_is_a_role, a_system_of_one_role_has_a_common_function. Файл подключает foundation.StatusFromERR без Import. Чтение: файл закрывает десять расхождений между Базой знаний и формализацией. Утверждений 46 (было 36), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
   },
   {
     "num": 249,
@@ -7509,10 +7509,10 @@
   {
     "num": 396, "path": "src/foundation/StatusFromERR.v", "cluster": "foundation",
     "classical_counterpart": "A weight-then-tiebreak argmax (leftmost-among-max) selection with uniqueness/stability invariants; mirrors regulus status_machine.py. Standard deterministic selection without choice. NEW only as the E/R/R 'status machine' (Element->gate->weight->Role) realizing L5-resolution.",
-    "title": "Status machine: L5-resolution assigns a unique PrimaryMax (argmax by weight, leftmost tiebreak)",
+    "title": "Status machine: selection by weight with a tie-break by creation index; with distinct ids exactly one admitted entity is PrimaryMax; the reading: L5-resolution",
     "topic": "Given entities with weights+gates, find_primary folds with compare_entities (higher weight, then lower legacy_idx = L5), assign_status labels PrimaryMax/SecondaryMax/Candidate/Invalid; proves uniqueness, stability (Invalid never primary), zero-gate law.",
     "role": "Imports foundation.ERRProcess (ERREntity, Status, process_entity). Coq mirror of regulus/core/status_machine.py; the L5-resolution / status assignment layer over ERRProcess.",
-    "qed": 11, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa", "ToS: foundation.ERRProcess"],
     "err": {"elements":"compare_entities; find_primary; assign_status; конкретные сущности A/B/C.","roles":"PrimaryMax = уникальный победитель по L5 (макс вес, при ничьей — наименьший legacy_idx).","rules":"сравнение веса + tie-break legacy_idx = L5-Resolution; gate=0 => Invalid; Invalid не может быть PrimaryMax.","p4":"E/R/R НЕ статическая тройка, а ПРОЦЕСС: свойства -> gate -> вес -> статус. Конечный детерминированный выбор без AC (argmax-by-index). Три инварианта машинно-проверены."},
     "lemmas": [
@@ -7528,7 +7528,8 @@
       {"name":"uniqueness / status_from_err_synthesis","analysis":"Реализует детерминированную argmax-выборку (макс вес, при ничьей leftmost по legacy_idx = L5-resolution) с тремя машинно-проверенными инвариантами: единственность PrimaryMax, стабильность (Invalid никогда не примари), zero-gate. Зеркало regulus status_machine.py. Genuine = E/R/R-обрамление 'E/R/R = процесс свойства->gate->вес->статус, Rules определяют Roles'. Сам leftmost-argmax-с-tie-break = стандартный детерминированный выбор без AC (родня argmax-by-index из EVT_idx); инфраструктура/мост к Regulus.","tags":["status-machine","L5","argmax","regulus-bridge"]}
     ],
     "uniqueness": {"score":2,"level":"methods","claim":"Status-машина: L5-resolution назначает уникальный PrimaryMax (argmax по весу, leftmost tie-break) с тремя машинно-проверенными инвариантами; зеркало regulus status_machine.py, E/R/R как процесс.","caveat":"Leftmost-argmax-с-tie-break = стандартный детерминированный выбор без AC; инварианты тривиальны; ценность — мост к Regulus и E/R/R-обрамление, не новая математика."},
-    "tags": ["foundation","status-machine","L5","argmax","regulus","methods"]
+    "tags": ["foundation","status-machine","L5","argmax","regulus","methods"],
+    "notes": "09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 241-а): слова приведены к формулам на 15 строках. Что держат формулы: compare_entities — больший вес, при равных весах меньший номер создания; find_primary сворачивает им список допущенных сущностей (что он возвращает, доказано в StructuralPath.v: find_primary_spec, find_primary_none, find_primary_exists); assign_status читает ворота сущности, затем номер и вес выбранной. Теорема uniqueness своих посылок о списке и о find_primary не использует: она говорит «сущность с другим номером не PrimaryMax». stability и zero_gate_implies_invalid имеют одну посылку — непройденные ворота; в венце конъюнкт с пометкой Uniqueness был теоремой stability. Вес при непройденных воротах — zero_gate_law в ERRProcess.v. Добавлены шесть утверждений без аксиом: assign_status_gives_four_statuses_of_five (статус HistoricalMax не даёт ни одна ветвь), an_admitted_entity_of_equal_weight_and_another_id_is_secondary, distinct_ids_make_the_id_decide_the_entity, with_distinct_ids_the_primary_status_singles_out_one_entity (в списке с различными номерами допущенная сущность есть PrimaryMax тогда и только тогда, когда она и есть выбранная), with_equal_ids_two_entities_are_primary (при равных номерах PrimaryMax получают две сущности), the_status_of_an_entity_depends_on_the_other_entities. Чтение: вес и номер создания суть L5-разрешение; L5 в формулы файла не входит; соответствие с файлом Python в формулы не входит. Утверждений 17 (было 11), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
   },
   {
     "num": 397, "path": "src/foundation/SU3Minimality.v", "cluster": "foundation",
@@ -14777,10 +14778,10 @@
     "path": "src/foundation/ERRBeingAndStatus.v",
     "cluster": "foundation",
     "classical_counterpart": "Nested unary predicates (role_filter -> member -> True) with a 3-point nat separating model, and plain function application (rule : E -> St).",
-    "title": "Presupposition Ladder of Three Being Levels and Relational Status Evaluation",
+    "title": "Three predicates in a ladder under a premise (in the core: the field wf_L4 of well-formedness) and status as function application; the reading: three levels of being, status is derived",
     "topic": "Replaces prose/True placeholders in Core_ERR and Roles.v with two small Stdlib-only models: a strictly nested three-step predicate chain (functioning -> belonging -> existence) witnessed on nat (0, 1, 2), and status defined as rule application status rule e := rule e.",
     "role": "Standalone clarifying supplement closing interpretive placeholders from TheoryOfSystems_Core_ERR (§9.6-9.7) and Roles.v without ToS imports.",
-    "qed": 11,
+    "qed": 14,
     "admitted": 0,
     "axioms": 0,
     "imports": [
@@ -14915,7 +14916,7 @@
       "exposition",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Философские имена err_three_levels_of_being и err_status_derived заметно громче своих Coq-формулировок (предикат True + посылка импликации и обычное применение функции rule e), хотя сам автор честно предупреждает об этом в шапке файла. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Философские имена err_three_levels_of_being и err_status_derived заметно громче своих Coq-формулировок (предикат True + посылка импликации и обычное применение функции rule e), хотя сам автор честно предупреждает об этом в шапке файла. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 242-а): слова приведены к формулам на 14 строках. Что держат формулы: being_exists есть True по определению; being_belongs и being_functions — два данных предиката под новыми именами; functioning_presupposes_belonging — посылка раздела role_needs_member, belonging_presupposes_existence имеет заключением True. Модель: члены — n >= 1, функционирующие — n >= 2, строгие свидетельства 0, 1, 2. Часть B: status rule e := rule e — применение функции; status_determined — равные аргументы дают равные значения, status_realizable — всякая функция есть статус самой себя, status_needs_rule — две постоянные функции различаются на одном элементе. Добавлены три утверждения без аксиом: in_the_model_the_premise_holds (модель выполняет посылку), without_the_premise_the_ladder_fails (тремя определениями лестница не вынуждена: без посылки есть элемент, который функционирует и не принадлежит), in_a_well_formed_system_the_premise_is_the_field_wf_L4 (связка с ядром: в правильно построенной системе посылка лестницы есть поле wf_L4 записи ERR_WellFormed из Roles.v). Последний раздел подключает TheoryOfSystems_Core_ERR и Roles без Import; части A и B остаются на стандартной библиотеке. Метка three_levels_of_being := True в файле ядра стоит на месте (строка 485); этот файл стоит рядом с ней. Чтение: три уровня бытия, лестница предполагания; статус производен. L1, L4, L5 и P4 в формулы файла не входят. Утверждений 14 (было 11), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
   },
   {
     "num": 1971,
