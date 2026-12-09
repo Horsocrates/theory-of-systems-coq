@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5392 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
+**422 files / 5406 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
 
 ---
 
@@ -236,15 +236,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #169 - `src/foundation/ArrowFromDistinction.v` - score 2 (new-framing)
 
-**Arrow of time from distinction over Q: irreversibility from succ/pred asymmetry**
+**Arrow of time read off the order of steps: entropy t := t; has_arrow reads no direction; on trees the count of parts does not decrease**
 
 - **Topic.** A time step, the initial moment with nothing before it, time going forward, no cycles, entropy increasing (second law, monotone), a time process with an arrow, pred cannot undo succ, no negative time, and thermodynamic = cosmological arrow.
 - **Role.** Distinction-spine leaf (arrow of time). Self-contained.
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ временной шаг; начальный момент; энтропия. _Roles:_ стрела времени = роль из асимметрии различения; succ необратим pred. _Rules:_ distinction_creates_arrow; second_law; arrows_agree. _P4:_ конечные временные шаги (Element); стрела времени = асимметрия succ/pred, не дополнительный постулат.
 - **Classical counterpart.** The thermodynamic/cosmological arrow of time from monotone entropy and irreversibility is standard; NEW is the framing that the arrow arises from the asymmetry of distinction itself (pred cannot undo succ), with thermo and cosmo arrows agreeing.
 - **Tags.** foundation, arrow-of-time, distinction, new-framing
+- **Notes.** 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 216-а, 220-а): слова приведены к формулам на 48 строках. Что держат формулы: time_step := nat, initial_moment := 0; no_before_initial, time_goes_forward, no_time_cycles, no_negative_time — свойства натурального ряда, верные для индекса любого процесса, постоянного тоже. entropy t := t: entropy_increases — t < S t; second_law — t1 ≤ t2 → t1 ≤ t2 (second_law_is_the_order_of_steps); thermodynamic_arrow повторяет entropy_increases под вторым именем. has_arrow P — «значения на двух соседних шагах различны»; направление не читается: процесс и он же с обратным знаком проходят проверку вместе (has_arrow_does_not_read_the_direction). distinction_creates_arrow отбрасывает посылку (intros _); заключение — vacuum_has_arrow (cc_process 0 и cc_process 1 различны, вписанная формула VacuumNecessity.v); посылка «различение дано» верна и для постоянного процесса, а стрелы у него нет (a_distinction_does_not_give_an_arrow_of_a_constant_process; посылка записана как inhabited Distinction) — какой процесс дан, данные. arrows_agree — два вычисления (0 < 1 и cc_process 1 < cc_process 0), одно растёт, другое убывает, формулы их не связывают. AsymmetricDistinction.v подключён и ни в одно доказательство не входит. С содержанием счёт различений стоит на деревьях: вдоль истории, растущей различениями, число частей не убывает (parts_never_decrease_along_a_history_of_distinctions; в новом разделе подключён foundation/DistinctionGrowth.v), шаг добавляет ровно одну часть и назад не идёт. Что время есть последовательность различений и что стрела читается с асимметрии различения — чтение комментариев; в формулах файла направление — порядок nat. Слова «dissolves», «cannot be reversed without destroying both sides» заменены. Счётчик arrow_theorem_count 16 → 20. Qed 16 → 20, все 20 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
 
 **Lemmas (3):**
 
@@ -3944,15 +3945,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #300 - `src/foundation/L5_CoreSynthesis.v` - score 1 (exposition)
 
-**L5 core synthesis over Q: the L5 monotone-preservation grand statement**
+**L5 core synthesis: seventeen computations on one written-in chain of five records; preservation is a premise**
 
 - **Topic.** A distinction set with membership/subset, L5 preservation, permutations, sub-chains 01/12/23/34, membership at various stages, lengths, and the L5 grand synthesis.
 - **Role.** L5-law synthesis node. Self-contained.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ множества различений; цепи подмножеств. _Roles:_ узел-синтез: L5-монотонное сохранение. _Rules:_ L5_pres'; L5_grand_synthesis. _P4:_ конечные множества (Element); агрегат L5-сохранения.
 - **Classical counterpart.** No classical counterpart — a synthesis node tying the L5 monotone-preservation results (membership, subset chains, permutations) into one grand statement.
 - **Tags.** foundation, L5, synthesis, exposition
+- **Notes.** 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 217-а, 220-а): слова приведены к формулам на 14 строках. Что держат формулы: DS, has_d, ds_subset, L5_pres' повторяют DistSet, has_dist, dist_subset, L5_preservation файла L5_Preservation.v под другими именами; цепочка Ds — его D0 … D4 одной функцией. L5_grand_synthesis — семнадцать вычислений на этой вписанной цепочке (четыре шага вложения, четыре сравнения длин, четыре проверки принадлежности, пять длин); лемма perm' в синтез не входит. Цепочка удовлетворяет посылке на каждом шаге (Ds_is_L5_preserving), и perm' к ней применима (every_member_of_the_chain_stays — связка); с шага 4 цепочка стоит (the_chain_stands_still_from_step_four). L5_pres' — посылка о данной истории: история, которая теряет запись, ей не удовлетворяет (a_history_that_drops_a_member_is_not_L5_preserving; тот же вывод для списков стоит в L5_Preservation.v — list_history_without_preserving_pair). Что проведённое различение остаётся — эта посылка; здесь она не выводится (выведено: L5_as_Theorem.v и settheory/KruskalTheorem.v — для деревьев, вдоль подыстории, цена classic). Счёт: длины 0 … 4 вычислены для цепочки; для общей истории счёт не убывает при записи без повторов и может упасть с повторами (L5_Preservation.v). Стрела времени и второй закон — чтение комментария. Qed 15 → 19, все 19 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
 
 **Lemmas (1):**
 
@@ -3971,16 +3973,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #301 - `src/foundation/L5_Indivisible.v` - score 3 (new-framing)
 
-**L5 indivisible over Q: L5 implies indivisibility, path-dependence**
+**Path-dependence of two histories with common ends: from a differing step and a sensitive transition; L5 monotonicity is not used**
 
 - **Topic.** A distinction set (included), a history with L5-monotone, included refl/trans, history in current, a state (same config different D), two monotone histories H1/H2, same initial/final but different intermediate, a distinction-sensitive transition, a path value (path-dependent example), indivisible, L5 implies indivisible, initial persists, and intermediate states.
 - **Role.** L5-law leaf (L5 -> indivisibility/path-dependence; with IndivisibleDistinction). Self-contained.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ множества различений; истории (H1/H2). _Roles:_ L5 = роль (неделимость); пути зависят от истории. _Rules:_ L5_implies_indivisible; path_dependent_example; initial_persists. _P4:_ конечные истории (Element); L5 ⟹ неделимость (разрешение не расщепить); пути зависят от истории (одинаковые концы, разные середины).
 - **Classical counterpart.** Path-dependence and that the initial state persists under a monotone history are standard order-theory facts; NEW is the ToS statement that L5 implies indivisibility (the resolution cannot be split; histories are path-dependent).
 - **Tags.** foundation, L5, indivisible, path-dependent, new-framing
-- **Notes.** 06.12.2026 (author's decision 102-a): comment only — the NOTE of the header: L5_monotone is a premise of the theorems of this file; derived is preservation along a sub-history (Kruskal's theorem, settheory/KruskalTheorem.v; price: classic), not preservation at every step. Statements and proofs unchanged.
+- **Notes.** 06.12.2026 (author's decision 102-a): comment only — the NOTE of the header: L5_monotone is a premise of the theorems of this file; derived is preservation along a sub-history (Kruskal's theorem, settheory/KruskalTheorem.v; price: classic), not preservation at every step. Statements and proofs unchanged. 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 218-а): слова приведены к формулам на 10 строках. Что держат формулы: L5_monotone — посылка об истории; она даёт вложение ранней записи в позднюю (history_in_current, initial_persists, monotone_compose). indivisible T Ha Hb: если истории совпадают на шаге 0 и на некотором N ≥ 2, то на некотором шаге K > 0 значения пути различны; K числом N в формуле не ограничен. L5_implies_indivisible не использует обе посылки о монотонности: заключение следует из чувствительности перехода на шаге 1, где H1 и H2 различаются. Общая форма: indivisible_from_a_differing_step (различающийся шаг и чувствительный на нём переход; монотонности среди посылок нет). То же заключение верно для пары с немонотонной историей H_drop (indivisible_with_a_non_monotone_history): в формулах зависимость от пути идёт не от монотонности L5. Чувствительность — посылка о переходе: такой переход есть (a_sensitive_transition_exists), а для постоянного перехода H1 и H2 неделимыми не являются (a_constant_transition_is_not_indivisible). H1 и H2 вписаны. Что монотонность L5 создаёт зависящие от пути процессы — чтение заголовка и комментариев. Qed 20 → 24, все 24 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
 
 **Lemmas (2):**
 
@@ -4028,15 +4030,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ## #303 - `src/foundation/L5_PhasesSynthesis.v` - score 1 (exposition)
 
-**L5 phases synthesis over Q: the L5 phases consistent**
+**Four separate facts under the names of the L5 phases 3-6; the phase files are not imported**
 
 - **Topic.** A synthesis aspect, phase-3 duality, conserved, phase-4 conservation (concrete), phase-5 energy (commutative, distinct), resolve, phase-6 resolution (total, deterministic), the L5 phases grand synthesis, and phases consistent.
 - **Role.** L5-law synthesis node. Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ фазы L5 (дуальность/сохранение/энергия/разрешение). _Roles:_ узел-синтез: фазы L5 согласованы. _Rules:_ L5_phases_grand_synthesis; phases_consistent. _P4:_ конечные фазы (Element); агрегат фаз L5.
 - **Classical counterpart.** No classical counterpart — a synthesis node tying the L5 'phases' (duality, conservation, energy, resolution) into one consistent statement.
 - **Tags.** foundation, L5, synthesis, exposition
+- **Notes.** 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 219-а): слова приведены к формулам на 11 строках. Что держат формулы: четыре отдельных факта, по одному под каждым именем фазы — фаза 3: у типа SynthAspect два конструктора, и они различны; фаза 4: synth_conserved f K0 говорит, что f истинна начиная с K0 (пример — постоянная истина); фаза 5: сложение рациональных чисел коммутативно, a + 0 сохраняет различие; фаза 6: synth_resolve возвращает голову списка. Файлы с этими именами (VoidLogicDuality.v, L5_Conservation.v, EnergyFromContent.v, L5_StructurePreservation.v, L5_ResolutionGeneral.v) не подключены: четыре определения местные. L5_phases_grand_synthesis — конъюнкция четырёх фактов, ни один не используется для другого. Первый конъюнкт synth_conserved покрыт вторым (synth_conserved_iff). synth_ph6_resolution_deterministic имеет вид x = x. phases_consistent: первая посылка не используется, заключение — вычисление, верное без посылок (phases_consistent_needs_no_premise). Что фазы согласованы и ни одна не противоречит другой — чтение комментариев. Qed 8 → 10, все 10 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
 
 **Lemmas (1):**
 

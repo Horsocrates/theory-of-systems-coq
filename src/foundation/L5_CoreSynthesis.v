@@ -1,7 +1,7 @@
-(* L5_CoreSynthesis.v *)
-(* E/R/R: Elements = all L5 constructs, Roles = grand theorem, Rules = synthesis *)
-(* Standalone — only Stdlib imports *)
-(* STATUS: 15 Qed, 0 Admitted, 0 axioms *)
+(* L5_CoreSynthesis.v — seventeen computations on one written-in chain of five records *)
+(* E/R/R: Elements = records (lists of numbers); Roles = the chain Ds 0..4; Rules = subset, count *)
+(* Standalone — only Stdlib imports; the definitions repeat those of L5_Preservation.v *)
+(* STATUS: 19 Qed, 0 Admitted, 0 axioms; what the formulas hold: the closing note at the end *)
 
 From Stdlib Require Import List.
 From Stdlib Require Import Nat.
@@ -22,7 +22,7 @@ Definition ds_subset (D1 D2 : DS) : Prop :=
 Definition L5_pres' (D : nat -> DS) : Prop :=
   forall K, ds_subset (D K) (D (S K)).
 
-(** * Concrete chain: Ds 0 through Ds 4 *)
+(** * Concrete chain: Ds 0 through Ds 4 (written in; from the step 4 on it stands still) *)
 
 Definition Ds (n : nat) : DS :=
   match n with
@@ -33,7 +33,7 @@ Definition Ds (n : nat) : DS :=
   | _ => [1; 3; 5; 7]
   end.
 
-(** * Distinction permanence *)
+(** * Permanence of a member under the premise L5_pres' *)
 
 Lemma perm' : forall D K d,
   L5_pres' D ->
@@ -112,15 +112,15 @@ Proof. simpl. lia. Qed.
 Lemma len_34 : (length (Ds 3) <= length (Ds 4))%nat.
 Proof. simpl. lia. Qed.
 
-(** * Grand Synthesis *)
+(** * The synthesis: computations on the chain *)
 
-(* Wolpert-Rovelli commentary:
-   The L5 Core establishes that distinction-making is irreversible.
-   Once an observer draws a distinction, it cannot be undone.
-   This is the formal content of the "arrow of time" —
-   not a property of physics, but of logic itself.
-   The second law of thermodynamics is a consequence,
-   not a postulate. *)
+(* Wolpert-Rovelli commentary (the reading):
+   distinction-making is irreversible: once an observer draws a distinction, it stays.
+   In the formulas this is the premise L5_pres' (D K is a subset of D (S K)) and its
+   consequence perm'; a history that drops a member does not satisfy the premise.
+   The reading takes this as the formal content of the arrow of time, and the second
+   law as its consequence.  The count can drop under the premise when a record has
+   repeats (count_can_drop_with_repeats, L5_Preservation.v). *)
 
 Theorem L5_grand_synthesis :
   (* Subset chain *)
@@ -150,3 +150,73 @@ Proof.
     (conj has_d_1_in_1 (conj has_d_3_in_2 (conj has_d_5_in_3
     (conj has_d_7_in_4 (conj _ (conj _ (conj _ (conj _ _)))))))))))))))); simpl; reflexivity.
 Qed.
+
+(** * What the formulas hold about the chain *)
+
+(** (December 2026.)  The chain satisfies the premise L5_pres' at every
+    step.  The synthesis lists the first four steps; from the step 4 on the
+    chain stands still. *)
+Theorem Ds_is_L5_preserving : L5_pres' Ds.
+Proof.
+  intro K. destruct K as [| [| [| [| K]]]].
+  - exact sub_01.
+  - exact sub_12.
+  - exact sub_23.
+  - exact sub_34.
+  - intros d H. exact H.
+Qed.
+
+(** perm' applied to the chain (a link): a member of Ds K is a member of
+    every later Ds K'. *)
+Theorem every_member_of_the_chain_stays : forall K d,
+  has_d (Ds K) d = true ->
+  forall K', (K <= K')%nat -> has_d (Ds K') d = true.
+Proof.
+  intros K d H K' Hle. exact (perm' Ds K d Ds_is_L5_preserving H K' Hle).
+Qed.
+
+(** From the step 4 on the chain is one and the same record. *)
+Theorem the_chain_stands_still_from_step_four : forall K,
+  (4 <= K)%nat -> Ds K = Ds 4.
+Proof.
+  intros K H.
+  destruct K as [| [| [| [| K]]]]; [ lia | lia | lia | lia | reflexivity ].
+Qed.
+
+(** L5_pres' is a premise about a given history: a history that drops a
+    member does not satisfy it. *)
+Theorem a_history_that_drops_a_member_is_not_L5_preserving :
+  ~ L5_pres' (fun K => match K with O => [1] | S _ => [] end).
+Proof.
+  intro H. specialize (H 0 1). simpl in H.
+  assert (E : has_d [1] 1 = true) by reflexivity.
+  specialize (H E). discriminate H.
+Qed.
+
+(** * Closing note: what the formulas of this file hold *)
+
+(** (Audit of foundation, second reading, step 40, December 2026.)
+    1. DS, has_d, ds_subset, L5_pres' repeat DistSet, has_dist,
+       dist_subset, L5_preservation of L5_Preservation.v under other
+       names; the chain Ds is its D0 ... D4 as one function.
+    2. L5_grand_synthesis: seventeen computations on that chain -- four
+       subset steps, four comparisons of lengths, four membership checks,
+       five lengths.  perm' is not among its conjuncts.
+    3. The chain satisfies the premise at every step
+       (Ds_is_L5_preserving), so perm' applies to it
+       (every_member_of_the_chain_stays, a link).  From the step 4 on
+       the chain stands still (the_chain_stands_still_from_step_four).
+    4. L5_pres' is a premise about a given history: a history that drops
+       a member does not satisfy it
+       (a_history_that_drops_a_member_is_not_L5_preserving).
+       That a distinction once drawn stays is this premise; it is not
+       derived here.  What is derived: L5_as_Theorem.v and
+       settheory/KruskalTheorem.v -- for trees, along a sub-history;
+       price: classic.
+    5. The count: the lengths 0 ... 4 are computed for the chain.  For a
+       general history the count does not decrease under the premise when
+       the earlier record has no repeats, and can drop with repeats
+       (count_nondecreasing_from_L5, count_can_drop_with_repeats in
+       L5_Preservation.v).
+    6. Arrow of time and second law: the reading of the commentary.
+    PRICE: all 19 statements are closed under the global context. *)
