@@ -22,8 +22,8 @@
 
   Depends on: CasimirProcess, BernoulliNumbers, SeriesConvergence,
               PowerSeries, CauchyReal
-  STATUS: target ~25 Qed, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence/PowerSeries)
+  STATUS: 23 Qed, 0 Admitted
+  AXIOMS: none (Print Assumptions: all 26 declarations are closed)
 *)
 
 From Stdlib Require Import QArith.

@@ -27,12 +27,9 @@ From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import ZArith.ZArith.
 From Stdlib Require Import Arith.PeanoNat.
 
-From ToS Require Import ToS_Axioms.
 From ToS Require Import CauchyReal.
 From ToS Require Import SeriesConvergence.
-(* Replicated from stdlib/TComplex.v to avoid inconsistent-assumptions error *)
-Record TComplex := mkComplex { tc_re : Q; tc_im : Q }.
-Definition tc_norm_sq (z : TComplex) : Q := tc_re z * tc_re z + tc_im z * tc_im z.
+From ToS Require Import stdlib.TComplex.
 From ToS Require Import zeta.ZetaProcess.
 From ToS Require Import zeta.ZetaExplicitModulus.
 

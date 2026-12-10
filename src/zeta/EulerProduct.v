@@ -27,7 +27,6 @@ From Stdlib Require Import PeanoNat.
 From Stdlib Require Import List.
 Import ListNotations.
 
-From ToS Require Import ToS_Axioms.
 From ToS Require Import CauchyReal.
 From ToS Require Import SeriesConvergence.
 From ToS Require Import ProcessGeneral.

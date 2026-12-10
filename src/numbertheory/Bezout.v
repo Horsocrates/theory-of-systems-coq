@@ -17,13 +17,14 @@
 (*    [gcd_largest]            — any common divisor d satisfies d | gcd.   *)
 (*    [gcd_pos]                — gcd > 0 when not both args are 0.        *)
 (*    [gcd_0_l / gcd_a_0]      — gcd 0 b = b, gcd a 0 = a.                *)
-(*    [gcd_comm]               — gcd is commutative.                      *)
-(*    [gcd_unique]             — the largest common divisor is unique.    *)
 (*                                                                          *)
-(*  WHAT IS DEFERRED:                                                       *)
+(*  PROVED IN OTHER FILES:                                                  *)
 (*                                                                          *)
-(*    Extended Euclidean (returning Bezout coefficients) and Euclid's      *)
-(*    lemma. These build on the gcd properties established here.           *)
+(*    Commutativity and uniqueness of gcd, the agreement with Nat.gcd and   *)
+(*    the Bezout identity u*a + v*b = gcd a b with integer coefficients:    *)
+(*    [bezout_gcd_comm], [bezout_gcd_unique], [bezout_gcd_eq_nat_gcd],      *)
+(*    [ext_gcd_bezout] in numbertheory/DirichletMobiusComplete.v.           *)
+(*    Euclid's lemma: [euclid_lemma] in numbertheory/PrimeFactorization.v.  *)
 (*                                                                          *)
 (*  E/R/R DECOMPOSITION:                                                    *)
 (*    Elements (L1):  natural numbers.                                    *)
@@ -32,7 +33,7 @@
 (*    Order (L5):     largest common divisor — mu_le_max canonicality.    *)
 (*    Process (P4):   Euclidean recursion, bounded by a (the first arg). *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  CONTENT: 23 Qed, 0 Admitted, 0 axioms.                                  *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.
@@ -225,14 +226,15 @@ Proof.
     destruct (gcd a b) eqn:Heq; [cbn in Hk; lia | lia].
 Qed.
 
-(** gcd uniqueness: any two largest common divisors are equal up to
-    associate (in ℕ, equal). Deferred to a sequel file via Nat.mul_cancel_l. *)
+(** gcd uniqueness: any two largest common divisors are equal. Proved as
+    [bezout_gcd_unique] in numbertheory/DirichletMobiusComplete.v. *)
 
 (* ========================================================================= *)
 (*               PART VII: gcd COMMUTATIVITY                                 *)
 (* ========================================================================= *)
 
-(** gcd commutativity: deferred (depends on gcd_unique). *)
+(** gcd commutativity: proved as [bezout_gcd_comm] in
+    numbertheory/DirichletMobiusComplete.v. *)
 
 (** Both 0 case. *)
 Theorem gcd_0_0 : gcd 0 0 = 0.

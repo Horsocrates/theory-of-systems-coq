@@ -115,7 +115,7 @@ Proof. split; exact (fun H => H). Qed.
 (** Face 2. Classical reading: RH is equivalent to the error bound
     pi(x) - li(x) = O(sqrt(x) log x) of the prime number theorem. Neither
     pi(x) nor li(x) is formalized in this file. The definition states one
-    fact: the critical line is 1/2 (for every eps > 0). Renamed 2026-12-09
+    fact: the critical line is 1/2 (for every eps > 0). Renamed 2026-12-10
     from rh_face2_pnt_error. *)
 Definition face2_axis_is_half : Prop :=
   forall eps : Q, 0 < eps ->
@@ -125,13 +125,13 @@ Definition face2_axis_is_half : Prop :=
     progressions, governed by the zeros of Dirichlet L-functions. Neither
     L-functions nor progressions are formalized in this file. The definition
     states the same fact as Face 2: the critical line is 1/2. Renamed
-    2026-12-09 from rh_face3_prime_uniformity. *)
+    2026-12-10 from rh_face3_prime_uniformity. *)
 Definition face3_axis_is_half : Prop :=
   forall eps : Q, 0 < eps ->
     0 < eps /\ critical_line == (1#2).
 
 (** Face 1 (the model statement strip_sigma_is_half) does not enter the
-    combined statements: until 2026-12-09 it entered them in the form
+    combined statements: until 2026-12-10 it entered them in the form
     [A <-> A] (lemma face1_is_strip_sigma_half), which states nothing. *)
 
 @@END

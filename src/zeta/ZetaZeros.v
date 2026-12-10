@@ -19,7 +19,6 @@ From Stdlib Require Import Lia.
 From Stdlib Require Import ZArith.
 From Stdlib Require Import PeanoNat.
 
-From ToS Require Import ToS_Axioms.
 From ToS Require Import CauchyReal.
 From ToS Require Import ProcessGeneral.
 From ToS Require Import stdlib.TComplex.

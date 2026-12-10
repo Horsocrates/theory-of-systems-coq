@@ -3,7 +3,7 @@
     Roles:    ζ(z) encodes periodic orbit counts via Taylor coefficients
     Rules:    Coefficients = tr(M^n) = periodic points. Exact over Q.
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -1,0 +1,18 @@
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+`RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений
+@@NEW
+`RH_Phase2_Synthesis.v` (21 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 25) без допущений
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+остальные объявления обоих слоёв замкнуты (1295 в `src/zeta/`, 465 в `src/numbertheory/`;
+@@NEW
+остальные объявления обоих слоёв замкнуты (1292 в `src/zeta/`, 465 в `src/numbertheory/`;
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md
+@@OLD
+`ComplexZeta.v` (по компилятору без аксиом): `TComplex`, `zeta_complex_at_integer`,
+@@NEW
+`ComplexZeta.v` (по компилятору без аксиом; запись комплексного числа `TComplex` — из `stdlib/TComplex.v`): `zeta_complex_at_integer`,
+@@END

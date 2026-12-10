@@ -208,7 +208,7 @@
    "claim": "(`reflect_isometry`, `reflect_not_contraction_euclidean`); более того, *никакая* метрика, в которой",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:144): Theorem reflect_not_contraction_euclidean : ~ exists c, 0 <= c /\\ c < 1 /\\ forall s t, euclidean_dist (reflect s) (reflect t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:143): Theorem reflect_not_contraction_euclidean : ~ exists c, 0 <= c /\\ c < 1 /\\ forall s t, euclidean_dist (reflect s) (reflect t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 111,
@@ -244,7 +244,7 @@
    "claim": "`gap_current_limit`). ToS формализует это как «стену»: для любой константы $c$ ширина",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение о модельной ширине c/(1 + |t|); совпадает с rh_gap_approaches_half. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:202): Lemma gap_current_limit : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение о модельной ширине c/(1 + |t|); совпадает с rh_gap_approaches_half. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:201): Lemma gap_current_limit : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 134,
@@ -253,7 +253,7 @@
    "claim": "$\\to 0$ (`the_wall`, `wall_holds`), а «пробойник» (ширина, отделённая от нуля) с ней",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение о модельной ширине: c/(1 + |t|) меньше ε при большом |t|. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:222): Lemma wall_holds : the_wall. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение о модельной ширине: c/(1 + |t|) меньше ε при большом |t|. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:221): Lemma wall_holds : the_wall. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 137,
@@ -360,7 +360,7 @@
    "claim": "*Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$,",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:491): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:490): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 177,
@@ -375,10 +375,10 @@
    "line": 178,
    "theorem": null,
    "file": "src/zeta/ZeroStructure.v",
-   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1295 в `src/zeta/`, 465 в `src/numbertheory/`; в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
+   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1292 в `src/zeta/`, 465 в `src/numbertheory/`; в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
    "page_price": "classic и L4_witness — три утверждения ZeroStructure.v; остальное замкнуто",
    "verdict": "ok",
-   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): по общей таблице (45 218 строк) в src/zeta 1298 объявлений, из них 1295 замкнуты, три — те же; в src/numbertheory 465, все замкнуты; страница называет новые числа.]"
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): по общей таблице (45 218 строк) в src/zeta 1298 объявлений, из них 1295 замкнуты, три — те же; в src/numbertheory 465, все замкнуты; страница называет новые числа.] [10.12.2026, приёмка второго прохода Carbon по Части XIII, шаг 3 (слово автора «Все А - делай»: 290-а, 291-а, 293-а): по общей таблице (45 215 строк) в src/zeta 1295 объявлений, из них 1292 замкнуты (удалены лемма face1_is_strip_sigma_half и местная копия записи TComplex с tc_norm_sq в ComplexZeta.v); три утверждения ZeroStructure.v — те же, цена прежняя; доказательство zero_classification берёт свидетеля обитаемости полосы явно. Страница называет новое число.]"
   },
   {
    "line": 178,
@@ -387,7 +387,7 @@
    "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто,",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:60): Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \\/ has_perfect_subset zero_collection. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
+   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:66): Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \\/ has_perfect_subset zero_collection. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
   },
   {
    "line": 178,
@@ -396,7 +396,7 @@
    "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:146): Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode). По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
+   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:156): Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode). По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
   },
   {
    "line": 178,
@@ -405,7 +405,7 @@
    "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:167): Theorem zero_classification : forall (encode : CauchyComplex -> BinProcess), is_closed (zero_collection encode) -> ZC_Empty_prop \\/ ZC_Discrete_prop encode \\/ ZC_Continuum_prop encode. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
+   "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:180): Theorem zero_classification : forall (encode : CauchyComplex -> BinProcess), is_closed (zero_collection encode) -> ZC_Empty_prop \\/ ZC_Discrete_prop encode \\/ ZC_Continuum_prop encode. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness."
   },
   {
    "line": 178,
@@ -441,7 +441,7 @@
    "claim": "- **Лемма** (до июня 2026 — аксиома): `functional_equation_structure` (`FunctionalEquation.v`): «если $\\rho$ — нетривиальный нуль, то и его отражение $1-\\rho$ — нетривиальный нуль», где «нетривиальный нуль» — формальный предикат (Коши-процесс в критической полосе; условия",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:197): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 181,
@@ -612,7 +612,7 @@
    "claim": "каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Эквивалентность трёх утверждений при предикате полосы (RH_Statement.v); каждое из трёх опровергнуто (RH_Forms.v). До 04.12.2026 — RH_all_equivalent (решение автора 38-а). Формулировка сверена с файлом (zeta/RH_Statement.v:128): Theorem strip_forms_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Эквивалентность трёх утверждений при предикате полосы (RH_Statement.v); каждое из трёх опровергнуто (RH_Forms.v). До 04.12.2026 — RH_all_equivalent (решение автора 38-а). Формулировка сверена с файлом (zeta/RH_Statement.v:127): Theorem strip_forms_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 246,
@@ -621,7 +621,7 @@
    "claim": "Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:177): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:176): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 246,
@@ -675,7 +675,7 @@
    "claim": "54 объявления без допущений): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist`",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:170): Theorem reflect_not_contractive_isometric : forall d : CriticalMetric, (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (reflect s) (reflect t) == cm_dist d s t) -> ~ exists c, c < 1 /\\ forall s t, cm_dist d (reflect s) (reflect t) <= c * cm_dist d s t. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:169): Theorem reflect_not_contractive_isometric : forall d : CriticalMetric, (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (reflect s) (reflect t) == cm_dist d s t) -> ~ exists c, c < 1 /\\ forall s t, cm_dist d (reflect s) (reflect t) <= c * cm_dist d s t. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 247,
@@ -753,10 +753,10 @@
    "line": 249,
    "theorem": "zeta_phase2_complete",
    "file": "src/zeta/RH_Phase2_Synthesis.v",
-   "claim": "по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
+   "claim": "по `Print Assumptions` все объявления обоих файлов (15 и 25) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
    "page_price": "0 аксиом по Print Assumptions",
    "verdict": "ok",
-   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 4 называет цену по компилятору: все объявления RH_Phase1_Synthesis.v (15) и RH_Phase2_Synthesis.v (26) замкнуты; zeta_process_cauchy тоже."
+   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 4 называет цену по компилятору: все объявления RH_Phase1_Synthesis.v (15) и RH_Phase2_Synthesis.v (26) замкнуты; zeta_process_cauchy тоже. [10.12.2026, приёмка второго прохода Carbon по Части XIII, шаг 3 (слово автора «Все А - делай»: 291-а): из RH_Phase2_Synthesis.v удалена лемма вида «A <-> A» (face1_is_strip_sigma_half), её член убран из three_faces_combined и zeta_phase2_complete; два определения переименованы (face2_axis_is_half, face3_axis_is_half). В файле 21 Qed и 25 объявлений, все замкнуты; страница называет новые числа.]"
   },
   {
    "line": 249,

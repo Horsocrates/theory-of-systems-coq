@@ -20,7 +20,7 @@
   Connection to Casimir: energy involves ζ(-3) = 1/120.
 
   Depends on: stdlib/Combinatorics, SeriesConvergence, CauchyReal
-  STATUS: target ~30 Qed, 0 Admitted
+  STATUS: 37 Qed, 0 Admitted
   AXIOMS: none (exact rational computation)
 *)
 

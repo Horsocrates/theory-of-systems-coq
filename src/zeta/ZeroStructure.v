@@ -4,12 +4,18 @@
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
 (*  PURPOSE: Apply the Process Continuum Hypothesis to classify the         *)
-(*    collection of nontrivial zeros of zeta. Following SpectralDichotomy, *)
+(*    collection of encoded strip processes: Cauchy processes with          *)
+(*    0 < Re < 1 (predicate in_strip_cauchy; the predicate asks nothing     *)
+(*    about the vanishing of zeta). The word "zero" in the names of this    *)
+(*    file is a label of that collection. Following SpectralDichotomy,      *)
 (*    we use Section-parametrized encoding.                                 *)
 (*                                                                          *)
 (*  KEY RESULTS:                                                            *)
-(*    - zero_dichotomy: zeros are either discrete or form a continuum      *)
-(*    - Structural classification of zero collections                       *)
+(*    - zero_dichotomy: a closed collection of encoded strip processes      *)
+(*      is enumerable or has a perfect subset                               *)
+(*    - zero_classification: three classes by statement; the strip is       *)
+(*      inhabited (half_const), so the class "empty" is excluded            *)
+(*      (ZC_Empty_prop_false in zeta/ZeroStructureParametric.v)             *)
 (*                                                                          *)
 (*  AXIOMS: classic + L4_witness (via ProcessContinuumHypothesis)           *)
 (*                                                                          *)
@@ -25,12 +31,12 @@ From Stdlib Require Import Bool.
 From Stdlib Require Import List.
 Import ListNotations.
 
-From ToS Require Import ToS_Axioms.
 From ToS Require Import CauchyReal.
 From ToS Require Import ProcessTypes.
 From ToS Require Import ProcessContinuumHypothesis.
 From ToS Require Import stdlib.TComplex.
 From ToS Require Import zeta.ZetaZeros.
+From ToS Require Import zeta.RH_Forms.
 
 Open Scope Q_scope.
 
@@ -51,7 +57,7 @@ Section ZeroEncoding.
   Variable encode_compat : forall z1 z2 : CauchyComplex,
     cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2).
 
-  (** The collection of encoded nontrivial zeros *)
+  (** The collection of encoded strip processes (predicate in_strip_cauchy) *)
   Definition zero_collection : BinCollection :=
     fun p => exists rho : CauchyComplex,
       in_strip_cauchy rho /\ bp_eq (encode rho) p.
@@ -142,18 +148,25 @@ End ZeroEncoding.
 
 (** After End Section, encode becomes an explicit parameter *)
 
-(** Zero structure theorem: for ANY encoding of zeros, PCH gives dichotomy *)
+(** Structure theorem: for ANY encoding, PCH gives the dichotomy for the
+    collection of encoded strip processes. The premise [encode_compat] is not
+    used by the proof; the statement coincides with [zero_dichotomy]. A use of
+    the compatibility premise: [box_certified_zeros_enumerable] in
+    zeta/ZeroStructureParametric.v. *)
 Theorem zero_structure :
   forall (encode : CauchyComplex -> BinProcess)
          (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)),
     is_closed (zero_collection encode) ->
     is_enumerable (zero_collection encode) \/ has_perfect_subset (zero_collection encode).
 Proof.
-  intros encode ecompat Hclosed.
+  intros encode _ Hclosed.
   exact (process_continuum_hypothesis (zero_collection encode) Hclosed).
 Qed.
 
-(** Classification: the zero set falls into one of three classes *)
+(** Classification: three classes by statement. [ZC_Empty_prop] is refutable:
+    the strip predicate holds for the constant process 1/2
+    ([ZC_Empty_prop_false] in zeta/ZeroStructureParametric.v), so the classes
+    in force are the discrete one and the continuum one. *)
 Definition ZC_Empty_prop : Prop :=
   forall rho, ~ in_strip_cauchy rho.
 
@@ -172,12 +185,12 @@ Theorem zero_classification :
     ZC_Continuum_prop encode.
 Proof.
   intros encode Hclosed.
-  destruct (classic (exists rho, in_strip_cauchy rho)) as [Hex | Hno].
-  - destruct (process_continuum_hypothesis (zero_collection encode) Hclosed)
-      as [Henum | Hperf].
-    + right. left. split; assumption.
-    + right. right. split; assumption.
-  - left. intros rho Hnt. apply Hno. exists rho. exact Hnt.
+  assert (Hex : exists rho, in_strip_cauchy rho)
+    by (exists half_const; exact half_const_in_strip_predicate).
+  destruct (process_continuum_hypothesis (zero_collection encode) Hclosed)
+    as [Henum | Hperf].
+  - right. left. split; assumption.
+  - right. right. split; assumption.
 Qed.
 
 (** Empty case: no zeros means empty class *)

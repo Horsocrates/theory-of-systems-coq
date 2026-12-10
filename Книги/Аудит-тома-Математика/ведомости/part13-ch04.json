@@ -101,7 +101,7 @@
    "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:51): Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:50): Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 185,
@@ -110,7 +110,7 @@
    "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение верно и связывает strip_processes_on_line (место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). До 04.12.2026 теорема называлась RH_iff_reflect_equiv (решение автора 38-а). Формулировка сверена с файлом (zeta/FunctionalEquation.v:214): Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение верно и связывает strip_processes_on_line (место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). До 04.12.2026 теорема называлась RH_iff_reflect_equiv (решение автора 38-а). Формулировка сверена с файлом (zeta/FunctionalEquation.v:213): Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 186,
@@ -137,7 +137,7 @@
    "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при $\\Re s=\\tfrac12$).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:65): Lemma reflect_re : forall s : TComplex, tc_re (reflect s) == 1 - tc_re s. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:64): Lemma reflect_re : forall s : TComplex, tc_re (reflect s) == 1 - tc_re s. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 186,
@@ -146,7 +146,7 @@
    "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при $\\Re s=\\tfrac12$).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:72): Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:71): Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 186,
@@ -209,7 +209,7 @@
    "claim": "`quadruple_all_nontrivial` — все четыре удовлетворяют предикату полосы `in_strip_cauchy`; `reflect_conj_commute` — отражение и сопряжение перестановочны; `strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:253): Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\\ in_strip_cauchy z2 /\\ in_strip_cauchy z3 /\\ in_strip_cauchy z4. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:252): Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\\ in_strip_cauchy z2 /\\ in_strip_cauchy z3 /\\ in_strip_cauchy z4. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 188,
@@ -218,7 +218,7 @@
    "claim": "`reflect_conj_commute` — отражение и сопряжение перестановочны; `strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат на прямой» на прямой лежат все четыре (посылка говорит о процессах полосы, она опровержима",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:283): Lemma reflect_conj_commute : forall rho : CauchyComplex, forall n, tc_eq (reflect_zero (conj_zero rho) n) (conj_zero (reflect_zero rho) n). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:282): Lemma reflect_conj_commute : forall rho : CauchyComplex, forall n, tc_eq (reflect_zero (conj_zero rho) n) (conj_zero (reflect_zero rho) n). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 188,
@@ -227,7 +227,7 @@
    "claim": "`strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат на прямой» на прямой лежат все четыре (посылка говорит о процессах полосы, она опровержима и Гипотезой Римана не является — Глава 13.7).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:270): Lemma strip_on_line_quadruple_collapses : strip_processes_on_line -> forall rho, in_strip_cauchy rho -> on_critical_line rho /\\ on_critical_line (conj_zero rho) /\\ on_critical_line (reflect_zero rho) /\\ on_critical_line (conj_zero (reflect_zero rho)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:269): Lemma strip_on_line_quadruple_collapses : strip_processes_on_line -> forall rho, in_strip_cauchy rho -> on_critical_line rho /\\ on_critical_line (conj_zero rho) /\\ on_critical_line (reflect_zero rho) /\\ on_critical_line (conj_zero (reflect_zero rho)). По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

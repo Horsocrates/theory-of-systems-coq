@@ -119,7 +119,7 @@
    "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:152): Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:151): Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 190,
@@ -128,7 +128,7 @@
    "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:163): Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:162): Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 190,
@@ -137,7 +137,7 @@
    "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:188): Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:187): Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 190,
@@ -146,7 +146,7 @@
    "claim": "(конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:286): Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:285): Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 190,
@@ -155,7 +155,7 @@
    "claim": "$N+2$) при $k\\ge 2$ оформлена в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/EulerExtension.v:483): Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/EulerExtension.v:482): Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 190,

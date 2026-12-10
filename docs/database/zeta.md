@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**40 files / 1036 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=19 / s1=17 / s0=1
+**40 files / 1035 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=19 / s1=17 / s0=1
 
 ---
 
@@ -110,7 +110,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **`zeta_dichotomy`** - Дзета-дихотомия: при s≠1 процесс частичных сумм ограничен (Element), при s=1 расходится (полюс, role-limit). Дзета как процесс над Q, полюс = role-limit. Вена C в теории чисел. _(zeta, pole, dichotomy, process)_
 
 **Uniqueness - score 2 (new-framing).** Комплексная дзета над Q как процесс с дихотомией ограничен/полюс-в-1 (harmonic_diverges).
-> _Caveat:_ Значения дзеты и полюс классичны; ново — процессная дихотомия. [05.12.2026, Часть XIII, шаг 3, решение автора 47-а: доказательство harmonic_diverges заменено — стадия выписана (harmonic_index M и harmonic_unbounded_explicit из ZetaExplicitModulus.v), закон исключённого третьего не используется. По Print Assumptions все объявления файла без допущений (прежде пять — harmonic_diverges, pole_unbounded, zeta_dichotomy, zeta_1_unbounded, complex_zeta_summary — стояли на classic). Имя и формулировка теоремы прежние.]
+> _Caveat:_ Значения дзеты и полюс классичны; ново — процессная дихотомия. [05.12.2026, Часть XIII, шаг 3, решение автора 47-а: доказательство harmonic_diverges заменено — стадия выписана (harmonic_index M и harmonic_unbounded_explicit из ZetaExplicitModulus.v), закон исключённого третьего не используется. По Print Assumptions все объявления файла без допущений (прежде пять — harmonic_diverges, pole_unbounded, zeta_dichotomy, zeta_1_unbounded, complex_zeta_summary — стояли на classic). Имя и формулировка теоремы прежние.] [10.12.2026, приёмка сдачи Carbon по Части XIII, решение автора 293-а: местная копия записи TComplex и определения tc_norm_sq удалена, файл импортирует stdlib.TComplex — запись комплексного числа одна на весь слой src/zeta. Объявлений 31 (было 33), 29 Qed, все без допущений; зависимые файлы (86) собраны, их допущения прежние. Импорт ToS_Axioms убран (решение 292-а).]
 
 ---
 
@@ -554,7 +554,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 - **Topic.** Three faces of RH (PNT error, critical value, reflection symmetry), unconditional results (zero-free Re=1, squeeze, Mertens, log-zeta nonneg), and the_wall / wall_holds.
 - **Role.** Zeta/RH (phase-2 unconditional + wall). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** ToS zeta files
 - **E/R/R.** _Elements:_ безусловные результаты; стена. _Roles:_ три грани RH; безусловное vs стена. _Rules:_ unconditional_*; the_wall; wall_holds. _P4:_ ★ безусловные результаты (zero-free Re=1, Мертенс) отделены от the_wall (RH-остаток) — честно.
 - **Classical counterpart.** Listing unconditional results (zero-free Re=1, Mertens, log-zeta nonneg) and the remaining 'wall' is meta; NEW: only the explicit unconditional/wall ledger (three faces of RH).
@@ -571,7 +571,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **`the_wall`** - ★ Явно назван the_wall — остаток RH за безусловными результатами (zero-free Re=1, Мертенс, log-zeta нонотр.). Честное разделение: что доказано безусловно vs где стена. Три грани RH (ошибка ТРПЧ/критич. значение/симметрия). _(RH, unconditional, wall, honest)_
 
 **Uniqueness - score 2 (new-framing).** Фаза-2 над Q: безусловные результаты (zero-free Re=1, Мертенс, log-zeta≥0) отделены от the_wall (RH-остаток); три грани RH.
-> _Caveat:_ Не доказательство RH; честное разделение безусловное/стена. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — rh_three_faces → three_faces_combined; rh_phase2_complete → zeta_phase2_complete. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.] [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — rh_phase2_unconditional → zeta_phase2_unconditional. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.]
+> _Caveat:_ Не доказательство RH; честное разделение безусловное/стена. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — rh_three_faces → three_faces_combined; rh_phase2_complete → zeta_phase2_complete. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.] [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — rh_phase2_unconditional → zeta_phase2_unconditional. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.] [10.12.2026, приёмка сдачи Carbon по Части XIII, решение автора 291-а: два определения переименованы по содержанию — rh_face2_pnt_error → face2_axis_is_half, rh_face3_prime_uniformity → face3_axis_is_half (оба утверждают одно: критическая прямая равна 1/2 при любом eps > 0; ни pi(x), ни L-функций в файле нет — это классическое чтение, оно названо в комментариях). Лемма face1_is_strip_sigma_half вида «A <-> A» удалена, её член убран из three_faces_combined и zeta_phase2_complete. Счёт: 21 Qed, 25 объявлений, все без допущений. Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 
@@ -760,7 +760,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **`zero_dichotomy`** - Коллекция нулей дзеты подчиняется дихотомии пусто/дискретно(счётно)/континуум(совершенное подмножество) — ТА ЖЕ структурная дихотомия, что ProcessContinuumHypothesis. Связывает RH-структуру нулей с процессной несчётностью (вена C/E). _(zero-structure, dichotomy, perfect-subset, vein-C)_
 
 **Uniqueness - score 2 (new-framing).** Структура нулей дзеты как дихотомия пусто/дискретно/континуум (совершенное подмножество) — та же, что PCH; связь RH с процессной несчётностью.
-> _Caveat:_ Дескриптивная классификация известна; ново — связь нулей дзеты с процессной дихотомией PCH.
+> _Caveat:_ Дескриптивная классификация известна; ново — связь нулей дзеты с процессной дихотомией PCH. [10.12.2026, приёмка сдачи Carbon по Части XIII, решение автора 290-а: шапка и комментарии файла говорят о собрании процессов полосы (предикат in_strip_cauchy о занулении дзеты ничего не спрашивает; слово zero в именах — метка этого собрания). Доказательство zero_classification берёт свидетеля обитаемости полосы явно (half_const, RH_Forms.v) и закон исключённого третьего напрямую не вызывает; импорт ToS_Axioms заменён импортом zeta.RH_Forms. Формулировки, счёт (12 Qed, 16 объявлений) и цена прежние: по Print Assumptions zero_dichotomy, zero_structure и zero_classification стоят на classic и L4_witness — цена идёт от process_continuum_hypothesis. Посылка encode_compat в zero_structure доказательством не используется. Ветвь «собрание пусто» опровергнута без аксиом в ZeroStructureParametric.v (ZC_Empty_prop_false). Слова карточки и оценка оставлены прежними до слова автора.]
 
 ---
 

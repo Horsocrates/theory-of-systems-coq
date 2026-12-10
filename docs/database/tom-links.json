@@ -152393,7 +152393,7 @@
    22
   ],
   "auto": true,
-  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+  "file_sha": "c4c5568a456bf9be7a3605329f9f7aba07c500b3"
  },
  {
   "batch": "audit-part-13",
@@ -152865,7 +152865,7 @@
    257
   ],
   "auto": true,
-  "file_sha": "fbd7014bd37eab3d28e64a14f3c1f95fd74a6e3c"
+  "file_sha": "633600b388aa9b0bf33901edda7973b8a30553f3"
  },
  {
   "batch": "audit-part-13",
@@ -154229,7 +154229,7 @@
   "claim": "Definition zeta_term (k : nat) (n : nat) : Q := / nat_power (S n) k.\nDefinition zeta_partial (k N : nat) : Q := partial_sum (zeta_term k) N.\nDefinition zeta_process (k : nat) : nat -> Q := zeta_partial k.",
   "theorem": "zeta_partial",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 142,
+  "file_line": 141,
   "file_num": 1828,
   "kind": "Definition",
   "statement": "Definition zeta_partial (k N : nat) : Q := partial_sum (zeta_term k) N.",
@@ -154241,7 +154241,7 @@
   "lines": [
    242
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154250,7 +154250,7 @@
   "claim": "телескопическая оценка хвоста\n*явная*: хвост суммы после стадии $m$ меньше $\\tfrac1{m+1}$. Поэтому по данному рациональному\n$\\varepsilon>0$ номер стадии выписывается: $N(\\varepsilon)$ — знаменатель дроби $\\varepsilon$, и\nначиная с этой стадии любые две частичные суммы отличаются меньше чем на $\\varepsilon$.",
   "theorem": "zeta_process_cauchy_explicit",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 465,
+  "file_line": 464,
   "file_num": 1828,
   "kind": "Theorem",
   "statement": "Theorem zeta_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (zeta_modulus eps <= m)%nat -> (zeta_modulus eps <= n)%nat -> Qabs (zeta_process k m - zeta_process k n) < eps.",
@@ -154262,7 +154262,7 @@
   "lines": [
    243
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154271,7 +154271,7 @@
   "claim": "Доказательство стоит без аксиом: каждый его\nшаг — явное вычисление с рациональными числами.",
   "theorem": "zeta_process_cauchy",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 491,
+  "file_line": 490,
   "file_num": 1828,
   "kind": "Theorem",
   "statement": "Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k).",
@@ -154283,7 +154283,7 @@
   "lines": [
    243
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154291,22 +154291,22 @@
   "line": 96,
   "claim": "координат (`TComplex`), частичные суммы при *целом* показателе",
   "theorem": "TComplex",
-  "file": "src/zeta/ComplexZeta.v",
-  "file_line": 34,
-  "file_num": 1803,
+  "file": "src/stdlib/TComplex.v",
+  "file_line": 13,
+  "file_num": 1686,
   "kind": "Record",
   "statement": "Record TComplex := mkComplex { tc_re : Q; tc_im : Q }.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "упоминание имени (Record); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
+  "note": "упоминание имени (Record); проверено существование",
   "lines": [
    96,
    245
   ],
   "auto": true,
-  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
+  "file_sha": "68406616e2c4621d803fe43ad419eabaf6a47a0f"
  },
  {
   "batch": "audit-part-13",
@@ -154315,7 +154315,7 @@
   "claim": "норма в такой точке (её квадрат равен\nквадрату вещественной суммы), полюс и дихотомия «$k=1$ расходится / $k\\ge 2$ сходится». Оценка модуля\n$|\\zeta_N(\\sigma+it)|\\le\\zeta_N(\\sigma)$ при $t\\ne 0$ — горизонт: ей нужны экспонента и\nлогарифм.",
   "theorem": "modulus_bound_integer",
   "file": "src/zeta/ComplexZeta.v",
-  "file_line": 304,
+  "file_line": 301,
   "file_num": 1803,
   "kind": "Theorem",
   "statement": "Theorem modulus_bound_integer : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N.",
@@ -154327,7 +154327,7 @@
   "lines": [
    245
   ],
-  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
+  "file_sha": "007e9b48e7643453f5fe15867371bfc8827c038b"
  },
  {
   "batch": "audit-part-13",
@@ -154336,7 +154336,7 @@
   "claim": "(`zeta_complex_at_integer` — с нулевой мнимой частью), норма в такой точке (её квадрат равен",
   "theorem": "zeta_complex_at_integer",
   "file": "src/zeta/ComplexZeta.v",
-  "file_line": 125,
+  "file_line": 122,
   "file_num": 1803,
   "kind": "Definition",
   "statement": "Definition zeta_complex_at_integer (k N : nat) : TComplex := mkComplex (zeta_partial k N) 0.",
@@ -154350,7 +154350,7 @@
    245
   ],
   "auto": true,
-  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
+  "file_sha": "007e9b48e7643453f5fe15867371bfc8827c038b"
  },
  {
   "batch": "audit-part-13",
@@ -154368,7 +154368,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 2.5. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 49). Страница называет то, что есть в файле: частичные суммы при целых показателях k и дихотомию zeta_dichotomy.",
-  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
+  "file_sha": "007e9b48e7643453f5fe15867371bfc8827c038b"
  },
  {
   "batch": "audit-part-13",
@@ -154425,7 +154425,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 2.7. Исправлено 05.12.2026 (шаг 3, слово автора «Все А; делай», вопрос 49). Страница называет доказанное: свойство Коши частичных сумм при k ≥ 2 (zeta_process_cauchy) и границу 2 (zeta_partial_bounded), обе без допущений; равенство предела значению π²/6 названо классическим чтением.",
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154477,7 +154477,7 @@
   "claim": "*Цена:* по компилятору все утверждения `ZetaProcess.v` и `ComplexZeta.v` стоят без аксиом. До декабря 2026 года свойство Коши при $k\\ge 2$ и неограниченность гармонических сумм доказывались через закон исключённого третьего (`classic`, L3) и номера стадии не называли; теперь номер выписан (`zeta_modulus`, `harmonic_index`).",
   "theorem": "zeta_dichotomy",
   "file": "src/zeta/ComplexZeta.v",
-  "file_line": 239,
+  "file_line": 236,
   "file_num": 1803,
   "kind": "Theorem",
   "statement": "Theorem zeta_dichotomy : (~ is_cauchy (zeta_process 1)) /\\ (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)).",
@@ -154489,7 +154489,7 @@
   "lines": [
    245
   ],
-  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
+  "file_sha": "007e9b48e7643453f5fe15867371bfc8827c038b"
  },
  {
   "batch": "audit-part-13",
@@ -154498,7 +154498,7 @@
   "claim": "[^1]: Дзета как процесс формализована в `src/zeta/ZetaProcess.v` и в комплексно-структурном слое `src/zeta/ComplexZeta.v` — частях корпуса `src/zeta/` (точные счётчики — по текущему build accounting). *Цена:* по компилятору все утверждения `ZetaProcess.v` и `C",
   "theorem": "zeta_modulus",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 446,
+  "file_line": 445,
   "file_num": 1828,
   "kind": "Definition",
   "statement": "Definition zeta_modulus (eps : Q) : nat := Pos.to_nat (Qden eps).",
@@ -154512,7 +154512,7 @@
    243
   ],
   "auto": true,
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154521,7 +154521,7 @@
   "claim": "[^2]: `ZetaProcess.v`: `zeta_term`, `zeta_partial`, `zeta_process`.",
   "theorem": "zeta_process",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 146,
+  "file_line": 145,
   "file_num": 1828,
   "kind": "Definition",
   "statement": "Definition zeta_process (k : nat) : nat -> Q := zeta_partial k.",
@@ -154534,7 +154534,7 @@
    242
   ],
   "auto": true,
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154543,7 +154543,7 @@
   "claim": "[^2]: `ZetaProcess.v`: `zeta_term`, `zeta_partial`, `zeta_process`.",
   "theorem": "zeta_term",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 138,
+  "file_line": 137,
   "file_num": 1828,
   "kind": "Definition",
   "statement": "Definition zeta_term (k : nat) (n : nat) : Q := / nat_power (S n) k.",
@@ -154556,7 +154556,7 @@
    242
   ],
   "auto": true,
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154565,7 +154565,7 @@
   "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
   "theorem": "zeta_partial_bounded",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 322,
+  "file_line": 321,
   "file_num": 1828,
   "kind": "Lemma",
   "statement": "Lemma zeta_partial_bounded : forall k N : nat, (2 <= k)%nat -> zeta_partial k N <= 2.",
@@ -154573,11 +154573,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:322): Lemma zeta_partial_bounded : forall k N : nat, (2 <= k)%nat -> zeta_partial k N <= 2. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:321): Lemma zeta_partial_bounded : forall k N : nat, (2 <= k)%nat -> zeta_partial k N <= 2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    243
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154586,7 +154586,7 @@
   "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
   "theorem": "zeta_stage_error",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 432,
+  "file_line": 431,
   "file_num": 1828,
   "kind": "Theorem",
   "statement": "Theorem zeta_stage_error : forall k m d : nat, (2 <= k)%nat -> Qabs (zeta_partial k (m + d) - zeta_partial k m) < inv_succ m.",
@@ -154594,11 +154594,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:432): Theorem zeta_stage_error : forall k m d : nat, (2 <= k)%nat -> Qabs (zeta_partial k (m + d) - zeta_partial k m) < inv_succ m. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:431): Theorem zeta_stage_error : forall k m d : nat, (2 <= k)%nat -> Qabs (zeta_partial k (m + d) - zeta_partial k m) < inv_succ m. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    243
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154607,7 +154607,7 @@
   "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
   "theorem": "zeta_tail_tele",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 411,
+  "file_line": 410,
   "file_num": 1828,
   "kind": "Lemma",
   "statement": "Lemma zeta_tail_tele : forall k m d : nat, (2 <= k)%nat -> zeta_partial k (m + d) - zeta_partial k m <= inv_succ m - inv_succ (m + d).",
@@ -154615,11 +154615,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:411): Lemma zeta_tail_tele : forall k m d : nat, (2 <= k)%nat -> zeta_partial k (m + d) - zeta_partial k m <= inv_succ m - inv_succ (m + d). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:410): Lemma zeta_tail_tele : forall k m d : nat, (2 <= k)%nat -> zeta_partial k (m + d) - zeta_partial k m <= inv_succ m - inv_succ (m + d). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    243
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154628,7 +154628,7 @@
   "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
   "theorem": "zeta_term_2_le_shifted_tele",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 299,
+  "file_line": 298,
   "file_num": 1828,
   "kind": "Lemma",
   "statement": "Lemma zeta_term_2_le_shifted_tele : forall n : nat, (1 <= n)%nat -> zeta_term 2 n <= / inject_Z (Z.of_nat n) - / inject_Z (Z.of_nat (S n)).",
@@ -154636,11 +154636,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:299): Lemma zeta_term_2_le_shifted_tele : forall n : nat, (1 <= n)%nat -> zeta_term 2 n <= / inject_Z (Z.of_nat n) - / inject_Z (Z.of_nat (S n)). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:298): Lemma zeta_term_2_le_shifted_tele : forall n : nat, (1 <= n)%nat -> zeta_term 2 n <= / inject_Z (Z.of_nat n) - / inject_Z (Z.of_nat (S n)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    243
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154713,7 +154713,7 @@
   "claim": "[^4]: `zeta_1_not_cauchy` в `ZetaProcess.v` (без аксиом).",
   "theorem": "zeta_1_not_cauchy",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 592,
+  "file_line": 591,
   "file_num": 1828,
   "kind": "Theorem",
   "statement": "Theorem zeta_1_not_cauchy : ~ is_cauchy (partial_sum (zeta_term 1)).",
@@ -154721,11 +154721,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:592): Theorem zeta_1_not_cauchy : ~ is_cauchy (partial_sum (zeta_term 1)). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:591): Theorem zeta_1_not_cauchy : ~ is_cauchy (partial_sum (zeta_term 1)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    244
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -154742,17 +154742,39 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Подтверждено: показателя с ненулевой мнимой частью в файле нет; zeta_complex_at_integer k N := mkComplex (zeta_partial k N) 0.",
-  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
+  "note": "Подтверждено: показателя с ненулевой мнимой частью в файле нет; zeta_complex_at_integer k N := mkComplex (zeta_partial k N) 0. [10.12.2026, приёмка второго прохода Carbon по Части XIII, шаг 3 (слово автора «Все А - делай»: 293-а): запись TComplex файл берёт из stdlib/TComplex.v (местная копия удалена); сноска 5 говорит об этом.]",
+  "file_sha": "007e9b48e7643453f5fe15867371bfc8827c038b"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md",
   "line": 245,
-  "claim": "[^5]: `ComplexZeta.v` (по компилятору без аксиом): `TComplex`, `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
+  "claim": "[^5]: `ComplexZeta.v` (по компилятору без аксиом; запись комплексного числа `TComplex` — из `stdlib/TComplex.v`): `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_di",
+  "theorem": null,
+  "file": "src/stdlib/TComplex.v",
+  "file_line": null,
+  "file_num": 1686,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-04",
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   245
+  ],
+  "auto": true,
+  "file_sha": "68406616e2c4621d803fe43ad419eabaf6a47a0f"
+ },
+ {
+  "batch": "audit-part-13",
+  "chapter": "13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md",
+  "line": 245,
+  "claim": "запись комплексного числа `TComplex` — из `stdlib/TComplex.v`): `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
   "theorem": "pole_unbounded",
   "file": "src/zeta/ComplexZeta.v",
-  "file_line": 229,
+  "file_line": 226,
   "file_num": 1803,
   "kind": "Theorem",
   "statement": "Theorem pole_unbounded : forall M : Q, 0 < M -> exists N, M < zeta_partial 1 N.",
@@ -154760,20 +154782,20 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:229): Theorem pole_unbounded : forall M : Q, 0 < M -> exists N, M < zeta_partial 1 N. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:226): Theorem pole_unbounded : forall M : Q, 0 < M -> exists N, M < zeta_partial 1 N. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    245
   ],
-  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
+  "file_sha": "007e9b48e7643453f5fe15867371bfc8827c038b"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md",
   "line": 245,
-  "claim": "[^5]: `ComplexZeta.v` (по компилятору без аксиом): `TComplex`, `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
+  "claim": "запись комплексного числа `TComplex` — из `stdlib/TComplex.v`): `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
   "theorem": "zeta_integer_norm",
   "file": "src/zeta/ComplexZeta.v",
-  "file_line": 143,
+  "file_line": 140,
   "file_num": 1803,
   "kind": "Lemma",
   "statement": "Lemma zeta_integer_norm : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N.",
@@ -154781,11 +154803,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:143): Lemma zeta_integer_norm : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:140): Lemma zeta_integer_norm : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    245
   ],
-  "file_sha": "a1ce50a8e8758c8894855a049e33e2be18064a59"
+  "file_sha": "007e9b48e7643453f5fe15867371bfc8827c038b"
  },
  {
   "batch": "audit-part-13",
@@ -154824,7 +154846,7 @@
    247
   ],
   "auto": true,
-  "file_sha": "94d7dfd058658cbbea4dea1e7eb182ff532ab530"
+  "file_sha": "2e1d51f7a925800cbb428d5dc3fb6a35c0fc7fcc"
  },
  {
   "batch": "audit-part-13",
@@ -154846,7 +154868,7 @@
    247
   ],
   "auto": true,
-  "file_sha": "94d7dfd058658cbbea4dea1e7eb182ff532ab530"
+  "file_sha": "2e1d51f7a925800cbb428d5dc3fb6a35c0fc7fcc"
  },
  {
   "batch": "audit-part-13",
@@ -154865,7 +154887,7 @@
   "checked": "2026-12-04",
   "note": "Место 2.8. Исправлено 05.12.2026 формализацией (решение автора 48-а) и словами (вопрос 49). zeta_neg k := −(bernoulli_plus (S k)) / inject_Z (Z.of_nat (S k)); bernoulli_plus 1 = 1#2, при прочих n — bernoulli n; zeta_neg_0 : zeta_neg 0 == −(1#2); zeta_neg_1 == −(1#12); zeta_neg_2 == 0; zeta_neg_3 == 1#120; zeta_neg_ordinary — при k ≥ 1 формула с обычными числами Бернулли. Страница называет то же. Замкнуто.",
   "lines": [],
-  "file_sha": "94d7dfd058658cbbea4dea1e7eb182ff532ab530"
+  "file_sha": "2e1d51f7a925800cbb428d5dc3fb6a35c0fc7fcc"
  },
  {
   "batch": "audit-part-13",
@@ -154886,7 +154908,7 @@
   "lines": [
    247
   ],
-  "file_sha": "94d7dfd058658cbbea4dea1e7eb182ff532ab530"
+  "file_sha": "2e1d51f7a925800cbb428d5dc3fb6a35c0fc7fcc"
  },
  {
   "batch": "audit-part-13",
@@ -154908,7 +154930,7 @@
    248
   ],
   "auto": true,
-  "file_sha": "07a2d914ae59dc7dada14bf7f964d3fc1747d4e0"
+  "file_sha": "692a8ee9ea469e2039792413ad0a68f76cda3536"
  },
  {
   "batch": "audit-part-13",
@@ -154930,7 +154952,7 @@
    248
   ],
   "auto": true,
-  "file_sha": "311daca288129f7754ebda1f4f7c199d2788fe17"
+  "file_sha": "ec281f522b6a4c3cbe09da9d2aa4e3bed522a68c"
  },
  {
   "batch": "audit-part-13",
@@ -154983,7 +155005,7 @@
   "claim": "Definition euler_factor (p k : nat) : Q :=\n  nat_power p k / (nat_power p k - 1).\nDefinition euler_partial (k bound : nat) : Q :=\n  Qprod (map (fun p => euler_factor p k) (sieve bound)).",
   "theorem": "euler_partial",
   "file": "src/zeta/EulerProduct.v",
-  "file_line": 213,
+  "file_line": 212,
   "file_num": 1807,
   "kind": "Definition",
   "statement": "Definition euler_partial (k bound : nat) : Q := Qprod (map (fun p => euler_factor p k) (sieve bound)).",
@@ -154996,7 +155018,7 @@
    190,
    190
   ],
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155014,7 +155036,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Подтверждено компилятором: все 31 объявление EulerProduct.v замкнуты. Теоремы доказаны при 1 <= k (euler_factor_pos, euler_factor_gt_1, euler_factor_le_2, euler_partial_nonzero); страница говорит о k ≥ 2 — частный случай.",
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155134,7 +155156,7 @@
   "claim": "каждое *частичное* эйлерово\nпроизведение (по простым из решета, при целом $k\\ge 1$) положительно и не равно\nнулю.[^3]",
   "theorem": "zero_free_partial",
   "file": "src/zeta/EulerProduct.v",
-  "file_line": 278,
+  "file_line": 277,
   "file_num": 1807,
   "kind": "Theorem",
   "statement": "Theorem zero_free_partial : forall k bound : nat, (1 <= k)%nat -> 0 < euler_partial k bound.",
@@ -155146,7 +155168,7 @@
   "lines": [
    191
   ],
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155303,7 +155325,7 @@
   "claim": "Cauchy-*сходимость* сдвинутого эйлерова процесса `euler_process_at` (стадия $N+2$) при $k\\ge 2$ оформлена в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
   "theorem": "euler_convergent_k2",
   "file": "src/zeta/EulerExtension.v",
-  "file_line": 506,
+  "file_line": 505,
   "file_num": 1806,
   "kind": "Theorem",
   "statement": "Theorem euler_convergent_k2 : forall k, (2 <= k)%nat -> is_cauchy (euler_process_at k).",
@@ -155315,7 +155337,7 @@
   "lines": [
    190
   ],
-  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
+  "file_sha": "89737fde8f1760855217dc0ebfb681615d035f7d"
  },
  {
   "batch": "audit-part-13",
@@ -155324,7 +155346,7 @@
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": "euler_factor",
   "file": "src/zeta/EulerProduct.v",
-  "file_line": 109,
+  "file_line": 108,
   "file_num": 1807,
   "kind": "Definition",
   "statement": "Definition euler_factor (p k : nat) : Q := nat_power p k / (nat_power p k - 1).",
@@ -155338,7 +155360,7 @@
    191
   ],
   "auto": true,
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155347,7 +155369,7 @@
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
   "theorem": "euler_factor_gt_1",
   "file": "src/zeta/EulerProduct.v",
-  "file_line": 163,
+  "file_line": 162,
   "file_num": 1807,
   "kind": "Lemma",
   "statement": "Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k.",
@@ -155355,11 +155377,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:163): Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:162): Lemma euler_factor_gt_1 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 1 < euler_factor p k. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    190
   ],
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155368,7 +155390,7 @@
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
   "theorem": "euler_factor_le_2",
   "file": "src/zeta/EulerProduct.v",
-  "file_line": 188,
+  "file_line": 187,
   "file_num": 1807,
   "kind": "Lemma",
   "statement": "Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2.",
@@ -155376,11 +155398,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:188): Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:187): Lemma euler_factor_le_2 : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> euler_factor p k <= 2. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    190
   ],
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155389,7 +155411,7 @@
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
   "theorem": "euler_factor_pos",
   "file": "src/zeta/EulerProduct.v",
-  "file_line": 152,
+  "file_line": 151,
   "file_num": 1807,
   "kind": "Lemma",
   "statement": "Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k.",
@@ -155397,11 +155419,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:152): Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:151): Lemma euler_factor_pos : forall p k : nat, (2 <= p)%nat -> (1 <= k)%nat -> 0 < euler_factor p k. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    190
   ],
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155410,7 +155432,7 @@
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": "euler_modulus",
   "file": "src/zeta/EulerExtension.v",
-  "file_line": 447,
+  "file_line": 446,
   "file_num": 1806,
   "kind": "Definition",
   "statement": "Definition euler_modulus (eps : Q) : nat := (2 * Pos.to_nat (Qden eps))%nat.",
@@ -155423,7 +155445,7 @@
    190
   ],
   "auto": true,
-  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
+  "file_sha": "89737fde8f1760855217dc0ebfb681615d035f7d"
  },
  {
   "batch": "audit-part-13",
@@ -155432,7 +155454,7 @@
   "claim": "(конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\\ge 1$ (`euler_partial_nonzero`).",
   "theorem": "euler_partial_nonzero",
   "file": "src/zeta/EulerProduct.v",
-  "file_line": 286,
+  "file_line": 285,
   "file_num": 1807,
   "kind": "Theorem",
   "statement": "Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0.",
@@ -155440,12 +155462,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:286): Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/EulerProduct.v:285): Theorem euler_partial_nonzero : forall k bound : nat, (1 <= k)%nat -> ~ euler_partial k bound == 0. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    190,
    191
   ],
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155454,7 +155476,7 @@
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": "euler_process_at",
   "file": "src/zeta/EulerExtension.v",
-  "file_line": 46,
+  "file_line": 45,
   "file_num": 1806,
   "kind": "Definition",
   "statement": "Definition euler_process_at (k : nat) : nat -> Q := fun bound => euler_partial k (bound + 2).",
@@ -155467,7 +155489,7 @@
    190
   ],
   "auto": true,
-  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
+  "file_sha": "89737fde8f1760855217dc0ebfb681615d035f7d"
  },
  {
   "batch": "audit-part-13",
@@ -155476,7 +155498,7 @@
   "claim": "$N+2$) при $k\\ge 2$ оформлена в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\\varepsilon$ есть удвоенный знаменатель $\\varepsilon$ (`euler_process_cauchy_explicit`).",
   "theorem": "euler_process_cauchy_explicit",
   "file": "src/zeta/EulerExtension.v",
-  "file_line": 483,
+  "file_line": 482,
   "file_num": 1806,
   "kind": "Theorem",
   "statement": "Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps.",
@@ -155484,11 +155506,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/EulerExtension.v:483): Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/EulerExtension.v:482): Theorem euler_process_cauchy_explicit : forall k : nat, (2 <= k)%nat -> forall eps : Q, 0 < eps -> forall m n : nat, (euler_modulus eps <= m)%nat -> (euler_modulus eps <= n)%nat -> Qabs (euler_process_at k m - euler_process_at k n) < eps. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    190
   ],
-  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
+  "file_sha": "89737fde8f1760855217dc0ebfb681615d035f7d"
  },
  {
   "batch": "audit-part-13",
@@ -155531,7 +155553,7 @@
    190
   ],
   "auto": true,
-  "file_sha": "90d9ccc6aaa33dba2b027d0c4a5f151eb9738a4c"
+  "file_sha": "89737fde8f1760855217dc0ebfb681615d035f7d"
  },
  {
   "batch": "audit-part-13",
@@ -155650,7 +155672,7 @@
   "claim": "[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичн",
   "theorem": "Qprod",
   "file": "src/zeta/EulerProduct.v",
-  "file_line": 44,
+  "file_line": 43,
   "file_num": 1807,
   "kind": "Definition",
   "statement": "Definition Qprod (l : list Q) : Q := fold_left Qmult l 1.",
@@ -155663,7 +155685,7 @@
    190
   ],
   "auto": true,
-  "file_sha": "1206dba47b5e2546f5063694439ef3a09fcc9af0"
+  "file_sha": "6dbb5e74a787b179a23ed68c9fa5fa72748db2e3"
  },
  {
   "batch": "audit-part-13",
@@ -155744,7 +155766,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 3.3. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 60). Сноска 4 называет то, что есть в файле (11 Qed, по компилятору все 14 объявлений без допущений): zeta_det_2x2 M z := 1 − tr(M)·z + det(M)·z², zeta_eval := 1 / zeta_det_2x2, zeta_partial M z K := Σ_{n≤K} tr(Mⁿ)·zⁿ и значения для двух матриц; формулы с экспонентой, связи суммы следов с определителем и произведения по простым орбитам в файле нет — страница говорит это. Ссылка на Часть VIII снята (на её страницах дзета не упоминается).",
-  "file_sha": "ffb6a4c305853b6a802bdf77e868d9ee0964c8fe"
+  "file_sha": "c0ce070f8ed4fbbccf32838cf3177b80b0e1d53b"
  },
  {
   "batch": "audit-part-13",
@@ -155766,7 +155788,7 @@
    192
   ],
   "auto": true,
-  "file_sha": "ffb6a4c305853b6a802bdf77e868d9ee0964c8fe"
+  "file_sha": "c0ce070f8ed4fbbccf32838cf3177b80b0e1d53b"
  },
  {
   "batch": "audit-part-13",
@@ -155788,7 +155810,7 @@
    192
   ],
   "auto": true,
-  "file_sha": "ffb6a4c305853b6a802bdf77e868d9ee0964c8fe"
+  "file_sha": "c0ce070f8ed4fbbccf32838cf3177b80b0e1d53b"
  },
  {
   "batch": "audit-part-13",
@@ -155810,7 +155832,7 @@
    192
   ],
   "auto": true,
-  "file_sha": "ffb6a4c305853b6a802bdf77e868d9ee0964c8fe"
+  "file_sha": "c0ce070f8ed4fbbccf32838cf3177b80b0e1d53b"
  },
  {
   "batch": "audit-part-13",
@@ -155819,7 +155841,7 @@
   "claim": "лемма `functional_equation_structure` (до июня 2026 — аксиома)\nдоказывает только, что центральная симметрия $\\rho\\mapsto 1-\\rho$ сохраняет формальный предикат нетривиального\nнуля (Коши-процесс в критической полосе; условия обращения дзеты в нуль в нём нет)",
   "theorem": "functional_equation_structure",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 198,
+  "file_line": 197,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho).",
@@ -155834,7 +155856,7 @@
    185,
    185
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -155843,7 +155865,7 @@
   "claim": "есть *центральная симметрия* комплексной плоскости относительно точки $1/2$ — симметрия функционального уравнения.",
   "theorem": "reflect",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 43,
+  "file_line": 42,
   "file_num": 1809,
   "kind": "Definition",
   "statement": "Definition reflect (s : TComplex) : TComplex := mkComplex (1 - tc_re s) (- tc_im s).",
@@ -155858,7 +155880,7 @@
    185,
    186
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156001,7 +156023,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "упоминание имени (Record); проверено существование; объявлений с таким именем 2 (по Locate в окружении файлов главы)",
+  "note": "упоминание имени (Record); проверено существование",
   "lines": [
    153,
    161,
@@ -156026,7 +156048,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 4.2. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 75). Сноска 1 называет цену по компилятору вместо цитаты шапки: 14 Qed, все 17 объявлений FunctionalEquation.v без допущений. Шапка файла исправлена тем же днём (решение 76-а).",
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156057,7 +156079,7 @@
   "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
   "theorem": "reflect_involutive",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 51,
+  "file_line": 50,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s.",
@@ -156065,12 +156087,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:51): Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:50): Lemma reflect_involutive : forall s : TComplex, tc_eq (reflect (reflect s)) s. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    185,
    186
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156099,7 +156121,7 @@
   "claim": "Машинно проверены `reflect`, `reflect_involutive`, `reflect_re/im`, `reflect_fixed_iff`, лемма `functional_equation_structure` и `strip_on_line_iff_reflect_equiv` (до декабря 2026 года — `RH_iff_reflect_equiv`); само аналитическое уравнение — классическое чтение, не теорема.",
   "theorem": "strip_on_line_iff_reflect_equiv",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 214,
+  "file_line": 213,
   "file_num": 1809,
   "kind": "Theorem",
   "statement": "Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps).",
@@ -156107,11 +156129,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Утверждение верно и связывает strip_processes_on_line (место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). До 04.12.2026 теорема называлась RH_iff_reflect_equiv (решение автора 38-а). Формулировка сверена с файлом (zeta/FunctionalEquation.v:214): Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Утверждение верно и связывает strip_processes_on_line (место 4.3) с формой через отражение; само strip_processes_on_line опровергнуто (RH_Forms.v). До 04.12.2026 теорема называлась RH_iff_reflect_equiv (решение автора 38-а). Формулировка сверена с файлом (zeta/FunctionalEquation.v:213): Theorem strip_on_line_iff_reflect_equiv : strip_processes_on_line <-> (forall rho, in_strip_cauchy rho -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (tc_re (rho n) - tc_re (reflect_zero rho n)) < eps). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    185
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156163,7 +156185,7 @@
   "claim": "`reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при",
   "theorem": "reflect_fixed_iff",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 92,
+  "file_line": 91,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma reflect_fixed_iff : forall s : TComplex, tc_re (reflect s) == tc_re s <-> tc_re s == (1#2).",
@@ -156176,7 +156198,7 @@
    185,
    186
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156185,7 +156207,7 @@
   "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при $\\Re s=\\tfrac12$).",
   "theorem": "reflect_im",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 72,
+  "file_line": 71,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s.",
@@ -156193,11 +156215,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:72): Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:71): Lemma reflect_im : forall s : TComplex, tc_im (reflect s) == - tc_im s. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    186
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156227,7 +156249,7 @@
   "claim": "[^2]: `FunctionalEquation.v`: `reflect` на `TComplex`, `reflect_involutive` ($\\text{reflect}\\circ\\text{reflect}=\\mathrm{id}$), `reflect_re`, `reflect_im` и `reflect_fixed_iff` (вещественная часть образа совпадает с вещественной частью точки в точности при $\\Re s=\\tfrac12$).",
   "theorem": "reflect_re",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 65,
+  "file_line": 64,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma reflect_re : forall s : TComplex, tc_re (reflect s) == 1 - tc_re s.",
@@ -156235,11 +156257,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:65): Lemma reflect_re : forall s : TComplex, tc_re (reflect s) == 1 - tc_re s. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:64): Lemma reflect_re : forall s : TComplex, tc_re (reflect s) == 1 - tc_re s. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    186
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156395,7 +156417,7 @@
   "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": "conj_zero",
   "file": "src/zeta/ZetaZeros.v",
-  "file_line": 212,
+  "file_line": 211,
   "file_num": 1829,
   "kind": "Definition",
   "statement": "Definition conj_zero (rho : CauchyComplex) : CauchyComplex := fun n => tc_conj (rho n).",
@@ -156408,7 +156430,7 @@
    188
   ],
   "auto": true,
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -156417,7 +156439,7 @@
   "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": "in_strip_cauchy",
   "file": "src/zeta/ZetaZeros.v",
-  "file_line": 137,
+  "file_line": 136,
   "file_num": 1829,
   "kind": "Definition",
   "statement": "Definition in_strip_cauchy (rho : CauchyComplex) : Prop := is_cauchy_complex rho /\\ in_critical_strip rho.",
@@ -156430,7 +156452,7 @@
    188
   ],
   "auto": true,
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -156474,7 +156496,7 @@
    188
   ],
   "auto": true,
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -156496,7 +156518,7 @@
    188
   ],
   "auto": true,
-  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+  "file_sha": "c4c5568a456bf9be7a3605329f9f7aba07c500b3"
  },
  {
   "batch": "audit-part-13",
@@ -156526,7 +156548,7 @@
   "claim": "`quadruple_all_nontrivial` — все четыре удовлетворяют предикату полосы `in_strip_cauchy`; `reflect_conj_commute` — отражение и сопряжение перестановочны; `strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат",
   "theorem": "quadruple_all_nontrivial",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 253,
+  "file_line": 252,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\\ in_strip_cauchy z2 /\\ in_strip_cauchy z3 /\\ in_strip_cauchy z4.",
@@ -156534,11 +156556,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:253): Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\\ in_strip_cauchy z2 /\\ in_strip_cauchy z3 /\\ in_strip_cauchy z4. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:252): Lemma quadruple_all_nontrivial : forall rho : CauchyComplex, in_strip_cauchy rho -> let '(z1, z2, z3, z4) := zero_quadruple rho in in_strip_cauchy z1 /\\ in_strip_cauchy z2 /\\ in_strip_cauchy z3 /\\ in_strip_cauchy z4. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    188
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156547,7 +156569,7 @@
   "claim": "`reflect_conj_commute` — отражение и сопряжение перестановочны; `strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат на прямой» на прямой лежат все четыре (посылка говорит о процессах полосы, она опровержима",
   "theorem": "reflect_conj_commute",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 283,
+  "file_line": 282,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma reflect_conj_commute : forall rho : CauchyComplex, forall n, tc_eq (reflect_zero (conj_zero rho) n) (conj_zero (reflect_zero rho) n).",
@@ -156555,11 +156577,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:283): Lemma reflect_conj_commute : forall rho : CauchyComplex, forall n, tc_eq (reflect_zero (conj_zero rho) n) (conj_zero (reflect_zero rho) n). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:282): Lemma reflect_conj_commute : forall rho : CauchyComplex, forall n, tc_eq (reflect_zero (conj_zero rho) n) (conj_zero (reflect_zero rho) n). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    188
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156568,7 +156590,7 @@
   "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": "reflect_zero",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 47,
+  "file_line": 46,
   "file_num": 1809,
   "kind": "Definition",
   "statement": "Definition reflect_zero (rho : CauchyComplex) : CauchyComplex := fun n => reflect (rho n).",
@@ -156581,7 +156603,7 @@
    188
   ],
   "auto": true,
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156590,7 +156612,7 @@
   "claim": "`strip_on_line_quadruple_collapses` — при посылке «все процессы полосы лежат на прямой» на прямой лежат все четыре (посылка говорит о процессах полосы, она опровержима и Гипотезой Римана не является — Глава 13.7).",
   "theorem": "strip_on_line_quadruple_collapses",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 270,
+  "file_line": 269,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma strip_on_line_quadruple_collapses : strip_processes_on_line -> forall rho, in_strip_cauchy rho -> on_critical_line rho /\\ on_critical_line (conj_zero rho) /\\ on_critical_line (reflect_zero rho) /\\ on_critical_line (conj_zero (reflect_zero rho)).",
@@ -156598,11 +156620,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:270): Lemma strip_on_line_quadruple_collapses : strip_processes_on_line -> forall rho, in_strip_cauchy rho -> on_critical_line rho /\\ on_critical_line (conj_zero rho) /\\ on_critical_line (reflect_zero rho) /\\ on_critical_line (conj_zero (reflect_zero rho)). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:269): Lemma strip_on_line_quadruple_collapses : strip_processes_on_line -> forall rho, in_strip_cauchy rho -> on_critical_line rho /\\ on_critical_line (conj_zero rho) /\\ on_critical_line (reflect_zero rho) /\\ on_critical_line (conj_zero (reflect_zero rho)). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    188
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156611,7 +156633,7 @@
   "claim": "[^4]: Четвёрку кодирует `FunctionalEquation.v`: `zero_quadruple` — четвёрка процессов $\\rho$, $\\bar\\rho$, $\\text{reflect} \\rho$, $\\overline{\\text{reflect} \\rho}$ (отражение `reflect_zero` и сопряжение `conj_zero` из `ZetaZeros.v`); `quadruple_all_nontrivial` —",
   "theorem": "zero_quadruple",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 248,
+  "file_line": 247,
   "file_num": 1809,
   "kind": "Definition",
   "statement": "Definition zero_quadruple (rho : CauchyComplex) : CauchyComplex * CauchyComplex * CauchyComplex * CauchyComplex := (rho, conj_zero rho, reflect_zero rho, conj_zero (reflect_zero rho)).",
@@ -156624,7 +156646,7 @@
    188
   ],
   "auto": true,
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -156633,7 +156655,7 @@
   "claim": "Теорема `zero_structure` (`src/zeta/ZeroStructure.v`) говорит о собрании процессов полосы в целом: замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; она наследует `classic` и `L4_witness` (через `ProcessContinuumHypothesis`). Сторона, зависящая от самого уравнения, — классическое чтение.",
   "theorem": "zero_structure",
   "file": "src/zeta/ZeroStructure.v",
-  "file_line": 146,
+  "file_line": 156,
   "file_num": 1827,
   "kind": "Theorem",
   "statement": "Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode).",
@@ -156645,7 +156667,7 @@
   "lines": [
    188
   ],
-  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+  "file_sha": "c4c5568a456bf9be7a3605329f9f7aba07c500b3"
  },
  {
   "batch": "audit-part-13",
@@ -156671,7 +156693,7 @@
   "claim": "**Нуль как процесс.**  В ToS нуль дзеты — не точка завершённого множества, а\n*процесс*: комплексная последовательность Коши $\\rho\\colonℕ\\to\\mathbb{TC}$, чьё значение\nсходится к нулю. В формализации записана первая половина этой роли — процесс Коши в\nкритической полосе (`in_strip_cauchy`) — и предикаты положения; условие обращения дзеты в\nнуль есть горизонт формализации: оно требует дзету при комплексном аргументе\n(Глава 13.4).[^1]",
   "theorem": "in_strip_cauchy",
   "file": "src/zeta/ZetaZeros.v",
-  "file_line": 137,
+  "file_line": 136,
   "file_num": 1829,
   "kind": "Definition",
   "statement": "Definition in_strip_cauchy (rho : CauchyComplex) : Prop := is_cauchy_complex rho /\\ in_critical_strip rho.",
@@ -156685,7 +156707,7 @@
    157,
    157
   ],
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -156953,7 +156975,7 @@
   "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
   "theorem": "CauchyComplex",
   "file": "src/zeta/ZetaZeros.v",
-  "file_line": 35,
+  "file_line": 34,
   "file_num": 1829,
   "kind": "Definition",
   "statement": "Definition CauchyComplex := nat -> TComplex.",
@@ -156966,7 +156988,7 @@
    157
   ],
   "auto": true,
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -157059,7 +157081,7 @@
   "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
   "theorem": "in_critical_strip",
   "file": "src/zeta/ZetaZeros.v",
-  "file_line": 130,
+  "file_line": 129,
   "file_num": 1829,
   "kind": "Definition",
   "statement": "Definition in_critical_strip (rho : CauchyComplex) : Prop := forall n, 0 < tc_re (rho n) /\\ tc_re (rho n) < 1.",
@@ -157072,7 +157094,7 @@
    157
   ],
   "auto": true,
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -157123,7 +157145,7 @@
   "claim": "Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip_cauchy` есть процесс Коши, — это первая половина определения. Условия на значение дзеты в предикате нет: ему удовлетворяет, например, постоянный процесс $\\tfrac14$ (`quarter_in_strip_predicate`, `RH_Forms.v`).",
   "theorem": "nontrivial_zero_cauchy",
   "file": "src/zeta/ZetaZeros.v",
-  "file_line": 147,
+  "file_line": 146,
   "file_num": 1829,
   "kind": "Lemma",
   "statement": "Lemma nontrivial_zero_cauchy : forall rho : CauchyComplex, in_strip_cauchy rho -> is_cauchy_complex rho.",
@@ -157135,7 +157157,7 @@
   "lines": [
    157
   ],
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -157157,7 +157179,7 @@
    157
   ],
   "auto": true,
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -157210,7 +157232,7 @@
   "claim": "[^1]: `src/zeta/ZetaZeros.v`: `CauchyComplex`${}={}ℕ\\to{}$`TComplex`, предикаты `in_critical_strip`, `in_strip_cauchy` (до декабря 2026 года — `is_nontrivial_zero`), `on_critical_line`. Лемма `nontrivial_zero_cauchy` говорит, что процесс с предикатом `in_strip",
   "theorem": "on_critical_line",
   "file": "src/zeta/ZetaZeros.v",
-  "file_line": 141,
+  "file_line": 140,
   "file_num": 1829,
   "kind": "Definition",
   "statement": "Definition on_critical_line (rho : CauchyComplex) : Prop := forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> Qabs (tc_re (rho n) - (1#2)) < eps.",
@@ -157223,7 +157245,7 @@
    157
   ],
   "auto": true,
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -157328,7 +157350,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "упоминание имени (Record); проверено существование; объявлений с таким именем 2 (по Locate в окружении файлов главы)",
+  "note": "упоминание имени (Record); проверено существование",
   "lines": [
    157,
    159
@@ -158564,7 +158586,7 @@
    124
   ],
   "auto": true,
-  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+  "file_sha": "c4c5568a456bf9be7a3605329f9f7aba07c500b3"
  },
  {
   "batch": "audit-part-13",
@@ -158573,7 +158595,7 @@
   "claim": "- **Лемма:** симметрия формального предиката нуля при отражении (`functional_equation_structure`); аналитическое уравнение — в классическом чтении.",
   "theorem": "functional_equation_structure",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 198,
+  "file_line": 197,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho).",
@@ -158581,11 +158603,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:197): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    125
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -159548,7 +159570,7 @@
   "claim": "Предикат, который в слое есть (`in_strip_cauchy`),\nописывает полосу: процесс Коши, вещественная часть которого на каждой стадии лежит между $0$\nи $1$.",
   "theorem": "in_strip_cauchy",
   "file": "src/zeta/ZetaZeros.v",
-  "file_line": 137,
+  "file_line": 136,
   "file_num": 1829,
   "kind": "Definition",
   "statement": "Definition in_strip_cauchy (rho : CauchyComplex) : Prop := is_cauchy_complex rho /\\ in_critical_strip rho.",
@@ -159561,7 +159583,7 @@
    70,
    246
   ],
-  "file_sha": "406fc2fc56254e186674b6ef97f1a46b1811fda7"
+  "file_sha": "0ec7342930c00b2f356883d5fbdd95d0c4615e2c"
  },
  {
   "batch": "audit-part-13",
@@ -159615,7 +159637,7 @@
   "claim": "(`formal_predicate_is_not_RH`). Утверждения, записанные при нём (`strip_processes_on_line` и два",
   "theorem": "strip_processes_on_line",
   "file": "src/zeta/RH_Statement.v",
-  "file_line": 48,
+  "file_line": 47,
   "file_num": 1821,
   "kind": "Definition",
   "statement": "Definition strip_processes_on_line : Prop := forall rho : CauchyComplex, in_strip_cauchy rho -> on_critical_line rho.",
@@ -159629,7 +159651,7 @@
    246
   ],
   "auto": true,
-  "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
+  "file_sha": "42316450568946c90eba5ff9a66c2167aa837523"
  },
  {
   "batch": "audit-part-13",
@@ -159660,7 +159682,7 @@
   "claim": "задаётся *неподвижной",
   "theorem": "re_fixed_point_half",
   "file": "src/zeta/ContractionZeros.v",
-  "file_line": 426,
+  "file_line": 425,
   "file_num": 1804,
   "kind": "Lemma",
   "statement": "Lemma re_fixed_point_half : forall sigma : Q, sigma == 1 - sigma <-> sigma == (1#2).",
@@ -159676,7 +159698,7 @@
    196,
    247
   ],
-  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
+  "file_sha": "e10ea70d57e5ce48fb4ae1f3c76acc6ad0dae860"
  },
  {
   "batch": "audit-part-13",
@@ -159928,7 +159950,7 @@
   "claim": "(`reflect_isometry`, `reflect_not_contraction_euclidean`); более того, *никакая* метрика, в которой",
   "theorem": "reflect_isometry",
   "file": "src/zeta/ContractionZeros.v",
-  "file_line": 130,
+  "file_line": 129,
   "file_num": 1804,
   "kind": "Theorem",
   "statement": "Theorem reflect_isometry : forall s t, euclidean_dist (reflect s) (reflect t) == euclidean_dist s t.",
@@ -159944,7 +159966,7 @@
    247,
    248
   ],
-  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
+  "file_sha": "e10ea70d57e5ce48fb4ae1f3c76acc6ad0dae860"
  },
  {
   "batch": "audit-part-13",
@@ -159953,7 +159975,7 @@
   "claim": "(`reflect_isometry`, `reflect_not_contraction_euclidean`); более того, *никакая* метрика, в которой",
   "theorem": "reflect_not_contraction_euclidean",
   "file": "src/zeta/ContractionZeros.v",
-  "file_line": 144,
+  "file_line": 143,
   "file_num": 1804,
   "kind": "Theorem",
   "statement": "Theorem reflect_not_contraction_euclidean : ~ exists c, 0 <= c /\\ c < 1 /\\ forall s t, euclidean_dist (reflect s) (reflect t) <= c * euclidean_dist s t.",
@@ -159961,13 +159983,13 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:144): Theorem reflect_not_contraction_euclidean : ~ exists c, 0 <= c /\\ c < 1 /\\ forall s t, euclidean_dist (reflect s) (reflect t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:143): Theorem reflect_not_contraction_euclidean : ~ exists c, 0 <= c /\\ c < 1 /\\ forall s t, euclidean_dist (reflect s) (reflect t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    110,
    177,
    247
   ],
-  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
+  "file_sha": "e10ea70d57e5ce48fb4ae1f3c76acc6ad0dae860"
  },
  {
   "batch": "audit-part-13",
@@ -160042,7 +160064,7 @@
   "claim": "`gap_current_limit`). ToS формализует это как «стену»: для любой константы $c$ ширина",
   "theorem": "gap_current_limit",
   "file": "src/zeta/RH_Phase2_Synthesis.v",
-  "file_line": 202,
+  "file_line": 201,
   "file_num": 1820,
   "kind": "Lemma",
   "statement": "Lemma gap_current_limit : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c.",
@@ -160050,11 +160072,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Утверждение о модельной ширине c/(1 + |t|); совпадает с rh_gap_approaches_half. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:202): Lemma gap_current_limit : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Утверждение о модельной ширине c/(1 + |t|); совпадает с rh_gap_approaches_half. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:201): Lemma gap_current_limit : forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> (1#2) - eps < rh_gap t c. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    133
   ],
-  "file_sha": "5b04d5be0a4bf110ff3b24097d14cde33c1f58b3"
+  "file_sha": "a9511448a0e3001807645527666aba5dd6127fb8"
  },
  {
   "batch": "audit-part-13",
@@ -160063,7 +160085,7 @@
   "claim": "$\\to 0$ (`the_wall`, `wall_holds`), а «пробойник» (ширина, отделённая от нуля) с ней",
   "theorem": "the_wall",
   "file": "src/zeta/RH_Phase2_Synthesis.v",
-  "file_line": 214,
+  "file_line": 213,
   "file_num": 1820,
   "kind": "Definition",
   "statement": "Definition the_wall : Prop := forall c, 0 < c -> forall eps, 0 < eps -> exists T, 0 < T /\\ forall t, T < Qabs t -> dvp_width t c < eps.",
@@ -160078,7 +160100,7 @@
    249
   ],
   "auto": true,
-  "file_sha": "5b04d5be0a4bf110ff3b24097d14cde33c1f58b3"
+  "file_sha": "a9511448a0e3001807645527666aba5dd6127fb8"
  },
  {
   "batch": "audit-part-13",
@@ -160087,7 +160109,7 @@
   "claim": "$\\to 0$ (`the_wall`, `wall_holds`), а «пробойник» (ширина, отделённая от нуля) с ней",
   "theorem": "wall_holds",
   "file": "src/zeta/RH_Phase2_Synthesis.v",
-  "file_line": 222,
+  "file_line": 221,
   "file_num": 1820,
   "kind": "Lemma",
   "statement": "Lemma wall_holds : the_wall.",
@@ -160095,12 +160117,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Утверждение о модельной ширине: c/(1 + |t|) меньше ε при большом |t|. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:222): Lemma wall_holds : the_wall. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Утверждение о модельной ширине: c/(1 + |t|) меньше ε при большом |t|. Формулировка сверена с файлом (zeta/RH_Phase2_Synthesis.v:221): Lemma wall_holds : the_wall. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    134,
    249
   ],
-  "file_sha": "5b04d5be0a4bf110ff3b24097d14cde33c1f58b3"
+  "file_sha": "a9511448a0e3001807645527666aba5dd6127fb8"
  },
  {
   "batch": "audit-part-13",
@@ -160264,7 +160286,7 @@
   "claim": "`wall_vs_breaker` доказывает, что модельная ширина от нуля не отделена.",
   "theorem": "wall_vs_breaker",
   "file": "src/zeta/RH_Phase2_Synthesis.v",
-  "file_line": 234,
+  "file_line": 233,
   "file_num": 1820,
   "kind": "Lemma",
   "statement": "Lemma wall_vs_breaker : the_wall -> ~ wall_breaker.",
@@ -160281,7 +160303,7 @@
    189,
    249
   ],
-  "file_sha": "5b04d5be0a4bf110ff3b24097d14cde33c1f58b3"
+  "file_sha": "a9511448a0e3001807645527666aba5dd6127fb8"
  },
  {
   "batch": "audit-part-13",
@@ -160444,7 +160466,7 @@
   "claim": "*Процессный слой и модели:* дзета как процесс Коши (`zeta_process_cauchy`); эйлерово расширение; рациональные заготовки к разговору о нулях усечённых сумм; усечённая явная формула; геометрия неподвижной точки ($\\tfrac12$ — неподвижная точка отображения $\\sigma\\mapsto 1-\\sigma$,",
   "theorem": "zeta_process_cauchy",
   "file": "src/zeta/ZetaProcess.v",
-  "file_line": 491,
+  "file_line": 490,
   "file_num": 1828,
   "kind": "Theorem",
   "statement": "Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k).",
@@ -160452,12 +160474,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:491): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:490): Theorem zeta_process_cauchy : forall k : nat, (2 <= k)%nat -> is_cauchy (zeta_process k). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    177,
    249
   ],
-  "file_sha": "95a20478250a42090fa67357c4aae575e9a39549"
+  "file_sha": "83d0450b5a11b7ff2248e525888db56ade1e4d1f"
  },
  {
   "batch": "audit-part-13",
@@ -160528,7 +160550,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 178,
-  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1295 в `src/zeta/`, 465 в `src/numbertheory/`; в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
+  "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество. Цена унаследована от процессной континуум-гипотезы (`process_continuum_hypothesis`, Часть IV). По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1292 в `src/zeta/`, 465 в `src/numbertheory/`; в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).",
   "theorem": null,
   "file": "src/zeta/ZeroStructure.v",
   "file_line": null,
@@ -160539,8 +160561,8 @@
   "page_price": "classic и L4_witness — три утверждения ZeroStructure.v; остальное замкнуто",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): по общей таблице (45 218 строк) в src/zeta 1298 объявлений, из них 1295 замкнуты, три — те же; в src/numbertheory 465, все замкнуты; страница называет новые числа.]",
-  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): по общей таблице (45 218 строк) в src/zeta 1298 объявлений, из них 1295 замкнуты, три — те же; в src/numbertheory 465, все замкнуты; страница называет новые числа.] [10.12.2026, приёмка второго прохода Carbon по Части XIII, шаг 3 (слово автора «Все А - делай»: 290-а, 291-а, 293-а): по общей таблице (45 215 строк) в src/zeta 1295 объявлений, из них 1292 замкнуты (удалены лемма face1_is_strip_sigma_half и местная копия записи TComplex с tc_norm_sq в ComplexZeta.v); три утверждения ZeroStructure.v — те же, цена прежняя; доказательство zero_classification берёт свидетеля обитаемости полосы явно. Страница называет новое число.]",
+  "file_sha": "c4c5568a456bf9be7a3605329f9f7aba07c500b3"
  },
  {
   "batch": "audit-part-13",
@@ -160614,7 +160636,7 @@
   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество.",
   "theorem": "zero_classification",
   "file": "src/zeta/ZeroStructure.v",
-  "file_line": 167,
+  "file_line": 180,
   "file_num": 1827,
   "kind": "Theorem",
   "statement": "Theorem zero_classification : forall (encode : CauchyComplex -> BinProcess), is_closed (zero_collection encode) -> ZC_Empty_prop \\/ ZC_Discrete_prop encode \\/ ZC_Continuum_prop encode.",
@@ -160622,11 +160644,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:167): Theorem zero_classification : forall (encode : CauchyComplex -> BinProcess), is_closed (zero_collection encode) -> ZC_Empty_prop \\/ ZC_Discrete_prop encode \\/ ZC_Continuum_prop encode. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
+  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:180): Theorem zero_classification : forall (encode : CauchyComplex -> BinProcess), is_closed (zero_collection encode) -> ZC_Empty_prop \\/ ZC_Discrete_prop encode \\/ ZC_Continuum_prop encode. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
   "lines": [
    178
   ],
-  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+  "file_sha": "c4c5568a456bf9be7a3605329f9f7aba07c500b3"
  },
  {
   "batch": "audit-part-13",
@@ -160635,7 +160657,7 @@
   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто,",
   "theorem": "zero_dichotomy",
   "file": "src/zeta/ZeroStructure.v",
-  "file_line": 60,
+  "file_line": 66,
   "file_num": 1827,
   "kind": "Theorem",
   "statement": "Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \\/ has_perfect_subset zero_collection.",
@@ -160643,11 +160665,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:60): Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \\/ has_perfect_subset zero_collection. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
+  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:66): Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \\/ has_perfect_subset zero_collection. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
   "lines": [
    178
   ],
-  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+  "file_sha": "c4c5568a456bf9be7a3605329f9f7aba07c500b3"
  },
  {
   "batch": "audit-part-13",
@@ -160656,7 +160678,7 @@
   "claim": "- **С `classic` (L3) и `L4_witness` (P4):** три утверждения о собрании процессов полосы в целом — `zero_dichotomy`, `zero_structure`, `zero_classification` (`ZeroStructure.v`): замкнутое собрание их кодов перечислимо либо содержит совершенное подмножество; третье утверждение называет три случая — собрание пусто, перечислимо, содержит совершенное подмножество.",
   "theorem": "zero_structure",
   "file": "src/zeta/ZeroStructure.v",
-  "file_line": 146,
+  "file_line": 156,
   "file_num": 1827,
   "kind": "Theorem",
   "statement": "Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode).",
@@ -160664,11 +160686,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:146): Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode). По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
+  "note": "Формулировка сверена с файлом (zeta/ZeroStructure.v:156): Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \\/ has_perfect_subset (zero_collection encode). По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness.",
   "lines": [
    178
   ],
-  "file_sha": "488386f2baf55823bcc74bd495cdb1de56223103"
+  "file_sha": "c4c5568a456bf9be7a3605329f9f7aba07c500b3"
  },
  {
   "batch": "audit-part-13",
@@ -160677,7 +160699,7 @@
   "claim": "- **Лемма** (до июня 2026 — аксиома): `functional_equation_structure` (`FunctionalEquation.v`): «если $\\rho$ — нетривиальный нуль, то и его отражение $1-\\rho$ — нетривиальный нуль», где «нетривиальный нуль» — формальный предикат (Коши-процесс в критической полосе; условия",
   "theorem": "functional_equation_structure",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 198,
+  "file_line": 197,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho).",
@@ -160685,11 +160707,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/FunctionalEquation.v:197): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    179
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -160711,7 +160733,7 @@
    179
   ],
   "auto": true,
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-13",
@@ -160875,7 +160897,7 @@
   "claim": "Там же `critical_strip_width`: процесс полосы отстоит от $\\tfrac12$ меньше чем на $\\tfrac12$.",
   "theorem": "critical_strip_width",
   "file": "src/zeta/RH_Statement.v",
-  "file_line": 177,
+  "file_line": 176,
   "file_num": 1821,
   "kind": "Lemma",
   "statement": "Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2).",
@@ -160883,11 +160905,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:177): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/RH_Statement.v:176): Lemma critical_strip_width : forall rho, in_critical_strip rho -> forall n, Qabs (tc_re (rho n) - (1#2)) < (1#2). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    246
   ],
-  "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
+  "file_sha": "42316450568946c90eba5ff9a66c2167aa837523"
  },
  {
   "batch": "audit-part-13",
@@ -160969,7 +160991,7 @@
    246
   ],
   "auto": true,
-  "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
+  "file_sha": "42316450568946c90eba5ff9a66c2167aa837523"
  },
  {
   "batch": "audit-part-13",
@@ -161206,7 +161228,7 @@
   "claim": "каждое опровергнуто (`strip_processes_on_line_false` и два других, 0 аксиом), а их эквивалентность между собой — `strip_forms_equivalent` (до декабря 2026 года — `RH_all_equivalent`).",
   "theorem": "strip_forms_equivalent",
   "file": "src/zeta/RH_Statement.v",
-  "file_line": 128,
+  "file_line": 127,
   "file_num": 1821,
   "kind": "Theorem",
   "statement": "Theorem strip_forms_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect).",
@@ -161214,11 +161236,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Эквивалентность трёх утверждений при предикате полосы (RH_Statement.v); каждое из трёх опровергнуто (RH_Forms.v). До 04.12.2026 — RH_all_equivalent (решение автора 38-а). Формулировка сверена с файлом (zeta/RH_Statement.v:128): Theorem strip_forms_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Эквивалентность трёх утверждений при предикате полосы (RH_Statement.v); каждое из трёх опровергнуто (RH_Forms.v). До 04.12.2026 — RH_all_equivalent (решение автора 38-а). Формулировка сверена с файлом (zeta/RH_Statement.v:127): Theorem strip_forms_equivalent : strip_processes_on_line <-> strip_processes_re_to_half /\\ (strip_processes_re_to_half <-> strip_processes_re_self_reflect). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    246
   ],
-  "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
+  "file_sha": "42316450568946c90eba5ff9a66c2167aa837523"
  },
  {
   "batch": "audit-part-13",
@@ -161248,7 +161270,7 @@
   "claim": "[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implie",
   "theorem": "strip_processes_re_self_reflect",
   "file": "src/zeta/RH_Statement.v",
-  "file_line": 63,
+  "file_line": 62,
   "file_num": 1821,
   "kind": "Definition",
   "statement": "Definition strip_processes_re_self_reflect : Prop := forall rho : CauchyComplex, in_strip_cauchy rho -> forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> Qabs (tc_re (rho n) - (1 - tc_re (rho n))) < eps.",
@@ -161261,7 +161283,7 @@
    246
   ],
   "auto": true,
-  "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
+  "file_sha": "42316450568946c90eba5ff9a66c2167aa837523"
  },
  {
   "batch": "audit-part-13",
@@ -161270,7 +161292,7 @@
   "claim": "[^1]: `src/zeta/RH_Forms.v` (26 `Qed`, 0 аксиом по `Print Assumptions`): формы `RH_zeros_of`, `RH_process_of`, `RH_fixed_of` для произвольного предиката нуля; `RH_zeros_of_iff_process_of` (определительно), `RH_process_of_implies_fixed_of` и `RH_fixed_of_implie",
   "theorem": "strip_processes_re_to_half",
   "file": "src/zeta/RH_Statement.v",
-  "file_line": 54,
+  "file_line": 53,
   "file_num": 1821,
   "kind": "Definition",
   "statement": "Definition strip_processes_re_to_half : Prop := forall rho : CauchyComplex, in_strip_cauchy rho -> forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> Qabs (tc_re (rho n) - (1#2)) < eps.",
@@ -161283,7 +161305,7 @@
    246
   ],
   "auto": true,
-  "file_sha": "9c4a5a4b51dc470532ed247bdb42c2cb4040b465"
+  "file_sha": "42316450568946c90eba5ff9a66c2167aa837523"
  },
  {
   "batch": "audit-part-13",
@@ -161292,7 +161314,7 @@
   "claim": "`critical_line_minimizes_reflect_dist` (в точке $1/2$ расстояние до образа нулевое)",
   "theorem": "critical_line_minimizes_reflect_dist",
   "file": "src/zeta/ContractionZeros.v",
-  "file_line": 413,
+  "file_line": 412,
   "file_num": 1804,
   "kind": "Lemma",
   "statement": "Lemma critical_line_minimizes_reflect_dist : forall s, tc_re s == (1#2) -> tc_im s == 0 -> euclidean_dist s (reflect s) == 0.",
@@ -161304,7 +161326,7 @@
   "lines": [
    247
   ],
-  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
+  "file_sha": "e10ea70d57e5ce48fb4ae1f3c76acc6ad0dae860"
  },
  {
   "batch": "audit-part-13",
@@ -161322,7 +161344,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 2 называет цену по компилятору: 43 Qed, все 54 объявления ContractionZeros.v замкнуты; в сноске 3 снято слово «классически-ярусного».",
-  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
+  "file_sha": "e10ea70d57e5ce48fb4ae1f3c76acc6ad0dae860"
  },
  {
   "batch": "audit-part-13",
@@ -161373,7 +161395,7 @@
   "claim": "54 объявления без допущений): `reflect_isometry` (центральная симметрия $s\\mapsto 1-s$ сохраняет $L^1$-расстояние), `reflect_not_contraction_euclidean` (значит не сжатие: на паре $(0,0),(1,0)$ расстояние не убывает), `reflect_not_contractive_isometric` (невозможность: ни одна метрика, в которой эта симметрия изометрична, не делает её сжатием), `re_fixed_point_half` ($\\sigma=1-\\sigma\\Leftrightarrow\\sigma=\\tfrac12$), `critical_line_minimizes_reflect_dist`",
   "theorem": "reflect_not_contractive_isometric",
   "file": "src/zeta/ContractionZeros.v",
-  "file_line": 170,
+  "file_line": 169,
   "file_num": 1804,
   "kind": "Theorem",
   "statement": "Theorem reflect_not_contractive_isometric : forall d : CriticalMetric, (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (reflect s) (reflect t) == cm_dist d s t) -> ~ exists c, c < 1 /\\ forall s t, cm_dist d (reflect s) (reflect t) <= c * cm_dist d s t.",
@@ -161381,11 +161403,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:170): Theorem reflect_not_contractive_isometric : forall d : CriticalMetric, (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (reflect s) (reflect t) == cm_dist d s t) -> ~ exists c, c < 1 /\\ forall s t, cm_dist d (reflect s) (reflect t) <= c * cm_dist d s t. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (zeta/ContractionZeros.v:169): Theorem reflect_not_contractive_isometric : forall d : CriticalMetric, (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (reflect s) (reflect t) == cm_dist d s t) -> ~ exists c, c < 1 /\\ forall s t, cm_dist d (reflect s) (reflect t) <= c * cm_dist d s t. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    247
   ],
-  "file_sha": "d6b632ac081bf8374c0d46e05a85c0bf4e28e455"
+  "file_sha": "e10ea70d57e5ce48fb4ae1f3c76acc6ad0dae860"
  },
  {
   "batch": "audit-part-13",
@@ -161493,7 +161515,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 249,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
+  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (21 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 25) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
   "theorem": null,
   "file": "src/zeta/RH_Phase1_Synthesis.v",
   "file_line": null,
@@ -161515,7 +161537,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 249,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
+  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (21 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 25) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
   "theorem": null,
   "file": "src/zeta/RH_Phase2_Synthesis.v",
   "file_line": null,
@@ -161531,13 +161553,13 @@
    249
   ],
   "auto": true,
-  "file_sha": "5b04d5be0a4bf110ff3b24097d14cde33c1f58b3"
+  "file_sha": "a9511448a0e3001807645527666aba5dd6127fb8"
  },
  {
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 249,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
+  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (21 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 25) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
   "theorem": null,
   "file": "src/zeta/RH_ModelStatementsRefuted.v",
   "file_line": null,
@@ -161560,7 +161582,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 249,
-  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (22 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
+  "claim": "[^4]: `src/zeta/RH_Phase1_Synthesis.v` (13 `Qed`) и `RH_Phase2_Synthesis.v` (21 `Qed`); по `Print Assumptions` все объявления обоих файлов (15 и 25) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $",
   "theorem": "rh_gap",
   "file": "src/zeta/RH_Phase1_Synthesis.v",
   "file_line": 127,
@@ -161624,22 +161646,22 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md",
   "line": 249,
-  "claim": "по `Print Assumptions` все объявления обоих файлов (15 и 26) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
+  "claim": "по `Print Assumptions` все объявления обоих файлов (15 и 25) без допущений: `left_wall`, `right_wall`, `squeeze` — утверждения о модельной ширине $c/(1+|t|)$: при большом $|t|$ ширина меньше любого $\\varepsilon$, граница $1-c/(1+|t|)$ больше $1-\\varepsilon$; зазор `rh_gap` и `rh_gap_approaches_half` (зазор $\\to\\tfrac12$, не к $0$); `the_wall`/`wall_holds`/`wall_vs_breaker` (стена несовместима с пробойником); модельное утверждение `model_gap_to_zero` (зазор${}\\to0$; до декабря 2026 года — `rh_requires_gap_to_zero`) говорит о ширине $c/(1+|t|)$, а не о нулях дзеты, и опровергнуто: `model_gap_to_zero_false` (`RH_ModelStatementsRefuted.v`, 0 аксиом). Сходимость дзеты, входящая в первый синтез (`zeta_process_cauchy`), по `Print Assumptions` тоже без допущений.",
   "theorem": "zeta_phase2_complete",
   "file": "src/zeta/RH_Phase2_Synthesis.v",
-  "file_line": 296,
+  "file_line": 295,
   "file_num": 1820,
   "kind": "Theorem",
-  "statement": "Theorem zeta_phase2_complete : (strip_sigma_is_half <-> strip_sigma_is_half) /\\ rh_face2_pnt_error /\\ rh_face3_prime_uniformity /\\ (forall t c, 0 < c -> dvp_boundary t c < 1) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (forall k N, 0 <= prime_power_sum k N) /\\ (forall k M N, (2 <= k)%nat -> 0 <= log_zeta_approx k M N) /\\ the_wall /\\ ~ wall_breaker /\\ (forall k N, exists (num : Z) (den : BinNums.positive), zeta_partial k N = num # den) /\\ (forall k N, zeta_partial k N <= zeta_partial k (S N)).",
+  "statement": "Theorem zeta_phase2_complete : face2_axis_is_half /\\ face3_axis_is_half /\\ (forall t c, 0 < c -> dvp_boundary t c < 1) /\\ (forall x : Q, 0 <= mertens_f x) /\\ (forall k N, 0 < zeta_partial k N) /\\ (forall k N, 0 <= prime_power_sum k N) /\\ (forall k M N, (2 <= k)%nat -> 0 <= log_zeta_approx k M N) /\\ the_wall /\\ ~ wall_breaker /\\ (forall k N, exists (num : Z) (den : BinNums.positive), zeta_partial k N = num # den) /\\ (forall k N, zeta_partial k N <= zeta_partial k (S N)).",
   "assumptions": "Closed under the global context",
   "page_price": "0 аксиом по Print Assumptions",
   "verdict": "ok",
   "checked": "2026-12-04",
-  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 4 называет цену по компилятору: все объявления RH_Phase1_Synthesis.v (15) и RH_Phase2_Synthesis.v (26) замкнуты; zeta_process_cauchy тоже.",
+  "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 4 называет цену по компилятору: все объявления RH_Phase1_Synthesis.v (15) и RH_Phase2_Synthesis.v (26) замкнуты; zeta_process_cauchy тоже. [10.12.2026, приёмка второго прохода Carbon по Части XIII, шаг 3 (слово автора «Все А - делай»: 291-а): из RH_Phase2_Synthesis.v удалена лемма вида «A <-> A» (face1_is_strip_sigma_half), её член убран из three_faces_combined и zeta_phase2_complete; два определения переименованы (face2_axis_is_half, face3_axis_is_half). В файле 21 Qed и 25 объявлений, все замкнуты; страница называет новые числа.]",
   "lines": [
    177
   ],
-  "file_sha": "5b04d5be0a4bf110ff3b24097d14cde33c1f58b3"
+  "file_sha": "a9511448a0e3001807645527666aba5dd6127fb8"
  },
  {
   "batch": "audit-part-13",
@@ -174008,7 +174030,7 @@
   "claim": "**Доменных аксиом — ноль.**  Как и дзета-ветвь Части XIII (где `functional_equation_structure`",
   "theorem": "functional_equation_structure",
   "file": "src/zeta/FunctionalEquation.v",
-  "file_line": 198,
+  "file_line": 197,
   "file_num": 1809,
   "kind": "Lemma",
   "statement": "Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho).",
@@ -174020,7 +174042,7 @@
   "lines": [
    143
   ],
-  "file_sha": "4d608442572bed36e741e0f3aa9fa093124a376c"
+  "file_sha": "d05e5ee8af184ac1120615632db17024af82f021"
  },
  {
   "batch": "audit-part-14",

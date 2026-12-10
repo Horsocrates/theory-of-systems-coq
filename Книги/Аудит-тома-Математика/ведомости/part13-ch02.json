@@ -92,7 +92,7 @@
    "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:299): Lemma zeta_term_2_le_shifted_tele : forall n : nat, (1 <= n)%nat -> zeta_term 2 n <= / inject_Z (Z.of_nat n) - / inject_Z (Z.of_nat (S n)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:298): Lemma zeta_term_2_le_shifted_tele : forall n : nat, (1 <= n)%nat -> zeta_term 2 n <= / inject_Z (Z.of_nat n) - / inject_Z (Z.of_nat (S n)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 243,
@@ -101,7 +101,7 @@
    "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:322): Lemma zeta_partial_bounded : forall k N : nat, (2 <= k)%nat -> zeta_partial k N <= 2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:321): Lemma zeta_partial_bounded : forall k N : nat, (2 <= k)%nat -> zeta_partial k N <= 2. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 243,
@@ -110,7 +110,7 @@
    "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:411): Lemma zeta_tail_tele : forall k m d : nat, (2 <= k)%nat -> zeta_partial k (m + d) - zeta_partial k m <= inv_succ m - inv_succ (m + d). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:410): Lemma zeta_tail_tele : forall k m d : nat, (2 <= k)%nat -> zeta_partial k (m + d) - zeta_partial k m <= inv_succ m - inv_succ (m + d). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 243,
@@ -119,7 +119,7 @@
    "claim": "Телескопическую оценку слагаемого даёт `zeta_term_2_le_shifted_tele`, границу $2$ — `zeta_partial_bounded`, оценку хвоста — `zeta_tail_tele` и `zeta_stage_error` (хвост после стадии $m$ меньше $\\tfrac1{m+1}$).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:432): Theorem zeta_stage_error : forall k m d : nat, (2 <= k)%nat -> Qabs (zeta_partial k (m + d) - zeta_partial k m) < inv_succ m. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:431): Theorem zeta_stage_error : forall k m d : nat, (2 <= k)%nat -> Qabs (zeta_partial k (m + d) - zeta_partial k m) < inv_succ m. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 244,
@@ -137,7 +137,7 @@
    "claim": "[^4]: `zeta_1_not_cauchy` в `ZetaProcess.v` (без аксиом).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:592): Theorem zeta_1_not_cauchy : ~ is_cauchy (partial_sum (zeta_term 1)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ZetaProcess.v:591): Theorem zeta_1_not_cauchy : ~ is_cauchy (partial_sum (zeta_term 1)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 244,
@@ -155,25 +155,25 @@
    "claim": "*Честно:* полная формула $n^{-s}=e^{-s\\ln n}=n^{-\\sigma}\\bigl(\\cos(t\\ln n)-i\\sin(t\\ln n)\\bigr)$ для произвольного комплексного $s$ в этом файле *не* строится",
    "page_price": "",
    "verdict": "ok",
-   "note": "Подтверждено: показателя с ненулевой мнимой частью в файле нет; zeta_complex_at_integer k N := mkComplex (zeta_partial k N) 0."
+   "note": "Подтверждено: показателя с ненулевой мнимой частью в файле нет; zeta_complex_at_integer k N := mkComplex (zeta_partial k N) 0. [10.12.2026, приёмка второго прохода Carbon по Части XIII, шаг 3 (слово автора «Все А - делай»: 293-а): запись TComplex файл берёт из stdlib/TComplex.v (местная копия удалена); сноска 5 говорит об этом.]"
   },
   {
    "line": 245,
    "theorem": "zeta_integer_norm",
    "file": "src/zeta/ComplexZeta.v",
-   "claim": "[^5]: `ComplexZeta.v` (по компилятору без аксиом): `TComplex`, `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
+   "claim": "запись комплексного числа `TComplex` — из `stdlib/TComplex.v`): `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:143): Lemma zeta_integer_norm : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:140): Lemma zeta_integer_norm : forall k N, tc_norm_sq (zeta_complex_at_integer k N) == zeta_partial k N * zeta_partial k N. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 245,
    "theorem": "pole_unbounded",
    "file": "src/zeta/ComplexZeta.v",
-   "claim": "[^5]: `ComplexZeta.v` (по компилятору без аксиом): `TComplex`, `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
+   "claim": "запись комплексного числа `TComplex` — из `stdlib/TComplex.v`): `zeta_complex_at_integer`, равенства для нормы при нулевой мнимой части (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:229): Theorem pole_unbounded : forall M : Q, 0 < M -> exists N, M < zeta_partial 1 N. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (zeta/ComplexZeta.v:226): Theorem pole_unbounded : forall M : Q, 0 < M -> exists N, M < zeta_partial 1 N. По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 246,

@@ -29,7 +29,6 @@ From Stdlib Require Import List.
 From Stdlib Require Import Classical_Pred_Type.
 Import ListNotations.
 
-From ToS Require Import ToS_Axioms.
 From ToS Require Import CauchyReal.
 From ToS Require Import ProcessTypes.
 From ToS Require Import ProcessContinuumHypothesis.

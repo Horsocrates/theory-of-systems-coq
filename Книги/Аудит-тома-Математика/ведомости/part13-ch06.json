@@ -73,7 +73,7 @@
    "claim": "- **Лемма:** симметрия формального предиката нуля при отражении (`functional_equation_structure`); аналитическое уравнение — в классическом чтении.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:198): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Строка яруса описывает лемму точно: симметрия формального предиката нуля. Формулировка сверена с файлом (zeta/FunctionalEquation.v:197): Lemma functional_equation_structure : forall rho : CauchyComplex, in_strip_cauchy rho -> in_strip_cauchy (reflect_zero rho). По компилятору: замкнуто (Closed under the global context)."
   },
   {
    "line": 164,
