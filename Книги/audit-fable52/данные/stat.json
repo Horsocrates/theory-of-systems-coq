@@ -1,0 +1,5487 @@
+{
+ "sum": {
+  "files": 2160,
+  "tiers": [
+   99,
+   140,
+   322,
+   1599
+  ],
+  "linkChecked": 5865,
+  "missing": 0
+ },
+ "TN": {
+  "1": "прочитан целиком",
+  "2": "принят или написан при аудите",
+  "3": "сверен по тому",
+  "4": "только механический слой"
+ },
+ "byFolder": [
+  {
+   "folder": "Architecture_of_Reasoning",
+   "t": [
+    0,
+    0,
+    0,
+    6
+   ]
+  },
+  {
+   "folder": "src",
+   "t": [
+    0,
+    8,
+    50,
+    50
+   ]
+  },
+  {
+   "folder": "src/acoustics",
+   "t": [
+    0,
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "folder": "src/algebra",
+   "t": [
+    0,
+    13,
+    11,
+    1
+   ]
+  },
+  {
+   "folder": "src/analysis",
+   "t": [
+    0,
+    1,
+    14,
+    26
+   ]
+  },
+  {
+   "folder": "src/arrow",
+   "t": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "folder": "src/casimir_branch",
+   "t": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "folder": "src/category",
+   "t": [
+    0,
+    4,
+    13,
+    0
+   ]
+  },
+  {
+   "folder": "src/combinatorics",
+   "t": [
+    0,
+    0,
+    0,
+    9
+   ]
+  },
+  {
+   "folder": "src/cosmological",
+   "t": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "folder": "src/cosmology_ext",
+   "t": [
+    0,
+    0,
+    0,
+    3
+   ]
+  },
+  {
+   "folder": "src/crown",
+   "t": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "folder": "src/cs",
+   "t": [
+    0,
+    0,
+    2,
+    27
+   ]
+  },
+  {
+   "folder": "src/decoherence",
+   "t": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "folder": "src/entanglement",
+   "t": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "folder": "src/error_correction",
+   "t": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "folder": "src/ethics",
+   "t": [
+    0,
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "folder": "src/experimental",
+   "t": [
+    0,
+    0,
+    1,
+    11
+   ]
+  },
+  {
+   "folder": "src/extraction",
+   "t": [
+    0,
+    0,
+    0,
+    3
+   ]
+  },
+  {
+   "folder": "src/fermions",
+   "t": [
+    0,
+    0,
+    0,
+    5
+   ]
+  },
+  {
+   "folder": "src/foundation",
+   "t": [
+    99,
+    12,
+    38,
+    274
+   ]
+  },
+  {
+   "folder": "src/gauge",
+   "t": [
+    0,
+    0,
+    1,
+    113
+   ]
+  },
+  {
+   "folder": "src/geometry",
+   "t": [
+    0,
+    14,
+    7,
+    0
+   ]
+  },
+  {
+   "folder": "src/gravity",
+   "t": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "folder": "src/information",
+   "t": [
+    0,
+    0,
+    0,
+    4
+   ]
+  },
+  {
+   "folder": "src/ionization",
+   "t": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "folder": "src/lattice",
+   "t": [
+    0,
+    0,
+    0,
+    29
+   ]
+  },
+  {
+   "folder": "src/light",
+   "t": [
+    0,
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "folder": "src/linalg",
+   "t": [
+    0,
+    0,
+    0,
+    6
+   ]
+  },
+  {
+   "folder": "src/navier_stokes",
+   "t": [
+    0,
+    4,
+    13,
+    23
+   ]
+  },
+  {
+   "folder": "src/nonstandard",
+   "t": [
+    0,
+    0,
+    0,
+    14
+   ]
+  },
+  {
+   "folder": "src/numbertheory",
+   "t": [
+    0,
+    5,
+    8,
+    3
+   ]
+  },
+  {
+   "folder": "src/physics",
+   "t": [
+    0,
+    0,
+    1,
+    28
+   ]
+  },
+  {
+   "folder": "src/process",
+   "t": [
+    0,
+    40,
+    77,
+    265
+   ]
+  },
+  {
+   "folder": "src/process_qm",
+   "t": [
+    0,
+    0,
+    0,
+    4
+   ]
+  },
+  {
+   "folder": "src/projective",
+   "t": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "folder": "src/settheory",
+   "t": [
+    0,
+    10,
+    9,
+    1
+   ]
+  },
+  {
+   "folder": "src/stdlib",
+   "t": [
+    0,
+    18,
+    53,
+    632
+   ]
+  },
+  {
+   "folder": "src/synthesis",
+   "t": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "folder": "src/thermal",
+   "t": [
+    0,
+    0,
+    0,
+    3
+   ]
+  },
+  {
+   "folder": "src/zeta",
+   "t": [
+    0,
+    10,
+    21,
+    9
+   ]
+  }
+ ],
+ "byGroup": [
+  {
+   "group": "Законы Логики",
+   "n": 96,
+   "t": [
+    96,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "group": "E/R/R",
+   "n": 44,
+   "t": [
+    0,
+    0,
+    5,
+    39
+   ]
+  },
+  {
+   "group": "Знание и рассуждение",
+   "n": 35,
+   "t": [
+    3,
+    0,
+    2,
+    30
+   ]
+  },
+  {
+   "group": "Математика и P4",
+   "n": 70,
+   "t": [
+    0,
+    5,
+    24,
+    41
+   ]
+  },
+  {
+   "group": "Физика",
+   "n": 148,
+   "t": [
+    0,
+    1,
+    6,
+    141
+   ]
+  },
+  {
+   "group": "Аудит и своды",
+   "n": 17,
+   "t": [
+    0,
+    0,
+    0,
+    17
+   ]
+  },
+  {
+   "group": "Метафизика",
+   "n": 6,
+   "t": [
+    0,
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "group": "Прочее",
+   "n": 0,
+   "t": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "group": "(вне таблицы)",
+   "n": 7,
+   "t": [
+    0,
+    6,
+    0,
+    1
+   ]
+  }
+ ],
+ "matrix": {
+  "Законы Логики": {
+   "Законы Логики": 64,
+   "E/R/R": 2,
+   "Знание и рассуждение": 7,
+   "Математика и P4": 11,
+   "Физика": 5,
+   "Аудит и своды": 0,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 1,
+   "вне слоя": 32
+  },
+  "E/R/R": {
+   "Законы Логики": 18,
+   "E/R/R": 76,
+   "Знание и рассуждение": 1,
+   "Математика и P4": 3,
+   "Физика": 1,
+   "Аудит и своды": 0,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 0,
+   "вне слоя": 35
+  },
+  "Знание и рассуждение": {
+   "Законы Логики": 8,
+   "E/R/R": 0,
+   "Знание и рассуждение": 16,
+   "Математика и P4": 1,
+   "Физика": 0,
+   "Аудит и своды": 0,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 0,
+   "вне слоя": 6
+  },
+  "Математика и P4": {
+   "Законы Логики": 27,
+   "E/R/R": 3,
+   "Знание и рассуждение": 0,
+   "Математика и P4": 42,
+   "Физика": 1,
+   "Аудит и своды": 0,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 0,
+   "вне слоя": 22
+  },
+  "Физика": {
+   "Законы Логики": 30,
+   "E/R/R": 5,
+   "Знание и рассуждение": 0,
+   "Математика и P4": 6,
+   "Физика": 64,
+   "Аудит и своды": 2,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 0,
+   "вне слоя": 18
+  },
+  "Аудит и своды": {
+   "Законы Логики": 6,
+   "E/R/R": 0,
+   "Знание и рассуждение": 0,
+   "Математика и P4": 0,
+   "Физика": 1,
+   "Аудит и своды": 4,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 0,
+   "вне слоя": 0
+  },
+  "Метафизика": {
+   "Законы Логики": 0,
+   "E/R/R": 0,
+   "Знание и рассуждение": 0,
+   "Математика и P4": 0,
+   "Физика": 0,
+   "Аудит и своды": 0,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 0,
+   "вне слоя": 0
+  },
+  "Прочее": {
+   "Законы Логики": 0,
+   "E/R/R": 0,
+   "Знание и рассуждение": 0,
+   "Математика и P4": 0,
+   "Физика": 0,
+   "Аудит и своды": 0,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 0,
+   "вне слоя": 0
+  },
+  "(вне таблицы)": {
+   "Законы Логики": 3,
+   "E/R/R": 0,
+   "Знание и рассуждение": 0,
+   "Математика и P4": 8,
+   "Физика": 0,
+   "Аудит и своды": 0,
+   "Метафизика": 0,
+   "Прочее": 0,
+   "(вне таблицы)": 3,
+   "вне слоя": 5
+  }
+ },
+ "restOn": [
+  {
+   "file": "src/TheoryOfSystems_Core_ERR.v",
+   "n": 12,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/foundation/ERRWellFormedness.v",
+   "n": 4,
+   "tier": 3,
+   "group": "Математика и P4"
+  },
+  {
+   "file": "src/foundation/ERRProcess.v",
+   "n": 3,
+   "tier": 3,
+   "group": "Знание и рассуждение"
+  },
+  {
+   "file": "src/stdlib/GeneralSqrt.v",
+   "n": 2,
+   "tier": 4,
+   "group": ""
+  },
+  {
+   "file": "src/stdlib/GeneralRoot.v",
+   "n": 2,
+   "tier": 4,
+   "group": ""
+  },
+  {
+   "file": "src/foundation/ERRComposition.v",
+   "n": 2,
+   "tier": 4,
+   "group": "E/R/R"
+  },
+  {
+   "file": "src/foundation/VacuumNecessity.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Физика"
+  },
+  {
+   "file": "src/foundation/DistinctionGrowth.v",
+   "n": 1,
+   "tier": 2,
+   "group": "(вне таблицы)"
+  },
+  {
+   "file": "src/process/ProcessAnomaly.v",
+   "n": 1,
+   "tier": 4,
+   "group": ""
+  },
+  {
+   "file": "src/process/ProcessAnomalyCancel.v",
+   "n": 1,
+   "tier": 4,
+   "group": ""
+  },
+  {
+   "file": "src/settheory/FiniteTreeEmbedding.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/settheory/KruskalTree.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/settheory/KruskalFull.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/settheory/KruskalTheorem.v",
+   "n": 1,
+   "tier": 2,
+   "group": ""
+  },
+  {
+   "file": "src/foundation/CausalSignature.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Физика"
+  },
+  {
+   "file": "src/foundation/SpinFromChirality.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Физика"
+  },
+  {
+   "file": "src/foundation/DiracFromSpin.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Физика"
+  },
+  {
+   "file": "src/foundation/DiracOnLattice.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Физика"
+  },
+  {
+   "file": "src/foundation/SortDecidable.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Математика и P4"
+  },
+  {
+   "file": "src/stdlib/GeneralCbrt.v",
+   "n": 1,
+   "tier": 4,
+   "group": ""
+  },
+  {
+   "file": "src/stdlib/foundations/MajorizationSchur.v",
+   "n": 1,
+   "tier": 4,
+   "group": ""
+  },
+  {
+   "file": "src/physics/BornRuleFromUnitarity.v",
+   "n": 1,
+   "tier": 4,
+   "group": ""
+  },
+  {
+   "file": "src/foundation/ProcessHierarchyCore.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Математика и P4"
+  },
+  {
+   "file": "src/foundation/Ordinal.v",
+   "n": 1,
+   "tier": 3,
+   "group": "Математика и P4"
+  },
+  {
+   "file": "src/foundation/FiniteGameDeterminacy.v",
+   "n": 1,
+   "tier": 3,
+   "group": "Математика и P4"
+  },
+  {
+   "file": "src/ToS_Axioms.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/CauchyReal.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/FixedPoint.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/stdlib/DyadicBits.v",
+   "n": 1,
+   "tier": 4,
+   "group": ""
+  },
+  {
+   "file": "src/foundation/KnowledgeInteractionResolution.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Знание и рассуждение"
+  },
+  {
+   "file": "src/foundation/KnowledgeReasoning.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Знание и рассуждение"
+  },
+  {
+   "file": "src/foundation/KnowledgeInquiry.v",
+   "n": 1,
+   "tier": 4,
+   "group": "Знание и рассуждение"
+  },
+  {
+   "file": "src/Judgments.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/FormationRules.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/foundation/ProcessP4Synthesis.v",
+   "n": 1,
+   "tier": 3,
+   "group": "Математика и P4"
+  },
+  {
+   "file": "src/foundation/PrimalityOfOne.v",
+   "n": 1,
+   "tier": 3,
+   "group": "Математика и P4"
+  },
+  {
+   "file": "src/foundation/CountingPresence.v",
+   "n": 1,
+   "tier": 2,
+   "group": "Математика и P4"
+  },
+  {
+   "file": "src/Roles.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  },
+  {
+   "file": "src/L5Resolution.v",
+   "n": 1,
+   "tier": 3,
+   "group": ""
+  }
+ ],
+ "next": {
+  "group": "E/R/R",
+  "files": [
+   "src/foundation/ThreeFormulaMethod.v",
+   "src/foundation/ERRCategory.v",
+   "src/foundation/ERRAutomorphism.v",
+   "src/foundation/ERRBijections.v",
+   "src/foundation/MandelbrotERR.v",
+   "src/foundation/ERRLink.v",
+   "src/foundation/ERRRankAsymmetry.v",
+   "src/foundation/ERRComposition.v",
+   "src/foundation/ERRRepresentation.v",
+   "src/foundation/ERRProductUniversal.v",
+   "src/foundation/ERRSystemBridge.v",
+   "src/foundation/ERRIrreducible.v",
+   "src/foundation/ERREntanglement.v",
+   "src/foundation/ERREntanglementMeasure.v",
+   "src/foundation/ERRMonoidal.v",
+   "src/foundation/ERRCombinationCalculus.v",
+   "src/foundation/ERRProcessConstitution.v",
+   "src/foundation/ERROperator.v",
+   "src/foundation/ERRProperty.v",
+   "src/foundation/ERREmergenceTaxonomy.v",
+   "src/foundation/ERREmergenceSystem.v",
+   "src/foundation/ERREmergenceMeasure.v",
+   "src/foundation/ERRDynamicsGroupBasin.v",
+   "src/foundation/ERRDynamicsConjugacy.v",
+   "src/foundation/ERRDynamicsAction.v",
+   "src/foundation/ERRDynamicsInvariant.v",
+   "src/foundation/ERRDynamicsLyapunov.v",
+   "src/foundation/ERRCoproduct.v",
+   "src/foundation/ERRCoproductEmergence.v",
+   "src/foundation/ERRQuotient.v",
+   "src/foundation/ERRIso.v",
+   "src/foundation/ERRFirstIso.v",
+   "src/foundation/ERRTerminalInitial.v",
+   "src/foundation/ERRFiniteQuotient.v",
+   "src/foundation/ERRProductGeneral.v",
+   "src/foundation/ERRTierIIResidue.v",
+   "src/foundation/ERR2Category.v",
+   "src/foundation/ERR2CategoryHom.v",
+   "src/foundation/ERREnrichedComposition.v",
+   "src/foundation/ERREqualizer.v",
+   "src/foundation/ERRCoequalizer.v",
+   "src/foundation/ERRImageFactorization.v",
+   "src/foundation/ERRGrandTour.v",
+   "src/foundation/ERRSubobjectClassifier.v"
+  ],
+  "on": [
+   {
+    "file": "src/TheoryOfSystems_Core_ERR.v",
+    "n": 35,
+    "tier": 3,
+    "group": ""
+   },
+   {
+    "file": "src/foundation/ERRProcess.v",
+    "n": 1,
+    "tier": 3,
+    "group": "Знание и рассуждение"
+   },
+   {
+    "file": "src/foundation/ERRWellFormedness.v",
+    "n": 1,
+    "tier": 3,
+    "group": "Математика и P4"
+   },
+   {
+    "file": "src/foundation/PhysicalProcess.v",
+    "n": 1,
+    "tier": 4,
+    "group": "Физика"
+   },
+   {
+    "file": "src/foundation/ERRActualization.v",
+    "n": 1,
+    "tier": 3,
+    "group": "Математика и P4"
+   },
+   {
+    "file": "src/foundation/ERRLevelTower.v",
+    "n": 1,
+    "tier": 4,
+    "group": "Математика и P4"
+   }
+  ]
+ },
+ "tier3": [
+  {
+   "file": "src/algebra/AlgebraicClosureProcess.v",
+   "n": 11,
+   "checked": 8,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/FieldExtension.v",
+   "n": 12,
+   "checked": 9,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/FiniteFieldFp.v",
+   "n": 13,
+   "checked": 11,
+   "parts": "XI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/algebra/GaloisCorrespondence.v",
+   "n": 10,
+   "checked": 9,
+   "parts": "XI",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/GaloisDegreeQ23.v",
+   "n": 7,
+   "checked": 3,
+   "parts": "XI XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/algebra/GaloisGroup.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "XI",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/GaloisQ23.v",
+   "n": 38,
+   "checked": 29,
+   "parts": "XI XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/IndependenceQ23.v",
+   "n": 6,
+   "checked": 4,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/QuinticUnsolvable.v",
+   "n": 6,
+   "checked": 3,
+   "parts": "XI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/algebra/RationalRootTest.v",
+   "n": 14,
+   "checked": 12,
+   "parts": "XI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/algebra/SolvableGroup.v",
+   "n": 22,
+   "checked": 19,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/BolzanoWeierstrass.v",
+   "n": 17,
+   "checked": 14,
+   "parts": "V",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/analysis/Continuity.v",
+   "n": 6,
+   "checked": 3,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/DiscreteBolzanoWeierstrass.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/DominatedConvergence.v",
+   "n": 6,
+   "checked": 3,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/FTC.v",
+   "n": 32,
+   "checked": 29,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/FubiniProcess.v",
+   "n": 36,
+   "checked": 27,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/HeineBorelComplete.v",
+   "n": 25,
+   "checked": 20,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/L1Space.v",
+   "n": 5,
+   "checked": 3,
+   "parts": "VI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/analysis/LebesgueMeasure.v",
+   "n": 25,
+   "checked": 17,
+   "parts": "VI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/analysis/PicardLindelof.v",
+   "n": 35,
+   "checked": 24,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/Sqrt2Irrational.v",
+   "n": 26,
+   "checked": 21,
+   "parts": "III IV XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/Sqrt3Irrational.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "XI XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/Sqrt5Irrational.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/analysis/StepIntegral.v",
+   "n": 29,
+   "checked": 20,
+   "parts": "V VI",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/Archimedean_ERR.v",
+   "n": 15,
+   "checked": 9,
+   "parts": "III V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/CantorHeineQ.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/EquivalenceOfCategories.v",
+   "n": 11,
+   "checked": 10,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/FunctorCategory.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/IdentityEquivalence.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/NaturalIsomorphism.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/RightAdjointPreservesLimits.v",
+   "n": 5,
+   "checked": 4,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/SetoidCategory.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/SetoidClassifier.v",
+   "n": 10,
+   "checked": 8,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/SetoidCoproducts.v",
+   "n": 10,
+   "checked": 8,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/SetoidEqualizers.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/SetoidExponential.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/SetoidProducts.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/YonedaEmbedding.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/YonedaLemma.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/CauchyProcessBridge.v",
+   "n": 12,
+   "checked": 10,
+   "parts": "IV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/CauchyReal.v",
+   "n": 53,
+   "checked": 39,
+   "parts": "I IV V VI VIII",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/CoinductiveSystems.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "I",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/CoordinateIntegers.v",
+   "n": 21,
+   "checked": 19,
+   "parts": "III",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/Countability_Q.v",
+   "n": 94,
+   "checked": 71,
+   "parts": "III IV VI X",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/cs/CountableDependentChoiceFree.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "X",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/cs/CountableSelectionFree.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "X",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/Differentiation.v",
+   "n": 41,
+   "checked": 32,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/ERR_Categorical.v",
+   "n": 17,
+   "checked": 16,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/EVT_ERR.v",
+   "n": 17,
+   "checked": 14,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/EVT_idx.v",
+   "n": 15,
+   "checked": 12,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/experimental/BernoulliNumbers.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIII",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/FixedPoint.v",
+   "n": 15,
+   "checked": 12,
+   "parts": "VIII XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/FormationRules.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "I",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/CayleyFourierMassBridge.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/CayleyGeometrySpectralBridge.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/DecidableBoundaryQ.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "III",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/ERRActualization.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "I",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/ERRAutomorphism.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/ERRCategory.v",
+   "n": 11,
+   "checked": 10,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/ERRDynamicsLyapunov.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
+   "n": 10,
+   "checked": 8,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/ERRLink.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/ERRProcess.v",
+   "n": 16,
+   "checked": 9,
+   "parts": "II",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/ERRSubobjectClassifier.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "I",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/ERRWellFormedness.v",
+   "n": 14,
+   "checked": 13,
+   "parts": "I",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/EulerCharProtectedInteger.v",
+   "n": 6,
+   "checked": 4,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/EulerProcessRoleLimit.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/FiniteGameDeterminacy.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "X",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/FixedPointTaxonomy.v",
+   "n": 5,
+   "checked": 4,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/FormerWallsLedger.v",
+   "n": 5,
+   "checked": 4,
+   "parts": "X",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/GapPythagoreanBoundary.v",
+   "n": 6,
+   "checked": 4,
+   "parts": "III XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/H1AlgebraicElement.v",
+   "n": 3,
+   "checked": 1,
+   "parts": "XI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/KnowledgeDeterminacy.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "VIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/LiouvilleBeyondAlgebraic.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/MonicRationalRoot.v",
+   "n": 5,
+   "checked": 2,
+   "parts": "III XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/NormFormTowerBridge.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/Ordinal.v",
+   "n": 12,
+   "checked": 9,
+   "parts": "II X XIV",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/P4_Eliminates_ATR.v",
+   "n": 15,
+   "checked": 12,
+   "parts": "I IV X",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/P4_Eliminates_Infinity.v",
+   "n": 17,
+   "checked": 12,
+   "parts": "I IV X",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/P4_Eliminates_Pi11.v",
+   "n": 22,
+   "checked": 19,
+   "parts": "I IV X",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/P4CompletedInfinity.v",
+   "n": 41,
+   "checked": 34,
+   "parts": "I II IV X",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/P4ProhibitionSynthesis.v",
+   "n": 11,
+   "checked": 8,
+   "parts": "IV X",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/P4ProhibitsAC.v",
+   "n": 40,
+   "checked": 34,
+   "parts": "I IV X",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/P4ProhibitsImpredicative.v",
+   "n": 17,
+   "checked": 13,
+   "parts": "I IV X",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/PowersetRoleType.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "X",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/PrimalityOfOne.v",
+   "n": 66,
+   "checked": 61,
+   "parts": "II III",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/ProcessP4Synthesis.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "I",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/RecordingIsBedrock.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "IV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/foundation/ThreeFifthsUnification.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/TransfiniteInduction.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "X",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/UnistochasticFromGraph.v",
+   "n": 6,
+   "checked": 3,
+   "parts": "I",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/gauge/SU2Group.v",
+   "n": 10,
+   "checked": 7,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/geometry/CayleySO3.v",
+   "n": 17,
+   "checked": 12,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "n": 19,
+   "checked": 13,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "n": 20,
+   "checked": 16,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "n": 28,
+   "checked": 19,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/geometry/ManifoldAsLimit.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/geometry/QuaternionRotation.v",
+   "n": 19,
+   "checked": 16,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/geometry/RationalSO3.v",
+   "n": 9,
+   "checked": 7,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/GradientDescent.v",
+   "n": 5,
+   "checked": 3,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/gravity/GeodesicDeviation.v",
+   "n": 7,
+   "checked": 5,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/HeineBorel_ERR.v",
+   "n": 20,
+   "checked": 18,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/IntegralApplications.v",
+   "n": 23,
+   "checked": 20,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/IntensionalIdentity.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "I",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/IVT_CauchyReal.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "V",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/IVT_ERR.v",
+   "n": 17,
+   "checked": 15,
+   "parts": "V",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/Judgments.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "I",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/L5Resolution.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "I X XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/LevelAdjunction.v",
+   "n": 18,
+   "checked": 16,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/LevelFunctors.v",
+   "n": 22,
+   "checked": 21,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/LinearAlgebra.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/MeanValueTheorem.v",
+   "n": 51,
+   "checked": 44,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/Measure.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/MonotoneConvergence.v",
+   "n": 5,
+   "checked": 3,
+   "parts": "V VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/AdvectionEnergyConservation.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "IX",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/AttackSynthesis.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "IX",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/ConcentrationBound.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "IX",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/Depletion.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "IX",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/EnergyConstraint.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "IX",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/EnergyEstimate.v",
+   "n": 11,
+   "checked": 10,
+   "parts": "IX",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/FatouRegularity.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "IX",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/navier_stokes/FiniteDifference.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "IX",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/GalerkinFiniteRegularity.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "IX",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/GalerkinSystem.v",
+   "n": 10,
+   "checked": 8,
+   "parts": "IX",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/GridFunction.v",
+   "n": 4,
+   "checked": 1,
+   "parts": "IX",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/InvariantRegion.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "IX",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/navier_stokes/TriadicInteraction.v",
+   "n": 8,
+   "checked": 3,
+   "parts": "I IX",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/numbertheory/ChineseRemainder.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/numbertheory/EuclidInfinitude.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/numbertheory/EulerFermat.v",
+   "n": 4,
+   "checked": 2,
+   "parts": "XI XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/numbertheory/FTA.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/numbertheory/MobiusDirichlet.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/numbertheory/PrimeCounting.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/numbertheory/PrimeFactorization.v",
+   "n": 13,
+   "checked": 11,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/numbertheory/VonMangoldt.v",
+   "n": 6,
+   "checked": 4,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/physics/GraphCurvature.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/PriceDynamicsODE.v",
+   "n": 12,
+   "checked": 11,
+   "parts": "VIII",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/PriceDynamicsStability.v",
+   "n": 22,
+   "checked": 21,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessAdjunction.v",
+   "n": 18,
+   "checked": 16,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessAnalysis.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessArithmetic.v",
+   "n": 45,
+   "checked": 32,
+   "parts": "IV V VI XIV",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessAxiomAudit.v",
+   "n": 16,
+   "checked": 6,
+   "parts": "IV",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessBinReal.v",
+   "n": 7,
+   "checked": 5,
+   "parts": "IV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessBounds.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "IV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessBridge.v",
+   "n": 13,
+   "checked": 7,
+   "parts": "IV V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessBW.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "IV V",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessCanonicalCommutator.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessCantorMeasure.v",
+   "n": 4,
+   "checked": 2,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessCompactSpectral.v",
+   "n": 6,
+   "checked": 4,
+   "parts": "VI VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessCore.v",
+   "n": 69,
+   "checked": 54,
+   "parts": "I II III IV V VI VII VIII XI XII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessDCT.v",
+   "n": 15,
+   "checked": 12,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessDerivative.v",
+   "n": 27,
+   "checked": 19,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessDerivedVsConsistent.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "IV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessDiscreteTrig.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessEnergyConservation.v",
+   "n": 4,
+   "checked": 2,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessEVT.v",
+   "n": 8,
+   "checked": 5,
+   "parts": "V",
+   "commits": 2,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessExpProcess.v",
+   "n": 11,
+   "checked": 8,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessFastWalsh.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessFatou.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "VI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessFiniteDim.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VI XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessFourierCompression.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessFourierON.v",
+   "n": 17,
+   "checked": 13,
+   "parts": "VII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessFourPrinciples.v",
+   "n": 19,
+   "checked": 15,
+   "parts": "IV",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessFTC.v",
+   "n": 27,
+   "checked": 23,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessFubiniGeneral.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "V VI VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessGaussianQ.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "VII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessGeodesic.v",
+   "n": 7,
+   "checked": 5,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessGGGalois.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessGronwall.v",
+   "n": 11,
+   "checked": 10,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessHadamardGate.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessHarmonicLadder.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessHeatEquation.v",
+   "n": 37,
+   "checked": 29,
+   "parts": "IX",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessIntegral.v",
+   "n": 29,
+   "checked": 18,
+   "parts": "V VII",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessIVT.v",
+   "n": 11,
+   "checked": 8,
+   "parts": "V",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessL2Bessel.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessL2BesselGeneral.v",
+   "n": 9,
+   "checked": 7,
+   "parts": "VI VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessL2CauchySchwarz.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessL2HilbertSynthesis.v",
+   "n": 3,
+   "checked": 1,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessL2Parseval.v",
+   "n": 8,
+   "checked": 5,
+   "parts": "VI VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessL2RieszFischer.v",
+   "n": 11,
+   "checked": 9,
+   "parts": "VI VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessL2Triangle.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessLebesgue.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "VI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessLimitColimit.v",
+   "n": 13,
+   "checked": 12,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessMCT.v",
+   "n": 13,
+   "checked": 11,
+   "parts": "V VI VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessMeasureTheory.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "VI",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessNinePoint.v",
+   "n": 25,
+   "checked": 22,
+   "parts": "II IV",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessODE.v",
+   "n": 5,
+   "checked": 4,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessODEExamples.v",
+   "n": 11,
+   "checked": 10,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessODEStability.v",
+   "n": 20,
+   "checked": 14,
+   "parts": "VIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessODESystem.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "VIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessPDEGreen.v",
+   "n": 19,
+   "checked": 15,
+   "parts": "IX",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessPicard.v",
+   "n": 13,
+   "checked": 11,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessPicardOperator.v",
+   "n": 50,
+   "checked": 33,
+   "parts": "VIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessPositionMomentum.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessRationalsNull.v",
+   "n": 4,
+   "checked": 2,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessRegge.v",
+   "n": 16,
+   "checked": 14,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessReggeVariation.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "XII",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessSchrodingerEvolution.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessSelfAdjointSpectral.v",
+   "n": 14,
+   "checked": 12,
+   "parts": "VI VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessSigmaAdditive.v",
+   "n": 14,
+   "checked": 10,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessSimple.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "VI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessTopCompact.v",
+   "n": 7,
+   "checked": 4,
+   "parts": "V",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessTopConnected.v",
+   "n": 12,
+   "checked": 9,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessTopMetric.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "V",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessTopOpen.v",
+   "n": 16,
+   "checked": 13,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessTransport.v",
+   "n": 29,
+   "checked": 16,
+   "parts": "IX",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessUncountable.v",
+   "n": 19,
+   "checked": 13,
+   "parts": "IV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessWalshCharacter.v",
+   "n": 9,
+   "checked": 6,
+   "parts": "VII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessWalshCompaction.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "VII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessWalshConvolution.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessWalshConvolutionGeneral.v",
+   "n": 10,
+   "checked": 8,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessWalshHadamard.v",
+   "n": 22,
+   "checked": 18,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessWaveEnergy.v",
+   "n": 22,
+   "checked": 15,
+   "parts": "IX",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/ProcessContinuumHypothesis.v",
+   "n": 47,
+   "checked": 40,
+   "parts": "IV X XIII",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/ProcessDiagonal.v",
+   "n": 33,
+   "checked": 31,
+   "parts": "IV X",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/ProcessGeneral.v",
+   "n": 28,
+   "checked": 23,
+   "parts": "IV V VIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/ProcessTypes.v",
+   "n": 19,
+   "checked": 17,
+   "parts": "IV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/projective/ProjectiveLimit.v",
+   "n": 4,
+   "checked": 2,
+   "parts": "XII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/projective/ProjectiveSystem.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/QIntervalNotCompact.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/RealField.v",
+   "n": 6,
+   "checked": 4,
+   "parts": "IV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/RealFieldApart.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "IV",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/RealPointMetric.v",
+   "n": 16,
+   "checked": 12,
+   "parts": "IV V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/RealPointSetoid.v",
+   "n": 15,
+   "checked": 12,
+   "parts": "IV V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/RealPointTopology.v",
+   "n": 11,
+   "checked": 9,
+   "parts": "IV V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/RiemannIntegration.v",
+   "n": 51,
+   "checked": 46,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/Roles.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "II XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/SchroederBernstein_ERR.v",
+   "n": 25,
+   "checked": 22,
+   "parts": "X",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/SeriesConvergence.v",
+   "n": 12,
+   "checked": 9,
+   "parts": "V VIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/settheory/BorelDeterminacy.v",
+   "n": 5,
+   "checked": 3,
+   "parts": "I X",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/settheory/CantorBendixsonFull.v",
+   "n": 16,
+   "checked": 14,
+   "parts": "X",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/settheory/CantorTheoremGeneral.v",
+   "n": 12,
+   "checked": 10,
+   "parts": "X",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/settheory/CardinalityWithoutChoice.v",
+   "n": 53,
+   "checked": 51,
+   "parts": "X",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/settheory/ChoicePriceMap.v",
+   "n": 25,
+   "checked": 18,
+   "parts": "I IV X",
+   "commits": 3,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/settheory/FiniteTreeEmbedding.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "X",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/settheory/HigmanLemma.v",
+   "n": 11,
+   "checked": 10,
+   "parts": "X",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/settheory/KruskalFull.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "X",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/settheory/KruskalTree.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "X",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/ShrinkingIntervals_ERR.v",
+   "n": 63,
+   "checked": 55,
+   "parts": "III IV X",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/Sqrt2Approx.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "III",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/Adjunction.v",
+   "n": 10,
+   "checked": 9,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/stdlib/AngleTrisection.v",
+   "n": 9,
+   "checked": 7,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/Category.v",
+   "n": 31,
+   "checked": 29,
+   "parts": "I XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/CircleRotation.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/CliffordCeiling.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/CliffordField.v",
+   "n": 7,
+   "checked": 4,
+   "parts": "VII XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/compression/CompressionPipeline.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ConicDuality.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ConstructiblePolygons.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ContinuedFractions.v",
+   "n": 5,
+   "checked": 3,
+   "parts": "III XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "n": 21,
+   "checked": 17,
+   "parts": "XI XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/CubicRoleLimit.v",
+   "n": 7,
+   "checked": 5,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/D1_DerivedFunctor.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/stdlib/DynamicalZeta.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/stdlib/EisensteinMUB.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "VII XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/EisensteinTriples.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/EulerProductQ.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/Functor.v",
+   "n": 11,
+   "checked": 10,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/GaussianMUB.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/GoldenFibonacci.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/GroupTheory.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "I XI XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/HurwitzTower.v",
+   "n": 10,
+   "checked": 8,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/LatticeEquilateral.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/LatticePolygons.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/MetallicRatios.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/MetricSpace.v",
+   "n": 43,
+   "checked": 18,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/Monad.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/NivenGeneral.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/NivenRationalCosine.v",
+   "n": 5,
+   "checked": 3,
+   "parts": "VII XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ODE.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "VIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/PellDichotomy.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "III",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/PickTheorem.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/Primes.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ProcessCompactness.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ProcessContinuity.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ProcessIntegration.v",
+   "n": 4,
+   "checked": 2,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ProcessManifold.v",
+   "n": 7,
+   "checked": 6,
+   "parts": "XII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/stdlib/ProcessRefinement.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "III",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/ProcessSpace.v",
+   "n": 12,
+   "checked": 7,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/PythagoreanTree.v",
+   "n": 5,
+   "checked": 4,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/PythagoreanTriples.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VII XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/qphysics/QPhysicsProcesses.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "III",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/RationalQuaternions.v",
+   "n": 12,
+   "checked": 9,
+   "parts": "XI XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "n": 15,
+   "checked": 12,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/RationalSphere.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/RefinementSqrt.v",
+   "n": 15,
+   "checked": 13,
+   "parts": "III IV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/RingField.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "III XI",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/SimplicialHomology.v",
+   "n": 8,
+   "checked": 6,
+   "parts": "XII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/stdlib/SternBrocot.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "III",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/TComplex.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/Topology.v",
+   "n": 46,
+   "checked": 32,
+   "parts": "I V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/WalshHadamardN.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/WalshQuantum.v",
+   "n": 2,
+   "checked": 1,
+   "parts": "VII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/SystemCategory.v",
+   "n": 18,
+   "checked": 17,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/SystemMorphism.v",
+   "n": 13,
+   "checked": 12,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/TaylorSeries.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "V",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/TheoryOfSystems_Core_ERR.v",
+   "n": 124,
+   "checked": 104,
+   "parts": "I II III IV V VI VII VIII IX X XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/ToS_Axioms.v",
+   "n": 84,
+   "checked": 55,
+   "parts": "I III IV V VI X XI XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/UniformConvergence.v",
+   "n": 11,
+   "checked": 9,
+   "parts": "V",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/UniversePolymorphism.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "I II XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/zeta/ComplexZeta.v",
+   "n": 7,
+   "checked": 5,
+   "parts": "XIII",
+   "commits": 3,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/ContractionZeros.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "XIII",
+   "commits": 4,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/EulerExtension.v",
+   "n": 5,
+   "checked": 4,
+   "parts": "XIII",
+   "commits": 3,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/EulerProduct.v",
+   "n": 9,
+   "checked": 8,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/ExplicitFormula.v",
+   "n": 7,
+   "checked": 5,
+   "parts": "XIII",
+   "commits": 3,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/FunctionalEquation.v",
+   "n": 17,
+   "checked": 15,
+   "parts": "XIII XIV",
+   "commits": 4,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/LeeYangAnalogy.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/LogZeta.v",
+   "n": 9,
+   "checked": 6,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/PartialSumZeros.v",
+   "n": 11,
+   "checked": 9,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/PrimeSumBounds.v",
+   "n": 3,
+   "checked": 1,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/RH_FinalAssessment.v",
+   "n": 11,
+   "checked": 9,
+   "parts": "XIII",
+   "commits": 3,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/RH_Phase1_Synthesis.v",
+   "n": 14,
+   "checked": 11,
+   "parts": "XIII",
+   "commits": 3,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/RH_Phase2_Synthesis.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "XIII",
+   "commits": 5,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/RH_Statement.v",
+   "n": 6,
+   "checked": 5,
+   "parts": "XIII",
+   "commits": 3,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/TrigInequality.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/WeilPositivity.v",
+   "n": 1,
+   "checked": 1,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/ZeroCountingProcess.v",
+   "n": 5,
+   "checked": 4,
+   "parts": "XIII",
+   "commits": 3,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/ZeroFreeRegion.v",
+   "n": 8,
+   "checked": 7,
+   "parts": "XIII",
+   "commits": 1,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/ZeroStructure.v",
+   "n": 8,
+   "checked": 4,
+   "parts": "XIII",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/ZetaProcess.v",
+   "n": 13,
+   "checked": 12,
+   "parts": "XIII",
+   "commits": 2,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/zeta/ZetaZeros.v",
+   "n": 10,
+   "checked": 8,
+   "parts": "XIII",
+   "commits": 2,
+   "vs": "изменён"
+  }
+ ],
+ "tier1": [
+  {
+   "file": "src/foundation/Distinction.v",
+   "read": "блок сайта, группа A1",
+   "finds": 7,
+   "commits": 3,
+   "vs": "изменён",
+   "tome": 158
+  },
+  {
+   "file": "src/foundation/ERRFromDistinction.v",
+   "read": "блок сайта, группа A1",
+   "finds": 7,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 17
+  },
+  {
+   "file": "src/foundation/LawsFromDistinction.v",
+   "read": "блок сайта, группа A2",
+   "finds": 10,
+   "commits": 3,
+   "vs": "изменён",
+   "tome": 81
+  },
+  {
+   "file": "src/foundation/PrinciplesFromLaws.v",
+   "read": "блок сайта, группа A2",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 27
+  },
+  {
+   "file": "src/foundation/PrinciplesToERR.v",
+   "read": "блок сайта, группа A2",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 9
+  },
+  {
+   "file": "src/foundation/AsymmetricDistinction.v",
+   "read": "блок сайта, группа A1",
+   "finds": 9,
+   "commits": 3,
+   "vs": "изменён",
+   "tome": 23
+  },
+  {
+   "file": "src/foundation/ArrowFromDistinction.v",
+   "read": "второе чтение, группа E",
+   "finds": 8,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/NestedDistinction.v",
+   "read": "второе чтение, группа G",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 1
+  },
+  {
+   "file": "src/foundation/GaugeFromDistinctionSynthesis.v",
+   "read": "второе чтение, группа G",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/GenerationsFromL4.v",
+   "read": "второе чтение, группа H",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/GenerationsSynthesis.v",
+   "read": "второе чтение, группа H",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ChiralityFromL2.v",
+   "read": "второе чтение, группа I",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/AsymptoticFreedomBound.v",
+   "read": "второе чтение, группа H",
+   "finds": 3,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/DistinctionRepetition.v",
+   "read": "второе чтение, группа G",
+   "finds": 7,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/IndivisibleDistinction.v",
+   "read": "второе чтение, группа H",
+   "finds": 8,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 2
+  },
+  {
+   "file": "src/foundation/NontrivialDepth.v",
+   "read": "второе чтение, группа G",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ConnectionClosesGap.v",
+   "read": "второе чтение, группа F",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 2
+  },
+  {
+   "file": "src/foundation/L1_DoublyStochastic.v",
+   "read": "второе чтение, группа G",
+   "finds": 3,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/L5_Indivisible.v",
+   "read": "второе чтение, группа E",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/L5_Preservation.v",
+   "read": "блок сайта, группа C",
+   "finds": 3,
+   "commits": 3,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/TransfiniteInductionLevel.v",
+   "read": "блок сайта, группа C",
+   "finds": 3,
+   "commits": 3,
+   "vs": "изменён",
+   "tome": 23
+  },
+  {
+   "file": "src/foundation/L5_as_Theorem.v",
+   "read": "блок сайта, группа C",
+   "finds": 5,
+   "commits": 4,
+   "vs": "изменён",
+   "tome": 1
+  },
+  {
+   "file": "src/foundation/L5_Arrow.v",
+   "read": "блок сайта, группа C",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/L5_CoreSynthesis.v",
+   "read": "второе чтение, группа E",
+   "finds": 2,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ObserverFoundation.v",
+   "read": "второе чтение, группа F",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/TimeFromObservation.v",
+   "read": "второе чтение, группа F",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ObserverSynthesis.v",
+   "read": "второе чтение, группа F",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/L5_Conservation.v",
+   "read": "второе чтение, группа E",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/L5_NatFromHierarchy.v",
+   "read": "второе чтение, группа E",
+   "finds": 2,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 14
+  },
+  {
+   "file": "src/foundation/L5_StructurePreservation.v",
+   "read": "второе чтение, группа E",
+   "finds": 1,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/L5_ResolutionGeneral.v",
+   "read": "блок сайта, группа C",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/L5_PhasesSynthesis.v",
+   "read": "второе чтение, группа E",
+   "finds": 6,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/Binarity.v",
+   "read": "блок сайта, группа B",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 20
+  },
+  {
+   "file": "src/foundation/BitString.v",
+   "read": "второе чтение, группа I",
+   "finds": 1,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 24
+  },
+  {
+   "file": "src/foundation/P4_Eliminates_AC.v",
+   "read": "блок сайта, группа C",
+   "finds": 5,
+   "commits": 3,
+   "vs": "изменён",
+   "tome": 36
+  },
+  {
+   "file": "src/foundation/ThetaFromL2L3.v",
+   "read": "второе чтение, группа I",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/GaugePositReduction.v",
+   "read": "второе чтение, группа G",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/GenerationsPositReduction.v",
+   "read": "второе чтение, группа H",
+   "finds": 1,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ObserverSystemTime.v",
+   "read": "второе чтение, группа F",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/LandauerFromP4.v",
+   "read": "блок сайта, группа C",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 1
+  },
+  {
+   "file": "src/foundation/RecordingFromP4.v",
+   "read": "блок сайта, группа C",
+   "finds": 2,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 2
+  },
+  {
+   "file": "src/foundation/EquipartitionFromL4.v",
+   "read": "блок сайта, группа B",
+   "finds": 2,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/GaugeLevelSeparation.v",
+   "read": "второе чтение, группа E",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/MetricDOFJustification.v",
+   "read": "второе чтение, группа G",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/DOFCounting.v",
+   "read": "второе чтение, группа G",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/LevelStructure.v",
+   "read": "второе чтение, группа E",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 1
+  },
+  {
+   "file": "src/foundation/L5CausalOrder.v",
+   "read": "второе чтение, группа E",
+   "finds": 3,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/CausalStructureSynthesis.v",
+   "read": "второе чтение, группа E",
+   "finds": 6,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/L2DiracSynthesis.v",
+   "read": "второе чтение, группа I",
+   "finds": 3,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ParadoxDiagnosis.v",
+   "read": "блок сайта, группа A2",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 15
+  },
+  {
+   "file": "src/foundation/ERRLawsCorrespondence.v",
+   "read": "второе чтение, группа H",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/StatusFromERR.v",
+   "read": "второе чтение, группа F",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 4
+  },
+  {
+   "file": "src/foundation/ERRKnowledgeBase.v",
+   "read": "второе чтение, группа H",
+   "finds": 9,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/DynamicBoundaryLPO.v",
+   "read": "блок сайта, группа B",
+   "finds": 0,
+   "commits": 0,
+   "vs": "как в main",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/RoleLimitLadder.v",
+   "read": "блок сайта, группа B",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/QuantumGravityCategoryError.v",
+   "read": "второе чтение, группа F",
+   "finds": 3,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/DiffeoIsRelabeling.v",
+   "read": "второе чтение, группа F",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/BackgroundIndependence.v",
+   "read": "второе чтение, группа F",
+   "finds": 3,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/VariationalEinsteinSourced.v",
+   "read": "второе чтение, группа H",
+   "finds": 1,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/TeleportationCarrierSwap.v",
+   "read": "второе чтение, группа G",
+   "finds": 5,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/NestedDimensionsOpenTower.v",
+   "read": "второе чтение, группа E",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/H1ConstructivityDecidable.v",
+   "read": "блок сайта, группа B",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/H1CubicConstructivity.v",
+   "read": "второе чтение, группа I",
+   "finds": 2,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/H1GeneralDegreeConstructivity.v",
+   "read": "второе чтение, группа I",
+   "finds": 1,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/DoublyStochasticForkBridge.v",
+   "read": "второе чтение, группа G",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/H1RationalDegreeUniform.v",
+   "read": "второе чтение, группа I",
+   "finds": 1,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/RoleToSUNGrounding.v",
+   "read": "блок сайта, группа B",
+   "finds": 6,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/HierarchyDepthLadder.v",
+   "read": "второе чтение, группа I",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/DeterminacyAscent.v",
+   "read": "второе чтение, группа I",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ZFCAxiomLedger.v",
+   "read": "второе чтение, группа H",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 7
+  },
+  {
+   "file": "src/foundation/RoleLimitSpecies.v",
+   "read": "второе чтение, группа I",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 1
+  },
+  {
+   "file": "src/foundation/GroundedOrderedStructure.v",
+   "read": "блок сайта, группа A2",
+   "finds": 1,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 1
+  },
+  {
+   "file": "src/foundation/MetaPairStrength.v",
+   "read": "блок сайта, группа B",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 11
+  },
+  {
+   "file": "src/foundation/LevelNatIso.v",
+   "read": "блок сайта, группа C",
+   "finds": 1,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 14
+  },
+  {
+   "file": "src/foundation/KnowledgeProcess.v",
+   "read": "блок сайта, группа D",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeGap.v",
+   "read": "блок сайта, группа D",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeInteraction.v",
+   "read": "второе чтение, группа F",
+   "finds": 4,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeMutability.v",
+   "read": "блок сайта, группа D",
+   "finds": 7,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeBelief.v",
+   "read": "второе чтение, группа H",
+   "finds": 2,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeFinitization.v",
+   "read": "блок сайта, группа D",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeDistinctionGrounding.v",
+   "read": "второе чтение, группа I",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeReasoningLaws.v",
+   "read": "второе чтение, группа H",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeAnswerExists.v",
+   "read": "блок сайта, группа D",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeQuestionPath.v",
+   "read": "блок сайта, группа D",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeTruthLadder.v",
+   "read": "блок сайта, группа D",
+   "finds": 7,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/KnowledgeIdentityRoles.v",
+   "read": "блок сайта, группа D",
+   "finds": 6,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ERRBeingAndStatus.v",
+   "read": "второе чтение, группа F",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 1
+  },
+  {
+   "file": "src/foundation/ERRDynamics.v",
+   "read": "второе чтение, группа F",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ERRDynamicsArrow.v",
+   "read": "второе чтение, группа F",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/ComparisonLevels.v",
+   "read": "второе чтение, группа F",
+   "finds": 3,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 0
+  },
+  {
+   "file": "src/foundation/BinarityVsTotality.v",
+   "read": "блок сайта, группа B",
+   "finds": 5,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 7
+  },
+  {
+   "file": "src/foundation/TotalityNow.v",
+   "read": "блок сайта, группа B",
+   "finds": 3,
+   "commits": 1,
+   "vs": "изменён",
+   "tome": 4
+  },
+  {
+   "file": "src/foundation/DistinctionCoDefinition.v",
+   "read": "блок сайта, группа A1",
+   "finds": 4,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 48
+  },
+  {
+   "file": "src/foundation/PrinciplesFromLawsDerived.v",
+   "read": "блок сайта, группа A2",
+   "finds": 3,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 22
+  },
+  {
+   "file": "src/foundation/StatusMechanism.v",
+   "read": "блок сайта, группа C",
+   "finds": 2,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 10
+  },
+  {
+   "file": "src/foundation/DistinctionSideRole.v",
+   "read": "блок сайта, группа A1",
+   "finds": 1,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 11
+  },
+  {
+   "file": "src/foundation/LevelAscent.v",
+   "read": "второе чтение, группа E",
+   "finds": 0,
+   "commits": 1,
+   "vs": "как в main",
+   "tome": 15
+  },
+  {
+   "file": "src/foundation/BitStringCount.v",
+   "read": "второе чтение, группа I",
+   "finds": 0,
+   "commits": 1,
+   "vs": "как в main",
+   "tome": 17
+  },
+  {
+   "file": "src/foundation/StructuralPath.v",
+   "read": "блок сайта, группа C",
+   "finds": 1,
+   "commits": 2,
+   "vs": "изменён",
+   "tome": 25
+  }
+ ],
+ "tier2": [
+  {
+   "file": "src/algebra/FieldCbrt2.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1948,
+   "qed": 36,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/FieldQ23.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1949,
+   "qed": 48,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/GaloisCorrespondenceQ23.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1950,
+   "qed": 51,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/IrreducibilityQ.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1951,
+   "qed": 33,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/KroneckerTowerQuintic.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1925,
+   "qed": 217,
+   "vs": "новый"
+  },
+  {
+   "file": "src/algebra/NormTowerUnits.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1952,
+   "qed": 62,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/PermutationGroups.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1953,
+   "qed": 49,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/PrimeField.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1954,
+   "qed": 59,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/QuadraticExtension.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1955,
+   "qed": 43,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/QuadraticFieldsQ.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1956,
+   "qed": 17,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/QuadraticTower.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1957,
+   "qed": 23,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/RadicalTower.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 1958,
+   "qed": 23,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1930,
+   "qed": 429,
+   "vs": "новый"
+  },
+  {
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2133,
+   "qed": 18,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/category/ERRCategoryRecord.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2176,
+   "qed": 44,
+   "vs": "новый"
+  },
+  {
+   "file": "src/category/LevelEmbeddingEquivalence.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2174,
+   "qed": 20,
+   "vs": "новый"
+  },
+  {
+   "file": "src/category/UniverseWall.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2177,
+   "qed": 7,
+   "vs": "новый"
+  },
+  {
+   "file": "src/category/YonedaEmbeddingLevels.v",
+   "d": "2026-12-06",
+   "carbon": false,
+   "card": 2178,
+   "qed": 23,
+   "vs": "новый"
+  },
+  {
+   "file": "src/CommensurationQ.v",
+   "d": "2026-11-14",
+   "carbon": false,
+   "card": 2124,
+   "qed": 35,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/CoordinateIntegersLaws.v",
+   "d": "2026-11-14",
+   "carbon": false,
+   "card": 2125,
+   "qed": 35,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/CountabilityQValues.v",
+   "d": "2026-11-14",
+   "carbon": false,
+   "card": 2126,
+   "qed": 14,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/EVT_ArgmaxNotCauchy.v",
+   "d": "2026-11-12",
+   "carbon": false,
+   "card": 2127,
+   "qed": 22,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/CantorNormalForm.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1922,
+   "qed": 39,
+   "vs": "новый"
+  },
+  {
+   "file": "src/foundation/CausalHistoryP4.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1919,
+   "qed": 10,
+   "vs": "новый"
+  },
+  {
+   "file": "src/foundation/CountingPresence.v",
+   "d": "2026-11-14",
+   "carbon": false,
+   "card": 1962,
+   "qed": 30,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/CountingStages.v",
+   "d": "2026-11-14",
+   "carbon": false,
+   "card": 1963,
+   "qed": 22,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/DistinctionGrowth.v",
+   "d": "2026-12-08",
+   "carbon": false,
+   "card": 2185,
+   "qed": 37,
+   "vs": "новый"
+  },
+  {
+   "file": "src/foundation/ERRStratification.v",
+   "d": "2026-11-13",
+   "carbon": false,
+   "card": 2010,
+   "qed": 29,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/FourPathsOneSeries.v",
+   "d": "2026-11-14",
+   "carbon": false,
+   "card": 2015,
+   "qed": 14,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/GraphTransitionN2.v",
+   "d": "2026-11-13",
+   "carbon": false,
+   "card": 2016,
+   "qed": 11,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/LiouvilleTranscendence.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1915,
+   "qed": 51,
+   "vs": "новый"
+  },
+  {
+   "file": "src/foundation/OrdinalOrders.v",
+   "d": "2026-11-13",
+   "carbon": false,
+   "card": 2061,
+   "qed": 40,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/foundation/PlacesFromDistinction.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1934,
+   "qed": 20,
+   "vs": "новый"
+  },
+  {
+   "file": "src/foundation/SequentialOrderP4.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1933,
+   "qed": 15,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2109,
+   "qed": 93,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2110,
+   "qed": 23,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/DescartesGaussBonnet.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2111,
+   "qed": 28,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2112,
+   "qed": 48,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/FiniteRotationSubgroups.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2113,
+   "qed": 21,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/FormanCurvatureFamilies.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2114,
+   "qed": 10,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/LatticePick.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2115,
+   "qed": 18,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2116,
+   "qed": 8,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/LieAlgebraCayleyBridge.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2117,
+   "qed": 93,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/RationalLoci.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2118,
+   "qed": 21,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/ReggeDeficit.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2119,
+   "qed": 13,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2120,
+   "qed": 114,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/SimplicialBoundary.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2121,
+   "qed": 2,
+   "vs": "новый"
+  },
+  {
+   "file": "src/geometry/TriangulationRefinement.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2122,
+   "qed": 61,
+   "vs": "новый"
+  },
+  {
+   "file": "src/LevelForgetFunctor.v",
+   "d": "2026-11-13",
+   "carbon": false,
+   "card": 2128,
+   "qed": 8,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/GalerkinAdvection.v",
+   "d": "2026-11-24",
+   "carbon": false,
+   "card": 2139,
+   "qed": 23,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/GalerkinEnergyEstimate.v",
+   "d": "2026-11-24",
+   "carbon": false,
+   "card": 2140,
+   "qed": 30,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/GalerkinEnstrophyRegion.v",
+   "d": "2026-11-24",
+   "carbon": false,
+   "card": 2141,
+   "qed": 22,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/navier_stokes/GeometricGalerkinCayleyNS.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1927,
+   "qed": 69,
+   "vs": "новый"
+  },
+  {
+   "file": "src/numbertheory/ChebyshevPsiBounds.v",
+   "d": "2026-12-09",
+   "carbon": true,
+   "card": 2187,
+   "qed": 75,
+   "vs": "новый"
+  },
+  {
+   "file": "src/numbertheory/DirichletMobiusComplete.v",
+   "d": "2026-12-09",
+   "carbon": true,
+   "card": 2186,
+   "qed": 51,
+   "vs": "новый"
+  },
+  {
+   "file": "src/numbertheory/MangoldtIdentity.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2171,
+   "qed": 34,
+   "vs": "новый"
+  },
+  {
+   "file": "src/numbertheory/PrimesAsAlgorithm.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2169,
+   "qed": 39,
+   "vs": "новый"
+  },
+  {
+   "file": "src/numbertheory/PsiExpLcm.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2172,
+   "qed": 19,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessBurgersGodunov.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1923,
+   "qed": 48,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessBurgersStep.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2070,
+   "qed": 5,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessCauchyCylinderODE.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1928,
+   "qed": 49,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessChainLimit.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2175,
+   "qed": 34,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "d": "2026-11-15",
+   "carbon": false,
+   "card": 2071,
+   "qed": 37,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1929,
+   "qed": 201,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "d": "2026-11-19",
+   "carbon": false,
+   "card": 2072,
+   "qed": 30,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessEquivLimit.v",
+   "d": "2026-11-14",
+   "carbon": false,
+   "card": 2073,
+   "qed": 9,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1924,
+   "qed": 62,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessEulerRefinement.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2074,
+   "qed": 31,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessExpLadder.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2075,
+   "qed": 44,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessFastWalshCost.v",
+   "d": "2026-11-19",
+   "carbon": false,
+   "card": 2076,
+   "qed": 10,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "d": "2026-11-19",
+   "carbon": false,
+   "card": 2077,
+   "qed": 26,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessGronwallInequality.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2078,
+   "qed": 37,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessGrowthExponentGap.v",
+   "d": "2026-11-24",
+   "carbon": false,
+   "card": 2079,
+   "qed": 12,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "d": "2026-11-19",
+   "carbon": false,
+   "card": 2080,
+   "qed": 14,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessHeatProcess.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2081,
+   "qed": 42,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessL1Integrable.v",
+   "d": "2026-11-15",
+   "carbon": false,
+   "card": 2082,
+   "qed": 83,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessL2Orthonormal.v",
+   "d": "2026-11-15",
+   "carbon": false,
+   "card": 2083,
+   "qed": 36,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessLadderRational.v",
+   "d": "2026-11-15",
+   "carbon": false,
+   "card": 2084,
+   "qed": 24,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1926,
+   "qed": 139,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessMeasureIntervals.v",
+   "d": "2026-11-15",
+   "carbon": false,
+   "card": 2085,
+   "qed": 48,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessMeasureWeakKonig.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1931,
+   "qed": 100,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessNullCovers.v",
+   "d": "2026-11-15",
+   "carbon": false,
+   "card": 2086,
+   "qed": 55,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessODELinearLaws.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2087,
+   "qed": 50,
+   "vs": "изменён"
+  },
+  {
+   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
+   "d": "2026-11-15",
+   "carbon": false,
+   "card": 2088,
+   "qed": 24,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessOrthogonalWalsh.v",
+   "d": "2026-11-19",
+   "carbon": false,
+   "card": 2089,
+   "qed": 32,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessOrthonormalFourier.v",
+   "d": "2026-11-19",
+   "carbon": false,
+   "card": 2090,
+   "qed": 30,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessPeriodicGrid.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2091,
+   "qed": 27,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessPicardGridSolution.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2092,
+   "qed": 44,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessPicardLipschitz.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2093,
+   "qed": 32,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessPicardStepContraction.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2094,
+   "qed": 11,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessRiemannComplete.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1917,
+   "qed": 40,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessSignedBinary.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1920,
+   "qed": 18,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessTransportProcess.v",
+   "d": "2026-11-23",
+   "carbon": false,
+   "card": 2095,
+   "qed": 40,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessTunnelingConnectedness.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1918,
+   "qed": 18,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessWalshReconstruction.v",
+   "d": "2026-11-19",
+   "carbon": false,
+   "card": 2096,
+   "qed": 16,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessWalshUncertainty.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1916,
+   "qed": 30,
+   "vs": "новый"
+  },
+  {
+   "file": "src/process/ProcessWaveConservation.v",
+   "d": "2026-11-24",
+   "carbon": false,
+   "card": 2097,
+   "qed": 34,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessWaveProcess.v",
+   "d": "2026-11-24",
+   "carbon": false,
+   "card": 2098,
+   "qed": 17,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/projective/ProjectiveLimitConstructive.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2144,
+   "qed": 12,
+   "vs": "новый"
+  },
+  {
+   "file": "src/RealPointComplete.v",
+   "d": "2026-11-12",
+   "carbon": false,
+   "card": 2129,
+   "qed": 11,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/settheory/DicksonGeneral.v",
+   "d": "2026-12-04",
+   "carbon": true,
+   "card": 1921,
+   "qed": 17,
+   "vs": "новый"
+  },
+  {
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1932,
+   "qed": 58,
+   "vs": "новый"
+  },
+  {
+   "file": "src/settheory/HigmanRule.v",
+   "d": "2026-12-06",
+   "carbon": false,
+   "card": 2183,
+   "qed": 5,
+   "vs": "новый"
+  },
+  {
+   "file": "src/settheory/KruskalTheorem.v",
+   "d": "2026-12-06",
+   "carbon": false,
+   "card": 2184,
+   "qed": 9,
+   "vs": "новый"
+  },
+  {
+   "file": "src/settheory/ListModes.v",
+   "d": "2026-11-13",
+   "carbon": false,
+   "card": 2145,
+   "qed": 10,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/settheory/MinimalBadRule.v",
+   "d": "2026-12-06",
+   "carbon": false,
+   "card": 2179,
+   "qed": 24,
+   "vs": "новый"
+  },
+  {
+   "file": "src/settheory/RuleSubsequence.v",
+   "d": "2026-12-06",
+   "carbon": false,
+   "card": 2182,
+   "qed": 13,
+   "vs": "новый"
+  },
+  {
+   "file": "src/settheory/TreeEmbedOrder.v",
+   "d": "2026-12-06",
+   "carbon": false,
+   "card": 2181,
+   "qed": 13,
+   "vs": "новый"
+  },
+  {
+   "file": "src/settheory/WordFixedOrder.v",
+   "d": "2026-12-06",
+   "carbon": false,
+   "card": 2180,
+   "qed": 10,
+   "vs": "новый"
+  },
+  {
+   "file": "src/settheory/ZermeloDeterminacy.v",
+   "d": "2026-11-13",
+   "carbon": false,
+   "card": 2146,
+   "qed": 6,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/Sqrt2Processes.v",
+   "d": "2026-11-14",
+   "carbon": false,
+   "card": 2130,
+   "qed": 52,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/stdlib/compression/AnswerPreservation.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1941,
+   "qed": 39,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/BoundedErrorCodec.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1940,
+   "qed": 32,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/CompressionLimit.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2152,
+   "qed": 33,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/CompressionLimitExamples.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2154,
+   "qed": 13,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/FileContainer.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1947,
+   "qed": 26,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/IntegerHaarLossless.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1935,
+   "qed": 22,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/IrisTrialData.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1945,
+   "qed": 0,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/IrisTrialResults.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1946,
+   "qed": 53,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/KraftInequality.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2151,
+   "qed": 9,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/LosslessCodec.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1937,
+   "qed": 17,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/NoUniversalCompression.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2153,
+   "qed": 15,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/PrefixCodeRoundtrip.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1936,
+   "qed": 27,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/QuantizationTrial.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1942,
+   "qed": 17,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/QuantizationTrialData.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1943,
+   "qed": 0,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/QuantizationTrialResults.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1944,
+   "qed": 48,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/WeightPerturbationBound.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1938,
+   "qed": 38,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/compression/WeightQuantizationBound.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 1939,
+   "qed": 11,
+   "vs": "новый"
+  },
+  {
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "d": "2026-12-01",
+   "carbon": false,
+   "card": 2148,
+   "qed": 49,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/UnitIntervalUncountableGeneral.v",
+   "d": "2026-11-13",
+   "carbon": false,
+   "card": 2131,
+   "qed": 12,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/zeta/DirichletEtaCriticalStrip.v",
+   "d": "2026-12-09",
+   "carbon": true,
+   "card": 2189,
+   "qed": 62,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/EulerProductConvergence.v",
+   "d": "2026-12-09",
+   "carbon": true,
+   "card": 2188,
+   "qed": 34,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/EulerSumProduct.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2170,
+   "qed": 34,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/LineReflection.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2167,
+   "qed": 45,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/LiSymmetricPair.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2173,
+   "qed": 42,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/MertensDirichletSynthesis.v",
+   "d": "2026-12-09",
+   "carbon": true,
+   "card": 2190,
+   "qed": 41,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/RH_Forms.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2165,
+   "qed": 26,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/RH_ModelStatementsRefuted.v",
+   "d": "2026-12-04",
+   "carbon": false,
+   "card": 2166,
+   "qed": 8,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/ZeroStructureParametric.v",
+   "d": "2026-12-09",
+   "carbon": true,
+   "card": 2191,
+   "qed": 25,
+   "vs": "новый"
+  },
+  {
+   "file": "src/zeta/ZetaExplicitModulus.v",
+   "d": "2026-12-05",
+   "carbon": false,
+   "card": 2168,
+   "qed": 9,
+   "vs": "новый"
+  }
+ ],
+ "vs": [
+  {
+   "tier": 1,
+   "same": 3,
+   "changed": 96,
+   "fresh": 0
+  },
+  {
+   "tier": 2,
+   "same": 60,
+   "changed": 1,
+   "fresh": 79
+  },
+  {
+   "tier": 3,
+   "same": 233,
+   "changed": 89,
+   "fresh": 0
+  }
+ ],
+ "parts": [
+  {
+   "part": "I",
+   "files": 55
+  },
+  {
+   "part": "II",
+   "files": 37
+  },
+  {
+   "part": "III",
+   "files": 29
+  },
+  {
+   "part": "IV",
+   "files": 48
+  },
+  {
+   "part": "V",
+   "files": 63
+  },
+  {
+   "part": "VI",
+   "files": 52
+  },
+  {
+   "part": "VII",
+   "files": 51
+  },
+  {
+   "part": "VIII",
+   "files": 40
+  },
+  {
+   "part": "IX",
+   "files": 39
+  },
+  {
+   "part": "X",
+   "files": 54
+  },
+  {
+   "part": "XI",
+   "files": 57
+  },
+  {
+   "part": "XII",
+   "files": 57
+  },
+  {
+   "part": "XIII",
+   "files": 60
+  },
+  {
+   "part": "XIV",
+   "files": 55
+  }
+ ]
+}
