@@ -1,13 +1,34 @@
 ---
 file: "src/foundation/L5_as_Theorem.v"
-status: draft
-title: "Сохранение формы в историях различений: что доказано с посылкой роста и без неё"
-title_en: "Preservation of form in distinction histories: what is proved with the premise of growth and without it"
-summary: "История различений — правило, дающее на каждом шаге конечное дерево. Во всякой истории раннее дерево вложено в более позднее и есть монотонная под-история: теорема Крускала. Сохранение на каждом шаге остаётся посылкой: предъявлена история с монотонной под-историей и потерей формы на шаге."
-summary_en: "A distinction history is a rule giving a finite tree at every step. In every history an earlier tree embeds into a later one and a monotone sub-history exists: Kruskal's theorem. Preservation at every step stays a premise: a history with a monotone sub-history that loses form at a step is shown."
+status: audited
+title: "Сохранение формы в историях различений: что доказано с посылкой роста и
+  без неё"
+title_en: "Preservation of form in distinction histories: what is proved with
+  the premise of growth and without it"
+summary: "История различений — правило, дающее на каждом шаге конечное дерево.
+  Во всякой истории раннее дерево вложено в более позднее и есть монотонная
+  под-история: теорема Крускала. Сохранение на каждом шаге остаётся посылкой:
+  предъявлена история с монотонной под-историей и потерей формы на шаге."
+summary_en: "A distinction history is a rule giving a finite tree at every step.
+  In every history an earlier tree embeds into a later one and a monotone
+  sub-history exists: Kruskal's theorem. Preservation at every step stays a
+  premise: a history with a monotone sub-history that loses form at a step is
+  shown."
 tags: []
-key: [preservation_pair_any_history, any_history_has_monotone_subsequence, growing_history_has_monotone_subsequence, preservation_pair_any_chains, preservation_pair_depth_le1, subsequence_does_not_give_every_step]
-uniqueness: {score: 3, kind: new-framing}
+key:
+  [
+    preservation_pair_any_history,
+    any_history_has_monotone_subsequence,
+    growing_history_has_monotone_subsequence,
+    preservation_pair_any_chains,
+    preservation_pair_depth_le1,
+    subsequence_does_not_give_every_step
+  ]
+uniqueness: { score: 3, kind: new-framing }
+audit:
+  date: "2026-12-10"
+  models: [ "Claude Fable 5.2" ]
+  blob: "528ca05dc11c9731c6d27e9e2b82a8d4237bc1e6"
 ---
 
 <!-- Строка заголовка в коде: Preservation in distinction histories: what is proved

@@ -1,13 +1,33 @@
 ---
 file: "src/foundation/LawsFromDistinction.v"
-status: draft
+status: audited
 title: "Пять законов логики над записью различения: что дано и что доказано"
-title_en: "The five laws of logic over the Distinction record: what is given and what is proved"
-summary: "Пять законов L1–L5 записаны формулами над записью различения и над типом уровней. L2 и L3 для сторон — два правила записи; L4 по собственному содержанию и L5 — теоремы о порядке уровней; L3 для произвольного высказывания — исключённое третье."
-summary_en: "The five laws L1–L5 written as formulas over the Distinction record and the type of levels. L2 and L3 for the sides are the two rules of the record; L4 by its own content and L5 are theorems about the order of levels; L3 for any proposition is excluded middle."
+title_en: "The five laws of logic over the Distinction record: what is given and
+  what is proved"
+summary: "Пять законов L1–L5 записаны формулами над записью различения и над
+  типом уровней. L2 и L3 для сторон — два правила записи; L4 по собственному
+  содержанию и L5 — теоремы о порядке уровней; L3 для произвольного высказывания
+  — исключённое третье."
+summary_en: "The five laws L1–L5 written as formulas over the Distinction record
+  and the type of levels. L2 and L3 for the sides are the two rules of the
+  record; L4 by its own content and L5 are theorems about the order of levels;
+  L3 for any proposition is excluded middle."
 tags: []
-key: [laws_by_own_content, five_laws_from_distinction, L4_for_sides_is_exclusivity, L4_grounds_are_founded, L3_independence, laws_consistent, Law_of_ExcludedMiddle]
-uniqueness: {score: 1, kind: exposition}
+key:
+  [
+    laws_by_own_content,
+    five_laws_from_distinction,
+    L4_for_sides_is_exclusivity,
+    L4_grounds_are_founded,
+    L3_independence,
+    laws_consistent,
+    Law_of_ExcludedMiddle
+  ]
+uniqueness: { score: 1, kind: exposition }
+audit:
+  date: "2026-12-10"
+  models: [ "Claude Fable 5.2" ]
+  blob: "e4adbc96e7f95431764182cbfe90fabdbfb40fe8"
 ---
 
 <!-- Строка заголовка в коде: The five laws over Distinction: what is given and what is proved

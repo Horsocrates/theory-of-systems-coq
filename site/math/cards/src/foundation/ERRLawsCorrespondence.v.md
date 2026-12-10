@@ -1,13 +1,34 @@
 ---
 file: "src/foundation/ERRLawsCorrespondence.v"
-status: draft
-title: "Категории E/R/R и законы логики: взаимно однозначное соответствие трёх имён трём именам и определение полной определённости системы"
-title_en: "E/R/R categories and the laws of logic: a one-to-one pairing of three names with three names and the definition of full determinacy of a system"
-summary: "Три категории E/R/R и три закона (L1, L4, L5) сопоставлены таблицей; доказано, что она взаимно однозначна. Полная определённость системы модели: есть Роль, есть Правило, система правильно построена. Показаны границы определения. Какой закон основывает какую категорию — довод статьи автора."
-summary_en: "The three E/R/R categories and three laws (L1, L4, L5) are paired by a table, proved one-to-one. Full determinacy of a model system is defined as: a Role, a Rule, well-formedness. The bounds of the definition are shown. Which law grounds which category is the argument of the author's paper."
+status: audited
+title: "Категории E/R/R и законы логики: взаимно однозначное соответствие трёх
+  имён трём именам и определение полной определённости системы"
+title_en: "E/R/R categories and the laws of logic: a one-to-one pairing of three
+  names with three names and the definition of full determinacy of a system"
+summary: "Три категории E/R/R и три закона (L1, L4, L5) сопоставлены таблицей;
+  доказано, что она взаимно однозначна. Полная определённость системы модели:
+  есть Роль, есть Правило, система правильно построена. Показаны границы
+  определения. Какой закон основывает какую категорию — довод статьи автора."
+summary_en: "The three E/R/R categories and three laws (L1, L4, L5) are paired
+  by a table, proved one-to-one. Full determinacy of a model system is defined
+  as: a Role, a Rule, well-formedness. The bounds of the definition are shown.
+  Which law grounds which category is the argument of the author's paper."
 tags: []
-key: [err_law_bijection, another_pairing_is_also_one_to_one, fully_determinate_iff, no_role_not_determinate, no_rule_not_determinate, full_determinacy_does_not_ask_for_an_element, each_of_the_three_conditions_can_fail_alone]
-uniqueness: {score: 3, kind: new-framing}
+key:
+  [
+    err_law_bijection,
+    another_pairing_is_also_one_to_one,
+    fully_determinate_iff,
+    no_role_not_determinate,
+    no_rule_not_determinate,
+    full_determinacy_does_not_ask_for_an_element,
+    each_of_the_three_conditions_can_fail_alone
+  ]
+uniqueness: { score: 3, kind: new-framing }
+audit:
+  date: "2026-12-10"
+  models: [ "Claude Fable 5.2" ]
+  blob: "0db6938de64f5d53f4c1336af9cc200b37b8a7a9"
 ---
 
 <!-- Строка заголовка в коде: E/R/R ↔ Laws of Logic correspondence
